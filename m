@@ -1,23 +1,27 @@
-From: "ptarjan" <ptarjan@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
-Date: Thu, 22 Jan 2026 07:15:50 +0000
-Message-ID: <481833.rc2715621053@nixpkgs.nixlore.dev>
-In-Reply-To: <481833.rc2715308315@nixpkgs.nixlore.dev>
-References: <481833@nixpkgs.nixlore.dev> <481833.rc2715308315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
+Date: Thu, 22 Jan 2026 07:23:50 +0000
+Message-ID: <481815.rc2715641030@nixpkgs.nixlore.dev>
+In-Reply-To: <481815.rc2706721485@nixpkgs.nixlore.dev>
+References: <481815@nixpkgs.nixlore.dev> <481815.rc2706721485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#discussion_r2715621053
-X-GitHub-Login: ptarjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2715641030
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
-> @@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
->    postPatch = ''
->      # Make sure the libraries the `tperf` binary uses are installed.
->      printf 'install(TARGETS mvfst_test_utils)\n' >> quic/common/test/CMakeLists.txt
-> -    printf 'install(TARGETS mvfst_dsr_backend)\n' >> quic/dsr/CMakeLists.txt
-> +    # quic/dsr was removed in 2026.01.19.00, so mvfst_dsr_backend install is no longer needed
+> diff --git a/pkgs/by-name/st/stalwart/package.nix b/pkgs/by-name/st/stalwart/package.nix
+> @@ -181,20 +185,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    tests.stalwart = nixosTests.stalwart;
+>    };
+>  
+>    meta = {
+> -    description = "Secure & Modern All-in-One Mail Server (IMAP, JMAP, SMTP)";
+> -    homepage = "https://github.com/stalwartlabs/mail-server";
+> -    changelog = "https://github.com/stalwartlabs/mail-server/blob/main/CHANGELOG.md";
+> +    description = "Secure, modern, and all-in-one mail & collaboration server fluent in IMAP, JMAP, SMTP, CalDAV, CardDAV, and WebDAV";
 
-Fixed - removed the obsolete comment.
+I'm inclined to view this as a `nix search` bug/missing feature/quirk we shouldn't be working around. https://github.com/NixOS/nix/issues/3868 seems to be the best avenue.
