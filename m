@@ -1,412 +1,194 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fishPlugins: move to new package set location
-Date: Thu, 22 Jan 2026 04:26:39 +0000
-Message-ID: <482538.patch.27178b2e7f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fishPlugins.*: migrate to by-name directory
+Date: Thu, 22 Jan 2026 04:26:40 +0000
+Message-ID: <482538.patch.74a0fdac468c@nixpkgs.nixlore.dev>
 In-Reply-To: <482538@nixpkgs.nixlore.dev>
 References: <482538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482538/commits/27178b2e7f174cdea53e67001878e5ab0429a120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482538/commits/74a0fdac468c2b4d42901c6c6a2299953d784202
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/sets/fishPlugins/aliases.nix             |   3 +
- pkgs/sets/fishPlugins/by-name/README.md       |   1 +
- pkgs/sets/fishPlugins/functions.nix           |   3 +
- .../fishPlugins/functions/buildFishPlugin.nix |  81 ++++++++++++++
- pkgs/sets/fishPlugins/manual-packages.nix     |  86 +++++++++++++++
- pkgs/sets/fishPlugins/non-by-name/ai.nix      |  23 ++++
- .../fishPlugins/non-by-name/async-prompt.nix  |  26 +++++
- .../sets/fishPlugins/non-by-name/autopair.nix |  26 +++++
- pkgs/sets/fishPlugins/non-by-name/aws.nix     |  23 ++++
- .../fishPlugins/non-by-name/bang-bang.nix     |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/bass.nix    |  34 ++++++
- .../fishPlugins/non-by-name/bobthefish.nix    |  26 +++++
- .../fishPlugins/non-by-name/bobthefisher.nix  |  23 ++++
- .../fishPlugins/non-by-name/clownfish.nix     |  24 +++++
- .../non-by-name/colored-man-pages.nix         |  24 +++++
- pkgs/sets/fishPlugins/non-by-name/done.nix    |  39 +++++++
- .../non-by-name/exercism-cli-fish-wrapper.nix |  26 +++++
- pkgs/sets/fishPlugins/non-by-name/fifc.nix    |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/fish-bd.nix |  26 +++++
- .../non-by-name/fish-you-should-use.nix       |  26 +++++
- .../sets/fishPlugins/non-by-name/fishbang.nix |  24 +++++
- .../sets/fishPlugins/non-by-name/fishtape.nix |  35 ++++++
- .../fishPlugins/non-by-name/fishtape_3.nix    |  28 +++++
- .../non-by-name/foreign-env/default.nix       |  33 ++++++
- pkgs/sets/fishPlugins/non-by-name/forgit.nix  |  32 ++++++
- .../sets/fishPlugins/non-by-name/fzf-fish.nix |  71 ++++++++++++
- pkgs/sets/fishPlugins/non-by-name/fzf.nix     |  23 ++++
- .../sets/fishPlugins/non-by-name/git-abbr.nix |  23 ++++
- .../non-by-name/github-copilot-cli-fish.nix   |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/grc.nix     |  29 +++++
- pkgs/sets/fishPlugins/non-by-name/gruvbox.nix |  21 ++++
- .../non-by-name/humantime-fish.nix            |  29 +++++
- pkgs/sets/fishPlugins/non-by-name/hydro.nix   |  27 +++++
- pkgs/sets/fishPlugins/non-by-name/macos.nix   |  27 +++++
- pkgs/sets/fishPlugins/non-by-name/nvm.nix     |  24 +++++
- pkgs/sets/fishPlugins/non-by-name/pisces.nix  |  23 ++++
- .../fishPlugins/non-by-name/plugin-git.nix    |  27 +++++
- .../fishPlugins/non-by-name/plugin-sudope.nix |  26 +++++
- pkgs/sets/fishPlugins/non-by-name/puffer.nix  |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/pure.nix    |  37 +++++++
- .../non-by-name/sdkman-for-fish.nix           |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/spark.nix   |  26 +++++
- pkgs/sets/fishPlugins/non-by-name/sponge.nix  |  23 ++++
- pkgs/sets/fishPlugins/non-by-name/tide.nix    |  30 ++++++
- .../non-by-name/transient-fish.nix            |  23 ++++
- .../fishPlugins/non-by-name/wakatime-fish.nix |  30 ++++++
- pkgs/sets/fishPlugins/non-by-name/z.nix       |  23 ++++
- pkgs/shells/fish/plugins/ai.nix               |  23 ----
- pkgs/shells/fish/plugins/async-prompt.nix     |  26 -----
- pkgs/shells/fish/plugins/autopair.nix         |  26 -----
- pkgs/shells/fish/plugins/aws.nix              |  23 ----
- pkgs/shells/fish/plugins/bang-bang.nix        |  23 ----
- pkgs/shells/fish/plugins/bass.nix             |  34 ------
- pkgs/shells/fish/plugins/bobthefish.nix       |  26 -----
- pkgs/shells/fish/plugins/bobthefisher.nix     |  23 ----
- .../shells/fish/plugins/build-fish-plugin.nix |  81 --------------
- pkgs/shells/fish/plugins/clownfish.nix        |  24 -----
- .../shells/fish/plugins/colored-man-pages.nix |  24 -----
- pkgs/shells/fish/plugins/default.nix          | 101 ------------------
- pkgs/shells/fish/plugins/done.nix             |  39 -------
- .../plugins/exercism-cli-fish-wrapper.nix     |  26 -----
- pkgs/shells/fish/plugins/fifc.nix             |  23 ----
- pkgs/shells/fish/plugins/fish-bd.nix          |  26 -----
- .../fish/plugins/fish-you-should-use.nix      |  26 -----
- pkgs/shells/fish/plugins/fishbang.nix         |  24 -----
- pkgs/shells/fish/plugins/fishtape.nix         |  35 ------
- pkgs/shells/fish/plugins/fishtape_3.nix       |  28 -----
- .../fish/plugins/foreign-env/default.nix      |  33 ------
- pkgs/shells/fish/plugins/forgit.nix           |  32 ------
- pkgs/shells/fish/plugins/fzf-fish.nix         |  71 ------------
- pkgs/shells/fish/plugins/fzf.nix              |  23 ----
- pkgs/shells/fish/plugins/git-abbr.nix         |  23 ----
- .../fish/plugins/github-copilot-cli-fish.nix  |  23 ----
- pkgs/shells/fish/plugins/grc.nix              |  29 -----
- pkgs/shells/fish/plugins/gruvbox.nix          |  21 ----
- pkgs/shells/fish/plugins/humantime-fish.nix   |  29 -----
- pkgs/shells/fish/plugins/hydro.nix            |  27 -----
- pkgs/shells/fish/plugins/macos.nix            |  27 -----
- pkgs/shells/fish/plugins/nvm.nix              |  24 -----
- pkgs/shells/fish/plugins/pisces.nix           |  23 ----
- pkgs/shells/fish/plugins/plugin-git.nix       |  27 -----
- pkgs/shells/fish/plugins/plugin-sudope.nix    |  26 -----
- pkgs/shells/fish/plugins/puffer.nix           |  23 ----
- pkgs/shells/fish/plugins/pure.nix             |  37 -------
- pkgs/shells/fish/plugins/sdkman-for-fish.nix  |  23 ----
- pkgs/shells/fish/plugins/spark.nix            |  26 -----
- pkgs/shells/fish/plugins/sponge.nix           |  23 ----
- pkgs/shells/fish/plugins/tide.nix             |  30 ------
- pkgs/shells/fish/plugins/transient-fish.nix   |  23 ----
- pkgs/shells/fish/plugins/wakatime-fish.nix    |  30 ------
- pkgs/shells/fish/plugins/z.nix                |  23 ----
- pkgs/top-level/all-packages.nix               |   2 -
- 92 files changed, 1329 insertions(+), 1339 deletions(-)
- create mode 100644 pkgs/sets/fishPlugins/aliases.nix
- create mode 100644 pkgs/sets/fishPlugins/by-name/README.md
- create mode 100644 pkgs/sets/fishPlugins/functions.nix
- create mode 100644 pkgs/sets/fishPlugins/functions/buildFishPlugin.nix
- create mode 100644 pkgs/sets/fishPlugins/manual-packages.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/ai.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/autopair.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/aws.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/bass.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/clownfish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/done.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fifc.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fishbang.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fishtape.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/forgit.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/fzf.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/grc.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/hydro.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/macos.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/nvm.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/pisces.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/puffer.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/pure.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/spark.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/sponge.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/tide.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
- create mode 100644 pkgs/sets/fishPlugins/non-by-name/z.nix
- delete mode 100644 pkgs/shells/fish/plugins/ai.nix
- delete mode 100644 pkgs/shells/fish/plugins/async-prompt.nix
- delete mode 100644 pkgs/shells/fish/plugins/autopair.nix
- delete mode 100644 pkgs/shells/fish/plugins/aws.nix
- delete mode 100644 pkgs/shells/fish/plugins/bang-bang.nix
- delete mode 100644 pkgs/shells/fish/plugins/bass.nix
- delete mode 100644 pkgs/shells/fish/plugins/bobthefish.nix
- delete mode 100644 pkgs/shells/fish/plugins/bobthefisher.nix
- delete mode 100644 pkgs/shells/fish/plugins/build-fish-plugin.nix
- delete mode 100644 pkgs/shells/fish/plugins/clownfish.nix
- delete mode 100644 pkgs/shells/fish/plugins/colored-man-pages.nix
- delete mode 100644 pkgs/shells/fish/plugins/default.nix
- delete mode 100644 pkgs/shells/fish/plugins/done.nix
- delete mode 100644 pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
- delete mode 100644 pkgs/shells/fish/plugins/fifc.nix
- delete mode 100644 pkgs/shells/fish/plugins/fish-bd.nix
- delete mode 100644 pkgs/shells/fish/plugins/fish-you-should-use.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishbang.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishtape.nix
- delete mode 100644 pkgs/shells/fish/plugins/fishtape_3.nix
- delete mode 100644 pkgs/shells/fish/plugins/foreign-env/default.nix
- delete mode 100644 pkgs/shells/fish/plugins/forgit.nix
- delete mode 100644 pkgs/shells/fish/plugins/fzf-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/fzf.nix
- delete mode 100644 pkgs/shells/fish/plugins/git-abbr.nix
- delete mode 100644 pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/grc.nix
- delete mode 100644 pkgs/shells/fish/plugins/gruvbox.nix
- delete mode 100644 pkgs/shells/fish/plugins/humantime-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/hydro.nix
- delete mode 100644 pkgs/shells/fish/plugins/macos.nix
- delete mode 100644 pkgs/shells/fish/plugins/nvm.nix
- delete mode 100644 pkgs/shells/fish/plugins/pisces.nix
- delete mode 100644 pkgs/shells/fish/plugins/plugin-git.nix
- delete mode 100644 pkgs/shells/fish/plugins/plugin-sudope.nix
- delete mode 100644 pkgs/shells/fish/plugins/puffer.nix
- delete mode 100644 pkgs/shells/fish/plugins/pure.nix
- delete mode 100644 pkgs/shells/fish/plugins/sdkman-for-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/spark.nix
- delete mode 100644 pkgs/shells/fish/plugins/sponge.nix
- delete mode 100644 pkgs/shells/fish/plugins/tide.nix
- delete mode 100644 pkgs/shells/fish/plugins/transient-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/wakatime-fish.nix
- delete mode 100644 pkgs/shells/fish/plugins/z.nix
+ .../fishPlugins/by-name/ai/ai/package.nix     | 23 +++++
+ .../by-name/as/async-prompt/package.nix       | 26 ++++++
+ .../by-name/au/autopair/package.nix           | 26 ++++++
+ .../fishPlugins/by-name/aw/aws/package.nix    | 23 +++++
+ .../by-name/ba/bang-bang/package.nix          | 23 +++++
+ .../fishPlugins/by-name/ba/bass/package.nix   | 34 ++++++++
+ .../by-name/bo/bobthefish/package.nix         | 26 ++++++
+ .../by-name/bo/bobthefisher/package.nix       | 23 +++++
+ .../by-name/cl/clownfish/package.nix          | 24 ++++++
+ .../by-name/co/colored-man-pages/package.nix  | 24 ++++++
+ .../fishPlugins/by-name/do/done/package.nix   | 39 +++++++++
+ .../ex/exercism-cli-fish-wrapper/package.nix  | 26 ++++++
+ .../fishPlugins/by-name/fi/fifc/package.nix   | 23 +++++
+ .../by-name/fi/fish-bd/package.nix            | 26 ++++++
+ .../fi/fish-you-should-use/package.nix        | 26 ++++++
+ .../by-name/fi/fishbang/package.nix           | 24 ++++++
+ .../by-name/fi/fishtape/package.nix           | 35 ++++++++
+ .../by-name/fi/fishtape_3/package.nix         | 28 +++++++
+ .../by-name/fo/foreign-env/package.nix        | 33 ++++++++
+ .../fishPlugins/by-name/fo/forgit/package.nix | 32 +++++++
+ .../by-name/fz/fzf-fish/package.nix           | 71 ++++++++++++++++
+ .../fishPlugins/by-name/fz/fzf/package.nix    | 23 +++++
+ .../by-name/gi/git-abbr/package.nix           | 23 +++++
+ .../gi/github-copilot-cli-fish/package.nix    | 23 +++++
+ .../fishPlugins/by-name/gr/grc/package.nix    | 29 +++++++
+ .../by-name/gr/gruvbox/package.nix            | 21 +++++
+ .../by-name/hu/humantime-fish/package.nix     | 29 +++++++
+ .../fishPlugins/by-name/hy/hydro/package.nix  | 27 ++++++
+ .../fishPlugins/by-name/ma/macos/package.nix  | 27 ++++++
+ .../fishPlugins/by-name/nv/nvm/package.nix    | 24 ++++++
+ .../fishPlugins/by-name/pi/pisces/package.nix | 23 +++++
+ .../by-name/pl/plugin-git/package.nix         | 27 ++++++
+ .../by-name/pl/plugin-sudope/package.nix      | 26 ++++++
+ .../fishPlugins/by-name/pu/puffer/package.nix | 23 +++++
+ .../fishPlugins/by-name/pu/pure/package.nix   | 37 ++++++++
+ .../by-name/sd/sdkman-for-fish/package.nix    | 23 +++++
+ .../fishPlugins/by-name/sp/spark/package.nix  | 26 ++++++
+ .../fishPlugins/by-name/sp/sponge/package.nix | 23 +++++
+ .../fishPlugins/by-name/ti/tide/package.nix   | 30 +++++++
+ .../by-name/tr/transient-fish/package.nix     | 23 +++++
+ .../by-name/wa/wakatime-fish/package.nix      | 30 +++++++
+ pkgs/sets/fishPlugins/by-name/z/z/package.nix | 23 +++++
+ pkgs/sets/fishPlugins/manual-packages.nix     | 84 -------------------
+ pkgs/sets/fishPlugins/non-by-name/ai.nix      | 23 -----
+ .../fishPlugins/non-by-name/async-prompt.nix  | 26 ------
+ .../sets/fishPlugins/non-by-name/autopair.nix | 26 ------
+ pkgs/sets/fishPlugins/non-by-name/aws.nix     | 23 -----
+ .../fishPlugins/non-by-name/bang-bang.nix     | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/bass.nix    | 34 --------
+ .../fishPlugins/non-by-name/bobthefish.nix    | 26 ------
+ .../fishPlugins/non-by-name/bobthefisher.nix  | 23 -----
+ .../fishPlugins/non-by-name/clownfish.nix     | 24 ------
+ .../non-by-name/colored-man-pages.nix         | 24 ------
+ pkgs/sets/fishPlugins/non-by-name/done.nix    | 39 ---------
+ .../non-by-name/exercism-cli-fish-wrapper.nix | 26 ------
+ pkgs/sets/fishPlugins/non-by-name/fifc.nix    | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/fish-bd.nix | 26 ------
+ .../non-by-name/fish-you-should-use.nix       | 26 ------
+ .../sets/fishPlugins/non-by-name/fishbang.nix | 24 ------
+ .../sets/fishPlugins/non-by-name/fishtape.nix | 35 --------
+ .../fishPlugins/non-by-name/fishtape_3.nix    | 28 -------
+ .../non-by-name/foreign-env/default.nix       | 33 --------
+ pkgs/sets/fishPlugins/non-by-name/forgit.nix  | 32 -------
+ .../sets/fishPlugins/non-by-name/fzf-fish.nix | 71 ----------------
+ pkgs/sets/fishPlugins/non-by-name/fzf.nix     | 23 -----
+ .../sets/fishPlugins/non-by-name/git-abbr.nix | 23 -----
+ .../non-by-name/github-copilot-cli-fish.nix   | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/grc.nix     | 29 -------
+ pkgs/sets/fishPlugins/non-by-name/gruvbox.nix | 21 -----
+ .../non-by-name/humantime-fish.nix            | 29 -------
+ pkgs/sets/fishPlugins/non-by-name/hydro.nix   | 27 ------
+ pkgs/sets/fishPlugins/non-by-name/macos.nix   | 27 ------
+ pkgs/sets/fishPlugins/non-by-name/nvm.nix     | 24 ------
+ pkgs/sets/fishPlugins/non-by-name/pisces.nix  | 23 -----
+ .../fishPlugins/non-by-name/plugin-git.nix    | 27 ------
+ .../fishPlugins/non-by-name/plugin-sudope.nix | 26 ------
+ pkgs/sets/fishPlugins/non-by-name/puffer.nix  | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/pure.nix    | 37 --------
+ .../non-by-name/sdkman-for-fish.nix           | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/spark.nix   | 26 ------
+ pkgs/sets/fishPlugins/non-by-name/sponge.nix  | 23 -----
+ pkgs/sets/fishPlugins/non-by-name/tide.nix    | 30 -------
+ .../non-by-name/transient-fish.nix            | 23 -----
+ .../fishPlugins/non-by-name/wakatime-fish.nix | 30 -------
+ pkgs/sets/fishPlugins/non-by-name/z.nix       | 23 -----
+ 85 files changed, 1155 insertions(+), 1239 deletions(-)
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ai/ai/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/as/async-prompt/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/au/autopair/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/aw/aws/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ba/bang-bang/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ba/bass/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/bo/bobthefish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/bo/bobthefisher/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/cl/clownfish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/co/colored-man-pages/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/do/done/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ex/exercism-cli-fish-wrapper/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fifc/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fish-bd/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fish-you-should-use/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fishbang/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fishtape/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fi/fishtape_3/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fo/foreign-env/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fo/forgit/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fz/fzf-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/fz/fzf/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/gi/git-abbr/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/gi/github-copilot-cli-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/gr/grc/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/gr/gruvbox/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/hu/humantime-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/hy/hydro/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ma/macos/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/nv/nvm/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/pi/pisces/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/pl/plugin-git/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/pl/plugin-sudope/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/pu/puffer/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/pu/pure/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/sd/sdkman-for-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/sp/spark/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/sp/sponge/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/ti/tide/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/tr/transient-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/wa/wakatime-fish/package.nix
+ create mode 100644 pkgs/sets/fishPlugins/by-name/z/z/package.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/ai.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/autopair.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/aws.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/bass.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/clownfish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/done.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fifc.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fishbang.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fishtape.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/forgit.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/fzf.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/grc.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/hydro.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/macos.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/nvm.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/pisces.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/puffer.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/pure.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/spark.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/sponge.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/tide.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
+ delete mode 100644 pkgs/sets/fishPlugins/non-by-name/z.nix
 
-diff --git a/pkgs/sets/fishPlugins/aliases.nix b/pkgs/sets/fishPlugins/aliases.nix
-new file mode 100644
-index 000000000000..4783da682b14
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/aliases.nix
-@@ -0,0 +1,3 @@
-+self: super: {
-+  autopair-fish = self.autopair; # Added 2023-03-10
-+}
-diff --git a/pkgs/sets/fishPlugins/by-name/README.md b/pkgs/sets/fishPlugins/by-name/README.md
-new file mode 100644
-index 000000000000..b57689433c52
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/by-name/README.md
-@@ -0,0 +1 @@
-+placeholder readme to prevent deletion of the by-name directory
-diff --git a/pkgs/sets/fishPlugins/functions.nix b/pkgs/sets/fishPlugins/functions.nix
-new file mode 100644
-index 000000000000..2df1d8e75fbb
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/functions.nix
-@@ -0,0 +1,3 @@
-+self: super: {
-+  buildFishPlugin = self.callPackage ./functions/buildFishPlugin.nix { };
-+}
-diff --git a/pkgs/sets/fishPlugins/functions/buildFishPlugin.nix b/pkgs/sets/fishPlugins/functions/buildFishPlugin.nix
-new file mode 100644
-index 000000000000..1d9fc219b701
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/functions/buildFishPlugin.nix
-@@ -0,0 +1,81 @@
-+{
-+  stdenv,
-+  lib,
-+  writeScript,
-+  wrapFish,
-+  writableTmpDirAsHomeHook,
-+}:
-+lib.extendMkDerivation {
-+  constructDrv = stdenv.mkDerivation;
-+  excludeDrvArgNames = [
-+    "checkPlugins"
-+    "checkFunctionDirs"
-+  ];
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      name ? "fishplugin-${finalAttrs.pname}-${finalAttrs.version}",
-+      unpackPhase ? "",
-+      configurePhase ? ":",
-+      buildPhase ? ":",
-+
-+      nativeCheckInputs ? [ ],
-+      # plugin packages to add to the vendor paths of the test fish shell
-+      checkPlugins ? [ ],
-+      # vendor directories to add to the function path of the test fish shell
-+      checkFunctionDirs ? [ ],
-+      # test script to be executed in a fish shell
-+      checkPhase ? "",
-+      doCheck ? checkPhase != "",
-+
-+      strictDeps ? true,
-+      __structuredAttrs ? true,
-+
-+      ...
-+    }:
-+    {
-+      inherit name;
-+      inherit unpackPhase configurePhase buildPhase;
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        (
-+          install_vendor_files() {
-+            source="$1"
-+            target="$out/share/fish/vendor_$2.d"
-+
-+            # Check if any .fish file exists in $source
-+            [ -n "$(shopt -s nullglob; echo $source/*.fish)" ] || return 0
-+
-+            mkdir -p $target
-+            cp $source/*.fish "$target/"
-+          }
-+
-+          install_vendor_files completions completions
-+          install_vendor_files functions functions
-+          install_vendor_files conf conf
-+          install_vendor_files conf.d conf
-+        )
-+
-+        runHook postInstall
-+      '';
-+
-+      inherit doCheck;
-+
-+      nativeCheckInputs = [
-+        writableTmpDirAsHomeHook
-+        (wrapFish {
-+          pluginPkgs = checkPlugins;
-+          functionDirs = checkFunctionDirs;
-+        })
-+      ]
-+      ++ nativeCheckInputs;
-+
-+      checkPhase = ''
-+        fish "${writeScript "${finalAttrs.name}-test" checkPhase}"
-+      '';
-+
-+      inherit strictDeps __structuredAttrs;
-+    };
-+}
-diff --git a/pkgs/sets/fishPlugins/manual-packages.nix b/pkgs/sets/fishPlugins/manual-packages.nix
-new file mode 100644
-index 000000000000..a4da0a97b3ec
---- /dev/null
-+++ b/pkgs/sets/fishPlugins/manual-packages.nix
-@@ -0,0 +1,86 @@
-+self: super: {
-+  ai = self.callPackage ./non-by-name/ai.nix { };
-+
-+  async-prompt = self.callPackage ./non-by-name/async-prompt.nix { };
-+
-+  autopair = self.callPackage ./non-by-name/autopair.nix { };
-+
-+  aws = self.callPackage ./non-by-name/aws.nix { };
-+
-+  bang-bang = self.callPackage ./non-by-name/bang-bang.nix { };
-+
-+  bobthefish = self.callPackage ./non-by-name/bobthefish.nix { };
-+
-+  bobthefisher = self.callPackage ./non-by-name/bobthefisher.nix { };
-+
-+  colored-man-pages = self.callPackage ./non-by-name/colored-man-pages.nix { };
-+
-+  clownfish = self.callPackage ./non-by-name/clownfish.nix { };
-+
-+  bass = self.callPackage ./non-by-name/bass.nix { };
-+
-+  done = self.callPackage ./non-by-name/done.nix { };
-+
-+  exercism-cli-fish-wrapper = self.callPackage ./non-by-name/exercism-cli-fish-wrapper.nix { };
-+
-+  fifc = self.callPackage ./non-by-name/fifc.nix { };
-+
-+  fishbang = self.callPackage ./non-by-name/fishbang.nix { };
-+
-+  fish-bd = self.callPackage ./non-by-name/fish-bd.nix { };
-+
-+  # Fishtape 2.x and 3.x aren't compatible,
-+  # but both versions are used in the tests of different other plugins.
-+  fishtape = self.callPackage ./non-by-name/fishtape.nix { };
-+  fishtape_3 = self.callPackage ./non-by-name/fishtape_3.nix { };
-+
-+  fish-you-should-use = self.callPackage ./non-by-name/fish-you-should-use.nix { };
-+
-+  foreign-env = self.callPackage ./non-by-name/foreign-env { };
-+
-+  forgit = self.callPackage ./non-by-name/forgit.nix { };
-+
-+  fzf = self.callPackage ./non-by-name/fzf.nix { };
-+
-+  fzf-fish = self.callPackage ./non-by-name/fzf-fish.nix { };
-+
-+  github-copilot-cli-fish = self.callPackage ./non-by-name/github-copilot-cli-fish.nix { };
-+
-+  git-abbr = self.callPackage ./non-by-name/git-abbr.nix { };
-+
-+  grc = self.callPackage ./non-by-name/grc.nix { };
-+
-+  gruvbox = self.callPackage ./non-by-name/gruvbox.nix { };
-+
-+  humantime-fish = self.callPackage ./non-by-name/humantime-fish.nix { };
-+
-+  hydro = self.callPackage ./non-by-name/hydro.nix { };
-+
-+  macos = self.callPackage ./non-by-name/macos.nix { };
-+
-+  nvm = self.callPackage ./non-by-name/nvm.nix { };
-+
-+  pisces = self.callPackage ./non-by-name/pisces.nix { };
-+
-+  plugin-git = self.callPackage ./non-by-name/plugin-git.nix { };
-+
-+  plugin-sudope = self.callPackage ./non-by-name/plugin-sudope.nix { };
-+
-+  puffer = self.callPackage ./non-by-name/puffer.nix { };
-+
-+  pure = self.callPackage ./non-by-name/pure.nix { };
-+
-+  sdkman-for-fish = self.callPackage ./non-by-name/sdkman-for-fish.nix { };
-+
-+  spark = self.callPackage ./non-by-name/spark.nix { };
-+
-+  sponge = self.callPackage ./non-by-name/sponge.nix { };
-+
-+  tide = self.callPackage ./non-by-name/tide.nix { };
-+
-+  transient-fish = self.callPackage ./non-by-name/transient-fish.nix { };
-+
-+  wakatime-fish = self.callPackage ./non-by-name/wakatime-fish.nix { };
-+
-+  z = self.callPackage ./non-by-name/z.nix { };
-+}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/ai.nix b/pkgs/sets/fishPlugins/non-by-name/ai.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ai/ai/package.nix b/pkgs/sets/fishPlugins/by-name/ai/ai/package.nix
 new file mode 100644
 index 000000000000..1158313e333e
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/ai.nix
++++ b/pkgs/sets/fishPlugins/by-name/ai/ai/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -431,11 +213,11 @@ index 000000000000..1158313e333e
 +    maintainers = with lib.maintainers; [ theobori ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix b/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/as/async-prompt/package.nix b/pkgs/sets/fishPlugins/by-name/as/async-prompt/package.nix
 new file mode 100644
 index 000000000000..ce180e4ba98d
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
++++ b/pkgs/sets/fishPlugins/by-name/as/async-prompt/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -463,11 +245,11 @@ index 000000000000..ce180e4ba98d
 +    ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/autopair.nix b/pkgs/sets/fishPlugins/non-by-name/autopair.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/au/autopair/package.nix b/pkgs/sets/fishPlugins/by-name/au/autopair/package.nix
 new file mode 100644
 index 000000000000..486f4903bf67
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/autopair.nix
++++ b/pkgs/sets/fishPlugins/by-name/au/autopair/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -495,11 +277,11 @@ index 000000000000..486f4903bf67
 +    ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/aws.nix b/pkgs/sets/fishPlugins/non-by-name/aws.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/aw/aws/package.nix b/pkgs/sets/fishPlugins/by-name/aw/aws/package.nix
 new file mode 100644
 index 000000000000..e67791474c16
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/aws.nix
++++ b/pkgs/sets/fishPlugins/by-name/aw/aws/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -524,11 +306,11 @@ index 000000000000..e67791474c16
 +    maintainers = with lib.maintainers; [ theobori ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix b/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ba/bang-bang/package.nix b/pkgs/sets/fishPlugins/by-name/ba/bang-bang/package.nix
 new file mode 100644
 index 000000000000..942316d0cbc4
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
++++ b/pkgs/sets/fishPlugins/by-name/ba/bang-bang/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -553,11 +335,11 @@ index 000000000000..942316d0cbc4
 +    maintainers = with lib.maintainers; [ theobori ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/bass.nix b/pkgs/sets/fishPlugins/non-by-name/bass.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ba/bass/package.nix b/pkgs/sets/fishPlugins/by-name/ba/bass/package.nix
 new file mode 100644
 index 000000000000..77b570cb1605
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/bass.nix
++++ b/pkgs/sets/fishPlugins/by-name/ba/bass/package.nix
 @@ -0,0 +1,34 @@
 +{
 +  lib,
@@ -593,11 +375,11 @@ index 000000000000..77b570cb1605
 +    license = lib.licenses.mit;
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix b/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/bo/bobthefish/package.nix b/pkgs/sets/fishPlugins/by-name/bo/bobthefish/package.nix
 new file mode 100644
 index 000000000000..107a89a5c265
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
++++ b/pkgs/sets/fishPlugins/by-name/bo/bobthefish/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -625,11 +407,11 @@ index 000000000000..107a89a5c265
 +    ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix b/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/bo/bobthefisher/package.nix b/pkgs/sets/fishPlugins/by-name/bo/bobthefisher/package.nix
 new file mode 100644
 index 000000000000..a18139c4ac51
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
++++ b/pkgs/sets/fishPlugins/by-name/bo/bobthefisher/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -654,11 +436,11 @@ index 000000000000..a18139c4ac51
 +    maintainers = with lib.maintainers; [ Scrumplex ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/clownfish.nix b/pkgs/sets/fishPlugins/non-by-name/clownfish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/cl/clownfish/package.nix b/pkgs/sets/fishPlugins/by-name/cl/clownfish/package.nix
 new file mode 100644
 index 000000000000..79345f73687e
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/clownfish.nix
++++ b/pkgs/sets/fishPlugins/by-name/cl/clownfish/package.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -684,11 +466,11 @@ index 000000000000..79345f73687e
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix b/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/co/colored-man-pages/package.nix b/pkgs/sets/fishPlugins/by-name/co/colored-man-pages/package.nix
 new file mode 100644
 index 000000000000..4ba126afcfec
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
++++ b/pkgs/sets/fishPlugins/by-name/co/colored-man-pages/package.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -714,11 +496,11 @@ index 000000000000..4ba126afcfec
 +    maintainers = [ lib.maintainers.jocelynthode ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/done.nix b/pkgs/sets/fishPlugins/non-by-name/done.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/do/done/package.nix b/pkgs/sets/fishPlugins/by-name/do/done/package.nix
 new file mode 100644
 index 000000000000..1d5eb0d00a25
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/done.nix
++++ b/pkgs/sets/fishPlugins/by-name/do/done/package.nix
 @@ -0,0 +1,39 @@
 +{
 +  lib,
@@ -759,11 +541,11 @@ index 000000000000..1d5eb0d00a25
 +    ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix b/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ex/exercism-cli-fish-wrapper/package.nix b/pkgs/sets/fishPlugins/by-name/ex/exercism-cli-fish-wrapper/package.nix
 new file mode 100644
 index 000000000000..6437ab515eb9
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
++++ b/pkgs/sets/fishPlugins/by-name/ex/exercism-cli-fish-wrapper/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -791,11 +573,11 @@ index 000000000000..6437ab515eb9
 +    maintainers = with lib.maintainers; [ anomalocaris ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fifc.nix b/pkgs/sets/fishPlugins/non-by-name/fifc.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fifc/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fifc/package.nix
 new file mode 100644
 index 000000000000..d3735905ed2a
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fifc.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fifc/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -820,11 +602,11 @@ index 000000000000..d3735905ed2a
 +    maintainers = with lib.maintainers; [ hmajid2301 ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix b/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fish-bd/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fish-bd/package.nix
 new file mode 100644
 index 000000000000..8f2ff58a5cfe
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fish-bd/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -852,11 +634,11 @@ index 000000000000..8f2ff58a5cfe
 +    maintainers = with lib.maintainers; [ anomalocaris ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix b/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fish-you-should-use/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fish-you-should-use/package.nix
 new file mode 100644
 index 000000000000..96c2e07447f3
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fish-you-should-use/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -884,11 +666,11 @@ index 000000000000..96c2e07447f3
 +    maintainers = with lib.maintainers; [ anomalocaris ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fishbang.nix b/pkgs/sets/fishPlugins/non-by-name/fishbang.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fishbang/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fishbang/package.nix
 new file mode 100644
 index 000000000000..0efced780dca
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fishbang.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fishbang/package.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -914,11 +696,11 @@ index 000000000000..0efced780dca
 +    maintainers = [ lib.maintainers.marcel ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fishtape.nix b/pkgs/sets/fishPlugins/non-by-name/fishtape.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fishtape/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fishtape/package.nix
 new file mode 100644
 index 000000000000..33266f0f317a
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fishtape.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fishtape/package.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -955,11 +737,11 @@ index 000000000000..33266f0f317a
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix b/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fi/fishtape_3/package.nix b/pkgs/sets/fishPlugins/by-name/fi/fishtape_3/package.nix
 new file mode 100644
 index 000000000000..cdad2a233e20
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
++++ b/pkgs/sets/fishPlugins/by-name/fi/fishtape_3/package.nix
 @@ -0,0 +1,28 @@
 +{
 +  lib,
@@ -989,11 +771,11 @@ index 000000000000..cdad2a233e20
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix b/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fo/foreign-env/package.nix b/pkgs/sets/fishPlugins/by-name/fo/foreign-env/package.nix
 new file mode 100644
 index 000000000000..e19dd23c8d99
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
++++ b/pkgs/sets/fishPlugins/by-name/fo/foreign-env/package.nix
 @@ -0,0 +1,33 @@
 +{
 +  bash,
@@ -1028,11 +810,11 @@ index 000000000000..e19dd23c8d99
 +    platforms = with lib.platforms; unix;
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/forgit.nix b/pkgs/sets/fishPlugins/non-by-name/forgit.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fo/forgit/package.nix b/pkgs/sets/fishPlugins/by-name/fo/forgit/package.nix
 new file mode 100644
 index 000000000000..f57b410846d7
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/forgit.nix
++++ b/pkgs/sets/fishPlugins/by-name/fo/forgit/package.nix
 @@ -0,0 +1,32 @@
 +{
 +  lib,
@@ -1066,11 +848,11 @@ index 000000000000..f57b410846d7
 +    maintainers = with lib.maintainers; [ happysalada ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix b/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fz/fzf-fish/package.nix b/pkgs/sets/fishPlugins/by-name/fz/fzf-fish/package.nix
 new file mode 100644
 index 000000000000..e5b6c9d7355f
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/fz/fzf-fish/package.nix
 @@ -0,0 +1,71 @@
 +{
 +  lib,
@@ -1143,11 +925,11 @@ index 000000000000..e5b6c9d7355f
 +    broken = stdenv.hostPlatform.isDarwin;
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/fzf.nix b/pkgs/sets/fishPlugins/non-by-name/fzf.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/fz/fzf/package.nix b/pkgs/sets/fishPlugins/by-name/fz/fzf/package.nix
 new file mode 100644
 index 000000000000..42f8d186531c
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/fzf.nix
++++ b/pkgs/sets/fishPlugins/by-name/fz/fzf/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1172,11 +954,11 @@ index 000000000000..42f8d186531c
 +    maintainers = with lib.maintainers; [ Scrumplex ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix b/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/gi/git-abbr/package.nix b/pkgs/sets/fishPlugins/by-name/gi/git-abbr/package.nix
 new file mode 100644
 index 000000000000..c9a0d588c0e4
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
++++ b/pkgs/sets/fishPlugins/by-name/gi/git-abbr/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1201,11 +983,11 @@ index 000000000000..c9a0d588c0e4
 +    maintainers = with lib.maintainers; [ hmajid2301 ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix b/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/gi/github-copilot-cli-fish/package.nix b/pkgs/sets/fishPlugins/by-name/gi/github-copilot-cli-fish/package.nix
 new file mode 100644
 index 000000000000..83af2eabbd50
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/gi/github-copilot-cli-fish/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1230,11 +1012,11 @@ index 000000000000..83af2eabbd50
 +    maintainers = [ lib.maintainers.malo ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/grc.nix b/pkgs/sets/fishPlugins/non-by-name/grc.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/gr/grc/package.nix b/pkgs/sets/fishPlugins/by-name/gr/grc/package.nix
 new file mode 100644
 index 000000000000..fc88e4c41707
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/grc.nix
++++ b/pkgs/sets/fishPlugins/by-name/gr/grc/package.nix
 @@ -0,0 +1,29 @@
 +{
 +  lib,
@@ -1265,11 +1047,11 @@ index 000000000000..fc88e4c41707
 +    platforms = with lib.platforms; unix;
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix b/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/gr/gruvbox/package.nix b/pkgs/sets/fishPlugins/by-name/gr/gruvbox/package.nix
 new file mode 100644
 index 000000000000..c4822659f699
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
++++ b/pkgs/sets/fishPlugins/by-name/gr/gruvbox/package.nix
 @@ -0,0 +1,21 @@
 +{
 +  lib,
@@ -1292,11 +1074,11 @@ index 000000000000..c4822659f699
 +    maintainers = with lib.maintainers; [ msladecek ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix b/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/hu/humantime-fish/package.nix b/pkgs/sets/fishPlugins/by-name/hu/humantime-fish/package.nix
 new file mode 100644
 index 000000000000..c9a173e571af
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/hu/humantime-fish/package.nix
 @@ -0,0 +1,29 @@
 +{
 +  lib,
@@ -1327,11 +1109,11 @@ index 000000000000..c9a173e571af
 +    maintainers = with lib.maintainers; [ Scrumplex ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/hydro.nix b/pkgs/sets/fishPlugins/non-by-name/hydro.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/hy/hydro/package.nix b/pkgs/sets/fishPlugins/by-name/hy/hydro/package.nix
 new file mode 100644
 index 000000000000..11a956e4e001
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/hydro.nix
++++ b/pkgs/sets/fishPlugins/by-name/hy/hydro/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -1360,11 +1142,11 @@ index 000000000000..11a956e4e001
 +    maintainers = with lib.maintainers; [ higherorderlogic ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/macos.nix b/pkgs/sets/fishPlugins/non-by-name/macos.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ma/macos/package.nix b/pkgs/sets/fishPlugins/by-name/ma/macos/package.nix
 new file mode 100644
 index 000000000000..6aae18baa20e
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/macos.nix
++++ b/pkgs/sets/fishPlugins/by-name/ma/macos/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -1393,11 +1175,11 @@ index 000000000000..6aae18baa20e
 +    maintainers = [ lib.maintainers.samasaur ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/nvm.nix b/pkgs/sets/fishPlugins/non-by-name/nvm.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/nv/nvm/package.nix b/pkgs/sets/fishPlugins/by-name/nv/nvm/package.nix
 new file mode 100644
 index 000000000000..f93482bd6a6a
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/nvm.nix
++++ b/pkgs/sets/fishPlugins/by-name/nv/nvm/package.nix
 @@ -0,0 +1,24 @@
 +{
 +  buildFishPlugin,
@@ -1423,11 +1205,11 @@ index 000000000000..f93482bd6a6a
 +    maintainers = with lib.maintainers; [ pta2002 ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/pisces.nix b/pkgs/sets/fishPlugins/non-by-name/pisces.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/pi/pisces/package.nix b/pkgs/sets/fishPlugins/by-name/pi/pisces/package.nix
 new file mode 100644
 index 000000000000..f94e7922daf2
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/pisces.nix
++++ b/pkgs/sets/fishPlugins/by-name/pi/pisces/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1452,11 +1234,11 @@ index 000000000000..f94e7922daf2
 +    maintainers = with lib.maintainers; [ vanilla ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix b/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/pl/plugin-git/package.nix b/pkgs/sets/fishPlugins/by-name/pl/plugin-git/package.nix
 new file mode 100644
 index 000000000000..ad64be7edb63
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
++++ b/pkgs/sets/fishPlugins/by-name/pl/plugin-git/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -1485,11 +1267,11 @@ index 000000000000..ad64be7edb63
 +    ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix b/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/pl/plugin-sudope/package.nix b/pkgs/sets/fishPlugins/by-name/pl/plugin-sudope/package.nix
 new file mode 100644
 index 000000000000..58907dc9c2af
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
++++ b/pkgs/sets/fishPlugins/by-name/pl/plugin-sudope/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -1517,11 +1299,11 @@ index 000000000000..58907dc9c2af
 +    maintainers = with lib.maintainers; [ anomalocaris ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/puffer.nix b/pkgs/sets/fishPlugins/non-by-name/puffer.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/pu/puffer/package.nix b/pkgs/sets/fishPlugins/by-name/pu/puffer/package.nix
 new file mode 100644
 index 000000000000..a019f8086be2
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/puffer.nix
++++ b/pkgs/sets/fishPlugins/by-name/pu/puffer/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1546,11 +1328,11 @@ index 000000000000..a019f8086be2
 +    maintainers = with lib.maintainers; [ quantenzitrone ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/pure.nix b/pkgs/sets/fishPlugins/non-by-name/pure.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/pu/pure/package.nix b/pkgs/sets/fishPlugins/by-name/pu/pure/package.nix
 new file mode 100644
 index 000000000000..71e1d46c0740
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/pure.nix
++++ b/pkgs/sets/fishPlugins/by-name/pu/pure/package.nix
 @@ -0,0 +1,37 @@
 +{
 +  lib,
@@ -1589,11 +1371,11 @@ index 000000000000..71e1d46c0740
 +    maintainers = with lib.maintainers; [ euxane ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix b/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/sd/sdkman-for-fish/package.nix b/pkgs/sets/fishPlugins/by-name/sd/sdkman-for-fish/package.nix
 new file mode 100644
 index 000000000000..9e93f7d996df
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/sd/sdkman-for-fish/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1618,11 +1400,11 @@ index 000000000000..9e93f7d996df
 +    maintainers = with lib.maintainers; [ giorgiga ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/spark.nix b/pkgs/sets/fishPlugins/non-by-name/spark.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/sp/spark/package.nix b/pkgs/sets/fishPlugins/by-name/sp/spark/package.nix
 new file mode 100644
 index 000000000000..818536596f3f
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/spark.nix
++++ b/pkgs/sets/fishPlugins/by-name/sp/spark/package.nix
 @@ -0,0 +1,26 @@
 +{
 +  lib,
@@ -1650,11 +1432,11 @@ index 000000000000..818536596f3f
 +  };
 +in
 +self
-diff --git a/pkgs/sets/fishPlugins/non-by-name/sponge.nix b/pkgs/sets/fishPlugins/non-by-name/sponge.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/sp/sponge/package.nix b/pkgs/sets/fishPlugins/by-name/sp/sponge/package.nix
 new file mode 100644
 index 000000000000..aacfeb7144f3
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/sponge.nix
++++ b/pkgs/sets/fishPlugins/by-name/sp/sponge/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1679,11 +1461,11 @@ index 000000000000..aacfeb7144f3
 +    maintainers = with lib.maintainers; [ quantenzitrone ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/tide.nix b/pkgs/sets/fishPlugins/non-by-name/tide.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/ti/tide/package.nix b/pkgs/sets/fishPlugins/by-name/ti/tide/package.nix
 new file mode 100644
 index 000000000000..d1c4da650eed
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/tide.nix
++++ b/pkgs/sets/fishPlugins/by-name/ti/tide/package.nix
 @@ -0,0 +1,30 @@
 +{
 +  lib,
@@ -1715,11 +1497,11 @@ index 000000000000..d1c4da650eed
 +    maintainers = [ lib.maintainers.jocelynthode ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix b/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/tr/transient-fish/package.nix b/pkgs/sets/fishPlugins/by-name/tr/transient-fish/package.nix
 new file mode 100644
 index 000000000000..e075197c2a7f
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/tr/transient-fish/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1744,11 +1526,11 @@ index 000000000000..e075197c2a7f
 +    maintainers = with lib.maintainers; [ iynaix ];
 +  };
 +}
-diff --git a/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix b/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/wa/wakatime-fish/package.nix b/pkgs/sets/fishPlugins/by-name/wa/wakatime-fish/package.nix
 new file mode 100644
 index 000000000000..8456e8c69c45
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
++++ b/pkgs/sets/fishPlugins/by-name/wa/wakatime-fish/package.nix
 @@ -0,0 +1,30 @@
 +{
 +  lib,
@@ -1780,11 +1562,11 @@ index 000000000000..8456e8c69c45
 +    maintainers = with lib.maintainers; [ ocfox ];
 +  };
 +})
-diff --git a/pkgs/sets/fishPlugins/non-by-name/z.nix b/pkgs/sets/fishPlugins/non-by-name/z.nix
+diff --git a/pkgs/sets/fishPlugins/by-name/z/z/package.nix b/pkgs/sets/fishPlugins/by-name/z/z/package.nix
 new file mode 100644
 index 000000000000..328f8120d31a
 --- /dev/null
-+++ b/pkgs/sets/fishPlugins/non-by-name/z.nix
++++ b/pkgs/sets/fishPlugins/by-name/z/z/package.nix
 @@ -0,0 +1,23 @@
 +{
 +  lib,
@@ -1809,10 +1591,101 @@ index 000000000000..328f8120d31a
 +    maintainers = with lib.maintainers; [ Scrumplex ];
 +  };
 +}
-diff --git a/pkgs/shells/fish/plugins/ai.nix b/pkgs/shells/fish/plugins/ai.nix
+diff --git a/pkgs/sets/fishPlugins/manual-packages.nix b/pkgs/sets/fishPlugins/manual-packages.nix
+index a4da0a97b3ec..b1a2bf27c740 100644
+--- a/pkgs/sets/fishPlugins/manual-packages.nix
++++ b/pkgs/sets/fishPlugins/manual-packages.nix
+@@ -1,86 +1,2 @@
+ self: super: {
+-  ai = self.callPackage ./non-by-name/ai.nix { };
+-
+-  async-prompt = self.callPackage ./non-by-name/async-prompt.nix { };
+-
+-  autopair = self.callPackage ./non-by-name/autopair.nix { };
+-
+-  aws = self.callPackage ./non-by-name/aws.nix { };
+-
+-  bang-bang = self.callPackage ./non-by-name/bang-bang.nix { };
+-
+-  bobthefish = self.callPackage ./non-by-name/bobthefish.nix { };
+-
+-  bobthefisher = self.callPackage ./non-by-name/bobthefisher.nix { };
+-
+-  colored-man-pages = self.callPackage ./non-by-name/colored-man-pages.nix { };
+-
+-  clownfish = self.callPackage ./non-by-name/clownfish.nix { };
+-
+-  bass = self.callPackage ./non-by-name/bass.nix { };
+-
+-  done = self.callPackage ./non-by-name/done.nix { };
+-
+-  exercism-cli-fish-wrapper = self.callPackage ./non-by-name/exercism-cli-fish-wrapper.nix { };
+-
+-  fifc = self.callPackage ./non-by-name/fifc.nix { };
+-
+-  fishbang = self.callPackage ./non-by-name/fishbang.nix { };
+-
+-  fish-bd = self.callPackage ./non-by-name/fish-bd.nix { };
+-
+-  # Fishtape 2.x and 3.x aren't compatible,
+-  # but both versions are used in the tests of different other plugins.
+-  fishtape = self.callPackage ./non-by-name/fishtape.nix { };
+-  fishtape_3 = self.callPackage ./non-by-name/fishtape_3.nix { };
+-
+-  fish-you-should-use = self.callPackage ./non-by-name/fish-you-should-use.nix { };
+-
+-  foreign-env = self.callPackage ./non-by-name/foreign-env { };
+-
+-  forgit = self.callPackage ./non-by-name/forgit.nix { };
+-
+-  fzf = self.callPackage ./non-by-name/fzf.nix { };
+-
+-  fzf-fish = self.callPackage ./non-by-name/fzf-fish.nix { };
+-
+-  github-copilot-cli-fish = self.callPackage ./non-by-name/github-copilot-cli-fish.nix { };
+-
+-  git-abbr = self.callPackage ./non-by-name/git-abbr.nix { };
+-
+-  grc = self.callPackage ./non-by-name/grc.nix { };
+-
+-  gruvbox = self.callPackage ./non-by-name/gruvbox.nix { };
+-
+-  humantime-fish = self.callPackage ./non-by-name/humantime-fish.nix { };
+-
+-  hydro = self.callPackage ./non-by-name/hydro.nix { };
+-
+-  macos = self.callPackage ./non-by-name/macos.nix { };
+-
+-  nvm = self.callPackage ./non-by-name/nvm.nix { };
+-
+-  pisces = self.callPackage ./non-by-name/pisces.nix { };
+-
+-  plugin-git = self.callPackage ./non-by-name/plugin-git.nix { };
+-
+-  plugin-sudope = self.callPackage ./non-by-name/plugin-sudope.nix { };
+-
+-  puffer = self.callPackage ./non-by-name/puffer.nix { };
+-
+-  pure = self.callPackage ./non-by-name/pure.nix { };
+-
+-  sdkman-for-fish = self.callPackage ./non-by-name/sdkman-for-fish.nix { };
+-
+-  spark = self.callPackage ./non-by-name/spark.nix { };
+-
+-  sponge = self.callPackage ./non-by-name/sponge.nix { };
+-
+-  tide = self.callPackage ./non-by-name/tide.nix { };
+-
+-  transient-fish = self.callPackage ./non-by-name/transient-fish.nix { };
+-
+-  wakatime-fish = self.callPackage ./non-by-name/wakatime-fish.nix { };
+-
+-  z = self.callPackage ./non-by-name/z.nix { };
+ }
+diff --git a/pkgs/sets/fishPlugins/non-by-name/ai.nix b/pkgs/sets/fishPlugins/non-by-name/ai.nix
 deleted file mode 100644
 index 1158313e333e..000000000000
---- a/pkgs/shells/fish/plugins/ai.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/ai.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -1838,10 +1711,10 @@ index 1158313e333e..000000000000
 -    maintainers = with lib.maintainers; [ theobori ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/async-prompt.nix b/pkgs/shells/fish/plugins/async-prompt.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix b/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
 deleted file mode 100644
 index ce180e4ba98d..000000000000
---- a/pkgs/shells/fish/plugins/async-prompt.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/async-prompt.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -1870,10 +1743,10 @@ index ce180e4ba98d..000000000000
 -    ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/autopair.nix b/pkgs/shells/fish/plugins/autopair.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/autopair.nix b/pkgs/sets/fishPlugins/non-by-name/autopair.nix
 deleted file mode 100644
 index 486f4903bf67..000000000000
---- a/pkgs/shells/fish/plugins/autopair.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/autopair.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -1902,10 +1775,10 @@ index 486f4903bf67..000000000000
 -    ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/aws.nix b/pkgs/shells/fish/plugins/aws.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/aws.nix b/pkgs/sets/fishPlugins/non-by-name/aws.nix
 deleted file mode 100644
 index e67791474c16..000000000000
---- a/pkgs/shells/fish/plugins/aws.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/aws.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -1931,10 +1804,10 @@ index e67791474c16..000000000000
 -    maintainers = with lib.maintainers; [ theobori ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/bang-bang.nix b/pkgs/shells/fish/plugins/bang-bang.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix b/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
 deleted file mode 100644
 index 942316d0cbc4..000000000000
---- a/pkgs/shells/fish/plugins/bang-bang.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/bang-bang.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -1960,10 +1833,10 @@ index 942316d0cbc4..000000000000
 -    maintainers = with lib.maintainers; [ theobori ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/bass.nix b/pkgs/shells/fish/plugins/bass.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/bass.nix b/pkgs/sets/fishPlugins/non-by-name/bass.nix
 deleted file mode 100644
 index 77b570cb1605..000000000000
---- a/pkgs/shells/fish/plugins/bass.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/bass.nix
 +++ /dev/null
 @@ -1,34 +0,0 @@
 -{
@@ -2000,10 +1873,10 @@ index 77b570cb1605..000000000000
 -    license = lib.licenses.mit;
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/bobthefish.nix b/pkgs/shells/fish/plugins/bobthefish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix b/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
 deleted file mode 100644
 index 107a89a5c265..000000000000
---- a/pkgs/shells/fish/plugins/bobthefish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/bobthefish.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -2032,10 +1905,10 @@ index 107a89a5c265..000000000000
 -    ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/bobthefisher.nix b/pkgs/shells/fish/plugins/bobthefisher.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix b/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
 deleted file mode 100644
 index a18139c4ac51..000000000000
---- a/pkgs/shells/fish/plugins/bobthefisher.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/bobthefisher.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -2061,97 +1934,10 @@ index a18139c4ac51..000000000000
 -    maintainers = with lib.maintainers; [ Scrumplex ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-deleted file mode 100644
-index 1d9fc219b701..000000000000
---- a/pkgs/shells/fish/plugins/build-fish-plugin.nix
-+++ /dev/null
-@@ -1,81 +0,0 @@
--{
--  stdenv,
--  lib,
--  writeScript,
--  wrapFish,
--  writableTmpDirAsHomeHook,
--}:
--lib.extendMkDerivation {
--  constructDrv = stdenv.mkDerivation;
--  excludeDrvArgNames = [
--    "checkPlugins"
--    "checkFunctionDirs"
--  ];
--  extendDrvArgs =
--    finalAttrs:
--    {
--      name ? "fishplugin-${finalAttrs.pname}-${finalAttrs.version}",
--      unpackPhase ? "",
--      configurePhase ? ":",
--      buildPhase ? ":",
--
--      nativeCheckInputs ? [ ],
--      # plugin packages to add to the vendor paths of the test fish shell
--      checkPlugins ? [ ],
--      # vendor directories to add to the function path of the test fish shell
--      checkFunctionDirs ? [ ],
--      # test script to be executed in a fish shell
--      checkPhase ? "",
--      doCheck ? checkPhase != "",
--
--      strictDeps ? true,
--      __structuredAttrs ? true,
--
--      ...
--    }:
--    {
--      inherit name;
--      inherit unpackPhase configurePhase buildPhase;
--
--      installPhase = ''
--        runHook preInstall
--
--        (
--          install_vendor_files() {
--            source="$1"
--            target="$out/share/fish/vendor_$2.d"
--
--            # Check if any .fish file exists in $source
--            [ -n "$(shopt -s nullglob; echo $source/*.fish)" ] || return 0
--
--            mkdir -p $target
--            cp $source/*.fish "$target/"
--          }
--
--          install_vendor_files completions completions
--          install_vendor_files functions functions
--          install_vendor_files conf conf
--          install_vendor_files conf.d conf
--        )
--
--        runHook postInstall
--      '';
--
--      inherit doCheck;
--
--      nativeCheckInputs = [
--        writableTmpDirAsHomeHook
--        (wrapFish {
--          pluginPkgs = checkPlugins;
--          functionDirs = checkFunctionDirs;
--        })
--      ]
--      ++ nativeCheckInputs;
--
--      checkPhase = ''
--        fish "${writeScript "${finalAttrs.name}-test" checkPhase}"
--      '';
--
--      inherit strictDeps __structuredAttrs;
--    };
--}
-diff --git a/pkgs/shells/fish/plugins/clownfish.nix b/pkgs/shells/fish/plugins/clownfish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/clownfish.nix b/pkgs/sets/fishPlugins/non-by-name/clownfish.nix
 deleted file mode 100644
 index 79345f73687e..000000000000
---- a/pkgs/shells/fish/plugins/clownfish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/clownfish.nix
 +++ /dev/null
 @@ -1,24 +0,0 @@
 -{
@@ -2178,10 +1964,10 @@ index 79345f73687e..000000000000
 -    maintainers = with lib.maintainers; [ euxane ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/colored-man-pages.nix b/pkgs/shells/fish/plugins/colored-man-pages.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix b/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
 deleted file mode 100644
 index 4ba126afcfec..000000000000
---- a/pkgs/shells/fish/plugins/colored-man-pages.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/colored-man-pages.nix
 +++ /dev/null
 @@ -1,24 +0,0 @@
 -{
@@ -2208,117 +1994,10 @@ index 4ba126afcfec..000000000000
 -    maintainers = [ lib.maintainers.jocelynthode ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-deleted file mode 100644
-index cc62f7e0adff..000000000000
---- a/pkgs/shells/fish/plugins/default.nix
-+++ /dev/null
-@@ -1,101 +0,0 @@
--{
--  lib,
--  newScope,
--  config,
--}:
--
--lib.makeScope newScope (
--  self:
--  with self;
--  {
--    ai = callPackage ./ai.nix { };
--
--    async-prompt = callPackage ./async-prompt.nix { };
--
--    autopair = callPackage ./autopair.nix { };
--
--    aws = callPackage ./aws.nix { };
--
--    bang-bang = callPackage ./bang-bang.nix { };
--
--    bobthefish = callPackage ./bobthefish.nix { };
--
--    bobthefisher = callPackage ./bobthefisher.nix { };
--
--    buildFishPlugin = callPackage ./build-fish-plugin.nix { };
--
--    colored-man-pages = callPackage ./colored-man-pages.nix { };
--
--    clownfish = callPackage ./clownfish.nix { };
--
--    bass = callPackage ./bass.nix { };
--
--    done = callPackage ./done.nix { };
--
--    exercism-cli-fish-wrapper = callPackage ./exercism-cli-fish-wrapper.nix { };
--
--    fifc = callPackage ./fifc.nix { };
--
--    fishbang = callPackage ./fishbang.nix { };
--
--    fish-bd = callPackage ./fish-bd.nix { };
--
--    # Fishtape 2.x and 3.x aren't compatible,
--    # but both versions are used in the tests of different other plugins.
--    fishtape = callPackage ./fishtape.nix { };
--    fishtape_3 = callPackage ./fishtape_3.nix { };
--
--    fish-you-should-use = callPackage ./fish-you-should-use.nix { };
--
--    foreign-env = callPackage ./foreign-env { };
--
--    forgit = callPackage ./forgit.nix { };
--
--    fzf = callPackage ./fzf.nix { };
--
--    fzf-fish = callPackage ./fzf-fish.nix { };
--
--    github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
--
--    git-abbr = callPackage ./git-abbr.nix { };
--
--    grc = callPackage ./grc.nix { };
--
--    gruvbox = callPackage ./gruvbox.nix { };
--
--    humantime-fish = callPackage ./humantime-fish.nix { };
--
--    hydro = callPackage ./hydro.nix { };
--
--    macos = callPackage ./macos.nix { };
--
--    nvm = callPackage ./nvm.nix { };
--
--    pisces = callPackage ./pisces.nix { };
--
--    plugin-git = callPackage ./plugin-git.nix { };
--
--    plugin-sudope = callPackage ./plugin-sudope.nix { };
--
--    puffer = callPackage ./puffer.nix { };
--
--    pure = callPackage ./pure.nix { };
--
--    sdkman-for-fish = callPackage ./sdkman-for-fish.nix { };
--
--    spark = callPackage ./spark.nix { };
--
--    sponge = callPackage ./sponge.nix { };
--
--    tide = callPackage ./tide.nix { };
--
--    transient-fish = callPackage ./transient-fish.nix { };
--
--    wakatime-fish = callPackage ./wakatime-fish.nix { };
--
--    z = callPackage ./z.nix { };
--  }
--  // lib.optionalAttrs config.allowAliases {
--    autopair-fish = self.autopair; # Added 2023-03-10
--  }
--)
-diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/done.nix b/pkgs/sets/fishPlugins/non-by-name/done.nix
 deleted file mode 100644
 index 1d5eb0d00a25..000000000000
---- a/pkgs/shells/fish/plugins/done.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/done.nix
 +++ /dev/null
 @@ -1,39 +0,0 @@
 -{
@@ -2360,10 +2039,10 @@ index 1d5eb0d00a25..000000000000
 -    ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix b/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
 deleted file mode 100644
 index 6437ab515eb9..000000000000
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/exercism-cli-fish-wrapper.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -2392,10 +2071,10 @@ index 6437ab515eb9..000000000000
 -    maintainers = with lib.maintainers; [ anomalocaris ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fifc.nix b/pkgs/sets/fishPlugins/non-by-name/fifc.nix
 deleted file mode 100644
 index d3735905ed2a..000000000000
---- a/pkgs/shells/fish/plugins/fifc.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fifc.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -2421,10 +2100,10 @@ index d3735905ed2a..000000000000
 -    maintainers = with lib.maintainers; [ hmajid2301 ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/fish-bd.nix b/pkgs/shells/fish/plugins/fish-bd.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix b/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
 deleted file mode 100644
 index 8f2ff58a5cfe..000000000000
---- a/pkgs/shells/fish/plugins/fish-bd.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fish-bd.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -2453,10 +2132,10 @@ index 8f2ff58a5cfe..000000000000
 -    maintainers = with lib.maintainers; [ anomalocaris ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/fish-you-should-use.nix b/pkgs/shells/fish/plugins/fish-you-should-use.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix b/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
 deleted file mode 100644
 index 96c2e07447f3..000000000000
---- a/pkgs/shells/fish/plugins/fish-you-should-use.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fish-you-should-use.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -2485,10 +2164,10 @@ index 96c2e07447f3..000000000000
 -    maintainers = with lib.maintainers; [ anomalocaris ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/fishbang.nix b/pkgs/shells/fish/plugins/fishbang.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fishbang.nix b/pkgs/sets/fishPlugins/non-by-name/fishbang.nix
 deleted file mode 100644
 index 0efced780dca..000000000000
---- a/pkgs/shells/fish/plugins/fishbang.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fishbang.nix
 +++ /dev/null
 @@ -1,24 +0,0 @@
 -{
@@ -2515,10 +2194,10 @@ index 0efced780dca..000000000000
 -    maintainers = [ lib.maintainers.marcel ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/fishtape.nix b/pkgs/shells/fish/plugins/fishtape.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fishtape.nix b/pkgs/sets/fishPlugins/non-by-name/fishtape.nix
 deleted file mode 100644
 index 33266f0f317a..000000000000
---- a/pkgs/shells/fish/plugins/fishtape.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fishtape.nix
 +++ /dev/null
 @@ -1,35 +0,0 @@
 -{
@@ -2556,10 +2235,10 @@ index 33266f0f317a..000000000000
 -    maintainers = with lib.maintainers; [ euxane ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/fishtape_3.nix b/pkgs/shells/fish/plugins/fishtape_3.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix b/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
 deleted file mode 100644
 index cdad2a233e20..000000000000
---- a/pkgs/shells/fish/plugins/fishtape_3.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fishtape_3.nix
 +++ /dev/null
 @@ -1,28 +0,0 @@
 -{
@@ -2590,10 +2269,10 @@ index cdad2a233e20..000000000000
 -    maintainers = with lib.maintainers; [ euxane ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/foreign-env/default.nix b/pkgs/shells/fish/plugins/foreign-env/default.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix b/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
 deleted file mode 100644
 index e19dd23c8d99..000000000000
---- a/pkgs/shells/fish/plugins/foreign-env/default.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/foreign-env/default.nix
 +++ /dev/null
 @@ -1,33 +0,0 @@
 -{
@@ -2629,10 +2308,10 @@ index e19dd23c8d99..000000000000
 -    platforms = with lib.platforms; unix;
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/forgit.nix b/pkgs/sets/fishPlugins/non-by-name/forgit.nix
 deleted file mode 100644
 index f57b410846d7..000000000000
---- a/pkgs/shells/fish/plugins/forgit.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/forgit.nix
 +++ /dev/null
 @@ -1,32 +0,0 @@
 -{
@@ -2667,10 +2346,10 @@ index f57b410846d7..000000000000
 -    maintainers = with lib.maintainers; [ happysalada ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix b/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
 deleted file mode 100644
 index e5b6c9d7355f..000000000000
---- a/pkgs/shells/fish/plugins/fzf-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fzf-fish.nix
 +++ /dev/null
 @@ -1,71 +0,0 @@
 -{
@@ -2744,10 +2423,10 @@ index e5b6c9d7355f..000000000000
 -    broken = stdenv.hostPlatform.isDarwin;
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/fzf.nix b/pkgs/shells/fish/plugins/fzf.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/fzf.nix b/pkgs/sets/fishPlugins/non-by-name/fzf.nix
 deleted file mode 100644
 index 42f8d186531c..000000000000
---- a/pkgs/shells/fish/plugins/fzf.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/fzf.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -2773,10 +2452,10 @@ index 42f8d186531c..000000000000
 -    maintainers = with lib.maintainers; [ Scrumplex ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/git-abbr.nix b/pkgs/shells/fish/plugins/git-abbr.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix b/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
 deleted file mode 100644
 index c9a0d588c0e4..000000000000
---- a/pkgs/shells/fish/plugins/git-abbr.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/git-abbr.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -2802,10 +2481,10 @@ index c9a0d588c0e4..000000000000
 -    maintainers = with lib.maintainers; [ hmajid2301 ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix b/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix b/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
 deleted file mode 100644
 index 83af2eabbd50..000000000000
---- a/pkgs/shells/fish/plugins/github-copilot-cli-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/github-copilot-cli-fish.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -2831,10 +2510,10 @@ index 83af2eabbd50..000000000000
 -    maintainers = [ lib.maintainers.malo ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/grc.nix b/pkgs/shells/fish/plugins/grc.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/grc.nix b/pkgs/sets/fishPlugins/non-by-name/grc.nix
 deleted file mode 100644
 index fc88e4c41707..000000000000
---- a/pkgs/shells/fish/plugins/grc.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/grc.nix
 +++ /dev/null
 @@ -1,29 +0,0 @@
 -{
@@ -2866,10 +2545,10 @@ index fc88e4c41707..000000000000
 -    platforms = with lib.platforms; unix;
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/gruvbox.nix b/pkgs/shells/fish/plugins/gruvbox.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix b/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
 deleted file mode 100644
 index c4822659f699..000000000000
---- a/pkgs/shells/fish/plugins/gruvbox.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/gruvbox.nix
 +++ /dev/null
 @@ -1,21 +0,0 @@
 -{
@@ -2893,10 +2572,10 @@ index c4822659f699..000000000000
 -    maintainers = with lib.maintainers; [ msladecek ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/humantime-fish.nix b/pkgs/shells/fish/plugins/humantime-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix b/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
 deleted file mode 100644
 index c9a173e571af..000000000000
---- a/pkgs/shells/fish/plugins/humantime-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/humantime-fish.nix
 +++ /dev/null
 @@ -1,29 +0,0 @@
 -{
@@ -2928,10 +2607,10 @@ index c9a173e571af..000000000000
 -    maintainers = with lib.maintainers; [ Scrumplex ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/hydro.nix b/pkgs/shells/fish/plugins/hydro.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/hydro.nix b/pkgs/sets/fishPlugins/non-by-name/hydro.nix
 deleted file mode 100644
 index 11a956e4e001..000000000000
---- a/pkgs/shells/fish/plugins/hydro.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/hydro.nix
 +++ /dev/null
 @@ -1,27 +0,0 @@
 -{
@@ -2961,10 +2640,10 @@ index 11a956e4e001..000000000000
 -    maintainers = with lib.maintainers; [ higherorderlogic ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/macos.nix b/pkgs/shells/fish/plugins/macos.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/macos.nix b/pkgs/sets/fishPlugins/non-by-name/macos.nix
 deleted file mode 100644
 index 6aae18baa20e..000000000000
---- a/pkgs/shells/fish/plugins/macos.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/macos.nix
 +++ /dev/null
 @@ -1,27 +0,0 @@
 -{
@@ -2994,10 +2673,10 @@ index 6aae18baa20e..000000000000
 -    maintainers = [ lib.maintainers.samasaur ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/nvm.nix b/pkgs/shells/fish/plugins/nvm.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/nvm.nix b/pkgs/sets/fishPlugins/non-by-name/nvm.nix
 deleted file mode 100644
 index f93482bd6a6a..000000000000
---- a/pkgs/shells/fish/plugins/nvm.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/nvm.nix
 +++ /dev/null
 @@ -1,24 +0,0 @@
 -{
@@ -3024,10 +2703,10 @@ index f93482bd6a6a..000000000000
 -    maintainers = with lib.maintainers; [ pta2002 ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/pisces.nix b/pkgs/shells/fish/plugins/pisces.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/pisces.nix b/pkgs/sets/fishPlugins/non-by-name/pisces.nix
 deleted file mode 100644
 index f94e7922daf2..000000000000
---- a/pkgs/shells/fish/plugins/pisces.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/pisces.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3053,10 +2732,10 @@ index f94e7922daf2..000000000000
 -    maintainers = with lib.maintainers; [ vanilla ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/plugin-git.nix b/pkgs/shells/fish/plugins/plugin-git.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix b/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
 deleted file mode 100644
 index ad64be7edb63..000000000000
---- a/pkgs/shells/fish/plugins/plugin-git.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/plugin-git.nix
 +++ /dev/null
 @@ -1,27 +0,0 @@
 -{
@@ -3086,10 +2765,10 @@ index ad64be7edb63..000000000000
 -    ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/plugin-sudope.nix b/pkgs/shells/fish/plugins/plugin-sudope.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix b/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
 deleted file mode 100644
 index 58907dc9c2af..000000000000
---- a/pkgs/shells/fish/plugins/plugin-sudope.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/plugin-sudope.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -3118,10 +2797,10 @@ index 58907dc9c2af..000000000000
 -    maintainers = with lib.maintainers; [ anomalocaris ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/puffer.nix b/pkgs/shells/fish/plugins/puffer.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/puffer.nix b/pkgs/sets/fishPlugins/non-by-name/puffer.nix
 deleted file mode 100644
 index a019f8086be2..000000000000
---- a/pkgs/shells/fish/plugins/puffer.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/puffer.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3147,10 +2826,10 @@ index a019f8086be2..000000000000
 -    maintainers = with lib.maintainers; [ quantenzitrone ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/pure.nix b/pkgs/sets/fishPlugins/non-by-name/pure.nix
 deleted file mode 100644
 index 71e1d46c0740..000000000000
---- a/pkgs/shells/fish/plugins/pure.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/pure.nix
 +++ /dev/null
 @@ -1,37 +0,0 @@
 -{
@@ -3190,10 +2869,10 @@ index 71e1d46c0740..000000000000
 -    maintainers = with lib.maintainers; [ euxane ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/sdkman-for-fish.nix b/pkgs/shells/fish/plugins/sdkman-for-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix b/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
 deleted file mode 100644
 index 9e93f7d996df..000000000000
---- a/pkgs/shells/fish/plugins/sdkman-for-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/sdkman-for-fish.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3219,10 +2898,10 @@ index 9e93f7d996df..000000000000
 -    maintainers = with lib.maintainers; [ giorgiga ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/spark.nix b/pkgs/shells/fish/plugins/spark.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/spark.nix b/pkgs/sets/fishPlugins/non-by-name/spark.nix
 deleted file mode 100644
 index 818536596f3f..000000000000
---- a/pkgs/shells/fish/plugins/spark.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/spark.nix
 +++ /dev/null
 @@ -1,26 +0,0 @@
 -{
@@ -3251,10 +2930,10 @@ index 818536596f3f..000000000000
 -  };
 -in
 -self
-diff --git a/pkgs/shells/fish/plugins/sponge.nix b/pkgs/shells/fish/plugins/sponge.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/sponge.nix b/pkgs/sets/fishPlugins/non-by-name/sponge.nix
 deleted file mode 100644
 index aacfeb7144f3..000000000000
---- a/pkgs/shells/fish/plugins/sponge.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/sponge.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3280,10 +2959,10 @@ index aacfeb7144f3..000000000000
 -    maintainers = with lib.maintainers; [ quantenzitrone ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/tide.nix b/pkgs/shells/fish/plugins/tide.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/tide.nix b/pkgs/sets/fishPlugins/non-by-name/tide.nix
 deleted file mode 100644
 index d1c4da650eed..000000000000
---- a/pkgs/shells/fish/plugins/tide.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/tide.nix
 +++ /dev/null
 @@ -1,30 +0,0 @@
 -{
@@ -3316,10 +2995,10 @@ index d1c4da650eed..000000000000
 -    maintainers = [ lib.maintainers.jocelynthode ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/transient-fish.nix b/pkgs/shells/fish/plugins/transient-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix b/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
 deleted file mode 100644
 index e075197c2a7f..000000000000
---- a/pkgs/shells/fish/plugins/transient-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/transient-fish.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3345,10 +3024,10 @@ index e075197c2a7f..000000000000
 -    maintainers = with lib.maintainers; [ iynaix ];
 -  };
 -}
-diff --git a/pkgs/shells/fish/plugins/wakatime-fish.nix b/pkgs/shells/fish/plugins/wakatime-fish.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix b/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
 deleted file mode 100644
 index 8456e8c69c45..000000000000
---- a/pkgs/shells/fish/plugins/wakatime-fish.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/wakatime-fish.nix
 +++ /dev/null
 @@ -1,30 +0,0 @@
 -{
@@ -3381,10 +3060,10 @@ index 8456e8c69c45..000000000000
 -    maintainers = with lib.maintainers; [ ocfox ];
 -  };
 -})
-diff --git a/pkgs/shells/fish/plugins/z.nix b/pkgs/shells/fish/plugins/z.nix
+diff --git a/pkgs/sets/fishPlugins/non-by-name/z.nix b/pkgs/sets/fishPlugins/non-by-name/z.nix
 deleted file mode 100644
 index 328f8120d31a..000000000000
---- a/pkgs/shells/fish/plugins/z.nix
+--- a/pkgs/sets/fishPlugins/non-by-name/z.nix
 +++ /dev/null
 @@ -1,23 +0,0 @@
 -{
@@ -3410,16 +3089,3 @@ index 328f8120d31a..000000000000
 -    maintainers = with lib.maintainers; [ Scrumplex ];
 -  };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7aff3bab81ca..747a05d83c61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2725,8 +2725,6 @@ with pkgs;
- 
-   wrapFish = callPackage ../shells/fish/wrapper.nix { };
- 
--  fishPlugins = recurseIntoAttrs (callPackage ../shells/fish/plugins { });
--
-   powerline = with python3Packages; toPythonApplication powerline;
- 
-   ### DEVELOPMENT / COMPILERS
