@@ -1,44 +1,46 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-topology-conf: use pname instead of name
-Date: Thu, 22 Jan 2026 08:34:04 +0000
-Message-ID: <482606.patch.91e10322e0a4@nixpkgs.nixlore.dev>
-In-Reply-To: <482606@nixpkgs.nixlore.dev>
-References: <482606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcsa: use pname instead of name
+Date: Thu, 22 Jan 2026 08:34:49 +0000
+Message-ID: <482607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482606/commits/91e10322e0a405c163213837ce7db69868b7b752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482607
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-topology-conf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/al/alsa-topology-conf/package.nix b/pkgs/by-name/al/alsa-topology-conf/package.nix
-index f74378c61ebf..e0ab9ef654f4 100644
---- a/pkgs/by-name/al/alsa-topology-conf/package.nix
-+++ b/pkgs/by-name/al/alsa-topology-conf/package.nix
-@@ -4,12 +4,12 @@
-   fetchurl,
- }:
- 
--stdenv.mkDerivation rec {
--  name = "alsa-topology-conf-${version}";
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "alsa-topology-conf";
-   version = "1.2.5.1";
- 
-   src = fetchurl {
--    url = "mirror://alsa/lib/${name}.tar.bz2";
-+    url = "mirror://alsa/lib/alsa-topology-conf-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-98W64VRavNc4JLyX9OcsNA4Rq+oYi6DxwG9eCtd2sXk=";
-   };
- 
-@@ -37,4 +37,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.roastiek ];
-     platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-   };
--}
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482607
+base-commit: 48e839c8ad9e81e520c51964fc2d9595ddc5a7ee
