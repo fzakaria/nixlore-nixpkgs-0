@@ -1,68 +1,28 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriatraces: 0.6.0 -> 0.7.0
-Date: Thu, 22 Jan 2026 08:54:26 +0000
-Message-ID: <482618.patch.1b90c6833c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <482618@nixpkgs.nixlore.dev>
-References: <482618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.14 -> 2.1.15
+Date: Thu, 22 Jan 2026 08:56:05 +0000
+Message-ID: <482590.c3783265897@nixpkgs.nixlore.dev>
+In-Reply-To: <482590@nixpkgs.nixlore.dev>
+References: <482590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482618/commits/1b90c6833c1ef7d1dd0abf4f8d0e50a656e1e837
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482590#issuecomment-3783265897
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #482237
-ChangeLog: https://github.com/VictoriaMetrics/VictoriaTraces/releases/tag/v0.7.0
----
- nixos/tests/victoriatraces/otlp-ingestion.nix | 7 +++++--
- pkgs/by-name/vi/victoriatraces/package.nix    | 4 ++--
- 2 files changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/tests/victoriatraces/otlp-ingestion.nix b/nixos/tests/victoriatraces/otlp-ingestion.nix
-index fb2818d7010e..d3807c6bde66 100644
---- a/nixos/tests/victoriatraces/otlp-ingestion.nix
-+++ b/nixos/tests/victoriatraces/otlp-ingestion.nix
-@@ -60,6 +60,9 @@ in
-       services.victoriatraces = {
-         enable = true;
-         retentionPeriod = "1d";
-+        extraOptions = [
-+          "-search.latencyOffset=0s"
-+        ];
-       };
- 
-       environment.systemPackages = with pkgs; [
-@@ -82,10 +85,10 @@ in
-     """, timeout=10)
- 
-     # Query for traces from our test service
--    machine.succeed("""
-+    machine.wait_until_succeeds("""
-       curl -s 'http://localhost:10428/select/jaeger/api/traces?service=test-service' | \
-       jq -e '.data[0].spans[0].operationName' | grep -q 'test-span'
--    """)
-+    """, timeout=10)
- 
-     # Verify the trace has the expected attributes
-     machine.succeed("""
-diff --git a/pkgs/by-name/vi/victoriatraces/package.nix b/pkgs/by-name/vi/victoriatraces/package.nix
-index 4c7657e43286..051dde820502 100644
---- a/pkgs/by-name/vi/victoriatraces/package.nix
-+++ b/pkgs/by-name/vi/victoriatraces/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaTraces";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaTraces";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gXdOPRC3oxMAimMc4v0CjTb224qiocFY9/1PFH4hbRw=";
-+    hash = "sha256-MWPw2SJlqjQCyBYT++A0KcwccdpTP7Ome4RfA7lcjAM=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482590`
+Commit: `6f4d6c3acaf0d884d1eb6684715d89b6df508496`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
