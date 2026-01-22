@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reproducible builds: nondeterministic NT_GNU_BUILD_ID in qt/kde packages
-Date: Wed, 21 Jan 2026 00:36:39 +0000
-Message-ID: <436703.c3775589590@nixpkgs.nixlore.dev>
-In-Reply-To: <436703@nixpkgs.nixlore.dev>
-References: <436703@nixpkgs.nixlore.dev>
+Subject: Re: nixos/traefik: plugin support
+Date: Thu, 22 Jan 2026 14:00:09 +0000
+Message-ID: <436807.c3784578173@nixpkgs.nixlore.dev>
+In-Reply-To: <436807@nixpkgs.nixlore.dev>
+References: <436807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436703#issuecomment-3775589590
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/436807#issuecomment-3784578173
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in https://reproducibility.nixos.social/evaluations/5/e4bae1bd10c9, the difference between the qtbase-6 that is reproducible and the one that isn't is that the one that isn't has `-DINSTALL_TRANSLATIONSDIR=/nix/store/biag9071pf8wzxzipygrqn51x2s37fhh-qttranslations-6.10.1/translations`. Possibly nothing/coincidence but something I noticed.
+I'll be closing and deleting `wip-traefik-plugins` soon, as I'm no longer working on Traefik. Feel free to clone the branch and open a new PR to close this issue. (as plugins for Traefik are still a pretty nice addition, I think)
