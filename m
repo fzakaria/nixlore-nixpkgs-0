@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.signxml: 4.2.0 -> 4.2.2
-Date: Thu, 22 Jan 2026 06:54:53 +0000
-Message-ID: <482563.patch.baeb33967677@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.signxml: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 06:54:54 +0000
+Message-ID: <482563.patch.2bcec9d3793c@nixpkgs.nixlore.dev>
 In-Reply-To: <482563@nixpkgs.nixlore.dev>
 References: <482563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482563/commits/baeb339676770601d72b4780a0b595857e64d09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482563/commits/2bcec9d3793ce2b81898036019b51d5b15a7def7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/signxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/signxml/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/signxml/default.nix b/pkgs/development/python-modules/signxml/default.nix
-index ff2003f86fc1..6757ab7ed7f3 100644
+index 6757ab7ed7f3..fa4ae55d6465 100644
 --- a/pkgs/development/python-modules/signxml/default.nix
 +++ b/pkgs/development/python-modules/signxml/default.nix
-@@ -13,14 +13,14 @@
+@@ -11,7 +11,7 @@
+   hatch-vcs,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "signxml";
--  version = "4.2.0";
-+  version = "4.2.2";
+   version = "4.2.2";
    pyproject = true;
- 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "XML-Security";
      repo = "signxml";
-     tag = "v${version}";
--    hash = "sha256-oyDhJZVn08rIcR3ti9jsYxyBPgz6VaJSbBVYrTQkbVU=";
-+    hash = "sha256-IZa62HIsCsNiIlHhLgy0GRIq+E3HBnYSdy/LtDvPa/E=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-IZa62HIsCsNiIlHhLgy0GRIq+E3HBnYSdy/LtDvPa/E=";
    };
  
-   build-system = [
+@@ -44,8 +44,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python XML Signature and XAdES library";
+     homepage = "https://github.com/XML-Security/signxml";
+-    changelog = "https://github.com/XML-Security/signxml/blob/${src.tag}/Changes.rst";
++    changelog = "https://github.com/XML-Security/signxml/blob/${finalAttrs.src.tag}/Changes.rst";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
