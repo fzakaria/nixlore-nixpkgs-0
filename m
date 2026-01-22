@@ -1,30 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kmod: split man output
-Date: Thu, 22 Jan 2026 12:11:44 +0000
-Message-ID: <482659.patch.e56dcea6abc8@nixpkgs.nixlore.dev>
-In-Reply-To: <482659@nixpkgs.nixlore.dev>
-References: <482659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iputils: split man output
+Date: Thu, 22 Jan 2026 12:11:52 +0000
+Message-ID: <482658.r3692146338@nixpkgs.nixlore.dev>
+In-Reply-To: <482658@nixpkgs.nixlore.dev>
+References: <482658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482659/commits/e56dcea6abc8733167013cf1411c030630360e09
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482658#pullrequestreview-3692146338
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kmod/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-index f539ceca14e3..db54fef50e34 100644
---- a/pkgs/os-specific/linux/kmod/default.nix
-+++ b/pkgs/os-specific/linux/kmod/default.nix
-@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [
-     "out"
-+    "man"
-     "dev"
-     "lib"
-   ]
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
