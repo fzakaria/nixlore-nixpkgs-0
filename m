@@ -1,41 +1,28 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] net-tools: split man output
-Date: Thu, 22 Jan 2026 12:31:15 +0000
-Message-ID: <482663.patch.93f712baa4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <482663@nixpkgs.nixlore.dev>
-References: <482663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-25.11] libheif: backport fix for CVE-2025-68431, finalAttrs
+Date: Thu, 22 Jan 2026 12:33:14 +0000
+Message-ID: <482626.c3784154212@nixpkgs.nixlore.dev>
+In-Reply-To: <482626@nixpkgs.nixlore.dev>
+References: <482626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482663/commits/93f712baa4feaf75179776908a7265be875699c8
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482626#issuecomment-3784154212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/net-tools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+@kuflierl wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
-index a3efee9ad0bc..cad8c516b766 100644
---- a/pkgs/os-specific/linux/net-tools/default.nix
-+++ b/pkgs/os-specific/linux/net-tools/default.nix
-@@ -30,6 +30,7 @@ stdenv.mkDerivation rec {
-     "CC=${stdenv.cc.targetPrefix}cc"
-     "AR=${stdenv.cc.targetPrefix}ar"
-     "BASEDIR=$(out)"
-+    # multiple-outputs.sh will move these manpages to $man automatically
-     "mandir=/share/man"
-     "HAVE_ARP_TOOLS=1"
-     "HAVE_PLIP_TOOLS=1"
-@@ -38,6 +39,10 @@ stdenv.mkDerivation rec {
-     "HAVE_HOSTNAME_SYMLINKS=1"
-     "HAVE_MII=1"
-   ];
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   meta = {
-     homepage = "http://net-tools.sourceforge.net/";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kuflierl is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-25.11) for merge (#306934)
