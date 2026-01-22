@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "overby-me" <overby-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gui-for-clash: 1.18.0 -> 1.19.0
-Date: Thu, 22 Jan 2026 16:32:41 +0000
-Message-ID: <482742.patch.c1d8504d91bd@nixpkgs.nixlore.dev>
-In-Reply-To: <482742@nixpkgs.nixlore.dev>
-References: <482742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: re-export missing builtins in lib
+Date: Thu, 22 Jan 2026 16:33:15 +0000
+Message-ID: <482743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482742/commits/c1d8504d91bd58a2e733bca773ed0693fdb57d7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482743
+X-GitHub-Login: overby-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gui-for-clash/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Closes #369215
 
-diff --git a/pkgs/by-name/gu/gui-for-clash/package.nix b/pkgs/by-name/gu/gui-for-clash/package.nix
-index dcad0681a444..a77ff5497dac 100644
---- a/pkgs/by-name/gu/gui-for-clash/package.nix
-+++ b/pkgs/by-name/gu/gui-for-clash/package.nix
-@@ -18,13 +18,13 @@
- 
- let
-   pname = "gui-for-clash";
--  version = "1.18.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "GUI-for-Cores";
-     repo = "GUI.for.Clash";
-     tag = "v${version}";
--    hash = "sha256-M5M3o7RIXszMW2KGv2UDyR002dNOL3FFj0zM4w4D+U0=";
-+    hash = "sha256-eLpSpF0Lq4bQoK2K7ttGaIwrkY+WKUSuM5oG9ACMOPU=";
-   };
- 
-   metaCommon = {
+I just rebased @asakura PR #398857 against master
+
+CC @infinisil @stepbrobd
+
+This PR just re-exports the missing builtins in lib.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482743
+base-commit: 40d6df821144c293f51da19151bad93066261559
