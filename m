@@ -1,36 +1,48 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.*: move low hanging fruit packages to by-name structure
-Date: Thu, 22 Jan 2026 04:26:42 +0000
-Message-ID: <482538.patch.2520721188fa@nixpkgs.nixlore.dev>
-In-Reply-To: <482538@nixpkgs.nixlore.dev>
-References: <482538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux: modernize, adopt
+Date: Thu, 22 Jan 2026 04:27:47 +0000
+Message-ID: <482522.c3782445795@nixpkgs.nixlore.dev>
+In-Reply-To: <482522@nixpkgs.nixlore.dev>
+References: <482522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482538/commits/2520721188faba47d4e487276db721ebe979c590
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482522#issuecomment-3782445795
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done with the following script:
-```fish
-sd -A '^  ([a-z0-9-_]* =)\n    (callPackage ./non-by-name/[a-z0-9-_]*)\n      \{ \};' '  $1 $2 { };' manual-packages.nix
+## `nixpkgs-review` result
 
-for line in (rg '^  [a-z0-9-]* = callPackage ./non-by-name/[a-z0-9-]* \{ \};$' manual-packages.nix)
-    set name (echo $line | cut -d= -f1 | string trim)
-    set shard (echo $name | string sub -e2)
-    set dir (echo $line | cut -d" " -f 6)
-    if not rg '\.\./' $dir && test (count (rg $dir'[ /]' manual-packages.nix)) -eq 1
-        mkdir -p by-name/$shard
-        mv $dir by-name/$shard/$name
-        mv by-name/$shard/$name/{default,package}.nix
-        sd -F $line "" manual-packages.nix
-    end
-end
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-nixfmt manual-packages.nix
-```
+Command: `nixpkgs-review pr 482522`
+Commit: `fea20d1accfb70c6cfd8465b288208184ad433bb`
+
 ---
-[nixlore: this commit changes 20408 files, too many to show as a patch.]
+### `aarch64-darwin`
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/2520721188faba47d4e487276db721ebe979c590.patch
+  :white_check_mark: 22 packages built:
+
+- arsenal
+- arsenal.dist
+- byobu
+- germinal
+- hostmux
+- overmind
+- python313Packages.libtmux
+- python313Packages.libtmux.dist
+- python313Packages.presenterm-export
+- python313Packages.presenterm-export.dist
+- python314Packages.libtmux
+- python314Packages.libtmux.dist
+- python314Packages.presenterm-export
+- python314Packages.presenterm-export.dist
+- tmux
+- tmux-cssh
+- tmux.man
+- tmuxPlugins.lazy-restore
+- tmuxPlugins.pass
+- tmuxp
+- tmuxp.dist
+- wemux
