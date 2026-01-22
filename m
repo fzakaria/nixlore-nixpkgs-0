@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pylance: 1.0.2 -> 1.0.3
-Date: Thu, 22 Jan 2026 23:56:39 +0000
-Message-ID: <482481.rc2719084484@nixpkgs.nixlore.dev>
-In-Reply-To: <482481.patch.8d649cc301a2@nixpkgs.nixlore.dev>
-References: <482481@nixpkgs.nixlore.dev> <482481.patch.8d649cc301a2@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 23:57:24 +0000
+Message-ID: <482481.rc2719086441@nixpkgs.nixlore.dev>
+In-Reply-To: <482481.rc2719084484@nixpkgs.nixlore.dev>
+References: <482481@nixpkgs.nixlore.dev> <482481.rc2719084484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482481#discussion_r2719084484
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482481#discussion_r2719086441
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # OpenMP support not found
 > +    # TODO: figure out why this only happens on python 3.13 and not 3.14
 
-so it's failing on 3.13 and works of 3.14 ? not the other way around ?
+Exactly. Surprising I know.
