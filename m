@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
-Date: Thu, 22 Jan 2026 09:26:02 +0000
-Message-ID: <478767.c3783391571@nixpkgs.nixlore.dev>
-In-Reply-To: <478767@nixpkgs.nixlore.dev>
-References: <478767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net-snmp: 5.9.4 -> 5.9.5.2
+Date: Thu, 22 Jan 2026 15:39:36 +0000
+Message-ID: <478678.r3693119026@nixpkgs.nixlore.dev>
+In-Reply-To: <478678@nixpkgs.nixlore.dev>
+References: <478678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767#issuecomment-3783391571
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478678#pullrequestreview-3693119026
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pgujjula/primecount-haskell/issues/5 fix is being worked on.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
