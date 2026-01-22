@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "watwea-nominal" <watwea-nominal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.securityreporter: 1.3.0 -> 1.4.0
-Date: Thu, 22 Jan 2026 20:37:58 +0000
-Message-ID: <482616.r3694502470@nixpkgs.nixlore.dev>
-In-Reply-To: <482616@nixpkgs.nixlore.dev>
-References: <482616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add watwea
+Date: Thu, 22 Jan 2026 20:39:43 +0000
+Message-ID: <482797.c3786593052@nixpkgs.nixlore.dev>
+In-Reply-To: <482797@nixpkgs.nixlore.dev>
+References: <482797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482616#pullrequestreview-3694502470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482797#issuecomment-3786593052
+X-GitHub-Login: watwea-nominal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 482797`
+Commit: `af647588f40c3b65245837234e7260b77b68c4f5`
