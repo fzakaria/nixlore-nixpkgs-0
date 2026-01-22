@@ -1,45 +1,44 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] ocamlPackages.pecu: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:21 +0000
-Message-ID: <482768.patch.2936fde4b408@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] ocamlPackages.pgocaml: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:22 +0000
+Message-ID: <482768.patch.0c9a9d280bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/2936fde4b40867805e47ba935d2d17dab85e97b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/0c9a9d280bdfd6824ca303c735d5e2339bbca96d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/pecu/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/pgocaml/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/pecu/default.nix b/pkgs/development/ocaml-modules/pecu/default.nix
-index a01ee07beca6..fdeff2e07cab 100644
---- a/pkgs/development/ocaml-modules/pecu/default.nix
-+++ b/pkgs/development/ocaml-modules/pecu/default.nix
-@@ -9,14 +9,14 @@
-   astring,
+diff --git a/pkgs/development/ocaml-modules/pgocaml/default.nix b/pkgs/development/ocaml-modules/pgocaml/default.nix
+index bd9f7a09a8d8..ea8a52ae2348 100644
+--- a/pkgs/development/ocaml-modules/pgocaml/default.nix
++++ b/pkgs/development/ocaml-modules/pgocaml/default.nix
+@@ -13,13 +13,13 @@
+   sexplib,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "pecu";
-   version = "0.7";
- 
-   minimalOCamlVersion = "4.03";
- 
-   src = fetchurl {
--    url = "https://github.com/mirage/pecu/releases/download/v${version}/pecu-${version}.tbz";
-+    url = "https://github.com/mirage/pecu/releases/download/v${finalAttrs.version}/pecu-${finalAttrs.version}.tbz";
-     hash = "sha256-rXR3tbFkKNM8MkQAZ2hJU9lO+qQ/qvYghXkYus6f13g=";
+   pname = "pgocaml";
+   version = "4.4.0";
+   src = fetchFromGitHub {
+     owner = "darioteixeira";
+     repo = "pgocaml";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-Mz3zVgXas1UivH/BVARx5kWClgr9v9YcGarwaD961tU=";
    };
  
-@@ -35,4 +35,4 @@ buildDunePackage rec {
-     homepage = "https://github.com/mirage/pecu";
-     maintainers = [ lib.maintainers.sternenseemann ];
+@@ -43,4 +43,4 @@ buildDunePackage rec {
+     license = lib.licenses.lgpl2Only;
+     maintainers = with lib.maintainers; [ vbgl ];
    };
 -}
 +})
