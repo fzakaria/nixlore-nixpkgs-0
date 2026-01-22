@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.breeze: split out lib and bin outputs
-Date: Thu, 22 Jan 2026 17:40:29 +0000
-Message-ID: <482454.c3785770134@nixpkgs.nixlore.dev>
-In-Reply-To: <482454@nixpkgs.nixlore.dev>
-References: <482454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 7.5.0 -> 7.6.0
+Date: Thu, 22 Jan 2026 17:45:07 +0000
+Message-ID: <482352.merged.1769103907@nixpkgs.nixlore.dev>
+In-Reply-To: <482352@nixpkgs.nixlore.dev>
+References: <482352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482454#issuecomment-3785770134
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482352
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The PR's base branch is set to `master`, and this PR causes 899 rebuilds.
-
-I thought 1000+ is considered mass rebuild, should I point it back to staging?
+Merged into master as 022903eb691a2712e61eb7a2000554edde0d3081.
