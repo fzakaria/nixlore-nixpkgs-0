@@ -1,27 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdfding: init
-Date: Thu, 22 Jan 2026 07:54:34 +0000
-Message-ID: <481927.rc2715725415@nixpkgs.nixlore.dev>
-In-Reply-To: <481927.rc2713009150@nixpkgs.nixlore.dev>
-References: <481927@nixpkgs.nixlore.dev> <481927.rc2713009150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.33.4 -> 1.33.5
+Date: Thu, 22 Jan 2026 07:57:04 +0000
+Message-ID: <481837.r3691090570@nixpkgs.nixlore.dev>
+In-Reply-To: <481837@nixpkgs.nixlore.dev>
+References: <481837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2715725415
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481837#pullrequestreview-3691090570
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pdfding.nix b/nixos/modules/services/web-apps/pdfding.nix
-> @@ -0,0 +1,459 @@
-> [...]
-> +        ${loadCreds}
-> +        ${optionalString (usePostgres && cfg.database.createLocally)
-> +          # bash
-> +          ''
-> +            until ${pkgs.postgresql}/bin/pg_isready -p ${toString cfg.database.port}; do
-> +              echo "Waiting for PostgreSQL..."
-> +              sleep 1
-> +            done
+Approved.
 
-added a 30s timeout
+Reviewed-by: massix <massix@users.noreply.github.com>
