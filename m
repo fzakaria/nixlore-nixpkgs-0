@@ -1,52 +1,42 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdmap: add missing wrapGAppsHook3
-Date: Thu, 22 Jan 2026 21:29:27 +0000
-Message-ID: <482811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdmap: add missing wrapGAppsHook3
+Date: Thu, 22 Jan 2026 21:29:28 +0000
+Message-ID: <482811.patch.46c993e9a9d8@nixpkgs.nixlore.dev>
+In-Reply-To: <482811@nixpkgs.nixlore.dev>
+References: <482811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482811/commits/46c993e9a9d835a4265f5f01f98a0d091db44781
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Fixes runtime crash when opening the file chooser:
 
   (gdmap:976370): GLib-GIO-ERROR **: 22:26:42.947: Settings schema 'org.gtk.Settings.FileChooser' is not installed
   Trace/breakpoint trap      (core dumped) ./result/bin/gdmap
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482811
-base-commit: 9f08c5f82162b48d651d336bdb638263132c21a1
+ pkgs/by-name/gd/gdmap/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gd/gdmap/package.nix b/pkgs/by-name/gd/gdmap/package.nix
+index 37e26d4f4ada..b021bbf3bd02 100644
+--- a/pkgs/by-name/gd/gdmap/package.nix
++++ b/pkgs/by-name/gd/gdmap/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   libxml2,
+   gettext,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -26,6 +27,7 @@ stdenv.mkDerivation {
+     meson
+     ninja
+     pkg-config
++    wrapGAppsHook3
+   ];
+   buildInputs = [
+     gtk3
