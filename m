@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddnet: 19.6 -> 19.7
-Date: Thu, 22 Jan 2026 21:14:14 +0000
-Message-ID: <482469.merged.1769116454@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 21:14:45 +0000
+Message-ID: <482469.c3786721216@nixpkgs.nixlore.dev>
 In-Reply-To: <482469@nixpkgs.nixlore.dev>
 References: <482469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#issuecomment-3786721216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69373ae7c29d486d2c233989ca4bf2128896cada.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-482469-to-release-25.11 origin/release-25.11
+cd .worktree/backport-482469-to-release-25.11
+git switch --create backport-482469-to-release-25.11
+git cherry-pick -x eabdcafa18c90df4d44cabb406ce5286fe4ff76d
+```
