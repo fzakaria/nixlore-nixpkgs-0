@@ -1,48 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_vauilwarden:_build_webvault_explicitly_on_hydra_to_?= =?utf-8?q?better_notice_when=E2=80=A6?=
-Date: Thu, 22 Jan 2026 23:43:21 +0000
-Message-ID: <482852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vauilwarden: build webvault explicitly on hydra to better notice when it fails
+Date: Thu, 22 Jan 2026 23:43:22 +0000
+Message-ID: <482852.patch.815af37160b7@nixpkgs.nixlore.dev>
+In-Reply-To: <482852@nixpkgs.nixlore.dev>
+References: <482852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482852/commits/815af37160b733c793cafda2842c21b3e7a0a009
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… it fails
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482852
-base-commit: 6b993e4172047e51d47b5de6a58287861e5bc489
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c49df86f211..6a16bedc4916 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13424,6 +13424,7 @@ with pkgs;
+   vaultwarden-sqlite = vaultwarden;
+   vaultwarden-mysql = vaultwarden.override { dbBackend = "mysql"; };
+   vaultwarden-postgresql = vaultwarden.override { dbBackend = "postgresql"; };
++  vaultwarden-webvault = vaultwarden.webvault;
+ 
+   vimUtils = callPackage ../applications/editors/vim/plugins/utils/vim-utils.nix { };
+ 
