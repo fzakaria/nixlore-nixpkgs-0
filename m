@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "VAWVAW" <VAWVAW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter341: init at 3.41.0-0.1.pre
-Date: Thu, 22 Jan 2026 22:18:58 +0000
-Message-ID: <480864.c3787030895@nixpkgs.nixlore.dev>
-In-Reply-To: <480864@nixpkgs.nixlore.dev>
-References: <480864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 147.0-1 -> 147.0.1-3
+Date: Thu, 22 Jan 2026 22:33:32 +0000
+Message-ID: <480923.c3787076941@nixpkgs.nixlore.dev>
+In-Reply-To: <480923@nixpkgs.nixlore.dev>
+References: <480923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480864#issuecomment-3787030895
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480923#issuecomment-3787076941
+X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really need a pre-release?
-
-This is only for preparing for the release version, see flutter332/335/338. If this does not become a release version, it can be deleted.
+This PR builds and works for me on x86_64-linux.
