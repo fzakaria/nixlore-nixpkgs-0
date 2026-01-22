@@ -1,48 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aztfexport: init at 0.18.0
-Date: Thu, 22 Jan 2026 11:57:08 +0000
-Message-ID: <477376.c3784006901@nixpkgs.nixlore.dev>
-In-Reply-To: <477376@nixpkgs.nixlore.dev>
-References: <477376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: enable on darwin
+Date: Thu, 22 Jan 2026 14:03:53 +0000
+Message-ID: <477359.r3692621613@nixpkgs.nixlore.dev>
+In-Reply-To: <477359@nixpkgs.nixlore.dev>
+References: <477359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477376#issuecomment-3784006901
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477359#pullrequestreview-3692621613
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Please do engage with upstream to find out how this can be moved forward. It will be difficult to keep this working in Nixpkgs long term.
 
-Command: `nixpkgs-review pr 477376`
-Commit: `0246b9359e15d904eba2c4ae5bb5a2f519ab78b4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aztfexport
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aztfexport
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aztfexport
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- aztfexport
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
