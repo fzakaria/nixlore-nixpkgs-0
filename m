@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdfding: init
-Date: Thu, 22 Jan 2026 10:17:41 +0000
-Message-ID: <481927.rc2716234629@nixpkgs.nixlore.dev>
-In-Reply-To: <481927.rc2713007951@nixpkgs.nixlore.dev>
-References: <481927@nixpkgs.nixlore.dev> <481927.rc2713007951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdk: 5.0-20251014 -> 5.0-20260119
+Date: Thu, 22 Jan 2026 10:18:20 +0000
+Message-ID: <481953.merged.1769077100@nixpkgs.nixlore.dev>
+In-Reply-To: <481953@nixpkgs.nixlore.dev>
+References: <481953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2716234629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481953
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pdfding.nix b/nixos/modules/services/web-apps/pdfding.nix
-> @@ -0,0 +1,459 @@
-> [...]
-> +    users.groups.${cfg.group} = { };
-> +
-> +    services.pdfding.envFiles = [ envFile ];
-> +
-> +    systemd.services.pdfding = {
-> +      description = "PdfDing Web Service";
-> +      after = [ "network.target" ];
-> +      bindsTo = lib.optionals (usePostgres && cfg.database.createLocally) [ "postgresql.target" ];
-
-From the others I think we want to set bindsTo on units that do the database initiation, not one that runs the service. I think we want to split those two things here.
+Merged into master as 726630a808a72b79784cd632e59b81cbbd824210.
