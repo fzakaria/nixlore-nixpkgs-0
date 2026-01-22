@@ -1,51 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] ocamlPackages.pprint: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:30 +0000
-Message-ID: <482768.patch.6d3a9bc092e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] ocamlPackages.ppx_bap: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:31 +0000
+Message-ID: <482768.patch.0ef77a609757@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/6d3a9bc092e3eb6e7aa15e981f27ab25727dda64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/0ef77a609757f827a26bf5be20fc3574bf6afa2d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/pprint/default.nix | 10 +++++-----
+ pkgs/development/ocaml-modules/ppx_bap/default.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/pprint/default.nix b/pkgs/development/ocaml-modules/pprint/default.nix
-index 0284d133d73d..369f075f8893 100644
---- a/pkgs/development/ocaml-modules/pprint/default.nix
-+++ b/pkgs/development/ocaml-modules/pprint/default.nix
-@@ -4,7 +4,7 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/ppx_bap/default.nix b/pkgs/development/ocaml-modules/ppx_bap/default.nix
+index 7d2b0af24d19..e8d4f8159e85 100644
+--- a/pkgs/development/ocaml-modules/ppx_bap/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_bap/default.nix
+@@ -16,7 +16,7 @@
+   ppx_sexp_value ? null,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "pprint";
-   version = "20230830";
+   pname = "ppx_bap";
+   version = "0.14";
  
-@@ -12,15 +12,15 @@ buildDunePackage rec {
+@@ -24,8 +24,8 @@ buildDunePackage rec {
  
    src = fetchFromGitHub {
-     owner = "fpottier";
+     owner = "BinaryAnalysisPlatform";
 -    repo = pname;
--    rev = version;
-+    repo = "pprint";
-+    rev = finalAttrs.version;
-     sha256 = "sha256-avf71vAgCL1MU8O7Q3FNN3wEdCDtbNZP0ipETnn8AqA=";
+-    rev = "v${version}";
++    repo = "ppx_bap";
++    rev = "v${finalAttrs.version}";
+     sha256 = "1c6rcdp8bicdiwqc2mb59cl9l2vxlp3y8hmnr9x924fq7acly248";
    };
  
+@@ -54,9 +54,9 @@ buildDunePackage rec {
+ 
    meta = {
+     description = "Set of ppx rewriters for BAP";
 -    inherit (src.meta) homepage;
 +    inherit (finalAttrs.src.meta) homepage;
-     description = "OCaml library for pretty-printing textual documents";
-     license = lib.licenses.lgpl2Only;
+     license = lib.licenses.mit;
      maintainers = [ lib.maintainers.vbgl ];
+     mainProgram = "ppx-bap";
    };
 -}
 +})
