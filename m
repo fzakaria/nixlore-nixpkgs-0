@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-index-workflows: 2.11.7 -> 2.12.2
-Date: Thu, 22 Jan 2026 21:02:52 +0000
-Message-ID: <480982.merged.1769115772@nixpkgs.nixlore.dev>
-In-Reply-To: <480982@nixpkgs.nixlore.dev>
-References: <480982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stirling-pdf: 1.5.0 -> 2.4.5; stirling-pdf-desktop: init at 2.4.5
+Date: Thu, 22 Jan 2026 21:23:24 +0000
+Message-ID: <480680.c3786755871@nixpkgs.nixlore.dev>
+In-Reply-To: <480680@nixpkgs.nixlore.dev>
+References: <480680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480680#issuecomment-3786755871
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82fa2a4c305fb3435ab7f2abe5def5cce87b97f7.
+@TomaSajt, the timestamp patch file should also be adjusted to the new line number (being 128).
