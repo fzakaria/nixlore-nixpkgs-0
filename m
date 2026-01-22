@@ -1,55 +1,35 @@
-From: "GNUqb114514" <GNUqb114514@users.noreply.github.com>
+From: "qb114514" <GNUqb114514@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ufo-extractor: init at 0.8.1
-Date: Thu, 22 Jan 2026 14:13:03 +0000
-Message-ID: <482691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add qb114514
+Date: Thu, 22 Jan 2026 14:13:04 +0000
+Message-ID: <482691.patch.0c0f99f2ea6b@nixpkgs.nixlore.dev>
+In-Reply-To: <482691@nixpkgs.nixlore.dev>
+References: <482691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482691/commits/0c0f99f2ea6b19b8bb22d765b56560ba389b37c1
 X-GitHub-Login: GNUqb114514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tools for extracting data from font binaries into UFO objects.
-
-This is a python package that is a dependent of a package uploaded in #483275.
-
-Homepage: https://github.com/robotools/extractor
-PyPI page: https://pypi.org/project/ufo-extractor/
-
-I also added myself into the maintainer list.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482691
-base-commit: 100ae6247f6ea0827c324a1b9ccf161cf2abd84d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ef50ebc387ae..01729da6ca85 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21523,6 +21523,12 @@
+     githubId = 12017109;
+     name = "Rabindra Dhakal";
+   };
++  qb114514 = {
++    name = "qb114514";
++    email = "GNUqb114514@outlook.com";
++    github = "GNUqb114514";
++    githubId = 110373832;
++  };
+   qbisi = {
+     name = "qbisicwate";
+     email = "qbisicwate@gmail.com";
