@@ -1,18 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gimp: missing some icons when using with kde plasma
-Date: Thu, 22 Jan 2026 07:51:56 +0000
-Message-ID: <481425.c3783024102@nixpkgs.nixlore.dev>
-In-Reply-To: <481425@nixpkgs.nixlore.dev>
-References: <481425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onlyoffice: allow using custom fonts
+Date: Thu, 22 Jan 2026 08:22:21 +0000
+Message-ID: <481367.merged.1769070141@nixpkgs.nixlore.dev>
+In-Reply-To: <481367@nixpkgs.nixlore.dev>
+References: <481367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481425#issuecomment-3783024102
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481367
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works in gnome when i grab it from `nix-shell -p gimp`
-EDIT: this is on 25.11 stable
-
-https://github.com/user-attachments/assets/9425f242-3b16-42c3-89a8-ac9ecec5cb06
+Merged into master as 37104d4a94ff2987ecf4cb962895414726244d47.
