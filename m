@@ -1,46 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arcan-wrapped: set pname and version instead of name
-Date: Thu, 22 Jan 2026 07:21:14 +0000
-Message-ID: <482567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arcan-wrapped: set pname and version instead of name
+Date: Thu, 22 Jan 2026 07:21:15 +0000
+Message-ID: <482567.patch.0ae1734d273c@nixpkgs.nixlore.dev>
+In-Reply-To: <482567@nixpkgs.nixlore.dev>
+References: <482567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482567/commits/0ae1734d273c4ed1fbda396c81427db0f0a64d85
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482567
-base-commit: 5ec3546a11077fb67f9649eac28dbd2ef8e99f2e
+ pkgs/by-name/ar/arcan/wrapper.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ar/arcan/wrapper.nix b/pkgs/by-name/ar/arcan/wrapper.nix
+index 1d68f8926e8d..822bdd271172 100644
+--- a/pkgs/by-name/ar/arcan/wrapper.nix
++++ b/pkgs/by-name/ar/arcan/wrapper.nix
+@@ -7,7 +7,8 @@
+ }:
+ 
+ symlinkJoin {
+-  inherit name;
++  pname = name;
++  inherit (arcan) version;
+ 
+   paths = appls ++ [ arcan ];
+ 
