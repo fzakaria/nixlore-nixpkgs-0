@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zopfli: 0.2.3 -> 0.4.0, modernize
-Date: Thu, 22 Jan 2026 15:56:47 +0000
-Message-ID: <481952.r3693220222@nixpkgs.nixlore.dev>
-In-Reply-To: <481952@nixpkgs.nixlore.dev>
-References: <481952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.19.0 -> 1.20.0
+Date: Thu, 22 Jan 2026 15:57:56 +0000
+Message-ID: <481970.c3785192673@nixpkgs.nixlore.dev>
+In-Reply-To: <481970@nixpkgs.nixlore.dev>
+References: <481970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481952#pullrequestreview-3693220222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481970#issuecomment-3785192673
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It should be OK.  Knot DNS pulled this one in https://gitlab.nic.cz/knot/knot-dns/-/commit/d9f7ac6e378
