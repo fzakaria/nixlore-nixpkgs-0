@@ -1,43 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/82] ocamlPackages.libc: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:17 +0000
-Message-ID: <482737.patch.f3b04c667432@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/82] ocamlPackages.lilv: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:18 +0000
+Message-ID: <482737.patch.fbb1f576d32a@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/f3b04c66743257afe0839ac55783a2de56bab1c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/fbb1f576d32a9473478dea1332ed2b9e111ddf9f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/libc/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/lilv/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/libc/default.nix b/pkgs/development/ocaml-modules/libc/default.nix
-index cd2501325ab9..0d51c6101b1b 100644
---- a/pkgs/development/ocaml-modules/libc/default.nix
-+++ b/pkgs/development/ocaml-modules/libc/default.nix
-@@ -5,12 +5,12 @@
-   config,
+diff --git a/pkgs/development/ocaml-modules/lilv/default.nix b/pkgs/development/ocaml-modules/lilv/default.nix
+index dbb2d71c1aa3..8d17d5230bf0 100644
+--- a/pkgs/development/ocaml-modules/lilv/default.nix
++++ b/pkgs/development/ocaml-modules/lilv/default.nix
+@@ -8,14 +8,14 @@
+   lilv,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "libc";
-   version = "0.0.1";
+   pname = "lilv";
+   version = "0.1.0";
  
-   src = fetchurl {
--    url = "https://github.com/ocaml-sys/libc.ml/releases/download/${version}/libc-${version}.tbz";
-+    url = "https://github.com/ocaml-sys/libc.ml/releases/download/${finalAttrs.version}/libc-${finalAttrs.version}.tbz";
-     hash = "sha256-e5x5Yae7V6qOpq+aLZaV+6L9ldy9qDqd9Kc8nkAsENg=";
+   src = fetchFromGitHub {
+     owner = "savonet";
+     repo = "ocaml-lilv";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "080ja8c4sxprk5qnldpfzxriag57m9603vny3b4bnwh5xm1id08c";
    };
  
-@@ -23,4 +23,4 @@ buildDunePackage rec {
-     homepage = "https://github.com/ocaml-sys/libc.ml";
-     license = lib.licenses.mit;
+@@ -34,4 +34,4 @@ buildDunePackage rec {
+     license = lib.licenses.lgpl21Only;
+     maintainers = with lib.maintainers; [ dandellion ];
    };
 -}
 +})
