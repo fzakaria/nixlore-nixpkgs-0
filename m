@@ -1,59 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stract: fix build
-Date: Thu, 22 Jan 2026 14:10:51 +0000
-Message-ID: <482197.r3692650400@nixpkgs.nixlore.dev>
-In-Reply-To: <482197@nixpkgs.nixlore.dev>
-References: <482197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix static builds
+Date: Thu, 22 Jan 2026 14:13:16 +0000
+Message-ID: <482376.rc2717089688@nixpkgs.nixlore.dev>
+In-Reply-To: <482376.rc2716888123@nixpkgs.nixlore.dev>
+References: <482376@nixpkgs.nixlore.dev> <482376.rc2716888123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482197#pullrequestreview-3692650400
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376#discussion_r2717089688
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+> @@ -90,6 +90,15 @@ let
+> [...]
+>        ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit";
+>  
+> +    makeFlags = lib.optionals stdenv.hostPlatform.isStatic [
+> +      # Don't use the default Make target for static,
+> +      # since it builds shared libraries for bundled packages.
+> +      "binaries"
+> +      "libraries"
+> +      "doc"
 
-nixpkgs-review
-
-## `nixpkgs-review` result for [#482197](https://github.com/NixOS/nixpkgs/pull/482197)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482197`
-Commit: [`bfd63ae9bd0737ec8936ac77f31f2ff6f9a7f312`](https://github.com/NixOS/nixpkgs/commit/bfd63ae9bd0737ec8936ac77f31f2ff6f9a7f312) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfd63ae9bd0737ec8936ac77f31f2ff6f9a7f312..pull/482197/head))
-Merge: [`8223e023d2d675e95a74a459be44517201a1d126`](https://github.com/NixOS/nixpkgs/commit/8223e023d2d675e95a74a459be44517201a1d126)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21243428401
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stract
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stract
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- stract
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- stract
-
-Thanks. Looks good to me.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+You're right. Fixed.
