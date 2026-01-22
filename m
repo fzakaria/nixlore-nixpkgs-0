@@ -1,46 +1,31 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bigqemu: use pname instead of name
-Date: Thu, 22 Jan 2026 08:33:32 +0000
-Message-ID: <482605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bigqemu: use pname instead of name
+Date: Thu, 22 Jan 2026 08:33:33 +0000
+Message-ID: <482605.patch.8624cec10d12@nixpkgs.nixlore.dev>
+In-Reply-To: <482605@nixpkgs.nixlore.dev>
+References: <482605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482605/commits/8624cec10d12b6e582adcf56483c0c214b871611
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482605
-base-commit: 593c49afbcf048a04c8bc9e8ad851190409635d7
+ pkgs/by-name/bi/bigpemu/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bi/bigpemu/package.nix b/pkgs/by-name/bi/bigpemu/package.nix
+index 320783d687ae..6a617a03e8a3 100644
+--- a/pkgs/by-name/bi/bigpemu/package.nix
++++ b/pkgs/by-name/bi/bigpemu/package.nix
+@@ -27,7 +27,7 @@ let
+   };
+ in
+ buildFHSEnv {
+-  name = "bigpemu";
++  pname = "bigpemu";
+   version = bigpemu-unwrapped.version;
+   targetPkgs = pkgs: [
+     glui
