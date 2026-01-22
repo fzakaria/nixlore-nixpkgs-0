@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosuspend: 9.0.0 -> 9.0.1
-Date: Thu, 22 Jan 2026 22:12:42 +0000
-Message-ID: <482424.merged.1769119962@nixpkgs.nixlore.dev>
-In-Reply-To: <482424@nixpkgs.nixlore.dev>
-References: <482424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rchitect: 0.4.8 -> 0.4.9
+Date: Thu, 22 Jan 2026 22:12:48 +0000
+Message-ID: <482416.c3787008683@nixpkgs.nixlore.dev>
+In-Reply-To: <482416@nixpkgs.nixlore.dev>
+References: <482416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482424
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482416#issuecomment-3787008683
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4579916372913bf2e68d3fea9e586c70832669c.
+Successfully created backport PR for `release-25.11`:
+- #482822
