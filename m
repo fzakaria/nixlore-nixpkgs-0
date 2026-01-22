@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrs: 0.3.0 -> 0.5.0
-Date: Thu, 22 Jan 2026 10:45:34 +0000
-Message-ID: <482554.merged.1769078734@nixpkgs.nixlore.dev>
-In-Reply-To: <482554@nixpkgs.nixlore.dev>
-References: <482554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cgit-pink: remove
+Date: Thu, 22 Jan 2026 10:46:40 +0000
+Message-ID: <482339.rc2716342407@nixpkgs.nixlore.dev>
+In-Reply-To: <482339.rc2713348306@nixpkgs.nixlore.dev>
+References: <482339@nixpkgs.nixlore.dev> <482339.rc2713348306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482554
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482339#discussion_r2716342407
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f272d1c610cbdeedb28ff7bd89a6aad9ce41dcb.
+> diff --git a/pkgs/applications/version-management/cgit/default.nix b/pkgs/applications/version-management/cgit/default.nix
+> @@ -23,11 +40,91 @@ callPackage (import ./common.nix rec {
+> [...]
+> -  maintainers = with lib.maintainers; [ bjornfor ];
+> -}) { }
+> +  meta = {
+> +    homepage = "https://git.zx2c4.com/cgit/about/";
+> +    description = "Web frontend for git repositories";
+> +    license = lib.licenses.gpl2;
+> +    platforms = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ bjornfor qyliss ];
+
+Done!
