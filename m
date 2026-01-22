@@ -1,46 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/82] ocamlPackages.mad: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:30 +0000
-Message-ID: <482737.patch.d10ee51bd02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/82] ocamlPackages.magic-mime: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:31 +0000
+Message-ID: <482737.patch.f338dfad7337@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/d10ee51bd02d7815cf1b2371ca69e2b1b610883c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/f338dfad733732590e13007a45bf4b41c38bfa01
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mad/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/magic-mime/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mad/default.nix b/pkgs/development/ocaml-modules/mad/default.nix
-index 172d10b4452b..a619c84fb9ca 100644
---- a/pkgs/development/ocaml-modules/mad/default.nix
-+++ b/pkgs/development/ocaml-modules/mad/default.nix
-@@ -6,7 +6,7 @@
-   libmad,
+diff --git a/pkgs/development/ocaml-modules/magic-mime/default.nix b/pkgs/development/ocaml-modules/magic-mime/default.nix
+index 9f2af3cea2f1..1ff4253ee077 100644
+--- a/pkgs/development/ocaml-modules/magic-mime/default.nix
++++ b/pkgs/development/ocaml-modules/magic-mime/default.nix
+@@ -4,12 +4,12 @@
+   buildDunePackage,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "mad";
-   version = "0.5.3";
+   pname = "magic-mime";
+   version = "1.3.1";
  
-@@ -15,7 +15,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-mad";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-rSFzWyUYTrGL7GvVsY5qKdCXqY/XJQkuBerexG838jc=";
+   src = fetchurl {
+-    url = "https://github.com/mirage/ocaml-magic-mime/releases/download/v${version}/magic-mime-${version}.tbz";
++    url = "https://github.com/mirage/ocaml-magic-mime/releases/download/v${finalAttrs.version}/magic-mime-${finalAttrs.version}.tbz";
+     hash = "sha256-4CNNA2Jduh76xY5X44dnLXWl6aYh/0ms/g9gnADxOwg=";
    };
  
-@@ -28,4 +28,4 @@ buildDunePackage rec {
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ dandellion ];
+@@ -21,4 +21,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ vbgl ];
    };
 -}
 +})
