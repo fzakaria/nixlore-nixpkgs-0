@@ -1,23 +1,51 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libheif: backport fix for CVE-2025-68431, finalAttrs
-Date: Thu, 22 Jan 2026 08:07:29 +0000
-Message-ID: <482461.c3783073223@nixpkgs.nixlore.dev>
-In-Reply-To: <482461@nixpkgs.nixlore.dev>
-References: <482461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.86.139 -> 1.86.142
+Date: Thu, 22 Jan 2026 08:07:40 +0000
+Message-ID: <482514.c3783073901@nixpkgs.nixlore.dev>
+In-Reply-To: <482514@nixpkgs.nixlore.dev>
+References: <482514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482461#issuecomment-3783073223
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482514#issuecomment-3783073901
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It can be updated to 1.21 on `master`, yes?
+## `nixpkgs-review` result
 
-No, currently not. 1.21 introduced quite a few breaking changes that resulted in quite a lot of packages breaking. It is currently infeasable for me to update to 1.21 on unstable till all of those updates roll in. 
-> 
-> This should just target 25.11. Please also split the `finalAttrs` change into its own commit, if possible.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It would probably be better if I targeted both due to 1.21 support being quite off.
+Command: `nixpkgs-review pr 482514`
+Commit: [`997c6418838bf98f22bb15fe0c1a0cbd05800ccb`](https://github.com/NixOS/nixpkgs/commit/997c6418838bf98f22bb15fe0c1a0cbd05800ccb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/997c6418838bf98f22bb15fe0c1a0cbd05800ccb..pull/482514/head))
+Merge: [`3401cf771a220b70e6907603b09f5392e08602fd`](https://github.com/NixOS/nixpkgs/commit/3401cf771a220b70e6907603b09f5392e08602fd)
 
-Also what are the exact criteria for split vs squashed commits? I thought we generally squashed simple changes to a single package together to save on commit count?
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/21240620810
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- brave
