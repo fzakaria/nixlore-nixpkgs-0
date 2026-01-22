@@ -1,67 +1,53 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rPackages: make use of recurseIntoAttrsWith
-Date: Thu, 22 Jan 2026 21:59:25 +0000
-Message-ID: <482817.patch.9f1ea8601a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <482817@nixpkgs.nixlore.dev>
-References: <482817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hdf5_2: init at 2.2.0
+Date: Thu, 22 Jan 2026 22:00:28 +0000
+Message-ID: <482818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482817/commits/9f1ea8601a3d908ade1c40538204de39a80a5293
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix    | 16 +++++++++++-----
- pkgs/top-level/packages-config.nix | 12 ------------
- 2 files changed, 11 insertions(+), 17 deletions(-)
+Init [HDF5's 2.0 release](https://github.com/HDFGroup/hdf5/releases/tag/2.0.0) here as a separate package.
+The new release currently breaks large consumers such as gdal and h5py.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 342dabdd6615..326ec908bc36 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8542,11 +8542,17 @@ with pkgs;
- 
-   rstudioServerWrapper = rstudioWrapper.override { rstudio = rstudio-server; };
- 
--  rPackages = dontRecurseIntoAttrs (
--    callPackage ../development/r-modules {
--      overrides = (config.rPackageOverrides or (_: { })) pkgs;
--    }
--  );
-+  rPackages =
-+    recurseIntoAttrsWith
-+      {
-+        hydra = false;
-+        eval = false;
-+      }
-+      (
-+        callPackage ../development/r-modules {
-+          overrides = (config.rPackageOverrides or (_: { })) pkgs;
-+        }
-+      );
- 
-   ### SERVERS
- 
-diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
-index 094e7e50658e..0137e02abfb0 100644
---- a/pkgs/top-level/packages-config.nix
-+++ b/pkgs/top-level/packages-config.nix
-@@ -4,16 +4,4 @@
-   allowAliases = false;
-   allowVariants = false;
-   recursionMode = "search";
--
--  # Enable recursion into attribute sets that nix-env normally doesn't look into
--  # so that we can get a more complete picture of the available packages for the
--  # purposes of the index.
--  packageOverrides =
--    super:
--    with super;
--    lib.mapAttrs (_: set: lib.recurseIntoAttrs set) {
--      inherit (super)
--        rPackages
--        ;
--    };
- }
+I suggest we keep version 2.0 as a separate package until other major consumer packages are compatible.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+CC @imincik
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482818
+base-commit: 689b43a09775973dd0d3b649f2346f46f25aa3ca
