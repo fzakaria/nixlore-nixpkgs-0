@@ -1,15 +1,15 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.24.4 -> 0.25.0
-Date: Thu, 22 Jan 2026 00:47:09 +0000
-Message-ID: <482350.c3781900444@nixpkgs.nixlore.dev>
-In-Reply-To: <482350@nixpkgs.nixlore.dev>
-References: <482350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] imagemagick6: 6.9.13-10 -> 6.9.13-38
+Date: Thu, 22 Jan 2026 00:48:25 +0000
+Message-ID: <482477.merged.1769042905@nixpkgs.nixlore.dev>
+In-Reply-To: <482477@nixpkgs.nixlore.dev>
+References: <482477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482350#issuecomment-3781900444
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482477
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 44932887cc2d811e2729669954fd66e0bbb422b2.
