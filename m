@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin: 10.11.5 -> 10.11.6
-Date: Thu, 22 Jan 2026 09:08:41 +0000
-Message-ID: <481594.c3783318703@nixpkgs.nixlore.dev>
-In-Reply-To: <481594@nixpkgs.nixlore.dev>
-References: <481594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.77 -> 0.1.86
+Date: Thu, 22 Jan 2026 09:23:36 +0000
+Message-ID: <482054.r3691447698@nixpkgs.nixlore.dev>
+In-Reply-To: <482054@nixpkgs.nixlore.dev>
+References: <482054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481594#issuecomment-3783318703
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482054#pullrequestreview-3691447698
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
