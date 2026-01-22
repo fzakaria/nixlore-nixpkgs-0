@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-01-22
-Date: Thu, 22 Jan 2026 16:41:13 +0000
-Message-ID: <482705.merged.1769100073@nixpkgs.nixlore.dev>
-In-Reply-To: <482705@nixpkgs.nixlore.dev>
-References: <482705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexy: 0.5.1 -> 0.5.2
+Date: Thu, 22 Jan 2026 16:42:00 +0000
+Message-ID: <482734.c3785421054@nixpkgs.nixlore.dev>
+In-Reply-To: <482734@nixpkgs.nixlore.dev>
+References: <482734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482705
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482734#issuecomment-3785421054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890722cb717b7065c3451a47c9eeddc3cfcfa7de.
+@puiyq wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: puiyq is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: puiyq is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
