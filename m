@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.securityreporter: 1.3.0 -> 1.4.0
-Date: Thu, 22 Jan 2026 12:49:22 +0000
-Message-ID: <482616.closed.1769086162@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 12:49:26 +0000
+Message-ID: <482616.reopened.1769086166@nixpkgs.nixlore.dev>
 In-Reply-To: <482616@nixpkgs.nixlore.dev>
 References: <482616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
