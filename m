@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Low-hanging fruit to make everyone's lives easier
-Date: Thu, 22 Jan 2026 00:41:15 +0000
-Message-ID: <478862.c3781886202@nixpkgs.nixlore.dev>
-In-Reply-To: <478862@nixpkgs.nixlore.dev>
-References: <478862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-cstruct: 6.1 -> 6.2
+Date: Thu, 22 Jan 2026 07:33:50 +0000
+Message-ID: <478770.merged.1769067230@nixpkgs.nixlore.dev>
+In-Reply-To: <478770@nixpkgs.nixlore.dev>
+References: <478770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478862#issuecomment-3781886202
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered @K900 as a project which build a db of nixpkgs, that can be used to retrieve reversed deps:
-- https://gitlab.com/K900/nix-drv-index
+Merged into master as cac593767fd04949a396102105b97b425b795b31.
