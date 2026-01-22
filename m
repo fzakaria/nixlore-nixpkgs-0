@@ -1,13 +1,13 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 21:12:43 +0000
-Message-ID: <482512.rc2718650595@nixpkgs.nixlore.dev>
-In-Reply-To: <482512.patch.8fecfdbd99b1@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev> <482512.patch.8fecfdbd99b1@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 21:14:03 +0000
+Message-ID: <482512.rc2718654948@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.rc2718650595@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.rc2718650595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2718650595
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2718654948
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The Traefik module now features new ways to deploy the dynamic and static configuration files. Move your existing declarative static and dynamic configurations to `services.traefik.static.settings` and `services.traefik.dynamic.files."my-application".settings` respectively.
 
-It's been a while, is the documentation on `dynamic.files` still with the plugins PR? If so, and if it's simple to copy them over, it would be good to have them available right from when this gets merged, in case the plugins etc. get delayed.
+I won't be working on plugins anymore, and I have closed that PR. The documentation isn't too important right now since Traefik doesn't have any docs to start with.
