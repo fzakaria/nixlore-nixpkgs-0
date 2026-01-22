@@ -1,47 +1,43 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdadm: split man output
-Date: Thu, 22 Jan 2026 12:27:39 +0000
-Message-ID: <482662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdadm: split man output
+Date: Thu, 22 Jan 2026 12:27:40 +0000
+Message-ID: <482662.patch.e959d5197836@nixpkgs.nixlore.dev>
+In-Reply-To: <482662@nixpkgs.nixlore.dev>
+References: <482662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482662/commits/e959d5197836e8d8736edd613d81642c43d4487b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482662
-base-commit: a8c93ba428271997cc58bc0dd583c417b51976cd
+ pkgs/by-name/md/mdadm4/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/md/mdadm4/package.nix b/pkgs/by-name/md/mdadm4/package.nix
+index c4e2ec5dbde1..c2e3e65cb5f3 100644
+--- a/pkgs/by-name/md/mdadm4/package.nix
++++ b/pkgs/by-name/md/mdadm4/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     "INSTALL=install"
+     "BINDIR=$(out)/sbin"
+     "SYSTEMD_DIR=$(out)/lib/systemd/system"
+-    "MANDIR=$(out)/share/man"
++    "MANDIR=$(man)/share/man"
+     "RUN_DIR=/dev/.mdadm"
+     "STRIP="
+   ]
+@@ -49,6 +49,11 @@ stdenv.mkDerivation rec {
+     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+   ];
+ 
++  outputs = [
++    "out"
++    "man"
++  ];
++
+   installFlags = [ "install-systemd" ];
+ 
+   enableParallelBuilding = true;
