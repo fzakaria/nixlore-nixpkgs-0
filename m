@@ -1,27 +1,50 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Thu, 22 Jan 2026 03:40:29 +0000
-Message-ID: <482512.rc2715186074@nixpkgs.nixlore.dev>
-In-Reply-To: <482512.rc2715077248@nixpkgs.nixlore.dev>
-References: <482512@nixpkgs.nixlore.dev> <482512.rc2715077248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.cs50: fix build for python 3.14
+Date: Thu, 22 Jan 2026 03:45:25 +0000
+Message-ID: <482531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715186074
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482531
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -5,164 +5,430 @@
-> [...]
-> -        ExecStartPre = lib.optional (cfg.environmentFiles != [ ]) (
-> -          pkgs.writeShellScript "pre-start" ''
-> -            umask 077
-> -            ${pkgs.envsubst}/bin/envsubst -i "${staticConfigFile}" > "${finalStaticConfigFile}"
-> -          ''
-> -        );
-> -        ExecStart = "${cfg.package}/bin/traefik --configfile=${finalStaticConfigFile}";
-> +        ExecStartPre = optional cfg.useEnvSubst "${getExe pkgs.envsubst} -i '${staticFile}' > '${finalStaticFile}'";
+~~Waiting on: https://github.com/cs50/python-cs50/pull/198~~
 
-This one is better, as it shows the command in systemctl. There are ongoing efforts in Nixpkgs to remove scripts in systemd services.
+Related: https://github.com/NixOS/nixpkgs/issues/475732
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482531
+base-commit: 113ef1d900d6b08098311c062fcfcd5bc3e235ec
