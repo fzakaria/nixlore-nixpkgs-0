@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.signxml: 4.2.0 -> 4.2.2
-Date: Thu, 22 Jan 2026 12:47:06 +0000
-Message-ID: <482563.c3784221286@nixpkgs.nixlore.dev>
-In-Reply-To: <482563@nixpkgs.nixlore.dev>
-References: <482563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certbot-dns-wedos: init at 2.4
+Date: Thu, 22 Jan 2026 12:47:32 +0000
+Message-ID: <482667.c3784222983@nixpkgs.nixlore.dev>
+In-Reply-To: <482667@nixpkgs.nixlore.dev>
+References: <482667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482563#issuecomment-3784221286
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482667#issuecomment-3784222983
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,25 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 482563`
-Commit: `2bcec9d3793ce2b81898036019b51d5b15a7def7`
+Command: `nixpkgs-review pr 482667`
+Commit: `d0af4d6a943e16f221fb2f5e557fae7e672d4501`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 5 packages built:
 
-- maigret
-- maigret.dist
-- pyhanko-cli
-- pyhanko-cli.dist
-- python313Packages.pyhanko
-- python313Packages.pyhanko.dist
-- python313Packages.signxml
-- python313Packages.signxml.dist
-- python313Packages.xhtml2pdf
-- python313Packages.xhtml2pdf.dist
-- python314Packages.signxml
-- python314Packages.signxml.dist
-- sasview
-- sasview.dist
+- certbot-full
+- python313Packages.certbot-dns-wedos
+- python313Packages.certbot-dns-wedos.dist
+- python314Packages.certbot-dns-wedos
+- python314Packages.certbot-dns-wedos.dist
