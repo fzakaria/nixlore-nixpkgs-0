@@ -1,45 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] ocamlPackages.portaudio: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:26 +0000
-Message-ID: <482768.patch.1d9dbafa875e@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] ocamlPackages.postgresql: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:27 +0000
+Message-ID: <482768.patch.649014446d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/1d9dbafa875e0958d8bb9d05ba14adb63feabab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/649014446d5ef75a3d0716142cd2c8b3e6f69c43
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/portaudio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/postgresql/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/portaudio/default.nix b/pkgs/development/ocaml-modules/portaudio/default.nix
-index 07d32d55e6ef..01ecee3d399e 100644
---- a/pkgs/development/ocaml-modules/portaudio/default.nix
-+++ b/pkgs/development/ocaml-modules/portaudio/default.nix
-@@ -6,14 +6,14 @@
-   portaudio,
+diff --git a/pkgs/development/ocaml-modules/postgresql/default.nix b/pkgs/development/ocaml-modules/postgresql/default.nix
+index 8b193e13ea90..a6eb3396d034 100644
+--- a/pkgs/development/ocaml-modules/postgresql/default.nix
++++ b/pkgs/development/ocaml-modules/postgresql/default.nix
+@@ -7,14 +7,14 @@
+   libpq,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "portaudio";
-   version = "0.2.3";
+   pname = "postgresql";
+   version = "5.2.0";
  
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-portaudio";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-rMSE+ta7ughjjCnz4oho1D3VGaAsUlLtxizvxZT0/cQ=";
+   minimalOCamlVersion = "4.12";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mmottl/postgresql-ocaml/releases/download/${version}/postgresql-${version}.tbz";
++    url = "https://github.com/mmottl/postgresql-ocaml/releases/download/${finalAttrs.version}/postgresql-${finalAttrs.version}.tbz";
+     hash = "sha256-uU/K7hvQljGnUzClPRdod32tpVAGd/sGqh3NqIygJ4A=";
    };
  
-@@ -26,4 +26,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21Only;
-     maintainers = with lib.maintainers; [ dandellion ];
+@@ -25,8 +25,8 @@ buildDunePackage rec {
+   meta = {
+     description = "Bindings to the PostgreSQL library";
+     license = lib.licenses.lgpl21Plus;
+-    changelog = "https://raw.githubusercontent.com/mmottl/postgresql-ocaml/refs/tags/${version}/CHANGELOG.md";
++    changelog = "https://raw.githubusercontent.com/mmottl/postgresql-ocaml/refs/tags/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ bcc32 ];
+     homepage = "https://mmottl.github.io/postgresql-ocaml";
    };
 -}
 +})
