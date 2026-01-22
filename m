@@ -1,46 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/87] ocamlPackages.lo: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:31:08 +0000
-Message-ID: <482714.patch.fe154afd543c@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/87] ocamlPackages.lru: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:31:09 +0000
+Message-ID: <482714.patch.91c8dc65eb1a@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/fe154afd543c4da84009ae86a896d57438a95f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/91c8dc65eb1af00ceaea5833d9fee74cef798e1a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lo/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/lru/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lo/default.nix b/pkgs/development/ocaml-modules/lo/default.nix
-index f5ee5cfecc2d..3c5f33194cf8 100644
---- a/pkgs/development/ocaml-modules/lo/default.nix
-+++ b/pkgs/development/ocaml-modules/lo/default.nix
-@@ -7,7 +7,7 @@
-   liblo,
+diff --git a/pkgs/development/ocaml-modules/lru/default.nix b/pkgs/development/ocaml-modules/lru/default.nix
+index 74bb6c07f524..710c855619f2 100644
+--- a/pkgs/development/ocaml-modules/lru/default.nix
++++ b/pkgs/development/ocaml-modules/lru/default.nix
+@@ -7,14 +7,14 @@
+   qcheck-alcotest,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lo";
-   version = "0.2.0";
+   pname = "lru";
+   version = "0.3.1";
  
-@@ -16,7 +16,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-lo";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "0mi8h6f6syxjkxz493l5c3l270pvxx33pz0k3v5465wqjsnppar2";
+   duneVersion = "3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/pqwy/lru/releases/download/v${version}/lru-${version}.tbz";
++    url = "https://github.com/pqwy/lru/releases/download/v${finalAttrs.version}/lru-${finalAttrs.version}.tbz";
+     hash = "sha256-bL4j0np9WyRPhpwLiBQNR/cPQTpkYu81wACTJdSyNv0=";
    };
  
-@@ -36,4 +36,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ dandellion ];
+@@ -29,4 +29,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.vbgl ];
+     license = lib.licenses.isc;
    };
 -}
 +})
