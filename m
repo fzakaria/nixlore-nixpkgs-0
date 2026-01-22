@@ -1,25 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylance: 1.0.2 -> 1.0.3
-Date: Thu, 22 Jan 2026 23:57:24 +0000
-Message-ID: <482481.rc2719086441@nixpkgs.nixlore.dev>
-In-Reply-To: <482481.rc2719084484@nixpkgs.nixlore.dev>
-References: <482481@nixpkgs.nixlore.dev> <482481.rc2719084484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system-manager: init at 1.0.0
+Date: Thu, 22 Jan 2026 23:58:56 +0000
+Message-ID: <482378.merged.1769126336@nixpkgs.nixlore.dev>
+In-Reply-To: <482378@nixpkgs.nixlore.dev>
+References: <482378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482481#discussion_r2719086441
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-> @@ -148,6 +155,26 @@ buildPythonPackage (finalAttrs: {
->    ++ lib.optionals stdenv.hostPlatform.isDarwin [
->      # Build hangs after all the tests are run due to a torch subprocess not exiting
->      "test_multiprocess_loading"
-> +
-> +    # torch._inductor.exc.InductorError: CppCompileError: C++ compile error
-> +    # OpenMP support not found
-> +    # TODO: figure out why this only happens on python 3.13 and not 3.14
-
-Exactly. Surprising I know.
+Merged into master as f4932856b15a501ec3dbc8585955a1e9cbf0c300.
