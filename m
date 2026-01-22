@@ -1,45 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/82] ocamlPackages.metrics: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:40 +0000
-Message-ID: <482737.patch.f8066c3efa1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/82] ocamlPackages.middleware: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:41 +0000
+Message-ID: <482737.patch.a197a460ff8c@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/f8066c3efa1e5f734200c809ffb883350a617fc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/a197a460ff8cf5b44191ad3ef3523f0620edd401
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/metrics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/middleware/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/metrics/default.nix b/pkgs/development/ocaml-modules/metrics/default.nix
-index 421f7b6e911a..4b9fa941dbea 100644
---- a/pkgs/development/ocaml-modules/metrics/default.nix
-+++ b/pkgs/development/ocaml-modules/metrics/default.nix
-@@ -6,14 +6,14 @@
-   fmt,
+diff --git a/pkgs/development/ocaml-modules/middleware/default.nix b/pkgs/development/ocaml-modules/middleware/default.nix
+index 13371ab50e30..736b4a6ec0c1 100644
+--- a/pkgs/development/ocaml-modules/middleware/default.nix
++++ b/pkgs/development/ocaml-modules/middleware/default.nix
+@@ -5,14 +5,14 @@
+   alcotest,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "metrics";
-   version = "0.5.0";
+   pname = "middleware";
+   version = "0.0.1";
  
-   minimalOCamlVersion = "4.04";
+   minimalOCamlVersion = "4.14.0";
  
    src = fetchurl {
--    url = "https://github.com/mirage/metrics/releases/download/v${version}/metrics-${version}.tbz";
-+    url = "https://github.com/mirage/metrics/releases/download/v${finalAttrs.version}/metrics-${finalAttrs.version}.tbz";
-     sha256 = "sha256-3zVjgJCdBkYbzQl+9gY8qfPFE2X0dqeXwDZktTwFcV0=";
+-    url = "https://github.com/skolemlabs/middleware/releases/download/${version}/${pname}-${version}.tbz";
++    url = "https://github.com/skolemlabs/middleware/releases/download/${finalAttrs.version}/middleware-${finalAttrs.version}.tbz";
+     hash = "sha256-zhLEGvyZiKrdBKWcEbB4PHvYzBlkrp1Ldnon0mP2Ypg=";
    };
  
-@@ -30,4 +30,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -25,8 +25,8 @@ buildDunePackage rec {
+   meta = {
+     description = "Composable stacked functions, which can respond to inner calls";
+     homepage = "https://github.com/skolemlabs/middleware";
+-    changelog = "https://github.com/skolemlabs/middleware/blob/${version}/CHANGES.md";
++    changelog = "https://github.com/skolemlabs/middleware/blob/${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sixstring982 ];
    };
- 
 -}
 +})
