@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: split man output
-Date: Thu, 22 Jan 2026 13:47:03 +0000
-Message-ID: <482668.r3692541259@nixpkgs.nixlore.dev>
-In-Reply-To: <482668@nixpkgs.nixlore.dev>
-References: <482668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdparm: add man output
+Date: Thu, 22 Jan 2026 13:47:19 +0000
+Message-ID: <482666.r3692542369@nixpkgs.nixlore.dev>
+In-Reply-To: <482666@nixpkgs.nixlore.dev>
+References: <482666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482668#pullrequestreview-3692541259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482666#pullrequestreview-3692542369
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
