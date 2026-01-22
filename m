@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.4
-Date: Thu, 22 Jan 2026 05:01:08 +0000
-Message-ID: <482422.c3782508413@nixpkgs.nixlore.dev>
-In-Reply-To: <482422@nixpkgs.nixlore.dev>
-References: <482422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rchitect: 0.4.8 -> 0.4.9
+Date: Thu, 22 Jan 2026 05:06:00 +0000
+Message-ID: <482416.c3782518218@nixpkgs.nixlore.dev>
+In-Reply-To: <482416@nixpkgs.nixlore.dev>
+References: <482416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482422#issuecomment-3782508413
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482416#issuecomment-3782518218
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pandapip1 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Pandapip1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Pandapip1 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Oh oops.
