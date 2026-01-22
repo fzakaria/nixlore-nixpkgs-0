@@ -1,45 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/81] ocamlPackages.dolmen: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:18 +0000
-Message-ID: <482503.patch.0469a26ef428@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/81] ocamlPackages.dolog: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:19 +0000
+Message-ID: <482503.patch.0f696256d6df@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/0469a26ef428aa7a3eb05c2eb2fc47a446ef1219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/0f696256d6df0a5fd813d670081d60d6b938303b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/dolmen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/dolog/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dolmen/default.nix b/pkgs/development/ocaml-modules/dolmen/default.nix
-index 5bb495f8335a..f61905b64cd5 100644
---- a/pkgs/development/ocaml-modules/dolmen/default.nix
-+++ b/pkgs/development/ocaml-modules/dolmen/default.nix
-@@ -9,14 +9,14 @@
-   qcheck,
+diff --git a/pkgs/development/ocaml-modules/dolog/default.nix b/pkgs/development/ocaml-modules/dolog/default.nix
+index c5c9323de4e0..827108243b46 100644
+--- a/pkgs/development/ocaml-modules/dolog/default.nix
++++ b/pkgs/development/ocaml-modules/dolog/default.nix
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "dolmen";
-   version = "0.10";
+   pname = "dolog";
+   version = "6.0.0";
  
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
--    url = "https://github.com/Gbury/dolmen/releases/download/v${version}/dolmen-${version}.tbz";
-+    url = "https://github.com/Gbury/dolmen/releases/download/v${finalAttrs.version}/dolmen-${finalAttrs.version}.tbz";
-     hash = "sha256-xchfd+OSTzeOjYLxZu7+QTG04EG/nN7KRnQQ8zxx+mE=";
+   src = fetchFromGitHub {
+     owner = "UnixJunkie";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "dolog";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-g68260mcb4G4wX8y4T0MTaXsYnM9wn2d0V1VCdSFZjY=";
    };
  
-@@ -37,4 +37,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
-     homepage = "https://github.com/Gbury/dolmen";
+@@ -21,4 +21,4 @@ buildDunePackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ vbgl ];
    };
 -}
 +})
