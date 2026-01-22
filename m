@@ -1,43 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] ocamlPackages.ppx_deriving: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:35 +0000
-Message-ID: <482768.patch.3184d53dc863@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] ocamlPackages.ppx_deriving_cmdliner: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:36 +0000
+Message-ID: <482768.patch.f21b4740df2d@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/3184d53dc86314ba8e87f6cde09d5bbaa50403b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/f21b4740df2d2e64f64a9b1ac62a23ca66332ac1
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_deriving/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ocaml-modules/ppx_deriving_cmdliner/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_deriving/default.nix b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-index 3a7b4586bc72..c00f99dc84d5 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving/default.nix
-@@ -36,12 +36,12 @@ let
-     ."${version}";
- in
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
+index 77b9cba4f679..46d0e729a6bd 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_cmdliner/default.nix
+@@ -11,7 +11,7 @@
+   gitUpdater,
+ }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ppx_deriving";
-   inherit version;
+   pname = "ppx_deriving_cmdliner";
+   version = "0.6.1";
  
-   src = fetchurl {
--    url = "https://github.com/ocaml-ppx/ppx_deriving/releases/download/v${version}/ppx_deriving-${lib.optionalString (lib.versionOlder version "6.0") "v"}${version}.${
-+    url = "https://github.com/ocaml-ppx/ppx_deriving/releases/download/v${finalAttrs.version}/ppx_deriving-${lib.optionalString (lib.versionOlder version "6.0") "v"}${finalAttrs.version}.${
-       if lib.versionAtLeast version "6.1.1" then "tar.gz" else "tbz"
-     }";
-     inherit hash;
-@@ -71,4 +71,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.maurer ];
-     license = lib.licenses.mit;
+@@ -19,8 +19,8 @@ buildDunePackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "hammerlab";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "ppx_deriving_cmdliner";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-/22KLQnxu3e2ZSca6ZLxTJDfv/rsmgCUkJnZC0RwRi8";
+   };
+ 
+@@ -54,4 +54,4 @@ buildDunePackage rec {
+     maintainers = [ lib.maintainers.romildo ];
+     broken = lib.versionAtLeast ppxlib.version "0.36";
    };
 -}
 +})
