@@ -1,42 +1,23 @@
-From: "PerchunPak" <git@perchun.it>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPluginsUpdater: don't define `passthru.updateScript`
-Date: Thu, 22 Jan 2026 19:28:52 +0000
-Message-ID: <482782.patch.9d5ea8a21219@nixpkgs.nixlore.dev>
-In-Reply-To: <482782@nixpkgs.nixlore.dev>
-References: <482782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "wireplumber: 0.5.12 -> 0.5.13"
+Date: Thu, 22 Jan 2026 19:36:57 +0000
+Message-ID: <482761.c3786327851@nixpkgs.nixlore.dev>
+In-Reply-To: <482761@nixpkgs.nixlore.dev>
+References: <482761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482782/commits/9d5ea8a21219822b185eadd6c766916f1589b3cc
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482761#issuecomment-3786327851
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/utils/updater.nix | 7 -------
- 1 file changed, 7 deletions(-)
+> I would prefer picking the GNOME patch.
 
-diff --git a/pkgs/applications/editors/vim/plugins/utils/updater.nix b/pkgs/applications/editors/vim/plugins/utils/updater.nix
-index de950ab70b48..82cbb7a923ba 100644
---- a/pkgs/applications/editors/vim/plugins/utils/updater.nix
-+++ b/pkgs/applications/editors/vim/plugins/utils/updater.nix
-@@ -6,8 +6,6 @@
-   nix-prefetch-git,
-   nurl,
-   python3Packages,
--  vimPluginsUpdater,
--  writeShellScript,
- 
-   # optional
-   neovim-unwrapped,
-@@ -51,10 +49,5 @@ buildPythonApplication {
-     export PYTHONPATH=pkgs/applications/editors/vim/plugins:$PYTHONPATH
-   '';
- 
--  passthru.updateScript = writeShellScript "updateScript" ''
--    # don't saturate the update bot connection
--    ${lib.getExe vimPluginsUpdater} --proc 2 update
--  '';
--
-   meta.mainProgram = "vim-plugins-updater";
- }
+As far as I am aware, gvc's source is included in every project that depends on it, so it would require patching every GNOME package that depends on gvc. So gnome-shell, gnome-control-center, ... ~~But if you can get me a list of packages that depend on gvc, I wouldn't mind opening PRs to patch all of them.~~
+
+Another option that wasn't mentioned previously is to also package wireplumber 0.5.12 as `wireplumber_0_5_12` and, if gnome-shell is enabled, use that as the package for wireplumber. I'm not sure if they're interchangeable, though, so this could cause other problems.
+
+Reverting does sound like the best option here, even with its downsides. 
+
+EDIT: gvc has all of the GNOME projects that depend on it in their README. I'll start working on the PRs.
