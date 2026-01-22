@@ -1,19 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.747.1 -> 0.754.2
-Date: Thu, 22 Jan 2026 08:05:36 +0000
-Message-ID: <482524.r3691118265@nixpkgs.nixlore.dev>
-In-Reply-To: <482524@nixpkgs.nixlore.dev>
-References: <482524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libheif: backport fix for CVE-2025-68431, finalAttrs
+Date: Thu, 22 Jan 2026 08:07:29 +0000
+Message-ID: <482461.c3783073223@nixpkgs.nixlore.dev>
+In-Reply-To: <482461@nixpkgs.nixlore.dev>
+References: <482461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482524#pullrequestreview-3691118265
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482461#issuecomment-3783073223
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It can be updated to 1.21 on `master`, yes?
 
-Approved automatically following the successful run of `nixpkgs-review`.
+No, currently not. 1.21 introduced quite a few breaking changes that resulted in quite a lot of packages breaking. It is currently infeasable for me to update to 1.21 on unstable till all of those updates roll in. 
+> 
+> This should just target 25.11. Please also split the `finalAttrs` change into its own commit, if possible.
 
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+It would probably be better if I targeted both due to 1.21 support being quite off.
+
+Also what are the exact criteria for split vs squashed commits? I thought we generally squashed simple changes to a single package together to save on commit count?
