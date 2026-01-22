@@ -1,45 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] ocamlPackages.mirage-logs: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:19 +0000
-Message-ID: <482768.patch.8a8b61403853@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] ocamlPackages.mirage-nat: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:20 +0000
+Message-ID: <482768.patch.131e04cb4a31@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/8a8b61403853c6b444a1b600b7bba7af77812837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/131e04cb4a319a75e3857c0d3729af49b9859411
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mirage-logs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/mirage-nat/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-logs/default.nix b/pkgs/development/ocaml-modules/mirage-logs/default.nix
-index c5200e186a7e..59bf3576d70c 100644
---- a/pkgs/development/ocaml-modules/mirage-logs/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-logs/default.nix
-@@ -11,14 +11,14 @@
-   alcotest,
+diff --git a/pkgs/development/ocaml-modules/mirage-nat/default.nix b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+index 80dbbb0ab4f3..a4512ab3a48a 100644
+--- a/pkgs/development/ocaml-modules/mirage-nat/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-nat/default.nix
+@@ -12,14 +12,14 @@
+   mirage-clock-unix,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "mirage-logs";
-   version = "2.1.0";
+   pname = "mirage-nat";
+   version = "3.0.2";
  
-   duneVersion = "3";
+   minimalOCamlVersion = "4.08";
  
    src = fetchurl {
--    url = "https://github.com/mirage/mirage-logs/releases/download/v${version}/mirage-logs-${version}.tbz";
-+    url = "https://github.com/mirage/mirage-logs/releases/download/v${finalAttrs.version}/mirage-logs-${finalAttrs.version}.tbz";
-     hash = "sha256-rorCsgw7QCQmjotr465KShQGWdoUM88djpwgqwBGnLs=";
+-    url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/mirage/mirage-nat/releases/download/v${finalAttrs.version}/mirage-nat-${finalAttrs.version}.tbz";
+     hash = "sha256-Z1g3qb26x/S6asYv6roTW77r41SHy7OGN7MoZJ/E8Is=";
    };
  
-@@ -42,4 +42,4 @@ buildDunePackage rec {
+@@ -40,8 +40,8 @@ buildDunePackage rec {
+ 
+   meta = {
+     description = "Mirage-nat is a library for network address translation to be used with MirageOS";
+-    homepage = "https://github.com/mirage/${pname}";
++    homepage = "https://github.com/mirage/mirage-nat";
      license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.vbgl ];
+     maintainers = [ lib.maintainers.sternenseemann ];
    };
 -}
 +})
