@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] forge-mtg: 2.0.08 -> 2.0.09
-Date: Thu, 22 Jan 2026 02:48:34 +0000
-Message-ID: <482521.c3782218634@nixpkgs.nixlore.dev>
-In-Reply-To: <482521@nixpkgs.nixlore.dev>
-References: <482521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 02:49:05 +0000
+Message-ID: <482512.rc2715104992@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482521#issuecomment-3782218634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715104992
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dyegoaurelio wants to merge this PR.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> -  staticConfigFile =
+> -    if cfg.staticConfigFile == null then
+> -      format.generate "config.toml" (
+> -        recursiveUpdate cfg.staticConfigOptions {
+> -          providers.file.filename = "${dynamicConfigFile}";
+> -        }
+> -      )
+> +  staticFile =
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: dyegoaurelio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dyegoaurelio is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Not exactly sure how to go about it, but this should be a read-only option if possible as well
