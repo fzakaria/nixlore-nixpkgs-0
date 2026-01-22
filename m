@@ -1,45 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/87] ocamlPackages.github: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:13 +0000
-Message-ID: <482714.patch.14a7240831df@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/87] ocamlPackages.gitlab: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:14 +0000
+Message-ID: <482714.patch.ce430f7231b5@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/14a7240831df4e4046a684b68c9bdaea0f6042b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/ce430f7231b54eba0f66b7f5ece5083107bd9c0f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/github/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/gitlab/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/github/default.nix b/pkgs/development/ocaml-modules/github/default.nix
-index 7c91f5a9dbcf..b434e6680af8 100644
---- a/pkgs/development/ocaml-modules/github/default.nix
-+++ b/pkgs/development/ocaml-modules/github/default.nix
+diff --git a/pkgs/development/ocaml-modules/gitlab/default.nix b/pkgs/development/ocaml-modules/gitlab/default.nix
+index 3f0255d29ec0..c2f57e351a67 100644
+--- a/pkgs/development/ocaml-modules/gitlab/default.nix
++++ b/pkgs/development/ocaml-modules/gitlab/default.nix
 @@ -11,14 +11,14 @@
    stringext,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "github";
-   version = "4.5.0";
+   pname = "gitlab";
+   version = "0.1.8";
  
    src = fetchFromGitHub {
-     owner = "mirage";
-     repo = "ocaml-github";
+     owner = "tmcgilchrist";
+     repo = "ocaml-gitlab";
 -    rev = version;
 +    rev = finalAttrs.version;
-     sha256 = "sha256-/IRoaGh4nYcdv4ir3LOS1d9UHLfWJ6DdPyFoFVCS+p4=";
+     hash = "sha256-7pUpH1SoP4eW8ild5j+Tcy+aTXq0+eSkhKUOXJ6Z30k=";
    };
  
-@@ -40,4 +40,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ niols ];
+@@ -46,7 +46,7 @@ buildDunePackage rec {
+     homepage = "https://github.com/tmcgilchrist/ocaml-gitlab";
+     description = "Native OCaml bindings to Gitlab REST API v4";
+     license = lib.licenses.bsd3;
+-    changelog = "https://github.com/tmcgilchrist/ocaml-gitlab/releases/tag/${version}";
++    changelog = "https://github.com/tmcgilchrist/ocaml-gitlab/releases/tag/${finalAttrs.version}";
+     maintainers = with lib.maintainers; [ zazedd ];
    };
 -}
 +})
