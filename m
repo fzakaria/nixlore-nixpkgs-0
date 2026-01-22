@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n64recomp: 0-unstable-2025-12-31 -> 0-unstable-2026-01-17
-Date: Thu, 22 Jan 2026 09:35:33 +0000
-Message-ID: <482627.patch.84cb0a93f08e@nixpkgs.nixlore.dev>
-In-Reply-To: <482627@nixpkgs.nixlore.dev>
-References: <482627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: use native distribution
+Date: Thu, 22 Jan 2026 09:38:40 +0000
+Message-ID: <482591.rc2716093532@nixpkgs.nixlore.dev>
+In-Reply-To: <482591.rc2715941528@nixpkgs.nixlore.dev>
+References: <482591@nixpkgs.nixlore.dev> <482591.rc2715941528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482627/commits/84cb0a93f08ee632ea3c04f54f993a025a7809a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#discussion_r2716093532
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n6/n64recomp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -5,60 +5,44 @@
+> [...]
+> -          ]
+> -          # the following packages are required for the sandbox to work (Linux only)
+> -          ++ lib.optionals stdenv.hostPlatform.isLinux [
+> -            bubblewrap
+> -            socat
+> -          ]
+> -        )
+> -      }
 
-diff --git a/pkgs/by-name/n6/n64recomp/package.nix b/pkgs/by-name/n6/n64recomp/package.nix
-index c39f3a88da23..3ddce615c014 100644
---- a/pkgs/by-name/n6/n64recomp/package.nix
-+++ b/pkgs/by-name/n6/n64recomp/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n64recomp";
--  version = "0-unstable-2025-12-31";
-+  version = "0-unstable-2026-01-17";
- 
-   src = fetchFromGitHub {
-     owner = "N64Recomp";
-     repo = "N64Recomp";
--    rev = "2b6f05688de2abc7d86da5b4a89b84c2c6acbabe";
--    hash = "sha256-nf1O4Q6ewNbXG4EuFlY+ckP8335ZAUgpH/ckaB9aEZg=";
-+    rev = "81213c1831fab2521a6a5459c67b63437d67e253";
-+    hash = "sha256-BfZTmKAXn+9b0lHg0SbTP4/ZTjk7IqvPc78ab8XNFoM=";
-     fetchSubmodules = true;
-   };
- 
+Yeah just running claude won't let you know if everything is working, you should try `/sandbox`. Also `procps` I assume will be used whenever claude needs to kill its own background processes. If this was needed for the npm build I assume it would be required here anyway (unless they use something bun-specific).
