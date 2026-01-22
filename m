@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] managarr: 0.6.3 -> 0.7.0
-Date: Thu, 22 Jan 2026 02:27:59 +0000
-Message-ID: <482515.patch.980db30d8479@nixpkgs.nixlore.dev>
-In-Reply-To: <482515@nixpkgs.nixlore.dev>
-References: <482515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 02:28:51 +0000
+Message-ID: <482512.rc2715072290@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482515/commits/980db30d84796d57ef65a5179e6d184e51d43ff1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2715072290
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/managarr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -5,164 +5,430 @@
+> [...]
+> +        TRAEFIK_CERTIFICATESRESOLVERS_<NAME>_ACME_EAB_HMACENCODED=
+> +        TRAEFIK_CERTIFICATESRESOLVERS_<NAME>_ACME_EAB_KID=
+> +        ```
+> +        ::: {.warn}
+> +        The traefik static configuration methods (env, CLI, and file) are mutually exclusive.
+> +        Rather than setting secret values with the traefik environment variable syntax,
+> +        it is recommended to set arbitray environment variables, then reference them with `$VARNAME` in e.g.
+> +        {option}`services.traefik.static.settings`.
 
-diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-index c4159101561b..72126aa74180 100644
---- a/pkgs/by-name/ma/managarr/package.nix
-+++ b/pkgs/by-name/ma/managarr/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "managarr";
--  version = "0.6.3";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Dark-Alex-17";
-     repo = "managarr";
-     tag = "v${version}";
--    hash = "sha256-RBJ4Z5WTArQ/fG3Bv6wHAPJzRJNrIGTNphPYjV8Ocqc=";
-+    hash = "sha256-6aqJxnhc1eXqJIuX07aKSEooNeVwnq8ic7yZnJaokR8=";
-   };
- 
--  cargoHash = "sha256-om4zGqh4bEgQZ+G2/MVGi9SCbopLdZ2K8hjIPIefiSQ=";
-+  cargoHash = "sha256-BdgJVByyJ7Nq8gjPXxSaeQQYVQRM/leTd9AxWd7IpDw=";
- 
-   nativeBuildInputs = [ perl ];
- 
+I'm not sure what formatting shows up on search.nixos.org, but it might be good to include an example of what this looks like:
+
+```nix
+services.traefik.static.settings.somesecretvalue = "$SECRETNAME";
+```
