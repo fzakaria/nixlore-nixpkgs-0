@@ -1,30 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] status-im: 2.29.0 -> 2.36.1
-Date: Thu, 22 Jan 2026 05:23:40 +0000
-Message-ID: <482545.c3782555711@nixpkgs.nixlore.dev>
-In-Reply-To: <482545@nixpkgs.nixlore.dev>
-References: <482545@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release_25.11]_gajim:_2.3.6_=E2=86=92_2.4?= =?utf-8?q?.2?=
+Date: Thu, 22 Jan 2026 05:27:07 +0000
+Message-ID: <482546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482545#issuecomment-3782555711
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482546
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Started the `status-im`
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482545`
-Commit: `32ac773c70eba342e7839534c61d2ce6fd895d85`
+Backport #480273 to release 25.11.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- status-im
+GitHub: https://github.com/NixOS/nixpkgs/pull/482546
+base-commit: 659d897db1773346f726e21318f2e85f1ab215fc
