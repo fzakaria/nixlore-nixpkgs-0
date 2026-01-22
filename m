@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: remove d3vil0p3r as maintainer
-Date: Thu, 22 Jan 2026 18:37:47 +0000
-Message-ID: <482760.c3786063656@nixpkgs.nixlore.dev>
-In-Reply-To: <482760@nixpkgs.nixlore.dev>
-References: <482760@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains: update script failure
+Date: Thu, 22 Jan 2026 18:40:04 +0000
+Message-ID: <482725.c3786073126@nixpkgs.nixlore.dev>
+In-Reply-To: <482725@nixpkgs.nixlore.dev>
+References: <482725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482760#issuecomment-3786063656
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482725#issuecomment-3786073126
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/maintainers-leaving-nixpkgs/44192/27
+Also you can skip the src IDEs with `--no-src`.
