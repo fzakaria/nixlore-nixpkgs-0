@@ -1,101 +1,75 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.csvw: 1.11.0 -> 3.7.0
-Date: Thu, 22 Jan 2026 23:43:01 +0000
-Message-ID: <482851.patch.b1bbfd0e6ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.csvw: modernize
+Date: Thu, 22 Jan 2026 23:43:02 +0000
+Message-ID: <482851.patch.93d1d04afc92@nixpkgs.nixlore.dev>
 In-Reply-To: <482851@nixpkgs.nixlore.dev>
 References: <482851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482851/commits/b1bbfd0e6ee0f61a62b39d3104ab60c32f9a3282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482851/commits/93d1d04afc921ae401875b62a33bb52ab760bb8b
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/csvw/default.nix           | 36 +++++++++++++++----
- 1 file changed, 29 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/csvw/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/csvw/default.nix b/pkgs/development/python-modules/csvw/default.nix
-index 8bccfd9f3d85..7872d1b5985e 100644
+index 7872d1b5985e..7c768d3b08e7 100644
 --- a/pkgs/development/python-modules/csvw/default.nix
 +++ b/pkgs/development/python-modules/csvw/default.nix
-@@ -3,49 +3,71 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   attrs,
-+  babel,
-+  frictionless,
-   isodate,
-+  jsonschema,
-+  language-tags,
-   python-dateutil,
-+  rdflib,
-+  requests,
+@@ -12,6 +12,7 @@
+   rdflib,
+   requests,
    rfc3986,
-+  termcolor,
++  setuptools,
+   termcolor,
    uritemplate,
    pytestCheckHook,
-   pytest-cov-stub,
-   pytest-mock,
-+  requests-mock,
+@@ -20,15 +21,15 @@
+   requests-mock,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "csvw";
--  version = "1.11.0";
-+  version = "3.7.0";
-   format = "setuptools";
+   version = "3.7.0";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "cldf";
      repo = "csvw";
--    rev = "v${version}";
--    sha256 = "1393xwqawaxsflbq62vks92vv4zch8p6dd1mdvdi7j4vvf0zljkg";
-+    tag = "v${version}";
-+    hash = "sha256-HftvI4xJy/MX0WTIFNyZqNqIJIlHsWhhURpeQ1XqrT0=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-HftvI4xJy/MX0WTIFNyZqNqIJIlHsWhhURpeQ1XqrT0=";
    };
  
-+  postPatch = ''
-+    substituteInPlace src/csvw/__main__.py \
-+      --replace-fail "'frictionless'" "'${lib.getExe frictionless}'"
-+  '';
+@@ -37,7 +38,9 @@ buildPythonPackage rec {
+       --replace-fail "'frictionless'" "'${lib.getExe frictionless}'"
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [
++  dependencies = [
      attrs
-+    babel
-+    frictionless
-     isodate
-+    jsonschema
-     python-dateutil
-+    requests
-+    rdflib
-     rfc3986
-     uritemplate
-+    termcolor
-+    language-tags
+     babel
+     frictionless
+@@ -59,6 +62,8 @@ buildPythonPackage rec {
+     requests-mock
    ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-cov-stub
-     pytest-mock
-+    requests-mock
-   ];
- 
++  pythonRelaxDeps = [ "rfc3986" ];
++
    disabledTests = [
      # this test is flaky on darwin because it depends on the resolution of filesystem mtimes
      # https://github.com/cldf/csvw/blob/45584ad63ff3002a9b3a8073607c1847c5cbac58/tests/test_db.py#L257
-     "test_write_file_exists"
--    # https://github.com/cldf/csvw/issues/58
--    "test_roundtrip_escapechar"
--    "test_escapequote_escapecharquotechar_final"
--    "test_doubleQuote"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Missing manifest-json.jsonld
-+    "tests/test_conformance.py"
-   ];
- 
-   pythonImportsCheck = [ "csvw" ];
+@@ -78,4 +83,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
