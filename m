@@ -1,15 +1,15 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "markasoftware" <markasoftware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass: 1.33.4 -> 1.33.5
-Date: Thu, 22 Jan 2026 07:57:25 +0000
-Message-ID: <481837.c3783041360@nixpkgs.nixlore.dev>
-In-Reply-To: <481837@nixpkgs.nixlore.dev>
-References: <481837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-ltc: fix build by disabling python-ecdsa by default
+Date: Thu, 22 Jan 2026 08:10:24 +0000
+Message-ID: <481861.c3783083072@nixpkgs.nixlore.dev>
+In-Reply-To: <481861@nixpkgs.nixlore.dev>
+References: <481861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481837#issuecomment-3783041360
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481861#issuecomment-3783083072
+X-GitHub-Login: markasoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+do you have any idea who we have to ping to get this merged?
