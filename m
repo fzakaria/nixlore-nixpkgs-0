@@ -1,51 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/82] ocamlPackages.higlo: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:24:41 +0000
-Message-ID: <482737.patch.272b19374df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/82] ocamlPackages.hkdf: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:24:42 +0000
+Message-ID: <482737.patch.d40c18f3116f@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/272b19374df98c932c31d0d5c464b1b78dca0ecb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/d40c18f3116f2860be927812cc6acc332f5651fc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/higlo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/hkdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
-index f806dbb0be22..167cdf6ac5a1 100644
---- a/pkgs/development/ocaml-modules/higlo/default.nix
-+++ b/pkgs/development/ocaml-modules/higlo/default.nix
-@@ -6,7 +6,7 @@
-   xtmpl,
+diff --git a/pkgs/development/ocaml-modules/hkdf/default.nix b/pkgs/development/ocaml-modules/hkdf/default.nix
+index 095b88d91af3..57374d290587 100644
+--- a/pkgs/development/ocaml-modules/hkdf/default.nix
++++ b/pkgs/development/ocaml-modules/hkdf/default.nix
+@@ -7,14 +7,14 @@
+   ohex,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "higlo";
-   version = "0.10.0";
+   pname = "hkdf";
+   version = "2.0.0";
  
-@@ -14,7 +14,7 @@ buildDunePackage rec {
-     domain = "framagit.org";
-     owner = "zoggy";
-     repo = "higlo";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-A5Su4+eBOq/WNdY/3EBQ3KqrRQuaCI1x25cEuoZp4Mo=";
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+-    url = "https://github.com/hannesm/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/hannesm/ocaml-hkdf/releases/download/v${finalAttrs.version}/hkdf-${finalAttrs.version}.tbz";
+     hash = "sha256-VLBxJ5viTTn1nK0QNIAGq/8961x0/RGHZN/C/7ITWNM=";
    };
  
-@@ -25,8 +25,8 @@ buildDunePackage rec {
- 
-   meta = {
-     description = "OCaml library for syntax highlighting";
--    inherit (src.meta) homepage;
-+    inherit (finalAttrs.src.meta) homepage;
-     license = lib.licenses.lgpl3;
-     maintainers = with lib.maintainers; [ regnat ];
+@@ -31,4 +31,4 @@ buildDunePackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sternenseemann ];
    };
 -}
 +})
