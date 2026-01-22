@@ -1,17 +1,19 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Thu, 22 Jan 2026 15:40:48 +0000
-Message-ID: <477665.c3785093158@nixpkgs.nixlore.dev>
-In-Reply-To: <477665@nixpkgs.nixlore.dev>
-References: <477665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.lists.replaceElemAt: init
+Date: Thu, 22 Jan 2026 15:58:19 +0000
+Message-ID: <477775.r3693228800@nixpkgs.nixlore.dev>
+In-Reply-To: <477775@nixpkgs.nixlore.dev>
+References: <477775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-3785093158
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477775#pullrequestreview-3693228800
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixos-hardware` 's PR opened at [NixOS/nixos-hardware#1737](https://github.com/NixOS/nixos-hardware/pull/1737)
+Approved.
 
-update: already merged into nixos-hardware
+Looking good now. :+1:
+
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
