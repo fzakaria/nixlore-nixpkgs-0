@@ -1,28 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chawan: 0.3.2 -> 0.3.3
-Date: Thu, 22 Jan 2026 15:13:02 +0000
-Message-ID: <482617.c3784940123@nixpkgs.nixlore.dev>
-In-Reply-To: <482617@nixpkgs.nixlore.dev>
-References: <482617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: make build reproducible
+Date: Thu, 22 Jan 2026 15:17:02 +0000
+Message-ID: <482704.c3784958941@nixpkgs.nixlore.dev>
+In-Reply-To: <482704@nixpkgs.nixlore.dev>
+References: <482704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482617#issuecomment-3784940123
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482704#issuecomment-3784958941
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Note CMAKE_SYSTEM_NAME and CMAKE_HOST_SYSTEM_NAME is set when cross compiling, maybe we can set these variable when build locally.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482617`
-Commit: `77cf922852817ca2bc2a213143b3b9ccb5f254f9`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- chawan
-- nixpkgs-manual
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/lib/cmake.nix#L13
