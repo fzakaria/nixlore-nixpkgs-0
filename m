@@ -1,43 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/82] ocamlPackages.index: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:24:49 +0000
-Message-ID: <482737.patch.744484752681@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/82] ocamlPackages.inotify: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:24:50 +0000
+Message-ID: <482737.patch.5710219cbc63@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/744484752681a0382a3f7e22f481676518d447bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/5710219cbc63e897e1a23abb158d3529df44767d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/index/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/inotify/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
-index 6fcf7bcf639f..0425601f4bbf 100644
---- a/pkgs/development/ocaml-modules/index/default.nix
-+++ b/pkgs/development/ocaml-modules/index/default.nix
-@@ -19,12 +19,12 @@
-   lru,
+diff --git a/pkgs/development/ocaml-modules/inotify/default.nix b/pkgs/development/ocaml-modules/inotify/default.nix
+index 900f60e7c774..d8d01a0614f1 100644
+--- a/pkgs/development/ocaml-modules/inotify/default.nix
++++ b/pkgs/development/ocaml-modules/inotify/default.nix
+@@ -7,14 +7,14 @@
+   fileutils, # only for tests
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "index";
-   version = "1.6.2";
+   version = "2.6";
+   pname = "inotify";
  
-   src = fetchurl {
--    url = "https://github.com/mirage/index/releases/download/${version}/index-${version}.tbz";
-+    url = "https://github.com/mirage/index/releases/download/${finalAttrs.version}/index-${finalAttrs.version}.tbz";
-     hash = "sha256-k4iDUJik7UTuztBw7YaFXASd8SqYMR1JgLm3JOyriGA=";
+   src = fetchFromGitHub {
+     owner = "whitequark";
+     repo = "ocaml-inotify";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-Vg9uVIx6/OMS1WoJIHwZbSt5ZyFy+Xgw5167FJWGslg=";
    };
  
-@@ -73,4 +73,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ vbgl ];
+@@ -31,7 +31,7 @@ buildDunePackage rec {
+     description = "Bindings for Linux’s filesystem monitoring interface, inotify";
+     license = lib.licenses.lgpl21;
+     maintainers = [ lib.maintainers.vbgl ];
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     platforms = lib.platforms.linux;
    };
 -}
 +})
