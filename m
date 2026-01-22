@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest-cli: 11.0.15 -> 11.0.16
-Date: Thu, 22 Jan 2026 04:00:09 +0000
-Message-ID: <482535.patch.0daa471ef2a7@nixpkgs.nixlore.dev>
-In-Reply-To: <482535@nixpkgs.nixlore.dev>
-References: <482535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oama: 0.20.2 -> 0.22.0
+Date: Thu, 22 Jan 2026 04:13:35 +0000
+Message-ID: <482536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482535/commits/0daa471ef2a7d9ff844aa553dfe95e55c8196182
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482536
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nest-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://github.com/pdobsan/oama/releases/tag/0.22.0
+Changelog: https://github.com/pdobsan/oama/compare/bbe5a6d9f87659c8a24b6515694acf1b522a396b...0.22.0
 
-diff --git a/pkgs/by-name/ne/nest-cli/package.nix b/pkgs/by-name/ne/nest-cli/package.nix
-index 6cd92cddd5ad..e44b2a4dcf60 100644
---- a/pkgs/by-name/ne/nest-cli/package.nix
-+++ b/pkgs/by-name/ne/nest-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "nest-cli";
--  version = "11.0.15";
-+  version = "11.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = "nest-cli";
-     tag = finalAttrs.version;
--    hash = "sha256-yUDlF5UyRE9UdGhw9HDLDpg1voUMQsIenUZZ4UPhBT4=";
-+    hash = "sha256-naVDl3fjjPdrZhUynoy98ggVIDlmIVgvrEYxdNvwD1Y=";
-   };
- 
--  npmDepsHash = "sha256-qsY1pGKg+qt7meKwH9wKuPF57KtZC7Y8hYgkm5ObOwE=";
-+  npmDepsHash = "sha256-eLytaWABoJTFBnkdqt/rIrgeI4Z2gPpUBL/bt6UIduQ=";
-   npmFlags = [ "--legacy-peer-deps" ];
- 
-   env = {
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482536
+base-commit: 2211461678ee29ed05911a3eb389db42a2dd47c4
