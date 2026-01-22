@@ -1,53 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 73/81] ocamlPackages.fdkaac: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:48 +0000
-Message-ID: <482503.patch.0bcb904ea174@nixpkgs.nixlore.dev>
+Subject: [PATCH 74/81] ocamlPackages.ff: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:49 +0000
+Message-ID: <482503.patch.89f2c03e7902@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/0bcb904ea1748097d192a669b97a3461ef6269e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/89f2c03e79028f6a65e5f770ab0e0d64aca0fbd7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/fdkaac/default.nix | 8 ++++----
+ pkgs/development/ocaml-modules/ff/sig.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/fdkaac/default.nix b/pkgs/development/ocaml-modules/fdkaac/default.nix
-index ccabbfcc2a5d..214d428e85ad 100644
---- a/pkgs/development/ocaml-modules/fdkaac/default.nix
-+++ b/pkgs/development/ocaml-modules/fdkaac/default.nix
-@@ -6,13 +6,13 @@
-   fdk_aac,
+diff --git a/pkgs/development/ocaml-modules/ff/sig.nix b/pkgs/development/ocaml-modules/ff/sig.nix
+index 9aab1f066078..b398a8d057e3 100644
+--- a/pkgs/development/ocaml-modules/ff/sig.nix
++++ b/pkgs/development/ocaml-modules/ff/sig.nix
+@@ -5,13 +5,13 @@
+   zarith,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "fdkaac";
-   version = "0.3.3";
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-fdkaac";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-cTPPQKBq0EFo35eK7TXlszbodHYIg1g7v+yQ/rG7Y9I=";
+   pname = "ff-sig";
+   version = "0.6.2";
+   src = fetchFromGitLab {
+     owner = "nomadic-labs";
+     repo = "cryptography/ocaml-ff";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-IoUH4awMOa1pm/t8E5io87R0TZsAxJjGWaXhXjn/w+Y=";
    };
  
-@@ -21,7 +21,7 @@ buildDunePackage rec {
+@@ -24,9 +24,9 @@ buildDunePackage rec {
+   doCheck = true;
  
    meta = {
-     description = "OCaml binding for the fdk-aac library";
 -    inherit (src.meta) homepage;
 +    inherit (finalAttrs.src.meta) homepage;
-     license = lib.licenses.gpl2Only;
-     maintainers = [
-       lib.maintainers.vbgl
-@@ -29,4 +29,4 @@ buildDunePackage rec {
-     ];
+     description = "Minimal finite field signatures";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ulrikstrid ];
    };
- 
 -}
 +})
