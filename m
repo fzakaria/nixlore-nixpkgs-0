@@ -1,28 +1,17 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] claude-code: 2.1.14 -> 2.1.15
-Date: Thu, 22 Jan 2026 08:56:05 +0000
-Message-ID: <482590.c3783265897@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 08:56:35 +0000
+Message-ID: <482590.r3691311685@nixpkgs.nixlore.dev>
 In-Reply-To: <482590@nixpkgs.nixlore.dev>
 References: <482590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482590#issuecomment-3783265897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482590#pullrequestreview-3691311685
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482590`
-Commit: `6f4d6c3acaf0d884d1eb6684715d89b6df508496`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
