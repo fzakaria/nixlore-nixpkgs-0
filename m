@@ -1,46 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ocamlPackages.pbrt: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:19 +0000
-Message-ID: <482768.patch.682b92af2f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ocamlPackages.pcap-format: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:20 +0000
+Message-ID: <482768.patch.16c164d9203c@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/682b92af2f0244d7566c2f6d358714eb0c74a27f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/16c164d9203c07f7b8f0dcaea32783a254d2ce48
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/pbrt/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/pcap-format/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/pbrt/default.nix b/pkgs/development/ocaml-modules/pbrt/default.nix
-index e1ba66ebc0c9..10df7382f287 100644
---- a/pkgs/development/ocaml-modules/pbrt/default.nix
-+++ b/pkgs/development/ocaml-modules/pbrt/default.nix
-@@ -4,7 +4,7 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/pcap-format/default.nix b/pkgs/development/ocaml-modules/pcap-format/default.nix
+index b254dbf9af96..bffab81b4ee5 100644
+--- a/pkgs/development/ocaml-modules/pcap-format/default.nix
++++ b/pkgs/development/ocaml-modules/pcap-format/default.nix
+@@ -7,7 +7,7 @@
+   ounit,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "pbrt";
-   version = "2.4";
+   pname = "pcap-format";
+   version = "0.6.0";
  
-@@ -13,7 +13,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "mransan";
-     repo = "ocaml-protoc";
--    rev = "${version}.0";
-+    rev = "${finalAttrs.version}.0";
-     hash = "sha256-EXugdcjALukSjB31zAVG9WiN6GMGXi2jlhHWaZ+p+uM=";
+@@ -15,7 +15,7 @@ buildDunePackage rec {
+   duneVersion = "3";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/ocaml-pcap/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/mirage/ocaml-pcap/releases/download/v${finalAttrs.version}/pcap-format-${finalAttrs.version}.tbz";
+     hash = "sha256-LUjy8Xm6VsnMq1FHKzmJg7uorkTv7cOTsoLwmtNHkaY=";
    };
  
-@@ -23,4 +23,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vyorkin ];
+@@ -38,4 +38,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ lib.maintainers.sternenseemann ];
    };
 -}
 +})
