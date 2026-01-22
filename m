@@ -1,55 +1,36 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itsycal: 0.15.8 -> 0.15.10
-Date: Thu, 22 Jan 2026 11:17:45 +0000
-Message-ID: <482647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itsycal: 0.15.8 -> 0.15.10
+Date: Thu, 22 Jan 2026 11:17:46 +0000
+Message-ID: <482647.patch.a07d18a2225a@nixpkgs.nixlore.dev>
+In-Reply-To: <482647@nixpkgs.nixlore.dev>
+References: <482647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482647/commits/a07d18a2225a7780d5a7522d2bdeb09f9e3114e6
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mowglii.com/itsycal/versionhistory
-
-Itsycal 0.15.10
-* For macOS 26 Tahoe: The options menu has the little glyphs and the widgets in the Settings panels are Tahoe-styled.
-
-Itsycal 0.15.9
-* Fixed a memory leak on macOS 26 Tahoe.
-* Added expansion tooltips for truncated titles and locations in the agenda.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482647
-base-commit: bba76373684f45f4d3426344ec835f762e34af2e
+ pkgs/by-name/it/itsycal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
+index a2473445bedf..2f6941f9d4d5 100644
+--- a/pkgs/by-name/it/itsycal/package.nix
++++ b/pkgs/by-name/it/itsycal/package.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "itsycal";
+-  version = "0.15.8";
++  version = "0.15.10";
+ 
+   src = fetchzip {
+     url = "https://itsycal.s3.amazonaws.com/Itsycal-${finalAttrs.version}.zip";
+-    hash = "sha256-zo77yCfIzb2ZmExJslQ64GPQqakXtiRmm0UYEgj+3eM=";
++    hash = "sha256-6+E/4SbRIChJMc2VDMNYongsAWRtcFxtIj6lvTiexrU=";
+   };
+ 
+   installPhase = ''
