@@ -1,43 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] ocamlPackages.prettym: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:48 +0000
-Message-ID: <482768.patch.53fd02e0777f@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] ocamlPackages.printbox: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:49 +0000
+Message-ID: <482768.patch.966d0629f365@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/53fd02e0777f2f62fa5b8346a1318ff7ccd2d2b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/966d0629f3658f87c9811705c68394486b3bfaef
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/prettym/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/printbox/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/prettym/default.nix b/pkgs/development/ocaml-modules/prettym/default.nix
-index a5e93870ff98..00dd19e2c19e 100644
---- a/pkgs/development/ocaml-modules/prettym/default.nix
-+++ b/pkgs/development/ocaml-modules/prettym/default.nix
-@@ -12,12 +12,12 @@
-   ptime,
+diff --git a/pkgs/development/ocaml-modules/printbox/default.nix b/pkgs/development/ocaml-modules/printbox/default.nix
+index d3e7673a5c27..3440313bcb1a 100644
+--- a/pkgs/development/ocaml-modules/printbox/default.nix
++++ b/pkgs/development/ocaml-modules/printbox/default.nix
+@@ -7,7 +7,7 @@
+   gitUpdater,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "prettym";
-   version = "0.0.3";
+   pname = "printbox";
+   version = "0.12";
  
-   src = fetchurl {
--    url = "https://github.com/dinosaure/prettym/releases/download/${version}/prettym-${version}.tbz";
-+    url = "https://github.com/dinosaure/prettym/releases/download/${finalAttrs.version}/prettym-${finalAttrs.version}.tbz";
-     hash = "sha256-kXDxoRref02YpYSlvlK7a5FBX5ccbnWJQzG0axi5jwk=";
+@@ -15,8 +15,8 @@ buildDunePackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "c-cube";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "printbox";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-PQbr2sjASoWz0OHAMV6buAJERpnUJxVpLAigIVnADIc=";
    };
  
-@@ -45,4 +45,4 @@ buildDunePackage rec {
-     homepage = "https://github.com/dinosaure/prettym";
-     maintainers = [ ];
+@@ -33,4 +33,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     maintainers = [ lib.maintainers.romildo ];
    };
 -}
 +})
