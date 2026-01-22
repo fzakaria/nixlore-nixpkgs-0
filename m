@@ -1,15 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cogapp: 3.5.1 -> 3.6.0
-Date: Wed, 21 Jan 2026 16:44:33 +0000
-Message-ID: <445030.merged.1769013873@nixpkgs.nixlore.dev>
-In-Reply-To: <445030@nixpkgs.nixlore.dev>
-References: <445030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] stuntrally: 2.7 -> 3.3, modernize, and move to by name; ogre-next: init at 3.0.0
+Date: Thu, 22 Jan 2026 09:28:46 +0000
+Message-ID: <445054.c3783403047@nixpkgs.nixlore.dev>
+In-Reply-To: <445054@nixpkgs.nixlore.dev>
+References: <445054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445030
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445054#issuecomment-3783403047
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86e183448d9341556b8d28fc1f31ddb2bf4368d6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 445054`
+Commit: `d0ca39ce8b913e14cfbf93d8ba7bc55c17ceb383`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ogre-next
+- stuntrally
