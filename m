@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchio: 1.0.1 -> 1.2.0
-Date: Thu, 22 Jan 2026 23:31:55 +0000
-Message-ID: <482843.c3787284785@nixpkgs.nixlore.dev>
-In-Reply-To: <482843@nixpkgs.nixlore.dev>
-References: <482843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qimgv: Build with Qt6, add support for more image formats
+Date: Thu, 22 Jan 2026 23:38:07 +0000
+Message-ID: <482836.r3695092776@nixpkgs.nixlore.dev>
+In-Reply-To: <482836@nixpkgs.nixlore.dev>
+References: <482836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482843#issuecomment-3787284785
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482836#pullrequestreview-3695092776
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog moved to https://github.com/TorchIO-project/torchio/releases/tag/v0.21.2
+LGTM. Built it, ran it, looked at some pictures with it: continues to work for my needs.
 
-[diff](https://github.com/TorchIO-project/torchio/compare/v0.21.1...v0.21.2)
+Thanks!
