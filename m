@@ -1,53 +1,68 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] librewolf-bin-unwrapped: 146.0.1-1 -> 147.0.1-3, fix update script
-Date: Thu, 22 Jan 2026 06:09:24 +0000
-Message-ID: <482551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librewolf-bin-unwrapped: fix update script
+Date: Thu, 22 Jan 2026 06:09:25 +0000
+Message-ID: <482551.patch.a4a4be1ce446@nixpkgs.nixlore.dev>
+In-Reply-To: <482551@nixpkgs.nixlore.dev>
+References: <482551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482551/commits/a4a4be1ce4468caa35fc35e71fa66625c7a86b65
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **librewolf-bin-unwrapped: fix update script**
-- **librewolf-bin-unwrapped: 146.0.1-1 -> 147.0.1-3**
-
-screenshot from working browser:
-
-https://github.com/user-attachments/assets/8ffed986-0e7e-4e6b-b736-65c877d899b8
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482551
-base-commit: 36ced8deb903779457d1e0cb7ea5e4286cfe6993
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 4 +---
+ pkgs/by-name/li/librewolf-bin-unwrapped/update.sh   | 5 ++---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index 5e89f53f019c..601886c42948 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -22,7 +22,6 @@ let
+   binaryName = "librewolf";
+ 
+   mozillaPlatforms = {
+-    i686-linux = "linux-i686";
+     x86_64-linux = "linux-x86_64";
+     aarch64-linux = "linux-arm64";
+   };
+@@ -44,10 +43,9 @@ stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+-    url = "https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
++    url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        i686-linux = "sha256-Z8dQhYH3PuKI2vXQ2nQ4CmyNyDxtAirX0YVxI0r5n3w=";
+         x86_64-linux = "sha256-pRpSHAkLQpg80pOfUBvGBujr4fDDg4wpltVIw9wrlBE=";
+         aarch64-linux = "sha256-BTqzBAohy+kcWou2WKStoAykcqV1DYfLRNbjUF/TTIY=";
+       }
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh b/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
+index 9116a5b95dc1..2185c5c64b87 100755
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/update.sh
+@@ -3,7 +3,7 @@
+ 
+ set -eou pipefail
+ 
+-latestVersion=$(curl ${GITLAB_TOKEN:+-H "Private-Token: $GITLAB_TOKEN"} -sL https://gitlab.com/api/v4/projects/44042130/releases | jq -r '.[0].tag_name')
++latestVersion=$(curl ${CODEBERG_TOKEN:+-H "Authorization: token $CODEBERG_TOKEN"} -H 'accept: application/json' -sL https://codeberg.org/api/v1/repos/librewolf/bsys6/releases/latest | jq -r '.tag_name')
+ currentVersion=$(nix-instantiate --eval -E "with import ./. {}; librewolf-bin-unwrapped.version or (lib.getVersion librewolf-bin-unwrapped)" | tr -d '"')
+ 
+ echo "latest  version: $latestVersion"
+@@ -15,10 +15,9 @@ if [[ "$latestVersion" == "$currentVersion" ]]; then
+ fi
+ 
+ for i in \
+-    "i686-linux linux-i686" \
+     "x86_64-linux linux-x86_64" \
+     "aarch64-linux linux-arm64"; do
+     set -- $i
+-    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(curl ${GITLAB_TOKEN:+-H "Private-Token: $GITLAB_TOKEN"} -sL https://gitlab.com/api/v4/projects/44042130/packages/generic/librewolf/$latestVersion/librewolf-$latestVersion-$2-package.tar.xz.sha256sum))
++    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(curl ${CODEBERG_TOKEN:+-H "Authorization: token $CODEBERG_TOKEN"} -sL https://codeberg.org/api/packages/librewolf/generic/librewolf/$latestVersion/librewolf-$latestVersion-$2-package.tar.xz.sha256sum))
+     update-source-version librewolf-bin-unwrapped $latestVersion $hash --system=$1 --ignore-same-version
+ done
