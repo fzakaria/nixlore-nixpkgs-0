@@ -1,45 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ocamlPackages.octavius: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:59 +0000
-Message-ID: <482768.patch.bbad9e79e963@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ocamlPackages.odate: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:00 +0000
+Message-ID: <482768.patch.582281c4f46d@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/bbad9e79e963d363bea853df1596be56f89acfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/582281c4f46dfa7c4fd89795b2e8c12c6fd8edb6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/octavius/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/odate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/octavius/default.nix b/pkgs/development/ocaml-modules/octavius/default.nix
-index 1242d52fa5b7..5d962a143887 100644
---- a/pkgs/development/ocaml-modules/octavius/default.nix
-+++ b/pkgs/development/ocaml-modules/octavius/default.nix
-@@ -4,14 +4,14 @@
-   buildDunePackage,
+diff --git a/pkgs/development/ocaml-modules/odate/default.nix b/pkgs/development/ocaml-modules/odate/default.nix
+index c952882e7d0e..b8739e5fd346 100644
+--- a/pkgs/development/ocaml-modules/odate/default.nix
++++ b/pkgs/development/ocaml-modules/odate/default.nix
+@@ -5,7 +5,7 @@
+   menhir,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "octavius";
-   version = "1.2.2";
+   pname = "odate";
+   version = "0.7";
+ 
+@@ -13,8 +13,8 @@ buildDunePackage rec {
  
    src = fetchFromGitHub {
-     owner = "ocaml-doc";
-     repo = "octavius";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-/S6WpIo1c5J9uM3xgtAM/elhnsl0XimnIFsKy3ootbA=";
+     owner = "hhugo";
+-    repo = pname;
+-    rev = version;
++    repo = "odate";
++    rev = finalAttrs.version;
+     sha256 = "sha256-C11HpftrYOCVyWT31wrqo8FVZuP7mRUkRv5IDeAZ+To=";
    };
  
-@@ -25,4 +25,4 @@ buildDunePackage rec {
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ vbgl ];
+@@ -22,9 +22,9 @@ buildDunePackage rec {
+ 
+   meta = {
+     description = "Date and duration in OCaml";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.vbgl ];
    };
+ 
 -}
 +})
