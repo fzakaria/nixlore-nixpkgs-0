@@ -1,46 +1,45 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/81] various: migrate ocaml packages to finalAttrs pattern #2
-Date: Thu, 22 Jan 2026 01:31:35 +0000
-Message-ID: <482503@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/81] ocamlPackages.ca-certs: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:31:36 +0000
+Message-ID: <482503.patch.12ada2d3117a@nixpkgs.nixlore.dev>
+In-Reply-To: <482503@nixpkgs.nixlore.dev>
+References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/12ada2d3117a6afd6d08bcba3cc9612355c4fad2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482503
-base-commit: d18908c90efa6b12f925b465c5e71de49b2bb963
+ pkgs/development/ocaml-modules/ca-certs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ca-certs/default.nix b/pkgs/development/ocaml-modules/ca-certs/default.nix
+index 354f92a4febf..8c741e1931b9 100644
+--- a/pkgs/development/ocaml-modules/ca-certs/default.nix
++++ b/pkgs/development/ocaml-modules/ca-certs/default.nix
+@@ -14,14 +14,14 @@
+   fmt,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "ca-certs";
+   version = "1.0.1";
+ 
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/ca-certs/releases/download/v${version}/ca-certs-${version}.tbz";
++    url = "https://github.com/mirage/ca-certs/releases/download/v${finalAttrs.version}/ca-certs-${finalAttrs.version}.tbz";
+     hash = "sha256-0818j1SLrs7yCNQlh3qBHYmOx9HZxL3qb3hlLHyDYcw=";
+   };
+ 
+@@ -48,4 +48,4 @@ buildDunePackage rec {
+     license = lib.licenses.isc;
+     homepage = "https://github.com/mirage/ca-certs";
+   };
+-}
++})
