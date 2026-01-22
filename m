@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 147.0-1 -> 147.0.1-3
-Date: Thu, 22 Jan 2026 20:22:21 +0000
-Message-ID: <480923.c3786526837@nixpkgs.nixlore.dev>
-In-Reply-To: <480923@nixpkgs.nixlore.dev>
-References: <480923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-workflows: 2.11.7 -> 2.12.2
+Date: Thu, 22 Jan 2026 21:02:52 +0000
+Message-ID: <480982.merged.1769115772@nixpkgs.nixlore.dev>
+In-Reply-To: <480982@nixpkgs.nixlore.dev>
+References: <480982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480923#issuecomment-3786526837
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: I ran out of RAM or it crashed
-
-Maybe [`zramSwap.enable`](https://search.nixos.org/options?channel=unstable&show=zramSwap.enable) with zstd would help?
+Merged into master as 82fa2a4c305fb3435ab7f2abe5def5cce87b97f7.
