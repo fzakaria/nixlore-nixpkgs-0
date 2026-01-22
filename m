@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klowdo" <klowdo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.8.7 -> 7.9.0
-Date: Thu, 22 Jan 2026 15:18:17 +0000
-Message-ID: <482711.patch.0eae9e7e6390@nixpkgs.nixlore.dev>
-In-Reply-To: <482711@nixpkgs.nixlore.dev>
-References: <482711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-mcp-gateway: init at v0.36.0
+Date: Thu, 22 Jan 2026 15:23:01 +0000
+Message-ID: <482712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482711/commits/0eae9e7e6390d514219cd59b1e94386c7c8b465f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482712
+X-GitHub-Login: klowdo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+docker-mcp-gateway: init at v0.36.0
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index d65ce380545a..176e905ed688 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule rec {
-   pname = "aws-vault";
--  version = "7.8.7";
-+  version = "7.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${version}";
--    hash = "sha256-q4I/sCFo8svf+XL+Eln5TWLvj1ggaRjUplSgV6M0f9s=";
-+    hash = "sha256-G80hDf6rpWzgkS1VESBGUpTcShvnuCH1OAiMboOz37k=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-tsIyY+L3Bvv/3uvRVkCGK4cAZXQyZSa0mUPDg8Aqml8=";
-+  vendorHash = "sha256-7ONAv0EooaseR5kpca8y2OX8yOKMID2xgkYC4rm4CcQ=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Adds the Docker MCP Gateway CLI plugin, which enables Docker to manage MCP (Model Context Protocol) servers. This tool acts as a gateway allowing AI applications to connect to external data sources and tools through the standardized MCP protocol.
+
+The package provides both a Docker CLI plugin (`docker mcp`) and a standalone binary (`docker-mcp`), with support for:
+- MCP server and client management
+- Secret management and OAuth authentication flows
+- Server catalog management
+- Secure access to services through Docker containers
+
+**Links:**
+- Homepage: https://github.com/docker/mcp-gateway
+- License: Apache 2.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482712
+base-commit: b1d06c70645bf9dabf25d0de0287cd1a34f00fea
