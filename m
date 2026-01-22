@@ -1,15 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrangler_1: mark as vulnerable; wrangler: 4.59.3 -> 4.60.0
-Date: Thu, 22 Jan 2026 13:46:00 +0000
-Message-ID: <482678.c3784503349@nixpkgs.nixlore.dev>
-In-Reply-To: <482678@nixpkgs.nixlore.dev>
-References: <482678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: split doc & man outputs
+Date: Thu, 22 Jan 2026 13:46:26 +0000
+Message-ID: <482672.r3692538481@nixpkgs.nixlore.dev>
+In-Reply-To: <482672@nixpkgs.nixlore.dev>
+References: <482672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482678#issuecomment-3784503349
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482672#pullrequestreview-3692538481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will backport the wrangler_1 manually/separately after this is merged.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
