@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iso4217: 1.14 -> 1.15
-Date: Thu, 22 Jan 2026 19:20:13 +0000
-Message-ID: <482781.patch.3ca0dc335e37@nixpkgs.nixlore.dev>
-In-Reply-To: <482781@nixpkgs.nixlore.dev>
-References: <482781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: fix missing libgomp dependency
+Date: Thu, 22 Jan 2026 19:23:06 +0000
+Message-ID: <482779.c3786269374@nixpkgs.nixlore.dev>
+In-Reply-To: <482779@nixpkgs.nixlore.dev>
+References: <482779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482781/commits/3ca0dc335e3793927a8bc48bf6d84e598ca97464
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482779#issuecomment-3786269374
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/iso4217/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/iso4217/default.nix b/pkgs/development/python-modules/iso4217/default.nix
-index 1750ab27d75d..53405cb97fb8 100644
---- a/pkgs/development/python-modules/iso4217/default.nix
-+++ b/pkgs/development/python-modules/iso4217/default.nix
-@@ -16,14 +16,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "iso4217";
--  version = "1.14";
-+  version = "1.15";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dahlia";
-     repo = "iso4217";
-     tag = version;
--    hash = "sha256-lGXNSUBv/So3UgqXQ5AksqrCJVoyU8icDCfOda7Y5BE=";
-+    hash = "sha256-YhYCCGMj5q+QeXWElysONbFkCVkcQeOPy/Tk4+fyNLk=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482779`
+Commit: `17a3c3b3b0acc034f997d0d0d748b58af12d71dd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.codediff-nvim
