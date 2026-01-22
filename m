@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] javaPackages.compiler.openjdk17: 17.0.17+10 -> 17.0.18+8
-Date: Thu, 22 Jan 2026 12:01:30 +0000
-Message-ID: <482362.merged.1769083290@nixpkgs.nixlore.dev>
-In-Reply-To: <482362@nixpkgs.nixlore.dev>
-References: <482362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.25 -> 1.1.30
+Date: Thu, 22 Jan 2026 12:02:17 +0000
+Message-ID: <482473.c3784030537@nixpkgs.nixlore.dev>
+In-Reply-To: <482473@nixpkgs.nixlore.dev>
+References: <482473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482362
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482473#issuecomment-3784030537
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ec5bfe59f8b2f3596232516de14b8212fd84d214.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482473`
+Commit: `acfc6f675f5a9d6d530c6a3ccfceb30a010a4edf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
