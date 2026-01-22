@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylint-odoo: 9.3.22 -> 10.0.0
-Date: Thu, 22 Jan 2026 19:56:31 +0000
-Message-ID: <482788.patch.47314ee12255@nixpkgs.nixlore.dev>
-In-Reply-To: <482788@nixpkgs.nixlore.dev>
-References: <482788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: don't define `passthru.updateScript`
+Date: Thu, 22 Jan 2026 19:57:49 +0000
+Message-ID: <482782.c3786408372@nixpkgs.nixlore.dev>
+In-Reply-To: <482782@nixpkgs.nixlore.dev>
+References: <482782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482788/commits/47314ee12255da7c76a75fa719beb3e2424f920b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482782#issuecomment-3786408372
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-odoo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If the bot started to look into packages without `updateScript`, we should report that `vimPlugins` should be excluded. 
 
-diff --git a/pkgs/development/python-modules/pylint-odoo/default.nix b/pkgs/development/python-modules/pylint-odoo/default.nix
-index 6e67fa12b5ea..9a9bd18d5902 100644
---- a/pkgs/development/python-modules/pylint-odoo/default.nix
-+++ b/pkgs/development/python-modules/pylint-odoo/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylint-odoo";
--  version = "9.3.22";
-+  version = "10.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OCA";
-     repo = "pylint-odoo";
-     tag = "v${version}";
--    hash = "sha256-qSeDnfZCdEtXAXeAJ+mEbDH5Fbxj9ghiucwlz1mIMnI=";
-+    hash = "sha256-6frC74nTM+J9O05oFGXFfyu5ol2jTzcBdH4zHgMT2u0=";
-   };
- 
-   pythonRelaxDeps = [
+I don't remember it ever being limited to those than expose `updateScript`. People just need to define it for the maintainer scripts and if they can't be updated through the automated bot method. I believe there is an annotation in code we can use to exclude a file. 
+
+https://nix-community.github.io/nixpkgs-update/nixpkgs-maintainer-faq/#nixpkgs-maintainer-faq
+
+> 
+> Disabling package updates
+> 
+> Updates can be disabled by adding a comment to the package:
+> 
+> # nixpkgs-update: no auto update
+> 
+> [Example in nixpkgs](https://github.com/NixOS/nixpkgs/blob/f2294037ad2b1345c5d9c2df0e81bdb00eab21f3/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix#L7)
+> Skiplist
+> 
+> We maintain a [Skiplist](https://github.com/nix-community/nixpkgs-update/blob/main/src/Skiplist.hs) of different things not to update. It is possible your package is triggering one of the skip criteria.
+> 
+> Python updates are skipped if they cause more than 100 rebuilds.
