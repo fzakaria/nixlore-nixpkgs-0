@@ -1,49 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/87] ocamlPackages.gitlab: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:14 +0000
-Message-ID: <482714.patch.ce430f7231b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/87] ocamlPackages.gluon: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:15 +0000
+Message-ID: <482714.patch.42d17b3d4a24@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/ce430f7231b54eba0f66b7f5ece5083107bd9c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/42d17b3d4a2474f36251cc78c421dbaa7ec6dacc
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/gitlab/default.nix | 8 ++++----
+ pkgs/development/ocaml-modules/gluon/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/gitlab/default.nix b/pkgs/development/ocaml-modules/gitlab/default.nix
-index 3f0255d29ec0..c2f57e351a67 100644
---- a/pkgs/development/ocaml-modules/gitlab/default.nix
-+++ b/pkgs/development/ocaml-modules/gitlab/default.nix
-@@ -11,14 +11,14 @@
-   stringext,
+diff --git a/pkgs/development/ocaml-modules/gluon/default.nix b/pkgs/development/ocaml-modules/gluon/default.nix
+index 9bc4408c28ab..49daf0af5034 100644
+--- a/pkgs/development/ocaml-modules/gluon/default.nix
++++ b/pkgs/development/ocaml-modules/gluon/default.nix
+@@ -10,14 +10,14 @@
+   uri,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "gitlab";
-   version = "0.1.8";
+   pname = "gluon";
+   version = "0.0.9";
  
-   src = fetchFromGitHub {
-     owner = "tmcgilchrist";
-     repo = "ocaml-gitlab";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-7pUpH1SoP4eW8ild5j+Tcy+aTXq0+eSkhKUOXJ6Z30k=";
+   minimalOCamlVersion = "5.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/riot-ml/gluon/releases/download/${version}/gluon-${version}.tbz";
++    url = "https://github.com/riot-ml/gluon/releases/download/${finalAttrs.version}/gluon-${finalAttrs.version}.tbz";
+     hash = "sha256-YWJCPokY1A7TGqCGoxJl14oKDVeMNybEEB7KiK92WSo=";
    };
  
-@@ -46,7 +46,7 @@ buildDunePackage rec {
-     homepage = "https://github.com/tmcgilchrist/ocaml-gitlab";
-     description = "Native OCaml bindings to Gitlab REST API v4";
-     license = lib.licenses.bsd3;
--    changelog = "https://github.com/tmcgilchrist/ocaml-gitlab/releases/tag/${version}";
-+    changelog = "https://github.com/tmcgilchrist/ocaml-gitlab/releases/tag/${finalAttrs.version}";
-     maintainers = with lib.maintainers; [ zazedd ];
+@@ -40,8 +40,8 @@ buildDunePackage rec {
+   meta = {
+     description = "Minimal, portable, and fast API on top of the operating-system's evented I/O API";
+     homepage = "https://github.com/riot-ml/gluon";
+-    changelog = "https://github.com/riot-ml/gluon/blob/${version}/CHANGES.md";
++    changelog = "https://github.com/riot-ml/gluon/blob/${finalAttrs.version}/CHANGES.md";
+     license = lib.licenses.mit;
+     maintainers = [ ];
    };
 -}
 +})
