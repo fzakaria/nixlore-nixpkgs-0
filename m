@@ -1,46 +1,36 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-cabal-hashes: set pname and version
-Date: Thu, 22 Jan 2026 07:23:04 +0000
-Message-ID: <482573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-cabal-hashes: set pname and version
+Date: Thu, 22 Jan 2026 07:23:05 +0000
+Message-ID: <482573.patch.44177dd3894b@nixpkgs.nixlore.dev>
+In-Reply-To: <482573@nixpkgs.nixlore.dev>
+References: <482573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482573/commits/44177dd3894be4eacdd2edac5bb1931ed4fb5014
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482573
-base-commit: 5ec3546a11077fb67f9649eac28dbd2ef8e99f2e
+ pkgs/data/misc/hackage/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index b283f2025e0d..59ad90bc350a 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -4,8 +4,10 @@
+ let
+   pin = lib.importJSON ./pin.json;
+ in
+-fetchurl {
++fetchurl (finalAttrs: {
+   inherit (pin) url sha256;
+-  name = "all-cabal-hashes-${lib.substring 0 7 pin.commit}.tar.gz";
++  name = "${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++  pname = "all-cabal-hashes";
++  version = lib.substring 0 7 pin.commit;
+   passthru.updateScript = ../../../../maintainers/scripts/haskell/update-hackage.sh;
+-}
++})
