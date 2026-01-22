@@ -1,46 +1,65 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmux: modernize, adopt
-Date: Thu, 22 Jan 2026 02:49:53 +0000
-Message-ID: <482522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmux: modernize, add versionCheckHook
+Date: Thu, 22 Jan 2026 02:49:54 +0000
+Message-ID: <482522.patch.d75b80889686@nixpkgs.nixlore.dev>
+In-Reply-To: <482522@nixpkgs.nixlore.dev>
+References: <482522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482522/commits/d75b80889686fca337e49923cd70c979beecd6c2
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482522
-base-commit: f97895566bba89b532e8d506b2017e20f564d7bf
+ pkgs/by-name/tm/tmux/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
+index 35a49b04d009..05c323f106dd 100644
+--- a/pkgs/by-name/tm/tmux/package.nix
++++ b/pkgs/by-name/tm/tmux/package.nix
+@@ -16,6 +16,8 @@
+   withUtempter ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl,
+   libutempter,
+   withSixel ? true,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "tmux";
+     repo = "tmux";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-VwOyR9YYhA/uyVRJbspNrKkJWJGYFFktwPnnwnIJ97s=";
+   };
+ 
+@@ -64,6 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
+     echo "${finalAttrs.passthru.terminfo}" >> $out/nix-support/propagated-user-env-packages
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "-V";
++  doInstallCheck = true;
++
+   passthru = {
+     terminfo = runCommand "tmux-terminfo" { nativeBuildInputs = [ ncurses ]; } (
+       if stdenv.hostPlatform.isDarwin then
+@@ -81,10 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
+           ln -sv ${ncurses}/share/terminfo/t/{tmux,tmux-256color,tmux-direct} $out/share/terminfo/t
+         ''
+     );
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
+     homepage = "https://tmux.github.io/";
++    downloadPage = "https://github.com/tmux/tmux";
+     description = "Terminal multiplexer";
+     longDescription = ''
+       tmux is intended to be a modern, BSD-licensed alternative to programs such as GNU screen. Major features include:
