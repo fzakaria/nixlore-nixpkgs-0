@@ -1,17 +1,15 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.ghcup: deprecate
-Date: Thu, 22 Jan 2026 17:24:53 +0000
-Message-ID: <481229.rc2717887467@nixpkgs.nixlore.dev>
-In-Reply-To: <481229.rc2711746334@nixpkgs.nixlore.dev>
-References: <481229@nixpkgs.nixlore.dev> <481229.rc2711746334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Thu, 22 Jan 2026 17:29:11 +0000
+Message-ID: <481112.c3785699496@nixpkgs.nixlore.dev>
+In-Reply-To: <481112@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481229#discussion_r2717887467
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3785699496
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-
-I followed an example with `haskell-language-server` in `configuration-ghc-9.4.nix` on my latest revision.
+@ofborg build grub2
