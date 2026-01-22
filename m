@@ -1,45 +1,52 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/81] ocamlPackages.decompress: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 01:32:13 +0000
-Message-ID: <482503.patch.d6aab9920e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/81] ocamlPackages.dedukti: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 01:32:14 +0000
+Message-ID: <482503.patch.3e059aecbdeb@nixpkgs.nixlore.dev>
 In-Reply-To: <482503@nixpkgs.nixlore.dev>
 References: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/d6aab9920e4de17232f556738e97e978a2fc7ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503/commits/3e059aecbdeb7aba50943fcfdb3b2c3c7c8748a8
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/decompress/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/dedukti/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/decompress/default.nix b/pkgs/development/ocaml-modules/decompress/default.nix
-index 470d357997b5..8e6ef34a1578 100644
---- a/pkgs/development/ocaml-modules/decompress/default.nix
-+++ b/pkgs/development/ocaml-modules/decompress/default.nix
-@@ -17,14 +17,14 @@
-   bos,
+diff --git a/pkgs/development/ocaml-modules/dedukti/default.nix b/pkgs/development/ocaml-modules/dedukti/default.nix
+index 6e56eab01494..e1f376d88fc9 100644
+--- a/pkgs/development/ocaml-modules/dedukti/default.nix
++++ b/pkgs/development/ocaml-modules/dedukti/default.nix
+@@ -6,7 +6,7 @@
+   menhir,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "decompress";
-   version = "1.5.3";
+   pname = "dedukti";
+   version = "2.7";
  
-   minimalOCamlVersion = "4.08";
+@@ -14,8 +14,8 @@ buildDunePackage rec {
  
-   src = fetchurl {
--    url = "https://github.com/mirage/decompress/releases/download/v${version}/decompress-${version}.tbz";
-+    url = "https://github.com/mirage/decompress/releases/download/v${finalAttrs.version}/decompress-${finalAttrs.version}.tbz";
-     hash = "sha256-+R5peL7/P8thRA0y98mcmfHoZUtPsYQIdB02A1NzrGA=";
+   src = fetchFromGitHub {
+     owner = "Deducteam";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "dedukti";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-SFxbgq2znO+OCEFzuekVquvtOEuCQanseKy+iZAeWbc=";
    };
  
-@@ -54,4 +54,4 @@ buildDunePackage rec {
-     maintainers = [ lib.maintainers.vbgl ];
-     mainProgram = "decompress.pipe";
+@@ -28,7 +28,7 @@ buildDunePackage rec {
+     homepage = "https://deducteam.github.io";
+     description = "Logical framework based on the λΠ-calculus modulo rewriting";
+     license = lib.licenses.cecill-b;
+-    changelog = "https://github.com/Deducteam/Dedukti/raw/${version}/CHANGELOG.md";
++    changelog = "https://github.com/Deducteam/Dedukti/raw/${finalAttrs.version}/CHANGELOG.md";
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
 -}
 +})
