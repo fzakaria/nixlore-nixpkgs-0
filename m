@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uuid-utils: 0.13.0 -> 0.14.0
-Date: Thu, 22 Jan 2026 21:44:44 +0000
-Message-ID: <482541.r3694732824@nixpkgs.nixlore.dev>
-In-Reply-To: <482541@nixpkgs.nixlore.dev>
-References: <482541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 21:45:01 +0000
+Message-ID: <482512.c3786871833@nixpkgs.nixlore.dev>
+In-Reply-To: <482512@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482541#pullrequestreview-3694732824
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#issuecomment-3786871833
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Fixed the logic of the docker group warning
