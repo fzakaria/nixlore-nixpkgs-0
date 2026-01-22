@@ -1,55 +1,39 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.9 -> 0.9.10
-Date: Thu, 22 Jan 2026 19:52:45 +0000
-Message-ID: <482786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mypyllant: 0.9.8 -> 0.9.9
+Date: Thu, 22 Jan 2026 19:52:46 +0000
+Message-ID: <482786.patch.d6f56f81ac0e@nixpkgs.nixlore.dev>
+In-Reply-To: <482786@nixpkgs.nixlore.dev>
+References: <482786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482786/commits/d6f56f81ac0e3581cac97e2d1f2afb31886a4e83
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an update of 2 python packages. This PR is based on #482700 and fixes it.
-closes https://github.com/NixOS/nixpkgs/pull/482700
-
-Changelog for mypyllant is: https://github.com/signalkraft/myPyllant/releases/tag/v0.9.9
-
-Changelog for the mypyllant home assistant component is: https://github.com/signalkraft/mypyllant-component/releases/tag/v0.9.10
-
-## Things done
-
-I verified that this work with my Home Assistant deployment and my Vaillant heat pump.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482786
-base-commit: 1986a0d98b8ee2e94f4ec49c5a94edc765cc93d4
+ pkgs/development/python-modules/mypyllant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mypyllant/default.nix b/pkgs/development/python-modules/mypyllant/default.nix
+index 77f1f0c9980f..82563845796b 100644
+--- a/pkgs/development/python-modules/mypyllant/default.nix
++++ b/pkgs/development/python-modules/mypyllant/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mypyllant";
+-  version = "0.9.8";
++  version = "0.9.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "signalkraft";
+     repo = "myPyllant";
+     tag = "v${version}";
+-    hash = "sha256-eneAFJ4xRL8EKj8Act/YcW7Gx0B85u0g3LTWPlI/B/0=";
++    hash = "sha256-wvqlTlcNy/ue2yfrQyS93vfRSOTsHbvARI+7BKuUuYs=";
+   };
+ 
+   build-system = [
