@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libclipboard: use pname instead of name
-Date: Thu, 22 Jan 2026 09:17:18 +0000
-Message-ID: <482609.c3783354616@nixpkgs.nixlore.dev>
-In-Reply-To: <482609@nixpkgs.nixlore.dev>
-References: <482609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: use native distribution
+Date: Thu, 22 Jan 2026 09:17:25 +0000
+Message-ID: <482591.rc2716012530@nixpkgs.nixlore.dev>
+In-Reply-To: <482591.rc2715941528@nixpkgs.nixlore.dev>
+References: <482591@nixpkgs.nixlore.dev> <482591.rc2715941528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482609#issuecomment-3783354616
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#discussion_r2716012530
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- seems to be an instance of: https://github.com/NixOS/nixpkgs/issues/103997
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -5,60 +5,44 @@
+> [...]
+> -          ]
+> -          # the following packages are required for the sandbox to work (Linux only)
+> -          ++ lib.optionals stdenv.hostPlatform.isLinux [
+> -            bubblewrap
+> -            socat
+> -          ]
+> -        )
+> -      }
+
+did you try `/sandbox` ?
