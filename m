@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 143.0.3650.139 -> 144.0.3719.82
-Date: Thu, 22 Jan 2026 11:41:15 +0000
-Message-ID: <482505.c3783947733@nixpkgs.nixlore.dev>
-In-Reply-To: <482505@nixpkgs.nixlore.dev>
-References: <482505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.ibis-framework: fix build
+Date: Thu, 22 Jan 2026 11:43:18 +0000
+Message-ID: <482301.merged.1769082198@nixpkgs.nixlore.dev>
+In-Reply-To: <482301@nixpkgs.nixlore.dev>
+References: <482301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482505#issuecomment-3783947733
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482301
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #482650
+Merged into master as 8bef9791b2ee5c8a39d3a27299a8617e24bee813.
