@@ -1,52 +1,46 @@
-From: "Nintron" <nintron@sent.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quai-cli-wallet: init at 1.0.1
-Date: Thu, 22 Jan 2026 23:42:42 +0000
-Message-ID: <482850.patch.b57315cda0e4@nixpkgs.nixlore.dev>
-In-Reply-To: <482850@nixpkgs.nixlore.dev>
-References: <482850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.csvw: 1.11.0 -> 3.7.0
+Date: Thu, 22 Jan 2026 23:42:59 +0000
+Message-ID: <482851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482850/commits/b57315cda0e4fdd6f0f638575948ce1f44169a96
-X-GitHub-Login: Nintron27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482851
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quai-cli-wallet/package.nix | 27 +++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/qu/quai-cli-wallet/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/qu/quai-cli-wallet/package.nix b/pkgs/by-name/qu/quai-cli-wallet/package.nix
-new file mode 100644
-index 000000000000..9eddb0e03bcf
---- /dev/null
-+++ b/pkgs/by-name/qu/quai-cli-wallet/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "quai-cli-wallet";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "dominant-strategies";
-+    repo = "quai-cli-wallet";
-+    tag = version;
-+    hash = "sha256-yjchqrwjMNjp9+qBgAJqvrA0BMtHMkeKA04ZSY9Mawc=";
-+  };
-+
-+  npmDepsHash = "sha256-tmnc9TDfyj3OP9buWEJH02/Erg+6vELgLinDs9jtcb0=";
-+
-+  meta = {
-+    description = "A command-line wallet for Quai Network";
-+    mainProgram = "quai-cli-wallet";
-+    homepage = "https://github.com/dominant-strategies/quai-cli-wallet";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nintron ];
-+  };
-+}
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482851
+base-commit: 753ff9244fab8cc39a4dd20ab8e83cd8596e8f65
