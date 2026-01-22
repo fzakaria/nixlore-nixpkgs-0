@@ -1,46 +1,59 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/82] ocamlPackages.lame: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:12 +0000
-Message-ID: <482737.patch.c4c08c9931a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/82] ocamlPackages.landmarks: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:13 +0000
+Message-ID: <482737.patch.5dd15df9873d@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/c4c08c9931a20d76c84d01582e2259495f2b13c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/5dd15df9873da25a645c57f1a2ebf120e6e79729
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lame/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/landmarks/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lame/default.nix b/pkgs/development/ocaml-modules/lame/default.nix
-index f0db47138606..0e1c15c227f1 100644
---- a/pkgs/development/ocaml-modules/lame/default.nix
-+++ b/pkgs/development/ocaml-modules/lame/default.nix
-@@ -7,7 +7,7 @@
-   lame,
+diff --git a/pkgs/development/ocaml-modules/landmarks/default.nix b/pkgs/development/ocaml-modules/landmarks/default.nix
+index 40375794fd0c..757417c82f23 100644
+--- a/pkgs/development/ocaml-modules/landmarks/default.nix
++++ b/pkgs/development/ocaml-modules/landmarks/default.nix
+@@ -5,7 +5,7 @@
+   ocaml,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "lame";
-   version = "0.3.7";
- 
-@@ -16,7 +16,7 @@ buildDunePackage rec {
+   pname = "landmarks";
+   version = "1.5";
+   minimalOCamlVersion = "4.08";
+@@ -13,14 +13,14 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-lame";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-/ZzoGFQQrBf17TaBPSFDQ1yHaQnva56YLmscOacrKBI=";
+     owner = "LexiFi";
+     repo = "landmarks";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-eIq02D19OzDOrMDHE1Ecrgk+T6s9vj2X6B2HY+z+K8Q=";
    };
  
-@@ -30,4 +30,4 @@ buildDunePackage rec {
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ dandellion ];
+   doCheck = lib.versionAtLeast ocaml.version "4.08" && lib.versionOlder ocaml.version "5.0";
+ 
+   meta = {
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     description = "Simple Profiling Library for OCaml";
+     longDescription = ''
+       Landmarks is a simple profiling library for OCaml. It provides
+@@ -28,8 +28,8 @@ buildDunePackage rec {
+       instrumentation of the code may either done by hand, automatically or
+       semi-automatically using the ppx pepreprocessor (see landmarks-ppx package).
+     '';
+-    changelog = "https://raw.githubusercontent.com/LexiFi/landmarks/refs/tags/v${version}/CHANGES.md";
++    changelog = "https://raw.githubusercontent.com/LexiFi/landmarks/refs/tags/v${finalAttrs.version}/CHANGES.md";
+     maintainers = with lib.maintainers; [ kenran ];
+     license = lib.licenses.mit;
    };
 -}
 +})
