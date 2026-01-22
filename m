@@ -1,34 +1,23 @@
-From: "Erik Skytthe" <ers@dbc.dk>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Containerd: fix(oci): apply absolute symlink resolution to /etc/group #12925
-Date: Thu, 22 Jan 2026 16:56:31 +0000
-Message-ID: <482748.patch.d57fb22fa355@nixpkgs.nixlore.dev>
-In-Reply-To: <482748@nixpkgs.nixlore.dev>
-References: <482748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop{,-bin}: 7.85.0 -> 7.86.0
+Date: Thu, 22 Jan 2026 16:56:38 +0000
+Message-ID: <482653.rc2717777123@nixpkgs.nixlore.dev>
+In-Reply-To: <482653.rc2717406802@nixpkgs.nixlore.dev>
+References: <482653@nixpkgs.nixlore.dev> <482653.rc2717406802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482748/commits/d57fb22fa35527e6622afcb06d08e0cdf01aacf6
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482653#discussion_r2717777123
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerd/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/si/signal-desktop/libsignal-node.nix b/pkgs/by-name/si/signal-desktop/libsignal-node.nix
+> @@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-WQdaE9RqRn0/DldUC8FgLALagVGit0Cd3n90t0nEgUs=";
+>    };
+>  
+> -  cargoHash = "sha256-2vIEBQmMBLppk4/t8mvR1n2K/YWUtUaxNl9SpUCNVM8=";
+> +  cargoHash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
 
-diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 56bd3bed8ec1..4e27d8fa8f16 100644
---- a/pkgs/by-name/co/containerd/package.nix
-+++ b/pkgs/by-name/co/containerd/package.nix
-@@ -46,6 +46,11 @@ buildGoModule rec {
-       url = "https://github.com/containerd/containerd/commit/9bbb1309f051e54b51484fa0efbfe93e26223a2d.patch";
-       hash = "sha256-QK+WGJRjJxro26MF04yGYcfAtNvoAZqAUYg8UzEOVqM=";
-     })
-+    (fetchpatch2 {
-+      # fix(oci): apply absolute symlink resolution to /etc/group #12925
-+      url = "https://github.com/containerd/containerd/commit/fc406dbc5ce50d05e37557e58eb00106d416b014.patch";
-+      hash = "sha256-Z/3GJHyrhv6UbGsFMzwLJljz4O68GLSvojRBjo/GEpI=";
-+    })
-   ];
- 
-   postPatch = ''
+Okay, I blanked out all the hashes in that file and rebuilt that drv, seems this change is a bug in the update script. I've dropped this change.
