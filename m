@@ -1,27 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci: auto add '8.has: package (new)' and '8.has: package (update)' labels
-Date: Thu, 22 Jan 2026 00:14:56 +0000
-Message-ID: <482478.rc2714827742@nixpkgs.nixlore.dev>
-In-Reply-To: <482478.rc2714784074@nixpkgs.nixlore.dev>
-References: <482478@nixpkgs.nixlore.dev> <482478.rc2714784074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigquery-emulator: use pname and version instead of name
+Date: Thu, 22 Jan 2026 00:15:20 +0000
+Message-ID: <482450.c3781793491@nixpkgs.nixlore.dev>
+In-Reply-To: <482450@nixpkgs.nixlore.dev>
+References: <482450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478#discussion_r2714827742
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482450#issuecomment-3781793491
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-> @@ -304,9 +321,35 @@ module.exports = async ({ github, context, core, dry }) => {
-> [...]
-> +        ...context.repo,
-> +        pull_number,
-> +        per_page: 100,
-> +      })
-> +      const commitMessages = prCommits.map((c) => c.commit.message)
-> +
-> +      // Label new package PRs: "packagename: init at X.Y.Z"
-> +      const newPackagePattern = /: init at\b/
+## `nixpkgs-review` result
 
-I'll better tweak regex, module additions already detected by ci
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482450`
+Commit: `525cf221bbbd04fa86d945283b59409f52dc01fd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bigquery-emulator
