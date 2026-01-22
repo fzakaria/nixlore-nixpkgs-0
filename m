@@ -1,15 +1,19 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memos: 0.25.2 -> 0.25.3
-Date: Thu, 22 Jan 2026 15:48:16 +0000
-Message-ID: <466674.c3785136941@nixpkgs.nixlore.dev>
-In-Reply-To: <466674@nixpkgs.nixlore.dev>
-References: <466674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: resolve shellcheck warnings
+Date: Thu, 22 Jan 2026 17:33:41 +0000
+Message-ID: <466869.r3693705402@nixpkgs.nixlore.dev>
+In-Reply-To: <466869@nixpkgs.nixlore.dev>
+References: <466869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466674#issuecomment-3785136941
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466869#pullrequestreview-3693705402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be backporting this PR due to multiple vulnerabilities in 0.25.2.
+Approved.
+
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
