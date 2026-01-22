@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxml: fix cross-compilation
-Date: Thu, 22 Jan 2026 03:24:25 +0000
-Message-ID: <481481.merged.1769052265@nixpkgs.nixlore.dev>
-In-Reply-To: <481481@nixpkgs.nixlore.dev>
-References: <481481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.109.1 -> 0.110.0
+Date: Thu, 22 Jan 2026 03:51:04 +0000
+Message-ID: <481226.c3782371960@nixpkgs.nixlore.dev>
+In-Reply-To: <481226@nixpkgs.nixlore.dev>
+References: <481226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481481
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481226#issuecomment-3782371960
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0481ae95ec22d138e7305ac2f2122e3b055432a8.
+it never clicked for me it's just those three in there, having nushell moved to `pkgs/by-name` would be a huge boon for not letting plugins fall behind every other cycle.
