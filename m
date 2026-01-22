@@ -1,17 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ci: auto add '8.has: package (new)' and '8.has: package (update)' labels
-Date: Thu, 22 Jan 2026 00:05:30 +0000
-Message-ID: <482478.r3689928700@nixpkgs.nixlore.dev>
-In-Reply-To: <482478@nixpkgs.nixlore.dev>
-References: <482478@nixpkgs.nixlore.dev>
+Date: Thu, 22 Jan 2026 00:07:35 +0000
+Message-ID: <482478.rc2714802322@nixpkgs.nixlore.dev>
+In-Reply-To: <482478.rc2714778211@nixpkgs.nixlore.dev>
+References: <482478@nixpkgs.nixlore.dev> <482478.rc2714778211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478#pullrequestreview-3689928700
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478#discussion_r2714802322
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took a quick look, overall looks great!
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -304,9 +321,35 @@ module.exports = async ({ github, context, core, dry }) => {
+> [...]
+> +        newPackagePattern.test(msg),
+> +      )
+> +      evalLabels['8.has: package (new)'] =
+> +        hasNewPackages && commitsIndicateNewPackage
+> +
+> +      // Label package update PRs: "packagename: X.Y.Z -> A.B.C"
+> +      // Matches versions like: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
+> +      const updatePackagePattern = /: [\w.-]+ -> [\w.-]+/
 
-Thanks for figuring out the bot fork compatibility! I was running into it a few days ago.
+Some commits also use the `→` character instead of `->`.
