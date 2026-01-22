@@ -1,31 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simutrans: set pname and version instead of name
-Date: Thu, 22 Jan 2026 07:23:32 +0000
-Message-ID: <482575.patch.59dd9ba84c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <482575@nixpkgs.nixlore.dev>
-References: <482575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] balatro-mod-manager: init at 0.3.8
+Date: Thu, 22 Jan 2026 07:23:49 +0000
+Message-ID: <482559.c3782928208@nixpkgs.nixlore.dev>
+In-Reply-To: <482559@nixpkgs.nixlore.dev>
+References: <482559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482575/commits/59dd9ba84c5b1df507ba4cd2064b1c7a9899140c
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482559#issuecomment-3782928208
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simutrans/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/si/simutrans/package.nix b/pkgs/by-name/si/simutrans/package.nix
-index b4a01db9642f..a98eada88762 100644
---- a/pkgs/by-name/si/simutrans/package.nix
-+++ b/pkgs/by-name/si/simutrans/package.nix
-@@ -114,7 +114,7 @@ let
-   withPaks =
-     paks:
-     buildEnv {
--      inherit (binaries) name;
-+      inherit (binaries) pname version;
-       paths = [ binaries ] ++ paks;
-       postBuild = ''
-         rm "$out/bin" && mkdir "$out/bin"
+It's probably the best. In `nixpkgs` it's mostly preffered to build from source if possible 👍
