@@ -1,45 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lovely-injector: 0.8.0 -> 0.9.0
-Date: Thu, 22 Jan 2026 01:56:38 +0000
-Message-ID: <482509.patch.4aaec2fa5c66@nixpkgs.nixlore.dev>
-In-Reply-To: <482509@nixpkgs.nixlore.dev>
-References: <482509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github/labeler: fix auto-tag backport for .github/actions
+Date: Thu, 22 Jan 2026 01:59:11 +0000
+Message-ID: <482510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482509/commits/4aaec2fa5c66d5d8c3864d5ae4c4ffeb0e23cf8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482510
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lovely-injector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As observed in https://github.com/NixOS/nixpkgs/pull/482470#issuecomment-3781925048, `.github/actions/*` does not match deeply nested files like `.github/actions/checkout/action.yml`. Instead, we need a recursive glob like `**/*`.
 
-diff --git a/pkgs/by-name/lo/lovely-injector/package.nix b/pkgs/by-name/lo/lovely-injector/package.nix
-index 65c6d515bea4..af5cddf8d839 100644
---- a/pkgs/by-name/lo/lovely-injector/package.nix
-+++ b/pkgs/by-name/lo/lovely-injector/package.nix
-@@ -7,7 +7,7 @@
-   cmake,
- }:
- let
--  version = "0.8.0";
-+  version = "0.9.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "lovely-injector";
-@@ -16,11 +16,11 @@ rustPlatform.buildRustPackage {
-     owner = "ethangreen-dev";
-     repo = "lovely-injector";
-     tag = "v${version}";
--    hash = "sha256-leTe7j4RTqc6BkiS7W5e0viK8FEwJpPLNoyf4GLOI3E=";
-+    hash = "sha256-TzBxyIf7MjzsdFaJLBp2dXWNj5sOXyoMifaaztNIOog=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-MnXB2ho48VPYtFSnGHGkuSv1eprOhmj4wMG2YmFSGec=";
-+  cargoHash = "sha256-4ECH8E/GuV2NYvvjSkanmj4gPIahY40HlCrhR2aFJ5M=";
-   cargoBuildFlags = [
-     "--package"
-     "lovely-unix"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482510
+base-commit: d24b15efd94e3ceebd1bbd0066b68abea5c7df66
