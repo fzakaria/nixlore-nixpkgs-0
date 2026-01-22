@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdk: 5.0-20251014 -> 5.0-20260119
-Date: Thu, 22 Jan 2026 10:18:20 +0000
-Message-ID: <481953.merged.1769077100@nixpkgs.nixlore.dev>
-In-Reply-To: <481953@nixpkgs.nixlore.dev>
-References: <481953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.77 -> 0.1.86
+Date: Thu, 22 Jan 2026 10:21:23 +0000
+Message-ID: <482054.r3691692390@nixpkgs.nixlore.dev>
+In-Reply-To: <482054@nixpkgs.nixlore.dev>
+References: <482054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481953
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482054#pullrequestreview-3691692390
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 726630a808a72b79784cd632e59b81cbbd824210.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>
