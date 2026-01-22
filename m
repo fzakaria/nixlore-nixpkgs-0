@@ -1,99 +1,46 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.1.25 -> 1.1.30
-Date: Thu, 22 Jan 2026 01:30:46 +0000
-Message-ID: <482473.c3781995215@nixpkgs.nixlore.dev>
-In-Reply-To: <482473@nixpkgs.nixlore.dev>
-References: <482473@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/81] various: migrate ocaml packages to finalAttrs pattern #2
+Date: Thu, 22 Jan 2026 01:31:35 +0000
+Message-ID: <482503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482473#issuecomment-3781995215
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482503
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 482473`
-Commit: [`90d56006cadbd472ed06fcc54b6e5106072dae62`](https://github.com/NixOS/nixpkgs/commit/90d56006cadbd472ed06fcc54b6e5106072dae62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90d56006cadbd472ed06fcc54b6e5106072dae62..pull/482473/head))
-Merge: [`a2dcc6a8f23182bd9c361f4ca9850e4bab9de2e5`](https://github.com/NixOS/nixpkgs/commit/a2dcc6a8f23182bd9c361f4ca9850e4bab9de2e5)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21232234907
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-
-Error logs: `x86_64-linux`
-
-opencode
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/j95ds02lvykcvgmsbv5bqc35mry7h7qh-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-applying patch /nix/store/816rw03vxi93qb2hr6g13hhj823ylrsg-relax-bun-version-check.patch
-patching file packages/script/src/index.ts
-Hunk #1 FAILED at 10.
-1 out of 1 hunk FAILED -- saving rejects to file packages/script/src/index.ts.rej</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-
-Error logs: `aarch64-linux`
-
-opencode
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/j95ds02lvykcvgmsbv5bqc35mry7h7qh-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-applying patch /nix/store/816rw03vxi93qb2hr6g13hhj823ylrsg-relax-bun-version-check.patch
-patching file packages/script/src/index.ts
-Hunk #1 FAILED at 10.
-1 out of 1 hunk FAILED -- saving rejects to file packages/script/src/index.ts.rej</pre>
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- opencode
-
----
-
-Error logs: `aarch64-darwin`
-
-opencode
-<pre>Using versionCheckHook
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/j95ds02lvykcvgmsbv5bqc35mry7h7qh-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-applying patch /nix/store/816rw03vxi93qb2hr6g13hhj823ylrsg-relax-bun-version-check.patch
-patching file packages/script/src/index.ts
-Hunk #1 FAILED at 10.
-1 out of 1 hunk FAILED -- saving rejects to file packages/script/src/index.ts.rej</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/482503
+base-commit: d18908c90efa6b12f925b465c5e71de49b2bb963
