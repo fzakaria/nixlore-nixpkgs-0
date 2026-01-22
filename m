@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steel-language-server: init at 0-unstable-2026-01-15
-Date: Tue, 20 Jan 2026 11:55:52 +0000
-Message-ID: <452978.merged.1768910152@nixpkgs.nixlore.dev>
-In-Reply-To: <452978@nixpkgs.nixlore.dev>
-References: <452978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] courier-unicode: 2.4.0 -> 2.5.0
+Date: Thu, 22 Jan 2026 15:46:08 +0000
+Message-ID: <452912.merged.1769096768@nixpkgs.nixlore.dev>
+In-Reply-To: <452912@nixpkgs.nixlore.dev>
+References: <452912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452978
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11303cd95fb5b99a7e0fc7a887bfbafdca205d36.
+Merged into master as d0f6ac683a1b3b4ca524e6b1b534e9d133bcc453.
