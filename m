@@ -1,52 +1,47 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oama: 0.20.2 -> 0.22.0
-Date: Thu, 22 Jan 2026 05:13:10 +0000
-Message-ID: <482536.c3782532683@nixpkgs.nixlore.dev>
-In-Reply-To: <482536@nixpkgs.nixlore.dev>
-References: <482536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] status-im: 2.29.0 -> 2.36.1
+Date: Thu, 22 Jan 2026 05:18:41 +0000
+Message-ID: <482545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482536#issuecomment-3782532683
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482545
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 482536`
-Commit: [`e54e8ea1501c9ab6637323a68af6c0684b52f830`](https://github.com/NixOS/nixpkgs/commit/e54e8ea1501c9ab6637323a68af6c0684b52f830) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e54e8ea1501c9ab6637323a68af6c0684b52f830..pull/482536/head))
-Merge: [`98f3bc85b7779c4f4f6e886ce41a63d81f8bff05`](https://github.com/NixOS/nixpkgs/commit/98f3bc85b7779c4f4f6e886ce41a63d81f8bff05)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/21236666878
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oama
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oama
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- oama
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- oama
-- oama.doc
+GitHub: https://github.com/NixOS/nixpkgs/pull/482545
+base-commit: f46f869ae2987de2f80d57b638c30ccc8b478a93
