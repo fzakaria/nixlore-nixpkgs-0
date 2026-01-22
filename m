@@ -1,48 +1,45 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] ocamlPackages.otfed: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:08 +0000
-Message-ID: <482768.patch.7cebe6c5c20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] ocamlPackages.otr: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:09 +0000
+Message-ID: <482768.patch.dd47b8b1d661@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/7cebe6c5c20f32d937a2fc5c776dc2bbe5db8800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/dd47b8b1d66121ce6e6e285b1be542b72838b9a2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/otfed/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/otr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/otfed/default.nix b/pkgs/development/ocaml-modules/otfed/default.nix
-index b33036380e17..319f7d7fad14 100644
---- a/pkgs/development/ocaml-modules/otfed/default.nix
-+++ b/pkgs/development/ocaml-modules/otfed/default.nix
-@@ -9,7 +9,7 @@
-   alcotest,
+diff --git a/pkgs/development/ocaml-modules/otr/default.nix b/pkgs/development/ocaml-modules/otr/default.nix
+index efeb335cc489..5420a3dfd179 100644
+--- a/pkgs/development/ocaml-modules/otr/default.nix
++++ b/pkgs/development/ocaml-modules/otr/default.nix
+@@ -10,14 +10,14 @@
+   base64,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "otfed";
-   version = "0.3.1";
+   pname = "otr";
+   version = "1.0.0";
  
-@@ -17,8 +17,8 @@ buildDunePackage rec {
+   minimalOCamlVersion = "4.13";
  
-   src = fetchFromGitHub {
-     owner = "gfngfn";
--    repo = pname;
--    rev = version;
-+    repo = "otfed";
-+    rev = finalAttrs.version;
-     hash = "sha256-6QCom9nrz0B5vCmuBzqsM0zCs8tBLJC6peig+vCgMVA=";
+   src = fetchurl {
+-    url = "https://github.com/hannesm/ocaml-otr/releases/download/v${version}/otr-${version}.tbz";
++    url = "https://github.com/hannesm/ocaml-otr/releases/download/v${finalAttrs.version}/otr-${finalAttrs.version}.tbz";
+     hash = "sha256-/CcVqLbdylB+LqpKNETkpvQ8SEAIcEFCO1MZqvdmJWU=";
    };
  
-@@ -44,4 +44,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -38,4 +38,4 @@ buildDunePackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ sternenseemann ];
    };
 -}
 +})
