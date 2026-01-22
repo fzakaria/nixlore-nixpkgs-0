@@ -1,46 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/87] ocamlPackages.jingoo: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:45 +0000
-Message-ID: <482714.patch.57943daa3a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/87] ocamlPackages.jose: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:46 +0000
+Message-ID: <482714.patch.938c15ceddf4@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/57943daa3a3980551dc840661b7601b4613a3931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/938c15ceddf4a1cddb6f5717cbc777ce7ed8a4b7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/jingoo/default.nix | 6 +++---
+ pkgs/development/ocaml-modules/jose/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
-index ac56e2b44bb0..531e039158ba 100644
---- a/pkgs/development/ocaml-modules/jingoo/default.nix
-+++ b/pkgs/development/ocaml-modules/jingoo/default.nix
-@@ -12,7 +12,7 @@
-   ounit2,
+diff --git a/pkgs/development/ocaml-modules/jose/default.nix b/pkgs/development/ocaml-modules/jose/default.nix
+index 6e6a59e0dbe5..a32201228299 100644
+--- a/pkgs/development/ocaml-modules/jose/default.nix
++++ b/pkgs/development/ocaml-modules/jose/default.nix
+@@ -11,12 +11,12 @@
+   zarith,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "jingoo";
-   version = "1.4.4";
+   pname = "jose";
+   version = "0.10.0";
  
-@@ -21,7 +21,7 @@ buildDunePackage rec {
-   src = fetchFromGitHub {
-     owner = "tategakibunko";
-     repo = "jingoo";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-qIw69OE7wYyZYKnIc9QrmF8MzY5Fg5pBFyIpexmaYxA=";
+   src = fetchurl {
+-    url = "https://github.com/ulrikstrid/ocaml-jose/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/ulrikstrid/ocaml-jose/releases/download/v${finalAttrs.version}/jose-${finalAttrs.version}.tbz";
+     hash = "sha256-F6Odq5JXTkAxdqV3HQusoF+9rvt4BZytslKnsIjJLI8=";
    };
  
-@@ -43,4 +43,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ericbmerritt ];
+@@ -44,4 +44,4 @@ buildDunePackage rec {
+       marijanp
+     ];
    };
 -}
 +})
