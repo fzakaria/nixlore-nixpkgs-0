@@ -1,61 +1,50 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] ocamlPackages.ocaml-lsp: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:45 +0000
-Message-ID: <482768.patch.ce0e3a57c005@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] ocamlPackages.ocaml-migrate-parsetree: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:46 +0000
+Message-ID: <482768.patch.0da5b64654ae@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/ce0e3a57c005615fa3d2c4c70b5a2a5a024fe623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/0da5b64654aedafe05f2ec3d3cb1f2460601cc0b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocaml-lsp/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-index 83ca1daffd9e..04f8867cb0ad 100644
---- a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-@@ -53,7 +53,7 @@ let
-   merlin-lib = merlin-lib_v;
- in
+diff --git a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
+index 725371018e08..8781250c7bdb 100644
+--- a/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
++++ b/pkgs/development/ocaml-modules/ocaml-migrate-parsetree/1.8.x.nix
+@@ -7,14 +7,14 @@
+   ppx_derivers,
+ }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ocaml-lsp-server";
-   inherit (lsp) version src preBuild;
+   pname = "ocaml-migrate-parsetree";
+   version = "1.8.0";
  
-@@ -63,18 +63,18 @@ buildDunePackage rec {
-       lsp
-       re
-     ]
--    ++ lib.optional (lib.versionAtLeast version "1.9") spawn
--    ++ lib.optionals (lib.versionAtLeast version "1.10") [
-+    ++ lib.optional (lib.versionAtLeast finalAttrs.version "1.9") spawn
-+    ++ lib.optionals (lib.versionAtLeast finalAttrs.version "1.10") [
-       fiber
-       xdg
-     ]
--    ++ lib.optional (lib.versionAtLeast version "1.14.2") ocamlc-loc
--    ++ lib.optionals (lib.versionAtLeast version "1.17.0") [
-+    ++ lib.optional (lib.versionAtLeast finalAttrs.version "1.14.2") ocamlc-loc
-+    ++ lib.optionals (lib.versionAtLeast finalAttrs.version "1.17.0") [
-       astring
-       camlp-streams
-       merlin-lib
-     ]
--    ++ lib.optional (lib.versionAtLeast version "1.18.0") base;
-+    ++ lib.optional (lib.versionAtLeast finalAttrs.version "1.18.0") base;
+   src = fetchFromGitHub {
+     owner = "ocaml-ppx";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "ocaml-migrate-parsetree";
++    rev = "v${finalAttrs.version}";
+     sha256 = "16x8sxc4ygxrr1868qpzfqyrvjf3hfxvjzmxmf6ibgglq7ixa2nq";
+   };
  
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -87,4 +87,4 @@ buildDunePackage rec {
-     mainProgram = "ocamllsp";
-     broken = lib.versions.majorMinor ocaml.version == "4.13";
+@@ -27,7 +27,7 @@ buildDunePackage rec {
+     description = "Convert OCaml parsetrees between different major versions";
+     license = lib.licenses.lgpl21;
+     maintainers = [ lib.maintainers.vbgl ];
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     broken = lib.versionOlder "4.13" ocaml.version;
    };
 -}
 +})
