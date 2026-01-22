@@ -1,47 +1,42 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/82] ocamlPackages.kcas: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:03 +0000
-Message-ID: <482737.patch.b998e69227c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/82] ocamlPackages.kdf: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:04 +0000
+Message-ID: <482737.patch.49612f26bb19@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/b998e69227c75e5895a3b86880d84dad4f690266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/49612f26bb1964dbf1bef9a7f0193c070a10e937
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/kcas/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/kdf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/kcas/default.nix b/pkgs/development/ocaml-modules/kcas/default.nix
-index 35a54b7a0cb3..c2e01340021f 100644
---- a/pkgs/development/ocaml-modules/kcas/default.nix
-+++ b/pkgs/development/ocaml-modules/kcas/default.nix
-@@ -12,12 +12,12 @@
-   mdx,
+diff --git a/pkgs/development/ocaml-modules/kdf/default.nix b/pkgs/development/ocaml-modules/kdf/default.nix
+index cb5c091e3d77..6f3f762e7049 100644
+--- a/pkgs/development/ocaml-modules/kdf/default.nix
++++ b/pkgs/development/ocaml-modules/kdf/default.nix
+@@ -8,12 +8,12 @@
+   ohex,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "kcas";
-   version = "0.7.0";
+   pname = "kdf";
+   version = "1.0.0";
  
    src = fetchurl {
--    url = "https://github.com/ocaml-multicore/kcas/releases/download/${version}/kcas-${version}.tbz";
-+    url = "https://github.com/ocaml-multicore/kcas/releases/download/${finalAttrs.version}/kcas-${finalAttrs.version}.tbz";
-     hash = "sha256-mo/otnkB79QdyVgLw1sZFfkR/Z/l15cRVfEYPPd6H5E=";
+-    url = "https://github.com/robur-coop/kdf/releases/download/v${version}/kdf-${version}.tbz";
++    url = "https://github.com/robur-coop/kdf/releases/download/v${finalAttrs.version}/kdf-${finalAttrs.version}.tbz";
+     hash = "sha256-0WFYKw7+ZtlY3WuMnCEGjp9kVM4hg3fWz4eCPexi4M4=";
    };
  
-@@ -42,8 +42,8 @@ buildDunePackage rec {
-     longDescription = ''
-       A software transactional memory (STM) implementation based on an atomic lock-free multi-word compare-and-set (MCAS) algorithm enhanced with read-only compare operations and ability to block awaiting for changes.
-     '';
--    changelog = "https://raw.githubusercontent.com/ocaml-multicore/kcas/refs/tags/${version}/CHANGES.md";
-+    changelog = "https://raw.githubusercontent.com/ocaml-multicore/kcas/refs/tags/${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.isc;
+@@ -34,4 +34,4 @@ buildDunePackage rec {
+     license = lib.licenses.bsd2;
      maintainers = [ lib.maintainers.vbgl ];
    };
 -}
