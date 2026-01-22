@@ -1,49 +1,46 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/82] ocamlPackages.get-activity-lib: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:24:24 +0000
-Message-ID: <482737.patch.5f45dcfdb9ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/82] ocamlPackages.getopt: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:24:25 +0000
+Message-ID: <482737.patch.38be5fb1c76b@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/5f45dcfdb9ba1116eced0f1b259274c7c757090e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/38be5fb1c76b2970217551ec322735f45c2a4824
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/get-activity/lib.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/getopt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/get-activity/lib.nix b/pkgs/development/ocaml-modules/get-activity/lib.nix
-index 352b75d27f4f..2cd2eea8a744 100644
---- a/pkgs/development/ocaml-modules/get-activity/lib.nix
-+++ b/pkgs/development/ocaml-modules/get-activity/lib.nix
-@@ -13,14 +13,14 @@
-   alcotest,
+diff --git a/pkgs/development/ocaml-modules/getopt/default.nix b/pkgs/development/ocaml-modules/getopt/default.nix
+index 9de42e3d8bae..ad409c008a54 100644
+--- a/pkgs/development/ocaml-modules/getopt/default.nix
++++ b/pkgs/development/ocaml-modules/getopt/default.nix
+@@ -4,7 +4,7 @@
+   buildDunePackage,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "get-activity-lib";
-   version = "2.0.1";
+   pname = "getopt";
+   version = "20230213";
  
+@@ -13,7 +13,7 @@ buildDunePackage rec {
    src = fetchFromGitHub {
-     owner = "tarides";
-     repo = "get-activity";
+     owner = "scemama";
+     repo = "ocaml-getopt";
 -    rev = version;
 +    rev = finalAttrs.version;
-     hash = "sha256-QU/LPIxcem5nFvSxcNApOuBu6UHqLHIXVSOJ2UT0eKA=";
+     hash = "sha256-oYDm945LgjIW+8x7UrO4FlbHywnu8480aiEVvnjBxc8=";
    };
  
-@@ -48,7 +48,7 @@ buildDunePackage rec {
-     homepage = "https://github.com/tarides/get-activity";
-     description = "Collect activity and format as markdown for a journal (lib)";
+@@ -25,4 +25,4 @@ buildDunePackage rec {
      license = lib.licenses.mit;
--    changelog = "https://github.com/tarides/get-activity/releases/tag/${version}";
-+    changelog = "https://github.com/tarides/get-activity/releases/tag/${finalAttrs.version}";
-     maintainers = with lib.maintainers; [ zazedd ];
+     maintainers = [ lib.maintainers.ulrikstrid ];
    };
 -}
 +})
