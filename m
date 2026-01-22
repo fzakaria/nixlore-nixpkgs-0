@@ -1,15 +1,16 @@
-From: "jcs090218" <jcs090218@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eask-cli: 0.12.1 -> 0.12.2
-Date: Thu, 22 Jan 2026 05:46:35 +0000
-Message-ID: <482544.c3782604780@nixpkgs.nixlore.dev>
-In-Reply-To: <482544@nixpkgs.nixlore.dev>
-References: <482544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgit-pink: fix build with GCC 15
+Date: Thu, 22 Jan 2026 05:47:16 +0000
+Message-ID: <482335.c3782606243@nixpkgs.nixlore.dev>
+In-Reply-To: <482335@nixpkgs.nixlore.dev>
+References: <482335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482544#issuecomment-3782604780
-X-GitHub-Login: jcs090218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482335#issuecomment-3782606243
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Ah, I see your point. On the other hand though, the version of `cgit` that is packaged in `nixpkgs` is even older, which is why I was trying to use this instead.
+But it's of course your call as the maintainer, I don't have strong enough feels to take over maintainership.
