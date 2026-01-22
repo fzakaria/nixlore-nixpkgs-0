@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-index-workflows: 2.11.7 -> 2.12.2
-Date: Thu, 22 Jan 2026 14:34:44 +0000
-Message-ID: <480982.r3692768022@nixpkgs.nixlore.dev>
-In-Reply-To: <480982@nixpkgs.nixlore.dev>
-References: <480982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] curl: 8.17.0 -> 8.18.0
+Date: Thu, 22 Jan 2026 15:35:24 +0000
+Message-ID: <480594.merged.1769096124@nixpkgs.nixlore.dev>
+In-Reply-To: <480594@nixpkgs.nixlore.dev>
+References: <480594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480982#pullrequestreview-3692768022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480594
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into staging-25.11 as d4f33d8ce2defd358b3b26a92d742260109cb6a7.
