@@ -1,15 +1,21 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.augment.vscode-augment: 0.747.1 -> 0.754.2
-Date: Thu, 22 Jan 2026 08:13:00 +0000
-Message-ID: <482524.merged.1769069580@nixpkgs.nixlore.dev>
-In-Reply-To: <482524@nixpkgs.nixlore.dev>
-References: <482524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libheif: backport fix for CVE-2025-68431, finalAttrs
+Date: Thu, 22 Jan 2026 08:13:11 +0000
+Message-ID: <482461.c3783093409@nixpkgs.nixlore.dev>
+In-Reply-To: <482461@nixpkgs.nixlore.dev>
+References: <482461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482524
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482461#issuecomment-3783093409
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cc6337506ee1958862dce00cfae1dbc24e4119a.
+> It would probably be better if I targeted both due to 1.21 support being quite off.
+
+Then we merge this for both branches.
+
+> Also what are the exact criteria for split vs squashed commits? I thought we generally squashed simple changes to a single package together to save on commit count?
+
+They are defined in the [Commit Conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions). Namely, the `finalAttrs` change counts as a separate logical unit to the patch, and thus should be separated. Nixpkgs has no policy regarding saving on commit count.
