@@ -1,51 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] ocamlPackages.prelude: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:47 +0000
-Message-ID: <482768.patch.2576582185d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] ocamlPackages.prettym: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:48 +0000
+Message-ID: <482768.patch.53fd02e0777f@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/2576582185d62b2ac70fa6df2778f3145cdfa4ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/53fd02e0777f2f62fa5b8346a1318ff7ccd2d2b6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/prelude/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/ocaml-modules/prettym/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/prelude/default.nix b/pkgs/development/ocaml-modules/prelude/default.nix
-index 06424b840d1a..50f398958b26 100644
---- a/pkgs/development/ocaml-modules/prelude/default.nix
-+++ b/pkgs/development/ocaml-modules/prelude/default.nix
-@@ -4,7 +4,7 @@
-   fetchzip,
+diff --git a/pkgs/development/ocaml-modules/prettym/default.nix b/pkgs/development/ocaml-modules/prettym/default.nix
+index a5e93870ff98..00dd19e2c19e 100644
+--- a/pkgs/development/ocaml-modules/prettym/default.nix
++++ b/pkgs/development/ocaml-modules/prettym/default.nix
+@@ -12,12 +12,12 @@
+   ptime,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "prelude";
-   version = "0.5";
+   pname = "prettym";
+   version = "0.0.3";
  
-@@ -12,7 +12,7 @@ buildDunePackage rec {
- 
-   # upstream git repo is misconfigured and cannot be cloned
-   src = fetchzip {
--    url = "https://git.zapashcanon.fr/zapashcanon/prelude/archive/${version}.tar.gz";
-+    url = "https://git.zapashcanon.fr/zapashcanon/prelude/archive/${finalAttrs.version}.tar.gz";
-     hash = "sha256-lti+q1U/eEasAXo0O5YEu4iw7947V9bdvSHA0IEMS8M=";
+   src = fetchurl {
+-    url = "https://github.com/dinosaure/prettym/releases/download/${version}/prettym-${version}.tbz";
++    url = "https://github.com/dinosaure/prettym/releases/download/${finalAttrs.version}/prettym-${finalAttrs.version}.tbz";
+     hash = "sha256-kXDxoRref02YpYSlvlK7a5FBX5ccbnWJQzG0axi5jwk=";
    };
  
-@@ -22,8 +22,8 @@ buildDunePackage rec {
-     description = "Library to enforce good stdlib practices";
-     homepage = "https://ocaml.org/p/prelude/";
-     downloadPage = "https://git.zapashcanon.fr/zapashcanon/prelude";
--    changelog = "https://git.zapashcanon.fr/zapashcanon/prelude/src/tag/${version}/CHANGES.md";
-+    changelog = "https://git.zapashcanon.fr/zapashcanon/prelude/src/tag/${finalAttrs.version}/CHANGES.md";
-     license = lib.licenses.agpl3Plus;
-     maintainers = [ lib.maintainers.ethancedwards8 ];
+@@ -45,4 +45,4 @@ buildDunePackage rec {
+     homepage = "https://github.com/dinosaure/prettym";
+     maintainers = [ ];
    };
 -}
 +})
