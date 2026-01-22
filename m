@@ -1,22 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-genai: 1.56.0 -> 1.60.0
-Date: Thu, 22 Jan 2026 16:35:25 +0000
-Message-ID: <482744.r3693414373@nixpkgs.nixlore.dev>
-In-Reply-To: <482744@nixpkgs.nixlore.dev>
-References: <482744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 2.3.2 -> 2.4.1
+Date: Thu, 22 Jan 2026 16:38:30 +0000
+Message-ID: <482694.r3693431981@nixpkgs.nixlore.dev>
+In-Reply-To: <482694@nixpkgs.nixlore.dev>
+References: <482694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482744#pullrequestreview-3693414373
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482694#pullrequestreview-3693431981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-next`, but 1 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto d3d23d6b58767fbf68c260107c9014be28b9bb1a 84e8861e2fe5ca1b827f5287c42cea72b2111cb2
-  git push --force-with-lease
-  ```
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
