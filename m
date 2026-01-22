@@ -1,52 +1,48 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] ocamlPackages.ppx_show: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:30:42 +0000
-Message-ID: <482768.patch.3e687038c36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ocamlPackages.ppx_tools_versioned: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:30:43 +0000
+Message-ID: <482768.patch.b290b7eafa69@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/3e687038c36f46be137dd1979e7190fe17d6cc54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/b290b7eafa6976dfa9cef23870ccac99a6724cf8
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_show/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../ocaml-modules/ppx_tools_versioned/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_show/default.nix b/pkgs/development/ocaml-modules/ppx_show/default.nix
-index 2df2ef6412b1..02a8b4baa3cb 100644
---- a/pkgs/development/ocaml-modules/ppx_show/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_show/default.nix
-@@ -6,14 +6,14 @@
-   ppxlib,
+diff --git a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
+index 728f95c0e7b6..5d4e4366e4d5 100644
+--- a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
+@@ -5,7 +5,7 @@
+   ocaml-migrate-parsetree,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ppx_show";
-   version = "0.2.1";
+   pname = "ppx_tools_versioned";
+   version = "5.4.0";
+ 
+@@ -13,8 +13,8 @@ buildDunePackage rec {
  
    src = fetchFromGitHub {
-     owner = "thierry-martinez";
+     owner = "ocaml-ppx";
 -    repo = pname;
--    rev = "v${version}";
-+    repo = "ppx_show";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-YwWAdOtb0zg2hqNkGRiigz/Pci8Jy/QD+WyUEohEsns=";
+-    rev = version;
++    repo = "ppx_tools_versioned";
++    rev = finalAttrs.version;
+     sha256 = "07lnj4yzwvwyh5fhpp1dxrys4ddih15jhgqjn59pmgxinbnddi66";
    };
  
-@@ -23,9 +23,9 @@ buildDunePackage rec {
-   ];
- 
-   meta = {
--    homepage = "https://github.com/thierry-martinez/${pname}";
-+    homepage = "https://github.com/thierry-martinez/ppx_show";
-     description = "OCaml PPX deriver for deriving show based on ppxlib";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ niols ];
+@@ -26,4 +26,4 @@ buildDunePackage rec {
+     license = lib.licenses.gpl2;
+     maintainers = [ ];
    };
 -}
 +})
