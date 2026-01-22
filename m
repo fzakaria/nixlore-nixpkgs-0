@@ -1,50 +1,58 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Gon Solo" <gonsolo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verilator: 5.040 -> 5.044
-Date: Thu, 22 Jan 2026 09:57:53 +0000
-Message-ID: <482634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verilator: 5.040 -> 5.044
+Date: Thu, 22 Jan 2026 09:57:54 +0000
+Message-ID: <482634.patch.8f56e3ccb2a0@nixpkgs.nixlore.dev>
+In-Reply-To: <482634@nixpkgs.nixlore.dev>
+References: <482634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482634/commits/8f56e3ccb2a071232fedc111ffbafcbcfadafe41
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/verilator/verilator/compare/v5.040...v5.044
-
-Changelog: https://github.com/verilator/verilator/blob/v5.044/Changes
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482634
-base-commit: c78e2be782e41e4442bec3df7b8d90d54190b14c
+ pkgs/by-name/ve/verilator/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
+index b7711b0551cc..6447dcf6ce70 100644
+--- a/pkgs/by-name/ve/verilator/package.nix
++++ b/pkgs/by-name/ve/verilator/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   perl,
+   flex,
+   bison,
+@@ -20,7 +19,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "verilator";
+-  version = "5.040";
++  version = "5.044";
+ 
+   # Verilator gets the version from this environment variable
+   # if it can't do git describe while building.
+@@ -30,17 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "verilator";
+     repo = "verilator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-S+cDnKOTPjLw+sNmWL3+Ay6+UM8poMadkyPSGd3hgnc=";
++    hash = "sha256-z3jYNzhnZ+OocDAbmsRBWHNNPXLLvExKK1TLDi9JzPQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "clang-V3hash-overload-fix.patch";
+-      url = "https://github.com/verilator/verilator/commit/2aa260a03b67d3fe86bc64b8a59183f8dc21e117.patch";
+-      hash = "sha256-waUsctWiAMG3lCpQi+VUUZ7qMw/kJGu/wNXPHZGuAoU=";
+-    })
+-  ];
+-
+   enableParallelBuilding = true;
+   buildInputs = [
+     perl
