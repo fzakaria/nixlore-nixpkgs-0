@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scaleway-cli: 2.50.0 -> 2.51.0
-Date: Thu, 22 Jan 2026 13:26:55 +0000
-Message-ID: <482676.patch.89765e6c6f39@nixpkgs.nixlore.dev>
-In-Reply-To: <482676@nixpkgs.nixlore.dev>
-References: <482676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.3.35 -> 2.3.41
+Date: Thu, 22 Jan 2026 13:27:39 +0000
+Message-ID: <482619.c3784418868@nixpkgs.nixlore.dev>
+In-Reply-To: <482619@nixpkgs.nixlore.dev>
+References: <482619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482676/commits/89765e6c6f39a9cbe09953d508132cc2c1e9a186
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482619#issuecomment-3784418868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scaleway-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
-index 6a9d85351d62..93711d5e48d8 100644
---- a/pkgs/by-name/sc/scaleway-cli/package.nix
-+++ b/pkgs/by-name/sc/scaleway-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "scaleway-cli";
--  version = "2.50.0";
-+  version = "2.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4c8ikz/ksulr1tfsIQDKbPYK3PwlmO0rtOn4n6ak3ZM=";
-+    hash = "sha256-osA8YWvS2KqQtYmCRIAGw+/h3UPocW0sBn5IDhk/wWg=";
-   };
- 
--  vendorHash = "sha256-WIBeWQy4nterTEi8wqsy1bhlH6opXJDvtdxXU2jEv+Y=";
-+  vendorHash = "sha256-s3G7zvTCg3voMur4YjHibqsHKLkB79iDgmMhv0C52yY=";
- 
-   env.CGO_ENABLED = 0;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
