@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddnet: 19.6 -> 19.7
-Date: Thu, 22 Jan 2026 21:08:53 +0000
-Message-ID: <482469.r3694601222@nixpkgs.nixlore.dev>
-In-Reply-To: <482469@nixpkgs.nixlore.dev>
-References: <482469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/traefik: refactor
+Date: Thu, 22 Jan 2026 21:10:06 +0000
+Message-ID: <482512.rc2718642159@nixpkgs.nixlore.dev>
+In-Reply-To: <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
+References: <482512@nixpkgs.nixlore.dev> <482512.patch.ee9fdd67b9cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482469#pullrequestreview-3694601222
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482512#discussion_r2718642159
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+> @@ -1,168 +1,463 @@
+> [...]
+> +      [
+> +        "services"
+> +        "traefik"
+> +        "dynamic"
+> +        "files"
+> +      ]
+> +    )
+> +  ];
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Just so there's a note somewhere, if `dynamic.settings` is dropped this should probably give more info on how to migrate - it should probably point to `services.traefik.dynamic.files."NAME".settings`, and/or give a message explaining how to choose a `"NAME"` (aka just make something up)
