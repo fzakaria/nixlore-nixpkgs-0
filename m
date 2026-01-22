@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: increase hydra timeout to 1d on darwin
-Date: Thu, 22 Jan 2026 07:35:55 +0000
-Message-ID: <482486.merged.1769067355@nixpkgs.nixlore.dev>
-In-Reply-To: <482486@nixpkgs.nixlore.dev>
-References: <482486@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.wallpaper-engine-plugin: crashes plasmashell
+Date: Thu, 22 Jan 2026 07:36:52 +0000
+Message-ID: <482533.c3782973682@nixpkgs.nixlore.dev>
+In-Reply-To: <482533@nixpkgs.nixlore.dev>
+References: <482533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482486
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482533#issuecomment-3782973682
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8e38843ac9abb815840ceeead18f4b4126cb77a.
+Given the sheer amount of issues in the upstream repository that all complain of crashes, I'm inclined to think this isn't a Nixpkgs issue.
