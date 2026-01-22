@@ -1,45 +1,49 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/87] ocamlPackages.lablgtk3: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 15:30:57 +0000
-Message-ID: <482714.patch.237f53c7d452@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/87] ocamlPackages.lambdapi: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 15:30:58 +0000
+Message-ID: <482714.patch.16e4e4bdd518@nixpkgs.nixlore.dev>
 In-Reply-To: <482714@nixpkgs.nixlore.dev>
 References: <482714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/237f53c7d4522c3d252bb6ea1a3d51f19674c55b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482714/commits/16e4e4bdd518bc024ac4d97904a668c709757d25
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/lablgtk3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/lambdapi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-index 872da0e0d113..79aa69b65ae6 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-@@ -9,14 +9,14 @@
-   camlp-streams,
+diff --git a/pkgs/development/ocaml-modules/lambdapi/default.nix b/pkgs/development/ocaml-modules/lambdapi/default.nix
+index c567bda1f8ab..8ca993cd90ee 100644
+--- a/pkgs/development/ocaml-modules/lambdapi/default.nix
++++ b/pkgs/development/ocaml-modules/lambdapi/default.nix
+@@ -17,14 +17,14 @@
+   yojson,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   version = "3.1.5";
-   pname = "lablgtk3";
+   pname = "lambdapi";
+   version = "3.0.0";
  
-   minimalOCamlVersion = "4.06";
+   minimalOCamlVersion = "4.14";
  
    src = fetchurl {
--    url = "https://github.com/garrigue/lablgtk/releases/download/${version}/lablgtk3-${version}.tbz";
-+    url = "https://github.com/garrigue/lablgtk/releases/download/${finalAttrs.version}/lablgtk3-${finalAttrs.version}.tbz";
-     hash = "sha256-1IIc2+zzrjdPIDF9Y+Q/5YAww7qWV7UaLoPmUhl+jqw=";
+-    url = "https://github.com/Deducteam/lambdapi/releases/download/${version}/lambdapi-${version}.tbz";
++    url = "https://github.com/Deducteam/lambdapi/releases/download/${finalAttrs.version}/lambdapi-${finalAttrs.version}.tbz";
+     hash = "sha256-EGau0mGP2OakAMUUfb9V6pd86NP+LlGKxnhcZ3WhuL4=";
    };
  
-@@ -36,4 +36,4 @@ buildDunePackage rec {
-     license = lib.licenses.lgpl21;
-     maintainers = [ lib.maintainers.vbgl ];
+@@ -55,7 +55,7 @@ buildDunePackage rec {
+     homepage = "https://github.com/Deducteam/lambdapi";
+     description = "Proof assistant based on the λΠ-calculus modulo rewriting";
+     license = lib.licenses.cecill21;
+-    changelog = "https://github.com/Deducteam/lambdapi/raw/${version}/CHANGES.md";
++    changelog = "https://github.com/Deducteam/lambdapi/raw/${finalAttrs.version}/CHANGES.md";
+     maintainers = with lib.maintainers; [ bcdarwin ];
    };
 -}
 +})
