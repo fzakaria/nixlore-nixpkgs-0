@@ -1,30 +1,17 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: remove cobalt as maintainer for test
-Date: Thu, 22 Jan 2026 22:54:11 +0000
-Message-ID: <482835.patch.05917d7d3e11@nixpkgs.nixlore.dev>
-In-Reply-To: <482835@nixpkgs.nixlore.dev>
-References: <482835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] ci/pinned: update
+Date: Thu, 22 Jan 2026 22:54:43 +0000
+Message-ID: <482830.c3787146234@nixpkgs.nixlore.dev>
+In-Reply-To: <482830@nixpkgs.nixlore.dev>
+References: <482830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482835/commits/05917d7d3e11e0063dc1b6f6eaaa6a9562acca9c
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482830#issuecomment-3787146234
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/squid.nix | 1 -
- 1 file changed, 1 deletion(-)
+we can go with yours.
 
-diff --git a/nixos/tests/squid.nix b/nixos/tests/squid.nix
-index 77552b237f34..188c3840178c 100644
---- a/nixos/tests/squid.nix
-+++ b/nixos/tests/squid.nix
-@@ -43,7 +43,6 @@ let
- in
- {
-   name = "squid";
--  meta.maintainers = with lib.maintainers; [ cobalt ];
- 
-   node.pkgsReadOnly = false;
- 
+superseded by #482833
