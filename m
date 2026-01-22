@@ -1,45 +1,54 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] ocamlPackages.ocaml-protoc-plugin: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 18:29:49 +0000
-Message-ID: <482768.patch.24915109713d@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] ocamlPackages.ocaml-r: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 18:29:50 +0000
+Message-ID: <482768.patch.d1f41b214171@nixpkgs.nixlore.dev>
 In-Reply-To: <482768@nixpkgs.nixlore.dev>
 References: <482768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/24915109713df47428d91ce6ddfff64dc310a1a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482768/commits/d1f41b214171146bd62eefd81ef439ea1aaa7b9d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocaml-protoc-plugin/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/ocaml-r/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
-index 0de49d843861..3df839c0e2d2 100644
---- a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
-@@ -12,14 +12,14 @@
-   ppx_expect,
+diff --git a/pkgs/development/ocaml-modules/ocaml-r/default.nix b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+index a2e0bca7092f..9dc2aa7505be 100644
+--- a/pkgs/development/ocaml-modules/ocaml-r/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-r/default.nix
+@@ -10,7 +10,7 @@
+   alcotest,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "ocaml-protoc-plugin";
-   version = "4.5.0";
+   pname = "ocaml-r";
+   version = "0.6.0";
+ 
+@@ -20,8 +20,8 @@ buildDunePackage rec {
  
    src = fetchFromGitHub {
-     owner = "issuu";
-     repo = "ocaml-protoc-plugin";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-ZHeOi3y2X11MmkRuthmYFSjPLoGlGTO1pnRfk/XmgPU=";
+     owner = "pveber";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "ocaml-r";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-jPyVMxjeh9+xu0dD1gelAxcOhxouKczyvzVoKZ5oSrs=";
    };
  
-@@ -51,4 +51,4 @@ buildDunePackage rec {
-     '';
-     maintainers = [ lib.maintainers.GirardR1006 ];
+@@ -48,9 +48,9 @@ buildDunePackage rec {
+ 
+   meta = {
+     description = "OCaml bindings for the R interpreter";
+-    inherit (src.meta) homepage;
++    inherit (finalAttrs.src.meta) homepage;
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.bcdarwin ];
    };
+ 
 -}
 +})
