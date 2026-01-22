@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcdio: 2.2.0 -> 2.3.0
-Date: Thu, 22 Jan 2026 15:59:33 +0000
-Message-ID: <474142.c3785200836@nixpkgs.nixlore.dev>
-In-Reply-To: <474142@nixpkgs.nixlore.dev>
-References: <474142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildVscode: init
+Date: Thu, 22 Jan 2026 19:26:13 +0000
+Message-ID: <474458.c3786287761@nixpkgs.nixlore.dev>
+In-Reply-To: <474458@nixpkgs.nixlore.dev>
+References: <474458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474142#issuecomment-3785200836
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474458#issuecomment-3786287761
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #482730
+I specifically said I'm not pursuing this myself anymore in https://github.com/NixOS/nixpkgs/pull/453948#issuecomment-3638802778, so I won't review it either ;)
