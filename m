@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Thu, 22 Jan 2026 10:33:29 +0000
-Message-ID: <482498.merged.1769078009@nixpkgs.nixlore.dev>
-In-Reply-To: <482498@nixpkgs.nixlore.dev>
-References: <482498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: remove unneeded jailbreaks
+Date: Thu, 22 Jan 2026 10:35:25 +0000
+Message-ID: <482411.c3783679797@nixpkgs.nixlore.dev>
+In-Reply-To: <482411@nixpkgs.nixlore.dev>
+References: <482411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482411#issuecomment-3783679797
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c1c0c1f6c1259da7ce186c3f03ef2b396e0a62d.
+Rebased
