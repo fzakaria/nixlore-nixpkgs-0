@@ -1,51 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/82] ocamlPackages.memtrace: migrate to finalAttrs
-Date: Thu, 22 Jan 2026 16:25:37 +0000
-Message-ID: <482737.patch.183709c8462a@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/82] ocamlPackages.merlin-extend: migrate to finalAttrs
+Date: Thu, 22 Jan 2026 16:25:38 +0000
+Message-ID: <482737.patch.4dc830660032@nixpkgs.nixlore.dev>
 In-Reply-To: <482737@nixpkgs.nixlore.dev>
 References: <482737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/183709c8462acefbff276ad5c1680a8a8279f3f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482737/commits/4dc830660032c118699a71e128fb76da2b3cd6c2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/memtrace/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/merlin-extend/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/memtrace/default.nix b/pkgs/development/ocaml-modules/memtrace/default.nix
-index 8b50cf0712dd..783da4401b77 100644
---- a/pkgs/development/ocaml-modules/memtrace/default.nix
-+++ b/pkgs/development/ocaml-modules/memtrace/default.nix
-@@ -4,23 +4,23 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/ocaml-modules/merlin-extend/default.nix b/pkgs/development/ocaml-modules/merlin-extend/default.nix
+index 7bc7f39005bf..4e9dd4ca48bf 100644
+--- a/pkgs/development/ocaml-modules/merlin-extend/default.nix
++++ b/pkgs/development/ocaml-modules/merlin-extend/default.nix
+@@ -5,12 +5,12 @@
+   cppo,
  }:
  
 -buildDunePackage rec {
 +buildDunePackage (finalAttrs: {
-   pname = "memtrace";
-   version = "0.2.3";
+   pname = "merlin-extend";
+   version = "0.6.2";
  
-   src = fetchFromGitHub {
-     owner = "janestreet";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "memtrace";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-dWkTrN8ZgNUz7BW7Aut8mfx8o4n8f6UZaDv/7rbbwNs=";
+   src = fetchurl {
+-    url = "https://github.com/let-def/merlin-extend/releases/download/v${version}/merlin-extend-${version}.tbz";
++    url = "https://github.com/let-def/merlin-extend/releases/download/v${finalAttrs.version}/merlin-extend-${finalAttrs.version}.tbz";
+     hash = "sha256-R1WOfzC2RGLyucgvt/eHEzrPoNUTJFK2rXhI4LD013k=";
    };
  
-   minimalOCamlVersion = "4.11";
- 
-   meta = {
--    homepage = "https://github.com/janestreet/${pname}";
-+    homepage = "https://github.com/janestreet/memtrace";
-     description = "Streaming client for OCaml's Memprof";
+@@ -22,4 +22,4 @@ buildDunePackage rec {
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ niols ];
+     maintainers = [ ];
    };
 -}
 +})
