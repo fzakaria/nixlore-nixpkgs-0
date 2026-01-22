@@ -1,75 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.csvw: modernize
-Date: Thu, 22 Jan 2026 23:43:02 +0000
-Message-ID: <482851.patch.93d1d04afc92@nixpkgs.nixlore.dev>
-In-Reply-To: <482851@nixpkgs.nixlore.dev>
-References: <482851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_vauilwarden:_build_webvault_explicitly_on_hydra_to_?= =?utf-8?q?better_notice_when=E2=80=A6?=
+Date: Thu, 22 Jan 2026 23:43:21 +0000
+Message-ID: <482852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482851/commits/93d1d04afc921ae401875b62a33bb52ab760bb8b
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/csvw/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+… it fails
 
-diff --git a/pkgs/development/python-modules/csvw/default.nix b/pkgs/development/python-modules/csvw/default.nix
-index 7872d1b5985e..7c768d3b08e7 100644
---- a/pkgs/development/python-modules/csvw/default.nix
-+++ b/pkgs/development/python-modules/csvw/default.nix
-@@ -12,6 +12,7 @@
-   rdflib,
-   requests,
-   rfc3986,
-+  setuptools,
-   termcolor,
-   uritemplate,
-   pytestCheckHook,
-@@ -20,15 +21,15 @@
-   requests-mock,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "csvw";
-   version = "3.7.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cldf";
-     repo = "csvw";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-HftvI4xJy/MX0WTIFNyZqNqIJIlHsWhhURpeQ1XqrT0=";
-   };
- 
-@@ -37,7 +38,9 @@ buildPythonPackage rec {
-       --replace-fail "'frictionless'" "'${lib.getExe frictionless}'"
-   '';
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     attrs
-     babel
-     frictionless
-@@ -59,6 +62,8 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
-+  pythonRelaxDeps = [ "rfc3986" ];
-+
-   disabledTests = [
-     # this test is flaky on darwin because it depends on the resolution of filesystem mtimes
-     # https://github.com/cldf/csvw/blob/45584ad63ff3002a9b3a8073607c1847c5cbac58/tests/test_db.py#L257
-@@ -78,4 +83,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482852
+base-commit: 6b993e4172047e51d47b5de6a58287861e5bc489
