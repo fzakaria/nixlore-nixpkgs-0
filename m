@@ -1,15 +1,32 @@
 From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.14 -> 2.1.15
-Date: Thu, 22 Jan 2026 09:54:31 +0000
-Message-ID: <482590.merged.1769075671@nixpkgs.nixlore.dev>
-In-Reply-To: <482590@nixpkgs.nixlore.dev>
-References: <482590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: use native distribution
+Date: Thu, 22 Jan 2026 09:54:41 +0000
+Message-ID: <482591.rc2716153046@nixpkgs.nixlore.dev>
+In-Reply-To: <482591.patch.9fd94165ec6c@nixpkgs.nixlore.dev>
+References: <482591@nixpkgs.nixlore.dev> <482591.patch.9fd94165ec6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482591#discussion_r2716153046
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38dae3f33f86e31e6b9b1d879b81a2633e9a9df9.
+> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+> @@ -5,54 +5,58 @@
+> [...]
+> -  # `claude-code` tries to auto-update by default, this disables that functionality.
+> -  # https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#environment-variables
+> -  # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
+>    postInstall = ''
+>      wrapProgram $out/bin/claude \
+>        --set DISABLE_AUTOUPDATER 1 \
+> -      --unset DEV \
+> +      --unset DEV
+
+```suggestion
+      # The DEV=true env var causes claude to crash with `TypeError: window.WebSocket is not a constructor`
+      --unset DEV \
+```
+
+Not sure if this is still true.
