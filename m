@@ -1,44 +1,39 @@
 From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] toml2nix: use finalAttrs
-Date: Thu, 22 Jan 2026 18:58:29 +0000
-Message-ID: <482777.patch.be63c81c4ab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] toml2nix: add nix-update-script
+Date: Thu, 22 Jan 2026 18:58:30 +0000
+Message-ID: <482777.patch.7f914ca4dbb5@nixpkgs.nixlore.dev>
 In-Reply-To: <482777@nixpkgs.nixlore.dev>
 References: <482777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482777/commits/be63c81c4ab4a92ef7bc884c227cc8cb2c7d8058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482777/commits/7f914ca4dbb510c4f12216046b618494c06027a8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a187960f329c08d6f3fd6a79515f5b5a6ad1d233)
+(cherry picked from commit d5cd2c42c0221728be875ac7cffeb23730b3c968)
 ---
- pkgs/by-name/to/toml2nix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/to/toml2nix/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/to/toml2nix/package.nix b/pkgs/by-name/to/toml2nix/package.nix
-index 8623b2391745..0db138fb7075 100644
+index 0db138fb7075..441d7f45a4a7 100644
 --- a/pkgs/by-name/to/toml2nix/package.nix
 +++ b/pkgs/by-name/to/toml2nix/package.nix
-@@ -4,12 +4,12 @@
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
    fetchCrate,
++  nix-update-script,
  }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "toml2nix";
-   version = "0.1.1";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,6 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ln -s ${./Cargo.lock} Cargo.lock
+   '';
  
-   src = fetchCrate {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-YhluLS4tFMibFrDzgIvNtfjM5dAqJQvygeZocKn3+Jg=";
-   };
- 
-@@ -29,4 +29,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     maintainers = [ lib.maintainers.progrm_jarvis ];
-   };
--}
-+})
++  passthru.updateScript = nix-update-script { };
+   meta = {
+     description = "Tool to convert TOML files to Nix expressions";
+     mainProgram = "toml2nix";
