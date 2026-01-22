@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: re-export missing builtins in lib
-Date: Thu, 22 Jan 2026 17:44:32 +0000
-Message-ID: <482743.c3785793279@nixpkgs.nixlore.dev>
-In-Reply-To: <482743@nixpkgs.nixlore.dev>
-References: <482743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] memos: 0.25.2 -> 0.25.3
+Date: Thu, 22 Jan 2026 17:45:07 +0000
+Message-ID: <482723.merged.1769103907@nixpkgs.nixlore.dev>
+In-Reply-To: <482723@nixpkgs.nixlore.dev>
+References: <482723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482743#issuecomment-3785793279
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give the other requested reviewers some time before merging.
+Merged into release-25.11 as 50d61076a161636ff78575f9dffa66d2b913a444.
