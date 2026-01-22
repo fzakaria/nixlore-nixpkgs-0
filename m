@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doctl: 1.148.0 -> 1.149.0
-Date: Thu, 22 Jan 2026 15:03:15 +0000
-Message-ID: <482706.patch.ee60122c1216@nixpkgs.nixlore.dev>
-In-Reply-To: <482706@nixpkgs.nixlore.dev>
-References: <482706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yetris: split outputs: man, out
+Date: Thu, 22 Jan 2026 15:05:19 +0000
+Message-ID: <482707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482706/commits/ee60122c12160a379f701ff1ca9705dbe10485c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482707
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reduces closure size
 
-diff --git a/pkgs/by-name/do/doctl/package.nix b/pkgs/by-name/do/doctl/package.nix
-index acaef387a326..3e0ee5b8debb 100644
---- a/pkgs/by-name/do/doctl/package.nix
-+++ b/pkgs/by-name/do/doctl/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule rec {
-   pname = "doctl";
--  version = "1.148.0";
-+  version = "1.149.0";
- 
-   vendorHash = null;
- 
-@@ -42,7 +42,7 @@ buildGoModule rec {
-     owner = "digitalocean";
-     repo = "doctl";
-     tag = "v${version}";
--    hash = "sha256-iQJ9P2hEDvL1VwUdwH4mbglJ9oO/4XyH7FX0F0J6+TI=";
-+    hash = "sha256-Pqmm609fe1FNwlSxkjM9lFc5nQhzA+cCqwAxzkDl1pQ=";
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482707
+base-commit: 60858311733eee7605c2ab2e7cbb46e6738520f8
