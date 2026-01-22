@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] gdb: fix loongarch64-linux build
-Date: Thu, 22 Jan 2026 11:31:25 +0000
-Message-ID: <482248.merged.1769081485@nixpkgs.nixlore.dev>
-In-Reply-To: <482248@nixpkgs.nixlore.dev>
-References: <482248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cifs-utils: split bin, dev & man outputs
+Date: Thu, 22 Jan 2026 11:32:03 +0000
+Message-ID: <482338.c3783913730@nixpkgs.nixlore.dev>
+In-Reply-To: <482338@nixpkgs.nixlore.dev>
+References: <482338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482248
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482338#issuecomment-3783913730
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as a0e0674e8162cc011749f8bd9da5e9ad36c352ec.
+Modified in last force push an occurrence of `pkgs.cifs-utils` instead of `lib.getBin pkgs.cifs-utils` in a certain module file.
