@@ -1,31 +1,31 @@
-From: "Rafael Irgolic" <hello@irgolic.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/55] nixos-rebuild-ng: avoid copying closure when `target_host` matches `build_host`
-Date: Fri, 23 Jan 2026 12:06:13 +0000
-Message-ID: <483049.patch.610e1e8d4275@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/55] nixos/resolvconf: use config.systemd.package instead of pkgs.systemd
+Date: Fri, 23 Jan 2026 12:06:14 +0000
+Message-ID: <483049.patch.75bba21f040e@nixpkgs.nixlore.dev>
 In-Reply-To: <483049@nixpkgs.nixlore.dev>
 References: <483049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/610e1e8d4275367158d9d0e9f82a99fd9a842bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/75bba21f040ef2402e4a26efe9510f85eb10e258
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 2 +-
+ nixos/modules/system/boot/resolved.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index f30ccf90d1ea..d2c5ceace95c 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -224,7 +224,7 @@ def copy_closure(
-         )
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index b86e28f81a0a..971ee7a41fe4 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -140,7 +140,7 @@ in
+       # If networkmanager is enabled, ask it to interface with resolved.
+       networking.networkmanager.dns = "systemd-resolved";
  
-     match (to_host, from_host):
--        case (None, None):
-+        case (x, y) if x == y:
-             return
-         case (Remote(_) as host, None) | (None, Remote(_) as host):
-             nix_copy_closure(host, to=bool(to_host))
+-      networking.resolvconf.package = pkgs.systemd;
++      networking.resolvconf.package = config.systemd.package;
+ 
+       nix.firewall.extraNftablesRules = [
+         "ip daddr { 127.0.0.53, 127.0.0.54 } udp dport 53 accept comment \"systemd-resolved listening IPs\""
