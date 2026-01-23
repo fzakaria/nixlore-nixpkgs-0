@@ -1,17 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove references to the xorg namespace in `pkgs/`
-Date: Fri, 23 Jan 2026 07:24:05 +0000
-Message-ID: <482814.c3788742746@nixpkgs.nixlore.dev>
-In-Reply-To: <482814@nixpkgs.nixlore.dev>
-References: <482814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.5.0 -> 1.6.0
+Date: Fri, 23 Jan 2026 07:24:19 +0000
+Message-ID: <482931.r3696053850@nixpkgs.nixlore.dev>
+In-Reply-To: <482931@nixpkgs.nixlore.dev>
+References: <482931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482814#issuecomment-3788742746
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482931#pullrequestreview-3696053850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For these giant treewides, can you please provide the script used to fix these references? no rebuilds is great but if anything strange happened that was missed it would be basically impossible to catch.
+Approved.
 
-Our CI is good, but this is a giant commit.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
