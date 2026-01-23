@@ -1,47 +1,71 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
-Date: Fri, 23 Jan 2026 20:54:51 +0000
-Message-ID: <483176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtsm: 4.0.2-unstable-2023-12-24 -> 4.4.1
+Date: Fri, 23 Jan 2026 20:54:52 +0000
+Message-ID: <483176.patch.c4cce6cb83ed@nixpkgs.nixlore.dev>
+In-Reply-To: <483176@nixpkgs.nixlore.dev>
+References: <483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176/commits/c4cce6cb83edcd9966f47fa667f2d0e7c5c5cf25
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kmscon/kmscon/releases/tag/v9.3.0
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483176
-base-commit: 2dddc5749fed176d28577321e57010962a88e74e
+ pkgs/by-name/li/libtsm/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/li/libtsm/package.nix b/pkgs/by-name/li/libtsm/package.nix
+index 9e7877e18f15..6c1770232036 100644
+--- a/pkgs/by-name/li/libtsm/package.nix
++++ b/pkgs/by-name/li/libtsm/package.nix
+@@ -4,32 +4,39 @@
+   fetchFromGitHub,
+   libxkbcommon,
+   pkg-config,
+-  cmake,
++  meson,
++  ninja,
++  check,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libtsm";
+-  version = "4.0.2-unstable-2023-12-24";
++  version = "4.4.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "Aetf";
++    owner = "kmscon";
+     repo = "libtsm";
+-    rev = "69922bde02c7af83b4d48a414cc6036af7388626";
+-    sha256 = "sha256-Rug3OWSbbiIivItULPNNptClIZ/PrXdQeUypAAxrUY8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8db/amwcV1a5Ho0dymQxKtOFsTN6nLUnwSobuAowSwk=";
+   };
+ 
+   buildInputs = [ libxkbcommon ];
+ 
+   nativeBuildInputs = [
+-    cmake
++    meson
++    ninja
+     pkg-config
++    check
+   ];
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
+   meta = {
+     description = "Terminal-emulator State Machine";
+     homepage = "https://www.freedesktop.org/wiki/Software/kmscon/libtsm/";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ ccicnce113424 ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
