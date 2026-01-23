@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: 2026.01.12.00 -> 2026.01.19.00
-Date: Fri, 23 Jan 2026 06:49:02 +0000
-Message-ID: <482944.patch.da27e2f10031@nixpkgs.nixlore.dev>
-In-Reply-To: <482944@nixpkgs.nixlore.dev>
-References: <482944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncps: 0.6.3 -> 0.7.1
+Date: Fri, 23 Jan 2026 06:49:35 +0000
+Message-ID: <482939.c3788603231@nixpkgs.nixlore.dev>
+In-Reply-To: <482939@nixpkgs.nixlore.dev>
+References: <482939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482944/commits/da27e2f10031a5a078a66390affdf47291b5c751
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482939#issuecomment-3788603231
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reindeer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 162b1a203ebf..9651f5b863ed 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "2026.01.12.00";
-+  version = "2026.01.19.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482939`
+Commit: `f12af1fdb88f56d81e8629399d64567cf3eaa64c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ncps
