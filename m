@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
-Date: Fri, 23 Jan 2026 03:12:08 +0000
-Message-ID: <481847.c3787936452@nixpkgs.nixlore.dev>
-In-Reply-To: <481847@nixpkgs.nixlore.dev>
-References: <481847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
+Date: Fri, 23 Jan 2026 03:14:04 +0000
+Message-ID: <481815.r3695485341@nixpkgs.nixlore.dev>
+In-Reply-To: <481815@nixpkgs.nixlore.dev>
+References: <481815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3787936452
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#pullrequestreview-3695485341
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm asking the Tailscale folks... certainly appears to be.
+Approved.
+
+Everything here looks good other than a couple nits.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
