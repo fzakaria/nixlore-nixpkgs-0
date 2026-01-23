@@ -1,36 +1,29 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .devcontainer: change nixfmt-rfc-style to nixfmt
-Date: Fri, 23 Jan 2026 21:40:33 +0000
-Message-ID: <483193.patch.e830065e8d22@nixpkgs.nixlore.dev>
-In-Reply-To: <483193@nixpkgs.nixlore.dev>
-References: <483193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcv: init at v0.3.1
+Date: Fri, 23 Jan 2026 21:40:34 +0000
+Message-ID: <483145.rc2722935689@nixpkgs.nixlore.dev>
+In-Reply-To: <483145.patch.0706b85cf06c@nixpkgs.nixlore.dev>
+References: <483145@nixpkgs.nixlore.dev> <483145.patch.0706b85cf06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483193/commits/e830065e8d22de525c7dc7c36cd32d4c76b04721
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483145#discussion_r2722935689
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been 5 months. We're probably good to go now.
+> diff --git a/pkgs/by-name/dc/dcv/package.nix b/pkgs/by-name/dc/dcv/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "dcv";
+> +  version = "v0.3.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tokuhirom";
+> +    repo = "dcv";
+> +    rev = "${version}";
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .devcontainer/devcontainer.json | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
-index 7d5f60ba9b7f..21413b4fe79e 100644
---- a/.devcontainer/devcontainer.json
-+++ b/.devcontainer/devcontainer.json
-@@ -5,9 +5,7 @@
-     "ghcr.io/devcontainers/features/nix:1": {
-       // fails in the devcontainer sandbox, enable sandbox via config instead
-       "multiUser": false,
--      // TODO: nixfmt-rfc-style → nixfmt (once it's in a stable release)
--      // https://github.com/NixOS/nixpkgs/issues/425583
--      "packages": "nixpkgs.nixd,nixpkgs.nixfmt-rfc-style",
-+      "packages": "nixpkgs.nixd,nixpkgs.nixfmt",
-       "useAttributePath": true,
-       "extraNixConfig": "experimental-features = nix-command flakes,sandbox = true"
-     }
+```suggestion
+    tag = "${version}";
+```
