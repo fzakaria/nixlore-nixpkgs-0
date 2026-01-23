@@ -1,53 +1,25 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 2.3.41 -> 2.4.21
-Date: Fri, 23 Jan 2026 15:28:44 +0000
-Message-ID: <482802.c3790796862@nixpkgs.nixlore.dev>
-In-Reply-To: <482802@nixpkgs.nixlore.dev>
-References: <482802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 15:32:53 +0000
+Message-ID: <483019.rc2721714715@nixpkgs.nixlore.dev>
+In-Reply-To: <483019.rc2720787563@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev> <483019.rc2720787563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482802#issuecomment-3790796862
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2721714715
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -28,6 +29,14 @@ stdenv.mkDerivation rec {
+>      leaveDotGit = true;
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-buffer-overflow-runstats.patch";
+> +      url = "https://github.com/RTimothyEdwards/magic/commit/6a07bc172b4bdae8bc22f51905194cdd427912cc";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482802`
-Commit: [`44d65cb5e0ac4cbccff3ee5e46afa0512130ae1a`](https://github.com/NixOS/nixpkgs/commit/44d65cb5e0ac4cbccff3ee5e46afa0512130ae1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44d65cb5e0ac4cbccff3ee5e46afa0512130ae1a..pull/482802/head))
-Merge: [`8b6823880e69fac87568c6953f5652959da02637`](https://github.com/NixOS/nixpkgs/commit/8b6823880e69fac87568c6953f5652959da02637)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21291233671
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- code-cursor
-- code-cursor-fhs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- code-cursor
-- code-cursor-fhs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+Done.
