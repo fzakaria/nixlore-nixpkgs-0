@@ -1,12 +1,12 @@
 From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.15 -> 2.1.17
-Date: Fri, 23 Jan 2026 16:54:51 +0000
-Message-ID: <482947.r3698583541@nixpkgs.nixlore.dev>
-In-Reply-To: <482947@nixpkgs.nixlore.dev>
-References: <482947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: install only limited node dependencies
+Date: Fri, 23 Jan 2026 16:56:03 +0000
+Message-ID: <483037.r3698590203@nixpkgs.nixlore.dev>
+In-Reply-To: <483037@nixpkgs.nixlore.dev>
+References: <483037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482947#pullrequestreview-3698583541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483037#pullrequestreview-3698590203
 X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
