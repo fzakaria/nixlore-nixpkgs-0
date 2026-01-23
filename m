@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
-Date: Fri, 23 Jan 2026 21:48:49 +0000
-Message-ID: <482695.rc2722960401@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 21:50:08 +0000
+Message-ID: <482695.rc2722964589@nixpkgs.nixlore.dev>
 In-Reply-To: <482695.patch.6dcb33849f8f@nixpkgs.nixlore.dev>
 References: <482695@nixpkgs.nixlore.dev> <482695.patch.6dcb33849f8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2722960401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2722964589
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pi/pinnacle/package.nix b/pkgs/by-name/pi/pinnacle/package.nix
 > @@ -0,0 +1,186 @@
 > [...]
-> +    description = "A WIP Smithay-based Wayland compositor, inspired by AwesomeWM and configured in Lua or Rust";
-> +    homepage = "https://pinnacle-comp.github.io/pinnacle/";
-> +    license = lib.licenses.gpl3;
-> +    mainProgram = "pinnacle";
-> +    platforms = lib.platforms.linux;
-> +  };
 > +
-> +  # we need a newer version of luaposix than what's in nixpkgs
+> +  postInstall = ''
+> +    wrapProgram $out/bin/pinnacle --prefix PATH ":" ${
+> +      lib.makeBinPath [
+> +        rustc
+> +        cargo
+> +        finalAttrs.passthru.luaEnv
+> +        xwayland
 
-Why not update it instead?
+Why do we need compiler at runtime?
