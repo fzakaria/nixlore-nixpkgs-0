@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: fix 6.0.3 build
-Date: Fri, 23 Jan 2026 15:52:37 +0000
-Message-ID: <483104.c3790919279@nixpkgs.nixlore.dev>
-In-Reply-To: <483104@nixpkgs.nixlore.dev>
-References: <483104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
+Date: Fri, 23 Jan 2026 15:53:09 +0000
+Message-ID: <483071.rc2721796229@nixpkgs.nixlore.dev>
+In-Reply-To: <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
+References: <483071@nixpkgs.nixlore.dev> <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483104#issuecomment-3790919279
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2721796229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/torrent/rqbit.nix b/nixos/modules/services/torrent/rqbit.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +in
+> +{
+> +  options.services.rqbit = {
+> +    enable = mkEnableOption "rqbit BitTorrent daemon";
+> +
+> +    package = mkPackageOption pkgs "rqbit" {
+> +      default = "rqbit";
+> +    };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6302
+```suggestion
+    package = mkPackageOption pkgs "rqbit" { };
+```
+thats the default
