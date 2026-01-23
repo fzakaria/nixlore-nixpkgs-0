@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trainer: 0.3.2 -> 0.5.0
-Date: Fri, 23 Jan 2026 05:19:35 +0000
-Message-ID: <482928.patch.db751f9e30f4@nixpkgs.nixlore.dev>
-In-Reply-To: <482928@nixpkgs.nixlore.dev>
-References: <482928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
+Date: Fri, 23 Jan 2026 05:25:09 +0000
+Message-ID: <482922.rc2719660326@nixpkgs.nixlore.dev>
+In-Reply-To: <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
+References: <482922@nixpkgs.nixlore.dev> <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482928/commits/db751f9e30f4943103a7e95029764637285f5ba8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#discussion_r2719660326
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trainer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/admin/komodo-periphery.nix b/nixos/modules/services/admin/komodo-periphery.nix
+> @@ -10,103 +10,228 @@ let
+> [...]
+> +    ''}
+> +    ${lib.optionalString (cfg.passkeys != [ ]) ''
+> +      printf 'PERIPHERY_PASSKEYS=%s\n' ${lib.escapeShellArg (builtins.toJSON cfg.passkeys)} >> "$ENV_FILE"
+> +    ''}
+> +
+> +    # Private key (v2.0+) - direct configuration
+> +    ${lib.optionalString (cfg.auth.privateKey != "") ''
+> +      echo 'PERIPHERY_PRIVATE_KEY=${cfg.auth.privateKey}' >> "$ENV_FILE"
 
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-index 327d59aad644..bef5c2e64288 100644
---- a/pkgs/development/python-modules/trainer/default.nix
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -18,7 +18,7 @@
- 
- let
-   pname = "coqui-tts-trainer";
--  version = "0.3.2";
-+  version = "0.5.0";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -28,7 +28,7 @@ buildPythonPackage {
-     owner = "idiap";
-     repo = "coqui-ai-Trainer";
-     tag = "v${version}";
--    hash = "sha256-lZmRniy8M3vsh0gCip9Eg0CwgDwcZnY1quy1VwU0O5I=";
-+    hash = "sha256-OzE4OqDgOzjRXjgI2AByxc+9pYvyUv7lBLJF/WBB05U=";
-   };
- 
-   nativeBuildInputs = [
+The environment variable assignment uses single quotes which is correct, but there's a potential shell expansion issue. The `${cfg.auth.privateKey}` inside the single-quoted string will still be expanded by Nix, not by the shell. However, if `cfg.auth.privateKey` contains special characters or dollar signs, they could be interpreted when the environment file is loaded.
+
+A safer approach would be to use `printf '%s\n' "PERIPHERY_PRIVATE_KEY=..."` or ensure proper escaping of the value, similar to how passkeys are handled on line 135 with `lib.escapeShellArg`.
+```suggestion
+      printf 'PERIPHERY_PRIVATE_KEY=%s\n' ${lib.escapeShellArg cfg.auth.privateKey} >> "$ENV_FILE"
+```
