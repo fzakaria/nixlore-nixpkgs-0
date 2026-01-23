@@ -1,19 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "k-rodgers" <k-rodgers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bustedCheckHook: init
-Date: Fri, 23 Jan 2026 16:36:15 +0000
-Message-ID: <481930.rc2721983665@nixpkgs.nixlore.dev>
-In-Reply-To: <481930.rc2721904052@nixpkgs.nixlore.dev>
-References: <481930@nixpkgs.nixlore.dev> <481930.rc2721904052@nixpkgs.nixlore.dev>
+Subject: Re: $HOME set to / when moving from 25.05 channel to 25.11
+Date: Fri, 23 Jan 2026 17:01:23 +0000
+Message-ID: <481635.c3791275601@nixpkgs.nixlore.dev>
+In-Reply-To: <481635@nixpkgs.nixlore.dev>
+References: <481635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481930#discussion_r2721983665
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481635#issuecomment-3791275601
+X-GitHub-Login: k-rodgers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/hooks/busted-check-hook.sh b/pkgs/development/interpreters/lua-5/hooks/busted-check-hook.sh
-> @@ -0,0 +1,23 @@
-> +# Setup hook for checking whether Python imports succeed
+I did that and didn't see much, unfortunately. I started disabling things, and it turns out that enabling `ntfy-sh` was what was causing the issue. So I'll close this, and open another issue for that.
 
-Now I better understand how plagiarists get caught :o (I copy/pasted the pytest-check-hook ^^')
+Thanks @eclairevoyant for your time and help!
