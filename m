@@ -1,35 +1,46 @@
-From: "magicquark" <198001825+magicquark@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyradio: install desktop file and icon
-Date: Fri, 23 Jan 2026 00:57:29 +0000
-Message-ID: <482876.patch.35c8ce1d0e62@nixpkgs.nixlore.dev>
-In-Reply-To: <482876@nixpkgs.nixlore.dev>
-References: <482876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart-source: init
+Date: Fri, 23 Jan 2026 00:59:15 +0000
+Message-ID: <482877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482876/commits/35c8ce1d0e621a93353fc393d749578e919bb680
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyradio/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
-index beee04e59f13..01d038ea440f 100644
---- a/pkgs/by-name/py/pyradio/package.nix
-+++ b/pkgs/by-name/py/pyradio/package.nix
-@@ -44,6 +44,12 @@ python3Packages.buildPythonApplication rec {
- 
-   postInstall = ''
-     installManPage *.1
-+
-+    install -Dm644 $src/devel/pyradio.desktop \
-+      "$out/share/applications/pyradio.desktop"
-+
-+    install -Dm644 "$src/pyradio/icons/pyradio.png" \
-+      "$out/share/icons/hicolor/512x512/apps/pyradio.png"
-   '';
- 
-   meta = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482877
+base-commit: cf4275788245cdc5328987589abf8f62d97b2332
