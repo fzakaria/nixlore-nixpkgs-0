@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samemrecebi" <samemrecebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Fri, 23 Jan 2026 10:57:50 +0000
-Message-ID: <483019.rc2720734017@nixpkgs.nixlore.dev>
-In-Reply-To: <483019.patch.de7ff2e81eb0@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev> <483019.patch.de7ff2e81eb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Fri, 23 Jan 2026 10:58:38 +0000
+Message-ID: <482846.rc2720736686@nixpkgs.nixlore.dev>
+In-Reply-To: <482846.rc2719679802@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev> <482846.rc2719679802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2720734017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2720736686
+X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-> @@ -1,19 +1,20 @@
+> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
+> @@ -0,0 +1,166 @@
 > [...]
->    mesa_glu,
->    ncurses,
-> +  python3,
->    tcl,
->    tcsh,
->    tk,
-> -  fixDarwinDylibNames,
->  }:
+> +
+> +  meta = with lib; {
+> +    homepage = "https://citron-emu.org";
+> +    changelog = "https://git.citron-emu.org/";
+> +    description = "Nintendo Switch emulator for PC";
+> +    mainProgram = "citron";
+> +    platforms = [ "x86_64-linux" ];
+> +    license = lib.licenses.gpl3;
 
-Please, do not re-order the inputs.
-While alphabetical order is fine, I tend to prefer to sort the items in order of apparition in the derivation body.
+Thanks I didn't realize, will make the changes.
