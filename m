@@ -1,25 +1,80 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_installer:_sd-image-aarch64:_confusing_split_between_generi?= =?utf-8?q?c_and_Raspberry_Pi=E2=80=93specific_SD_image_modules?=
-Date: Fri, 23 Jan 2026 08:27:06 +0000
-Message-ID: <482740.c3789028302@nixpkgs.nixlore.dev>
-In-Reply-To: <482740@nixpkgs.nixlore.dev>
-References: <482740@nixpkgs.nixlore.dev>
+Subject: kdePackages.purpose: "Failed to load the configuration page for this action: module SSO.OnlineAccounts is not installed"
+Date: Fri, 23 Jan 2026 08:29:36 +0000
+Message-ID: <482963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482740#issuecomment-3789028302
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482963
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all of your explanation. I absolutely agree with keeping the uboot/extlinux boot  chain.
+### Nixpkgs version
 
-> I think sd-image-aarch64.nix can stay mostly as-is. Not even need to rename, since that would break existing users. Anyone with a more modern platforms with good boot chain (be it upstream U-Boot or EDK2) can just use existing tools like disko or systemd-repart to configure their SBCs just like a normal desktop PC. The goal is we don't need to treat SBCs specially.
+- Stable (25.11)
 
-Considering the existing pre-build images, I think it's important to also provide SD card images for UEFI. So that users can just download it and use `dd` for a good start.
+### Describe the bug
 
-How about to do so:
+When trying to share a screeshot I've take with spectacle on nextcloud, I have the following errors:
+```
+Failed to load the configuration page for this action:
 
-- remove all raspberry-pi specific things (and may move to nixos-hardware)
-- adding `sd-image-aarch64-extlinux.nix` and make  `sd-image-aarch64.nix` a deprecated alias of it.
-- adding `sd-image-aarch64-efi.nix` for standard UEFI boot chain.
+file:///nix/store/wawn9zn18157vs1bzrng3yx8yqx4079i-purpose-6.20.0/share/kf6/purpose/nextcloudplugin_config.qml: 12 module "SSO.OnlineAccounts" is not installed
+```
+### Steps to reproduce
+
+- take a screenshot with spectacle
+- click "export" > "share" > "Upload to nextcloud"
+- observe the error
+
+https://github.com/user-attachments/assets/741b221b-f023-4e35-bcf6-68c1b20c154f
+
+### Expected behaviour
+
+The share action complete successfully and I can upload my screenshot to my nextcloud instance
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.64, NixOS, 25.11 (Xantusia), 25.11.20260110.d030887`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/6jpqizx7l0z36vsz4zvmqyafbd77w0g8-source`
+
+### Notify maintainers
+
+@ttuegel @FRidh @K900 @LunNova @NickCao @SCOTT-HAMILTON @SuperSandro2000 @bkchr @ilya-fedin @mjm @nyanloutre @peterhoeg
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482963
