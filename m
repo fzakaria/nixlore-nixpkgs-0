@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogatto: set pname and version instead of name
-Date: Fri, 23 Jan 2026 18:02:52 +0000
-Message-ID: <483018.r3698872302@nixpkgs.nixlore.dev>
-In-Reply-To: <483018@nixpkgs.nixlore.dev>
-References: <483018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.15 -> 2.1.17
+Date: Fri, 23 Jan 2026 18:05:12 +0000
+Message-ID: <482947.merged.1769191512@nixpkgs.nixlore.dev>
+In-Reply-To: <482947@nixpkgs.nixlore.dev>
+References: <482947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483018#pullrequestreview-3698872302
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482947
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+Merged into master as df7796dab828c956eb15c44bed764ff92b4c8b8e.
