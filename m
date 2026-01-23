@@ -1,29 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Fri, 23 Jan 2026 15:58:09 +0000
-Message-ID: <483071.rc2721814248@nixpkgs.nixlore.dev>
-In-Reply-To: <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev> <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.19.7 -> 4.19.9
+Date: Fri, 23 Jan 2026 15:58:14 +0000
+Message-ID: <483064.c3790945221@nixpkgs.nixlore.dev>
+In-Reply-To: <483064@nixpkgs.nixlore.dev>
+References: <483064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2721814248
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483064#issuecomment-3790945221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/rqbit.nix b/nixos/modules/services/torrent/rqbit.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +
-> +        StateDirectory = "rqbit";
-> +        StateDirectoryMode = "0750";
-> +
-> +        # systemd-analyze security rqbit
-> +        ReadWritePaths = mkIf (cfg.downloadDir != defaultDownloadDir) [ (toString cfg.downloadDir) ];
+@iedame wants to merge this PR.
 
-```suggestion
-        ReadWritePaths = mkIf (cfg.downloadDir != defaultDownloadDir) [ (cfg.downloadDir) ];
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
