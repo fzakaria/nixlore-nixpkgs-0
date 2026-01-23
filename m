@@ -1,33 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.shopify.ruby-lsp: 0.9.32 -> 0.9.33
-Date: Fri, 23 Jan 2026 04:19:56 +0000
-Message-ID: <482919.patch.b7ea7a57f02b@nixpkgs.nixlore.dev>
-In-Reply-To: <482919@nixpkgs.nixlore.dev>
-References: <482919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway-wallet: 5.22.4 -> 5.24.13
+Date: Fri, 23 Jan 2026 04:20:01 +0000
+Message-ID: <482917.r3695610007@nixpkgs.nixlore.dev>
+In-Reply-To: <482917@nixpkgs.nixlore.dev>
+References: <482917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482919/commits/b7ea7a57f02bebc94d7dfacf2af2c3f2288852f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482917#pullrequestreview-3695610007
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 42db867495b2..709adf1f55d4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4218,8 +4218,8 @@ let
-         mktplcRef = {
-           publisher = "shopify";
-           name = "ruby-lsp";
--          version = "0.9.32";
--          hash = "sha256-b8VFojeIkplnr48D8el0HeEtN47al/tgqgq52ozjw9M=";
-+          version = "0.9.33";
-+          hash = "sha256-Dkx4ecPFXTX1ilerkcnUc6Pu/mnXpswYVnHWqR4TYOA=";
-         };
-         meta = {
-           description = "VS Code plugin for connecting with the Ruby LSP";
+Welcome to Nixpkgs! Thank you for updating this package.
+
+I've ran a build and it unpacks and runs successfully. It's a bit of a shame that this isn't a source build, though.
+
+https://github.com/user-attachments/assets/2c32670c-4b4d-466e-b9ac-4b870ffaeb01
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482917`
+Commit: `160fbbd9d9abe56769d67c5676f0cc95b7546041`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- railway-wallet
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
