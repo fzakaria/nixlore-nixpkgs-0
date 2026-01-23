@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-sass: 1.97.2 -> 1.97.3
-Date: Fri, 23 Jan 2026 17:52:22 +0000
-Message-ID: <483042.c3791505320@nixpkgs.nixlore.dev>
-In-Reply-To: <483042@nixpkgs.nixlore.dev>
-References: <483042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfp: fix cuda stdenv
+Date: Fri, 23 Jan 2026 17:54:20 +0000
+Message-ID: <482987.r3698830650@nixpkgs.nixlore.dev>
+In-Reply-To: <482987@nixpkgs.nixlore.dev>
+References: <482987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483042#issuecomment-3791505320
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482987#pullrequestreview-3698830650
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lelgenio wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lelgenio is a maintainer of all touched packages.
+Seems reasonable, thank you for the fix.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
