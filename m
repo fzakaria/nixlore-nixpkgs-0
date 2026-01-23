@@ -1,15 +1,17 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] guix: 1.4.0-unstable-2025-06-24 -> 1.5.0
-Date: Fri, 23 Jan 2026 21:35:07 +0000
-Message-ID: <483127.c3792565279@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 21:37:50 +0000
+Message-ID: <483127.r3699790015@nixpkgs.nixlore.dev>
 In-Reply-To: <483127@nixpkgs.nixlore.dev>
 References: <483127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483127#issuecomment-3792565279
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483127#pullrequestreview-3699790015
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-missclick, sorry
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
