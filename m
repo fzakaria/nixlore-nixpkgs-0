@@ -1,1030 +1,456 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] python3Packages.datalad-gooey: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:45 +0000
-Message-ID: <482889.patch.2356bc67e9f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] python3Packages.datalad: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:46 +0000
+Message-ID: <482889.patch.e7ea9a1c75a4@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/2356bc67e9f53cb13f6aabb03cabc1cac01eff24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/e7ea9a1c75a4f482e20022eecd3d9c5ba12b0acf
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/datalad-gooey/package.nix     |   5 +
- .../by-name/da/datalad-gooey/setuptools.patch | 398 ++++++++++++++++++
- pkgs/by-name/da/datalad-gooey/unwrapped.nix   |  72 ++++
- .../python-modules/datalad-gooey/default.nix  |  72 ----
- .../datalad-gooey/setuptools.patch            | 398 ------------------
+ pkgs/by-name/da/datalad/package.nix           |   5 +
+ pkgs/by-name/da/datalad/unwrapped.nix         | 191 ++++++++++++++++++
+ .../python-modules/datalad/default.nix        | 191 ------------------
  pkgs/top-level/all-packages.nix               |   2 -
  pkgs/top-level/python-packages.nix            |   2 +-
- 7 files changed, 476 insertions(+), 473 deletions(-)
- create mode 100644 pkgs/by-name/da/datalad-gooey/package.nix
- create mode 100644 pkgs/by-name/da/datalad-gooey/setuptools.patch
- create mode 100644 pkgs/by-name/da/datalad-gooey/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/datalad-gooey/default.nix
- delete mode 100644 pkgs/development/python-modules/datalad-gooey/setuptools.patch
+ 5 files changed, 197 insertions(+), 194 deletions(-)
+ create mode 100644 pkgs/by-name/da/datalad/package.nix
+ create mode 100644 pkgs/by-name/da/datalad/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/datalad/default.nix
 
-diff --git a/pkgs/by-name/da/datalad-gooey/package.nix b/pkgs/by-name/da/datalad-gooey/package.nix
+diff --git a/pkgs/by-name/da/datalad/package.nix b/pkgs/by-name/da/datalad/package.nix
 new file mode 100644
-index 000000000000..1d908cc0d5fb
+index 000000000000..e129ee2f3933
 --- /dev/null
-+++ b/pkgs/by-name/da/datalad-gooey/package.nix
++++ b/pkgs/by-name/da/datalad/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.datalad-gooey
-diff --git a/pkgs/by-name/da/datalad-gooey/setuptools.patch b/pkgs/by-name/da/datalad-gooey/setuptools.patch
++python3Packages.toPythonApplication python3Packages.datalad
+diff --git a/pkgs/by-name/da/datalad/unwrapped.nix b/pkgs/by-name/da/datalad/unwrapped.nix
 new file mode 100644
-index 000000000000..0f286878fcb8
+index 000000000000..07a798f46dd8
 --- /dev/null
-+++ b/pkgs/by-name/da/datalad-gooey/setuptools.patch
-@@ -0,0 +1,398 @@
-+From 0fd815b7cae40478f7d34c6003be7525b2ca2687 Mon Sep 17 00:00:00 2001
-+From: renesat <self@renesat.me>
-+Date: Sat, 12 Jul 2025 02:31:35 +0200
-+Subject: [PATCH] update datalad buildsupport scrypts
-+
-+---
-+ _datalad_buildsupport/formatters.py |  18 ++-
-+ _datalad_buildsupport/setup.py      | 227 +++++++++++++++++++++++-----
-+ 2 files changed, 200 insertions(+), 45 deletions(-)
-+
-+diff --git a/_datalad_buildsupport/formatters.py b/_datalad_buildsupport/formatters.py
-+index 5ac01de..fb21875 100644
-+--- a/_datalad_buildsupport/formatters.py
-++++ b/_datalad_buildsupport/formatters.py
-+@@ -7,7 +7,10 @@
-+ 
-+ import argparse
-+ import datetime
-++import os
-+ import re
-++import time
-++from textwrap import wrap
-+ 
-+ 
-+ class ManPageFormatter(argparse.HelpFormatter):
-+@@ -24,7 +27,7 @@ def __init__(self,
-+                  authors=None,
-+                  version=None
-+                  ):
-+-
-++        from datalad import cfg
-+         super(ManPageFormatter, self).__init__(
-+             prog,
-+             indent_increment=indent_increment,
-+@@ -33,7 +36,10 @@ def __init__(self,
-+ 
-+         self._prog = prog
-+         self._section = 1
-+-        self._today = datetime.date.today().strftime('%Y\\-%m\\-%d')
-++        self._today = datetime.datetime.fromtimestamp(
-++            cfg.obtain('datalad.source.epoch'),
-++            datetime.timezone.utc
-++        ).strftime('%Y\\-%m\\-%d')
-+         self._ext_sections = ext_sections
-+         self._version = version
-+ 
-+@@ -75,7 +81,7 @@ def _mk_title(self, prog):
-+ 
-+     def _mk_name(self, prog, desc):
-+         """
-+-        this method is in consitent with others ... it relies on
-++        this method is in consistent with others ... it relies on
-+         distribution
-+         """
-+         desc = desc.splitlines()[0] if desc else 'it is in the name'
-+@@ -195,7 +201,9 @@ def _mk_synopsis(self, parser):
-+                                    parser._mutually_exclusive_groups, '')
-+ 
-+         usage = usage.replace('%s ' % self._prog, '')
-+-        usage = 'Synopsis\n--------\n::\n\n  %s %s\n' \
-++        usage = '\n'.join(wrap(
-++            usage, break_on_hyphens=False, subsequent_indent=6*' '))
-++        usage = 'Synopsis\n--------\n::\n\n  %s %s\n\n' \
-+                 % (self._markup(self._prog), usage)
-+         return usage
-+ 
-+@@ -251,7 +259,7 @@ def _mk_options(self, parser):
-+ 
-+     def _format_action(self, action):
-+         # determine the required width and the entry label
-+-        action_header = self._format_action_invocation(action)
-++        action_header = self._format_action_invocation(action, doubledash='-\\-')
-+ 
-+         if action.help:
-+             help_text = self._expand_help(action)
-+diff --git a/_datalad_buildsupport/setup.py b/_datalad_buildsupport/setup.py
-+index 27e0821..e3ba793 100644
-+--- a/_datalad_buildsupport/setup.py
-++++ b/_datalad_buildsupport/setup.py
-+@@ -8,19 +8,51 @@
-+ 
-+ import datetime
-+ import os
-+-
-+-from os.path import (
-+-    dirname,
-+-    join as opj,
-++import platform
-++import sys
-++from os import (
-++    linesep,
-++    makedirs,
-+ )
-+-from setuptools import Command, DistutilsOptionError
-+-from setuptools.config import read_configuration
-+-
-+-import versioneer
-++from os.path import dirname
-++from os.path import join as opj
-++from os.path import sep as pathsep
-++from os.path import splitext
-++
-++import setuptools
-++from genericpath import exists
-++from packaging.version import Version
-++from setuptools import (
-++    Command,
-++    find_namespace_packages,
-++    findall,
-++    setup,
-++)
-++from setuptools.errors import OptionError
-+ 
-+ from . import formatters as fmt
-+ 
-+ 
-++def _path_rel2file(*p):
-++    # dirname instead of joining with pardir so it works if
-++    # datalad_build_support/ is just symlinked into some extension
-++    # while developing
-++    return opj(dirname(dirname(__file__)), *p)
-++
-++
-++def get_version(name):
-++    """Determine version via importlib_metadata
-++
-++    Parameters
-++    ----------
-++    name: str
-++      Name of the folder (package) where from to read version.py
-++    """
-++    # delay import so we do not require it for a simple setup stage
-++    from importlib.metadata import version as importlib_version
-++    return importlib_version(name)
-++
-++
-+ class BuildManPage(Command):
-+     # The BuildManPage code was originally distributed
-+     # under the same License of Python
-+@@ -29,33 +61,27 @@ class BuildManPage(Command):
-+     description = 'Generate man page from an ArgumentParser instance.'
-+ 
-+     user_options = [
-+-        ('manpath=', None,
-+-         'output path for manpages (relative paths are relative to the '
-+-         'datalad package)'),
-+-        ('rstpath=', None,
-+-         'output path for RST files (relative paths are relative to the '
-+-         'datalad package)'),
-++        ('manpath=', None, 'output path for manpages'),
-++        ('rstpath=', None, 'output path for RST files'),
-+         ('parser=', None, 'module path to an ArgumentParser instance'
-+          '(e.g. mymod:func, where func is a method or function which return'
-+          'a dict with one or more arparse.ArgumentParser instances.'),
-+-        ('cmdsuite=', None, 'module path to an extension command suite '
-+-         '(e.g. mymod:command_suite) to limit the build to the contained '
-+-         'commands.'),
-+     ]
-+ 
-+     def initialize_options(self):
-+         self.manpath = opj('build', 'man')
-+         self.rstpath = opj('docs', 'source', 'generated', 'man')
-+-        self.parser = 'datalad.cmdline.main:setup_parser'
-+-        self.cmdsuite = None
-++        self.parser = 'datalad.cli.parser:setup_parser'
-+ 
-+     def finalize_options(self):
-+         if self.manpath is None:
-+-            raise DistutilsOptionError('\'manpath\' option is required')
-++            raise OptionError('\'manpath\' option is required')
-+         if self.rstpath is None:
-+-            raise DistutilsOptionError('\'rstpath\' option is required')
-++            raise OptionError('\'rstpath\' option is required')
-+         if self.parser is None:
-+-            raise DistutilsOptionError('\'parser\' option is required')
-++            raise OptionError('\'parser\' option is required')
-++        self.manpath = _path_rel2file(self.manpath)
-++        self.rstpath = _path_rel2file(self.rstpath)
-+         mod_name, func_name = self.parser.split(':')
-+         fromlist = mod_name.split('.')
-+         try:
-+@@ -64,18 +90,10 @@ def finalize_options(self):
-+                 ['datalad'],
-+                 formatter_class=fmt.ManPageFormatter,
-+                 return_subparsers=True,
-+-                # ignore extensions only for the main package to avoid pollution
-+-                # with all extension commands that happen to be installed
-+-                help_ignore_extensions=self.distribution.get_name() == 'datalad')
-++                help_ignore_extensions=True)
-+ 
-+         except ImportError as err:
-+             raise err
-+-        if self.cmdsuite:
-+-            mod_name, suite_name = self.cmdsuite.split(':')
-+-            mod = __import__(mod_name, fromlist=mod_name.split('.'))
-+-            suite = getattr(mod, suite_name)
-+-            self.cmdlist = [c[2] if len(c) > 2 else c[1].replace('_', '-').lower()
-+-                            for c in suite[1]]
-+ 
-+         self.announce('Writing man page(s) to %s' % self.manpath)
-+         self._today = datetime.date.today()
-+@@ -125,12 +143,9 @@ def run(self):
-+         #appname = self._parser.prog
-+         appname = 'datalad'
-+ 
-+-        cfg = read_configuration(
-+-            opj(dirname(dirname(__file__)), 'setup.cfg'))['metadata']
-+-
-+         sections = {
-+             'Authors': """{0} is developed by {1} <{2}>.""".format(
-+-                appname, cfg['author'], cfg['author_email']),
-++                appname, dist.get_author(), dist.get_author_email()),
-+         }
-+ 
-+         for cls, opath, ext in ((fmt.ManPageFormatter, self.manpath, '1'),
-+@@ -138,8 +153,6 @@ def run(self):
-+             if not os.path.exists(opath):
-+                 os.makedirs(opath)
-+             for cmdname in getattr(self, 'cmdline_names', list(self._parser)):
-+-                if hasattr(self, 'cmdlist') and cmdname not in self.cmdlist:
-+-                    continue
-+                 p = self._parser[cmdname]
-+                 cmdname = "{0}{1}".format(
-+                     'datalad ' if cmdname != 'datalad' else '',
-+@@ -147,7 +160,7 @@ def run(self):
-+                 format = cls(
-+                     cmdname,
-+                     ext_sections=sections,
-+-                    version=versioneer.get_version())
-++                    version=get_version(getattr(self, 'mod_name', appname)))
-+                 formatted = format.format_man_page(p)
-+                 with open(opj(opath, '{0}.{1}'.format(
-+                         cmdname.replace(' ', '-'),
-+@@ -156,6 +169,42 @@ def run(self):
-+                     f.write(formatted)
-+ 
-+ 
-++class BuildRSTExamplesFromScripts(Command):
-++    description = 'Generate RST variants of example shell scripts.'
-++
-++    user_options = [
-++        ('expath=', None, 'path to look for example scripts'),
-++        ('rstpath=', None, 'output path for RST files'),
-++    ]
-++
-++    def initialize_options(self):
-++        self.expath = opj('docs', 'examples')
-++        self.rstpath = opj('docs', 'source', 'generated', 'examples')
-++
-++    def finalize_options(self):
-++        if self.expath is None:
-++            raise OptionError('\'expath\' option is required')
-++        if self.rstpath is None:
-++            raise OptionError('\'rstpath\' option is required')
-++        self.expath = _path_rel2file(self.expath)
-++        self.rstpath = _path_rel2file(self.rstpath)
-++        self.announce('Converting example scripts')
-++
-++    def run(self):
-++        opath = self.rstpath
-++        if not os.path.exists(opath):
-++            os.makedirs(opath)
-++
-++        from glob import glob
-++        for example in glob(opj(self.expath, '*.sh')):
-++            exname = os.path.basename(example)[:-3]
-++            with open(opj(opath, '{0}.rst'.format(exname)), 'w') as out:
-++                fmt.cmdline_example_to_rst(
-++                    open(example),
-++                    out=out,
-++                    ref='_example_{0}'.format(exname))
-++
-++
-+ class BuildConfigInfo(Command):
-+     description = 'Generate RST documentation for all config items.'
-+ 
-+@@ -168,7 +217,8 @@ def initialize_options(self):
-+ 
-+     def finalize_options(self):
-+         if self.rstpath is None:
-+-            raise DistutilsOptionError('\'rstpath\' option is required')
-++            raise OptionError('\'rstpath\' option is required')
-++        self.rstpath = _path_rel2file(self.rstpath)
-+         self.announce('Generating configuration documentation')
-+ 
-+     def run(self):
-+@@ -176,8 +226,8 @@ def run(self):
-+         if not os.path.exists(opath):
-+             os.makedirs(opath)
-+ 
-+-        from datalad.interface.common_cfg import definitions as cfgdefs
-+         from datalad.dochelpers import _indent
-++        from datalad.interface.common_cfg import definitions as cfgdefs
-+ 
-+         categories = {
-+             'global': {},
-+@@ -218,3 +268,100 @@ def run(self):
-+                         desc_tmpl += 'undocumented\n'
-+                     v.update(docs)
-+                     rst.write(_indent(desc_tmpl.format(**v), '    '))
-++
-++
-++def get_long_description_from_README():
-++    """Read README.md, convert to .rst using pypandoc
-++
-++    If pypandoc is not available or fails - just output original .md.
-++
-++    Returns
-++    -------
-++    dict
-++      with keys long_description and possibly long_description_content_type
-++      for newer setuptools which support uploading of markdown as is.
-++    """
-++    # PyPI used to not render markdown. Workaround for a sane appearance
-++    # https://github.com/pypa/pypi-legacy/issues/148#issuecomment-227757822
-++    # is still in place for older setuptools
-++
-++    README = opj(_path_rel2file('README.md'))
-++
-++    ret = {}
-++    if Version(setuptools.__version__) >= Version('38.6.0'):
-++        # check than this
-++        ret['long_description'] = open(README).read()
-++        ret['long_description_content_type'] = 'text/markdown'
-++        return ret
-++
-++    # Convert or fall-back
-++    try:
-++        import pypandoc
-++        return {'long_description': pypandoc.convert(README, 'rst')}
-++    except (ImportError, OSError) as exc:
-++        # attempting to install pandoc via brew on OSX currently hangs and
-++        # pypandoc imports but throws OSError demanding pandoc
-++        print(
-++                "WARNING: pypandoc failed to import or thrown an error while "
-++                "converting"
-++                " README.md to RST: %r   .md version will be used as is" % exc
-++        )
-++        return {'long_description': open(README).read()}
-++
-++
-++def findsome(subdir, extensions):
-++    """Find files under subdir having specified extensions
-++
-++    Leading directory (datalad) gets stripped
-++    """
-++    return [
-++        f.split(pathsep, 1)[1] for f in findall(opj('datalad', subdir))
-++        if splitext(f)[-1].lstrip('.') in extensions
-++    ]
-++
-++
-++def datalad_setup(name, **kwargs):
-++    """A helper for a typical invocation of setuptools.setup.
-++
-++    If not provided in kwargs, following fields will be autoset to the defaults
-++    or obtained from the present on the file system files:
-++
-++    - author
-++    - author_email
-++    - packages -- all found packages which start with `name`
-++    - long_description -- converted to .rst using pypandoc README.md
-++    - version -- parsed `__version__` within `name/version.py`
-++
-++    Parameters
-++    ----------
-++    name: str
-++        Name of the Python package
-++    **kwargs:
-++        The rest of the keyword arguments passed to setuptools.setup as is
-++    """
-++    # Simple defaults
-++    for k, v in {
-++        'author': "The DataLad Team and Contributors",
-++        'author_email': "team@datalad.org"
-++    }.items():
-++        if kwargs.get(k) is None:
-++            kwargs[k] = v
-++
-++    # More complex, requiring some function call
-++
-++    # Only recentish versions of find_packages support include
-++    # packages = find_packages('.', include=['datalad*'])
-++    # so we will filter manually for maximal compatibility
-++    if kwargs.get('packages') is None:
-++        # Use find_namespace_packages() in order to include folders that
-++        # contain data files but no Python code
-++        kwargs['packages'] = [pkg for pkg in find_namespace_packages('.') if pkg.startswith(name)]
-++    if kwargs.get('long_description') is None:
-++        kwargs.update(get_long_description_from_README())
-++
-++    cmdclass = kwargs.get('cmdclass', {})
-++    # Check if command needs some module specific handling
-++    for v in cmdclass.values():
-++        if hasattr(v, 'handle_module'):
-++            getattr(v, 'handle_module')(name, **kwargs)
-++    return setup(name=name, **kwargs)
-+
-diff --git a/pkgs/by-name/da/datalad-gooey/unwrapped.nix b/pkgs/by-name/da/datalad-gooey/unwrapped.nix
-new file mode 100644
-index 000000000000..df045bd99945
---- /dev/null
-+++ b/pkgs/by-name/da/datalad-gooey/unwrapped.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/da/datalad/unwrapped.nix
+@@ -0,0 +1,191 @@
 +{
 +  buildPythonPackage,
 +  lib,
-+  git,
++  setuptools,
++  stdenv,
 +  fetchFromGitHub,
 +  pythonAtLeast,
-+  setuptools,
++  installShellFiles,
++  git,
++  versioneer,
++  # core
++  platformdirs,
++  chardet,
++  iso8601,
++  humanize,
++  fasteners,
++  packaging,
++  patool,
++  tqdm,
++  annexremote,
++  looseversion,
 +  git-annex,
-+  pyside6,
-+  pyqtdarktheme,
-+  datalad-next,
-+  outdated,
-+  datalad,
++  # downloaders
++  boto3,
++  keyrings-alt,
++  keyring,
++  msgpack,
++  requests,
++  # publish
++  python-gitlab,
++  # misc
++  argcomplete,
++  pyperclip,
++  python-dateutil,
++  # duecredit
++  duecredit,
++  distro,
++  # win
++  colorama,
++  # tests
++  pytest-retry,
++  pytest-xdist,
 +  pytestCheckHook,
-+  pytest-qt,
++  p7zip,
++  curl,
++  httpretty,
 +}:
 +
-+buildPythonPackage {
-+  pname = "datalad-gooey";
-+  # many bug fixes on `master` but no new release
-+  version = "unstable-2024-02-20";
++buildPythonPackage (finalAttrs: {
++  pname = "datalad";
++  version = "1.3.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "datalad";
-+    repo = "datalad-gooey";
-+    rev = "5bd6b9257ff1569439d2a77663271f5d665e61b6";
-+    hash = "sha256-8779SLcV4wwJ3124lteGzvimDxgijyxa818ZrumPMs4=";
++    repo = "datalad";
++    tag = finalAttrs.version;
++    hash = "sha256-friYRYTKhoLBu3DrG1cAc/QN3gxw6avvRYtUZ3IlStg=";
 +  };
 +
-+  patches = [
-+    # https://github.com/datalad/datalad-gooey/pull/441
-+    ./setuptools.patch
++  postPatch = ''
++    # Remove vendorized versioneer.py
++    rm versioneer.py
++  '';
++
++  nativeBuildInputs = [
++    installShellFiles
++    git
 +  ];
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    pyside6
-+    pyqtdarktheme
-+    datalad-next
-+    outdated
-+    datalad
++  build-system = [
++    setuptools
++    versioneer
 +  ];
 +
-+  pythonRemoveDeps = [ "applescript" ];
++  dependencies =
++    finalAttrs.passthru.optional-dependencies.core
++    ++ finalAttrs.passthru.optional-dependencies.downloaders
++    ++ finalAttrs.passthru.optional-dependencies.publish;
++
++  optional-dependencies = {
++    core = [
++      platformdirs
++      chardet
++      distro
++      iso8601
++      humanize
++      fasteners
++      packaging
++      patool
++      tqdm
++      annexremote
++      looseversion
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
++    downloaders = [
++      boto3
++      keyrings-alt
++      keyring
++      msgpack
++      requests
++    ];
++    downloaders-extra = [
++      # requests-ftp # not in nixpkgs yet
++    ];
++    publish = [ python-gitlab ];
++    misc = [
++      argcomplete
++      pyperclip
++      python-dateutil
++    ];
++    duecredit = [ duecredit ];
++  };
++
++  postInstall = ''
++    installShellCompletion --cmd datalad \
++      --bash <($out/bin/datalad shell-completion) \
++      --zsh  <($out/bin/datalad shell-completion)
++    wrapProgram $out/bin/datalad \
++      --prefix PATH : "${git-annex}/bin" \
++      --prefix PYTHONPATH : "$PYTHONPATH"
++  '';
 +
 +  preCheck = ''
 +    export HOME=$TMPDIR
++    export DATALAD_TESTS_NONETWORK=1
++    export PATH="$PATH:$out/bin"
 +  '';
 +
++  disabledTestMarks = [
++    "flaky"
++  ];
++
++  disabledTests = [
++    # Tries to run `git` and fails
++    "test_reckless"
++    "test_create"
++    "test_subsuperdataset_save"
++
++    # Tries to spawn a subshell and fails
++    "test_shell_completion_source"
++
++    # Times out
++    "test_rerun_unrelated_nonrun_left_run_right"
++
++    # Top five slowest (2/3 of total runtime)
++    "test_files_split"
++    "test_gitannex_local"
++    "test_save_hierarchy"
++    "test_recurse_existing"
++    "test_source_candidate_subdataset"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # pbcopy not found
++    "test_wtf"
++    # hangs
++    "test_keyring"
++  ];
++
 +  nativeCheckInputs = [
++    p7zip
++    pytest-retry
++    pytest-xdist
 +    pytestCheckHook
-+    pytest-qt
-+    git
 +    git-annex
++    curl
++    httpretty
 +  ];
 +
-+  disabledTests = lib.optionals (pythonAtLeast "3.14") [
-+    "test_lsfiles"
++  pytestFlags = [
++    # Deprecated in 3.13. Use exc_type_str instead.
++    "-Wignore::DeprecationWarning"
 +  ];
 +
-+  pythonImportsCheck = [ "datalad_gooey" ];
++  # Tests use ports on localhost
++  __darwinAllowLocalNetworking = true;
++
++  pythonImportsCheck = [ "datalad" ];
 +
 +  meta = {
-+    description = "Graphical user interface (GUI) for DataLad";
-+    homepage = "https://github.com/datalad/datalad-gooey";
++    description = "Keep code, data, containers under control with git and git-annex";
++    homepage = "https://www.datalad.org";
++    changelog = "https://github.com/datalad/datalad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gador ];
-+    mainProgram = "datalad-gooey";
++    maintainers = with lib.maintainers; [
++      renesat
++      malik
++      sarahec
++    ];
 +  };
-+}
-diff --git a/pkgs/development/python-modules/datalad-gooey/default.nix b/pkgs/development/python-modules/datalad-gooey/default.nix
++})
+diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
 deleted file mode 100644
-index df045bd99945..000000000000
---- a/pkgs/development/python-modules/datalad-gooey/default.nix
+index 07a798f46dd8..000000000000
+--- a/pkgs/development/python-modules/datalad/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,191 +0,0 @@
 -{
 -  buildPythonPackage,
 -  lib,
--  git,
+-  setuptools,
+-  stdenv,
 -  fetchFromGitHub,
 -  pythonAtLeast,
--  setuptools,
+-  installShellFiles,
+-  git,
+-  versioneer,
+-  # core
+-  platformdirs,
+-  chardet,
+-  iso8601,
+-  humanize,
+-  fasteners,
+-  packaging,
+-  patool,
+-  tqdm,
+-  annexremote,
+-  looseversion,
 -  git-annex,
--  pyside6,
--  pyqtdarktheme,
--  datalad-next,
--  outdated,
--  datalad,
+-  # downloaders
+-  boto3,
+-  keyrings-alt,
+-  keyring,
+-  msgpack,
+-  requests,
+-  # publish
+-  python-gitlab,
+-  # misc
+-  argcomplete,
+-  pyperclip,
+-  python-dateutil,
+-  # duecredit
+-  duecredit,
+-  distro,
+-  # win
+-  colorama,
+-  # tests
+-  pytest-retry,
+-  pytest-xdist,
 -  pytestCheckHook,
--  pytest-qt,
+-  p7zip,
+-  curl,
+-  httpretty,
 -}:
 -
--buildPythonPackage {
--  pname = "datalad-gooey";
--  # many bug fixes on `master` but no new release
--  version = "unstable-2024-02-20";
+-buildPythonPackage (finalAttrs: {
+-  pname = "datalad";
+-  version = "1.3.2";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "datalad";
--    repo = "datalad-gooey";
--    rev = "5bd6b9257ff1569439d2a77663271f5d665e61b6";
--    hash = "sha256-8779SLcV4wwJ3124lteGzvimDxgijyxa818ZrumPMs4=";
+-    repo = "datalad";
+-    tag = finalAttrs.version;
+-    hash = "sha256-friYRYTKhoLBu3DrG1cAc/QN3gxw6avvRYtUZ3IlStg=";
 -  };
 -
--  patches = [
--    # https://github.com/datalad/datalad-gooey/pull/441
--    ./setuptools.patch
+-  postPatch = ''
+-    # Remove vendorized versioneer.py
+-    rm versioneer.py
+-  '';
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    git
 -  ];
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    pyside6
--    pyqtdarktheme
--    datalad-next
--    outdated
--    datalad
+-  build-system = [
+-    setuptools
+-    versioneer
 -  ];
 -
--  pythonRemoveDeps = [ "applescript" ];
+-  dependencies =
+-    finalAttrs.passthru.optional-dependencies.core
+-    ++ finalAttrs.passthru.optional-dependencies.downloaders
+-    ++ finalAttrs.passthru.optional-dependencies.publish;
+-
+-  optional-dependencies = {
+-    core = [
+-      platformdirs
+-      chardet
+-      distro
+-      iso8601
+-      humanize
+-      fasteners
+-      packaging
+-      patool
+-      tqdm
+-      annexremote
+-      looseversion
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
+-    downloaders = [
+-      boto3
+-      keyrings-alt
+-      keyring
+-      msgpack
+-      requests
+-    ];
+-    downloaders-extra = [
+-      # requests-ftp # not in nixpkgs yet
+-    ];
+-    publish = [ python-gitlab ];
+-    misc = [
+-      argcomplete
+-      pyperclip
+-      python-dateutil
+-    ];
+-    duecredit = [ duecredit ];
+-  };
+-
+-  postInstall = ''
+-    installShellCompletion --cmd datalad \
+-      --bash <($out/bin/datalad shell-completion) \
+-      --zsh  <($out/bin/datalad shell-completion)
+-    wrapProgram $out/bin/datalad \
+-      --prefix PATH : "${git-annex}/bin" \
+-      --prefix PYTHONPATH : "$PYTHONPATH"
+-  '';
 -
 -  preCheck = ''
 -    export HOME=$TMPDIR
+-    export DATALAD_TESTS_NONETWORK=1
+-    export PATH="$PATH:$out/bin"
 -  '';
 -
+-  disabledTestMarks = [
+-    "flaky"
+-  ];
+-
+-  disabledTests = [
+-    # Tries to run `git` and fails
+-    "test_reckless"
+-    "test_create"
+-    "test_subsuperdataset_save"
+-
+-    # Tries to spawn a subshell and fails
+-    "test_shell_completion_source"
+-
+-    # Times out
+-    "test_rerun_unrelated_nonrun_left_run_right"
+-
+-    # Top five slowest (2/3 of total runtime)
+-    "test_files_split"
+-    "test_gitannex_local"
+-    "test_save_hierarchy"
+-    "test_recurse_existing"
+-    "test_source_candidate_subdataset"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # pbcopy not found
+-    "test_wtf"
+-    # hangs
+-    "test_keyring"
+-  ];
+-
 -  nativeCheckInputs = [
+-    p7zip
+-    pytest-retry
+-    pytest-xdist
 -    pytestCheckHook
--    pytest-qt
--    git
 -    git-annex
+-    curl
+-    httpretty
 -  ];
 -
--  disabledTests = lib.optionals (pythonAtLeast "3.14") [
--    "test_lsfiles"
+-  pytestFlags = [
+-    # Deprecated in 3.13. Use exc_type_str instead.
+-    "-Wignore::DeprecationWarning"
 -  ];
 -
--  pythonImportsCheck = [ "datalad_gooey" ];
+-  # Tests use ports on localhost
+-  __darwinAllowLocalNetworking = true;
+-
+-  pythonImportsCheck = [ "datalad" ];
 -
 -  meta = {
--    description = "Graphical user interface (GUI) for DataLad";
--    homepage = "https://github.com/datalad/datalad-gooey";
+-    description = "Keep code, data, containers under control with git and git-annex";
+-    homepage = "https://www.datalad.org";
+-    changelog = "https://github.com/datalad/datalad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ gador ];
--    mainProgram = "datalad-gooey";
+-    maintainers = with lib.maintainers; [
+-      renesat
+-      malik
+-      sarahec
+-    ];
 -  };
--}
-diff --git a/pkgs/development/python-modules/datalad-gooey/setuptools.patch b/pkgs/development/python-modules/datalad-gooey/setuptools.patch
-deleted file mode 100644
-index 0f286878fcb8..000000000000
---- a/pkgs/development/python-modules/datalad-gooey/setuptools.patch
-+++ /dev/null
-@@ -1,398 +0,0 @@
--From 0fd815b7cae40478f7d34c6003be7525b2ca2687 Mon Sep 17 00:00:00 2001
--From: renesat <self@renesat.me>
--Date: Sat, 12 Jul 2025 02:31:35 +0200
--Subject: [PATCH] update datalad buildsupport scrypts
--
-----
-- _datalad_buildsupport/formatters.py |  18 ++-
-- _datalad_buildsupport/setup.py      | 227 +++++++++++++++++++++++-----
-- 2 files changed, 200 insertions(+), 45 deletions(-)
--
--diff --git a/_datalad_buildsupport/formatters.py b/_datalad_buildsupport/formatters.py
--index 5ac01de..fb21875 100644
----- a/_datalad_buildsupport/formatters.py
--+++ b/_datalad_buildsupport/formatters.py
--@@ -7,7 +7,10 @@
-- 
-- import argparse
-- import datetime
--+import os
-- import re
--+import time
--+from textwrap import wrap
-- 
-- 
-- class ManPageFormatter(argparse.HelpFormatter):
--@@ -24,7 +27,7 @@ def __init__(self,
--                  authors=None,
--                  version=None
--                  ):
---
--+        from datalad import cfg
--         super(ManPageFormatter, self).__init__(
--             prog,
--             indent_increment=indent_increment,
--@@ -33,7 +36,10 @@ def __init__(self,
-- 
--         self._prog = prog
--         self._section = 1
---        self._today = datetime.date.today().strftime('%Y\\-%m\\-%d')
--+        self._today = datetime.datetime.fromtimestamp(
--+            cfg.obtain('datalad.source.epoch'),
--+            datetime.timezone.utc
--+        ).strftime('%Y\\-%m\\-%d')
--         self._ext_sections = ext_sections
--         self._version = version
-- 
--@@ -75,7 +81,7 @@ def _mk_title(self, prog):
-- 
--     def _mk_name(self, prog, desc):
--         """
---        this method is in consitent with others ... it relies on
--+        this method is in consistent with others ... it relies on
--         distribution
--         """
--         desc = desc.splitlines()[0] if desc else 'it is in the name'
--@@ -195,7 +201,9 @@ def _mk_synopsis(self, parser):
--                                    parser._mutually_exclusive_groups, '')
-- 
--         usage = usage.replace('%s ' % self._prog, '')
---        usage = 'Synopsis\n--------\n::\n\n  %s %s\n' \
--+        usage = '\n'.join(wrap(
--+            usage, break_on_hyphens=False, subsequent_indent=6*' '))
--+        usage = 'Synopsis\n--------\n::\n\n  %s %s\n\n' \
--                 % (self._markup(self._prog), usage)
--         return usage
-- 
--@@ -251,7 +259,7 @@ def _mk_options(self, parser):
-- 
--     def _format_action(self, action):
--         # determine the required width and the entry label
---        action_header = self._format_action_invocation(action)
--+        action_header = self._format_action_invocation(action, doubledash='-\\-')
-- 
--         if action.help:
--             help_text = self._expand_help(action)
--diff --git a/_datalad_buildsupport/setup.py b/_datalad_buildsupport/setup.py
--index 27e0821..e3ba793 100644
----- a/_datalad_buildsupport/setup.py
--+++ b/_datalad_buildsupport/setup.py
--@@ -8,19 +8,51 @@
-- 
-- import datetime
-- import os
---
---from os.path import (
---    dirname,
---    join as opj,
--+import platform
--+import sys
--+from os import (
--+    linesep,
--+    makedirs,
-- )
---from setuptools import Command, DistutilsOptionError
---from setuptools.config import read_configuration
---
---import versioneer
--+from os.path import dirname
--+from os.path import join as opj
--+from os.path import sep as pathsep
--+from os.path import splitext
--+
--+import setuptools
--+from genericpath import exists
--+from packaging.version import Version
--+from setuptools import (
--+    Command,
--+    find_namespace_packages,
--+    findall,
--+    setup,
--+)
--+from setuptools.errors import OptionError
-- 
-- from . import formatters as fmt
-- 
-- 
--+def _path_rel2file(*p):
--+    # dirname instead of joining with pardir so it works if
--+    # datalad_build_support/ is just symlinked into some extension
--+    # while developing
--+    return opj(dirname(dirname(__file__)), *p)
--+
--+
--+def get_version(name):
--+    """Determine version via importlib_metadata
--+
--+    Parameters
--+    ----------
--+    name: str
--+      Name of the folder (package) where from to read version.py
--+    """
--+    # delay import so we do not require it for a simple setup stage
--+    from importlib.metadata import version as importlib_version
--+    return importlib_version(name)
--+
--+
-- class BuildManPage(Command):
--     # The BuildManPage code was originally distributed
--     # under the same License of Python
--@@ -29,33 +61,27 @@ class BuildManPage(Command):
--     description = 'Generate man page from an ArgumentParser instance.'
-- 
--     user_options = [
---        ('manpath=', None,
---         'output path for manpages (relative paths are relative to the '
---         'datalad package)'),
---        ('rstpath=', None,
---         'output path for RST files (relative paths are relative to the '
---         'datalad package)'),
--+        ('manpath=', None, 'output path for manpages'),
--+        ('rstpath=', None, 'output path for RST files'),
--         ('parser=', None, 'module path to an ArgumentParser instance'
--          '(e.g. mymod:func, where func is a method or function which return'
--          'a dict with one or more arparse.ArgumentParser instances.'),
---        ('cmdsuite=', None, 'module path to an extension command suite '
---         '(e.g. mymod:command_suite) to limit the build to the contained '
---         'commands.'),
--     ]
-- 
--     def initialize_options(self):
--         self.manpath = opj('build', 'man')
--         self.rstpath = opj('docs', 'source', 'generated', 'man')
---        self.parser = 'datalad.cmdline.main:setup_parser'
---        self.cmdsuite = None
--+        self.parser = 'datalad.cli.parser:setup_parser'
-- 
--     def finalize_options(self):
--         if self.manpath is None:
---            raise DistutilsOptionError('\'manpath\' option is required')
--+            raise OptionError('\'manpath\' option is required')
--         if self.rstpath is None:
---            raise DistutilsOptionError('\'rstpath\' option is required')
--+            raise OptionError('\'rstpath\' option is required')
--         if self.parser is None:
---            raise DistutilsOptionError('\'parser\' option is required')
--+            raise OptionError('\'parser\' option is required')
--+        self.manpath = _path_rel2file(self.manpath)
--+        self.rstpath = _path_rel2file(self.rstpath)
--         mod_name, func_name = self.parser.split(':')
--         fromlist = mod_name.split('.')
--         try:
--@@ -64,18 +90,10 @@ def finalize_options(self):
--                 ['datalad'],
--                 formatter_class=fmt.ManPageFormatter,
--                 return_subparsers=True,
---                # ignore extensions only for the main package to avoid pollution
---                # with all extension commands that happen to be installed
---                help_ignore_extensions=self.distribution.get_name() == 'datalad')
--+                help_ignore_extensions=True)
-- 
--         except ImportError as err:
--             raise err
---        if self.cmdsuite:
---            mod_name, suite_name = self.cmdsuite.split(':')
---            mod = __import__(mod_name, fromlist=mod_name.split('.'))
---            suite = getattr(mod, suite_name)
---            self.cmdlist = [c[2] if len(c) > 2 else c[1].replace('_', '-').lower()
---                            for c in suite[1]]
-- 
--         self.announce('Writing man page(s) to %s' % self.manpath)
--         self._today = datetime.date.today()
--@@ -125,12 +143,9 @@ def run(self):
--         #appname = self._parser.prog
--         appname = 'datalad'
-- 
---        cfg = read_configuration(
---            opj(dirname(dirname(__file__)), 'setup.cfg'))['metadata']
---
--         sections = {
--             'Authors': """{0} is developed by {1} <{2}>.""".format(
---                appname, cfg['author'], cfg['author_email']),
--+                appname, dist.get_author(), dist.get_author_email()),
--         }
-- 
--         for cls, opath, ext in ((fmt.ManPageFormatter, self.manpath, '1'),
--@@ -138,8 +153,6 @@ def run(self):
--             if not os.path.exists(opath):
--                 os.makedirs(opath)
--             for cmdname in getattr(self, 'cmdline_names', list(self._parser)):
---                if hasattr(self, 'cmdlist') and cmdname not in self.cmdlist:
---                    continue
--                 p = self._parser[cmdname]
--                 cmdname = "{0}{1}".format(
--                     'datalad ' if cmdname != 'datalad' else '',
--@@ -147,7 +160,7 @@ def run(self):
--                 format = cls(
--                     cmdname,
--                     ext_sections=sections,
---                    version=versioneer.get_version())
--+                    version=get_version(getattr(self, 'mod_name', appname)))
--                 formatted = format.format_man_page(p)
--                 with open(opj(opath, '{0}.{1}'.format(
--                         cmdname.replace(' ', '-'),
--@@ -156,6 +169,42 @@ def run(self):
--                     f.write(formatted)
-- 
-- 
--+class BuildRSTExamplesFromScripts(Command):
--+    description = 'Generate RST variants of example shell scripts.'
--+
--+    user_options = [
--+        ('expath=', None, 'path to look for example scripts'),
--+        ('rstpath=', None, 'output path for RST files'),
--+    ]
--+
--+    def initialize_options(self):
--+        self.expath = opj('docs', 'examples')
--+        self.rstpath = opj('docs', 'source', 'generated', 'examples')
--+
--+    def finalize_options(self):
--+        if self.expath is None:
--+            raise OptionError('\'expath\' option is required')
--+        if self.rstpath is None:
--+            raise OptionError('\'rstpath\' option is required')
--+        self.expath = _path_rel2file(self.expath)
--+        self.rstpath = _path_rel2file(self.rstpath)
--+        self.announce('Converting example scripts')
--+
--+    def run(self):
--+        opath = self.rstpath
--+        if not os.path.exists(opath):
--+            os.makedirs(opath)
--+
--+        from glob import glob
--+        for example in glob(opj(self.expath, '*.sh')):
--+            exname = os.path.basename(example)[:-3]
--+            with open(opj(opath, '{0}.rst'.format(exname)), 'w') as out:
--+                fmt.cmdline_example_to_rst(
--+                    open(example),
--+                    out=out,
--+                    ref='_example_{0}'.format(exname))
--+
--+
-- class BuildConfigInfo(Command):
--     description = 'Generate RST documentation for all config items.'
-- 
--@@ -168,7 +217,8 @@ def initialize_options(self):
-- 
--     def finalize_options(self):
--         if self.rstpath is None:
---            raise DistutilsOptionError('\'rstpath\' option is required')
--+            raise OptionError('\'rstpath\' option is required')
--+        self.rstpath = _path_rel2file(self.rstpath)
--         self.announce('Generating configuration documentation')
-- 
--     def run(self):
--@@ -176,8 +226,8 @@ def run(self):
--         if not os.path.exists(opath):
--             os.makedirs(opath)
-- 
---        from datalad.interface.common_cfg import definitions as cfgdefs
--         from datalad.dochelpers import _indent
--+        from datalad.interface.common_cfg import definitions as cfgdefs
-- 
--         categories = {
--             'global': {},
--@@ -218,3 +268,100 @@ def run(self):
--                         desc_tmpl += 'undocumented\n'
--                     v.update(docs)
--                     rst.write(_indent(desc_tmpl.format(**v), '    '))
--+
--+
--+def get_long_description_from_README():
--+    """Read README.md, convert to .rst using pypandoc
--+
--+    If pypandoc is not available or fails - just output original .md.
--+
--+    Returns
--+    -------
--+    dict
--+      with keys long_description and possibly long_description_content_type
--+      for newer setuptools which support uploading of markdown as is.
--+    """
--+    # PyPI used to not render markdown. Workaround for a sane appearance
--+    # https://github.com/pypa/pypi-legacy/issues/148#issuecomment-227757822
--+    # is still in place for older setuptools
--+
--+    README = opj(_path_rel2file('README.md'))
--+
--+    ret = {}
--+    if Version(setuptools.__version__) >= Version('38.6.0'):
--+        # check than this
--+        ret['long_description'] = open(README).read()
--+        ret['long_description_content_type'] = 'text/markdown'
--+        return ret
--+
--+    # Convert or fall-back
--+    try:
--+        import pypandoc
--+        return {'long_description': pypandoc.convert(README, 'rst')}
--+    except (ImportError, OSError) as exc:
--+        # attempting to install pandoc via brew on OSX currently hangs and
--+        # pypandoc imports but throws OSError demanding pandoc
--+        print(
--+                "WARNING: pypandoc failed to import or thrown an error while "
--+                "converting"
--+                " README.md to RST: %r   .md version will be used as is" % exc
--+        )
--+        return {'long_description': open(README).read()}
--+
--+
--+def findsome(subdir, extensions):
--+    """Find files under subdir having specified extensions
--+
--+    Leading directory (datalad) gets stripped
--+    """
--+    return [
--+        f.split(pathsep, 1)[1] for f in findall(opj('datalad', subdir))
--+        if splitext(f)[-1].lstrip('.') in extensions
--+    ]
--+
--+
--+def datalad_setup(name, **kwargs):
--+    """A helper for a typical invocation of setuptools.setup.
--+
--+    If not provided in kwargs, following fields will be autoset to the defaults
--+    or obtained from the present on the file system files:
--+
--+    - author
--+    - author_email
--+    - packages -- all found packages which start with `name`
--+    - long_description -- converted to .rst using pypandoc README.md
--+    - version -- parsed `__version__` within `name/version.py`
--+
--+    Parameters
--+    ----------
--+    name: str
--+        Name of the Python package
--+    **kwargs:
--+        The rest of the keyword arguments passed to setuptools.setup as is
--+    """
--+    # Simple defaults
--+    for k, v in {
--+        'author': "The DataLad Team and Contributors",
--+        'author_email': "team@datalad.org"
--+    }.items():
--+        if kwargs.get(k) is None:
--+            kwargs[k] = v
--+
--+    # More complex, requiring some function call
--+
--+    # Only recentish versions of find_packages support include
--+    # packages = find_packages('.', include=['datalad*'])
--+    # so we will filter manually for maximal compatibility
--+    if kwargs.get('packages') is None:
--+        # Use find_namespace_packages() in order to include folders that
--+        # contain data files but no Python code
--+        kwargs['packages'] = [pkg for pkg in find_namespace_packages('.') if pkg.startswith(name)]
--+    if kwargs.get('long_description') is None:
--+        kwargs.update(get_long_description_from_README())
--+
--+    cmdclass = kwargs.get('cmdclass', {})
--+    # Check if command needs some module specific handling
--+    for v in cmdclass.values():
--+        if hasattr(v, 'handle_module'):
--+            getattr(v, 'handle_module')(name, **kwargs)
--+    return setup(name=name, **kwargs)
--
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 80b61ec1eda9..719f65761a30 100644
+index 719f65761a30..b74314a6dce3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1098,8 +1098,6 @@ with pkgs;
+@@ -1096,8 +1096,6 @@ with pkgs;
  
-   datalad = with python3Packages; toPythonApplication datalad;
+   cgit = callPackage ../applications/version-management/cgit { };
  
--  datalad-gooey = with python3Packages; toPythonApplication datalad-gooey;
+-  datalad = with python3Packages; toPythonApplication datalad;
 -
    forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix { };
  
    github-cli = gh;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 862d18a1b9b0..13afd6ea153f 100644
+index 13afd6ea153f..cbd698ce17e5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3626,7 +3626,7 @@ self: super: with self; {
+@@ -3624,7 +3624,7 @@ self: super: with self; {
+     protoc = pkgs.protobuf;
+   };
  
-   datalad = callPackage ../development/python-modules/datalad { };
+-  datalad = callPackage ../development/python-modules/datalad { };
++  datalad = callPackage ../by-name/da/datalad/unwrapped.nix { };
  
--  datalad-gooey = callPackage ../development/python-modules/datalad-gooey { };
-+  datalad-gooey = callPackage ../by-name/da/datalad-gooey/unwrapped.nix { };
- 
-   datalad-next = callPackage ../development/python-modules/datalad-next { };
+   datalad-gooey = callPackage ../by-name/da/datalad-gooey/unwrapped.nix { };
  
