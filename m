@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/weechat: Drop user home directory configuration"
-Date: Thu, 22 Jan 2026 23:44:03 +0000
-Message-ID: <451570.merged.1769125443@nixpkgs.nixlore.dev>
-In-Reply-To: <451570@nixpkgs.nixlore.dev>
-References: <451570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: set proper derivation names for various tests
+Date: Fri, 23 Jan 2026 07:09:27 +0000
+Message-ID: <452014.c3788679032@nixpkgs.nixlore.dev>
+In-Reply-To: <452014@nixpkgs.nixlore.dev>
+References: <452014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451570
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452014#issuecomment-3788679032
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cab1e45e3c6a80b1c531c804bedfc1a5ddf8c70.
+@h7x4 what's the hold-up to merge this? I'm going to rename/add tests for ncps in #481209 and I wanted to avoid causing you more conflicts.
