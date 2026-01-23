@@ -1,152 +1,156 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] python3Packages.ufolint: migrate to by-name
-Date: Fri, 23 Jan 2026 01:29:01 +0000
-Message-ID: <482889.patch.9effa729284e@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] python3Packages.vprof: migrate to by-name
+Date: Fri, 23 Jan 2026 01:29:02 +0000
+Message-ID: <482889.patch.198064b00a59@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/9effa729284ec61b806eefb0f661dfbf4be12477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/198064b00a59bbb8ee6bc7c658513436ba83a534
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uf/ufolint/package.nix           |  5 +++
- pkgs/by-name/uf/ufolint/unwrapped.nix         | 39 +++++++++++++++++++
- .../python-modules/ufolint/default.nix        | 39 -------------------
+ pkgs/by-name/vp/vprof/package.nix             |  5 +++
+ pkgs/by-name/vp/vprof/unwrapped.nix           | 41 +++++++++++++++++++
+ .../python-modules/vprof/default.nix          | 41 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 45 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/uf/ufolint/package.nix
- create mode 100644 pkgs/by-name/uf/ufolint/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/ufolint/default.nix
+ 5 files changed, 47 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/vp/vprof/package.nix
+ create mode 100644 pkgs/by-name/vp/vprof/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/vprof/default.nix
 
-diff --git a/pkgs/by-name/uf/ufolint/package.nix b/pkgs/by-name/uf/ufolint/package.nix
+diff --git a/pkgs/by-name/vp/vprof/package.nix b/pkgs/by-name/vp/vprof/package.nix
 new file mode 100644
-index 000000000000..f90f689cb1b4
+index 000000000000..fb067fdc7ecb
 --- /dev/null
-+++ b/pkgs/by-name/uf/ufolint/package.nix
++++ b/pkgs/by-name/vp/vprof/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.ufolint
-diff --git a/pkgs/by-name/uf/ufolint/unwrapped.nix b/pkgs/by-name/uf/ufolint/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.vprof
+diff --git a/pkgs/by-name/vp/vprof/unwrapped.nix b/pkgs/by-name/vp/vprof/unwrapped.nix
 new file mode 100644
-index 000000000000..5993296e9e37
+index 000000000000..d2e502dde7de
 --- /dev/null
-+++ b/pkgs/by-name/uf/ufolint/unwrapped.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/vp/vprof/unwrapped.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  commandlines,
-+  fonttools,
-+  fs,
-+  pytestCheckHook,
++  fetchPypi,
++  setuptools,
++  wheel,
++  psutil,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ufolint";
-+  version = "1.2.0";
-+  format = "setuptools";
++  pname = "vprof";
++  version = "0.38";
++  pyproject = true;
 +
-+  # PyPI source tarballs omit tests, fetch from Github instead
-+  src = fetchFromGitHub {
-+    owner = "source-foundry";
-+    repo = "ufolint";
-+    rev = "v${version}";
-+    hash = "sha256-sv8WbnDd2LFHkwNsB9FO04OlLhemdzwjq0tC9+Fd6/M=";
++  # We use the Pypi source rather than the GitHub ones because the former include the javascript
++  # dependency for the UI.
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-fxAAkS7rekUMfJTTzJZzmvRa0P8B1avMCwmhddQP+ts=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    commandlines
-+    fs
-+    fonttools
++  nativeBuildInputs = [
++    setuptools
++    wheel
 +  ];
 +
-+  nativeBuildInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [ psutil ];
++
++  pythonImportsCheck = [ "vprof" ];
++
++  # The tests are not included in the Pypi sources
++  doCheck = false;
 +
 +  meta = {
-+    description = "Linter for Unified Font Object (UFO) source code";
-+    mainProgram = "ufolint";
-+    homepage = "https://github.com/source-foundry/ufolint";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ danc86 ];
++    description = "Visual profiler for Python";
++    homepage = "https://github.com/nvdv/vprof";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "vprof";
 +  };
 +}
-diff --git a/pkgs/development/python-modules/ufolint/default.nix b/pkgs/development/python-modules/ufolint/default.nix
+diff --git a/pkgs/development/python-modules/vprof/default.nix b/pkgs/development/python-modules/vprof/default.nix
 deleted file mode 100644
-index 5993296e9e37..000000000000
---- a/pkgs/development/python-modules/ufolint/default.nix
+index d2e502dde7de..000000000000
+--- a/pkgs/development/python-modules/vprof/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,41 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  commandlines,
--  fonttools,
--  fs,
--  pytestCheckHook,
+-  fetchPypi,
+-  setuptools,
+-  wheel,
+-  psutil,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "ufolint";
--  version = "1.2.0";
--  format = "setuptools";
+-  pname = "vprof";
+-  version = "0.38";
+-  pyproject = true;
 -
--  # PyPI source tarballs omit tests, fetch from Github instead
--  src = fetchFromGitHub {
--    owner = "source-foundry";
--    repo = "ufolint";
--    rev = "v${version}";
--    hash = "sha256-sv8WbnDd2LFHkwNsB9FO04OlLhemdzwjq0tC9+Fd6/M=";
+-  # We use the Pypi source rather than the GitHub ones because the former include the javascript
+-  # dependency for the UI.
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-fxAAkS7rekUMfJTTzJZzmvRa0P8B1avMCwmhddQP+ts=";
 -  };
 -
--  propagatedBuildInputs = [
--    commandlines
--    fs
--    fonttools
+-  nativeBuildInputs = [
+-    setuptools
+-    wheel
 -  ];
 -
--  nativeBuildInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [ psutil ];
+-
+-  pythonImportsCheck = [ "vprof" ];
+-
+-  # The tests are not included in the Pypi sources
+-  doCheck = false;
 -
 -  meta = {
--    description = "Linter for Unified Font Object (UFO) source code";
--    mainProgram = "ufolint";
--    homepage = "https://github.com/source-foundry/ufolint";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ danc86 ];
+-    description = "Visual profiler for Python";
+-    homepage = "https://github.com/nvdv/vprof";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ GaetanLepage ];
+-    mainProgram = "vprof";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a8448c8aaa30..08ec77a01156 100644
+index 08ec77a01156..547c2389bae0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1017,8 +1017,6 @@ with pkgs;
+@@ -1032,8 +1032,6 @@ with pkgs;
+     defaultGuiType = "qt5";
+   };
  
-   inherit (callPackage ../development/libraries/sdbus-cpp { }) sdbus-cpp sdbus-cpp_2;
- 
--  ufolint = with python3Packages; toPythonApplication ufolint;
+-  vprof = with python3Packages; toPythonApplication vprof;
 -
-   ventoy-full = ventoy.override {
-     withCryptsetup = true;
-     withXfs = true;
+   waydroid-nftables = waydroid.override { withNftables = true; };
+ 
+   winbox = winbox3;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d7a3a3d799a..26fe4328ca77 100644
+index 26fe4328ca77..ffe2acf1358e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20338,7 +20338,7 @@ self: super: with self; {
+@@ -20762,7 +20762,7 @@ self: super: with self; {
  
-   ufolib2 = callPackage ../development/python-modules/ufolib2 { };
+   vpk = callPackage ../development/python-modules/vpk { };
  
--  ufolint = callPackage ../development/python-modules/ufolint { };
-+  ufolint = callPackage ../by-name/uf/ufolint/unwrapped.nix { };
+-  vprof = callPackage ../development/python-modules/vprof { };
++  vprof = callPackage ../by-name/vp/vprof/unwrapped.nix { };
  
-   ufomerge = callPackage ../development/python-modules/ufomerge { };
+   vqgan-jax = callPackage ../development/python-modules/vqgan-jax { };
  
