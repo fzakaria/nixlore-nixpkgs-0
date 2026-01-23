@@ -1,213 +1,126 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] zotero: Cleanups
-Date: Fri, 23 Jan 2026 15:16:45 +0000
-Message-ID: <483099.patch.20c8c8b0986d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] zotero: Don't depend on git
+Date: Fri, 23 Jan 2026 15:16:46 +0000
+Message-ID: <483099.patch.20ad8f2fd6b0@nixpkgs.nixlore.dev>
 In-Reply-To: <483099@nixpkgs.nixlore.dev>
 References: <483099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/20c8c8b0986da3b2a50964fcafb3591adb182e1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/20ad8f2fd6b0e0a5bf475e2950701ebbffa7ca66
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Always run pre/post phase hooks
-- Hide some expected errors
-- Update to nodejs 22
-- Some other cleanups
+The leaveDotGit setting was causing unstable hashes.
+Instead avoid requiring git and .git folders by stubbing hashes. They
+are seeming not used besides build-related machinery.
 ---
- pkgs/by-name/zo/zotero/build-fixes.patch    |  4 +--
- pkgs/by-name/zo/zotero/js-build-fixes.patch | 21 ++++++------
- pkgs/by-name/zo/zotero/package.nix          | 36 ++++++++++++++++++---
- 3 files changed, 46 insertions(+), 15 deletions(-)
+ pkgs/by-name/zo/zotero/avoid-git.patch | 58 ++++++++++++++++++++++++++
+ pkgs/by-name/zo/zotero/package.nix     |  6 +--
+ 2 files changed, 60 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/zo/zotero/avoid-git.patch
 
-diff --git a/pkgs/by-name/zo/zotero/build-fixes.patch b/pkgs/by-name/zo/zotero/build-fixes.patch
-index 2d4a5334a9dd..73854217084a 100644
---- a/pkgs/by-name/zo/zotero/build-fixes.patch
-+++ b/pkgs/by-name/zo/zotero/build-fixes.patch
-@@ -1,5 +1,5 @@
- diff --git a/app/build.sh b/app/build.sh
--index de092bde16..af6008e25c 100755
-+index de092bde16..2e58b687e7 100755
- --- a/app/build.sh
- +++ b/app/build.sh
- @@ -644,11 +644,6 @@ if [ $BUILD_MAC == 1 ]; then
-@@ -30,7 +30,7 @@ index de092bde16..af6008e25c 100755
-  		cp -RH "$CALLDIR/modules/zotero-libreoffice-integration/install" "$APPDIR/integration/libreoffice"
-  		
-  		# Copy icons
--+		mkdir "$APPDIR/icons/"
-++		mkdir -p "$APPDIR/icons/"
-  		cp "$CALLDIR/linux/icons/icon32.png" "$APPDIR/icons/"
-  		cp "$CALLDIR/linux/icons/icon64.png" "$APPDIR/icons/"
-  		cp "$CALLDIR/linux/icons/icon128.png" "$APPDIR/icons/"
-diff --git a/pkgs/by-name/zo/zotero/js-build-fixes.patch b/pkgs/by-name/zo/zotero/js-build-fixes.patch
-index 56798cb01edc..446a476a0115 100644
---- a/pkgs/by-name/zo/zotero/js-build-fixes.patch
-+++ b/pkgs/by-name/zo/zotero/js-build-fixes.patch
-@@ -1,37 +1,40 @@
- diff --git a/js-build/note-editor.js b/js-build/note-editor.js
--index 1435730342..c58af27eae 100644
-+index 1435730342..bfd552f863 100644
- --- a/js-build/note-editor.js
- +++ b/js-build/note-editor.js
--@@ -37,8 +37,6 @@ async function getZoteroNoteEditor(signatures) {
-+@@ -36,9 +36,6 @@ async function getZoteroNoteEditor(signatures) {
-+ 			await fs.remove(path.join(targetDir, 'zotero'));
-  		}
-  		catch (e) {
-- 			console.error(e);
-+-			console.error(e);
- -			await exec('npm ci', { cwd: modulePath });
- -			await exec('npm run build', { cwd: modulePath });
-  			await fs.copy(path.join(modulePath, 'build', 'zotero'), targetDir);
-  		}
-  		signatures['note-editor'] = { hash };
- diff --git a/js-build/pdf-worker.js b/js-build/pdf-worker.js
--index b820304f3a..3053275dde 100644
-+index b820304f3a..aafb6b1ef5 100644
- --- a/js-build/pdf-worker.js
- +++ b/js-build/pdf-worker.js
--@@ -34,8 +34,6 @@ async function getPDFWorker(signatures) {
-+@@ -33,9 +33,6 @@ async function getPDFWorker(signatures) {
-+ 			);
-  		}
-  		catch (e) {
-- 			console.error(e);
-+-			console.error(e);
- -			await exec('npm ci', { cwd: modulePath });
- -			await exec('npm run build', { cwd: modulePath });
-  			await fs.copy(path.join(modulePath, 'build', 'worker.js'), path.join(targetDir, 'worker.js'));
-  		}
-  		signatures['pdf-worker'] = { hash };
- diff --git a/js-build/reader.js b/js-build/reader.js
--index 67a02a3ad2..14834d80a2 100644
-+index 67a02a3ad2..5de2f3ada8 100644
- --- a/js-build/reader.js
- +++ b/js-build/reader.js
--@@ -37,8 +37,6 @@ async function getReader(signatures) {
-+@@ -36,9 +36,6 @@ async function getReader(signatures) {
-+ 			await fs.remove(path.join(targetDir, 'zotero'));
-  		}
-  		catch (e) {
-- 			console.error(e);
-+-			console.error(e);
- -			await exec('npm ci', { cwd: modulePath });
- -			await exec('npm run build', { cwd: modulePath });
-  			await fs.copy(path.join(modulePath, 'build', 'zotero'), targetDir);
+diff --git a/pkgs/by-name/zo/zotero/avoid-git.patch b/pkgs/by-name/zo/zotero/avoid-git.patch
+new file mode 100644
+index 000000000000..7bfed744434e
+--- /dev/null
++++ b/pkgs/by-name/zo/zotero/avoid-git.patch
+@@ -0,0 +1,58 @@
++diff --git a/app/scripts/dir_build b/app/scripts/dir_build
++index 493288ad47..e357770ced 100755
++--- a/app/scripts/dir_build
+++++ b/app/scripts/dir_build
++@@ -84,9 +84,9 @@ else
++ 	fi
++ fi
++ 
++-CHANNEL="source"
+++CHANNEL="release"
++ 
++-hash=$(git -C "$ROOT_DIR" rev-parse --short HEAD)
+++hash=""
++ 
++ build_dir=$(mktemp -d)
++ cleanup() { rm -rf "$build_dir"; }
++diff --git a/js-build/note-editor.js b/js-build/note-editor.js
++index 1435730342..6eebb10c50 100644
++--- a/js-build/note-editor.js
+++++ b/js-build/note-editor.js
++@@ -12,8 +12,7 @@ async function getZoteroNoteEditor(signatures) {
++ 
++ 	const modulePath = path.join(__dirname, '..', 'note-editor');
++ 
++-	const { stdout } = await exec('git rev-parse HEAD', { cwd: modulePath });
++-	const hash = stdout.trim();
+++	const hash = '';
++ 
++ 	if (!('note-editor' in signatures) || signatures['note-editor'].hash !== hash) {
++ 		const targetDir = path.join(__dirname, '..', 'build', 'resource', 'note-editor');
++diff --git a/js-build/pdf-worker.js b/js-build/pdf-worker.js
++index b820304f3a..6bbd0708c9 100644
++--- a/js-build/pdf-worker.js
+++++ b/js-build/pdf-worker.js
++@@ -12,8 +12,7 @@ async function getPDFWorker(signatures) {
++ 
++ 	const modulePath = path.join(__dirname, '..', 'pdf-worker');
++ 
++-	const { stdout } = await exec('git rev-parse HEAD', { cwd: modulePath });
++-	const hash = stdout.trim();
+++	const hash = '';
++ 
++ 	if (!('pdf-worker' in signatures) || signatures['pdf-worker'].hash !== hash) {
++ 		const targetDir = path.join(__dirname, '..', 'build', 'chrome', 'content', 'zotero', 'xpcom', 'pdfWorker');
++diff --git a/js-build/reader.js b/js-build/reader.js
++index 67a02a3ad2..2127f680df 100644
++--- a/js-build/reader.js
+++++ b/js-build/reader.js
++@@ -12,8 +12,7 @@ async function getReader(signatures) {
++ 
++ 	const modulePath = path.join(__dirname, '..', 'reader');
++ 	
++-	const { stdout } = await exec('git rev-parse HEAD', { cwd: modulePath });
++-	const hash = stdout.trim();
+++	const hash = '';
++ 	
++ 	if (!('reader' in signatures) || signatures['reader'].hash !== hash) {
++ 		const targetDir = path.join(__dirname, '..', 'build', 'resource', 'reader');
 diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 193acf1f22e3..ffe8b1f8b2d1 100644
+index ffe8b1f8b2d1..48aac7ce667d 100644
 --- a/pkgs/by-name/zo/zotero/package.nix
 +++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
+@@ -4,7 +4,6 @@
    fetchFromGitHub,
    buildNpmPackage,
--  nodejs_20,
-+  nodejs_22,
-   git,
+   nodejs_22,
+-  git,
    perl,
    python3,
-@@ -19,8 +19,8 @@
-   doCheck ? false,
- }:
- let
--  # note-editor needs nodejs 20. Any newer version fails to build zotero's fork of @benrbray/prosemirror-math during npm install.
--  nodejs = nodejs_20;
-+  # note-editor needs nodejs 22. Any newer version fails to build zotero's fork of @benrbray/prosemirror-math during npm install.
-+  nodejs = nodejs_22;
- 
-   pname = "zotero";
-   version = "8.0.0";
-@@ -40,13 +40,21 @@ let
-     src = "${src}/pdf-worker/pdf.js";
-     npmDepsHash = "sha256-KeYAY6EWBZVd3QucDEDtI6lwtTahCEFBFf2Ebib9HKg=";
-     buildPhase = ''
-+      runHook preBuild
-+
-       npm exec gulp lib-legacy
-       npm exec gulp generic-legacy
-       npm exec gulp minified-legacy
-+
-+      runHook postBuild
-     '';
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out
-       cp -r . $out
-+
-+      runHook postInstall
-     '';
+   zip,
+@@ -29,9 +28,8 @@ let
+     owner = "zotero";
+     repo = "zotero";
+     tag = version;
+-    hash = "sha256-vjGTlb4LM7wjOZqD/VsHXX59EA1f9a3LDz+Mgo4wHb0=";
++    hash = "sha256-SG5fTsQgtVX8Pmla2W91sETSR1D7ThmnrdUQwycNsPA=";
+     fetchSubmodules = true;
+-    leaveDotGit = true;
    };
  
-@@ -56,12 +64,20 @@ let
-     src = "${src}/reader/epubjs/epub.js";
-     npmDepsHash = "sha256-6XY6uczPOpMpRHDQbkQRHKBDDRQ/MXIVepGBx1V+h5Q=";
-     buildPhase = ''
-+      runHook preBuild
-+
-       npm run compile
-       npm run build
-+
-+      runHook postBuild
-     '';
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out
-       cp -r . $out
-+
-+      runHook postInstall
-     '';
-   };
+   pdf-js = buildNpmPackage {
+@@ -164,7 +162,6 @@ buildNpmPackage rec {
+   npmDepsHash = "sha256-IVaT/O83kCGT7MGsTSblMKfVWeNBIpA9VJIWyikJrpk=";
  
-@@ -84,8 +100,12 @@ let
-       cp -r ${src}/chrome/locale/en-US/zotero/* locales/en-US/
-     '';
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out
-       cp -r . $out
-+
-+      runHook postInstall
-     '';
-   };
+   nativeBuildInputs = [
+-    git
+     perl
+     python3
+     zip
+@@ -176,6 +173,7 @@ buildNpmPackage rec {
+   ];
  
-@@ -102,8 +122,12 @@ let
-       cp -r ${pdf-js} pdf.js
-     '';
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out
-       cp -r . $out
-+
-+      runHook postInstall
-     '';
-   };
- 
-@@ -119,8 +143,12 @@ let
-       cp -r ${src}/chrome/locale/en-US/zotero/* locales/en-US/
-     '';
-     installPhase = ''
-+      runHook preInstall
-+
-       mkdir -p $out
-       cp -r . $out
-+
-+      runHook postInstall
-     '';
-   };
- 
-@@ -206,7 +234,7 @@ buildNpmPackage rec {
- 
-   inherit doCheck;
-   # Build with test support if `doCheck` is enabled.
--  ZOTERO_TEST = doCheck;
-+  env.ZOTERO_TEST = doCheck;
- 
-   nativeCheckInputs = [
-     xvfb-run
+   patches = [
++    ./avoid-git.patch
+     ./js-build-fixes.patch
+     ./avoid-xulrunner-fetch.patch
+     ./build-fixes.patch
