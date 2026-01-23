@@ -1,21 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balatro: add official icon
-Date: Fri, 23 Jan 2026 21:22:22 +0000
-Message-ID: <482912.r3699730645@nixpkgs.nixlore.dev>
-In-Reply-To: <482912@nixpkgs.nixlore.dev>
-References: <482912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-manager: 5.8.0 -> 5.9.0
+Date: Fri, 23 Jan 2026 21:33:11 +0000
+Message-ID: <482739.rc2722917715@nixpkgs.nixlore.dev>
+In-Reply-To: <482739.rc2719232639@nixpkgs.nixlore.dev>
+References: <482739@nixpkgs.nixlore.dev> <482739.rc2719232639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482912#pullrequestreview-3699730645
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482739#discussion_r2722917715
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-pskc/default.nix b/pkgs/development/python-modules/python-pskc/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pythonImportsCheck = [ "pskc" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/arthurdejong/python-pskc/releases/tag/${version}";
+> +    description = "Python module for handling PSKC files";
+> +    homepage = "https://github.com/arthurdejong/python-pskc";
+> +    license = lib.licenses.lgpl21Plus;
+> +    maintainers = [ ];
 
-Sounds good, if the URL is stable then this is much simpler. No need to introduce all that additional fetcher complexity.
-
-I'm going to keep playing around with this icon fetcher and see if it's useful for other packages. If the URL ends up being unstable we can revisit it.
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+Well, per `pkgs/README.md`, `meta.maintainers` must be set for new packages.
