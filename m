@@ -1,15 +1,27 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kamal: 2.8.2 -> 2.10.1
-Date: Fri, 23 Jan 2026 00:31:12 +0000
-Message-ID: <479001.merged.1769128272@nixpkgs.nixlore.dev>
-In-Reply-To: <479001@nixpkgs.nixlore.dev>
-References: <479001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxhw-edid-fetcher: 0-unstable-2025-01-06 -> 0-unstable-2026-01-08
+Date: Fri, 23 Jan 2026 00:37:50 +0000
+Message-ID: <478613.c3787576827@nixpkgs.nixlore.dev>
+In-Reply-To: <478613@nixpkgs.nixlore.dev>
+References: <478613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478613#issuecomment-3787576827
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad94b3147c0d7d9b521f3a8cb73c7ac93733d805.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478613`
+Commit: `5c78b5d219cf5d609c09eab8d12c1ceaf5b6e8ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- linuxhw-edid-fetcher
