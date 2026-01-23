@@ -1,27 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shen-sbcl: 39.2 -> 40
-Date: Fri, 23 Jan 2026 00:17:48 +0000
-Message-ID: <480261.c3787521218@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 00:18:07 +0000
+Message-ID: <480261.r3695194991@nixpkgs.nixlore.dev>
 In-Reply-To: <480261@nixpkgs.nixlore.dev>
 References: <480261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480261#issuecomment-3787521218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480261#pullrequestreview-3695194991
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 480261`
-Commit: `2177c0bc4123de1d109f8ea47a08dc86d0cc52e9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shen-sbcl
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
