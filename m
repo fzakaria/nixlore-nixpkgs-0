@@ -1,27 +1,94 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drasl: init at 3.4.2
-Date: Fri, 23 Jan 2026 16:29:42 +0000
-Message-ID: <480696.rc2721946814@nixpkgs.nixlore.dev>
-In-Reply-To: <480696.patch.465d889bc1f8@nixpkgs.nixlore.dev>
-References: <480696@nixpkgs.nixlore.dev> <480696.patch.465d889bc1f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot3: 3.6 -> 3.6.2
+Date: Fri, 23 Jan 2026 16:34:54 +0000
+Message-ID: <480915.c3791136585@nixpkgs.nixlore.dev>
+In-Reply-To: <480915@nixpkgs.nixlore.dev>
+References: <480915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480696#discussion_r2721946814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480915#issuecomment-3791136585
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drasl.nix b/nixos/modules/services/web-apps/drasl.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +                        lib.recursiveUpdate (filterAttrs x) {
-> +                          ClientSecretFile = "$CREDENTIALS_DIRECTORY/${getIndex x}";
-> +                        }
-> +                      else
-> +                        filterAttrs x
-> +                    ) cfg.settings.RegistrationOIDC;
-> +                  }
-> +              );
+## `nixpkgs-review` result
 
-I would recommend to move this to the top most let in to increase readability.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480915`
+Commit: [`ef3d0ccd326652f59c369479ce83764157486ebb`](https://github.com/NixOS/nixpkgs/commit/ef3d0ccd326652f59c369479ce83764157486ebb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef3d0ccd326652f59c369479ce83764157486ebb..pull/480915/head))
+Merge: [`ef6b22c7dbd2eab589208a5912f9c6bc7af238f1`](https://github.com/NixOS/nixpkgs/commit/ef6b22c7dbd2eab589208a5912f9c6bc7af238f1)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/21286186314
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- brotato
+
+  :white_check_mark: 23 packages built:
+
+- _4d-minesweeper
+- a-keys-path
+- godot3
+- godot3-debug-server
+- godot3-export-templates
+- godot3-headless
+- godot3-headless.dev
+- godot3-headless.man
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot3-server
+- godot3.dev
+- godot3.man
+- lorien
+- material-maker
+- oh-my-git
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- brotato
+
+  :white_check_mark: 20 packages built:
+
+- _4d-minesweeper
+- godot3
+- godot3-debug-server
+- godot3-export-templates
+- godot3-headless
+- godot3-headless.dev
+- godot3-headless.man
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot3-server
+- godot3.dev
+- godot3.man
+- lorien
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
