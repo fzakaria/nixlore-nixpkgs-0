@@ -1,50 +1,49 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Jason Odoom" <jasonodoom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] raylib: 5.5 -> 5.5-unstable-2026-01-20
-Date: Fri, 23 Jan 2026 10:34:45 +0000
-Message-ID: <483022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raylib: 5.5 -> 5.5-unstable-2026-01-20
+Date: Fri, 23 Jan 2026 10:34:46 +0000
+Message-ID: <483022.patch.189d628c2b26@nixpkgs.nixlore.dev>
+In-Reply-To: <483022@nixpkgs.nixlore.dev>
+References: <483022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483022/commits/189d628c2b269c3b637caab2f42a1b9acbe69bd7
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/482548 because of a conflict in `pname`.
-
-**Reason for backporting:** https://github.com/NixOS/nixpkgs/pull/482548#issuecomment-3782905288
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 15ebb1a8d3a8723f135db048e4293b7ac7bd58ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483022
-base-commit: 1bb8dcc4905ac9c18f31e8d2ba7858d56b00c4bf
+ pkgs/by-name/ra/raylib/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+index a21c8674ab76..18fa568e7f73 100644
+--- a/pkgs/by-name/ra/raylib/package.nix
++++ b/pkgs/by-name/ra/raylib/package.nix
+@@ -37,13 +37,13 @@ lib.checkListOfEnum "${pname}: platform"
+       __structuredAttrs = true;
+ 
+       inherit pname;
+-      version = "5.5";
++      version = "5.5-unstable-2026-01-20";
+ 
+       src = fetchFromGitHub {
+         owner = "raysan5";
+         repo = "raylib";
+-        rev = finalAttrs.version;
+-        hash = "sha256-J99i4z4JF7d6mJNuJIB0rHNDhXJ5AEkG0eBvvuBLHrY=";
++        rev = "c610d228a244f930ad53492604640f39584c66da";
++        hash = "sha256-7Lhgqb7QJwz94M1ZxWgueTwIgSVclGCvHklZXGzoJgQ=";
+       };
+ 
+       # autoPatchelfHook is needed for appendRunpaths
+@@ -84,7 +84,7 @@ lib.checkListOfEnum "${pname}: platform"
+         maintainers = [ lib.maintainers.diniamo ];
+         teams = [ lib.teams.ngi ];
+         platforms = lib.platforms.all;
+-        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
++        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.src.rev}/CHANGELOG";
+       };
+     })
+   )
