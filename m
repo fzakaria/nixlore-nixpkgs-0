@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Fri, 23 Jan 2026 10:31:14 +0000
-Message-ID: <483019.c3789571628@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_installer:_sd-image-aarch64:_confusing_split_between_generi?= =?utf-8?q?c_and_Raspberry_Pi=E2=80=93specific_SD_image_modules?=
+Date: Fri, 23 Jan 2026 10:31:20 +0000
+Message-ID: <482740.c3789571929@nixpkgs.nixlore.dev>
+In-Reply-To: <482740@nixpkgs.nixlore.dev>
+References: <482740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3789571628
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482740#issuecomment-3789571929
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering why you're not using the default PR template. Any specific reason?
+I mean you can have both stdboot and EFI boot on the same image. That's what we do for our Debian EFI images. For upstream U-Boot it will prefer UEFI boot before using stdboot. While on old vendor U-Boot it usually don't have UEFI support but only stdboot.
