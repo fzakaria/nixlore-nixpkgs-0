@@ -1,15 +1,24 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 18.6.3 -> 18.6.4
-Date: Fri, 23 Jan 2026 07:13:49 +0000
-Message-ID: <482750.merged.1769152429@nixpkgs.nixlore.dev>
-In-Reply-To: <482750@nixpkgs.nixlore.dev>
-References: <482750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gitlab: 18.6.3 -> 18.6.4
+Date: Fri, 23 Jan 2026 07:14:22 +0000
+Message-ID: <482949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482750
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a7bd8855b7e61a6c23a235b2b12d2e471435b03.
+Bot-based backport to `release-25.11`, triggered by a label in #482750.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482949
+base-commit: d885a967cc7cb309b15807b1d19e68fcbe774fe2
