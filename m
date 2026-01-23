@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsh: add pname and version, also move to by-name
-Date: Fri, 23 Jan 2026 10:14:27 +0000
-Message-ID: <482980.c3789507390@nixpkgs.nixlore.dev>
-In-Reply-To: <482980@nixpkgs.nixlore.dev>
-References: <482980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: add graham33 as a maintainer
+Date: Fri, 23 Jan 2026 10:15:23 +0000
+Message-ID: <482778.merged.1769163323@nixpkgs.nixlore.dev>
+In-Reply-To: <482778@nixpkgs.nixlore.dev>
+References: <482778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482980#issuecomment-3789507390
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482778
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> such an update is compatible with libreoffice
-
-Now that I look at it, should indeed be
+Merged into master as c0e4415e0d1cb63294ac7846680aea8148872af8.
