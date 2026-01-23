@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/systems/platforms: Add ppc64; linux: Add 64-bit POWER settings, strip vmlinux kernels
-Date: Thu, 22 Jan 2026 15:26:41 +0000
-Message-ID: <447752.r3693053352@nixpkgs.nixlore.dev>
-In-Reply-To: <447752@nixpkgs.nixlore.dev>
-References: <447752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-cognitiveservices: 13.7.0 -> 14.0.0
+Date: Fri, 23 Jan 2026 02:14:38 +0000
+Message-ID: <447967.c3787795481@nixpkgs.nixlore.dev>
+In-Reply-To: <447967@nixpkgs.nixlore.dev>
+References: <447967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447752#pullrequestreview-3693053352
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447967#issuecomment-3787795481
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Leapfrogged in https://github.com/NixOS/nixpkgs/pull/462838/commits/f727eacbe6a6b41ea86fea9fbfe07d8c19ec02fc.
