@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {workflows/eval,ci/github-script}: check for mass and NixOS test rebuilds targeting master/release-* branches
-Date: Fri, 23 Jan 2026 12:58:18 +0000
-Message-ID: <481205.c3790123921@nixpkgs.nixlore.dev>
-In-Reply-To: <481205@nixpkgs.nixlore.dev>
-References: <481205@nixpkgs.nixlore.dev>
+Subject: Re: redmine: Fails to start after update
+Date: Fri, 23 Jan 2026 15:27:38 +0000
+Message-ID: <481126.c3790787416@nixpkgs.nixlore.dev>
+In-Reply-To: <481126@nixpkgs.nixlore.dev>
+References: <481126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481205#issuecomment-3790123921
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481126#issuecomment-3790787416
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/483048
+I was working around this in a deployment of redmine and made a PR to nixpkgs while I was at it. I won't be insulted if y'all settle on a different solution or implementation.
 
-This catches the kernel update backports, had to bypass to merge. Maybe we could check if the PR only touches the `kernels-org.json` file?
+#483102
