@@ -1,36 +1,66 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] zotero: Remove unused and confusing check_requirements script
-Date: Fri, 23 Jan 2026 15:16:58 +0000
-Message-ID: <483099.patch.f39b6cc8bd97@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] zotero: Actually provide desktop file
+Date: Fri, 23 Jan 2026 15:16:59 +0000
+Message-ID: <483099.patch.ac6cbaa88529@nixpkgs.nixlore.dev>
 In-Reply-To: <483099@nixpkgs.nixlore.dev>
 References: <483099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/f39b6cc8bd979b37ae236f08e29e56c6dfe5315e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/ac6cbaa885293b88761db9d6feaa0dd272fc165a
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This script is unused and will report some failures, as we patch out the dependency of e.g. git. As such, no one should use it here.
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+Co-authored-by: Alex Epelde <alex@epelde.net>
 ---
- pkgs/by-name/zo/zotero/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/zo/zotero/package.nix | 36 ++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index c267d7150e65..76cfaf681bc6 100644
+index 76cfaf681bc6..a61e57b845f3 100644
 --- a/pkgs/by-name/zo/zotero/package.nix
 +++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -213,10 +213,6 @@ buildNpmPackage (finalAttrs: {
-     done
+@@ -254,23 +254,25 @@ buildNpmPackage (finalAttrs: {
+     runHook postCheck
    '';
  
--  #preBuild = ''
--  #  ./app/scripts/check_requirements
--  #'';
--
-   buildPhase = ''
-     runHook preBuild
+-  desktopItem = makeDesktopItem {
+-    name = "zotero";
+-    exec = "zotero -url %U";
+-    icon = "zotero";
+-    comment = finalAttrs.meta.description;
+-    desktopName = "Zotero";
+-    genericName = "Reference Management";
+-    categories = [
+-      "Office"
+-      "Database"
+-    ];
+-    startupNotify = true;
+-    mimeTypes = [
+-      "x-scheme-handler/zotero"
+-      "text/plain"
+-    ];
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "zotero";
++      exec = "zotero -url %U";
++      icon = "zotero";
++      comment = finalAttrs.meta.description;
++      desktopName = "Zotero";
++      genericName = "Reference Management";
++      categories = [
++        "Office"
++        "Database"
++      ];
++      startupNotify = true;
++      mimeTypes = [
++        "x-scheme-handler/zotero"
++        "text/plain"
++      ];
++    })
++  ];
  
+   installPhase = ''
+     runHook preInstall
