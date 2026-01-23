@@ -1,36 +1,26 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: 8.0.45 -> 8.0.46
-Date: Fri, 23 Jan 2026 00:45:32 +0000
-Message-ID: <482870.patch.81fd95f9fd4d@nixpkgs.nixlore.dev>
-In-Reply-To: <482870@nixpkgs.nixlore.dev>
-References: <482870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lm-eval: 0.4.9.1 -> 0.4.9.2; python3Packages.mlx: 0.30.1 -> 0.30.3; python3Packages.mlx-lm: 0.30.2 -> 0.30.4
+Date: Fri, 23 Jan 2026 00:47:15 +0000
+Message-ID: <482847.rc2719176941@nixpkgs.nixlore.dev>
+In-Reply-To: <482847.patch.d8013cc09f03@nixpkgs.nixlore.dev>
+References: <482847@nixpkgs.nixlore.dev> <482847.patch.d8013cc09f03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482870/commits/81fd95f9fd4db21fdf954c445fcc4db396415e5b
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482847#discussion_r2719176941
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/mysql-workbench/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
+> @@ -89,21 +89,25 @@ buildPythonPackage (finalAttrs: {
+>        (lib.cmakeBool "USE_SYSTEM_FMT" true)
+>        (lib.cmakeOptionType "filepath" "FETCHCONTENT_SOURCE_DIR_GGUFLIB" "${gguf-tools}")
+>        (lib.cmakeOptionType "filepath" "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
+> +
+> +      # Cmake cannot find nanobind-config.cmake by itself
+> +      (lib.cmakeFeature "nanobind_DIR" "${nanobind}/${python.sitePackages}/nanobind/cmake")
 
-diff --git a/pkgs/by-name/my/mysql-workbench/package.nix b/pkgs/by-name/my/mysql-workbench/package.nix
-index 42973cbfee3e..5f9a3c7ca033 100644
---- a/pkgs/by-name/my/mysql-workbench/package.nix
-+++ b/pkgs/by-name/my/mysql-workbench/package.nix
-@@ -53,11 +53,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-workbench";
--  version = "8.0.45";
-+  version = "8.0.46";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-00sswmBIBtNmxMrJBDqzOhPLErXuXGs634JRHML/aKE=";
-+    hash = "sha256-sP7GYSagPpcBhmdCynvQsxJexe54Bgu6RI7apCSb9TE=";
-   };
- 
-   patches = [
+(Observation, No change required)
+
+...Alternatively, we could use `FETCHCONTENT_SOURCE_DIR_NANOBIND` like it's done for other dependencies above and avoid a vendored patch. I guess the drawback is that `FETCHCONTENT_` makes us build `nanobind` again? (I am on the fence, but wonder if we then should do the same for `nlohmann_json` above.)
