@@ -1,17 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xlayoutdisplay: 1.5.0 -> 1.5.1
-Date: Fri, 23 Jan 2026 09:32:23 +0000
-Message-ID: <442099.r3696602052@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 09:37:34 +0000
+Message-ID: <442099.merged.1769161054@nixpkgs.nixlore.dev>
 In-Reply-To: <442099@nixpkgs.nixlore.dev>
 References: <442099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442099#pullrequestreview-3696602052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442099
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 70fb6b326fb24a4e8205d1629d7091a1036b3099.
