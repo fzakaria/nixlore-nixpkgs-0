@@ -1,26 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmctools: fix build
-Date: Fri, 23 Jan 2026 13:26:38 +0000
-Message-ID: <482924.rc2721190493@nixpkgs.nixlore.dev>
-In-Reply-To: <482924.patch.4aa2c4286469@nixpkgs.nixlore.dev>
-References: <482924@nixpkgs.nixlore.dev> <482924.patch.4aa2c4286469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: 7772 -> 7815
+Date: Fri, 23 Jan 2026 13:31:04 +0000
+Message-ID: <482721.merged.1769175064@nixpkgs.nixlore.dev>
+In-Reply-To: <482721@nixpkgs.nixlore.dev>
+References: <482721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482924#discussion_r2721190493
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482721
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osmctools/package.nix b/pkgs/by-name/os/osmctools/package.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ autoreconfHook ];
->    buildInputs = [ zlib ];
-> +  env.CFLAGS = "-std=gnu17"; # declares false and true as enum constants
-
-```suggestion
-
-  # Fix build with gcc15 (-std=gnu23)
-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu17";
-```
+Merged into master as 4ab1ba18e39d1e9546842855aea5de53339d7bf7.
