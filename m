@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspg: 5.8.14 -> 5.8.15
-Date: Fri, 23 Jan 2026 09:25:44 +0000
-Message-ID: <482962.c3789262701@nixpkgs.nixlore.dev>
-In-Reply-To: <482962@nixpkgs.nixlore.dev>
-References: <482962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
+Date: Fri, 23 Jan 2026 09:26:44 +0000
+Message-ID: <482827.c3789266732@nixpkgs.nixlore.dev>
+In-Reply-To: <482827@nixpkgs.nixlore.dev>
+References: <482827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482962#issuecomment-3789262701
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3789266732
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Idk, works for me with the hash in the current commit.
