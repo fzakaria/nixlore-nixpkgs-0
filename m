@@ -1,216 +1,164 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/28] python3Packages.git-filter-repo: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:52 +0000
-Message-ID: <482889.patch.a06ade0bdf08@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/28] python3Packages.git-revise: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:53 +0000
+Message-ID: <482889.patch.d7038e5c3df5@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/a06ade0bdf08162a8ad12e766e12589b7e72f473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/d7038e5c3df56a54940d09a5884337c68fbb069d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-filter-repo/package.nix   |  5 ++
- pkgs/by-name/gi/git-filter-repo/unwrapped.nix | 71 +++++++++++++++++++
- .../git-filter-repo/default.nix               | 71 -------------------
+ pkgs/by-name/gi/git-revise/package.nix        |  5 +++
+ pkgs/by-name/gi/git-revise/unwrapped.nix      | 45 +++++++++++++++++++
+ .../python-modules/git-revise/default.nix     | 45 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 77 insertions(+), 74 deletions(-)
- create mode 100644 pkgs/by-name/gi/git-filter-repo/package.nix
- create mode 100644 pkgs/by-name/gi/git-filter-repo/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/git-filter-repo/default.nix
+ 5 files changed, 51 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/gi/git-revise/package.nix
+ create mode 100644 pkgs/by-name/gi/git-revise/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/git-revise/default.nix
 
-diff --git a/pkgs/by-name/gi/git-filter-repo/package.nix b/pkgs/by-name/gi/git-filter-repo/package.nix
+diff --git a/pkgs/by-name/gi/git-revise/package.nix b/pkgs/by-name/gi/git-revise/package.nix
 new file mode 100644
-index 000000000000..b0a6f685ae0a
+index 000000000000..aa9ad1833d48
 --- /dev/null
-+++ b/pkgs/by-name/gi/git-filter-repo/package.nix
++++ b/pkgs/by-name/gi/git-revise/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.git-filter-repo
-diff --git a/pkgs/by-name/gi/git-filter-repo/unwrapped.nix b/pkgs/by-name/gi/git-filter-repo/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.git-revise
+diff --git a/pkgs/by-name/gi/git-revise/unwrapped.nix b/pkgs/by-name/gi/git-revise/unwrapped.nix
 new file mode 100644
-index 000000000000..b7ea7afee759
+index 000000000000..b7c099dd5b8b
 --- /dev/null
-+++ b/pkgs/by-name/gi/git-filter-repo/unwrapped.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/by-name/gi/git-revise/unwrapped.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
++  stdenv,
 +  buildPythonPackage,
++  git,
++  gnupg,
 +  fetchFromGitHub,
-+  fetchPypi,
-+  installShellFiles,
-+  setuptools-scm,
-+  writeScript,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "git-filter-repo";
-+  version = "2.47.0";
-+  docs_version = "71d71d4be238628bf9cb9b27be79b8bb824ed1a9";
-+  pyproject = true;
++  pname = "git-revise";
++  version = "0.7.0-unstable-2025-01-28";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    pname = "git_filter_repo";
-+    inherit version;
-+    hash = "sha256-QRsn5ooIDAemnCM8tSbbwthIsJpy8QR39ERN0IIs8pA=";
++  # Missing tests on PyPI
++  src = fetchFromGitHub {
++    owner = "mystor";
++    repo = "git-revise";
++    rev = "189c9fe150e5587def75c51709246c47c93e3b4d";
++    hash = "sha256-bqhRV0WtWRUKkBG2tEvctxdoYRkcrpL4JZSHYzox8so=";
 +  };
 +
-+  docs = fetchFromGitHub {
-+    owner = "newren";
-+    repo = "git-filter-repo";
-+    rev = docs_version;
-+    hash = "sha256-m9NI7bLR5F+G7f3Dyi4sP6n4qz2i8cdBRuIn0OcpHAw=";
-+  };
++  nativeCheckInputs = [
++    git
++    pytestCheckHook
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    gnupg
++  ];
 +
-+  postInstall = ''
-+    installManPage ${docs}/man1/git-filter-repo.1
-+  '';
-+
-+  build-system = [ setuptools-scm ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "git_filter_repo" ];
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # `gpg: agent_genkey failed: No agent running`
++    "test_gpgsign"
++  ];
 +
 +  meta = {
-+    description = "Quickly rewrite git repository history";
-+    homepage = "https://github.com/newren/git-filter-repo";
-+    changelog = "https://github.com/newren/git-filter-repo/releases/tag/v${version}";
-+    license = with lib.licenses; [
-+      mit # or
-+      gpl2Plus
-+    ];
-+    maintainers = with lib.maintainers; [
-+      aiotter
-+      fab
-+    ];
-+    mainProgram = "git-filter-repo";
++    description = "Efficiently update, split, and rearrange git commits";
++    homepage = "https://github.com/mystor/git-revise";
++    changelog = "https://github.com/mystor/git-revise/blob/${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    mainProgram = "git-revise";
++    maintainers = with lib.maintainers; [ _9999years ];
 +  };
-+
-+  passthru.updateScript = writeScript "update-${pname}" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p common-updater-scripts curl jq nix-update
-+
-+    set -eu -o pipefail
-+
-+    # Update program
-+    nix-update ${pname}
-+
-+    # Update docs
-+    docs_latest=$(curl -s https://api.github.com/repos/newren/git-filter-repo/commits/heads/docs/status | jq -r '.sha')
-+    [[ "${docs_version}" = "$docs_latest" ]] || update-source-version ${pname} "$docs_latest" --version-key=docs_version --source-key=docs
-+  '';
 +}
-diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
+diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
 deleted file mode 100644
-index b7ea7afee759..000000000000
---- a/pkgs/development/python-modules/git-filter-repo/default.nix
+index b7c099dd5b8b..000000000000
+--- a/pkgs/development/python-modules/git-revise/default.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  buildPythonPackage,
+-  git,
+-  gnupg,
 -  fetchFromGitHub,
--  fetchPypi,
--  installShellFiles,
--  setuptools-scm,
--  writeScript,
+-  pytestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "git-filter-repo";
--  version = "2.47.0";
--  docs_version = "71d71d4be238628bf9cb9b27be79b8bb824ed1a9";
--  pyproject = true;
+-  pname = "git-revise";
+-  version = "0.7.0-unstable-2025-01-28";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    pname = "git_filter_repo";
--    inherit version;
--    hash = "sha256-QRsn5ooIDAemnCM8tSbbwthIsJpy8QR39ERN0IIs8pA=";
+-  # Missing tests on PyPI
+-  src = fetchFromGitHub {
+-    owner = "mystor";
+-    repo = "git-revise";
+-    rev = "189c9fe150e5587def75c51709246c47c93e3b4d";
+-    hash = "sha256-bqhRV0WtWRUKkBG2tEvctxdoYRkcrpL4JZSHYzox8so=";
 -  };
 -
--  docs = fetchFromGitHub {
--    owner = "newren";
--    repo = "git-filter-repo";
--    rev = docs_version;
--    hash = "sha256-m9NI7bLR5F+G7f3Dyi4sP6n4qz2i8cdBRuIn0OcpHAw=";
--  };
+-  nativeCheckInputs = [
+-    git
+-    pytestCheckHook
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    gnupg
+-  ];
 -
--  postInstall = ''
--    installManPage ${docs}/man1/git-filter-repo.1
--  '';
--
--  build-system = [ setuptools-scm ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  # Project has no tests
--  doCheck = false;
--
--  pythonImportsCheck = [ "git_filter_repo" ];
+-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+-    # `gpg: agent_genkey failed: No agent running`
+-    "test_gpgsign"
+-  ];
 -
 -  meta = {
--    description = "Quickly rewrite git repository history";
--    homepage = "https://github.com/newren/git-filter-repo";
--    changelog = "https://github.com/newren/git-filter-repo/releases/tag/v${version}";
--    license = with lib.licenses; [
--      mit # or
--      gpl2Plus
--    ];
--    maintainers = with lib.maintainers; [
--      aiotter
--      fab
--    ];
--    mainProgram = "git-filter-repo";
+-    description = "Efficiently update, split, and rearrange git commits";
+-    homepage = "https://github.com/mystor/git-revise";
+-    changelog = "https://github.com/mystor/git-revise/blob/${version}/CHANGELOG.md";
+-    license = lib.licenses.mit;
+-    mainProgram = "git-revise";
+-    maintainers = with lib.maintainers; [ _9999years ];
 -  };
--
--  passthru.updateScript = writeScript "update-${pname}" ''
--    #!/usr/bin/env nix-shell
--    #!nix-shell -i bash -p common-updater-scripts curl jq nix-update
--
--    set -eu -o pipefail
--
--    # Update program
--    nix-update ${pname}
--
--    # Update docs
--    docs_latest=$(curl -s https://api.github.com/repos/newren/git-filter-repo/commits/heads/docs/status | jq -r '.sha')
--    [[ "${docs_version}" = "$docs_latest" ]] || update-source-version ${pname} "$docs_latest" --version-key=docs_version --source-key=docs
--  '';
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4619d00a6a18..c9fe5c541942 100644
+index c9fe5c541942..16694e92a099 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -1131,8 +1131,6 @@ with pkgs;
  
    git-autofixup = perlPackages.GitAutofixup;
  
--  git-filter-repo = with python3Packages; toPythonApplication git-filter-repo;
+-  git-revise = with python3Packages; toPythonApplication git-revise;
 -
-   git-revise = with python3Packages; toPythonApplication git-revise;
- 
    ### APPLICATIONS/EMULATORS
+ 
+   _86box-with-roms = _86box.override {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d871f79eb11c..a575ecfffcbf 100644
+index a575ecfffcbf..d9065a51ef1a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6258,7 +6258,7 @@ self: super: with self; {
- 
-   git-dummy = callPackage ../development/python-modules/git-dummy { };
- 
--  git-filter-repo = callPackage ../development/python-modules/git-filter-repo { };
-+  git-filter-repo = callPackage ../by-name/gi/git-filter-repo/unwrapped.nix { };
+@@ -6262,7 +6262,7 @@ self: super: with self; {
  
    git-find-repos = callPackage ../development/python-modules/git-find-repos { };
+ 
+-  git-revise = callPackage ../development/python-modules/git-revise { };
++  git-revise = callPackage ../by-name/gi/git-revise/unwrapped.nix { };
+ 
+   git-sweep = callPackage ../development/python-modules/git-sweep { };
  
