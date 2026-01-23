@@ -1,17 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redmine: Fails to start after update
-Date: Fri, 23 Jan 2026 15:27:38 +0000
-Message-ID: <481126.c3790787416@nixpkgs.nixlore.dev>
-In-Reply-To: <481126@nixpkgs.nixlore.dev>
-References: <481126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] korrect: 0.3.4 -> 0.3.5
+Date: Fri, 23 Jan 2026 16:48:19 +0000
+Message-ID: <481530.c3791209879@nixpkgs.nixlore.dev>
+In-Reply-To: <481530@nixpkgs.nixlore.dev>
+References: <481530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481126#issuecomment-3790787416
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481530#issuecomment-3791209879
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working around this in a deployment of redmine and made a PR to nixpkgs while I was at it. I won't be insulted if y'all settle on a different solution or implementation.
-
-#483102
+@NixOS/nixpkgs-merge-bot merge
