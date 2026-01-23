@@ -1,15 +1,15 @@
-From: "overby-me" <overby-me@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: re-export missing builtins in lib
-Date: Fri, 23 Jan 2026 10:11:58 +0000
-Message-ID: <482743.c3789495838@nixpkgs.nixlore.dev>
-In-Reply-To: <482743@nixpkgs.nixlore.dev>
-References: <482743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomat: 2.8.0 -> 2.8.1
+Date: Fri, 23 Jan 2026 10:12:01 +0000
+Message-ID: <482938.merged.1769163121@nixpkgs.nixlore.dev>
+In-Reply-To: <482938@nixpkgs.nixlore.dev>
+References: <482938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482743#issuecomment-3789495838
-X-GitHub-Login: overby-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hsjobeki I will try to make a new PR with the suggestions from @stepbrobd and @infinisil
+Merged into master as 79ac1ad66e3f4ce091126fa0fb0baadc57c0fb46.
