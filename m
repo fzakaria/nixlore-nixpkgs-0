@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.6.10 -> 0.6.11
-Date: Fri, 23 Jan 2026 22:23:31 +0000
-Message-ID: <483199.patch.28a5faf30746@nixpkgs.nixlore.dev>
-In-Reply-To: <483199@nixpkgs.nixlore.dev>
-References: <483199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] fastdds: init at 3.4.1
+Date: Fri, 23 Jan 2026 22:26:54 +0000
+Message-ID: <483187.c3792843415@nixpkgs.nixlore.dev>
+In-Reply-To: <483187@nixpkgs.nixlore.dev>
+References: <483187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483199/commits/28a5faf3074658672dd8388d63f85de4a69a06e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483187#issuecomment-3792843415
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-flamegraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello and welcome to nixpkgs! A couple of broad comments:
 
-diff --git a/pkgs/by-name/ca/cargo-flamegraph/package.nix b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-index 19cf8c44c129..f87066b1cab9 100644
---- a/pkgs/by-name/ca/cargo-flamegraph/package.nix
-+++ b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "sha256-WBJS+0RzFg8dgmxYuHOguJROPONdlkIfllpeCKxaSHY=";
-+    sha256 = "sha256-WPWS3NX6t8RNNALqYF2JMLI5HWVhsVmhg9ULZKt972I=";
-   };
- 
--  cargoHash = "sha256-nDZHkF3RvKdrXhfD0NGRL/xjCxIP2zRe4w1LVxHkdi8=";
-+  cargoHash = "sha256-U/Cs4HRNuxq7RaWHmmLoWbiZgqumSRFRLpe1N/63q+E=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
- 
+- I think we only want pkg definitions here. E.g. the flake.nix should be removed. For more information [see here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md)
+- See [the docs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) for commit conventions. There should only be one commit, and the title message is close, but I think it should be the pname e.g. `fastdds` instead of the name with spaces.
