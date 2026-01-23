@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2124 -> 2124.1
-Date: Fri, 23 Jan 2026 18:48:40 +0000
-Message-ID: <483134.merged.1769194120@nixpkgs.nixlore.dev>
-In-Reply-To: <483134@nixpkgs.nixlore.dev>
-References: <483134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcgnomes: 1.8.6 -> 3.15.1
+Date: Fri, 23 Jan 2026 18:49:28 +0000
+Message-ID: <483083.r3699079929@nixpkgs.nixlore.dev>
+In-Reply-To: <483083@nixpkgs.nixlore.dev>
+References: <483083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483134
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483083#pullrequestreview-3699079929
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef74ba32ddf0acfe10298b1d14a7d93edf85799f.
+Changes requested.
+
+no changes made to the fetchFromGitHub rev or hash
