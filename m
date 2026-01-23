@@ -1,15 +1,24 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.83 -> 2.21.11
-Date: Fri, 23 Jan 2026 14:40:12 +0000
-Message-ID: <483090.c3790548889@nixpkgs.nixlore.dev>
-In-Reply-To: <483090@nixpkgs.nixlore.dev>
-References: <483090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.15.87 -> 2.15.94
+Date: Fri, 23 Jan 2026 14:40:41 +0000
+Message-ID: <483092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483090#issuecomment-3790548889
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483092
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #479802.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483092
+base-commit: 4610eed7065617d0d6baa68e0997e3617da6f1e7
