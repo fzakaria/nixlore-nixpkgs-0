@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pygobject3: fix cross compilation
-Date: Wed, 21 Jan 2026 16:29:13 +0000
-Message-ID: <449349.merged.1769012953@nixpkgs.nixlore.dev>
-In-Reply-To: <449349@nixpkgs.nixlore.dev>
-References: <449349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/networkmanager: overhaul the module and cleanup legacy cruft
+Date: Fri, 23 Jan 2026 22:47:05 +0000
+Message-ID: <449238.c3792908870@nixpkgs.nixlore.dev>
+In-Reply-To: <449238@nixpkgs.nixlore.dev>
+References: <449238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449349
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449238#issuecomment-3792908870
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as aa7aa9a8a39c79c35eaff38c2f28ad6465ce526b.
+I haven't had the time to address this PR, so I'm going to close it. I might revisit it again in the future.
