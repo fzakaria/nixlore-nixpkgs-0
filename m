@@ -1,32 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/55] nano: add doc & man outputs
-Date: Fri, 23 Jan 2026 12:06:37 +0000
-Message-ID: <483049.patch.1baa98d054da@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/55] Merge master into staging-nixos
+Date: Fri, 23 Jan 2026 12:06:38 +0000
+Message-ID: <483049.patch.b497b6f97845@nixpkgs.nixlore.dev>
 In-Reply-To: <483049@nixpkgs.nixlore.dev>
 References: <483049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/1baa98d054dada1745ba7e4007cc0d278c97bc58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/b497b6f97845692e79fbbfa5e78c82a562e7a160
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nano/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index a0a303a0d3d7..4273405a1456 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -43,7 +43,9 @@ stdenv.mkDerivation rec {
- 
-   outputs = [
-     "out"
-+    "doc"
-     "info"
-+    "man"
-   ];
- 
-   configureFlags = [
+[nixlore: commit b497b6f97845692e79fbbfa5e78c82a562e7a160 is a merge and has no patch of its own.]
