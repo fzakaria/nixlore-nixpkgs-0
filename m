@@ -1,70 +1,84 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.incus: support user storage permissions change >= 6.21
-Date: Fri, 23 Jan 2026 14:50:31 +0000
-Message-ID: <483095.patch.667130a185b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] incus-lts: 6.0.5 -> 6.0.5-unstable-2026-01-23
+Date: Fri, 23 Jan 2026 14:50:32 +0000
+Message-ID: <483095.patch.c30e7ba4d505@nixpkgs.nixlore.dev>
 In-Reply-To: <483095@nixpkgs.nixlore.dev>
 References: <483095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095/commits/667130a185b7845ff80b458fe853f6dd66caf11d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095/commits/c30e7ba4d5053524193e2b4636b15e57287ef72f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Users can now read pools, but not their config
+https://github.com/advisories/GHSA-x6jc-phwx-hp32
+https://github.com/advisories/GHSA-7f67-crqm-jgh7
 ---
- nixos/tests/incus/incus-tests.nix | 41 +++++++++++++++++++++----------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ pkgs/by-name/in/incus/generic.nix | 17 ++++++++++-------
+ pkgs/by-name/in/incus/lts.nix     | 13 +++++++++++--
+ 2 files changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
-index 10470b36a795..094a98e261ca 100644
---- a/nixos/tests/incus/incus-tests.nix
-+++ b/nixos/tests/incus/incus-tests.nix
-@@ -201,18 +201,33 @@ in
-               server.succeed("systemctl --no-pager -l status apparmor.service")
-               server.wait_for_unit("apparmor.service")
-         ''
--    +
--      lib.optionalString cfg.feature.user # python
--        ''
--          with subtest("incus-user allows restricted access for users"):
--              server.fail("incus project show user-1000")
--              server.succeed("su - testuser bash -c 'incus list'")
--              # a project is created dynamically for the user
--              server.succeed("incus project show user-1000")
--              # users shouldn't be able to list storage pools
--              server.fail("su - testuser bash -c 'incus storage list'")
--              # user can create an instance
--              server.succeed("su - testuser bash -c 'incus create --empty'")
--        ''
-+    + lib.optionalString cfg.feature.user (
-+      # python
-+      ''
-+        with subtest("incus-user allows restricted access for users"):
-+            server.fail("incus project show user-1000")
-+            server.succeed("su - testuser bash -c 'incus list'")
-+            # a project is created dynamically for the user
-+            server.succeed("incus project show user-1000")
-+            # user can create an instance
-+            server.succeed("su - testuser bash -c 'incus create --empty'")
-+      ''
-+      + lib.optionalString (lib.versionOlder cfg.package.version "6.21") ''
-+        # users shouldn't be able to list storage pools
-+        server.fail("su - testuser bash -c 'incus storage list'")
-+      ''
-+      + lib.optionalString (lib.versionAtLeast cfg.package.version "6.21") ''
-+        # users shouldn't be able to read storage pools
-+        server.succeed("su - testuser bash -c 'incus storage list'")
-+
-+        # pre-check that there is a pool source
-+        pool_source = server.succeed("incus storage get default source").strip()
-+        assert pool_source == "/var/lib/incus/storage-pools/default", f"Expected pool source /var/lib/incus/storage-pools/default, got {pool_source}"
-+
-+        # users shouldn't be able to read storage pool config
-+        code, pool_source = server.execute("su - testuser bash -c 'incus storage get default source'")
-+        assert pool_source.strip() == "", f"Expected empty string, got {pool_source}"
-+      ''
-+    )
-     + instanceScript;
- }
+diff --git a/pkgs/by-name/in/incus/generic.nix b/pkgs/by-name/in/incus/generic.nix
+index b47d29f3d04e..c35d687e2b12 100644
+--- a/pkgs/by-name/in/incus/generic.nix
++++ b/pkgs/by-name/in/incus/generic.nix
+@@ -1,8 +1,9 @@
+ {
+   hash,
+   lts ? false,
+-  patches ? [ ],
+   nixUpdateExtraArgs ? [ ],
++  patches ? [ ],
++  rev ? null,
+   vendorHash,
+   version,
+ }:
+@@ -65,12 +66,14 @@ buildGoModule (finalAttrs: {
+     "doc"
+   ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "lxc";
+-    repo = "incus";
+-    tag = "v${version}";
+-    inherit hash;
+-  };
++  src = fetchFromGitHub (
++    {
++      owner = "lxc";
++      repo = "incus";
++      inherit hash;
++    }
++    // (if (rev == null) then { tag = "v${version}"; } else { inherit rev; })
++  );
+ 
+   patches = [ ./docs.patch ] ++ patches;
+ 
+diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
+index b051c64460c8..cc21599605ef 100644
+--- a/pkgs/by-name/in/incus/lts.nix
++++ b/pkgs/by-name/in/incus/lts.nix
+@@ -1,11 +1,20 @@
+ import ./generic.nix {
+-  hash = "sha256-B29HLuw48j7/Er7p/sHen7ohbbACsAjzPr9Nn8eZNR0=";
+-  version = "6.0.5";
++  hash = "sha256-Sg3+399EgwEcZ8fp9cb2KEWQtBpYr5PkwTdnGl/AdfA";
++  version = "6.0.5-unstable-2026-01-23";
++  rev = "f8da60633e493bb5c0521981fa031bc909988c95";
+   vendorHash = "sha256-KOJqPvp+w7G505ZMJ1weRD2SATmfq1aeyCqmbJ6WMAY=";
+   patches = [
+     # qemu 9.1 compat, remove when added to LTS
+     ./572afb06f66f83ca95efa1b9386fceeaa1c9e11b.patch
+     ./0c37b7e3ec65b4d0e166e2127d9f1835320165b8.patch
++    # post 6.0.5 patches, remove >= 6.0.6
++    # ./c5359c809836c0f3b1e6022bf0528bb90ce06ad7.patch
++    # ./57096066959c843e1c413c4a97f64077b95cb397.patch
++    # ./f3dc9c0e6b77bb8765b347564702e026c2a8f9c6.patch
++    # ./d6a1ea3912938dae740cf821cd070e66e7a623ff.patch
++    # ./d6f0a77dd26df4c1ced80ffa63848279fd4330cc.patch
++    # ./92ac6ac999a4928cfdb92c485a048e4d51f471d0.patch
++    # ./f8da60633e493bb5c0521981fa031bc909988c95,patch
+   ];
+   lts = true;
+   nixUpdateExtraArgs = [
