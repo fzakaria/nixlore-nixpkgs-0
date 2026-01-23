@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpart: split doc & man outputs
-Date: Fri, 23 Jan 2026 12:58:35 +0000
-Message-ID: <483005.r3697365166@nixpkgs.nixlore.dev>
-In-Reply-To: <483005@nixpkgs.nixlore.dev>
-References: <483005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: 7772 -> 7815
+Date: Fri, 23 Jan 2026 12:58:51 +0000
+Message-ID: <482721.c3790125935@nixpkgs.nixlore.dev>
+In-Reply-To: <482721@nixpkgs.nixlore.dev>
+References: <482721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483005#pullrequestreview-3697365166
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482721#issuecomment-3790125935
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I also tried it against the cuda specific build as proposed in https://github.com/NixOS/nixpkgs/pull/482720
