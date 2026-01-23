@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Thu, 22 Jan 2026 19:07:15 +0000
-Message-ID: <460730.c3786190552@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 17:44:04 +0000
+Message-ID: <460730.merged.1769190244@nixpkgs.nixlore.dev>
 In-Reply-To: <460730@nixpkgs.nixlore.dev>
 References: <460730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#issuecomment-3786190552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6301
+Merged into master as 1f80148a44310f38a7fe837f2bf816f65905f4f0.
