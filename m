@@ -1,15 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lm-eval: 0.4.9.1 -> 0.4.9.2; python3Packages.mlx: 0.30.1 -> 0.30.3; python3Packages.mlx-lm: 0.30.2 -> 0.30.4
-Date: Fri, 23 Jan 2026 10:57:06 +0000
-Message-ID: <482847.merged.1769165826@nixpkgs.nixlore.dev>
-In-Reply-To: <482847@nixpkgs.nixlore.dev>
-References: <482847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 10:57:50 +0000
+Message-ID: <483019.rc2720734017@nixpkgs.nixlore.dev>
+In-Reply-To: <483019.patch.de7ff2e81eb0@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev> <483019.patch.de7ff2e81eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2720734017
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4df864021257f0ab2bd57a8d78af18fe0104460.
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -1,19 +1,20 @@
+> [...]
+>    mesa_glu,
+>    ncurses,
+> +  python3,
+>    tcl,
+>    tcsh,
+>    tk,
+> -  fixDarwinDylibNames,
+>  }:
+
+Please, do not re-order the inputs.
+While alphabetical order is fine, I tend to prefer to sort the items in order of apparition in the derivation body.
