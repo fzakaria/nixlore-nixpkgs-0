@@ -1,225 +1,217 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/28] python3Packages.aocd: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:35 +0000
-Message-ID: <482889.patch.786605fbd7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/28] python3Packages.acquire: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:36 +0000
+Message-ID: <482889.patch.603a0a870ae8@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/786605fbd7a15801fe758faf48278a69bd3ad9a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/603a0a870ae8b61676855aa23913a91462151b35
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ao/aocd/package.nix              |  4 +
- pkgs/by-name/ao/aocd/unwrapped.nix            | 76 +++++++++++++++++++
- .../python-modules/aocd/default.nix           | 76 -------------------
+ pkgs/by-name/ac/acquire/package.nix           |  4 ++
+ pkgs/by-name/ac/acquire/unwrapped.nix         | 72 +++++++++++++++++++
+ .../python-modules/acquire/default.nix        | 72 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 81 insertions(+), 79 deletions(-)
- create mode 100644 pkgs/by-name/ao/aocd/package.nix
- create mode 100644 pkgs/by-name/ao/aocd/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/aocd/default.nix
+ 5 files changed, 77 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/by-name/ac/acquire/package.nix
+ create mode 100644 pkgs/by-name/ac/acquire/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/acquire/default.nix
 
-diff --git a/pkgs/by-name/ao/aocd/package.nix b/pkgs/by-name/ao/aocd/package.nix
+diff --git a/pkgs/by-name/ac/acquire/package.nix b/pkgs/by-name/ac/acquire/package.nix
 new file mode 100644
-index 000000000000..91ced33d3221
+index 000000000000..04dbb74ba59d
 --- /dev/null
-+++ b/pkgs/by-name/ao/aocd/package.nix
++++ b/pkgs/by-name/ac/acquire/package.nix
 @@ -0,0 +1,4 @@
 +{
 +  python3Packages,
 +}:
-+python3Packages.toPythonApplication python3Packages.aocd
-diff --git a/pkgs/by-name/ao/aocd/unwrapped.nix b/pkgs/by-name/ao/aocd/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.acquire
+diff --git a/pkgs/by-name/ac/acquire/unwrapped.nix b/pkgs/by-name/ac/acquire/unwrapped.nix
 new file mode 100644
-index 000000000000..888742aafac2
+index 000000000000..bfd005e9a55d
 --- /dev/null
-+++ b/pkgs/by-name/ao/aocd/unwrapped.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/by-name/ac/acquire/unwrapped.nix
+@@ -0,0 +1,72 @@
 +{
 +  lib,
-+  aocd-example-parser,
-+  beautifulsoup4,
 +  buildPythonPackage,
++  defusedxml,
++  dissect-cstruct,
++  dissect-target,
 +  fetchFromGitHub,
-+  numpy,
-+  pebble,
-+  pook,
-+  pytest-freezegun,
-+  pytest-mock,
-+  pytest-cov-stub,
-+  pytest-raisin,
-+  pytest-socket,
++  minio,
++  pycryptodome,
 +  pytestCheckHook,
-+  python-dateutil,
 +  requests,
-+  requests-mock,
++  requests-toolbelt,
 +  rich,
 +  setuptools,
-+  termcolor,
-+  tzlocal,
++  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aocd";
-+  version = "2.2.0";
++  pname = "acquire";
++  version = "3.21";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "wimglenn";
-+    repo = "advent-of-code-data";
-+    tag = "v${version}";
-+    hash = "sha256-Oe+9Ur5O2GSRY7qB8oja7quJqEX/0yXKh4R5+N4kv7Q=";
++    owner = "fox-it";
++    repo = "acquire";
++    tag = version;
++    hash = "sha256-CVwPMMQFGqvyxm5tK7JMEX8/dgiF25wwRNaLNfLLWto=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [
-+    aocd-example-parser
-+    beautifulsoup4
-+    pebble
-+    python-dateutil
-+    requests
-+    rich # for example parser aoce. must either be here or checkInputs
-+    termcolor
-+    tzlocal
++    defusedxml
++    dissect-cstruct
++    dissect-target
 +  ];
 +
-+  nativeCheckInputs = [
-+    numpy
-+    pook
-+    pytest-freezegun
-+    pytest-mock
-+    pytest-raisin
-+    pytest-socket
-+    pytestCheckHook
-+    pytest-cov-stub
-+    requests-mock
++  optional-dependencies = {
++    full = [
++      dissect-target
++      minio
++      pycryptodome
++      requests
++      requests-toolbelt
++      rich
++    ]
++    ++ dissect-target.optional-dependencies.full;
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.full;
++
++  disabledTests = [
++    "output_encrypt"
++    "test_collector_collect_glob"
++    "test_collector_collect_path_with_dir"
++    "test_misc_osx"
++    "test_misc_unix"
 +  ];
 +
-+  enabledTestPaths = [
-+    "tests/"
-+  ];
-+
-+  pythonImportsCheck = [ "aocd" ];
++  pythonImportsCheck = [ "acquire" ];
 +
 +  meta = {
-+    description = "Get your Advent of Code data with a single import statement";
-+    homepage = "https://github.com/wimglenn/advent-of-code-data";
-+    changelog = "https://github.com/wimglenn/advent-of-code-data/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aadibajpai ];
-+    platforms = lib.platforms.unix;
++    description = "Tool to quickly gather forensic artifacts from disk images or a live system";
++    homepage = "https://github.com/fox-it/acquire";
++    changelog = "https://github.com/fox-it/acquire/releases/tag/${src.tag}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/aocd/default.nix b/pkgs/development/python-modules/aocd/default.nix
+diff --git a/pkgs/development/python-modules/acquire/default.nix b/pkgs/development/python-modules/acquire/default.nix
 deleted file mode 100644
-index 888742aafac2..000000000000
---- a/pkgs/development/python-modules/aocd/default.nix
+index bfd005e9a55d..000000000000
+--- a/pkgs/development/python-modules/acquire/default.nix
 +++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
--  aocd-example-parser,
--  beautifulsoup4,
 -  buildPythonPackage,
+-  defusedxml,
+-  dissect-cstruct,
+-  dissect-target,
 -  fetchFromGitHub,
--  numpy,
--  pebble,
--  pook,
--  pytest-freezegun,
--  pytest-mock,
--  pytest-cov-stub,
--  pytest-raisin,
--  pytest-socket,
+-  minio,
+-  pycryptodome,
 -  pytestCheckHook,
--  python-dateutil,
 -  requests,
--  requests-mock,
+-  requests-toolbelt,
 -  rich,
 -  setuptools,
--  termcolor,
--  tzlocal,
+-  setuptools-scm,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "aocd";
--  version = "2.2.0";
+-  pname = "acquire";
+-  version = "3.21";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "wimglenn";
--    repo = "advent-of-code-data";
--    tag = "v${version}";
--    hash = "sha256-Oe+9Ur5O2GSRY7qB8oja7quJqEX/0yXKh4R5+N4kv7Q=";
+-    owner = "fox-it";
+-    repo = "acquire";
+-    tag = version;
+-    hash = "sha256-CVwPMMQFGqvyxm5tK7JMEX8/dgiF25wwRNaLNfLLWto=";
 -  };
 -
--  build-system = [ setuptools ];
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
 -
 -  dependencies = [
--    aocd-example-parser
--    beautifulsoup4
--    pebble
--    python-dateutil
--    requests
--    rich # for example parser aoce. must either be here or checkInputs
--    termcolor
--    tzlocal
+-    defusedxml
+-    dissect-cstruct
+-    dissect-target
 -  ];
 -
--  nativeCheckInputs = [
--    numpy
--    pook
--    pytest-freezegun
--    pytest-mock
--    pytest-raisin
--    pytest-socket
--    pytestCheckHook
--    pytest-cov-stub
--    requests-mock
+-  optional-dependencies = {
+-    full = [
+-      dissect-target
+-      minio
+-      pycryptodome
+-      requests
+-      requests-toolbelt
+-      rich
+-    ]
+-    ++ dissect-target.optional-dependencies.full;
+-  };
+-
+-  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.full;
+-
+-  disabledTests = [
+-    "output_encrypt"
+-    "test_collector_collect_glob"
+-    "test_collector_collect_path_with_dir"
+-    "test_misc_osx"
+-    "test_misc_unix"
 -  ];
 -
--  enabledTestPaths = [
--    "tests/"
--  ];
--
--  pythonImportsCheck = [ "aocd" ];
+-  pythonImportsCheck = [ "acquire" ];
 -
 -  meta = {
--    description = "Get your Advent of Code data with a single import statement";
--    homepage = "https://github.com/wimglenn/advent-of-code-data";
--    changelog = "https://github.com/wimglenn/advent-of-code-data/releases/tag/${src.tag}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ aadibajpai ];
--    platforms = lib.platforms.unix;
+-    description = "Tool to quickly gather forensic artifacts from disk images or a live system";
+-    homepage = "https://github.com/fox-it/acquire";
+-    changelog = "https://github.com/fox-it/acquire/releases/tag/${src.tag}";
+-    license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ fab ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8c01ff0d16a..4e68b19ffe42 100644
+index 4e68b19ffe42..fe27fbb01918 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -273,8 +273,6 @@ with pkgs;
+@@ -973,8 +973,6 @@ with pkgs;
  
-   # addDriverRunpath is the preferred package name, as this enables
-   # many more scenarios than just opengl now.
--  aocd = with python3Packages; toPythonApplication aocd;
+   _7zz-rar = _7zz.override { enableUnfree = true; };
+ 
+-  acquire = with python3Packages; toPythonApplication acquire;
 -
-   cve = with python3Packages; toPythonApplication cvelib;
+   actdiag = with python3.pkgs; toPythonApplication actdiag;
  
-   bloodhound-py = with python3Packages; toPythonApplication bloodhound-py;
+   opnplug = adlplug.override { type = "OPN"; };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c13dc795c296..d4a2127430e3 100644
+index d4a2127430e3..7233c869f65a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -838,7 +838,7 @@ self: super: with self; {
+@@ -55,7 +55,7 @@ self: super: with self; {
  
-   anywidget = callPackage ../development/python-modules/anywidget { };
+   acme-tiny = callPackage ../development/python-modules/acme-tiny { };
  
--  aocd = callPackage ../development/python-modules/aocd { };
-+  aocd = callPackage ../by-name/ao/aocd/unwrapped.nix { };
+-  acquire = callPackage ../development/python-modules/acquire { };
++  acquire = callPackage ../by-name/ac/acquire/unwrapped.nix { };
  
-   aocd-example-parser = callPackage ../development/python-modules/aocd-example-parser { };
+   acres = callPackage ../development/python-modules/acres { };
  
