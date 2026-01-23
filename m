@@ -1,27 +1,26 @@
-From: "Dvd-Znf" <Dvd-Znf@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: 2.14.0 -> 2.15.0
-Date: Fri, 23 Jan 2026 01:46:16 +0000
-Message-ID: <482896.c3787739130@nixpkgs.nixlore.dev>
-In-Reply-To: <482896@nixpkgs.nixlore.dev>
-References: <482896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/i2pd: refactor with freeformed submodule (RFC42) (copied)
+Date: Fri, 23 Jan 2026 01:53:26 +0000
+Message-ID: <482771.rc2719287858@nixpkgs.nixlore.dev>
+In-Reply-To: <482771.patch.1f4760442b16@nixpkgs.nixlore.dev>
+References: <482771@nixpkgs.nixlore.dev> <482771.patch.1f4760442b16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482896#issuecomment-3787739130
-X-GitHub-Login: Dvd-Znf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482771#discussion_r2719287858
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+> @@ -51,6 +51,13 @@ let
+>    };
+>  in
+>  {
+> +
+> +  meta = {
+> +    maintainers = with lib.maintainers; [
+> +      N4CH723HR3R
+> +      one-d-wide
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482896`
-Commit: `e9d72f7bdf2a28426b3d957bfdc09c2fdc5acc72`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komac
+@N4CH723HR3R I'd recommend not to use `@` GitHub handles when writing commits in a large and widely used and forked repository such as Nixpkgs. Whenever someone will cherry-pick this commit you will get an email notification for that and it will probably be confusing and distracting.
