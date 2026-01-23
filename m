@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frodo4: init at 4.5
-Date: Fri, 23 Jan 2026 10:26:00 +0000
-Message-ID: <480501.r3696501828@nixpkgs.nixlore.dev>
-In-Reply-To: <480501@nixpkgs.nixlore.dev>
-References: <480501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Fri, 23 Jan 2026 11:26:17 +0000
+Message-ID: <480103.c3789808868@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480501#pullrequestreview-3696501828
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3789808868
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@SuperSandro2000 @Atemu So is it good to go now?
