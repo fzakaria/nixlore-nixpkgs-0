@@ -1,28 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] python3Packages.weasyprint: 66.0 -> 68.0
-Date: Fri, 23 Jan 2026 12:22:13 +0000
-Message-ID: <482601.c3789998252@nixpkgs.nixlore.dev>
-In-Reply-To: <482601@nixpkgs.nixlore.dev>
-References: <482601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-install: document --closure, add --store-path alias.
+Date: Fri, 23 Jan 2026 12:22:57 +0000
+Message-ID: <483021.merged.1769170977@nixpkgs.nixlore.dev>
+In-Reply-To: <483021@nixpkgs.nixlore.dev>
+References: <483021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482601#issuecomment-3789998252
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483021
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482601 --package python3Packages.weasyprint`
-Commit: `a5e3f67d2a7850c51e2e0f49b22f3585d9b39532`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.weasyprint
-- python3Packages.weasyprint.dist (python3Packages.weasyprint.dist.dist)
+Merged into staging-nixos as 8e90e95f755c8b4854a37971e3b433379ce46ed9.
