@@ -1,172 +1,169 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] python3Packages.bump2version: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:43 +0000
-Message-ID: <482889.patch.0b385552ba87@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] python3Packages.cvelib: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:44 +0000
+Message-ID: <482889.patch.ba9e42bbd872@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/0b385552ba8705eaed1515c81e52e2678c9c4381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/ba9e42bbd872c2a4c68bcb17e0e816ff45e758da
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/bump2version/package.nix      |  5 ++
- pkgs/by-name/bu/bump2version/unwrapped.nix    | 49 +++++++++++++++++++
- .../python-modules/bump2version/default.nix   | 49 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
+ pkgs/by-name/cv/cve/package.nix               |  5 ++
+ pkgs/by-name/cv/cve/unwrapped.nix             | 48 +++++++++++++++++++
+ .../python-modules/cvelib/default.nix         | 48 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 55 insertions(+), 52 deletions(-)
- create mode 100644 pkgs/by-name/bu/bump2version/package.nix
- create mode 100644 pkgs/by-name/bu/bump2version/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/bump2version/default.nix
+ 5 files changed, 54 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/cv/cve/package.nix
+ create mode 100644 pkgs/by-name/cv/cve/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/cvelib/default.nix
 
-diff --git a/pkgs/by-name/bu/bump2version/package.nix b/pkgs/by-name/bu/bump2version/package.nix
+diff --git a/pkgs/by-name/cv/cve/package.nix b/pkgs/by-name/cv/cve/package.nix
 new file mode 100644
-index 000000000000..2d90ad21646f
+index 000000000000..f09a850894d3
 --- /dev/null
-+++ b/pkgs/by-name/bu/bump2version/package.nix
++++ b/pkgs/by-name/cv/cve/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.bump2version
-diff --git a/pkgs/by-name/bu/bump2version/unwrapped.nix b/pkgs/by-name/bu/bump2version/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.cvelib
+diff --git a/pkgs/by-name/cv/cve/unwrapped.nix b/pkgs/by-name/cv/cve/unwrapped.nix
 new file mode 100644
-index 000000000000..08938e6d63c9
+index 000000000000..7aea8a6a4919
 --- /dev/null
-+++ b/pkgs/by-name/bu/bump2version/unwrapped.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/cv/cve/unwrapped.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  click,
++  cve,
 +  fetchFromGitHub,
++  jsonschema,
 +  pytestCheckHook,
-+  setuptools,
-+  testfixtures,
++  requests,
++  hatchling,
++  testers,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bump2version";
-+  version = "1.0.1";
++  pname = "cvelib";
++  version = "1.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "c4urself";
-+    repo = "bump2version";
-+    tag = "v${version}";
-+    sha256 = "sha256-j6HKi3jTwSgGBrA8PCJJNg+yQqRMo1aqaLgPGf4KAKU=";
++    owner = "RedHatProductSecurity";
++    repo = "cvelib";
++    tag = version;
++    hash = "sha256-lbwrZSzJaP+nKFwt7xiq/LTzgOuf8aELxjrxEKkYpfc=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    testfixtures
++  dependencies = [
++    click
++    jsonschema
++    requests
 +  ];
 +
-+  disabledTests = [
-+    # X's in pytest are git tests which won't run in sandbox
-+    "usage_string_fork"
-+    "test_usage_string"
-+    "test_defaults_in_usage_with_config"
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "bumpversion" ];
++  pythonImportsCheck = [ "cvelib" ];
++
++  passthru.tests.version = testers.testVersion { package = cve; };
 +
 +  meta = {
-+    description = "Version-bump your software with a single command";
-+    longDescription = ''
-+      A small command line tool to simplify releasing software by updating
-+      all version strings in your source code by the correct increment.
-+    '';
-+    homepage = "https://github.com/c4urself/bump2version";
-+    changelog = "https://github.com/c4urself/bump2version/blob/v${version}/CHANGELOG.md";
++    description = "Library and a command line interface for the CVE Services API";
++    homepage = "https://github.com/RedHatProductSecurity/cvelib";
++    changelog = "https://github.com/RedHatProductSecurity/cvelib/blob/${src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jefflabonte ];
++    maintainers = with lib.maintainers; [ raboof ];
++    mainProgram = "cve";
 +  };
 +}
-diff --git a/pkgs/development/python-modules/bump2version/default.nix b/pkgs/development/python-modules/bump2version/default.nix
+diff --git a/pkgs/development/python-modules/cvelib/default.nix b/pkgs/development/python-modules/cvelib/default.nix
 deleted file mode 100644
-index 08938e6d63c9..000000000000
---- a/pkgs/development/python-modules/bump2version/default.nix
+index 7aea8a6a4919..000000000000
+--- a/pkgs/development/python-modules/cvelib/default.nix
 +++ /dev/null
-@@ -1,49 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
+-  click,
+-  cve,
 -  fetchFromGitHub,
+-  jsonschema,
 -  pytestCheckHook,
--  setuptools,
--  testfixtures,
+-  requests,
+-  hatchling,
+-  testers,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "bump2version";
--  version = "1.0.1";
+-  pname = "cvelib";
+-  version = "1.8.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "c4urself";
--    repo = "bump2version";
--    tag = "v${version}";
--    sha256 = "sha256-j6HKi3jTwSgGBrA8PCJJNg+yQqRMo1aqaLgPGf4KAKU=";
+-    owner = "RedHatProductSecurity";
+-    repo = "cvelib";
+-    tag = version;
+-    hash = "sha256-lbwrZSzJaP+nKFwt7xiq/LTzgOuf8aELxjrxEKkYpfc=";
 -  };
 -
--  build-system = [ setuptools ];
+-  build-system = [ hatchling ];
 -
--  nativeCheckInputs = [
--    pytestCheckHook
--    testfixtures
+-  dependencies = [
+-    click
+-    jsonschema
+-    requests
 -  ];
 -
--  disabledTests = [
--    # X's in pytest are git tests which won't run in sandbox
--    "usage_string_fork"
--    "test_usage_string"
--    "test_defaults_in_usage_with_config"
--  ];
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
--  pythonImportsCheck = [ "bumpversion" ];
+-  pythonImportsCheck = [ "cvelib" ];
+-
+-  passthru.tests.version = testers.testVersion { package = cve; };
 -
 -  meta = {
--    description = "Version-bump your software with a single command";
--    longDescription = ''
--      A small command line tool to simplify releasing software by updating
--      all version strings in your source code by the correct increment.
--    '';
--    homepage = "https://github.com/c4urself/bump2version";
--    changelog = "https://github.com/c4urself/bump2version/blob/v${version}/CHANGELOG.md";
+-    description = "Library and a command line interface for the CVE Services API";
+-    homepage = "https://github.com/RedHatProductSecurity/cvelib";
+-    changelog = "https://github.com/RedHatProductSecurity/cvelib/blob/${src.tag}/CHANGELOG.md";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jefflabonte ];
+-    maintainers = with lib.maintainers; [ raboof ];
+-    mainProgram = "cve";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f434b918426e..fe967146ddb1 100644
+index fe967146ddb1..80b61ec1eda9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1095,8 +1095,6 @@ with pkgs;
-     withpcre2 = false;
-   };
+@@ -273,7 +273,6 @@ with pkgs;
  
--  bump2version = with python3Packages; toPythonApplication bump2version;
--
-   cgit = callPackage ../applications/version-management/cgit { };
+   # addDriverRunpath is the preferred package name, as this enables
+   # many more scenarios than just opengl now.
+-  cve = with python3Packages; toPythonApplication cvelib;
  
-   datalad = with python3Packages; toPythonApplication datalad;
+   # Zip file format only allows times after year 1980, which makes e.g. Python
+   # wheel building fail with:
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 09d9b7b9c65c..e2d38a572d19 100644
+index e2d38a572d19..862d18a1b9b0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2375,7 +2375,7 @@ self: super: with self; {
+@@ -3434,7 +3434,7 @@ self: super: with self; {
  
-   bump-my-version = callPackage ../development/python-modules/bump-my-version { };
+   cv2-enumerate-cameras = callPackage ../development/python-modules/cv2-enumerate-cameras { };
  
--  bump2version = callPackage ../development/python-modules/bump2version { };
-+  bump2version = callPackage ../by-name/bu/bump2version/unwrapped.nix { };
+-  cvelib = callPackage ../development/python-modules/cvelib { };
++  cvelib = callPackage ../by-name/cv/cve/unwrapped.nix { };
  
-   bumpfontversion = callPackage ../development/python-modules/bumpfontversion { };
+   cvss = callPackage ../development/python-modules/cvss { };
  
