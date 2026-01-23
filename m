@@ -1,59 +1,39 @@
 From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libheif: 1.20.2 -> 1.21.2
-Date: Fri, 23 Jan 2026 13:29:56 +0000
-Message-ID: <483070.patch.dcc92cb163d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pillow-heif: 1.1.1 -> 1.2.0
+Date: Fri, 23 Jan 2026 13:29:57 +0000
+Message-ID: <483070.patch.0162672a7cfe@nixpkgs.nixlore.dev>
 In-Reply-To: <483070@nixpkgs.nixlore.dev>
 References: <483070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483070/commits/dcc92cb163d416e2b469f9c6f7086d3a182172f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483070/commits/0162672a7cfe18f3480b1ef8b18646a408e9cc1a
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libheif/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pillow-heif/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index 9c3bb60b8015..7d4912e77598 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   dav1d,
-@@ -25,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index f18cf4eeb124..e71dd2b293d5 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -27,14 +27,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.20.2";
-+  version = "1.21.2";
+ buildPythonPackage rec {
+   pname = "pillow-heif";
+-  version = "1.1.1";
++  version = "1.2.0";
+   pyproject = true;
  
-   outputs = [
-     "bin"
-@@ -39,18 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-PVfdX3/Oe3DXpYU5WMnCSi2p9X4fPszq2X3uuyh8RVU=";
-+    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
+   src = fetchFromGitHub {
+     owner = "bigcat88";
+     repo = "pillow_heif";
+     tag = "v${version}";
+-    hash = "sha256-hYBQA9DcY87e17SezK853xF6tRk8DoStmFryb/tQdRk=";
++    hash = "sha256-szpS6sl/Wj8nBZ2cYUt3r+8TvZKaB0DngGjjyG3kYrg=";
    };
  
--  patches = [
--    # CVE-2025-68431 (https://github.com/strukturag/libheif/security/advisories/GHSA-j87x-4gmq-cqfq)
--    (fetchpatch {
--      name = "001-fix-wrong-copy-width-in-overlay-images.patch";
--      url = "https://github.com/strukturag/libheif/commit/b8c12a7b70f46c9516711a988483bed377b78d46.patch";
--      hash = "sha256-PzGfcbdWAPdfExbSrPQwpk4v++TcNCXOhtwhgLGM13c=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     cmake
+   postPatch = ''
