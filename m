@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Fri, 23 Jan 2026 10:54:22 +0000
-Message-ID: <483019.c3789659613@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: split man output
+Date: Fri, 23 Jan 2026 10:56:09 +0000
+Message-ID: <483003.r3696950198@nixpkgs.nixlore.dev>
+In-Reply-To: <483003@nixpkgs.nixlore.dev>
+References: <483003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3789659613
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483003#pullrequestreview-3696950198
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok, I'll try to conform to that. Thanks.
+Approved.
 
-Thanks :) I was just curious.
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
