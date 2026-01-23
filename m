@@ -1,27 +1,40 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inskape-extensions.applytransforms: disable failing test
-Date: Fri, 23 Jan 2026 16:51:39 +0000
-Message-ID: <483091.c3791226446@nixpkgs.nixlore.dev>
-In-Reply-To: <483091@nixpkgs.nixlore.dev>
-References: <483091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildOctavePackage: modify to accept (finalAttrs: pattern
+Date: Fri, 23 Jan 2026 16:51:48 +0000
+Message-ID: <483112.c3791227299@nixpkgs.nixlore.dev>
+In-Reply-To: <483112@nixpkgs.nixlore.dev>
+References: <483112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483091#issuecomment-3791226446
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483112#issuecomment-3791227299
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for this quick fix!
+## `nixpkgs-review` result
 
-I've also noticed there's also an updated version of inkscape-applytransforms (`0.pre+unstable=2024-12-19`)
-edit: see https://github.com/Klowner/inkscape-applytransforms/commits/master/
-This fix is still needed for it though.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I'll open a PR for the version update if this is merged without it, though happy for you to include it here.
-the other changes are
-`rev = "979f98dfe199d25ceecff68a86684b941e703e18";`
-`hash = "sha256-vRhNsHx5QkJPQgeToh4GRKD7EpMwLnN8QhrAP0WWTjU=";`
+Command: `nixpkgs-review pr 483112`
+Commit: [`006c0946d83ef40c2a4df36c3051d016ce8317cc`](https://github.com/NixOS/nixpkgs/commit/006c0946d83ef40c2a4df36c3051d016ce8317cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/006c0946d83ef40c2a4df36c3051d016ce8317cc..pull/483112/head))
+Merge: [`bb61723bf453e6cce18599496c7c413d2c1b986c`](https://github.com/NixOS/nixpkgs/commit/bb61723bf453e6cce18599496c7c413d2c1b986c)
 
-And looks like inkex will get this working again in future but that hasn't been released yet
-https://gitlab.com/inkscape/extensions/-/merge_requests/712
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21293820368
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
