@@ -1,15 +1,22 @@
-From: "RalleKa" <RalleKa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kardolus-chatgpt-cli: 1.10.2 -> 1.10.9
-Date: Fri, 23 Jan 2026 10:23:26 +0000
-Message-ID: <482935.c3789542210@nixpkgs.nixlore.dev>
-In-Reply-To: <482935@nixpkgs.nixlore.dev>
-References: <482935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wargus: 3.3.1 -> 3.3.2
+Date: Fri, 23 Jan 2026 10:25:20 +0000
+Message-ID: <482880.rc2720622076@nixpkgs.nixlore.dev>
+In-Reply-To: <482880.patch.960f1ab1e806@nixpkgs.nixlore.dev>
+References: <482880@nixpkgs.nixlore.dev> <482880.patch.960f1ab1e806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482935#issuecomment-3789542210
-X-GitHub-Login: RalleKa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482880#discussion_r2720622076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/wa/wargus/stratagus.nix b/pkgs/by-name/wa/wargus/stratagus.nix
+> @@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+>    ];
+>    cmakeFlags = [
+>      "-DCMAKE_CXX_FLAGS=-Wno-error=format-overflow"
+> +    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+
+We should use substituteInPlace or a patch here, too, to notice when we can remove this again.
