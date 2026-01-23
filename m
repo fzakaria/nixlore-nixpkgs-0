@@ -1,36 +1,74 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/chrony: use `pool` option for pool server
-Date: Fri, 23 Jan 2026 08:17:01 +0000
-Message-ID: <482959.patch.eb9f97786be4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/chrony: add NetworkManager dispatcher script
+Date: Fri, 23 Jan 2026 08:17:02 +0000
+Message-ID: <482959.patch.a40f80e47fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <482959@nixpkgs.nixlore.dev>
 References: <482959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482959/commits/eb9f97786be40a3c6aa5e85dca78105ec21c596e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482959/commits/a40f80e47fa78823f7b2827fb94296e7316f328d
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ntp/chrony.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../services/networking/ntp/chrony.nix        | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index c23b0d858be9..a04231852907 100644
+index a04231852907..06638993e3de 100644
 --- a/nixos/modules/services/networking/ntp/chrony.nix
 +++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -16,7 +16,12 @@ let
+@@ -50,6 +50,20 @@ let
+   ]
+   ++ lib.optional cfg.enableMemoryLocking "-m"
+   ++ cfg.extraFlags;
++
++  dispathcerScriptFile = pkgs.callPackage (
++    {
++      runCommand,
++      srcOnly,
++    }:
++    runCommand "10-chrony-onoffline" { } ''
++      cp ${srcOnly chronyPkg}/examples/chrony.nm-dispatcher.onoffline $out
++      substituteInPlace $out \
++        --replace-fail '/usr/bin/chronyc' '${chronyPkg}/bin/chronyc'
++      chmod +x $out
++      patchShebangs $out
++    ''
++  ) { };
+ in
+ {
+   options = {
+@@ -196,6 +210,16 @@ in
+         description = "Directory where chrony state is stored.";
+       };
  
-   configFile = pkgs.writeText "chrony.conf" ''
-     ${lib.concatMapStringsSep "\n" (
--      server: "server " + server + " " + cfg.serverOption + lib.optionalString (cfg.enableNTS) " nts"
-+      server:
-+      (if lib.strings.hasInfix "pool" server then "pool " else "server ")
-+      + server
-+      + " "
-+      + cfg.serverOption
-+      + lib.optionalString (cfg.enableNTS) " nts"
-     ) cfg.servers}
++      dispatcherScript = lib.mkOption {
++        type = lib.types.bool;
++        default = config.networking.networkmanager.enable;
++        defaultText = lib.literalExpression "config.networking.networkmanager.enable";
++        description = ''
++          Whether to install the chrony NetworkManager dispatcher script
++          to handle connectivity changes.
++        '';
++      };
++
+       extraConfig = lib.mkOption {
+         type = lib.types.lines;
+         default = "";
+@@ -231,6 +255,13 @@ in
+       home = stateDir;
+     };
  
-     ${lib.optionalString (
++    networking.networkmanager.dispatcherScripts = lib.mkIf cfg.dispatcherScript [
++      {
++        type = "basic";
++        source = dispathcerScriptFile;
++      }
++    ];
++
+     services.timesyncd.enable = lib.mkForce false;
+ 
+     # If chrony controls and tracks the RTC, writing it externally causes clock error.
