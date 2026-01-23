@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl: fix static builds
-Date: Fri, 23 Jan 2026 06:49:43 +0000
-Message-ID: <482376.r3695955829@nixpkgs.nixlore.dev>
-In-Reply-To: <482376@nixpkgs.nixlore.dev>
-References: <482376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncps: 0.6.3 -> 0.7.0
+Date: Fri, 23 Jan 2026 06:57:58 +0000
+Message-ID: <482236.closed.1769151478@nixpkgs.nixlore.dev>
+In-Reply-To: <482236@nixpkgs.nixlore.dev>
+References: <482236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376#pullrequestreview-3695955829
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482236
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built (both static and shared variants) and checked with diffoscope that there are no weird differences. It looks good to me.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Closed without merging.
