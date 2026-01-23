@@ -1,35 +1,58 @@
 From: "Yifei Huang" <huangyifei@agora.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add fayash
-Date: Fri, 23 Jan 2026 05:27:56 +0000
-Message-ID: <482929.patch.605779bf1654@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mcp-language-server: init at 0.1.1
+Date: Fri, 23 Jan 2026 05:27:57 +0000
+Message-ID: <482929.patch.404daf6a437d@nixpkgs.nixlore.dev>
 In-Reply-To: <482929@nixpkgs.nixlore.dev>
 References: <482929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482929/commits/605779bf16546a83273ce4c8b06b663554b2aded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482929/commits/404daf6a437da0927ee9f71faf0da6ec4edb7d36
 X-GitHub-Login: yaoshiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../mc/mcp-language-server/package.nix        | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/mc/mcp-language-server/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 413061ab2dfa..608fc4d15454 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8424,6 +8424,12 @@
-     name = "A Frederick Christensen";
-     keys = [ { fingerprint = "5A49 F4F9 3EDC 21E9 B7CC  4E94 9EEF 4142 5355 8AC4"; } ];
-   };
-+  fayash = {
-+    email = "akafayash@icloud.com";
-+    name = "Fay Ash";
-+    github = "yaoshiu";
-+    githubId = 56054933;
+diff --git a/pkgs/by-name/mc/mcp-language-server/package.nix b/pkgs/by-name/mc/mcp-language-server/package.nix
+new file mode 100644
+index 000000000000..66d3bfe98d0c
+--- /dev/null
++++ b/pkgs/by-name/mc/mcp-language-server/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule rec {
++  pname = "mcp-language-server";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "isaacphi";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-T0wuPSShJqVW+CcQHQuZnh3JOwqUxAKv1OCHwZMr7KM=";
 +  };
-   fazzi = {
-     email = "faaris.ansari@proton.me";
-     github = "fxzzi";
++
++  subPackages = [ "." ];
++
++  proxyVendor = true;
++
++  vendorHash = "sha256-niDJB3QhZjz9qIGSjUEcghRpEbPUgsSuK52ncZ21DS8=";
++
++  meta = with lib; {
++    description = "Model Context Protocol server to interact with language servers";
++    license = licenses.bsd3;
++    homepage = "https://github.com/isaacphi/mcp-language-server";
++    mainProgram = "mcp-language-server";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [
++      fayash
++    ];
++  };
++}
