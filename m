@@ -1,48 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] Revert "nixos/home-assistant: do not set server_host by default"
-Date: Fri, 23 Jan 2026 21:40:44 +0000
-Message-ID: <483194.patch.4b528948ec1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] python3Packages.volkswagencarnet: 5.4.1 -> 5.4.5
+Date: Fri, 23 Jan 2026 21:40:45 +0000
+Message-ID: <483194.patch.6ceb9b345d4f@nixpkgs.nixlore.dev>
 In-Reply-To: <483194@nixpkgs.nixlore.dev>
 References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/4b528948ec1a7e70ea29052e34e37b16f822c3de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/6ceb9b345d4faf1613abbb53e0e589357c1e3493
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 62ac81aaf9afc9080b52b3a1f177cfef6e98d8b6.
+Diff: https://github.com/robinostlund/volkswagencarnet/compare/v5.4.1...v5.4.5
 
-The server_host deprecation has been reverted, so we're going back to
-defaulting it to dualstack wildcard.
+Changelog: https://github.com/robinostlund/volkswagencarnet/releases/tag/v5.4.5
 ---
- .../services/home-automation/home-assistant.nix     | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/volkswagencarnet/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 315f536a8039..dc1900f52c1e 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -406,15 +406,14 @@ in
-             http = {
-               # https://www.home-assistant.io/integrations/http/
-               server_host = mkOption {
--                type = types.nullOr (types.either types.str (types.listOf types.str));
--                default = null;
--                example = [
--                  "::1"
--                  "127.0.0.1"
-+                type = types.either types.str (types.listOf types.str);
-+                default = [
-+                  "0.0.0.0"
-+                  "::"
-                 ];
-+                example = "::1";
-                 description = ''
--                  Only listen to incoming requests on specific IP/host.
--                  The option is unset by default, meaning that Home Assistant listens on all available addresses.
-+                  Only listen to incoming requests on specific IP/host. The default listed assumes support for IPv4 and IPv6.
-                 '';
-               };
+diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
+index 1f50f904b9ef..4e509ec84296 100644
+--- a/pkgs/development/python-modules/volkswagencarnet/default.nix
++++ b/pkgs/development/python-modules/volkswagencarnet/default.nix
+@@ -14,7 +14,7 @@
  
+ buildPythonPackage rec {
+   pname = "volkswagencarnet";
+-  version = "5.4.1";
++  version = "5.4.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
