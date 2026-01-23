@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vLLM affected by RCE via auto_map dynamic module loading during model initialization
-Date: Fri, 23 Jan 2026 09:27:14 +0000
-Message-ID: <482974@nixpkgs.nixlore.dev>
+Subject: WordPress Merge + Minify + Refresh plugin <= 2.14 - Cross Site Request Forgery (CSRF) vulnerability
+Date: Fri, 23 Jan 2026 09:27:27 +0000
+Message-ID: <482975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482975
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-22807](https://nvd.nist.gov/vuln/detail/CVE-2026-22807)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0078)
-- affected package maintainers: cc @CertainLach, @happysalada, @daniel-fahey
+- [CVE-2026-24384](https://nvd.nist.gov/vuln/detail/CVE-2026-24384)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0079)
 
 ## Description
 
-vLLM is an inference and serving engine for large language models (LLMs). Starting in version 0.10.1 and prior to version 0.14.0, vLLM loads Hugging Face `auto_map` dynamic modules during model resolution without gating on `trust_remote_code`, allowing attacker-controlled Python code in a model repo/path to execute at server startup. An attacker who can influence the model repo/path (local directory or remote Hugging Face repo) can achieve arbitrary code execution on the vLLM host during model load. This happens before any request handling and does not require API access. Version 0.14.0 fixes the issue.
+Cross-Site Request Forgery (CSRF) vulnerability in launchinteractive Merge + Minify + Refresh merge-minify-refresh allows Cross Site Request Forgery.This issue affects Merge + Minify + Refresh: from n/a through <= 2.14.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N
 - CVSS version: 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 
 Affected packages
-- `vllm` (0.8.3@nixos-25.05, 0.11.2@nixos-unstable)
+- `wordpressPackages.plugins.merge-minify-refresh` (2.12@nixos-25.05, 2.12@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/vllm-project/vllm/security/advisories/GHSA-2pc9-4j83-qjmr
-Upstream fix: https://github.com/vllm-project/vllm/commit/78d13ea9de4b1ce5e4d8a5af9738fea71fb024e5
+Needs to be upgraded to 2.15: https://wordpress.org/plugins/merge-minify-refresh/#developers
+
+Upstream fix: https://github.com/Launch-Interactive/Merge-Minify-Refresh/commit/653e114c01940c43c50418ae1489ad2ce23cbe04
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/482974
+GitHub: https://github.com/NixOS/nixpkgs/issues/482975
