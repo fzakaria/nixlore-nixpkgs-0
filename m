@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geesefs: 0.43.2 -> 0.43.3
-Date: Fri, 23 Jan 2026 20:57:10 +0000
-Message-ID: <483087.merged.1769201830@nixpkgs.nixlore.dev>
-In-Reply-To: <483087@nixpkgs.nixlore.dev>
-References: <483087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergo: 6.0.1 -> 6.0.2
+Date: Fri, 23 Jan 2026 20:57:45 +0000
+Message-ID: <483093.merged.1769201865@nixpkgs.nixlore.dev>
+In-Reply-To: <483093@nixpkgs.nixlore.dev>
+References: <483093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483093
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a18b0619dd415398874785e7268fdc4a8e746a38.
+Merged into master as c5610aae4789bb7dd0c2c663410c2a1ad2af1aff.
