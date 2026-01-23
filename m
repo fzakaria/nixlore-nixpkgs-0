@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "giggio" <giggio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.14.13 -> 0.14.14
-Date: Thu, 22 Jan 2026 23:58:53 +0000
-Message-ID: <482829.r3695155946@nixpkgs.nixlore.dev>
-In-Reply-To: <482829@nixpkgs.nixlore.dev>
-References: <482829@nixpkgs.nixlore.dev>
+Subject: Create fetcher `fetchFromCodeberg`
+Date: Fri, 23 Jan 2026 00:02:10 +0000
+Message-ID: <482855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482829#pullrequestreview-3695155946
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482855
+X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[Codeberg](https://codeberg.org) is a community forge that has been gaining traction, based on [Forgejo](https://forgejo.org/).
+It should be simple enough, I could send a PR, but I'm checking if it is ok to do so.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482855
