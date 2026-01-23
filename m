@@ -1,180 +1,208 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] python3Packages.sdkmanager: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:58 +0000
-Message-ID: <482889.patch.b69de2fc620c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] python3Packages.shaperglot: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:59 +0000
+Message-ID: <482889.patch.583721d63570@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/b69de2fc620cba0eb5c334e65ee0ed8890dd9dc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/583721d63570d356b786d515adccdddb8451065b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/sdkmanager/package.nix        |  5 ++
- pkgs/by-name/sd/sdkmanager/unwrapped.nix      | 53 +++++++++++++++++++
- .../python-modules/sdkmanager/default.nix     | 53 -------------------
+ pkgs/by-name/sh/shaperglot/package.nix        |  5 ++
+ pkgs/by-name/sh/shaperglot/unwrapped.nix      | 67 +++++++++++++++++++
+ .../python-modules/shaperglot/default.nix     | 67 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 59 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/sd/sdkmanager/package.nix
- create mode 100644 pkgs/by-name/sd/sdkmanager/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/sdkmanager/default.nix
+ 5 files changed, 73 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/sh/shaperglot/package.nix
+ create mode 100644 pkgs/by-name/sh/shaperglot/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/shaperglot/default.nix
 
-diff --git a/pkgs/by-name/sd/sdkmanager/package.nix b/pkgs/by-name/sd/sdkmanager/package.nix
+diff --git a/pkgs/by-name/sh/shaperglot/package.nix b/pkgs/by-name/sh/shaperglot/package.nix
 new file mode 100644
-index 000000000000..82d3a69f19d0
+index 000000000000..6b1d792f64d7
 --- /dev/null
-+++ b/pkgs/by-name/sd/sdkmanager/package.nix
++++ b/pkgs/by-name/sh/shaperglot/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.sdkmanager
-diff --git a/pkgs/by-name/sd/sdkmanager/unwrapped.nix b/pkgs/by-name/sd/sdkmanager/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.shaperglot
+diff --git a/pkgs/by-name/sh/shaperglot/unwrapped.nix b/pkgs/by-name/sh/shaperglot/unwrapped.nix
 new file mode 100644
-index 000000000000..7b37dcaec005
+index 000000000000..16492234750e
 --- /dev/null
-+++ b/pkgs/by-name/sd/sdkmanager/unwrapped.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/sh/shaperglot/unwrapped.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitLab,
-+  pythonAtLeast,
-+  argcomplete,
-+  requests,
++  fetchFromGitHub,
++  gflanguages,
++  num2words,
++  protobuf,
++  pytestCheckHook,
++  pyyaml,
++  setuptools-scm,
 +  setuptools,
-+  looseversion,
-+  gnupg,
++  strictyaml,
++  termcolor,
++  ufo2ft,
++  vharfbuzz,
++  youseedee,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sdkmanager";
-+  version = "0.6.11";
++  pname = "shaperglot";
++  version = "0.6.4";
 +  pyproject = true;
 +
-+  src = fetchFromGitLab {
-+    owner = "fdroid";
-+    repo = "sdkmanager";
-+    tag = version;
-+    hash = "sha256-UBBko5copc5y9kdUr8jqJgijxRLfpRuJmT1QSow/eVg=";
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "shaperglot";
++    tag = "v${version}";
++    hash = "sha256-O6z7TJpC54QkqX5/G1HKSvaDYty7B9BnCQ4FpsLsEMs=";
 +  };
 +
-+  pythonRelaxDeps = [ "urllib3" ];
++  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    argcomplete
-+    requests
-+  ]
-+  ++ requests.optional-dependencies.socks
-+  ++ lib.optionals (pythonAtLeast "3.12") [ looseversion ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/sdkmanager \
-+      --suffix PATH : ${lib.makeBinPath [ gnupg ]}
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=75.0.0" "setuptools"
 +  '';
 +
-+  # has no tests
-+  doCheck = false;
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
-+  pythonImportsCheck = [ "sdkmanager" ];
++  dependencies = [
++    gflanguages
++    num2words
++    protobuf
++    pyyaml
++    strictyaml
++    termcolor
++    ufo2ft
++    vharfbuzz
++    youseedee
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "shaperglot" ];
 +
 +  meta = {
-+    homepage = "https://gitlab.com/fdroid/sdkmanager";
-+    description = "Drop-in replacement for sdkmanager from the Android SDK written in Python";
-+    mainProgram = "sdkmanager";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ linsui ];
++    description = "Tool to test OpenType fonts for language support";
++    homepage = "https://github.com/googlefonts/shaperglot";
++    changelog = "https://github.com/googlefonts/shaperglot/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ danc86 ];
++    mainProgram = "shaperglot";
 +  };
 +}
-diff --git a/pkgs/development/python-modules/sdkmanager/default.nix b/pkgs/development/python-modules/sdkmanager/default.nix
+diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
 deleted file mode 100644
-index 7b37dcaec005..000000000000
---- a/pkgs/development/python-modules/sdkmanager/default.nix
+index 16492234750e..000000000000
+--- a/pkgs/development/python-modules/shaperglot/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,67 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitLab,
--  pythonAtLeast,
--  argcomplete,
--  requests,
+-  fetchFromGitHub,
+-  gflanguages,
+-  num2words,
+-  protobuf,
+-  pytestCheckHook,
+-  pyyaml,
+-  setuptools-scm,
 -  setuptools,
--  looseversion,
--  gnupg,
+-  strictyaml,
+-  termcolor,
+-  ufo2ft,
+-  vharfbuzz,
+-  youseedee,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "sdkmanager";
--  version = "0.6.11";
+-  pname = "shaperglot";
+-  version = "0.6.4";
 -  pyproject = true;
 -
--  src = fetchFromGitLab {
--    owner = "fdroid";
--    repo = "sdkmanager";
--    tag = version;
--    hash = "sha256-UBBko5copc5y9kdUr8jqJgijxRLfpRuJmT1QSow/eVg=";
+-  src = fetchFromGitHub {
+-    owner = "googlefonts";
+-    repo = "shaperglot";
+-    tag = "v${version}";
+-    hash = "sha256-O6z7TJpC54QkqX5/G1HKSvaDYty7B9BnCQ4FpsLsEMs=";
 -  };
 -
--  pythonRelaxDeps = [ "urllib3" ];
+-  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
 -
--  build-system = [ setuptools ];
--
--  dependencies = [
--    argcomplete
--    requests
--  ]
--  ++ requests.optional-dependencies.socks
--  ++ lib.optionals (pythonAtLeast "3.12") [ looseversion ];
--
--  postInstall = ''
--    wrapProgram $out/bin/sdkmanager \
--      --suffix PATH : ${lib.makeBinPath [ gnupg ]}
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=75.0.0" "setuptools"
 -  '';
 -
--  # has no tests
--  doCheck = false;
+-  build-system = [
+-    setuptools
+-    setuptools-scm
+-  ];
 -
--  pythonImportsCheck = [ "sdkmanager" ];
+-  dependencies = [
+-    gflanguages
+-    num2words
+-    protobuf
+-    pyyaml
+-    strictyaml
+-    termcolor
+-    ufo2ft
+-    vharfbuzz
+-    youseedee
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "shaperglot" ];
 -
 -  meta = {
--    homepage = "https://gitlab.com/fdroid/sdkmanager";
--    description = "Drop-in replacement for sdkmanager from the Android SDK written in Python";
--    mainProgram = "sdkmanager";
--    license = lib.licenses.agpl3Plus;
--    maintainers = with lib.maintainers; [ linsui ];
+-    description = "Tool to test OpenType fonts for language support";
+-    homepage = "https://github.com/googlefonts/shaperglot";
+-    changelog = "https://github.com/googlefonts/shaperglot/releases/tag/v${version}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ danc86 ];
+-    mainProgram = "shaperglot";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 317d3bfe62e6..4ee85c9da527 100644
+index 4ee85c9da527..47331447e703 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -1017,8 +1017,6 @@ with pkgs;
  
    inherit (callPackage ../development/libraries/sdbus-cpp { }) sdbus-cpp sdbus-cpp_2;
  
--  sdkmanager = with python3Packages; toPythonApplication sdkmanager;
+-  shaperglot = with python3Packages; toPythonApplication shaperglot;
 -
-   shaperglot = with python3Packages; toPythonApplication shaperglot;
- 
    ufolint = with python3Packages; toPythonApplication ufolint;
+ 
+   ventoy-full = ventoy.override {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 422c66077c64..0cdc0c2c4f8d 100644
+index 0cdc0c2c4f8d..2d030d5b2702 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17330,7 +17330,7 @@ self: super: with self; {
+@@ -17514,7 +17514,7 @@ self: super: with self; {
  
-   sdjson = callPackage ../development/python-modules/sdjson { };
+   shapely = callPackage ../development/python-modules/shapely { };
  
--  sdkmanager = callPackage ../development/python-modules/sdkmanager { };
-+  sdkmanager = callPackage ../by-name/sd/sdkmanager/unwrapped.nix { };
+-  shaperglot = callPackage ../development/python-modules/shaperglot { };
++  shaperglot = callPackage ../by-name/sh/shaperglot/unwrapped.nix { };
  
-   sdnotify = callPackage ../development/python-modules/sdnotify { };
+   shared = callPackage ../development/python-modules/shared { };
  
