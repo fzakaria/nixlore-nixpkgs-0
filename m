@@ -1,31 +1,31 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/image: fix typo in repart.nix
-Date: Fri, 23 Jan 2026 15:17:53 +0000
-Message-ID: <483100.patch.f4fcabee1a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <483100@nixpkgs.nixlore.dev>
-References: <483100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop maaslalani
+Date: Fri, 23 Jan 2026 15:24:12 +0000
+Message-ID: <483101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483100/commits/f4fcabee1a5a27cf303cd211ed10a8dcd6bd0efd
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483101
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/image/repart.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Reasons
 
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 047142dc468a..7f53c62fecbe 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -228,7 +228,7 @@ in
-             contents = {
-               "/EFI/BOOT/BOOTX64.EFI".source =
-                 "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
--            }
-+            };
-             repartConfig = {
-               Type = "esp";
-               Format = "vfat";
+- Last commented in [July 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Amaaslalani)
+- Hasn't created any PRs / Issues since [October 2022](https://github.com/NixOS/nixpkgs/issues?q=author%3Amaaslalani)
+- About 48 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Amaaslalani%20-commenter%3Amaaslalani%20-author%3Amaaslalani%20-reviewed-by%3Amaaslalani) PRs / Issues
+
+See [lossing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. If you are still active in `nipxkgs`, just respond to this PR and I will close it :) 
+
+## Packages 
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] revive
+- [ ] slides
+- [ ] vhs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483101
+base-commit: bd431f06961cdcc83abe2f03d0ea1dd0a2f7c81c
