@@ -1,50 +1,47 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Hugo Herter" <git@hugoherter.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: drop empty let/in stubs
-Date: Fri, 23 Jan 2026 18:33:24 +0000
-Message-ID: <483136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: drop empty let/in stubs
+Date: Fri, 23 Jan 2026 18:33:25 +0000
+Message-ID: <483136.patch.8bbbba08ab51@nixpkgs.nixlore.dev>
+In-Reply-To: <483136@nixpkgs.nixlore.dev>
+References: <483136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483136/commits/8bbbba08ab51a2b630d1d10695479513003ff3b7
 X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found these two empty `let...in` scopes in `nixpkgs` while validating a new version of [nix-manipulator](https://github.com/hoh/nix-manipulator) (which uses nixpkgs as a source of Nix code for unit tests and validation).
-
-This removes the empty let/in blocks from the terminal-emulators and plikd tests to comply with RFC-0166 and avoid rebuild diffs.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Remove the empty let/in blocks from the terminal-emulators
+and plikd tests to comply with RFC-0166 and avoid rebuild diffs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483136
-base-commit: 09911a052d43f5fd7d0109b9ae0354b8c611af28
+ nixos/tests/plikd.nix              | 2 --
+ nixos/tests/terminal-emulators.nix | 2 --
+ 2 files changed, 4 deletions(-)
+
+diff --git a/nixos/tests/plikd.nix b/nixos/tests/plikd.nix
+index b21ab73f1d16..6ed7fd5130e8 100644
+--- a/nixos/tests/plikd.nix
++++ b/nixos/tests/plikd.nix
+@@ -7,8 +7,6 @@
+ 
+   nodes.machine =
+     { pkgs, ... }:
+-    let
+-    in
+     {
+       services.plikd.enable = true;
+       environment.systemPackages = [ pkgs.plik ];
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index b5b8b084a94b..2af1cbe518ba 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -183,8 +183,6 @@ mapAttrs (
+ 
+     testScript =
+       { nodes, ... }:
+-      let
+-      in
+       ''
+         with subtest("wait for x"):
+             start_all()
