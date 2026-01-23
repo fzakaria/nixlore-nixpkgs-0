@@ -1,29 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: init at unstable-2025-01-21
-Date: Fri, 23 Jan 2026 19:14:11 +0000
-Message-ID: <483141.rc2722500519@nixpkgs.nixlore.dev>
-In-Reply-To: <483141.patch.20c34f99dfbd@nixpkgs.nixlore.dev>
-References: <483141@nixpkgs.nixlore.dev> <483141.patch.20c34f99dfbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dcv: init at v0.3.1
+Date: Fri, 23 Jan 2026 19:14:22 +0000
+Message-ID: <483145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141#discussion_r2722500519
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483145
+X-GitHub-Login: FelixLusseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
-> @@ -0,0 +1,183 @@
-> [...]
-> +    rev = "e8247c3ea1d4d7f31cf27def4c7ac6f2ce64ecd4";
-> +    hash = "sha256-ZhgMIVs3Z4dTrkRWDqaPC/i7yJz2dsYXrZbjzqvPX3E=";
-> +  };
-> +
-> +  bazel = bazel_7; # from .bazelversion
-> +
-> +  nativeBuildInputs = [
-> +    git
+Adding the `dcv` package that is a TUI (Terminal User Interface) tool for monitoring Docker containers and Docker Compose applications and FelixLusseau as a maintainer.
+Homepage : https://github.com/tokuhirom/dcv
 
-```suggestion
-    gitMinimal
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483145
+base-commit: 09b64ec95f46a77877ca0732cbcf68fffdc67c35
