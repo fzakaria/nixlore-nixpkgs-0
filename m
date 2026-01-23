@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] home-assistant-custom-components.versatile_thermostat: 8.6.0 -> 8.6.1
-Date: Fri, 23 Jan 2026 21:40:53 +0000
-Message-ID: <483194.patch.73ac004bb18c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] home-assistant-custom-components.xiaomi_miot: 1.1.1 -> 1.1.2
+Date: Fri, 23 Jan 2026 21:40:54 +0000
+Message-ID: <483194.patch.dfce61479acb@nixpkgs.nixlore.dev>
 In-Reply-To: <483194@nixpkgs.nixlore.dev>
 References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/73ac004bb18c68284c468d32355fd88f105dbd3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/dfce61479acbd45fdef0554d6465f61933bc6eec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmcollin78/versatile_thermostat/compare/8.6.0...8.6.1
+Diff: https://github.com/al-one/hass-xiaomi-miot/compare/v1.1.1...v1.1.2
 
-Changelog: https://github.com/jmcollin78/versatile_thermostat/releases/tag/8.6.1
+Changelog: https://github.com/al-one/hass-xiaomi-miot/releases/tag/v1.1.2
 ---
- .../custom-components/versatile_thermostat/package.nix        | 4 ++--
+ .../home-assistant/custom-components/xiaomi_miot/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-index e62f8cf5d07e..80cb2a78c9de 100644
---- a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+index 1bf1381bc89e..f22ee11a4fac 100644
+--- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+@@ -11,13 +11,13 @@
  buildHomeAssistantComponent rec {
-   owner = "jmcollin78";
-   domain = "versatile_thermostat";
--  version = "8.6.0";
-+  version = "8.6.1";
+   owner = "al-one";
+   domain = "xiaomi_miot";
+-  version = "1.1.1";
++  version = "1.1.2";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = version;
--    hash = "sha256-rzNznV2YfBUxgYdc+qZeDIBVeMfwPwvDyYVON980SCg=";
-+    hash = "sha256-yQMTuNinRVHIsaS8Q7aqGozN1sTbkLGvXFhEw47jUkA=";
+     owner = "al-one";
+     repo = "hass-xiaomi-miot";
+     rev = "v${version}";
+-    hash = "sha256-0B+rG2h2OMb363t0529/XjqZ9ORaT7XXk4qVyEAfNx8=";
++    hash = "sha256-S1rkrNf1rV9TDjcAfFxFj/IlHMngjp4qysx+8pN0TdI=";
    };
  
    dependencies = [
