@@ -1,58 +1,15 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
-Date: Fri, 23 Jan 2026 16:15:25 +0000
-Message-ID: <482827.c3791031585@nixpkgs.nixlore.dev>
-In-Reply-To: <482827@nixpkgs.nixlore.dev>
-References: <482827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.9 -> 0.9.10
+Date: Fri, 23 Jan 2026 16:33:15 +0000
+Message-ID: <482786.merged.1769185995@nixpkgs.nixlore.dev>
+In-Reply-To: <482786@nixpkgs.nixlore.dev>
+References: <482786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3791031585
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482786
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482827`
-Commit: [`62e781572451ae007706025f5ab597eeb9deab48`](https://github.com/NixOS/nixpkgs/commit/62e781572451ae007706025f5ab597eeb9deab48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62e781572451ae007706025f5ab597eeb9deab48..pull/482827/head))
-Merge: [`2dfceb576033635322f7f6af8eba35c3b5be2762`](https://github.com/NixOS/nixpkgs/commit/2dfceb576033635322f7f6af8eba35c3b5be2762)
-
-Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/21292116639
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.elijah-potter.harper
-
-  :white_check_mark: 1 package built:
-
-- harper
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
+Merged into master as e101a68dfecad52fe33931d38db7e4c204b5bee8.
