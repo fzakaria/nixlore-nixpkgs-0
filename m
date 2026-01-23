@@ -1,48 +1,45 @@
-From: "CherryKitten" <CherryKitten@users.noreply.github.com>
+From: "CherryKitten" <sammy@cherrykitten.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotosocial: 0.20.2 -> 0.20.3
-Date: Fri, 23 Jan 2026 12:19:47 +0000
-Message-ID: <483052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotosocial: 0.20.2 -> 0.20.3
+Date: Fri, 23 Jan 2026 12:19:48 +0000
+Message-ID: <483052.patch.049f3a5c0188@nixpkgs.nixlore.dev>
+In-Reply-To: <483052@nixpkgs.nixlore.dev>
+References: <483052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483052/commits/049f3a5c01880674da8ac6222ca634ce7c025164
 X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Update gotosocial to 0.20.3
-https://codeberg.org/superseriousbusiness/gotosocial/releases/tag/v0.20.3
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483052
-base-commit: 497e257538eee2ab68627c21bd01b25e9e5ddc98
+ pkgs/by-name/go/gotosocial/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
+index a89d164c6130..601f7ec23270 100644
+--- a/pkgs/by-name/go/gotosocial/package.nix
++++ b/pkgs/by-name/go/gotosocial/package.nix
+@@ -10,11 +10,11 @@ let
+   owner = "superseriousbusiness";
+   repo = "gotosocial";
+ 
+-  version = "0.20.2";
++  version = "0.20.3";
+ 
+   web-assets = fetchurl {
+     url = "https://${domain}/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
+-    hash = "sha256-85tFn3LsuMbLoiH6FFtBK60GhclfTsSiI7K/iNLadjY=";
++    hash = "sha256-Xh4SgzBG2Cm4SaMb9lebW/gBv94HuVXNSjd8L+bowUg=";
+   };
+ in
+ buildGo124Module rec {
+@@ -24,7 +24,7 @@ buildGo124Module rec {
+   src = fetchFromGitea {
+     inherit domain owner repo;
+     tag = "v${version}";
+-    hash = "sha256-H5+1BZ1jIISU6EPszIuOhqowoMe9WF36BGwV7TpAqj8=";
++    hash = "sha256-tWICsPN9r3mJqcs0EHE1+QFhQCzI1pD1eXZXSi2Peo4=";
+   };
+ 
+   vendorHash = null;
