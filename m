@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tor: fixes
-Date: Thu, 22 Jan 2026 23:58:27 +0000
-Message-ID: <482005.c3787440864@nixpkgs.nixlore.dev>
-In-Reply-To: <482005@nixpkgs.nixlore.dev>
-References: <482005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
+Date: Fri, 23 Jan 2026 02:16:29 +0000
+Message-ID: <481847.c3787809292@nixpkgs.nixlore.dev>
+In-Reply-To: <481847@nixpkgs.nixlore.dev>
+References: <481847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482005#issuecomment-3787440864
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3787809292
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m Let me know if you would like me to merge this.
+Did this version get pulled? I'm unable to find this release on their github tags or changelog
