@@ -1,41 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optifine: 1.21.4_HD_U_J3 -> 1.21.11_HD_U_J9
-Date: Fri, 23 Jan 2026 11:55:37 +0000
-Message-ID: <483045.patch.9f665b02d171@nixpkgs.nixlore.dev>
-In-Reply-To: <483045@nixpkgs.nixlore.dev>
-References: <483045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.idea-oss: 2025.3.1.1 -> 2025.3.2
+Date: Fri, 23 Jan 2026 11:56:08 +0000
+Message-ID: <483035.c3789908277@nixpkgs.nixlore.dev>
+In-Reply-To: <483035@nixpkgs.nixlore.dev>
+References: <483035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483045/commits/9f665b02d17153097d9ae0aa31418826c4a829dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483035#issuecomment-3789908277
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/minecraft/optifine/versions.json | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/games/minecraft/optifine/versions.json b/pkgs/tools/games/minecraft/optifine/versions.json
-index 52d4cabe2944..fcd20fa33af1 100644
---- a/pkgs/tools/games/minecraft/optifine/versions.json
-+++ b/pkgs/tools/games/minecraft/optifine/versions.json
-@@ -1,4 +1,8 @@
- {
-+    "optifine_1_21_11": {
-+        "version": "1.21.11_HD_U_J9",
-+        "sha256": "00rrimkbw67l3lflyk35hqx7plalf46mfcjcdplj029pnd40r9k3"
-+    },
-     "optifine_1_21_4": {
-         "version": "1.21.4_HD_U_J3",
-         "sha256": "1lz1gc2f4l5fzy4zgi1i279v7gccqwjswsbviyp8jgybir81r2nv"
-@@ -164,7 +168,7 @@
-         "sha256": "18lzyh639mi7r2hzwnmxv0a6v1ay7dk9bzasvwff82dxq0y9zi7m"
-     },
-     "optifine-latest": {
--        "version": "1.21.4_HD_U_J3",
--        "sha256": "1lz1gc2f4l5fzy4zgi1i279v7gccqwjswsbviyp8jgybir81r2nv"
-+        "version": "1.21.11_HD_U_J9",
-+        "sha256": "00rrimkbw67l3lflyk35hqx7plalf46mfcjcdplj029pnd40r9k3"
-     }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483035`
+Commit: [`27ff8d821941c67cba10031a3715b6e901cc195f`](https://github.com/NixOS/nixpkgs/commit/27ff8d821941c67cba10031a3715b6e901cc195f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27ff8d821941c67cba10031a3715b6e901cc195f..pull/483035/head))
+Merge: [`2840607eae67cf0616e1e1cf45ed8a063d77ca42`](https://github.com/NixOS/nixpkgs/commit/2840607eae67cf0616e1e1cf45ed8a063d77ca42)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21284175770
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.idea-oss
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea
+- jetbrains.idea-oss
+- jetbrains.mps
+- jetbrains.phpstorm
+- jetbrains.pycharm
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
