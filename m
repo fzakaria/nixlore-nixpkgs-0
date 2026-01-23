@@ -1,48 +1,38 @@
-From: "Nadim147c" <Nadim147c@users.noreply.github.com>
+From: "Ephemeral" <theephemeral.txt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar-lyric: 0.14.3 -> 0.15.0
-Date: Fri, 23 Jan 2026 10:00:41 +0000
-Message-ID: <482997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar-lyric: 0.14.3 -> 0.15.0
+Date: Fri, 23 Jan 2026 10:00:42 +0000
+Message-ID: <482997.patch.50d44e619ece@nixpkgs.nixlore.dev>
+In-Reply-To: <482997@nixpkgs.nixlore.dev>
+References: <482997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482997/commits/50d44e619ece9d63cc27700249694a4fb8439ebf
 X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Nadim147c/waybar-lyric/releases/tag/v0.15.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482997
-base-commit: b28963a6b5b595953c63d967c86edada5edc9b52
+ pkgs/by-name/wa/waybar-lyric/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
+index bc7d6bf6476d..777715da4497 100644
+--- a/pkgs/by-name/wa/waybar-lyric/package.nix
++++ b/pkgs/by-name/wa/waybar-lyric/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "waybar-lyric";
+-  version = "0.14.3";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Nadim147c";
+     repo = "waybar-lyric";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bpc0AF/PcdmkVr791uT2PxgV59wTAAtFMFtKHKwtkQI=";
++    hash = "sha256-2zK0dQtqjbZJYqTOnDtTxnoXeW+zOhWK7RcinhZ5ob4=";
+   };
+ 
+   vendorHash = "sha256-TeAZDSiww9/v3uQl8THJZdN/Ffp+FsZ3TsRStE3ndKA=";
