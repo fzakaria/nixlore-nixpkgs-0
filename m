@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "username-generic" <username-generic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxhw-edid-fetcher: 0-unstable-2025-01-06 -> 0-unstable-2026-01-08
-Date: Fri, 23 Jan 2026 08:52:04 +0000
-Message-ID: <478613.merged.1769158324@nixpkgs.nixlore.dev>
-In-Reply-To: <478613@nixpkgs.nixlore.dev>
-References: <478613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter338: 3.38.5 -> 3.38.7
+Date: Fri, 23 Jan 2026 17:48:05 +0000
+Message-ID: <478693.c3791486293@nixpkgs.nixlore.dev>
+In-Reply-To: <478693@nixpkgs.nixlore.dev>
+References: <478693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478613
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478693#issuecomment-3791486293
+X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa0cf9b4726a3ca721a00905601bd6a9b8f24e0.
+Hey, is there anything preventing this from getting pushed to `nixos-unstable`?
