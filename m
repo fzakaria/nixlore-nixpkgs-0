@@ -1,49 +1,59 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libheif: 1.20.2 -> 1.21.2, python3Packages.pillow-heif: 1.1.1 -> 1.2.0
-Date: Fri, 23 Jan 2026 13:29:55 +0000
-Message-ID: <483070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libheif: 1.20.2 -> 1.21.2
+Date: Fri, 23 Jan 2026 13:29:56 +0000
+Message-ID: <483070.patch.dcc92cb163d4@nixpkgs.nixlore.dev>
+In-Reply-To: <483070@nixpkgs.nixlore.dev>
+References: <483070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483070/commits/dcc92cb163d416e2b469f9c6f7086d3a182172f1
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes: https://github.com/NixOS/nixpkgs/pull/475138
-related to: https://github.com/bigcat88/pillow_heif/issues/396
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483070
-base-commit: 83408f2ad2a0c441540793deec5fc5cb41897e3f
+ pkgs/by-name/li/libheif/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 9c3bb60b8015..7d4912e77598 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   dav1d,
+@@ -25,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.20.2";
++  version = "1.21.2";
+ 
+   outputs = [
+     "bin"
+@@ -39,18 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-PVfdX3/Oe3DXpYU5WMnCSi2p9X4fPszq2X3uuyh8RVU=";
++    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
+   };
+ 
+-  patches = [
+-    # CVE-2025-68431 (https://github.com/strukturag/libheif/security/advisories/GHSA-j87x-4gmq-cqfq)
+-    (fetchpatch {
+-      name = "001-fix-wrong-copy-width-in-overlay-images.patch";
+-      url = "https://github.com/strukturag/libheif/commit/b8c12a7b70f46c9516711a988483bed377b78d46.patch";
+-      hash = "sha256-PzGfcbdWAPdfExbSrPQwpk4v++TcNCXOhtwhgLGM13c=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     cmake
