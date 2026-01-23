@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: change source url for patches
-Date: Fri, 23 Jan 2026 20:09:28 +0000
-Message-ID: <483036.c3792174540@nixpkgs.nixlore.dev>
-In-Reply-To: <483036@nixpkgs.nixlore.dev>
-References: <483036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
+Date: Fri, 23 Jan 2026 20:12:51 +0000
+Message-ID: <482633.r3699422817@nixpkgs.nixlore.dev>
+In-Reply-To: <482633@nixpkgs.nixlore.dev>
+References: <482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483036#issuecomment-3792174540
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#pullrequestreview-3699422817
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure the hashes didn't change? Otherwise looks good to me.
+Approved.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
