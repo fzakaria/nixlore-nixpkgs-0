@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: reintroduce mobile assets
-Date: Fri, 23 Jan 2026 15:18:23 +0000
-Message-ID: <483023.r3698066963@nixpkgs.nixlore.dev>
-In-Reply-To: <483023@nixpkgs.nixlore.dev>
-References: <483023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprtoolkit: 0.5.2 -> 0.5.3
+Date: Fri, 23 Jan 2026 15:20:28 +0000
+Message-ID: <482894.merged.1769181628@nixpkgs.nixlore.dev>
+In-Reply-To: <482894@nixpkgs.nixlore.dev>
+References: <482894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483023#pullrequestreview-3698066963
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482894
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, didn't try out though
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as bd431f06961cdcc83abe2f03d0ea1dd0a2f7c81c.
