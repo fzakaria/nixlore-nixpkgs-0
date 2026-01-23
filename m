@@ -1,37 +1,54 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-geiger: fix build
-Date: Fri, 23 Jan 2026 12:59:22 +0000
-Message-ID: <483062.patch.f0d153ba359f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-geiger: use finalAttrs
+Date: Fri, 23 Jan 2026 12:59:23 +0000
+Message-ID: <483062.patch.e596131e5dda@nixpkgs.nixlore.dev>
 In-Reply-To: <483062@nixpkgs.nixlore.dev>
 References: <483062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483062/commits/f0d153ba359f28658028c43fa06ca5184fe3f7c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483062/commits/e596131e5dda131add84a9a21646768efef0ba55
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unused import warnings are errors.
 ---
- pkgs/by-name/ca/cargo-geiger/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ca/cargo-geiger/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-geiger/package.nix b/pkgs/by-name/ca/cargo-geiger/package.nix
-index 6fbcd284d5fb..9d942c350d4a 100644
+index 9d942c350d4a..adb07a71445a 100644
 --- a/pkgs/by-name/ca/cargo-geiger/package.nix
 +++ b/pkgs/by-name/ca/cargo-geiger/package.nix
-@@ -26,6 +26,13 @@ rustPlatform.buildRustPackage rec {
+@@ -13,14 +13,14 @@
+   cargo-geiger,
+ }:
  
-   cargoHash = "sha256-GgCmUNOwvyTB82Y/ddgJIAb1SpO4mRPjECqCagJ8GmE=";
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-geiger";
+   version = "0.13.0";
  
-+  postPatch = ''
-+    # https://github.com/geiger-rs/cargo-geiger/pull/562
-+    # Fix unused import warning which is treated as an error
-+    substituteInPlace cargo-geiger/tests/integration_tests.rs \
-+      --replace-fail "use std::env;" ""
-+  '';
-+
-   buildInputs = [
-     openssl
-   ]
+   src = fetchFromGitHub {
+     owner = "geiger-rs";
+     repo = "cargo-geiger";
+-    tag = "cargo-geiger-${version}";
++    tag = "cargo-geiger-${finalAttrs.version}";
+     hash = "sha256-dZ71WbTKsR6g5UhWuJNfNAAqNNxbTgwL5fsgkm50BaM=";
+   };
+ 
+@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage rec {
+       code is appropriate.
+     '';
+     homepage = "https://github.com/geiger-rs/cargo-geiger";
+-    changelog = "https://github.com/geiger-rs/cargo-geiger/blob/cargo-geiger-${version}/CHANGELOG.md";
++    changelog = "https://github.com/geiger-rs/cargo-geiger/blob/cargo-geiger-${finalAttrs.version}/CHANGELOG.md";
+     mainProgram = "cargo-geiger";
+     license = with lib.licenses; [
+       asl20 # or
+@@ -96,4 +96,4 @@ rustPlatform.buildRustPackage rec {
+       matthiasbeyer
+     ];
+   };
+-}
++})
