@@ -1,46 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geesefs: 0.43.2 -> 0.43.3
-Date: Fri, 23 Jan 2026 14:22:27 +0000
-Message-ID: <483087.patch.449c06827372@nixpkgs.nixlore.dev>
-In-Reply-To: <483087@nixpkgs.nixlore.dev>
-References: <483087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
+Date: Fri, 23 Jan 2026 14:23:56 +0000
+Message-ID: <483071.r3697768459@nixpkgs.nixlore.dev>
+In-Reply-To: <483071@nixpkgs.nixlore.dev>
+References: <483071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483087/commits/449c06827372c2fb7342e51032ed7348ccc7b80e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#pullrequestreview-3697768459
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/geesefs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ge/geesefs/package.nix b/pkgs/by-name/ge/geesefs/package.nix
-index fc583b89dbb4..101a8e4d4f47 100644
---- a/pkgs/by-name/ge/geesefs/package.nix
-+++ b/pkgs/by-name/ge/geesefs/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "0.43.2";
-+  version = "0.43.3";
- in
- buildGoModule {
-   pname = "geesefs";
-@@ -15,12 +15,12 @@ buildGoModule {
-     owner = "yandex-cloud";
-     repo = "geesefs";
-     rev = "v${version}";
--    hash = "sha256-Ry0IEbjojMFyY37HL+ZIhV6XHGv1iZf9SoV/U/2JdRI=";
-+    hash = "sha256-EwCWyN1wpG0CVt6vAjxNX0AYbHqblTtwKkbBIVDSJa0=";
-   };
- 
-   # hashes differ per architecture otherwise.
-   proxyVendor = true;
--  vendorHash = "sha256-SQgYB6nLSnqKUntWGJL+dQD+cAPQ69Rjdq1GXIt21xg=";
-+  vendorHash = "sha256-p+shpYrPxYLXpW6A4a/5qM90KH+pcMCqZOPoYTE77f0=";
- 
-   subPackages = [ "." ];
- 
+Tested on my instance on 25.11. Works without issues with rqbit v9.0.0-beta.2
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
