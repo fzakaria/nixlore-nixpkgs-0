@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.energyzero: 2.1.1 -> 5.0.0
-Date: Wed, 07 Jan 2026 17:13:40 +0000
-Message-ID: <443067.closed.1767806020@nixpkgs.nixlore.dev>
-In-Reply-To: <443067@nixpkgs.nixlore.dev>
-References: <443067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moribito: init at 0.2.6
+Date: Fri, 23 Jan 2026 15:41:12 +0000
+Message-ID: <443173.c3790866653@nixpkgs.nixlore.dev>
+In-Reply-To: <443173@nixpkgs.nixlore.dev>
+References: <443173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443067
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443173#issuecomment-3790866653
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please see the CI error messages
