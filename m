@@ -1,39 +1,63 @@
 From: "Qubic" <77882752+AwesomeQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pulseview: 0.4.2-unstable-2025-05-15 -> 0.5.0-unstable-2025-11-10
-Date: Fri, 23 Jan 2026 20:20:30 +0000
-Message-ID: <483165.patch.f4841acf7075@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libsigrok: 0.5.2-unstable-2024-10-20 -> 0.6.0-unstable-2025-11-20
+Date: Fri, 23 Jan 2026 20:20:31 +0000
+Message-ID: <483165.patch.de4a2e872398@nixpkgs.nixlore.dev>
 In-Reply-To: <483165@nixpkgs.nixlore.dev>
 References: <483165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165/commits/f4841acf7075c3b029b9dc4f09841fc6b2a4cf42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165/commits/de4a2e872398dc9b44ed1c3c8794a544ccab47d0
 X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/pulseview/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libsigrok/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/pulseview/default.nix b/pkgs/applications/science/electronics/pulseview/default.nix
-index 99727944889d..2582f03ccd92 100644
---- a/pkgs/applications/science/electronics/pulseview/default.nix
-+++ b/pkgs/applications/science/electronics/pulseview/default.nix
-@@ -24,13 +24,13 @@
- 
+diff --git a/pkgs/by-name/li/libsigrok/package.nix b/pkgs/by-name/li/libsigrok/package.nix
+index 88a30b609e2b..5b8a9dbf62e9 100644
+--- a/pkgs/by-name/li/libsigrok/package.nix
++++ b/pkgs/by-name/li/libsigrok/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   stdenv,
+-  fetchgit,
+   autoreconfHook,
+   pkg-config,
+   libzip,
+@@ -17,16 +16,16 @@
+   libieee1284,
+   bluez,
+   sigrok-firmware-fx2lafw,
++  fetchgit,
+ }:
+-
  stdenv.mkDerivation {
-   pname = "pulseview";
--  version = "0.4.2-unstable-2025-05-15";
-+  version = "0.5.0-unstable-2025-11-10";
+   pname = "libsigrok";
+-  version = "0.5.2-unstable-2024-10-20";
++  version = "0.6.0-unstable-2025-11-20";
  
-   src = fetchFromGitHub {
-     owner = "sigrokproject";
-     repo = "pulseview";
--    rev = "e2fe9dfb91c7de85c410922ee9268c3f526bcc54";
--    hash = "sha256-b9pqtsF5J9MA7XMIgFZltrVqi64ZPObBTiaws3zSDRg=";
-+    rev = "af02198741b4e57c9f9b796bd5e6c0f2ae9f2f2b";
-+    hash = "sha256-4K3sMCTlFnu8iiokMYc1O7jNVQ7vTtSiT2dCpLRC44s=";
+   src = fetchgit {
+     url = "git://sigrok.org/libsigrok";
+-    rev = "f06f788118191d19fdbbb37046d3bd5cec91adb1";
+-    hash = "sha256-8aco5tymkCJ6ya1hyp2ODrz+dlXvZmcYoo4o9YC6D6o=";
++    rev = "0bc2487778e660f4d3116729b6f4aee2b1996bb0";
++    hash = "sha256-j79Wx5FFFKptcwtIjQ0Cvtzl46lnow6bExpMNzI8KlM=";
    };
  
-   nativeBuildInputs = [
+   enableParallelBuilding = true;
+@@ -76,6 +75,11 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Core library of the sigrok signal analysis software suite";
++    longDescription = "
++      Core library of the sigrok signal analysis software suite
++
++      Please note that if you are using slogic devices you must overlay libsigrok-sipeed as this library for your device to work
++    ";
+     homepage = "https://sigrok.org/";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
