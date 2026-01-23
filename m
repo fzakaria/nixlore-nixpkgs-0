@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: x2t.components.doctrenderer
-Date: Fri, 23 Jan 2026 11:14:56 +0000
-Message-ID: <477805.c3789770676@nixpkgs.nixlore.dev>
-In-Reply-To: <477805@nixpkgs.nixlore.dev>
-References: <477805@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: nftables
+Date: Fri, 23 Jan 2026 12:51:31 +0000
+Message-ID: <478048.c3790100345@nixpkgs.nixlore.dev>
+In-Reply-To: <478048@nixpkgs.nixlore.dev>
+References: <478048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477805#issuecomment-3789770676
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478048#issuecomment-3790100345
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(worked around for now by sticking to the libv8 from node_22, but we'll have to update to a newer version of node eventually, so keeping the issue open)
+I sent a patch to upstream: https://lore.kernel.org/netfilter-devel/20260123123137.2327427-1-phil@amsel.grmr.de/T/#u
