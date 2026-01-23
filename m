@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] pyradio: add maintainer magicquark, install .desktop file and icon
-Date: Fri, 23 Jan 2026 11:01:23 +0000
-Message-ID: <483032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyradio: add maintainer magicquark
+Date: Fri, 23 Jan 2026 11:01:24 +0000
+Message-ID: <483032.patch.a8c3dc2af03f@nixpkgs.nixlore.dev>
+In-Reply-To: <483032@nixpkgs.nixlore.dev>
+References: <483032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483032/commits/a8c3dc2af03fd83a49acbef3d838789cd06950df
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482876.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 290d265a0e4ecedc3b308f09c5e07fc31d193d5b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483032
-base-commit: c3e1ec734f60ddbea83b79e64a0b85128d8a2875
+ pkgs/by-name/py/pyradio/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
+index 25565d952022..beee04e59f13 100644
+--- a/pkgs/by-name/py/pyradio/package.nix
++++ b/pkgs/by-name/py/pyradio/package.nix
+@@ -54,6 +54,7 @@ python3Packages.buildPythonApplication rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       contrun
++      magicquark
+       yayayayaka
+     ];
+   };
