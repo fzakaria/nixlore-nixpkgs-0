@@ -1,113 +1,38 @@
 From: "Qubic" <77882752+AwesomeQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libsigrok-sipeed: init at 0.6.0-unstable-2025-12-17
-Date: Fri, 23 Jan 2026 20:20:32 +0000
-Message-ID: <483165.patch.a93944d26b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] sigrok-cli: 0.7.2-unstable-2023-04-10 -> 0.8.0-unstable-2024-08-26
+Date: Fri, 23 Jan 2026 20:20:33 +0000
+Message-ID: <483165.patch.512badeac7bc@nixpkgs.nixlore.dev>
 In-Reply-To: <483165@nixpkgs.nixlore.dev>
 References: <483165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165/commits/a93944d26b8310fec458d51ca2c7b0b120300bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165/commits/512badeac7bc7d3173045591e1fe4813f5fe7ea9
 X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libsigrok-sipeed/package.nix | 88 ++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/li/libsigrok-sipeed/package.nix
+ pkgs/by-name/si/sigrok-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsigrok-sipeed/package.nix b/pkgs/by-name/li/libsigrok-sipeed/package.nix
-new file mode 100644
-index 000000000000..43874dfe8b13
---- /dev/null
-+++ b/pkgs/by-name/li/libsigrok-sipeed/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
-+  libzip,
-+  glib,
-+  libusb1,
-+  libftdi1,
-+  check,
-+  libserialport,
-+  doxygen,
-+  glibmm,
-+  python3,
-+  hidapi,
-+  libieee1284,
-+  bluez,
-+  sigrok-firmware-fx2lafw,
-+}:
-+#To future maintainers this package should be deprecated and or removed when https://github.com/sigrokproject/libsigrok/pull/275 gets merged
-+stdenv.mkDerivation {
-+  pname = "libsigrok-sipeed";
-+  version = "0.6.0-unstable-2025-12-17";
-+
-+  #Use sipeed fork since it seems to be more up to date and supports my device
-+  src = fetchFromGitHub {
-+    owner = "sipeed";
-+    repo = "libsigrok";
-+    rev = "0ce0720421b6bcc8e65a0c94c5b2883cbfe22d7e";
-+    hash = "sha256-4aqX+OX4bBsvvb7b1XHKqG6u1Ek3floXDfjr27usZwo=";
-+  };
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    doxygen
-+    pkg-config
-+    python3
-+  ];
-+  buildInputs = [
-+    libzip
-+    glib
-+    libusb1
-+    libftdi1
-+    check
-+    libserialport
-+    glibmm
-+    hidapi
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libieee1284
-+    bluez
-+  ];
-+
-+  strictDeps = true;
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    cp contrib/*.rules $out/etc/udev/rules.d
-+
-+    mkdir -p "$out/share/sigrok-firmware/"
-+    cp ${sigrok-firmware-fx2lafw}/share/sigrok-firmware/* "$out/share/sigrok-firmware/"
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # assert that c++ bindings are included
-+    # note that this is only true for modern (>0.5) versions; the 0.3 series does not have these
-+    [[ -f $out/include/libsigrokcxx/libsigrokcxx.hpp ]] \
-+      || { echo 'C++ bindings were not generated; check configure output'; false; }
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "A fork of libsigrok with slogic devices support ";
-+    homepage = "https://github.com/sipeed/libsigrok/";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [
-+      qubic
-+    ];
-+  };
-+}
+diff --git a/pkgs/by-name/si/sigrok-cli/package.nix b/pkgs/by-name/si/sigrok-cli/package.nix
+index 102f6a985396..288cd335f9a9 100644
+--- a/pkgs/by-name/si/sigrok-cli/package.nix
++++ b/pkgs/by-name/si/sigrok-cli/package.nix
+@@ -11,12 +11,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "sigrok-cli";
+-  version = "0.7.2-unstable-2023-04-10";
++  version = "0.8.0-unstable-2024-08-26";
+ 
+   src = fetchgit {
+     url = "git://sigrok.org/sigrok-cli";
+-    rev = "9d9f7b82008e3b3665bda12a63a3339e9f7aabc3";
+-    hash = "sha256-B2FJxRkfKELrtqxZDv5QTvntpu9zJnTK15CAUYbf+5M=";
++    rev = "f44dd91347e7ac797cefc23162b9fcf0b7329f1f";
++    hash = "sha256-LJ+32XiQYfjMLYze/zICVKvqmhtyc85zvxAXXi2HIi0=";
+   };
+ 
+   nativeBuildInputs = [
