@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-01-21
-Date: Fri, 23 Jan 2026 09:47:31 +0000
-Message-ID: <482364.c3789372192@nixpkgs.nixlore.dev>
-In-Reply-To: <482364@nixpkgs.nixlore.dev>
-References: <482364@nixpkgs.nixlore.dev>
+Subject: Re: Outdated Documentation: music-assistant
+Date: Fri, 23 Jan 2026 10:03:13 +0000
+Message-ID: <482345.c3789452997@nixpkgs.nixlore.dev>
+In-Reply-To: <482345@nixpkgs.nixlore.dev>
+References: <482345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364#issuecomment-3789372192
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482345#issuecomment-3789452997
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/919.html
+Sounds good, working on it.
+
+> mostly interested in open multiroom audio solutions
+
+Agreed and will be voting with my wallet going forward.
