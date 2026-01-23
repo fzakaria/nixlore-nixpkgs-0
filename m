@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
-Date: Fri, 23 Jan 2026 23:06:48 +0000
-Message-ID: <483150.r3700065667@nixpkgs.nixlore.dev>
-In-Reply-To: <483150@nixpkgs.nixlore.dev>
-References: <483150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
+Date: Fri, 23 Jan 2026 23:06:50 +0000
+Message-ID: <483176.r3700066115@nixpkgs.nixlore.dev>
+In-Reply-To: <483176@nixpkgs.nixlore.dev>
+References: <483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#pullrequestreview-3700065667
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176#pullrequestreview-3700066115
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the PR title, remove commits related to `magic-vlsi` (addressed in https://github.com/NixOS/nixpkgs/pull/483019).
+Changes requested.
