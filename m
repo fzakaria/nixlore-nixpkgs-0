@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.35.1 -> 1.35.2
-Date: Thu, 22 Jan 2026 23:43:28 +0000
-Message-ID: <478626.c3787362212@nixpkgs.nixlore.dev>
-In-Reply-To: <478626@nixpkgs.nixlore.dev>
-References: <478626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kamal: 2.8.2 -> 2.10.1
+Date: Fri, 23 Jan 2026 00:25:38 +0000
+Message-ID: <479001.r3695208350@nixpkgs.nixlore.dev>
+In-Reply-To: <479001@nixpkgs.nixlore.dev>
+References: <479001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478626#issuecomment-3787362212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479001#pullrequestreview-3695208350
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#482852
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
