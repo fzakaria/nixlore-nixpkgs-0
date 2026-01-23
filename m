@@ -1,129 +1,52 @@
-From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pybatfish: init at 0.36.0
-Date: Fri, 23 Jan 2026 16:27:01 +0000
-Message-ID: <483109.patch.d00f2bad211e@nixpkgs.nixlore.dev>
-In-Reply-To: <483109@nixpkgs.nixlore.dev>
-References: <483109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synology-drive-client: 4.0.1-17885 -> 4.0.2-17889
+Date: Fri, 23 Jan 2026 16:33:48 +0000
+Message-ID: <483110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109/commits/d00f2bad211eb79a8291e10d931c9218cf7fe65d
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483110
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pybatfish/default.nix      | 90 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybatfish/default.nix
+- update script changed to also generate the darwin hash (modified version of the vivaldi update script)
+- version update to 4.0.2-17889
+- added the version via finalAttrs
 
-diff --git a/pkgs/development/python-modules/pybatfish/default.nix b/pkgs/development/python-modules/pybatfish/default.nix
-new file mode 100644
-index 000000000000..5e3eddc5c754
---- /dev/null
-+++ b/pkgs/development/python-modules/pybatfish/default.nix
-@@ -0,0 +1,90 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  lib,
-+
-+  # build system
-+  setuptools,
-+
-+  # dependencies
-+  attrs,
-+  deepdiff,
-+  pandas,
-+  python-dateutil,
-+  pyyaml,
-+  requests,
-+  requests-toolbelt,
-+  simplejson,
-+  urllib3,
-+
-+  # optional dependencies
-+  absl-py,
-+  capirca,
-+
-+  # test dependencies
-+  pytest-cov,
-+  pytestCheckHook,
-+  responses,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pybatfish";
-+  version = "0.36.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "batfish";
-+    repo = "pybatfish";
-+    tag = "v2025.07.07";
-+    hash = "sha256-rjR/VgEwBAtINk1f0aGmO63OMzWuFgYiC7puLazTqBY=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/batfish/pybatfish/commit/f3e49aa456b53130a3d0b832d1306abbd17425cd.patch";
-+      hash = "sha256-3fU5FYkiPAqgsZ6bNHs/RroHD8Ic8dJyO6X8xL3c61U=";
-+    })
-+  ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    attrs
-+    deepdiff
-+    pandas
-+    python-dateutil
-+    pyyaml
-+    requests
-+    requests-toolbelt
-+    simplejson
-+    urllib3
-+  ];
-+
-+  optional-dependencies = {
-+    capirca = [
-+      absl-py
-+      capirca
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "pybatfish" ];
-+
-+  nativeCheckInputs = [
-+    pytest-cov
-+    pytestCheckHook
-+    responses
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  meta = {
-+    description = "Python API and utilities for Batfish";
-+    homepage = "https://github.com/batfish/pybatfish";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      de11n
-+      despsyched
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7205f412d32..a87eacd7d8e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14436,6 +14436,8 @@ self: super: with self; {
- 
-   pybase64 = callPackage ../development/python-modules/pybase64 { };
- 
-+  pybatfish = callPackage ../development/python-modules/pybatfish { };
-+
-   pybbox = callPackage ../development/python-modules/pybbox { };
- 
-   pybcj = callPackage ../development/python-modules/pybcj { };
+Changelog: https://www.synology.com/de-de/releaseNote/SynologyDriveClient
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483110
+base-commit: 6ef0a899b4b47fc3378e7fef5700155227bde4f7
