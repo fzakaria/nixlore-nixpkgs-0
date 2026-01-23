@@ -1,456 +1,200 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] python3Packages.datalad: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:46 +0000
-Message-ID: <482889.patch.e7ea9a1c75a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] python3Packages.dinghy: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:47 +0000
+Message-ID: <482889.patch.c3d9664b96d3@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/e7ea9a1c75a4f482e20022eecd3d9c5ba12b0acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/c3d9664b96d35d66673ad59605bc1518844066b4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/datalad/package.nix           |   5 +
- pkgs/by-name/da/datalad/unwrapped.nix         | 191 ++++++++++++++++++
- .../python-modules/datalad/default.nix        | 191 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- pkgs/top-level/python-packages.nix            |   2 +-
- 5 files changed, 197 insertions(+), 194 deletions(-)
- create mode 100644 pkgs/by-name/da/datalad/package.nix
- create mode 100644 pkgs/by-name/da/datalad/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/datalad/default.nix
+ pkgs/by-name/di/dinghy/package.nix            |  5 ++
+ pkgs/by-name/di/dinghy/unwrapped.nix          | 63 +++++++++++++++++++
+ .../python-modules/dinghy/default.nix         | 63 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 69 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/di/dinghy/package.nix
+ create mode 100644 pkgs/by-name/di/dinghy/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/dinghy/default.nix
 
-diff --git a/pkgs/by-name/da/datalad/package.nix b/pkgs/by-name/da/datalad/package.nix
+diff --git a/pkgs/by-name/di/dinghy/package.nix b/pkgs/by-name/di/dinghy/package.nix
 new file mode 100644
-index 000000000000..e129ee2f3933
+index 000000000000..9ed1fe593413
 --- /dev/null
-+++ b/pkgs/by-name/da/datalad/package.nix
++++ b/pkgs/by-name/di/dinghy/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.datalad
-diff --git a/pkgs/by-name/da/datalad/unwrapped.nix b/pkgs/by-name/da/datalad/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.dinghy
+diff --git a/pkgs/by-name/di/dinghy/unwrapped.nix b/pkgs/by-name/di/dinghy/unwrapped.nix
 new file mode 100644
-index 000000000000..07a798f46dd8
+index 000000000000..0e9b159ec976
 --- /dev/null
-+++ b/pkgs/by-name/da/datalad/unwrapped.nix
-@@ -0,0 +1,191 @@
++++ b/pkgs/by-name/di/dinghy/unwrapped.nix
+@@ -0,0 +1,63 @@
 +{
-+  buildPythonPackage,
 +  lib,
-+  setuptools,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  pythonAtLeast,
-+  installShellFiles,
-+  git,
-+  versioneer,
-+  # core
-+  platformdirs,
-+  chardet,
-+  iso8601,
-+  humanize,
-+  fasteners,
-+  packaging,
-+  patool,
-+  tqdm,
-+  annexremote,
-+  looseversion,
-+  git-annex,
-+  # downloaders
-+  boto3,
-+  keyrings-alt,
-+  keyring,
-+  msgpack,
-+  requests,
-+  # publish
-+  python-gitlab,
-+  # misc
-+  argcomplete,
-+  pyperclip,
-+  python-dateutil,
-+  # duecredit
-+  duecredit,
-+  distro,
-+  # win
-+  colorama,
-+  # tests
-+  pytest-retry,
-+  pytest-xdist,
 +  pytestCheckHook,
-+  p7zip,
-+  curl,
-+  httpretty,
++  aiofiles,
++  aiohttp,
++  backports-datetime-fromisoformat,
++  click,
++  click-log,
++  emoji,
++  glom,
++  jinja2,
++  pyyaml,
++  freezegun,
++  setuptools,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "datalad";
-+  version = "1.3.2";
++buildPythonPackage rec {
++  pname = "dinghy";
++  version = "1.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "datalad";
-+    repo = "datalad";
-+    tag = finalAttrs.version;
-+    hash = "sha256-friYRYTKhoLBu3DrG1cAc/QN3gxw6avvRYtUZ3IlStg=";
++    owner = "nedbat";
++    repo = "dinghy";
++    tag = version;
++    hash = "sha256-51BXQdDxlI6+3ctDSa/6tyRXBb1E9BVej9qy7WtkOGM=";
 +  };
 +
-+  postPatch = ''
-+    # Remove vendorized versioneer.py
-+    rm versioneer.py
-+  '';
++  nativeBuildInputs = [ setuptools ];
 +
-+  nativeBuildInputs = [
-+    installShellFiles
-+    git
-+  ];
-+
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
-+
-+  dependencies =
-+    finalAttrs.passthru.optional-dependencies.core
-+    ++ finalAttrs.passthru.optional-dependencies.downloaders
-+    ++ finalAttrs.passthru.optional-dependencies.publish;
-+
-+  optional-dependencies = {
-+    core = [
-+      platformdirs
-+      chardet
-+      distro
-+      iso8601
-+      humanize
-+      fasteners
-+      packaging
-+      patool
-+      tqdm
-+      annexremote
-+      looseversion
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
-+    downloaders = [
-+      boto3
-+      keyrings-alt
-+      keyring
-+      msgpack
-+      requests
-+    ];
-+    downloaders-extra = [
-+      # requests-ftp # not in nixpkgs yet
-+    ];
-+    publish = [ python-gitlab ];
-+    misc = [
-+      argcomplete
-+      pyperclip
-+      python-dateutil
-+    ];
-+    duecredit = [ duecredit ];
-+  };
-+
-+  postInstall = ''
-+    installShellCompletion --cmd datalad \
-+      --bash <($out/bin/datalad shell-completion) \
-+      --zsh  <($out/bin/datalad shell-completion)
-+    wrapProgram $out/bin/datalad \
-+      --prefix PATH : "${git-annex}/bin" \
-+      --prefix PYTHONPATH : "$PYTHONPATH"
-+  '';
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+    export DATALAD_TESTS_NONETWORK=1
-+    export PATH="$PATH:$out/bin"
-+  '';
-+
-+  disabledTestMarks = [
-+    "flaky"
-+  ];
-+
-+  disabledTests = [
-+    # Tries to run `git` and fails
-+    "test_reckless"
-+    "test_create"
-+    "test_subsuperdataset_save"
-+
-+    # Tries to spawn a subshell and fails
-+    "test_shell_completion_source"
-+
-+    # Times out
-+    "test_rerun_unrelated_nonrun_left_run_right"
-+
-+    # Top five slowest (2/3 of total runtime)
-+    "test_files_split"
-+    "test_gitannex_local"
-+    "test_save_hierarchy"
-+    "test_recurse_existing"
-+    "test_source_candidate_subdataset"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # pbcopy not found
-+    "test_wtf"
-+    # hangs
-+    "test_keyring"
++  propagatedBuildInputs = [
++    aiofiles
++    aiohttp
++    backports-datetime-fromisoformat
++    click
++    click-log
++    emoji
++    glom
++    jinja2
++    pyyaml
 +  ];
 +
 +  nativeCheckInputs = [
-+    p7zip
-+    pytest-retry
-+    pytest-xdist
++    freezegun
 +    pytestCheckHook
-+    git-annex
-+    curl
-+    httpretty
 +  ];
 +
-+  pytestFlags = [
-+    # Deprecated in 3.13. Use exc_type_str instead.
-+    "-Wignore::DeprecationWarning"
-+  ];
-+
-+  # Tests use ports on localhost
-+  __darwinAllowLocalNetworking = true;
-+
-+  pythonImportsCheck = [ "datalad" ];
++  pythonImportsCheck = [ "dinghy.cli" ];
 +
 +  meta = {
-+    description = "Keep code, data, containers under control with git and git-annex";
-+    homepage = "https://www.datalad.org";
-+    changelog = "https://github.com/datalad/datalad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "GitHub activity digest tool";
++    mainProgram = "dinghy";
++    homepage = "https://github.com/nedbat/dinghy";
++    changelog = "https://github.com/nedbat/dinghy/blob/${src.tag}/CHANGELOG.rst";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-+      renesat
-+      malik
-+      sarahec
++      trundle
++      veehaitch
 +    ];
 +  };
-+})
-diff --git a/pkgs/development/python-modules/datalad/default.nix b/pkgs/development/python-modules/datalad/default.nix
++}
+diff --git a/pkgs/development/python-modules/dinghy/default.nix b/pkgs/development/python-modules/dinghy/default.nix
 deleted file mode 100644
-index 07a798f46dd8..000000000000
---- a/pkgs/development/python-modules/datalad/default.nix
+index 0e9b159ec976..000000000000
+--- a/pkgs/development/python-modules/dinghy/default.nix
 +++ /dev/null
-@@ -1,191 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
--  buildPythonPackage,
 -  lib,
--  setuptools,
--  stdenv,
+-  buildPythonPackage,
 -  fetchFromGitHub,
--  pythonAtLeast,
--  installShellFiles,
--  git,
--  versioneer,
--  # core
--  platformdirs,
--  chardet,
--  iso8601,
--  humanize,
--  fasteners,
--  packaging,
--  patool,
--  tqdm,
--  annexremote,
--  looseversion,
--  git-annex,
--  # downloaders
--  boto3,
--  keyrings-alt,
--  keyring,
--  msgpack,
--  requests,
--  # publish
--  python-gitlab,
--  # misc
--  argcomplete,
--  pyperclip,
--  python-dateutil,
--  # duecredit
--  duecredit,
--  distro,
--  # win
--  colorama,
--  # tests
--  pytest-retry,
--  pytest-xdist,
 -  pytestCheckHook,
--  p7zip,
--  curl,
--  httpretty,
+-  aiofiles,
+-  aiohttp,
+-  backports-datetime-fromisoformat,
+-  click,
+-  click-log,
+-  emoji,
+-  glom,
+-  jinja2,
+-  pyyaml,
+-  freezegun,
+-  setuptools,
 -}:
 -
--buildPythonPackage (finalAttrs: {
--  pname = "datalad";
--  version = "1.3.2";
+-buildPythonPackage rec {
+-  pname = "dinghy";
+-  version = "1.4.1";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "datalad";
--    repo = "datalad";
--    tag = finalAttrs.version;
--    hash = "sha256-friYRYTKhoLBu3DrG1cAc/QN3gxw6avvRYtUZ3IlStg=";
+-    owner = "nedbat";
+-    repo = "dinghy";
+-    tag = version;
+-    hash = "sha256-51BXQdDxlI6+3ctDSa/6tyRXBb1E9BVej9qy7WtkOGM=";
 -  };
 -
--  postPatch = ''
--    # Remove vendorized versioneer.py
--    rm versioneer.py
--  '';
+-  nativeBuildInputs = [ setuptools ];
 -
--  nativeBuildInputs = [
--    installShellFiles
--    git
--  ];
--
--  build-system = [
--    setuptools
--    versioneer
--  ];
--
--  dependencies =
--    finalAttrs.passthru.optional-dependencies.core
--    ++ finalAttrs.passthru.optional-dependencies.downloaders
--    ++ finalAttrs.passthru.optional-dependencies.publish;
--
--  optional-dependencies = {
--    core = [
--      platformdirs
--      chardet
--      distro
--      iso8601
--      humanize
--      fasteners
--      packaging
--      patool
--      tqdm
--      annexremote
--      looseversion
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isWindows [ colorama ];
--    downloaders = [
--      boto3
--      keyrings-alt
--      keyring
--      msgpack
--      requests
--    ];
--    downloaders-extra = [
--      # requests-ftp # not in nixpkgs yet
--    ];
--    publish = [ python-gitlab ];
--    misc = [
--      argcomplete
--      pyperclip
--      python-dateutil
--    ];
--    duecredit = [ duecredit ];
--  };
--
--  postInstall = ''
--    installShellCompletion --cmd datalad \
--      --bash <($out/bin/datalad shell-completion) \
--      --zsh  <($out/bin/datalad shell-completion)
--    wrapProgram $out/bin/datalad \
--      --prefix PATH : "${git-annex}/bin" \
--      --prefix PYTHONPATH : "$PYTHONPATH"
--  '';
--
--  preCheck = ''
--    export HOME=$TMPDIR
--    export DATALAD_TESTS_NONETWORK=1
--    export PATH="$PATH:$out/bin"
--  '';
--
--  disabledTestMarks = [
--    "flaky"
--  ];
--
--  disabledTests = [
--    # Tries to run `git` and fails
--    "test_reckless"
--    "test_create"
--    "test_subsuperdataset_save"
--
--    # Tries to spawn a subshell and fails
--    "test_shell_completion_source"
--
--    # Times out
--    "test_rerun_unrelated_nonrun_left_run_right"
--
--    # Top five slowest (2/3 of total runtime)
--    "test_files_split"
--    "test_gitannex_local"
--    "test_save_hierarchy"
--    "test_recurse_existing"
--    "test_source_candidate_subdataset"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # pbcopy not found
--    "test_wtf"
--    # hangs
--    "test_keyring"
+-  propagatedBuildInputs = [
+-    aiofiles
+-    aiohttp
+-    backports-datetime-fromisoformat
+-    click
+-    click-log
+-    emoji
+-    glom
+-    jinja2
+-    pyyaml
 -  ];
 -
 -  nativeCheckInputs = [
--    p7zip
--    pytest-retry
--    pytest-xdist
+-    freezegun
 -    pytestCheckHook
--    git-annex
--    curl
--    httpretty
 -  ];
 -
--  pytestFlags = [
--    # Deprecated in 3.13. Use exc_type_str instead.
--    "-Wignore::DeprecationWarning"
--  ];
--
--  # Tests use ports on localhost
--  __darwinAllowLocalNetworking = true;
--
--  pythonImportsCheck = [ "datalad" ];
+-  pythonImportsCheck = [ "dinghy.cli" ];
 -
 -  meta = {
--    description = "Keep code, data, containers under control with git and git-annex";
--    homepage = "https://www.datalad.org";
--    changelog = "https://github.com/datalad/datalad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
--    license = lib.licenses.mit;
+-    description = "GitHub activity digest tool";
+-    mainProgram = "dinghy";
+-    homepage = "https://github.com/nedbat/dinghy";
+-    changelog = "https://github.com/nedbat/dinghy/blob/${src.tag}/CHANGELOG.rst";
+-    license = lib.licenses.asl20;
 -    maintainers = with lib.maintainers; [
--      renesat
--      malik
--      sarahec
+-      trundle
+-      veehaitch
 -    ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 719f65761a30..b74314a6dce3 100644
+index b74314a6dce3..9157d05dde0d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1096,8 +1096,6 @@ with pkgs;
+@@ -326,8 +326,6 @@ with pkgs;
  
-   cgit = callPackage ../applications/version-management/cgit { };
+   dhallToNix = callPackage ../build-support/dhall/to-nix.nix { };
  
--  datalad = with python3Packages; toPythonApplication datalad;
+-  dinghy = with python3Packages; toPythonApplication dinghy;
 -
-   forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix { };
- 
-   github-cli = gh;
+   djgpp = djgpp_i586;
+   djgpp_i586 = callPackage ../development/compilers/djgpp {
+     targetArchitecture = "i586";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13afd6ea153f..cbd698ce17e5 100644
+index cbd698ce17e5..97927bc20209 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3624,7 +3624,7 @@ self: super: with self; {
-     protoc = pkgs.protobuf;
-   };
+@@ -3930,7 +3930,7 @@ self: super: with self; {
  
--  datalad = callPackage ../development/python-modules/datalad { };
-+  datalad = callPackage ../by-name/da/datalad/unwrapped.nix { };
+   dill = callPackage ../development/python-modules/dill { };
  
-   datalad-gooey = callPackage ../by-name/da/datalad-gooey/unwrapped.nix { };
+-  dinghy = callPackage ../development/python-modules/dinghy { };
++  dinghy = callPackage ../by-name/di/dinghy/unwrapped.nix { };
+ 
+   dingz = callPackage ../development/python-modules/dingz { };
  
