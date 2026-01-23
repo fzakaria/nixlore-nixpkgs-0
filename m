@@ -1,17 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ament-package: 0.18.2 -> 0.16.5
-Date: Fri, 23 Jan 2026 08:12:01 +0000
-Message-ID: <482471.r3696208580@nixpkgs.nixlore.dev>
-In-Reply-To: <482471@nixpkgs.nixlore.dev>
-References: <482471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix static builds
+Date: Fri, 23 Jan 2026 08:15:15 +0000
+Message-ID: <482376.r3696227712@nixpkgs.nixlore.dev>
+In-Reply-To: <482376@nixpkgs.nixlore.dev>
+References: <482376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482471#pullrequestreview-3696208580
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376#pullrequestreview-3696227712
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I'm Against a Downgrade of ament-package. Alternatively I would add a ament-package-0-16 package if needed.
+Thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
