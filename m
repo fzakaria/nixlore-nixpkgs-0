@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.15.94 -> 2.16.8
-Date: Fri, 23 Jan 2026 14:56:01 +0000
-Message-ID: <483096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sub-store-frontend: 2.15.94 -> 2.16.8
+Date: Fri, 23 Jan 2026 14:56:02 +0000
+Message-ID: <483096.patch.138ffbb3223b@nixpkgs.nixlore.dev>
+In-Reply-To: <483096@nixpkgs.nixlore.dev>
+References: <483096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483096/commits/138ffbb3223b34b3147cef8067bea8339af28df6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481711.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ff5d2683e664fa37e332cde22f0f606ce2f52949)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483096
-base-commit: f4286176a259af8a6d457c54f58281ccd10a9463
+ pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
+index bfec20b7f6e3..e43b97d22ecb 100644
+--- a/pkgs/by-name/su/sub-store-frontend/package.nix
++++ b/pkgs/by-name/su/sub-store-frontend/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "sub-store-frontend";
+-  version = "2.15.94";
++  version = "2.16.8";
+ 
+   src = fetchFromGitHub {
+     owner = "sub-store-org";
+     repo = "Sub-Store-Front-End";
+     tag = finalAttrs.version;
+-    hash = "sha256-HpE7+XmlZAfmVYURaad9sHmJNFaTzQkJkenNcYUCCHU=";
++    hash = "sha256-VC9dGG1NCY2rQJNtUyeBusAdrDyW6h1/7hDlb502eqs=";
+   };
+ 
+   nativeBuildInputs = [
