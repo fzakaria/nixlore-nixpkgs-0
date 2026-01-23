@@ -1,19 +1,32 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
-Date: Fri, 23 Jan 2026 17:20:45 +0000
-Message-ID: <482633.c3791369891@nixpkgs.nixlore.dev>
-In-Reply-To: <482633@nixpkgs.nixlore.dev>
-References: <482633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 17:23:32 +0000
+Message-ID: <483019.c3791381304@nixpkgs.nixlore.dev>
+In-Reply-To: <483019@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#issuecomment-3791369891
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3791381304
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update commit should contain the libpng fix otherwise it doesn't build so it will be harder to bisect in the future.
+## `nixpkgs-review` result
 
-> I'm not sure if we should leave stb enabled by default
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The upstream uses stb by default but I don't have a strong opinion on that, up to you.
+Command: `nixpkgs-review pr 483019`
+Commit: `637b1e140b3236f1b8bdf1147335c74e447c12fb`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- librelane
+- librelane.dist
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
