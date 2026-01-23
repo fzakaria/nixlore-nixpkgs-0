@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib45d: use pname instead of name
-Date: Fri, 23 Jan 2026 04:07:26 +0000
-Message-ID: <482604.merged.1769141246@nixpkgs.nixlore.dev>
-In-Reply-To: <482604@nixpkgs.nixlore.dev>
-References: <482604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geminicommit: 0.6.1 -> 0.7.0
+Date: Fri, 23 Jan 2026 04:07:33 +0000
+Message-ID: <482569.c3788088155@nixpkgs.nixlore.dev>
+In-Reply-To: <482569@nixpkgs.nixlore.dev>
+References: <482569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482604
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482569#issuecomment-3788088155
+X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8a36a7ad32160d933e2184de1de54e2cf49597b.
+Do we need to close this PR and open a new one?
