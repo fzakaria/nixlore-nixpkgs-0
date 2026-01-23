@@ -1,10 +1,12 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] incus: 6.20.0 -> 6.21.0, incus-lts: 6.0.5 -> 6.0.5-unstable-2026-01-23
-Date: Fri, 23 Jan 2026 14:50:29 +0000
-Message-ID: <483095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] incus: 6.20.0 -> 6.21.0
+Date: Fri, 23 Jan 2026 14:50:30 +0000
+Message-ID: <483095.patch.c3c52e0c4248@nixpkgs.nixlore.dev>
+In-Reply-To: <483095@nixpkgs.nixlore.dev>
+References: <483095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095/commits/c3c52e0c4248e07b206f695a72ffdc6f83e50b67
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/lxc/incus/releases/tag/v6.21.0
 
-https://discuss.linuxcontainers.org/t/incus-6-21-has-been-released/26005
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/advisories/GHSA-x6jc-phwx-hp32
+https://github.com/advisories/GHSA-7f67-crqm-jgh7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483095
-base-commit: 8a24e09d7599dbc591d1fe9b55a0dd84d63233b0
+ pkgs/by-name/in/incus/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 81bca524d35c..7cb7224d8356 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  hash = "sha256-nhf7defhiFBHsqfZ6y+NN3TuteII6t8zCvpTsPsO+EE=";
+-  version = "6.20.0";
+-  vendorHash = "sha256-jIOV6vIkptHEuZcD/aS386o2M2AQHTjHngBxFi2tESA=";
++  hash = "sha256-zn4U44aGBQGjCyvziIPKqhR6RbQJTR0yF8GkyxGeSMc=";
++  version = "6.21.0";
++  vendorHash = "sha256-ECk3gB94B5vv9N2S7beU6B3jSsq1x8vXtcpXg/KBHYI=";
+   patches = [ ];
+   nixUpdateExtraArgs = [
+     "--override-filename=pkgs/by-name/in/incus/package.nix"
