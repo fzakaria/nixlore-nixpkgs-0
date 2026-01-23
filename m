@@ -1,45 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastbencode: 0.3.8 -> 0.3.9
-Date: Fri, 23 Jan 2026 23:52:41 +0000
-Message-ID: <483215.patch.11ca004daa64@nixpkgs.nixlore.dev>
-In-Reply-To: <483215@nixpkgs.nixlore.dev>
-References: <483215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {sigrok-cli, libsigrok, pulseview, libsigrok-sipeed}: bump version, init libsigrok fork
+Date: Fri, 23 Jan 2026 23:53:59 +0000
+Message-ID: <483165.c3793053081@nixpkgs.nixlore.dev>
+In-Reply-To: <483165@nixpkgs.nixlore.dev>
+References: <483165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483215/commits/11ca004daa646a41400088aacce4f543cecca933
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165#issuecomment-3793053081
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastbencode/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index 25112d0dab63..268ec30ab89d 100644
---- a/pkgs/development/python-modules/fastbencode/default.nix
-+++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage rec {
-   pname = "fastbencode";
--  version = "0.3.8";
-+  version = "0.3.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "breezy-team";
-     repo = "fastbencode";
-     tag = "v${version}";
--    hash = "sha256-vpo8OVhIm9/niMY6A878FRJ+zU98z9CJe/p5UxmvrLo=";
-+    hash = "sha256-TZGIFcWm037h4Xs6e5a9j24FqhNxP9H71QVtL1homjQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-N4diwjHZkJk+Tzu609ueRipfIXyNhXhLG7hpnG1gRa4=";
-+    hash = "sha256-4DP8WOho4CKESfQHynZlosafcGPFqjpaOiZfLkcML3A=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483165`
+Commit: [`30bedb4e855254a010225ffa65ea2f51360bc6ff`](https://github.com/NixOS/nixpkgs/commit/30bedb4e855254a010225ffa65ea2f51360bc6ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30bedb4e855254a010225ffa65ea2f51360bc6ff..pull/483165/head))
+Merge: [`281d40f5eb80427a8f8a3db7a1ebd13d7a3effa1`](https://github.com/NixOS/nixpkgs/commit/281d40f5eb80427a8f8a3db7a1ebd13d7a3effa1)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21304419596
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- collectd
+- libsigrok
+- pulseview
+- python313Packages.sigrok
+- python314Packages.sigrok
+- sigrok-cli
+- smuview
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- collectd
+- libsigrok
+- pulseview
+- python313Packages.sigrok
+- python314Packages.sigrok
+- sigrok-cli
+- smuview
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- libsigrok
+- pulseview
+- python313Packages.sigrok
+- python314Packages.sigrok
+- sigrok-cli
+- smuview
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- libsigrok
+- pulseview
+- python313Packages.sigrok
+- python314Packages.sigrok
+- sigrok-cli
+- smuview
