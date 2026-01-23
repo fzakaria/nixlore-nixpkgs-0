@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.41.3 -> 0.41.4
-Date: Fri, 23 Jan 2026 20:59:59 +0000
-Message-ID: <483178.patch.0fff3970cb05@nixpkgs.nixlore.dev>
-In-Reply-To: <483178@nixpkgs.nixlore.dev>
-References: <483178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
+Date: Fri, 23 Jan 2026 21:00:28 +0000
+Message-ID: <483176.c3792414722@nixpkgs.nixlore.dev>
+In-Reply-To: <483176@nixpkgs.nixlore.dev>
+References: <483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483178/commits/0fff3970cb054c638952204eb0130ac0c718435d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176#issuecomment-3792414722
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/consul-template/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/consul-template/package.nix b/pkgs/by-name/co/consul-template/package.nix
-index e3cd650eb9d5..dbe7ddba9c2c 100644
---- a/pkgs/by-name/co/consul-template/package.nix
-+++ b/pkgs/by-name/co/consul-template/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "consul-template";
--  version = "0.41.3";
-+  version = "0.41.4";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "consul-template";
-     rev = "v${version}";
--    hash = "sha256-v598V/pWZupZ6LKTYrJ0ES3Bs6TR5oAX5q2mnLbff+8=";
-+    hash = "sha256-YZ6PZh9ZFEaanTkvQ6I35ubRxSKB/dMq8JXLPf5Ym4I=";
-   };
- 
--  vendorHash = "sha256-Tz80n37NBqKX+h3OE6RBufPQ7OteWpZaa5br2WFIvOs=";
-+  vendorHash = "sha256-IfOaJlcMNRWxC0XNZYU/5Lz3ILlMWSfzFXwLu3gLKOc=";
- 
-   # consul-template tests depend on vault and consul services running to
-   # execute tests so we skip them here
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483176`
+Commit: [`eeca5db5d728b7ec594dd44d9abdc9b2b16d4251`](https://github.com/NixOS/nixpkgs/commit/eeca5db5d728b7ec594dd44d9abdc9b2b16d4251) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eeca5db5d728b7ec594dd44d9abdc9b2b16d4251..pull/483176/head))
+Merge: [`bd247e99a6b2d658de209218c8b94d96c9ffc992`](https://github.com/NixOS/nixpkgs/commit/bd247e99a6b2d658de209218c8b94d96c9ffc992)
+
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/21300965911
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kmscon
+- libtsm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kmscon
+- libtsm
