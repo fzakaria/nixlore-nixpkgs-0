@@ -1,31 +1,32 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvpn3: move NIX_LDFLAGS into env for structuredAttrs
-Date: Fri, 23 Jan 2026 13:43:09 +0000
-Message-ID: <483077.patch.1e1eedca07b9@nixpkgs.nixlore.dev>
-In-Reply-To: <483077@nixpkgs.nixlore.dev>
-References: <483077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
+Date: Fri, 23 Jan 2026 13:43:41 +0000
+Message-ID: <483071.rc2721248935@nixpkgs.nixlore.dev>
+In-Reply-To: <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
+References: <483071@nixpkgs.nixlore.dev> <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483077/commits/1e1eedca07b968e8a5f1c49a8b4fbb6e22709462
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2721248935
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvpn3/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/torrent/rqbit.nix b/nixos/modules/services/torrent/rqbit.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +      description = "Group account under which rqbit runs.";
+> +    };
+> +
+> +    download-dir = mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
+> +      example = "/mnt/storage/torrents";
+> +      description = "Directory where to download torrents. Defaults to ${defaultDownloadDir}.";
 
-diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-index c4223f7a93d3..569be7c40b17 100644
---- a/pkgs/by-name/op/openvpn3/package.nix
-+++ b/pkgs/by-name/op/openvpn3/package.nix
-@@ -119,7 +119,7 @@ stdenv.mkDerivation rec {
-     wrapPythonProgramsIn "$out/libexec/openvpn3-linux" "$out ${pythonPath}"
-   '';
- 
--  NIX_LDFLAGS = "-lpthread";
-+  env.NIX_LDFLAGS = "-lpthread";
- 
-   passthru.updateScript = nix-update-script { };
- 
+```suggestion
+      type = types.path;
+      default = "defaultDownloadDir"";
+      example = "/mnt/storage/torrents";
+      description = "Directory where to download torrents.";
+```
