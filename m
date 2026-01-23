@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: document --closure, add --store-path alias.
-Date: Fri, 23 Jan 2026 11:09:40 +0000
-Message-ID: <483021.reopened.1769166580@nixpkgs.nixlore.dev>
-In-Reply-To: <483021@nixpkgs.nixlore.dev>
-References: <483021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2.faust2ApplBase: set version and pname
+Date: Fri, 23 Jan 2026 11:09:56 +0000
+Message-ID: <482979.c3789751424@nixpkgs.nixlore.dev>
+In-Reply-To: <482979@nixpkgs.nixlore.dev>
+References: <482979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482979#issuecomment-3789751424
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Missed click, sorry.
