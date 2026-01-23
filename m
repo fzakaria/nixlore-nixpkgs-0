@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2025.11.1 -> 2026.1.1
-Date: Fri, 23 Jan 2026 13:13:35 +0000
-Message-ID: <483065.patch.a2fb31a8769a@nixpkgs.nixlore.dev>
-In-Reply-To: <483065@nixpkgs.nixlore.dev>
-References: <483065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.5.3 -> 12.6.0
+Date: Fri, 23 Jan 2026 13:14:28 +0000
+Message-ID: <483066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483065/commits/a2fb31a8769a8f3957a641cfb845b3bf65d5a21b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflared/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #482911.
 
-diff --git a/pkgs/by-name/cl/cloudflared/package.nix b/pkgs/by-name/cl/cloudflared/package.nix
-index 49191ae7c8a2..f71cce772f64 100644
---- a/pkgs/by-name/cl/cloudflared/package.nix
-+++ b/pkgs/by-name/cl/cloudflared/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2025.11.1";
-+  version = "2026.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     tag = version;
--    hash = "sha256-OspDwmh8rzGaHlLfQiUxQzDNxBdzkBJbPrmL1YN7BtM=";
-+    hash = "sha256-9+WDVS2pZR5nbbpdGSi9jO8ccT0L5K7NLdobL8J+bYU=";
-   };
- 
-   vendorHash = null;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483066
+base-commit: b8da5ee044d9f7626a2d4fe5722dc1d7a2dab1fa
