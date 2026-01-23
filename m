@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-manager: init at 1.0.0
-Date: Thu, 22 Jan 2026 23:58:56 +0000
-Message-ID: <482378.merged.1769126336@nixpkgs.nixlore.dev>
-In-Reply-To: <482378@nixpkgs.nixlore.dev>
-References: <482378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fscrypt: drop -experimental suffix and corresponding comment
+Date: Fri, 23 Jan 2026 00:00:08 +0000
+Message-ID: <482520.c3787452462@nixpkgs.nixlore.dev>
+In-Reply-To: <482520@nixpkgs.nixlore.dev>
+References: <482520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482520#issuecomment-3787452462
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4932856b15a501ec3dbc8585955a1e9cbf0c300.
+I haven't tested it but the diff looks generally good to me.
