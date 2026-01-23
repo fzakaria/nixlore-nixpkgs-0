@@ -1,17 +1,58 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Fri, 23 Jan 2026 15:59:24 +0000
-Message-ID: <483019.rc2721819475@nixpkgs.nixlore.dev>
-In-Reply-To: <483019.rc2721751958@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev> <483019.rc2721751958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
+Date: Fri, 23 Jan 2026 16:15:25 +0000
+Message-ID: <482827.c3791031585@nixpkgs.nixlore.dev>
+In-Reply-To: <482827@nixpkgs.nixlore.dev>
+References: <482827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2721819475
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3791031585
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+## `nixpkgs-review` result
 
-Also done.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 482827`
+Commit: [`62e781572451ae007706025f5ab597eeb9deab48`](https://github.com/NixOS/nixpkgs/commit/62e781572451ae007706025f5ab597eeb9deab48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62e781572451ae007706025f5ab597eeb9deab48..pull/482827/head))
+Merge: [`2dfceb576033635322f7f6af8eba35c3b5be2762`](https://github.com/NixOS/nixpkgs/commit/2dfceb576033635322f7f6af8eba35c3b5be2762)
+
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/21292116639
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- vscode-extensions.elijah-potter.harper
+
+  :white_check_mark: 1 package built:
+
+- harper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
