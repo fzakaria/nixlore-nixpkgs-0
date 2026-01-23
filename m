@@ -1,27 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdfding: init
-Date: Fri, 23 Jan 2026 05:47:56 +0000
-Message-ID: <481927.rc2719703022@nixpkgs.nixlore.dev>
-In-Reply-To: <481927.rc2711717624@nixpkgs.nixlore.dev>
-References: <481927@nixpkgs.nixlore.dev> <481927.rc2711717624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-verify-units-hook: init
+Date: Fri, 23 Jan 2026 06:30:05 +0000
+Message-ID: <481855.rc2719790349@nixpkgs.nixlore.dev>
+In-Reply-To: <481855.rc2707974354@nixpkgs.nixlore.dev>
+References: <481855@nixpkgs.nixlore.dev> <481855.rc2707974354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2719703022
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855#discussion_r2719790349
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfding/update.sh b/pkgs/by-name/pd/pdfding/update.sh
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh b/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh
+> @@ -0,0 +1,165 @@
 > [...]
-> +# get relative path from /nix/store to the script
-> +if [[ "$0" == /nix/store/* ]]; then
-> +  # get the path after the hash "pkgs/by-name/pdfding"
-> +  SCRIPT_PATH="${0#/nix/store/*/}"
-> +  PACKAGE_DIR="$ROOT_DIR/$(dirname "$SCRIPT_PATH")"
-> +else
-> +  PACKAGE_DIR="$(realpath "$(dirname "$0")")"
-> +fi
+> +
+> +# shellcheck shell=bash
+> +
+> +systemdVerifyUnitsHook() {
+> +    runHook preSystemdVerifyUnits
+> +    printf "Executing systemdVerifyUnitsPhase\n"
+> +
+> +    shopt -s nullglob
 
-I remembered it now while writing an update script for repath-studio, it is due to use using flakes to run the update script in NGIpkgs.
+I moved this into a subshell, and read out `\0`-split lines with `readarray`. That should keep the state of the option, right?
