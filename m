@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 72.8 -> 72.9
-Date: Fri, 23 Jan 2026 05:52:01 +0000
-Message-ID: <482168.merged.1769147521@nixpkgs.nixlore.dev>
-In-Reply-To: <482168@nixpkgs.nixlore.dev>
-References: <482168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix static builds
+Date: Fri, 23 Jan 2026 06:49:43 +0000
+Message-ID: <482376.r3695955829@nixpkgs.nixlore.dev>
+In-Reply-To: <482376@nixpkgs.nixlore.dev>
+References: <482376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482168
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482376#pullrequestreview-3695955829
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8542a6e7f096865212684e286ec1ec4f10e6184.
+Approved.
+
+Built (both static and shared variants) and checked with diffoscope that there are no weird differences. It looks good to me.
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
