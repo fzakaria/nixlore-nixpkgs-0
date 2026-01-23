@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] gdmap: add missing wrapGAppsHook3
-Date: Fri, 23 Jan 2026 06:27:56 +0000
-Message-ID: <482940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdmap: add missing wrapGAppsHook3
+Date: Fri, 23 Jan 2026 06:27:57 +0000
+Message-ID: <482940.patch.d1117d1396e2@nixpkgs.nixlore.dev>
+In-Reply-To: <482940@nixpkgs.nixlore.dev>
+References: <482940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482940/commits/d1117d1396e2786b5ac91a8271a8ae3d5b3281c3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482811.
+Fixes runtime crash when opening the file chooser:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+  (gdmap:976370): GLib-GIO-ERROR **: 22:26:42.947: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+  Trace/breakpoint trap      (core dumped) ./result/bin/gdmap
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 46c993e9a9d835a4265f5f01f98a0d091db44781)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482940
-base-commit: 9bc3b9a66c9e7311975db3c31ca5f334dfb5cc3c
+ pkgs/by-name/gd/gdmap/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/gd/gdmap/package.nix b/pkgs/by-name/gd/gdmap/package.nix
+index 37e26d4f4ada..b021bbf3bd02 100644
+--- a/pkgs/by-name/gd/gdmap/package.nix
++++ b/pkgs/by-name/gd/gdmap/package.nix
+@@ -9,6 +9,7 @@
+   pkg-config,
+   libxml2,
+   gettext,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -26,6 +27,7 @@ stdenv.mkDerivation {
+     meson
+     ninja
+     pkg-config
++    wrapGAppsHook3
+   ];
+   buildInputs = [
+     gtk3
