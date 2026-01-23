@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.purpose: "Failed to load the configuration page for this action: module SSO.OnlineAccounts is not installed"
-Date: Fri, 23 Jan 2026 08:47:00 +0000
-Message-ID: <482963.c3789104024@nixpkgs.nixlore.dev>
-In-Reply-To: <482963@nixpkgs.nixlore.dev>
-References: <482963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forecast: 0-unstable-2025-11-06 -> 0-unstable-2026-01-22
+Date: Fri, 23 Jan 2026 08:50:07 +0000
+Message-ID: <482943.c3789115937@nixpkgs.nixlore.dev>
+In-Reply-To: <482943@nixpkgs.nixlore.dev>
+References: <482943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482963#issuecomment-3789104024
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482943#issuecomment-3789115937
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe Nextcloud is the upstream to ask for this, but KDE upstream is building a new online account integration in https://invent.kde.org/system/konlineaccounts
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482943`
+Commit: `91fe67e053f653920791443187768f29ab2a867e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forecast
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forecast
