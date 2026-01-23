@@ -1,23 +1,23 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .devcontainer: change nixfmt-rfc-style to nixfmt
-Date: Fri, 23 Jan 2026 23:07:17 +0000
-Message-ID: <483193.r3700067661@nixpkgs.nixlore.dev>
-In-Reply-To: <483193@nixpkgs.nixlore.dev>
-References: <483193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfkit: 0.6.1 -> 0.6.3
+Date: Fri, 23 Jan 2026 23:08:02 +0000
+Message-ID: <483197.r3700070056@nixpkgs.nixlore.dev>
+In-Reply-To: <483197@nixpkgs.nixlore.dev>
+References: <483197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483193#pullrequestreview-3700067661
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483197#pullrequestreview-3700070056
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The `nixfmt` package now refers to the new RFC style in all supported Nixpkgs versions (25.11 and 26.05-unstable). 25.05 support was dropped roughly a month ago in #476384
+Very nice, thank you! 
 
-On that basis, I agree. This is good to go, thanks!
+Had the [update script fail just 4 days ago](https://nixpkgs-update-logs.nix-community.org/vfkit/2026-01-20.log) due to a dependency, maybe related to GCC 15?
 
-(FYI for topics like this, you can ping the @NixOS/nix-formatting team rather than individuals)
+Anyway, that seems to be fixed now. Could reproduce your results with `nix-update -u vfkit`.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Reviewed-by: phaer <phaer@users.noreply.github.com>
