@@ -1,15 +1,27 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/stalwart: secret doesn't work with agenix
-Date: Fri, 23 Jan 2026 08:09:59 +0000
-Message-ID: <482937.c3788953447@nixpkgs.nixlore.dev>
-In-Reply-To: <482937@nixpkgs.nixlore.dev>
-References: <482937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: init at 1.1.0
+Date: Fri, 23 Jan 2026 08:13:26 +0000
+Message-ID: <482825.c3788968237@nixpkgs.nixlore.dev>
+In-Reply-To: <482825@nixpkgs.nixlore.dev>
+References: <482825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482937#issuecomment-3788953447
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482825#issuecomment-3788968237
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All looks good, the error message for template rendering that showed up before isn't there at least. Can you check if login is failing again. And perhaps also double check that your age encrypted file doesn't contain a newline at the end of the line
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482825`
+Commit: `aa1548b830ee2d75ee09d5c2fcfc9ea8d789723c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tonearm
