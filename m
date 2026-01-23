@@ -1,19 +1,25 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "Teth-IO" <Teth-IO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: 1.10.6 -> 1.11.5
-Date: Fri, 23 Jan 2026 08:26:44 +0000
-Message-ID: <479409.r3696300763@nixpkgs.nixlore.dev>
-In-Reply-To: <479409@nixpkgs.nixlore.dev>
-References: <479409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 6.0.2 -> 6.0.3
+Date: Fri, 23 Jan 2026 09:22:15 +0000
+Message-ID: <479281.c3789249480@nixpkgs.nixlore.dev>
+In-Reply-To: <479281@nixpkgs.nixlore.dev>
+References: <479281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479409#pullrequestreview-3696300763
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479281#issuecomment-3789249480
+X-GitHub-Login: Teth-IO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+same here, the hash mismatch
 
-lgtm
-
-Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
+```
+error: hash mismatch in fixed-output derivation '/nix/store/z68fciybr6xfalsywqsqk3bik3pl37z4-source.drv':
+         specified: sha256-11ZqCqFKJexMRH73IEBRuNx5Dxf4aMHlShwull0z4hI=
+            got:    sha256-RNa3i+Qf/cPE+TvYFt5FjbQcHgep3z/XBzno/EyJ3EQ=
+error: Cannot build '/nix/store/l9whpdrbsv0p1pwga7d6qq5miydpp2dc-owncloud-client-6.0.3.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/f1c2y82kivqd4fd753kjwyc50fzq5g81-owncloud-client-6.0.3
+```
