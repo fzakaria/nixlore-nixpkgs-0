@@ -1,36 +1,24 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/ncps: Allow postgres as a lock.backend option
-Date: Fri, 23 Jan 2026 06:25:32 +0000
-Message-ID: <482939.patch.f12af1fdb88f@nixpkgs.nixlore.dev>
-In-Reply-To: <482939@nixpkgs.nixlore.dev>
-References: <482939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gdmap: add missing wrapGAppsHook3
+Date: Fri, 23 Jan 2026 06:27:56 +0000
+Message-ID: <482940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482939/commits/f12af1fdb88f56d81e8629399d64567cf3eaa64c
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482940
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/ncps.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #482811.
 
-diff --git a/nixos/modules/services/networking/ncps.nix b/nixos/modules/services/networking/ncps.nix
-index 16737d63626d..2e33abd8b608 100644
---- a/nixos/modules/services/networking/ncps.nix
-+++ b/nixos/modules/services/networking/ncps.nix
-@@ -237,10 +237,12 @@ in
-           type = lib.types.enum [
-             "local"
-             "redis"
-+            "postgres"
-           ];
-           default = "local";
-           description = ''
--            Lock backend to use: 'local' (single instance), 'redis' (distributed).
-+            Lock backend to use: 'local' (single instance), 'redis'
-+            (distributed), or 'postgres' (distributed, requires PostgreSQL).
-           '';
-         };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/482940
+base-commit: 9bc3b9a66c9e7311975db3c31ca5f334dfb5cc3c
