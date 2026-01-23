@@ -1,17 +1,27 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
-Date: Fri, 23 Jan 2026 15:53:07 +0000
-Message-ID: <482827.c3790921169@nixpkgs.nixlore.dev>
-In-Reply-To: <482827@nixpkgs.nixlore.dev>
-References: <482827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 15:55:57 +0000
+Message-ID: <483019.rc2721805872@nixpkgs.nixlore.dev>
+In-Reply-To: <483019.rc2721749974@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev> <483019.rc2721749974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3790921169
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2721805872
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, maybe the vscode extension gets another update some time after a new harper release. Seems like the hash changed after my build and @stefanboca review. Will check if I get the new hash as well.
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -28,6 +29,20 @@ stdenv.mkDerivation rec {
+> [...]
+> +      url = "https://github.com/RTimothyEdwards/magic/commit/a70ca249c3a4e7a256a4482bd887452267c8cd52.patch";
+> +      hash = "sha256-sNQDz4/hBtwJeDrOCe+LfJkuaB0zRzX7w1aDv8ZD7Pw=";
+> +    })
+> +  ];
+> +
+>    nativeBuildInputs = [
+>      python3
+>      git
 
-I can remember that we had problems from time to time with the extension but as far as I remember the hash was not updated in these instances.
+Done.
