@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mAbduqayum" <mAbduqayum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] treewide: expand pythonPath bash array for structuredAttrs for wrapPythonProgramsIn
-Date: Fri, 23 Jan 2026 17:17:40 +0000
-Message-ID: <483072.c3791356436@nixpkgs.nixlore.dev>
-In-Reply-To: <483072@nixpkgs.nixlore.dev>
-References: <483072@nixpkgs.nixlore.dev>
+Subject: google-chrome: add symlink for google-chrome -> google-chrome-stable
+Date: Fri, 23 Jan 2026 17:18:22 +0000
+Message-ID: <483121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483072#issuecomment-3791356436
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483121
+X-GitHub-Login: mAbduqayum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not going to comment on the PR but you are the hero I 've been waiting for. Thanks for pushing structuredAttrs forward. If we have sane wrappers one day, it will be built on your sweat and tears ;)
+## Description
+
+The `google-chrome` package only provides the `google-chrome-stable` binary, but not a `google-chrome` symlink which causes issues when other tools try to invoke `google-chrome`.
+
+
+## Why
+
+- Consistency with other distributions
+- Some tools expect `google-chrome` to exist (scripts, automation tools, AI assistants...) 
+- The `CHROME_EXECUTABLE` env var workaround shouldn't be necessary for common tooling
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483121
