@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsdac: init at 0.22.4
-Date: Fri, 23 Jan 2026 12:53:40 +0000
-Message-ID: <482241.r3697348636@nixpkgs.nixlore.dev>
-In-Reply-To: <482241@nixpkgs.nixlore.dev>
-References: <482241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sequoia-sqop: 0.35.0 -> 0.37.3
+Date: Fri, 23 Jan 2026 13:31:11 +0000
+Message-ID: <482495.c3790251041@nixpkgs.nixlore.dev>
+In-Reply-To: <482495@nixpkgs.nixlore.dev>
+References: <482495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482241#pullrequestreview-3697348636
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482495#issuecomment-3790251041
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+yes, seems like a good idea :)
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Regarding the changelog i've just opened an Issue in their repo so that it hopefully continues beeing updated: https://gitlab.com/sequoia-pgp/sequoia-sop/-/issues/54
