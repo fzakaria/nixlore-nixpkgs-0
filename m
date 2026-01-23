@@ -1,31 +1,29 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: fix cargoTestFlags for structuredAttrs
-Date: Fri, 23 Jan 2026 12:00:00 +0000
-Message-ID: <483047.patch.7e8449584852@nixpkgs.nixlore.dev>
-In-Reply-To: <483047@nixpkgs.nixlore.dev>
-References: <483047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reevr: init at 1.4.0
+Date: Fri, 23 Jan 2026 12:00:50 +0000
+Message-ID: <482839.rc2720925328@nixpkgs.nixlore.dev>
+In-Reply-To: <482839.patch.8982105199fe@nixpkgs.nixlore.dev>
+References: <482839@nixpkgs.nixlore.dev> <482839.patch.8982105199fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483047/commits/7e8449584852558a010281a5c975a30d67eeb438
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#discussion_r2720925328
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/re/reevr/package.nix b/pkgs/by-name/re/reevr/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Convolution reverb with pre and post modulation";
+> +    homepage = "https://github.com/tiagolr/reevr";
+> +    changelog = "https://github.com/tiagolr/reevr/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ magnetophon ];
+> +    mainProgram = "REEV-R";
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 1be01bc0aa5d..6c6707235f1c 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -128,7 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoTestFlags = [
-     "--lib" # unit tests
--    "--test integration_tests"
-+    "--test=integration_tests"
-     # Test targets not included here:
-     # - node_compat: there are tons of network access in them and it's not trivial to skip test cases.
-     # - specs: this target uses a custom test harness that doesn't implement the --skip flag.
+```suggestion
+```
+Since the plugin doesn't install anything in `$out/bin`, there is no need to set this value. I think the same will apply for your other PRs as well.
