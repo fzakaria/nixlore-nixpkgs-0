@@ -1,137 +1,217 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] python3Packages.aioblescan: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:38 +0000
-Message-ID: <482889.patch.a3cfba034ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] python3Packages.auditwheel: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:39 +0000
+Message-ID: <482889.patch.3d0246a4e195@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/a3cfba034ddb3c9db81e7a1279e3801e078a05df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/3d0246a4e19578cd58241c25d2e3abf29a09e539
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/aioblescan/package.nix        |  4 +++
- pkgs/by-name/ai/aioblescan/unwrapped.nix      | 32 +++++++++++++++++++
- .../python-modules/aioblescan/default.nix     | 32 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
+ pkgs/by-name/au/auditwheel/package.nix        |  4 ++
+ pkgs/by-name/au/auditwheel/unwrapped.nix      | 72 +++++++++++++++++++
+ .../python-modules/auditwheel/default.nix     | 72 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 37 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/by-name/ai/aioblescan/package.nix
- create mode 100644 pkgs/by-name/ai/aioblescan/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/aioblescan/default.nix
+ 5 files changed, 77 insertions(+), 75 deletions(-)
+ create mode 100644 pkgs/by-name/au/auditwheel/package.nix
+ create mode 100644 pkgs/by-name/au/auditwheel/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/auditwheel/default.nix
 
-diff --git a/pkgs/by-name/ai/aioblescan/package.nix b/pkgs/by-name/ai/aioblescan/package.nix
+diff --git a/pkgs/by-name/au/auditwheel/package.nix b/pkgs/by-name/au/auditwheel/package.nix
 new file mode 100644
-index 000000000000..819a0b96d27a
+index 000000000000..2ba1bf3d9d66
 --- /dev/null
-+++ b/pkgs/by-name/ai/aioblescan/package.nix
++++ b/pkgs/by-name/au/auditwheel/package.nix
 @@ -0,0 +1,4 @@
 +{
 +  python3Packages,
 +}:
-+python3Packages.toPythonApplication python3Packages.aioblescan
-diff --git a/pkgs/by-name/ai/aioblescan/unwrapped.nix b/pkgs/by-name/ai/aioblescan/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.auditwheel
+diff --git a/pkgs/by-name/au/auditwheel/unwrapped.nix b/pkgs/by-name/au/auditwheel/unwrapped.nix
 new file mode 100644
-index 000000000000..1de147641d4b
+index 000000000000..bc897e98f084
 --- /dev/null
-+++ b/pkgs/by-name/ai/aioblescan/unwrapped.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/au/auditwheel/unwrapped.nix
+@@ -0,0 +1,72 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
++  setuptools-scm,
++  pyelftools,
++  packaging,
++  pretend,
 +  pytestCheckHook,
++  # non-python dependencies
++  bzip2,
++  gnutar,
++  patchelf,
++  unzip,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aioblescan";
-+  version = "0.2.14";
-+  format = "setuptools";
++  pname = "auditwheel";
++  version = "6.6.0";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "frawau";
-+    repo = "aioblescan";
-+    tag = version;
-+    hash = "sha256-JeA9jX566OSRiejdnlifbcNGm0J0C+xzA6zXDUyZ6jc=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-J387MVrQsE3wor4tEmw/05kwvCZd8PlYnXjJcP8G9Ss=";
 +  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools-scm ];
 +
-+  pythonImportsCheck = [ "aioblescan" ];
++  dependencies = [
++    packaging
++    pyelftools
++  ];
++
++  nativeCheckInputs = [
++    pretend
++    pytestCheckHook
++  ];
++
++  # Integration tests require docker and networking
++  disabledTestPaths = [ "tests/integration" ];
++
++  # Ensure that there are no undeclared deps
++  postCheck = ''
++    PATH= PYTHONPATH= $out/bin/auditwheel --version > /dev/null
++  '';
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      bzip2
++      gnutar
++      patchelf
++      unzip
++    ])
++  ];
 +
 +  meta = {
-+    description = "Library to listen for BLE advertized packets";
-+    mainProgram = "aioblescan";
-+    homepage = "https://github.com/frawau/aioblescan";
-+    changelog = "https://github.com/frawau/aioblescan/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
++    changelog = "https://github.com/pypa/auditwheel/blob/${version}/CHANGELOG.md";
++    description = "Auditing and relabeling cross-distribution Linux wheels";
++    homepage = "https://github.com/pypa/auditwheel";
++    license = with lib.licenses; [
++      mit # auditwheel and nibabel
++      bsd2 # from https://github.com/matthew-brett/delocate
++      bsd3 # from https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-projects/pax-utils/lddtree.py
++    ];
++    mainProgram = "auditwheel";
++    maintainers = with lib.maintainers; [ davhau ];
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/aioblescan/default.nix b/pkgs/development/python-modules/aioblescan/default.nix
+diff --git a/pkgs/development/python-modules/auditwheel/default.nix b/pkgs/development/python-modules/auditwheel/default.nix
 deleted file mode 100644
-index 1de147641d4b..000000000000
---- a/pkgs/development/python-modules/aioblescan/default.nix
+index bc897e98f084..000000000000
+--- a/pkgs/development/python-modules/auditwheel/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,72 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
+-  fetchPypi,
+-  setuptools-scm,
+-  pyelftools,
+-  packaging,
+-  pretend,
 -  pytestCheckHook,
+-  # non-python dependencies
+-  bzip2,
+-  gnutar,
+-  patchelf,
+-  unzip,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "aioblescan";
--  version = "0.2.14";
--  format = "setuptools";
+-  pname = "auditwheel";
+-  version = "6.6.0";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "frawau";
--    repo = "aioblescan";
--    tag = version;
--    hash = "sha256-JeA9jX566OSRiejdnlifbcNGm0J0C+xzA6zXDUyZ6jc=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-J387MVrQsE3wor4tEmw/05kwvCZd8PlYnXjJcP8G9Ss=";
 -  };
 -
--  nativeCheckInputs = [ pytestCheckHook ];
+-  build-system = [ setuptools-scm ];
 -
--  pythonImportsCheck = [ "aioblescan" ];
+-  dependencies = [
+-    packaging
+-    pyelftools
+-  ];
+-
+-  nativeCheckInputs = [
+-    pretend
+-    pytestCheckHook
+-  ];
+-
+-  # Integration tests require docker and networking
+-  disabledTestPaths = [ "tests/integration" ];
+-
+-  # Ensure that there are no undeclared deps
+-  postCheck = ''
+-    PATH= PYTHONPATH= $out/bin/auditwheel --version > /dev/null
+-  '';
+-
+-  makeWrapperArgs = [
+-    "--prefix"
+-    "PATH"
+-    ":"
+-    (lib.makeBinPath [
+-      bzip2
+-      gnutar
+-      patchelf
+-      unzip
+-    ])
+-  ];
 -
 -  meta = {
--    description = "Library to listen for BLE advertized packets";
--    mainProgram = "aioblescan";
--    homepage = "https://github.com/frawau/aioblescan";
--    changelog = "https://github.com/frawau/aioblescan/releases/tag/${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
+-    changelog = "https://github.com/pypa/auditwheel/blob/${version}/CHANGELOG.md";
+-    description = "Auditing and relabeling cross-distribution Linux wheels";
+-    homepage = "https://github.com/pypa/auditwheel";
+-    license = with lib.licenses; [
+-      mit # auditwheel and nibabel
+-      bsd2 # from https://github.com/matthew-brett/delocate
+-      bsd3 # from https://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-projects/pax-utils/lddtree.py
+-    ];
+-    mainProgram = "auditwheel";
+-    maintainers = with lib.maintainers; [ davhau ];
+-    platforms = lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef4fc1bf8952..4352662f85d3 100644
+index 4352662f85d3..d86c2ab690ab 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -979,8 +979,6 @@ with pkgs;
+@@ -987,8 +987,6 @@ with pkgs;
+   alice-tools-qt5 = alice-tools.override { withQt5 = true; };
+   alice-tools-qt6 = alice-tools.override { withQt6 = true; };
  
-   libdislocator = callPackage ../tools/security/aflplusplus/libdislocator.nix { };
- 
--  aioblescan = with python3Packages; toPythonApplication aioblescan;
+-  auditwheel = with python3Packages; toPythonApplication auditwheel;
 -
-   inherit (recurseIntoAttrs (callPackage ../tools/package-management/akku { }))
-     akku
-     akkuPackages
+   btrsync = with python3Packages; toPythonApplication btrsync;
+ 
+   davinci-resolve-studio = callPackage ../by-name/da/davinci-resolve/package.nix {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0beb8bc76847..fe2dbb8b794e 100644
+index fe2dbb8b794e..4dd58feca767 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -230,7 +230,7 @@ self: super: with self; {
+@@ -1227,7 +1227,7 @@ self: super: with self; {
  
-   aiobiketrax = callPackage ../development/python-modules/aiobiketrax { };
+   auditok = callPackage ../development/python-modules/auditok { };
  
--  aioblescan = callPackage ../development/python-modules/aioblescan { };
-+  aioblescan = callPackage ../by-name/ai/aioblescan/unwrapped.nix { };
- 
-   aioboto3 = callPackage ../development/python-modules/aioboto3 { };
- 
+-  auditwheel = callPackage ../development/python-modules/auditwheel {
++  auditwheel = callPackage ../by-name/au/auditwheel/unwrapped.nix {
+     inherit (pkgs)
+       bzip2
+       gnutar
