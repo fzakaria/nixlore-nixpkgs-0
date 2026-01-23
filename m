@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
-Date: Fri, 23 Jan 2026 21:47:12 +0000
-Message-ID: <482695.rc2722955667@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 21:47:24 +0000
+Message-ID: <482695.rc2722956260@nixpkgs.nixlore.dev>
 In-Reply-To: <482695.patch.0a601a67d729@nixpkgs.nixlore.dev>
 References: <482695@nixpkgs.nixlore.dev> <482695.patch.0a601a67d729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2722955667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2722956260
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/wayland/pinnacle.nix b/nixos/modules/programs/wayland/pinnacle.nix
 > @@ -0,0 +1,63 @@
 > [...]
-> +  config,
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.programs.pinnacle;
-> +in
-> +with lib.options;
+> +{
+> +  options.programs.pinnacle = {
+> +    enable = mkEnableOption "pinnacle";
+> +    package = mkPackageOption pkgs "pinnacle" {
+> +      default = "pinnacle";
+> +      example = "pkgs.pinnacle";
+> +      extraDescription = "package containing the pinnacle server binary";
+> +    };
 
-```suggestion
-
-```
-please be explicit about that
+Please use mkPackageOption
