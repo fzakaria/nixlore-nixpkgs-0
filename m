@@ -1,250 +1,180 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] python3Packages.py7zr: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:57 +0000
-Message-ID: <482889.patch.173d8a7d5280@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] python3Packages.sdkmanager: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:58 +0000
+Message-ID: <482889.patch.b69de2fc620c@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/173d8a7d52806626ace47f7568b581afffb8a3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/b69de2fc620cba0eb5c334e65ee0ed8890dd9dc0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/py7zr/package.nix             |  5 ++
- pkgs/by-name/py/py7zr/unwrapped.nix           | 88 +++++++++++++++++++
- .../python-modules/py7zr/default.nix          | 88 -------------------
+ pkgs/by-name/sd/sdkmanager/package.nix        |  5 ++
+ pkgs/by-name/sd/sdkmanager/unwrapped.nix      | 53 +++++++++++++++++++
+ .../python-modules/sdkmanager/default.nix     | 53 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 94 insertions(+), 91 deletions(-)
- create mode 100644 pkgs/by-name/py/py7zr/package.nix
- create mode 100644 pkgs/by-name/py/py7zr/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/py7zr/default.nix
+ 5 files changed, 59 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/sd/sdkmanager/package.nix
+ create mode 100644 pkgs/by-name/sd/sdkmanager/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/sdkmanager/default.nix
 
-diff --git a/pkgs/by-name/py/py7zr/package.nix b/pkgs/by-name/py/py7zr/package.nix
+diff --git a/pkgs/by-name/sd/sdkmanager/package.nix b/pkgs/by-name/sd/sdkmanager/package.nix
 new file mode 100644
-index 000000000000..8eba72424f27
+index 000000000000..82d3a69f19d0
 --- /dev/null
-+++ b/pkgs/by-name/py/py7zr/package.nix
++++ b/pkgs/by-name/sd/sdkmanager/package.nix
 @@ -0,0 +1,5 @@
 +{
 +  python3Packages,
 +}:
 +
-+python3Packages.toPythonApplication python3Packages.py7zr
-diff --git a/pkgs/by-name/py/py7zr/unwrapped.nix b/pkgs/by-name/py/py7zr/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.sdkmanager
+diff --git a/pkgs/by-name/sd/sdkmanager/unwrapped.nix b/pkgs/by-name/sd/sdkmanager/unwrapped.nix
 new file mode 100644
-index 000000000000..4c3ab83bdd40
+index 000000000000..7b37dcaec005
 --- /dev/null
-+++ b/pkgs/by-name/py/py7zr/unwrapped.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/sd/sdkmanager/unwrapped.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  brotli,
-+  inflate64,
-+  multivolumefile,
-+  psutil,
-+  pybcj,
-+  pycryptodomex,
-+  pyppmd,
-+  pyzstd,
-+  texttable,
-+  py-cpuinfo,
-+  pytest-benchmark,
-+  pytest-httpserver,
-+  pytest-remotedata,
-+  pytest-timeout,
-+  pytestCheckHook,
++  fetchFromGitLab,
++  pythonAtLeast,
++  argcomplete,
 +  requests,
++  setuptools,
++  looseversion,
++  gnupg,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py7zr";
-+  version = "1.1.0";
++  pname = "sdkmanager";
++  version = "0.6.11";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "miurahr";
-+    repo = "py7zr";
-+    tag = "v${version}";
-+    hash = "sha256-lWZni9yhS5otWL1cyi8qZx2JLExbDiTPTadKKnDB2Ds=";
++  src = fetchFromGitLab {
++    owner = "fdroid";
++    repo = "sdkmanager";
++    tag = version;
++    hash = "sha256-UBBko5copc5y9kdUr8jqJgijxRLfpRuJmT1QSow/eVg=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  pythonRelaxDeps = [ "urllib3" ];
++
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    brotli
-+    inflate64
-+    multivolumefile
-+    psutil
-+    pybcj
-+    pycryptodomex
-+    pyppmd
-+    pyzstd
-+    texttable
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pyppmd"
-+    "pybcj"
-+    "inflate64"
-+  ];
-+
-+  nativeCheckInputs = [
-+    py-cpuinfo
-+    pytest-benchmark
-+    pytest-httpserver
-+    pytest-remotedata
-+    pytest-timeout
-+    pytestCheckHook
++    argcomplete
 +    requests
-+  ];
++  ]
++  ++ requests.optional-dependencies.socks
++  ++ lib.optionals (pythonAtLeast "3.12") [ looseversion ];
 +
-+  pytestFlags = [ "--benchmark-disable" ];
++  postInstall = ''
++    wrapProgram $out/bin/sdkmanager \
++      --suffix PATH : ${lib.makeBinPath [ gnupg ]}
++  '';
 +
-+  pythonImportsCheck = [
-+    "py7zr"
-+  ];
++  # has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "sdkmanager" ];
 +
 +  meta = {
-+    description = "7zip in Python 3 with ZStandard, PPMd, LZMA2, LZMA1, Delta, BCJ, BZip2";
-+    homepage = "https://github.com/miurahr/py7zr";
-+    changelog = "https://github.com/miurahr/py7zr/blob/v${version}/docs/Changelog.rst#v${
-+      builtins.replaceStrings [ "." ] [ "" ] version
-+    }";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [
-+      pitkling
-+      PopeRigby
-+    ];
++    homepage = "https://gitlab.com/fdroid/sdkmanager";
++    description = "Drop-in replacement for sdkmanager from the Android SDK written in Python";
++    mainProgram = "sdkmanager";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ linsui ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/py7zr/default.nix b/pkgs/development/python-modules/py7zr/default.nix
+diff --git a/pkgs/development/python-modules/sdkmanager/default.nix b/pkgs/development/python-modules/sdkmanager/default.nix
 deleted file mode 100644
-index 4c3ab83bdd40..000000000000
---- a/pkgs/development/python-modules/py7zr/default.nix
+index 7b37dcaec005..000000000000
+--- a/pkgs/development/python-modules/sdkmanager/default.nix
 +++ /dev/null
-@@ -1,88 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
--  setuptools-scm,
--  brotli,
--  inflate64,
--  multivolumefile,
--  psutil,
--  pybcj,
--  pycryptodomex,
--  pyppmd,
--  pyzstd,
--  texttable,
--  py-cpuinfo,
--  pytest-benchmark,
--  pytest-httpserver,
--  pytest-remotedata,
--  pytest-timeout,
--  pytestCheckHook,
+-  fetchFromGitLab,
+-  pythonAtLeast,
+-  argcomplete,
 -  requests,
+-  setuptools,
+-  looseversion,
+-  gnupg,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "py7zr";
--  version = "1.1.0";
+-  pname = "sdkmanager";
+-  version = "0.6.11";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "miurahr";
--    repo = "py7zr";
--    tag = "v${version}";
--    hash = "sha256-lWZni9yhS5otWL1cyi8qZx2JLExbDiTPTadKKnDB2Ds=";
+-  src = fetchFromGitLab {
+-    owner = "fdroid";
+-    repo = "sdkmanager";
+-    tag = version;
+-    hash = "sha256-UBBko5copc5y9kdUr8jqJgijxRLfpRuJmT1QSow/eVg=";
 -  };
 -
--  build-system = [
--    setuptools
--    setuptools-scm
--  ];
+-  pythonRelaxDeps = [ "urllib3" ];
+-
+-  build-system = [ setuptools ];
 -
 -  dependencies = [
--    brotli
--    inflate64
--    multivolumefile
--    psutil
--    pybcj
--    pycryptodomex
--    pyppmd
--    pyzstd
--    texttable
--  ];
--
--  pythonRelaxDeps = [
--    "pyppmd"
--    "pybcj"
--    "inflate64"
--  ];
--
--  nativeCheckInputs = [
--    py-cpuinfo
--    pytest-benchmark
--    pytest-httpserver
--    pytest-remotedata
--    pytest-timeout
--    pytestCheckHook
+-    argcomplete
 -    requests
--  ];
+-  ]
+-  ++ requests.optional-dependencies.socks
+-  ++ lib.optionals (pythonAtLeast "3.12") [ looseversion ];
 -
--  pytestFlags = [ "--benchmark-disable" ];
+-  postInstall = ''
+-    wrapProgram $out/bin/sdkmanager \
+-      --suffix PATH : ${lib.makeBinPath [ gnupg ]}
+-  '';
 -
--  pythonImportsCheck = [
--    "py7zr"
--  ];
+-  # has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "sdkmanager" ];
 -
 -  meta = {
--    description = "7zip in Python 3 with ZStandard, PPMd, LZMA2, LZMA1, Delta, BCJ, BZip2";
--    homepage = "https://github.com/miurahr/py7zr";
--    changelog = "https://github.com/miurahr/py7zr/blob/v${version}/docs/Changelog.rst#v${
--      builtins.replaceStrings [ "." ] [ "" ] version
--    }";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [
--      pitkling
--      PopeRigby
--    ];
+-    homepage = "https://gitlab.com/fdroid/sdkmanager";
+-    description = "Drop-in replacement for sdkmanager from the Android SDK written in Python";
+-    mainProgram = "sdkmanager";
+-    license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [ linsui ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5dfd1acc19a..317d3bfe62e6 100644
+index 317d3bfe62e6..4ee85c9da527 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1013,8 +1013,6 @@ with pkgs;
-     withUsdView = true;
-   };
- 
--  py7zr = with python3Packages; toPythonApplication py7zr;
--
-   qFlipper = libsForQt5.callPackage ../tools/misc/qflipper { };
+@@ -1017,8 +1017,6 @@ with pkgs;
  
    inherit (callPackage ../development/libraries/sdbus-cpp { }) sdbus-cpp sdbus-cpp_2;
+ 
+-  sdkmanager = with python3Packages; toPythonApplication sdkmanager;
+-
+   shaperglot = with python3Packages; toPythonApplication shaperglot;
+ 
+   ufolint = with python3Packages; toPythonApplication ufolint;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb30ae01ddcc..422c66077c64 100644
+index 422c66077c64..0cdc0c2c4f8d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13184,7 +13184,7 @@ self: super: with self; {
+@@ -17330,7 +17330,7 @@ self: super: with self; {
  
-   py65 = callPackage ../by-name/py/py65/unwrapped.nix { };
+   sdjson = callPackage ../development/python-modules/sdjson { };
  
--  py7zr = callPackage ../development/python-modules/py7zr { };
-+  py7zr = callPackage ../by-name/py/py7zr/unwrapped.nix { };
+-  sdkmanager = callPackage ../development/python-modules/sdkmanager { };
++  sdkmanager = callPackage ../by-name/sd/sdkmanager/unwrapped.nix { };
  
-   pyabpoa = toPythonModule (
-     pkgs.abpoa.override {
+   sdnotify = callPackage ../development/python-modules/sdnotify { };
+ 
