@@ -1,17 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: remove references to the xorg namespace in `pkgs/`
-Date: Fri, 23 Jan 2026 15:45:06 +0000
-Message-ID: <482814.r3698215719@nixpkgs.nixlore.dev>
-In-Reply-To: <482814@nixpkgs.nixlore.dev>
-References: <482814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
+Date: Fri, 23 Jan 2026 15:45:14 +0000
+Message-ID: <482633.r3698216409@nixpkgs.nixlore.dev>
+In-Reply-To: <482633@nixpkgs.nixlore.dev>
+References: <482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482814#pullrequestreview-3698215719
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#pullrequestreview-3698216409
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 17709 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Changes requested.
+
+> this is not building anymore with the following log from cmake:
+
+This is because libpng is now always used for PNG images even with stb backend enabled, see https://github.com/libsdl-org/SDL_image/pull/666.
+
+> fixed it by disabling `libpng` when stb is used.
+
+IMO the correct way is to move `libpng` to unconditional `buildInputs` and leave stb enabled to match upstream defaults:
+```diff
+diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
+index 528a06a499..cdce69d3f4 100644
+--- a/pkgs/by-name/sd/sdl3-image/package.nix
++++ b/pkgs/by-name/sd/sdl3-image/package.nix
+@@ -48,10 +48,10 @@
+     libtiff
+     libwebp
+     libjxl
++    libpng
+   ]
+   ++ (lib.optional (!stdenv.hostPlatform.isDarwin) libavif)
+   ++ (lib.optionals (!enableSTB) [
+-    libpng
+     libjpeg
+   ]);
+```
