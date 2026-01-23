@@ -1,19 +1,24 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Fri, 23 Jan 2026 21:06:30 +0000
-Message-ID: <483071.r3699663602@nixpkgs.nixlore.dev>
-In-Reply-To: <483071@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] geesefs: 0.43.2 -> 0.43.3
+Date: Fri, 23 Jan 2026 21:08:22 +0000
+Message-ID: <483181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#pullrequestreview-3699663602
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483181
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #483087.
 
-My usual method to test stuff like this failed me, as linked above, but this evals fine, it looks clean, Sandros changes were implemented, so you have my blessing.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483181
+base-commit: 0675e16665be68451345fc37cc8db31dadba5b99
