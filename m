@@ -1,46 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/55] mdadm: switch to `fetchgit` for releases
-Date: Fri, 23 Jan 2026 12:06:11 +0000
-Message-ID: <483049.patch.5da17f180194@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/55] nixos/networking-interfaces: stop installing wireless packages
+Date: Fri, 23 Jan 2026 12:06:12 +0000
+Message-ID: <483049.patch.ad69c9b28c01@nixpkgs.nixlore.dev>
 In-Reply-To: <483049@nixpkgs.nixlore.dev>
 References: <483049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/5da17f180194734828c9b19c1d570d2c65037aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/ad69c9b28c01a89d15f38c866cad7dbc3445d8ec
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`4.5` was tagged a while ago, but did not have a
-release tarball in an usual place.
+iw and wirelesstools (iwconfig, iwlist, etc.) are not required by
+networking.wireless and rarely used manually, so they should not be
+installed by default.
 ---
- pkgs/by-name/md/mdadm4/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ nixos/modules/tasks/network-interfaces.nix        | 8 ++------
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdadm4/package.nix b/pkgs/by-name/md/mdadm4/package.nix
-index c4e2ec5dbde1..d5cb54bc0766 100644
---- a/pkgs/by-name/md/mdadm4/package.nix
-+++ b/pkgs/by-name/md/mdadm4/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   util-linux,
-   coreutils,
-+  fetchgit,
-   fetchurl,
-   groff,
-   system-sendmail,
-@@ -16,9 +17,10 @@ stdenv.mkDerivation rec {
-   pname = "mdadm";
-   version = "4.4";
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 00d22c04cd1e..e887a559092c 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -46,6 +46,8 @@
  
--  src = fetchurl {
--    url = "mirror://kernel/linux/utils/raid/mdadm/mdadm-${version}.tar.xz";
--    sha256 = "sha256-m0iPNe0VPfmZJLX+Qe7TgOhRLejxihGGKMrN1oGx1XM=";
-+  src = fetchgit {
-+    url = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git";
-+    tag = "mdadm-${version}";
-+    hash = "sha256-jGmc8fkJM0V9J7V7tQPXSF/WD0kzyEAloBAwaAFenS0=";
-   };
+ - `services.tandoor-recipes` now uses a sub-directory for media files by default starting with `26.05`. Existing setups should move media files out of the data directory and adjust `services.tandoor-recipes.extraConfig.MEDIA_ROOT` accordingly. See [Migrating media files for pre 26.05 installations](#module-services-tandoor-recipes-migrating-media).
  
-   patches = [
++- The packages `iw` and `wirelesstools` (`iwconfig`, `iwlist`, etc.) are no longer installed implicitly if wireless networking has been enabled.
++
+ - `services.kubernetes.addons.dns.coredns` has been renamed to `services.kubernetes.addons.dns.corednsImage` and now expects a
+ package instead of attrs. Now, by default, nixpkgs.coredns in conjunction with dockerTools.buildImage is used, instead
+ of pulling the upstream container image from Docker Hub. If you want the old behavior, you can set:
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 2a6d00296303..933fbce6a6b3 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1769,13 +1769,9 @@ in
+ 
+     environment.corePackages = [
+       pkgs.host
+-      pkgs.hostname-debian
++      pkgs.hostname
+       pkgs.iproute2
+-      pkgs.iputils
+-    ]
+-    ++ optionals config.networking.wireless.enable [
+-      pkgs.wirelesstools # FIXME: obsolete?
+-      pkgs.iw
++      pkgs.iputils # ping
+     ]
+     ++ bridgeStp;
+ 
