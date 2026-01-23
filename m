@@ -1,74 +1,22 @@
-From: "ccicnce113424" <ccicnce113424@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/chrony: add NetworkManager dispatcher script
-Date: Fri, 23 Jan 2026 08:17:02 +0000
-Message-ID: <482959.patch.a40f80e47fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <482959@nixpkgs.nixlore.dev>
-References: <482959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_w3m:_0.5.5_=E2=86=92_0.5.6?=
+Date: Fri, 23 Jan 2026 08:19:04 +0000
+Message-ID: <482958.r3696249938@nixpkgs.nixlore.dev>
+In-Reply-To: <482958@nixpkgs.nixlore.dev>
+References: <482958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482959/commits/a40f80e47fa78823f7b2827fb94296e7316f328d
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482958#pullrequestreview-3696249938
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/ntp/chrony.nix        | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
-
-diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index a04231852907..06638993e3de 100644
---- a/nixos/modules/services/networking/ntp/chrony.nix
-+++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -50,6 +50,20 @@ let
-   ]
-   ++ lib.optional cfg.enableMemoryLocking "-m"
-   ++ cfg.extraFlags;
-+
-+  dispathcerScriptFile = pkgs.callPackage (
-+    {
-+      runCommand,
-+      srcOnly,
-+    }:
-+    runCommand "10-chrony-onoffline" { } ''
-+      cp ${srcOnly chronyPkg}/examples/chrony.nm-dispatcher.onoffline $out
-+      substituteInPlace $out \
-+        --replace-fail '/usr/bin/chronyc' '${chronyPkg}/bin/chronyc'
-+      chmod +x $out
-+      patchShebangs $out
-+    ''
-+  ) { };
- in
- {
-   options = {
-@@ -196,6 +210,16 @@ in
-         description = "Directory where chrony state is stored.";
-       };
- 
-+      dispatcherScript = lib.mkOption {
-+        type = lib.types.bool;
-+        default = config.networking.networkmanager.enable;
-+        defaultText = lib.literalExpression "config.networking.networkmanager.enable";
-+        description = ''
-+          Whether to install the chrony NetworkManager dispatcher script
-+          to handle connectivity changes.
-+        '';
-+      };
-+
-       extraConfig = lib.mkOption {
-         type = lib.types.lines;
-         default = "";
-@@ -231,6 +255,13 @@ in
-       home = stateDir;
-     };
- 
-+    networking.networkmanager.dispatcherScripts = lib.mkIf cfg.dispatcherScript [
-+      {
-+        type = "basic";
-+        source = dispathcerScriptFile;
-+      }
-+    ];
-+
-     services.timesyncd.enable = lib.mkForce false;
- 
-     # If chrony controls and tracks the RTC, writing it externally causes clock error.
+The PR's base branch is set to `master`, but 337 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto a4e35412aa19c421c54e3472fb1d40be5477bdef 085cb81d287c2ca1eecdd043e785d542d0712233
+  git push --force-with-lease
+  ```
