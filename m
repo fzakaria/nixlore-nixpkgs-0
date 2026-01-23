@@ -1,56 +1,229 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xla: init at unstable-2025-01-21
-Date: Fri, 23 Jan 2026 19:00:46 +0000
-Message-ID: <483141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xla: init at 0-unstable-2025-01-21
+Date: Fri, 23 Jan 2026 19:00:47 +0000
+Message-ID: <483141.patch.20c34f99dfbd@nixpkgs.nixlore.dev>
+In-Reply-To: <483141@nixpkgs.nixlore.dev>
+References: <483141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141/commits/20c34f99dfbd06c71007be19364ea88b17810da0
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XLA (Accelerated Linear Algebra) is a machine learning compiler for GPUs, CPUs, and ML accelerators. It is the compiler backend used by JAX and TensorFlow.
-
-This package builds the core XLA libraries and the run_hlo_module CLI tool. Note that building all of //xla/... is not possible due to internal-only proto targets (see https://github.com/openxla/xla/issues/36720).
-
-Tests are disabled as most are skipped in OSS builds due to tag filters and size constraints (see https://github.com/openxla/xla/issues/36756).
-
-cc @awayfaring
-
-cc @NixOS/cuda-maintainers not currently building with CUDA support atm, but perhaps some folks may be interested in eventually using this as a dependency in the JAX and TF derivations instead of vendoring it in
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483141
-base-commit: a1527c52355063709233c891e58ffc7567b62368
+ pkgs/by-name/xl/xla/package.nix | 204 ++++++++++++++++++++++++++++++++
+ 1 file changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/xl/xla/package.nix
+
+diff --git a/pkgs/by-name/xl/xla/package.nix b/pkgs/by-name/xl/xla/package.nix
+new file mode 100644
+index 000000000000..af80d031e614
+--- /dev/null
++++ b/pkgs/by-name/xl/xla/package.nix
+@@ -0,0 +1,204 @@
++{
++  bazel_7,
++  buildBazelPackage,
++  curl,
++  double-conversion,
++  fetchFromGitHub,
++  flatbuffers,
++  giflib,
++  gitMinimal,
++  grpc,
++  jsoncpp,
++  lib,
++  libjpeg_turbo,
++  libpng,
++  llvmPackages_18,
++  nsync,
++  protobuf,
++  python3,
++  snappy,
++  sqlite,
++  which,
++  zlib,
++}:
++
++let
++  # XLA requires clang 18 -- gcc and newer clang versions (e.g., 21) fail with
++  # stricter template syntax checks in xla/tsl/concurrency/async_value_ref.h
++  #
++  # ABI comptability with other Nixpkgs stdenv-built packages can be confirmed
++  # by seeing that
++  #
++  #   ldd $(nix-build -A xla)/lib/libservice.so 2>/dev/null | grep -E '(libstdc\+\+|libc\+\+)'
++  #
++  # shows libstdc++ as being linked from gcc.
++  clangStdenv = llvmPackages_18.stdenv;
++
++  pythonEnv = python3.withPackages (ps: with ps; [ numpy ]);
++
++  # List of system libraries to use instead of bundled versions
++  # Based on TensorFlow and JAX derivations
++  # Note: Excluding com_google_absl due to version incompatibilities
++  # (XLA expects older abseil with string_view target)
++  system_libs = [
++    "curl"
++    "double_conversion"
++    "flatbuffers"
++    "gif"
++    "jsoncpp_git"
++    "libjpeg_turbo"
++    "nsync"
++    "org_sqlite"
++    "png"
++    "snappy"
++    "zlib"
++  ];
++in
++(buildBazelPackage.override { stdenv = clangStdenv; }) {
++  pname = "xla";
++  version = "0-unstable-2025-01-21";
++
++  src = fetchFromGitHub {
++    owner = "openxla";
++    repo = "xla";
++    rev = "e8247c3ea1d4d7f31cf27def4c7ac6f2ce64ecd4";
++    hash = "sha256-ZhgMIVs3Z4dTrkRWDqaPC/i7yJz2dsYXrZbjzqvPX3E=";
++  };
++
++  bazel = bazel_7; # from .bazelversion
++
++  nativeBuildInputs = [
++    gitMinimal
++    pythonEnv # necessary for some patchShebang'ing
++    which
++  ];
++
++  buildInputs = [
++    curl
++    double-conversion
++    flatbuffers
++    giflib
++    grpc
++    jsoncpp
++    libjpeg_turbo
++    libpng
++    nsync
++    protobuf
++    snappy
++    sqlite
++    zlib
++  ];
++
++  # Remove the .bazelversion file to allow our Bazel version
++  postPatch = ''
++    rm -f .bazelversion
++    patchShebangs .
++  '';
++
++  # Configure XLA for CPU-only build using the official configure.py script.
++  # This creates a xla_configure.bazelrc file with the appropriate options.
++  # Using clang which matches XLA CI environment.
++  preConfigure = ''
++    ${lib.getExe pythonEnv} ./configure.py \
++      --backend=CPU \
++      --host_compiler=CLANG \
++      --clang_path=${lib.getExe clangStdenv.cc}
++  '';
++
++  # Use system libraries where possible
++  env.TF_SYSTEM_LIBS = lib.concatStringsSep "," system_libs;
++
++  # Cannot build all of //xla/... due to missing internal-only proto targets.
++  # See https://github.com/openxla/xla/issues/36720.
++  bazelTargets = [
++    "//xla/service:service" # Core compiler and execution service
++    "//xla/client:xla_builder" # Client API for building computations
++    "//xla/pjrt:pjrt_client" # PJRT runtime interface (used by JAX)
++    "//xla/tools:run_hlo_module" # CLI tool for running HLO modules
++  ];
++
++  # Tests are disabled - most XLA tests are skipped in OSS builds due to tag
++  # filters and size constraints. See https://github.com/openxla/xla/issues/36756.
++
++  bazelFlags = [
++    "-c opt"
++    # Use sandboxed strategy for most actions, but allow local for genrules
++    # and copy actions that have issues with strict sandboxing
++    "--spawn_strategy=sandboxed,local"
++    "--genrule_strategy=local"
++    # Disable bzlmod - XLA uses WORKSPACE for deps and bzlmod would try to
++    # access the Bazel Central Registry during the build phase
++    "--noenable_bzlmod"
++    # Work around missing includes in bundled LLVM headers
++    "--cxxopt=-include"
++    "--cxxopt=cstdint"
++    "--host_cxxopt=-include"
++    "--host_cxxopt=cstdint"
++    # Exclude mobile/iOS targets that have Bazel incompatibilities
++    "--build_tag_filters=-mobile,-ios"
++  ];
++
++  removeRulesCC = false;
++  # Keep most local_config_* repos (CUDA, ROCm, TensorRT stubs needed at load
++  # time), but remove the ones containing machine-specific /nix/store paths
++  # that make the fixed-output deps hash non-reproducible. See
++  # `fetchAttrs.preInstall` below.
++  removeLocal = false;
++
++  fetchAttrs = {
++    sha256 = "sha256-OJfSqDlEC+yhWwwMwaD5HGvuHm8OWk+yQxmbH0/gZ88=";
++    preInstall = ''
++      rm -rf $bazelOut/external/{local_config_python,\@local_config_python.marker}
++      rm -rf $bazelOut/external/{local_config_sh,\@local_config_sh.marker}
++      rm -rf $bazelOut/external/{local_execution_config_python,\@local_execution_config_python.marker}
++      rm -rf $bazelOut/external/{local_jdk,\@local_jdk.marker}
++    '';
++  };
++
++  buildAttrs = {
++    outputs = [ "out" ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/{bin,lib,include}
++    ''
++    # Install built libraries
++    + ''
++      find bazel-bin/xla -name "*.so*" -type f -exec cp {} $out/lib \;
++      find bazel-bin/xla -name "*.a" -type f -exec cp {} $out/lib \;
++    ''
++    # Install CLI tools
++    + ''
++      cp bazel-bin/xla/tools/run_hlo_module $out/bin/
++    ''
++    # Install headers
++    + ''
++      find xla -name "*.h" -type f | while read header; do
++        target="$out/include/$header"
++        mkdir -p "$(dirname "$target")"
++        cp "$header" "$target"
++      done
++
++      runHook postInstall
++    '';
++  };
++  meta = {
++    description = "Machine learning compiler for GPUs, CPUs, and ML accelerators";
++    homepage = "https://github.com/openxla/xla";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ samuela ];
++    platforms = lib.platforms.unix;
++    badPlatforms = [
++      # ERROR: /build/output/external/local_config_cc/BUILD: no such target
++      # '@@local_config_cc//:cc-compiler-k8': target 'cc-compiler-k8' not declared in package ''
++      # defined by /build/output/external/local_config_cc/BUILD
++      "aarch64-linux"
++
++      # Bazel fails to build on darwin:
++      # ERROR: no such package '@@bazel_tools~xcode_configure_extension~local_config_xcode//':
++      # BUILD file not found in directory '' of external repository @@bazel_tools~xcode_configure_extension~local_config_xcode.
++      # Add a BUILD file to a directory to mark it as a package.
++      lib.systems.inspect.patterns.isDarwin
++    ];
++  };
++}
