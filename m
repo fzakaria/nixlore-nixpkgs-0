@@ -1,31 +1,15 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exactaudiocopy: set pname and version instead of name
-Date: Fri, 23 Jan 2026 10:20:09 +0000
-Message-ID: <483007.patch.a5fc1f6cfa5b@nixpkgs.nixlore.dev>
-In-Reply-To: <483007@nixpkgs.nixlore.dev>
-References: <483007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosfstools: split doc & man outputs
+Date: Fri, 23 Jan 2026 10:20:16 +0000
+Message-ID: <482998.closed.1769163616@nixpkgs.nixlore.dev>
+In-Reply-To: <482998@nixpkgs.nixlore.dev>
+References: <482998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483007/commits/a5fc1f6cfa5b25fafd4b0a0f029dc90e1cd994b4
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exactaudiocopy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ex/exactaudiocopy/package.nix b/pkgs/by-name/ex/exactaudiocopy/package.nix
-index 52dcb505b482..d341a353994f 100644
---- a/pkgs/by-name/ex/exactaudiocopy/package.nix
-+++ b/pkgs/by-name/ex/exactaudiocopy/package.nix
-@@ -77,7 +77,7 @@ let
-   };
- in
- symlinkJoin {
--  name = "${pname}-${version}";
-+  inherit pname version;
- 
-   paths = [
-     wrapper
+Closed without merging.
