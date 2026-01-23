@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pike: 8.0.2040 -> 8.0.2042
-Date: Fri, 23 Jan 2026 03:52:22 +0000
-Message-ID: <482916.patch.c01f9a4760e1@nixpkgs.nixlore.dev>
-In-Reply-To: <482916@nixpkgs.nixlore.dev>
-References: <482916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.5.3 -> 12.6.0
+Date: Fri, 23 Jan 2026 03:56:12 +0000
+Message-ID: <482911.c3788044869@nixpkgs.nixlore.dev>
+In-Reply-To: <482911@nixpkgs.nixlore.dev>
+References: <482911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482916/commits/c01f9a4760e1b0d1e3c32c0c3c8177adadb40a61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482911#issuecomment-3788044869
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pike/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pike/package.nix b/pkgs/by-name/pi/pike/package.nix
-index 399aa6c0d4cf..fa4ae9329258 100644
---- a/pkgs/by-name/pi/pike/package.nix
-+++ b/pkgs/by-name/pi/pike/package.nix
-@@ -120,13 +120,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pike";
--  version = "8.0.2040";
-+  version = "8.0.2042";
- 
-   src = fetchFromGitHub {
-     owner = "pikelang";
-     repo = "Pike";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rRStfD6n1BBQA36O1HkkMlYtMnDTuHXYBL2ez9A2yI4=";
-+    hash = "sha256-N/hwbH8hhG9v/PJKwvGgS/ttS4TRJeeV2zAcRNDVL4k=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482911 --additional-package forgejo-runner.tests`
+Commit: `1db33ca9c0d4bedc2e9a6f08705f6e7b13bd0568`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.latest
+- forgejo-runner.tests.lts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.latest
+- forgejo-runner.tests.lts
