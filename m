@@ -1,19 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
-Date: Fri, 23 Jan 2026 15:35:56 +0000
-Message-ID: <482633.r3698163126@nixpkgs.nixlore.dev>
-In-Reply-To: <482633@nixpkgs.nixlore.dev>
-References: <482633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 15:35:57 +0000
+Message-ID: <483019.rc2721727702@nixpkgs.nixlore.dev>
+In-Reply-To: <483019.rc2720734017@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev> <483019.rc2720734017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#pullrequestreview-3698163126
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#discussion_r2721727702
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -1,19 +1,20 @@
+> [...]
+>    mesa_glu,
+>    ncurses,
+> +  python3,
+>    tcl,
+>    tcsh,
+>    tk,
+> -  fixDarwinDylibNames,
+>  }:
 
-This is indeed a "major" release in terms of new additions but existing API / ABI from previous stable 3.x releases is expected to remain unchanged.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Ok. Done.
