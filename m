@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_oc: 0.1.21 -> 0.1.24
-Date: Fri, 23 Jan 2026 19:42:31 +0000
-Message-ID: <483154.patch.e76f15890b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <483154@nixpkgs.nixlore.dev>
-References: <483154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.87 -> 0.1.88
+Date: Fri, 23 Jan 2026 19:43:37 +0000
+Message-ID: <483133.merged.1769197417@nixpkgs.nixlore.dev>
+In-Reply-To: <483133@nixpkgs.nixlore.dev>
+References: <483133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483154/commits/e76f15890b5a246a9d3a2d6ae73c150fdd538274
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483133
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvidia_oc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/nv/nvidia_oc/package.nix b/pkgs/by-name/nv/nvidia_oc/package.nix
-index 8335c908661b..68274b4ac9ab 100644
---- a/pkgs/by-name/nv/nvidia_oc/package.nix
-+++ b/pkgs/by-name/nv/nvidia_oc/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nvidia_oc";
--  version = "0.1.21";
-+  version = "0.1.24";
- 
-   src = fetchFromGitHub {
-     owner = "Dreaming-Codes";
-     repo = "nvidia_oc";
-     tag = version;
--    hash = "sha256-I5L+VUcbMw4lLvEvtcjs/3BXLKovEg/34DZAL4a7LJU=";
-+    hash = "sha256-PIe4oJndISf6wDxHGQvTeN37cFa+3m6RwmxXRlseePc=";
-   };
- 
--  cargoHash = "sha256-VRrMSDKB8VrfdKUbZ63XY1oq0xaxgcwn739dt0C/KKY=";
-+  cargoHash = "sha256-e6cX9P5dHDOLS06Bx1VuMpH/ilcpyFnHpttG7DDwz8U=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
+Merged into master as a5378e67b60792f8a60a3fc268f2a39945cb6f98.
