@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/onlyoffice: nginx setup with ipv6 disabled
-Date: Fri, 23 Jan 2026 11:12:39 +0000
-Message-ID: <481515.c3789762366@nixpkgs.nixlore.dev>
-In-Reply-To: <481515@nixpkgs.nixlore.dev>
-References: <481515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
+Date: Fri, 23 Jan 2026 11:34:48 +0000
+Message-ID: <481112.c3789837741@nixpkgs.nixlore.dev>
+In-Reply-To: <481112@nixpkgs.nixlore.dev>
+References: <481112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481515#issuecomment-3789762366
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3789837741
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't it strange/inconsistent to 'disable' ipv6 but then apparently still resolve `localhost` to and IPv6 address? At first glance that'd be the wider problem, more than the onlyoffice config.
+If anyone's got a protest with the git history, I'm happy to re-write it, since it goes a bit back and forth with the changes.
 
-I'm not sure about changing the default (also because it corresponds to the upstream default per https://github.com/search?q=org%3AONLYOFFICE%20DOCSERVICE_HOST_PORT&type=code), but I could see making it configurable.
+Of course, none of them fail to be built.
