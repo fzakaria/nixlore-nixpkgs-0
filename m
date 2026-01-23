@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/40] dupeguru: expand pythonPath bash array for structuredAttrs
-Date: Fri, 23 Jan 2026 13:39:02 +0000
-Message-ID: <483072.patch.9693640154a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/40] easycrypt: expand pythonPath bash array for structuredAttrs
+Date: Fri, 23 Jan 2026 13:39:03 +0000
+Message-ID: <483072.patch.c851206cb52f@nixpkgs.nixlore.dev>
 In-Reply-To: <483072@nixpkgs.nixlore.dev>
 References: <483072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483072/commits/9693640154a61c6f048c6fece4a3efae348387d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483072/commits/c851206cb52fadb7a0be13d0ff3bf0ff6f2574ee
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dupeguru/default.nix | 2 +-
+ pkgs/applications/science/logic/easycrypt/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
-index 9432ebdfcf4e..06af2c764027 100644
---- a/pkgs/applications/misc/dupeguru/default.nix
-+++ b/pkgs/applications/misc/dupeguru/default.nix
-@@ -67,7 +67,7 @@ python3Packages.buildPythonApplication rec {
-   # Executable in $out/bin is a symlink to $out/share/dupeguru/run.py
-   # so wrapPythonPrograms hook does not handle it automatically.
-   postFixup = ''
--    wrapPythonProgramsIn "$out/share/dupeguru" "$out $pythonPath"
-+    wrapPythonProgramsIn "$out/share/dupeguru" "$out ''${pythonPath[*]}"
+diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
+index bbc37bb7dcd5..b23e7c110863 100644
+--- a/pkgs/applications/science/logic/easycrypt/default.nix
++++ b/pkgs/applications/science/logic/easycrypt/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+     dune install --prefix $out easycrypt
+     rm $out/bin/ec-runtest
+-    wrapPythonProgramsIn "$out/lib/easycrypt/commands" "$pythonPath"
++    wrapPythonProgramsIn "$out/lib/easycrypt/commands" "''${pythonPath[*]}"
+     runHook postInstall
    '';
  
-   meta = {
