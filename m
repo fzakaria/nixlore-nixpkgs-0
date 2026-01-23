@@ -1,62 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] home-assistant: 2026.1.2 -> 2026.1.3
-Date: Fri, 23 Jan 2026 21:40:43 +0000
-Message-ID: <483194.patch.26820a118679@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] Revert "nixos/home-assistant: do not set server_host by default"
+Date: Fri, 23 Jan 2026 21:40:44 +0000
+Message-ID: <483194.patch.4b528948ec1a@nixpkgs.nixlore.dev>
 In-Reply-To: <483194@nixpkgs.nixlore.dev>
 References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/26820a1186799b92f9b846d45f2c6eb3ed3d82c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/4b528948ec1a7e70ea29052e34e37b16f822c3de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.1.3
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+This reverts commit 62ac81aaf9afc9080b52b3a1f177cfef6e98d8b6.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b35dccf0ef82..dfa6dd19b2d0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+The server_host deprecation has been reverted, so we're going back to
+defaulting it to dualstack wildcard.
+---
+ .../services/home-automation/home-assistant.nix     | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 315f536a8039..dc1900f52c1e 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -406,15 +406,14 @@ in
+             http = {
+               # https://www.home-assistant.io/integrations/http/
+               server_host = mkOption {
+-                type = types.nullOr (types.either types.str (types.listOf types.str));
+-                default = null;
+-                example = [
+-                  "::1"
+-                  "127.0.0.1"
++                type = types.either types.str (types.listOf types.str);
++                default = [
++                  "0.0.0.0"
++                  "::"
+                 ];
++                example = "::1";
+                 description = ''
+-                  Only listen to incoming requests on specific IP/host.
+-                  The option is unset by default, meaning that Home Assistant listens on all available addresses.
++                  Only listen to incoming requests on specific IP/host. The default listed assumes support for IPv4 and IPv6.
+                 '';
+               };
  
- {
--  version = "2026.1.2";
-+  version = "2026.1.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index c41d1d010d3b..5b99da4241ab 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -293,7 +293,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
- 
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.1.2";
-+  hassVersion = "2026.1.3";
- 
- in
- python.pkgs.buildPythonApplication rec {
-@@ -314,13 +314,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-+H+ujcJ7uYLNFfm05V7FBdogGGUSkC1b6PaWJ5Zu24k=";
-+    hash = "sha256-zmS5OZaUFe45rbCil7sbVlhy0wwA+F9tBO10KvBM2PY=";
-   };
- 
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uWcSCmarOtfYIVYPz8wAgO8tx15MJcEP1Wv3h8YT0xI=";
-+    hash = "sha256-gs5YyR1MofSMV8TDeBGp9keIREcszZGcLvtnHOYR7uc=";
-   };
- 
-   build-system = with python.pkgs; [
