@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.purpose: "Failed to load the configuration page for this action: module SSO.OnlineAccounts is not installed"
-Date: Fri, 23 Jan 2026 08:45:47 +0000
-Message-ID: <482963.c3789099409@nixpkgs.nixlore.dev>
-In-Reply-To: <482963@nixpkgs.nixlore.dev>
-References: <482963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squid: remove cobalt as maintainer for test
+Date: Fri, 23 Jan 2026 08:45:58 +0000
+Message-ID: <482835.merged.1769157958@nixpkgs.nixlore.dev>
+In-Reply-To: <482835@nixpkgs.nixlore.dev>
+References: <482835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482963#issuecomment-3789099409
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482835
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the information. Do you know if upstream has a plan for this?
+Merged into master as 061d668357ed1e79dabcef6a845efdbdaf4b7b03.
