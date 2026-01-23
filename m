@@ -1,29 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] finamp: fix pubcache hash
-Date: Fri, 23 Jan 2026 10:26:13 +0000
-Message-ID: <482989.c3789552646@nixpkgs.nixlore.dev>
-In-Reply-To: <482989@nixpkgs.nixlore.dev>
-References: <482989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wargus: 3.3.1 -> 3.3.2
+Date: Fri, 23 Jan 2026 10:26:21 +0000
+Message-ID: <482880.rc2720626714@nixpkgs.nixlore.dev>
+In-Reply-To: <482880.patch.960f1ab1e806@nixpkgs.nixlore.dev>
+References: <482880@nixpkgs.nixlore.dev> <482880.patch.960f1ab1e806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482989#issuecomment-3789552646
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482880#discussion_r2720626714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/wargus/package.nix b/pkgs/by-name/wa/wargus/package.nix
+> @@ -56,8 +56,15 @@ stdenv.mkDerivation rec {
+>      owner = "wargus";
+>      repo = "wargus";
+>      rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482989`
-Commit: `8fe3a6596501f053dc113df4e628f5f8d0525aa3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- finamp
-- finamp.debug
-- finamp.pubcache
+Nit: we should use tag = here
