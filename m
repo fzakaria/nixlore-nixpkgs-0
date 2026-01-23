@@ -1,52 +1,59 @@
-From: "blurgyy" <blurgyy@users.noreply.github.com>
+From: "Gaoyang Zhang" <gy@blurgy.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfp: fix cuda stdenv
-Date: Fri, 23 Jan 2026 09:33:53 +0000
-Message-ID: <482987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfp: fix cuda stdenv
+Date: Fri, 23 Jan 2026 09:33:54 +0000
+Message-ID: <482987.patch.8db766584001@nixpkgs.nixlore.dev>
+In-Reply-To: <482987@nixpkgs.nixlore.dev>
+References: <482987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482987/commits/8db766584001094d74bb1ea603a286ae984d0fbf
 X-GitHub-Login: blurgyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally closed #479919, reopening it here.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/475536.
-
-For cuda enabled packages, we should use cudaPackages.backendStdenv (https://github.com/NixOS/nixpkgs/issues/475536#issuecomment-3706675197).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Gaoyang Zhang <gy@blurgy.xyz>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482987
-base-commit: 75fa16d399135afad033545ec4575027f422dcd4
+ pkgs/by-name/zf/zfp/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
+index fffc9ccd8db1..12a0ce57d6b9 100644
+--- a/pkgs/by-name/zf/zfp/package.nix
++++ b/pkgs/by-name/zf/zfp/package.nix
+@@ -6,6 +6,7 @@
+   lib,
+   llvmPackages,
+   python3Packages,
++  cudaPackages,
+   stdenv,
+   config,
+   testers,
+@@ -15,9 +16,14 @@
+   enableOpenMP ? true,
+   enablePython ? true,
+   enableUtilities ? true,
+-}:
++}@inputs:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++  stdenv = throw "Use effectiveStdenv instead";
++  effectiveStdenv = if enableCuda then cudaPackages.backendStdenv else inputs.stdenv;
++in
++
++effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "zfp";
+   version = "1.0.1";
+ 
+@@ -48,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     );
+ 
+-  propagatedBuildInputs = lib.optional (enableOpenMP && stdenv.cc.isClang) llvmPackages.openmp;
++  propagatedBuildInputs = lib.optionals (enableOpenMP && effectiveStdenv.cc.isClang) [
++    llvmPackages.openmp
++  ];
+ 
+   # compile CUDA code for all extant GPUs so the binary will work with any GPU
+   # and driver combination. to be ultimately solved upstream:
