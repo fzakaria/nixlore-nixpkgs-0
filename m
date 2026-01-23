@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "squarepear" <squarepear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.apprise: 1.9.6 -> 1.9.7
-Date: Fri, 23 Jan 2026 01:35:43 +0000
-Message-ID: <482162.merged.1769132143@nixpkgs.nixlore.dev>
-In-Reply-To: <482162@nixpkgs.nixlore.dev>
-References: <482162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdscript-formatter: fix hash, remove `.git` from `src`
+Date: Fri, 23 Jan 2026 02:01:09 +0000
+Message-ID: <482330.r3695364070@nixpkgs.nixlore.dev>
+In-Reply-To: <482330@nixpkgs.nixlore.dev>
+References: <482330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482162
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482330#pullrequestreview-3695364070
+X-GitHub-Login: squarepear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41776a2633b47ef0493d7f74c524068bab21fd7e.
+Approved.
+
+Reviewed-by: squarepear <squarepear@users.noreply.github.com>
