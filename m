@@ -1,27 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubikey-manager: 5.8.0 -> 5.9.0
-Date: Fri, 23 Jan 2026 21:33:11 +0000
-Message-ID: <482739.rc2722917715@nixpkgs.nixlore.dev>
-In-Reply-To: <482739.rc2719232639@nixpkgs.nixlore.dev>
-References: <482739@nixpkgs.nixlore.dev> <482739.rc2719232639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
+Date: Fri, 23 Jan 2026 21:47:12 +0000
+Message-ID: <482695.rc2722955667@nixpkgs.nixlore.dev>
+In-Reply-To: <482695.patch.0a601a67d729@nixpkgs.nixlore.dev>
+References: <482695@nixpkgs.nixlore.dev> <482695.patch.0a601a67d729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482739#discussion_r2722917715
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2722955667
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-pskc/default.nix b/pkgs/development/python-modules/python-pskc/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/nixos/modules/programs/wayland/pinnacle.nix b/nixos/modules/programs/wayland/pinnacle.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +  pythonImportsCheck = [ "pskc" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/arthurdejong/python-pskc/releases/tag/${version}";
-> +    description = "Python module for handling PSKC files";
-> +    homepage = "https://github.com/arthurdejong/python-pskc";
-> +    license = lib.licenses.lgpl21Plus;
-> +    maintainers = [ ];
+> +  config,
+> +  lib,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.programs.pinnacle;
+> +in
+> +with lib.options;
 
-Well, per `pkgs/README.md`, `meta.maintainers` must be set for new packages.
+```suggestion
+
+```
+please be explicit about that
