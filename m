@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sequoia-sqop: 0.35.0 -> 0.37.3
-Date: Fri, 23 Jan 2026 13:41:15 +0000
-Message-ID: <482495.merged.1769175675@nixpkgs.nixlore.dev>
-In-Reply-To: <482495@nixpkgs.nixlore.dev>
-References: <482495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron_40: init at 40.0.0
+Date: Fri, 23 Jan 2026 13:55:34 +0000
+Message-ID: <482336.c3790345951@nixpkgs.nixlore.dev>
+In-Reply-To: <482336@nixpkgs.nixlore.dev>
+References: <482336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482495
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482336#issuecomment-3790345951
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9ab09b79d7f881b0a51c9f39171557ce41efe0.
+I'll merge this for now. Shouldn't break anything, since nothing depends on this yet.
