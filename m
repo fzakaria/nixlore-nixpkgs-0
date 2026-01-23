@@ -1,27 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Fri, 23 Jan 2026 22:59:05 +0000
-Message-ID: <483071.rc2723126651@nixpkgs.nixlore.dev>
-In-Reply-To: <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev> <483071.patch.084807da0fbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
+Date: Fri, 23 Jan 2026 22:59:19 +0000
+Message-ID: <483176.r3700054839@nixpkgs.nixlore.dev>
+In-Reply-To: <483176@nixpkgs.nixlore.dev>
+References: <483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2723126651
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176#pullrequestreview-3700054839
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rqbit.nix b/nixos/tests/rqbit.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        services.rqbit = {
-> +          inherit port;
-> +          enable = true;
-> +          openFirewall = true;
-> +          extraArgs = [ "--baseuri=/" ];
+Approved.
 
-Did you meant to add an option for this?
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
