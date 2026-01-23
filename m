@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exfatprogs: split man output
-Date: Fri, 23 Jan 2026 11:31:05 +0000
-Message-ID: <483001.c3789825306@nixpkgs.nixlore.dev>
-In-Reply-To: <483001@nixpkgs.nixlore.dev>
-References: <483001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub: use stable savannah repositories
+Date: Fri, 23 Jan 2026 11:31:22 +0000
+Message-ID: <482719.c3789826232@nixpkgs.nixlore.dev>
+In-Reply-To: <482719@nixpkgs.nixlore.dev>
+References: <482719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483001#issuecomment-3789825306
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482719#issuecomment-3789826232
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yuannan wants to merge this PR.
+Yes, you could do a PR in my fork and I could merge it.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yuannan is a maintainer of all touched packages.
+Alternatively, I can also the changes and set you as the author. It won't be signed though.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The choice is up to you
