@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selene: 0.29.0 -> 0.30.0
-Date: Fri, 23 Jan 2026 08:32:42 +0000
-Message-ID: <482964.patch.00c92b9eff2a@nixpkgs.nixlore.dev>
-In-Reply-To: <482964@nixpkgs.nixlore.dev>
-References: <482964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.40.0 -> 0.41.0
+Date: Fri, 23 Jan 2026 08:33:04 +0000
+Message-ID: <482915.c3789049168@nixpkgs.nixlore.dev>
+In-Reply-To: <482915@nixpkgs.nixlore.dev>
+References: <482915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482964/commits/00c92b9eff2a3da4fbda52b75cf7ef64231b201a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482915#issuecomment-3789049168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/selene/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@vdemeester wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/selene/package.nix b/pkgs/by-name/se/selene/package.nix
-index 681172b3f11f..b19324ca4bbb 100644
---- a/pkgs/by-name/se/selene/package.nix
-+++ b/pkgs/by-name/se/selene/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "selene";
--  version = "0.29.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "kampfkarren";
-     repo = "selene";
-     tag = finalAttrs.version;
--    hash = "sha256-/KMLOZtCdvv76BDGj1oM6Q93cX6yPE4E5ZM+Xy6yRxA=";
-+    hash = "sha256-zsqgLE9igxGGjymMJSt6JR453bw63TWeZwRVmkDm6ag=";
-   };
- 
--  cargoHash = "sha256-RlD4CbLJpmOSQJCMaXFC7/83qlPpnzd2wBn3xNu1yQ0=";
-+  cargoHash = "sha256-RxIDFE+FGKUDvM1Fy/doSy/mf2JuklhoMGpSqoHhAV4=";
- 
-   nativeBuildInputs = lib.optionals robloxSupport [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vdemeester is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
