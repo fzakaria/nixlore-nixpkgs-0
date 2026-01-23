@@ -1,17 +1,29 @@
-From: "AndrielFR" <AndrielFR@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php-codesniffer
-Date: Fri, 23 Jan 2026 20:08:13 +0000
-Message-ID: <475334.c3792167145@nixpkgs.nixlore.dev>
-In-Reply-To: <475334@nixpkgs.nixlore.dev>
-References: <475334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkanscenegraph: init at 1.1.12
+Date: Fri, 23 Jan 2026 21:18:26 +0000
+Message-ID: <475105.rc2722877413@nixpkgs.nixlore.dev>
+In-Reply-To: <475105.patch.022296264ea6@nixpkgs.nixlore.dev>
+References: <475105@nixpkgs.nixlore.dev> <475105.patch.022296264ea6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475334#issuecomment-3792167145
-X-GitHub-Login: AndrielFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475105#discussion_r2722877413
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fix was merged to master last week in [#475201](https://github.com/NixOS/nixpkgs/pull/475201)
+> diff --git a/pkgs/by-name/vu/vulkanscenegraph/package.nix b/pkgs/by-name/vu/vulkanscenegraph/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    libxcb
+> +    vulkan-headers
+> +    vulkan-loader
+> +  ];
+> +
+> +  meta = {
+> +    description = "Vulkan & C++17 based Scene Graph Project";
+> +    homepage = "http://www.vulkanscenegraph.org";
 
-thank you man, good job!
+```suggestion
+    homepage = "https://www.vulkanscenegraph.org";
+```
