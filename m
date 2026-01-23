@@ -1,22 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] various: move qt6 applications to by-name (easy cases)
-Date: Thu, 22 Jan 2026 23:26:45 +0000
-Message-ID: <476463.rc2719016641@nixpkgs.nixlore.dev>
-In-Reply-To: <476463.rc2658766009@nixpkgs.nixlore.dev>
-References: <476463@nixpkgs.nixlore.dev> <476463.rc2658766009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.getjump: 2.8.0 -> 2.10.0
+Date: Fri, 23 Jan 2026 01:30:04 +0000
+Message-ID: <476528.r3695315583@nixpkgs.nixlore.dev>
+In-Reply-To: <476528@nixpkgs.nixlore.dev>
+References: <476528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476463#discussion_r2719016641
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476528#pullrequestreview-3695315583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1735,6 +1736,7 @@ mapAliases {
->    win-virtio = throw "'win-virtio' has been renamed to/replaced by 'virtio-win'"; # Converted to throw 2025-10-27
->    wineWayland = throw "'wineWayland' has been renamed to/replaced by 'wine-wayland'"; # Converted to throw 2025-10-27
->    winhelpcgi = throw "'winhelpcgi' has been removed as it was unmaintained upstream and broken with GCC 14"; # Added 2025-06-14
-> +  wireshark-qt = throw "'wireshark-qt' has been renamed to/replaced by 'wireshark'"; # Added 2026-01-03
+Approved.
 
-Yes, i'll remove wireshark-cli alias too
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
