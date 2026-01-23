@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/55] nano: add doc & man outputs (#482235)
-Date: Fri, 23 Jan 2026 12:06:39 +0000
-Message-ID: <483049.patch.b110e1aa89b5@nixpkgs.nixlore.dev>
-In-Reply-To: <483049@nixpkgs.nixlore.dev>
-References: <483049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb-dashboard: set pname instead of name
+Date: Fri, 23 Jan 2026 12:06:40 +0000
+Message-ID: <483017.r3697196473@nixpkgs.nixlore.dev>
+In-Reply-To: <483017@nixpkgs.nixlore.dev>
+References: <483017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/b110e1aa89b50a9575feabe145e8b36ebd7caf88
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483017#pullrequestreview-3697196473
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b110e1aa89b50a9575feabe145e8b36ebd7caf88 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
