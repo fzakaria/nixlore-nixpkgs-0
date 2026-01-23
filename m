@@ -1,47 +1,52 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: let `lib.makeScopeWithSplicing'` do its job
-Date: Fri, 23 Jan 2026 00:22:24 +0000
-Message-ID: <482863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: let lib.mkScopeWithSplicing do its job
+Date: Fri, 23 Jan 2026 00:22:25 +0000
+Message-ID: <482863.patch.69e5d2135c0d@nixpkgs.nixlore.dev>
+In-Reply-To: <482863@nixpkgs.nixlore.dev>
+References: <482863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482863/commits/69e5d2135c0d3f72d13fb5262c0c86f5c4d348ce
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #476822 and #480467 . If merged, #480005 should be reverted (on
+branch `staging`).
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Colin <colin@uninsane.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482863
-base-commit: 5e2f19eabc0267310e42f2d3cdf0b7a7d061640b
+ .../interpreters/python/cpython/default.nix          | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 13ede05bf2b7..b0fd13b6a928 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -152,8 +152,6 @@ let
+ 
+   passthru =
+     let
+-      # When we override the interpreter we also need to override the spliced versions of the interpreter
+-      inputs' = lib.filterAttrs (n: v: n != "passthruFun" && !lib.isDerivation v) inputs;
+       # Memoization of the splices to avoid re-evaluating this function for all combinations of splices e.g.
+       # python3.pythonOnBuildForHost.pythonOnBuildForTarget == python3.pythonOnBuildForTarget by consuming
+       # __splices as an arg and using the cache if populated.
+@@ -170,13 +168,9 @@ let
+       override =
+         attr:
+         let
+-          python = attr.override (
+-            inputs'
+-            // {
+-              self = python;
+-              __splices = splices;
+-            }
+-          );
++          python = attr.override {
++            self = python;
++          };
+         in
+         python;
+     in
