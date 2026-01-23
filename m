@@ -1,17 +1,29 @@
-From: "evysgarden" <evysgarden@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
-Date: Fri, 23 Jan 2026 19:43:51 +0000
-Message-ID: <482633.c3792052043@nixpkgs.nixlore.dev>
-In-Reply-To: <482633@nixpkgs.nixlore.dev>
-References: <482633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcp-language-server: init at 0.1.1
+Date: Fri, 23 Jan 2026 19:46:37 +0000
+Message-ID: <482929.c3792066871@nixpkgs.nixlore.dev>
+In-Reply-To: <482929@nixpkgs.nixlore.dev>
+References: <482929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482633#issuecomment-3792052043
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482929#issuecomment-3792066871
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the medusa package not building seems unrelated, there's an issue for that here: #481545
 
-.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482929`
+Commit: `404daf6a437da0927ee9f71faf0da6ec4edb7d36`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mcp-language-server
+- nixpkgs-manual
