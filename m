@@ -1,30 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchtune: skip failing tests on x86_64-linux
-Date: Fri, 23 Jan 2026 10:59:03 +0000
-Message-ID: <482990.c3789678484@nixpkgs.nixlore.dev>
-In-Reply-To: <482990@nixpkgs.nixlore.dev>
-References: <482990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] pyradio: add maintainer magicquark, install .desktop file and icon
+Date: Fri, 23 Jan 2026 11:01:23 +0000
+Message-ID: <483032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482990#issuecomment-3789678484
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #482876.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 482990`
-Commit: `ed6b0a3c1a285be898f4ade539aadd61f31e386b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.executorch
-- python313Packages.executorch.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/483032
+base-commit: c3e1ec734f60ddbea83b79e64a0b85128d8a2875
