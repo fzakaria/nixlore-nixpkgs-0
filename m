@@ -1,37 +1,70 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] incus: 6.20.0 -> 6.21.0
-Date: Fri, 23 Jan 2026 14:50:30 +0000
-Message-ID: <483095.patch.c3c52e0c4248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.incus: support user storage permissions change >= 6.21
+Date: Fri, 23 Jan 2026 14:50:31 +0000
+Message-ID: <483095.patch.667130a185b7@nixpkgs.nixlore.dev>
 In-Reply-To: <483095@nixpkgs.nixlore.dev>
 References: <483095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095/commits/c3c52e0c4248e07b206f695a72ffdc6f83e50b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095/commits/667130a185b7845ff80b458fe853f6dd66caf11d
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lxc/incus/releases/tag/v6.21.0
-
-https://github.com/advisories/GHSA-x6jc-phwx-hp32
-https://github.com/advisories/GHSA-7f67-crqm-jgh7
+Users can now read pools, but not their config
 ---
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/incus/incus-tests.nix | 41 +++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 81bca524d35c..7cb7224d8356 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  hash = "sha256-nhf7defhiFBHsqfZ6y+NN3TuteII6t8zCvpTsPsO+EE=";
--  version = "6.20.0";
--  vendorHash = "sha256-jIOV6vIkptHEuZcD/aS386o2M2AQHTjHngBxFi2tESA=";
-+  hash = "sha256-zn4U44aGBQGjCyvziIPKqhR6RbQJTR0yF8GkyxGeSMc=";
-+  version = "6.21.0";
-+  vendorHash = "sha256-ECk3gB94B5vv9N2S7beU6B3jSsq1x8vXtcpXg/KBHYI=";
-   patches = [ ];
-   nixUpdateExtraArgs = [
-     "--override-filename=pkgs/by-name/in/incus/package.nix"
+diff --git a/nixos/tests/incus/incus-tests.nix b/nixos/tests/incus/incus-tests.nix
+index 10470b36a795..094a98e261ca 100644
+--- a/nixos/tests/incus/incus-tests.nix
++++ b/nixos/tests/incus/incus-tests.nix
+@@ -201,18 +201,33 @@ in
+               server.succeed("systemctl --no-pager -l status apparmor.service")
+               server.wait_for_unit("apparmor.service")
+         ''
+-    +
+-      lib.optionalString cfg.feature.user # python
+-        ''
+-          with subtest("incus-user allows restricted access for users"):
+-              server.fail("incus project show user-1000")
+-              server.succeed("su - testuser bash -c 'incus list'")
+-              # a project is created dynamically for the user
+-              server.succeed("incus project show user-1000")
+-              # users shouldn't be able to list storage pools
+-              server.fail("su - testuser bash -c 'incus storage list'")
+-              # user can create an instance
+-              server.succeed("su - testuser bash -c 'incus create --empty'")
+-        ''
++    + lib.optionalString cfg.feature.user (
++      # python
++      ''
++        with subtest("incus-user allows restricted access for users"):
++            server.fail("incus project show user-1000")
++            server.succeed("su - testuser bash -c 'incus list'")
++            # a project is created dynamically for the user
++            server.succeed("incus project show user-1000")
++            # user can create an instance
++            server.succeed("su - testuser bash -c 'incus create --empty'")
++      ''
++      + lib.optionalString (lib.versionOlder cfg.package.version "6.21") ''
++        # users shouldn't be able to list storage pools
++        server.fail("su - testuser bash -c 'incus storage list'")
++      ''
++      + lib.optionalString (lib.versionAtLeast cfg.package.version "6.21") ''
++        # users shouldn't be able to read storage pools
++        server.succeed("su - testuser bash -c 'incus storage list'")
++
++        # pre-check that there is a pool source
++        pool_source = server.succeed("incus storage get default source").strip()
++        assert pool_source == "/var/lib/incus/storage-pools/default", f"Expected pool source /var/lib/incus/storage-pools/default, got {pool_source}"
++
++        # users shouldn't be able to read storage pool config
++        code, pool_source = server.execute("su - testuser bash -c 'incus storage get default source'")
++        assert pool_source.strip() == "", f"Expected empty string, got {pool_source}"
++      ''
++    )
+     + instanceScript;
+ }
