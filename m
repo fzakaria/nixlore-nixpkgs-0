@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastp: 1.0.1 -> 1.1.0
-Date: Fri, 23 Jan 2026 01:21:24 +0000
-Message-ID: <482886.patch.b25fc08aa707@nixpkgs.nixlore.dev>
-In-Reply-To: <482886@nixpkgs.nixlore.dev>
-References: <482886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-manager: 5.8.0 -> 5.9.0
+Date: Fri, 23 Jan 2026 01:21:52 +0000
+Message-ID: <482739.r3695299521@nixpkgs.nixlore.dev>
+In-Reply-To: <482739@nixpkgs.nixlore.dev>
+References: <482739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482886/commits/b25fc08aa707090629fae9abeb98b7691c4ad906
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482739#pullrequestreview-3695299521
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fa/fastp/package.nix b/pkgs/by-name/fa/fastp/package.nix
-index 9231ad91abbf..aa15a3497982 100644
---- a/pkgs/by-name/fa/fastp/package.nix
-+++ b/pkgs/by-name/fa/fastp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fastp";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenGene";
-     repo = "fastp";
-     rev = "v${version}";
--    sha256 = "sha256-NR41Hklcz2wOQ39OzQYaYs5+eGjSWxCtcTGDAixZCmg=";
-+    sha256 = "sha256-0hLq6r/XcYkF1J9LpiQ+qxh5MN4vDTRr5JibnIsq2J0=";
-   };
- 
-   buildInputs = [
+Works for me
+```
+❯ ./result/bin/ykman info
+Device type: YubiKey 5 NFC
+Serial number: <redacted>
+Firmware version: 5.2.7
+Form factor: Keychain (USB-A)
+Enabled USB interfaces: FIDO, CCID
+NFC transport is enabled
+
+Applications	USB          	NFC
+Yubico OTP  	Disabled     	Disabled
+FIDO U2F    	Enabled      	Enabled
+FIDO2       	Enabled      	Enabled
+OATH        	Disabled     	Disabled
+PIV         	Disabled     	Disabled
+OpenPGP     	Enabled      	Disabled
+YubiHSM Auth	Not available	Not available
+```
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
