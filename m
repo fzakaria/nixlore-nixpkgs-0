@@ -1,27 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubikey-manager: 5.8.0 -> 5.9.0
-Date: Fri, 23 Jan 2026 13:20:11 +0000
-Message-ID: <482739.rc2721168782@nixpkgs.nixlore.dev>
-In-Reply-To: <482739.rc2719232639@nixpkgs.nixlore.dev>
-References: <482739@nixpkgs.nixlore.dev> <482739.rc2719232639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: 7772 -> 7815
+Date: Fri, 23 Jan 2026 13:26:05 +0000
+Message-ID: <482721.c3790232798@nixpkgs.nixlore.dev>
+In-Reply-To: <482721@nixpkgs.nixlore.dev>
+References: <482721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482739#discussion_r2721168782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482721#issuecomment-3790232798
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-pskc/default.nix b/pkgs/development/python-modules/python-pskc/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pythonImportsCheck = [ "pskc" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/arthurdejong/python-pskc/releases/tag/${version}";
-> +    description = "Python module for handling PSKC files";
-> +    homepage = "https://github.com/arthurdejong/python-pskc";
-> +    license = lib.licenses.lgpl21Plus;
-> +    maintainers = [ ];
+@yuannan wants to merge this PR.
 
-I really do not want to collect more maintainership of packages right now 😅
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yuannan is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
