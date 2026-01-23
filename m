@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbabel: disable failing tests
-Date: Fri, 23 Jan 2026 13:40:55 +0000
-Message-ID: <482731.r3697528649@nixpkgs.nixlore.dev>
-In-Reply-To: <482731@nixpkgs.nixlore.dev>
-References: <482731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: install only limited node dependencies
+Date: Fri, 23 Jan 2026 13:42:09 +0000
+Message-ID: <483037.c3790292085@nixpkgs.nixlore.dev>
+In-Reply-To: <483037@nixpkgs.nixlore.dev>
+References: <483037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482731#pullrequestreview-3697528649
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483037#issuecomment-3790292085
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+@graham33 I'll do some testing with `opencode-desktop`. Maybe we can even add the `--production` flag, which skips the dev dependencies.
