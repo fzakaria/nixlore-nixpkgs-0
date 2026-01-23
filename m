@@ -1,45 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.executorch: skip failing tests on x86_64-linux
-Date: Fri, 23 Jan 2026 09:40:02 +0000
-Message-ID: <482990.patch.ed6b0a3c1a28@nixpkgs.nixlore.dev>
-In-Reply-To: <482990@nixpkgs.nixlore.dev>
-References: <482990@nixpkgs.nixlore.dev>
+Subject: FreeRDP has heap-buffer-overflow in planar_decompress_plane_rle
+Date: Fri, 23 Jan 2026 09:40:09 +0000
+Message-ID: <482991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482990/commits/ed6b0a3c1a285be898f4ade539aadd61f31e386b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482991
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/executorch/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+- [CVE-2026-23530](https://nvd.nist.gov/vuln/detail/CVE-2026-23530)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0086)
 
-diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
-index 95d8a94df950..bc2daeadad6b 100644
---- a/pkgs/development/python-modules/executorch/default.nix
-+++ b/pkgs/development/python-modules/executorch/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   pkgs,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -198,6 +199,15 @@ buildPythonPackage (finalAttrs: {
-     "test_resnet18_export_to_executorch"
-     "test_resnet50_export_to_executorch"
-     "test_vit_export_to_executorch"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
-+    # RuntimeError: Error in dlopen:
-+    # /tmp/AP8CBk/vision_encoder/data/aotinductor/model/chm6ca425mbz7jdmmwcbnyrm6x6tedrfmaoyr4vee625vxhjibbt.wrapper.so:
-+    # cannot enable executable stack as shared object requires: Invalid argument
-+    "TestImageTransform"
-+    "test_flamingo_vision_encoder"
-+    "test_llama3_2_text_decoder_aoti"
-+    "test_tile_positional_embedding_aoti"
-   ];
- 
-   meta = {
+## Description
+
+FreeRDP is a free implementation of the Remote Desktop Protocol. Prior to version 3.21.0,`freerdp_bitmap_decompress_planar` does not validate `nSrcWidth`/`nSrcHeight` against `planar->maxWidth`/`maxHeight` before RLE decode. A malicious server can trigger a client‑side heap buffer overflow, causing a crash (DoS) and potential heap corruption with code‑execution risk depending on allocator behavior and surrounding heap layout. Version 3.21.0 contains a patch for the issue.
+
+Affected packages
+- `freerdp` (3.15.0@nixos-25.05, 3.17.2@nixos-unstable)
+
+## Additional comment
+```
+Fixed in https://github.com/NixOS/nixpkgs/pull/481912 and https://github.com/NixOS/nixpkgs/pull/481941
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/482991
