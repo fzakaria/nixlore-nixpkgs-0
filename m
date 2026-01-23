@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sdl3-image: 3.2.6 -> 3.4.0, fix compilation with stb
-Date: Fri, 23 Jan 2026 11:03:13 +0000
-Message-ID: <482633.closed.1769166193@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 11:03:14 +0000
+Message-ID: <482633.reopened.1769166194@nixpkgs.nixlore.dev>
 In-Reply-To: <482633@nixpkgs.nixlore.dev>
 References: <482633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
