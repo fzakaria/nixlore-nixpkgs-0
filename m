@@ -1,32 +1,46 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare: use pname and version instead of name
-Date: Fri, 23 Jan 2026 10:21:08 +0000
-Message-ID: <483011.patch.494359cf70fd@nixpkgs.nixlore.dev>
-In-Reply-To: <483011@nixpkgs.nixlore.dev>
-References: <483011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fork-cleaner: use pname instead of name
+Date: Fri, 23 Jan 2026 10:21:22 +0000
+Message-ID: <483012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483011/commits/494359cf70fd5dcc504651e81073faf579ca3be1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483012
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flare/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/fl/flare/package.nix b/pkgs/by-name/fl/flare/package.nix
-index 97ecef417fa0..40816cf42efd 100644
---- a/pkgs/by-name/fl/flare/package.nix
-+++ b/pkgs/by-name/fl/flare/package.nix
-@@ -6,7 +6,8 @@
- }:
- 
- buildEnv {
--  name = "flare-1.14";
-+  pname = "flare";
-+  version = "1.14";
- 
-   paths = [
-     (callPackage ./engine.nix { })
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483012
+base-commit: 8b8475a4fce4e67a0d7e3de60334c9b0c0d49ffa
