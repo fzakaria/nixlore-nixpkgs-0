@@ -2,14 +2,14 @@ From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espflash: 4.2.0 -> 4.3.0
 Date: Fri, 23 Jan 2026 10:21:09 +0000
-Message-ID: <474106.c3789533676@nixpkgs.nixlore.dev>
+Message-ID: <474106.closed.1769163669@nixpkgs.nixlore.dev>
 In-Reply-To: <474106@nixpkgs.nixlore.dev>
 References: <474106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474106#issuecomment-3789533676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474106
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/471314 .
+Closed without merging.
