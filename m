@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub: use stable savannah repositories
-Date: Fri, 23 Jan 2026 08:45:27 +0000
-Message-ID: <482719.closed.1769157927@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jan 2026 08:45:28 +0000
+Message-ID: <482719.reopened.1769157928@nixpkgs.nixlore.dev>
 In-Reply-To: <482719@nixpkgs.nixlore.dev>
 References: <482719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
