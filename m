@@ -1,15 +1,19 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openroad: 2.0-unstable-2025-03-01 -> 26Q1
-Date: Fri, 23 Jan 2026 09:40:30 +0000
-Message-ID: <477789.c3789327047@nixpkgs.nixlore.dev>
-In-Reply-To: <477789@nixpkgs.nixlore.dev>
-References: <477789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
+Date: Fri, 23 Jan 2026 09:41:41 +0000
+Message-ID: <477665.r3696647511@nixpkgs.nixlore.dev>
+In-Reply-To: <477665@nixpkgs.nixlore.dev>
+References: <477665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477789#issuecomment-3789327047
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#pullrequestreview-3696647511
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After your approval, @NickCao, and the merge-bot being eligible to merge, I'm going merge. I hope that's ok, @GaetanLepage.
+Approved.
+
+Anything to add @k900 @alyssais?
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
