@@ -1,51 +1,189 @@
-From: "TwoUnderscorez" <TwoUnderscorez@users.noreply.github.com>
+From: "Ron Yutkin" <ron@yutk.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add mfcj4540dw driver
-Date: Fri, 23 Jan 2026 17:15:20 +0000
-Message-ID: <483119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mfcj4540dw: init at 3.5.0-1
+Date: Fri, 23 Jan 2026 17:15:21 +0000
+Message-ID: <483119.patch.8286c7960e23@nixpkgs.nixlore.dev>
+In-Reply-To: <483119@nixpkgs.nixlore.dev>
+References: <483119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483119/commits/8286c7960e2363edd9327c223e188d5e7307c84f
 X-GitHub-Login: TwoUnderscorez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Added driver for Brother MFC-J4540DW for cups.
-  - Works over USB.
-  - Works over WLAN with IPP.
-  - Works on AArch64 over USB if you set `boot.binfmt.emulatedSystems = ["x86_64-linux"];` (Tested on RPI 3B+).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483119
-base-commit: aa69f697b4deeaef6aaa20fceab7beed04664b9d
+ pkgs/by-name/mf/mfcj4540dw/package.nix | 164 +++++++++++++++++++++++++
+ 1 file changed, 164 insertions(+)
+ create mode 100644 pkgs/by-name/mf/mfcj4540dw/package.nix
+
+diff --git a/pkgs/by-name/mf/mfcj4540dw/package.nix b/pkgs/by-name/mf/mfcj4540dw/package.nix
+new file mode 100644
+index 000000000000..cfc816d7748b
+--- /dev/null
++++ b/pkgs/by-name/mf/mfcj4540dw/package.nix
+@@ -0,0 +1,164 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  dpkg,
++  makeWrapper,
++  perl,
++  bbe,
++  cups,
++  ghostscript,
++  which,
++  gnused,
++  gnugrep,
++  coreutils-full,
++  autoPatchelfHook,
++}:
++let
++  # Driver information
++  driverModel = "mfcj4540dw";
++  driverVersion = "3.5.0-1";
++  driverPrinterDir = "opt/brother/Printers";
++  driverArch = builtins.elemAt (lib.splitString "-" stdenv.hostPlatform.system) 0;
++  driverInfDir = "${driverPrinterDir}/${driverModel}/inf";
++  driverLpDir = "${driverPrinterDir}/${driverModel}/lpd";
++  driverCupsWrapper = "${driverPrinterDir}/${driverModel}/cupswrapper";
++  debugLvl = "0"; # Once you're done debugging set this to 0 (cups reads from stdout of the wrapper, so the logs break it if left enabled)
++in
++stdenv.mkDerivation {
++  pname = driverModel;
++  version = driverVersion;
++
++  src = fetchurl {
++    url = "https://download.brother.com/welcome/dlf105305/${driverModel}pdrv-${driverVersion}.i386.deb";
++    hash = "sha256-pdo/UWsAdZeebSXD9tReiA73qkhuclzt/CDXy50NunQ=";
++  };
++
++  unpackPhase = ''
++    dpkg -x $src .
++  '';
++
++  nativeBuildInputs = [
++    bbe
++    dpkg
++    makeWrapper
++    perl
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    cups
++    perl
++    stdenv.cc.libc
++    ghostscript
++    which
++    gnused
++    gnugrep
++    coreutils-full
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  dontBuild = true;
++
++  patchPhase = ''
++    WRAPPER=${driverCupsWrapper}/brother_lpdwrapper_${driverModel}
++
++    # Patching paths in scripts and setting debug level
++    substituteInPlace $WRAPPER \
++      --replace-fail "basedir =~" "basedir = \"$out/${driverPrinterDir}/${driverModel}\"; #" \
++      --replace-fail "PRINTER =~" "PRINTER = \"${driverModel}\"; #" \
++      --replace-fail "\$DEBUG=0;" "\$DEBUG=${debugLvl};" \
++      --replace-fail 'my $LPDFILTER   =$basedir."lpd/filter_".$PRINTER;' 'my $LPDFILTER   =$basedir."/lpd/filter_".$PRINTER;' \
++      --replace-fail "\`cp " "\`cp -p " \
++      --replace-fail "\$TEMPRC\`" "\$TEMPRC; chmod a+rw \$TEMPRC\`" \
++      --replace-fail "\`mv " "\`cp -p "
++
++    substituteInPlace ${driverInfDir}/setupPrintcapij \
++      --replace-fail "/etc/printcap" "$out/etc/printcap" \
++      --replace-fail "/${driverPrinterDir}" "$out/${driverPrinterDir}" \
++      --replace-fail "/var/spool/lpd" "$out/var/spool/lpd"
++
++    substituteInPlace ${driverCupsWrapper}/cupswrapper${driverModel} \
++      --replace-fail "/usr/share" "$out/share"
++
++    substituteInPlace ${driverLpDir}/filter_${driverModel} \
++      --replace-fail 'PRINTER =~' 'PRINTER = "${driverModel}"; #'\
++      --replace-fail "BR_PRT_PATH =~ " "BR_PRT_PATH = \"$out/${driverPrinterDir}/${driverModel}\"; #"\
++      --replace-fail "my \$BRCONV=" "my \$BRCONV=\"$out/${driverLpDir}/br${driverModel}filter\"; #"\
++      --replace-fail "\$PAPERINF=" "\$PAPERINF=\"$out/${driverInfDir}/paperinfij2\" ;#"\
++      --replace-fail "\$IMAGABLE=" "\$IMAGABLE=\"$out/${driverInfDir}/ImagingArea\" ;#"
++
++    # Patching hard-coded paths in binary ELFs
++    files=(${driverLpDir}/${driverArch}/br${driverModel}filter ${driverLpDir}/${driverArch}/brprintconf_${driverModel})
++    search="/opt/brother/Printers/"
++    replace="lopt/brother/Printers/"
++    for f in "''${files[@]}"; do
++        bbe -e "s|$search|$replace|" "$f" -o "$f.tmp" && mv "$f.tmp" "$f"
++        chmod +x "$f"
++    done
++  '';
++
++  installPhase = ''
++    CUPSFILTER_DIR=$out/lib/cups/filter
++    CUPSPPD_DIR=$out/share/cups/model
++
++    runHook preInstall
++
++    mkdir -p $out
++    cp -rp ./opt $out/
++    mkdir -p $out/var/spool/lpd $out/etc $out/share $out/bin $CUPSFILTER_DIR $CUPSPPD_DIR
++    ln -s $out/opt $out/lopt
++
++    # The scripts use core utilities, add them to the path.
++    makeWrapper \
++      $out/${driverCupsWrapper}/brother_lpdwrapper_${driverModel} \
++      $CUPSFILTER_DIR/brother_lpdwrapper_${driverModel} \
++      --prefix PATH : ${coreutils-full}/bin \
++      --prefix PATH : ${gnused}/bin \
++      --prefix PATH : ${gnugrep}/bin
++
++    wrapProgram $out/${driverLpDir}/filter_${driverModel} \
++      --prefix PATH ":" "${ghostscript}/bin" \
++      --prefix PATH ":" "${which}/bin"
++
++    # Install cups ppd file
++    ln -s $out/${driverCupsWrapper}/brother_${driverModel}_printer_en.ppd $CUPSPPD_DIR
++
++    # Follow steps in the deb postinst script.
++    ## postinst:4, also chdir so that the path patch from patchPhase works correctly
++    mkdir -p $out/${driverLpDir}
++    makeWrapper $out/${driverLpDir}/${driverArch}/br${driverModel}filter \
++      $out/${driverLpDir}/br${driverModel}filter \
++       --chdir $out
++
++    makeWrapper $out/${driverLpDir}/${driverArch}/brprintconf_${driverModel} \
++      $out/${driverLpDir}/brprintconf_${driverModel} \
++      --chdir $out
++
++    ## postinst:11
++    $out/${driverInfDir}/setupPrintcapij ${driverModel} -i
++    ## postinst:12
++    $out/${driverCupsWrapper}/cupswrapper${driverModel}
++
++    ## postinst:14-22 selinux stuff I couldn't be bothered with
++    ## postinst:23
++    ln -s $out/${driverLpDir}/brprintconf_${driverModel} $out/bin/brprintconf_${driverModel}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Brother MFC-J4540DW driver";
++    downloadPage = "https://www.brother.com.au/en/support/mfc-j4540dw/downloads";
++    homepage = "http://www.brother.com/";
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = [ ];
++    platforms = [
++      "i686-linux"
++      "x86_64-linux"
++    ];
++  };
++}
