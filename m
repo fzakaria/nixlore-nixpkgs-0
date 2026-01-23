@@ -1,32 +1,28 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: 18.6.3 -> 18.6.4
-Date: Fri, 23 Jan 2026 07:45:22 +0000
-Message-ID: <482949.c3788827106@nixpkgs.nixlore.dev>
-In-Reply-To: <482949@nixpkgs.nixlore.dev>
-References: <482949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 12.18.0 -> 12.19.2
+Date: Fri, 23 Jan 2026 07:45:40 +0000
+Message-ID: <482848.c3788828327@nixpkgs.nixlore.dev>
+In-Reply-To: <482848@nixpkgs.nixlore.dev>
+References: <482848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482949#issuecomment-3788827106
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482848#issuecomment-3788828327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mariuskimmina wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mariuskimmina is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mariuskimmina is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 482949`
-Commit: `69fbd6cdde46aec4e75b66422b8079df7abca234`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- gitaly
-- gitlab
-- gitlab-container-registry
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
