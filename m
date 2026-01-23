@@ -1,22 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cuda-bindings: init at 12.8.0
-Date: Fri, 23 Jan 2026 08:30:47 +0000
-Message-ID: <482638.c3789041346@nixpkgs.nixlore.dev>
-In-Reply-To: <482638@nixpkgs.nixlore.dev>
-References: <482638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: init at 1.1.0
+Date: Fri, 23 Jan 2026 08:32:35 +0000
+Message-ID: <482825.c3789047422@nixpkgs.nixlore.dev>
+In-Reply-To: <482825@nixpkgs.nixlore.dev>
+References: <482825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482638#issuecomment-3789041346
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482825#issuecomment-3789047422
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As you said in the torch PR, it already works with CUDA without cuda-bindings, is this actually required?
+## `nixpkgs-review` result
 
-The simple test I ran didn't seem to require it, however `cuda-bindings` is listed as a torch dependency:
-```
-❯ cat result/lib/python3.13/site-packages/torch-2.10.0+cu128.dist-info/METADATA | grep cuda-bindings
-Requires-Dist: cuda-bindings==12.9.4; platform_system == "Linux"
-```
-I confirmed this by installing `torch==2.10.0` in a venv. It does come with `cuda-bindings`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482825`
+Commit: `25e3456a2e241fc109cc4f169abb61280ce52e12`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tonearm
