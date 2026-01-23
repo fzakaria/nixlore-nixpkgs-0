@@ -1,217 +1,231 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] python3Packages.acquire: migrate to by-name
-Date: Fri, 23 Jan 2026 01:28:36 +0000
-Message-ID: <482889.patch.603a0a870ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] python3Packages.actdiag: migrate to by-name
+Date: Fri, 23 Jan 2026 01:28:37 +0000
+Message-ID: <482889.patch.d10c9febfb1c@nixpkgs.nixlore.dev>
 In-Reply-To: <482889@nixpkgs.nixlore.dev>
 References: <482889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/603a0a870ae8b61676855aa23913a91462151b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482889/commits/d10c9febfb1c4a456124ee0dc0d9c48271ec75dd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/acquire/package.nix           |  4 ++
- pkgs/by-name/ac/acquire/unwrapped.nix         | 72 +++++++++++++++++++
- .../python-modules/acquire/default.nix        | 72 -------------------
+ .../ac/actdiag/fix_test_generate.patch        | 22 +++++++++
+ pkgs/by-name/ac/actdiag/package.nix           |  4 ++
+ pkgs/by-name/ac/actdiag/unwrapped.nix         | 49 +++++++++++++++++++
+ .../python-modules/actdiag/default.nix        | 49 -------------------
+ .../actdiag/fix_test_generate.patch           | 22 ---------
  pkgs/top-level/all-packages.nix               |  2 -
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 77 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/ac/acquire/package.nix
- create mode 100644 pkgs/by-name/ac/acquire/unwrapped.nix
- delete mode 100644 pkgs/development/python-modules/acquire/default.nix
+ 7 files changed, 76 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/ac/actdiag/fix_test_generate.patch
+ create mode 100644 pkgs/by-name/ac/actdiag/package.nix
+ create mode 100644 pkgs/by-name/ac/actdiag/unwrapped.nix
+ delete mode 100644 pkgs/development/python-modules/actdiag/default.nix
+ delete mode 100644 pkgs/development/python-modules/actdiag/fix_test_generate.patch
 
-diff --git a/pkgs/by-name/ac/acquire/package.nix b/pkgs/by-name/ac/acquire/package.nix
+diff --git a/pkgs/by-name/ac/actdiag/fix_test_generate.patch b/pkgs/by-name/ac/actdiag/fix_test_generate.patch
 new file mode 100644
-index 000000000000..04dbb74ba59d
+index 000000000000..95dbf5887268
 --- /dev/null
-+++ b/pkgs/by-name/ac/acquire/package.nix
++++ b/pkgs/by-name/ac/actdiag/fix_test_generate.patch
+@@ -0,0 +1,22 @@
++diff --git a/src/actdiag/tests/test_generate_diagram.py b/src/actdiag/tests/test_generate_diagram.py
++index c5ee3d5..a74a151 100644
++--- a/src/actdiag/tests/test_generate_diagram.py
+++++ b/src/actdiag/tests/test_generate_diagram.py
++@@ -16,16 +16,6 @@
++ import os
++ 
++ from blockdiag.tests.test_generate_diagram import (get_diagram_files,
++-                                                   testcase_generator)
+++                                                   test_generate_with_separate)
++ 
++-import actdiag.command
++ 
++-
++-def test_generate():
++-    mainfunc = actdiag.command.main
++-    basepath = os.path.dirname(__file__)
++-    files = get_diagram_files(basepath)
++-    options = []
++-
++-    for testcase in testcase_generator(basepath, mainfunc, files, options):
++-        yield testcase
+diff --git a/pkgs/by-name/ac/actdiag/package.nix b/pkgs/by-name/ac/actdiag/package.nix
+new file mode 100644
+index 000000000000..bba6abed40cf
+--- /dev/null
++++ b/pkgs/by-name/ac/actdiag/package.nix
 @@ -0,0 +1,4 @@
 +{
 +  python3Packages,
 +}:
-+python3Packages.toPythonApplication python3Packages.acquire
-diff --git a/pkgs/by-name/ac/acquire/unwrapped.nix b/pkgs/by-name/ac/acquire/unwrapped.nix
++python3Packages.toPythonApplication python3Packages.actdiag
+diff --git a/pkgs/by-name/ac/actdiag/unwrapped.nix b/pkgs/by-name/ac/actdiag/unwrapped.nix
 new file mode 100644
-index 000000000000..bfd005e9a55d
+index 000000000000..2f25a2f79e2c
 --- /dev/null
-+++ b/pkgs/by-name/ac/acquire/unwrapped.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/by-name/ac/actdiag/unwrapped.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
++  blockdiag,
 +  buildPythonPackage,
-+  defusedxml,
-+  dissect-cstruct,
-+  dissect-target,
 +  fetchFromGitHub,
-+  minio,
-+  pycryptodome,
 +  pytestCheckHook,
-+  requests,
-+  requests-toolbelt,
-+  rich,
 +  setuptools,
-+  setuptools-scm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "acquire";
-+  version = "3.21";
++  pname = "actdiag";
++  version = "3.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "fox-it";
-+    repo = "acquire";
++    owner = "blockdiag";
++    repo = "actdiag";
 +    tag = version;
-+    hash = "sha256-CVwPMMQFGqvyxm5tK7JMEX8/dgiF25wwRNaLNfLLWto=";
++    hash = "sha256-WmprkHOgvlsOIg8H77P7fzEqxGnj6xaL7Df7urRkg3o=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  patches = [ ./fix_test_generate.patch ];
 +
-+  dependencies = [
-+    defusedxml
-+    dissect-cstruct
-+    dissect-target
-+  ];
++  build-system = [ setuptools ];
 +
-+  optional-dependencies = {
-+    full = [
-+      dissect-target
-+      minio
-+      pycryptodome
-+      requests
-+      requests-toolbelt
-+      rich
-+    ]
-+    ++ dissect-target.optional-dependencies.full;
-+  };
++  propagatedBuildInputs = [ blockdiag ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.full;
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  enabledTestPaths = [ "src/actdiag/tests/" ];
 +
 +  disabledTests = [
-+    "output_encrypt"
-+    "test_collector_collect_glob"
-+    "test_collector_collect_path_with_dir"
-+    "test_misc_osx"
-+    "test_misc_unix"
++    # AttributeError: 'TestRstDirectives' object has no attribute 'assertRegexpMatches'
++    "svg"
++    "noviewbox"
 +  ];
 +
-+  pythonImportsCheck = [ "acquire" ];
++  pythonImportsCheck = [ "actdiag" ];
 +
 +  meta = {
-+    description = "Tool to quickly gather forensic artifacts from disk images or a live system";
-+    homepage = "https://github.com/fox-it/acquire";
-+    changelog = "https://github.com/fox-it/acquire/releases/tag/${src.tag}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
++    description = "Generate activity-diagram image from spec-text file (similar to Graphviz)";
++    homepage = "http://blockdiag.com/";
++    changelog = "https://github.com/blockdiag/actdiag/blob/${version}/CHANGES.rst";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bjornfor ];
++    mainProgram = "actdiag";
++    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/acquire/default.nix b/pkgs/development/python-modules/acquire/default.nix
+diff --git a/pkgs/development/python-modules/actdiag/default.nix b/pkgs/development/python-modules/actdiag/default.nix
 deleted file mode 100644
-index bfd005e9a55d..000000000000
---- a/pkgs/development/python-modules/acquire/default.nix
+index 2f25a2f79e2c..000000000000
+--- a/pkgs/development/python-modules/actdiag/default.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
+-  blockdiag,
 -  buildPythonPackage,
--  defusedxml,
--  dissect-cstruct,
--  dissect-target,
 -  fetchFromGitHub,
--  minio,
--  pycryptodome,
 -  pytestCheckHook,
--  requests,
--  requests-toolbelt,
--  rich,
 -  setuptools,
--  setuptools-scm,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "acquire";
--  version = "3.21";
+-  pname = "actdiag";
+-  version = "3.0.0";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "fox-it";
--    repo = "acquire";
+-    owner = "blockdiag";
+-    repo = "actdiag";
 -    tag = version;
--    hash = "sha256-CVwPMMQFGqvyxm5tK7JMEX8/dgiF25wwRNaLNfLLWto=";
+-    hash = "sha256-WmprkHOgvlsOIg8H77P7fzEqxGnj6xaL7Df7urRkg3o=";
 -  };
 -
--  build-system = [
--    setuptools
--    setuptools-scm
--  ];
+-  patches = [ ./fix_test_generate.patch ];
 -
--  dependencies = [
--    defusedxml
--    dissect-cstruct
--    dissect-target
--  ];
+-  build-system = [ setuptools ];
 -
--  optional-dependencies = {
--    full = [
--      dissect-target
--      minio
--      pycryptodome
--      requests
--      requests-toolbelt
--      rich
--    ]
--    ++ dissect-target.optional-dependencies.full;
--  };
+-  propagatedBuildInputs = [ blockdiag ];
 -
--  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.full;
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  enabledTestPaths = [ "src/actdiag/tests/" ];
 -
 -  disabledTests = [
--    "output_encrypt"
--    "test_collector_collect_glob"
--    "test_collector_collect_path_with_dir"
--    "test_misc_osx"
--    "test_misc_unix"
+-    # AttributeError: 'TestRstDirectives' object has no attribute 'assertRegexpMatches'
+-    "svg"
+-    "noviewbox"
 -  ];
 -
--  pythonImportsCheck = [ "acquire" ];
+-  pythonImportsCheck = [ "actdiag" ];
 -
 -  meta = {
--    description = "Tool to quickly gather forensic artifacts from disk images or a live system";
--    homepage = "https://github.com/fox-it/acquire";
--    changelog = "https://github.com/fox-it/acquire/releases/tag/${src.tag}";
--    license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ fab ];
+-    description = "Generate activity-diagram image from spec-text file (similar to Graphviz)";
+-    homepage = "http://blockdiag.com/";
+-    changelog = "https://github.com/blockdiag/actdiag/blob/${version}/CHANGES.rst";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ bjornfor ];
+-    mainProgram = "actdiag";
+-    platforms = lib.platforms.unix;
 -  };
 -}
+diff --git a/pkgs/development/python-modules/actdiag/fix_test_generate.patch b/pkgs/development/python-modules/actdiag/fix_test_generate.patch
+deleted file mode 100644
+index 95dbf5887268..000000000000
+--- a/pkgs/development/python-modules/actdiag/fix_test_generate.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/src/actdiag/tests/test_generate_diagram.py b/src/actdiag/tests/test_generate_diagram.py
+-index c5ee3d5..a74a151 100644
+---- a/src/actdiag/tests/test_generate_diagram.py
+-+++ b/src/actdiag/tests/test_generate_diagram.py
+-@@ -16,16 +16,6 @@
+- import os
+- 
+- from blockdiag.tests.test_generate_diagram import (get_diagram_files,
+--                                                   testcase_generator)
+-+                                                   test_generate_with_separate)
+- 
+--import actdiag.command
+- 
+--
+--def test_generate():
+--    mainfunc = actdiag.command.main
+--    basepath = os.path.dirname(__file__)
+--    files = get_diagram_files(basepath)
+--    options = []
+--
+--    for testcase in testcase_generator(basepath, mainfunc, files, options):
+--        yield testcase
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e68b19ffe42..fe27fbb01918 100644
+index fe27fbb01918..ef4fc1bf8952 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -973,8 +973,6 @@ with pkgs;
  
    _7zz-rar = _7zz.override { enableUnfree = true; };
  
--  acquire = with python3Packages; toPythonApplication acquire;
+-  actdiag = with python3.pkgs; toPythonApplication actdiag;
 -
-   actdiag = with python3.pkgs; toPythonApplication actdiag;
- 
    opnplug = adlplug.override { type = "OPN"; };
+ 
+   aflplusplus = callPackage ../tools/security/aflplusplus { wine = null; };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4a2127430e3..7233c869f65a 100644
+index 7233c869f65a..0beb8bc76847 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -55,7 +55,7 @@ self: super: with self; {
- 
-   acme-tiny = callPackage ../development/python-modules/acme-tiny { };
- 
--  acquire = callPackage ../development/python-modules/acquire { };
-+  acquire = callPackage ../by-name/ac/acquire/unwrapped.nix { };
+@@ -59,7 +59,7 @@ self: super: with self; {
  
    acres = callPackage ../development/python-modules/acres { };
+ 
+-  actdiag = callPackage ../development/python-modules/actdiag { };
++  actdiag = callPackage ../by-name/ac/actdiag/unwrapped.nix { };
+ 
+   actron-neo-api = callPackage ../development/python-modules/actron-neo-api { };
  
