@@ -1,30 +1,29 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/periodic-merge: link the target branch on GitHub when posting failure
-Date: Fri, 23 Jan 2026 22:15:24 +0000
-Message-ID: <483198.patch.4ca189810020@nixpkgs.nixlore.dev>
-In-Reply-To: <483198@nixpkgs.nixlore.dev>
-References: <483198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtsm: 4.0.2 -> 4.4.1
+Date: Fri, 23 Jan 2026 22:15:57 +0000
+Message-ID: <483196.c3792794501@nixpkgs.nixlore.dev>
+In-Reply-To: <483196@nixpkgs.nixlore.dev>
+References: <483196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483198/commits/4ca189810020f42cf615554f779774b8c2728708
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483196#issuecomment-3792794501
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it easier to determine whether someone else has already manually merged.
----
- .github/workflows/periodic-merge.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 58e454d13cd6..543ad15bd338 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -65,5 +65,5 @@ jobs:
-         with:
-           issue-number: 105153
-           body: |
--            Periodic merge from `${{ inputs.from }}` into `${{ inputs.into }}` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
-+            Periodic merge from `${{ inputs.from }}` into `[${{ inputs.into }}](https://github.com/NixOS/nixpkgs/tree/${{ inputs.into }})` has [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
-           token: ${{ steps.app-token.outputs.token }}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483196`
+Commit: `aafdb39c9bb7cb2145465907e6a71443078f64cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kmscon
+- libtsm
+- nixpkgs-manual
