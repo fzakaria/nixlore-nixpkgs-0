@@ -1,17 +1,27 @@
-From: "Mohabdo21" <Mohabdo21@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-settings-daemon, gnome-shell: crash on Handsfree Bluetooth connection
-Date: Fri, 23 Jan 2026 01:21:43 +0000
-Message-ID: <475202.c3787669606@nixpkgs.nixlore.dev>
-In-Reply-To: <475202@nixpkgs.nixlore.dev>
-References: <475202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-facter: 0.4.2 -> 0.4.3
+Date: Fri, 23 Jan 2026 09:31:41 +0000
+Message-ID: <475249.c3789290214@nixpkgs.nixlore.dev>
+In-Reply-To: <475249@nixpkgs.nixlore.dev>
+References: <475249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475202#issuecomment-3787669606
-X-GitHub-Login: Mohabdo21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475249#issuecomment-3789290214
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@Mohabdo21](https://github.com/Mohabdo21) are you able to use the handsfree profile at all though? I actually need to be able to use the microphone
+## `nixpkgs-review` result
 
-yes @Jesin , i'm able to use handsfree, you just need to switch the sound output manually instead of rely on wireplumber to make the auto-switch (the actual issue)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 475249`
+Commit: `80a5efd38e81ca5b36b55973d865e847705f5347`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixos-facter
