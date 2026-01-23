@@ -1,27 +1,24 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darkmx: init at 1.42
-Date: Fri, 23 Jan 2026 14:34:00 +0000
-Message-ID: <483088.c3790524761@nixpkgs.nixlore.dev>
-In-Reply-To: <483088@nixpkgs.nixlore.dev>
-References: <483088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.83 -> 2.21.11
+Date: Fri, 23 Jan 2026 14:38:52 +0000
+Message-ID: <483090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483088#issuecomment-3790524761
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #481710.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 483088`
-Commit: `f277e1ec83e082c97c4ce59525a67c8fb172121b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- darkmx
+GitHub: https://github.com/NixOS/nixpkgs/pull/483090
+base-commit: 4610eed7065617d0d6baa68e0997e3617da6f1e7
