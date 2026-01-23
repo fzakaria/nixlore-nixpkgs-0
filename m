@@ -1,31 +1,52 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/jfs: use lib.getBin
-Date: Fri, 23 Jan 2026 10:37:47 +0000
-Message-ID: <483024.patch.abd697c8309e@nixpkgs.nixlore.dev>
-In-Reply-To: <483024@nixpkgs.nixlore.dev>
-References: <483024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] masscan: fix wrapper
+Date: Fri, 23 Jan 2026 10:38:33 +0000
+Message-ID: <483025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483024/commits/abd697c8309eed6592555cb709a32833acc3da0f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483025
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/jfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This fixes masscan wrapper - sets `LD_LIBRARY_PATH` correctly. Without it, it complains about libpcap missing:
+```
+$ masscan
+[-] FAIL: failed to load libpcap shared library
+    [hint]: you must install libpcap or WinPcap
+```
+## Things done
 
-diff --git a/nixos/modules/tasks/filesystems/jfs.nix b/nixos/modules/tasks/filesystems/jfs.nix
-index dde1506cfecf..f147eaea54b8 100644
---- a/nixos/modules/tasks/filesystems/jfs.nix
-+++ b/nixos/modules/tasks/filesystems/jfs.nix
-@@ -18,7 +18,7 @@ in
-     boot.initrd.kernelModules = mkIf inInitrd [ "jfs" ];
- 
-     boot.initrd.extraUtilsCommands = mkIf (inInitrd && !config.boot.initrd.systemd.enable) ''
--      copy_bin_and_libs ${pkgs.jfsutils}/sbin/fsck.jfs
-+      copy_bin_and_libs ${lib.getBin pkgs.jfsutils}/sbin/fsck.jfs
-     '';
- 
-     boot.initrd.systemd.initrdBin = mkIf inInitrd [ pkgs.jfsutils ];
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483025
+base-commit: 26d344c778dfb2a2229530045795ef025a9994a4
