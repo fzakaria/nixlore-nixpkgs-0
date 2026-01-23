@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
-Date: Fri, 23 Jan 2026 03:14:04 +0000
-Message-ID: <481815.r3695485341@nixpkgs.nixlore.dev>
-In-Reply-To: <481815@nixpkgs.nixlore.dev>
-References: <481815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
+Date: Fri, 23 Jan 2026 04:04:38 +0000
+Message-ID: <481847.c3788082158@nixpkgs.nixlore.dev>
+In-Reply-To: <481847@nixpkgs.nixlore.dev>
+References: <481847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#pullrequestreview-3695485341
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3788082158
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No, it's there in the tags: https://github.com/tailscale/tailscale/tree/v1.94.0
 
-Everything here looks good other than a couple nits.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+1.94.1 is there too: https://github.com/tailscale/tailscale/tree/v1.94.1
