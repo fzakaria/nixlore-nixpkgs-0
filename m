@@ -1,28 +1,80 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-mcp-server: 0.3.3 -> 0.4.0
-Date: Fri, 23 Jan 2026 18:41:15 +0000
-Message-ID: <482904.c3791740700@nixpkgs.nixlore.dev>
-In-Reply-To: <482904@nixpkgs.nixlore.dev>
-References: <482904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balatro: add official icon
+Date: Fri, 23 Jan 2026 18:46:03 +0000
+Message-ID: <482912.c3791761891@nixpkgs.nixlore.dev>
+In-Reply-To: <482912@nixpkgs.nixlore.dev>
+References: <482912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482904#issuecomment-3791740700
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482912#issuecomment-3791761891
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pilz0 wants to merge this PR.
+I kinda nerdsniped myself with that suggestion :rofl:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: pilz0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pilz0 is a maintainer of all touched packages.
+Here's a minimal fetcher that seems to work for google play icons. (No worries if this is more complexity than you'd like to introduce in this PR - the suggestion to have `withIcon ? false` seems good too.)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+fetcher.nix
+```nix
+{
+  lib,
+  python3,
+  runCommand,
+}:
+lib.makeOverridable (
+  {
+    appid,
+    hash ? "",
+  }:
+  runCommand "${appid}.png" {
+
+    nativeBuildInputs = [
+      python3
+    ];
+
+    outputHashAlgo = null;
+    outputHashMode = "flat";
+    outputHash = if hash != "" then hash else lib.fakeHash;
+
+    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+
+    # assume play store icons are unfree
+    meta.license = lib.licenses.unfree;
+  } ''
+    python3 ${./fetcher.py} '${appid}' "$out"
+  ''
+)
+```
+
+fetcher.py
+```py
+#!/usr/bin/env python3
+
+import ssl
+import sys
+import urllib.request
+from html.parser import HTMLParser
+
+appid = sys.argv[1]
+outpath = sys.argv[2]
+
+# This seems like the only way to disable SSL with urlretrieve?
+ssl._create_default_https_context = ssl._create_unverified_context
+
+class IconScraper(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta" and attrs[0] == ("property", "og:image"):
+            assert attrs[1][0] == "content"
+            icon_url = attrs[1][1]
+            urllib.request.urlretrieve(icon_url, outpath)
+            sys.exit(0)
+
+url=f"https://play.google.com/store/apps/details?id={appid}"
+contents = urllib.request.urlopen(url).read()
+IconScraper().feed(str(contents))
+
+# If we get this far, something went wrong :(
+sys.exit(1)
+```
