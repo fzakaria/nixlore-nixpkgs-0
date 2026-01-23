@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sub-store: 2.20.83 -> 2.21.11
-Date: Fri, 23 Jan 2026 14:38:52 +0000
-Message-ID: <483090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sub-store: 2.20.83 -> 2.21.11
+Date: Fri, 23 Jan 2026 14:38:53 +0000
+Message-ID: <483090.patch.1858d23cf336@nixpkgs.nixlore.dev>
+In-Reply-To: <483090@nixpkgs.nixlore.dev>
+References: <483090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483090/commits/1858d23cf336d7e73658a254d919ec39e40540f5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481710.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e19c397933ebd29e2e8aafcf1a058f5354406427)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483090
-base-commit: 4610eed7065617d0d6baa68e0997e3617da6f1e7
+ pkgs/by-name/su/sub-store/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/su/sub-store/package.nix b/pkgs/by-name/su/sub-store/package.nix
+index 05c5ec2b0fa9..c749c5fd5fe5 100644
+--- a/pkgs/by-name/su/sub-store/package.nix
++++ b/pkgs/by-name/su/sub-store/package.nix
+@@ -15,13 +15,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "sub-store";
+-  version = "2.20.83";
++  version = "2.21.11";
+ 
+   src = fetchFromGitHub {
+     owner = "sub-store-org";
+     repo = "Sub-Store";
+     tag = finalAttrs.version;
+-    hash = "sha256-UfNioH6WfnxjvBG5NJTz1h9I1lOxtxUVDGW4jRj3m2E=";
++    hash = "sha256-JYXNeswcM5dmchAxOoIlvqjzsuO2DwjJ/WqAJMTrIpQ=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
