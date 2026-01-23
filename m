@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cuda-bindings: init at 12.8.0
-Date: Fri, 23 Jan 2026 23:25:43 +0000
-Message-ID: <482638.rc2723168939@nixpkgs.nixlore.dev>
-In-Reply-To: <482638.patch.576465264515@nixpkgs.nixlore.dev>
-References: <482638@nixpkgs.nixlore.dev> <482638.patch.576465264515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
+Date: Fri, 23 Jan 2026 23:35:36 +0000
+Message-ID: <482695.rc2723182705@nixpkgs.nixlore.dev>
+In-Reply-To: <482695.rc2722956260@nixpkgs.nixlore.dev>
+References: <482695@nixpkgs.nixlore.dev> <482695.rc2722956260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482638#discussion_r2723168939
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2723182705
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
-> @@ -0,0 +1,142 @@
+> diff --git a/nixos/modules/programs/wayland/pinnacle.nix b/nixos/modules/programs/wayland/pinnacle.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +
-> +  # passthru
-> +  cuda-bindings,
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "cuda-bindings";
-> +  version = "12.8.0";
+> +{
+> +  options.programs.pinnacle = {
+> +    enable = mkEnableOption "pinnacle";
+> +    package = mkPackageOption pkgs "pinnacle" {
+> +      default = "pinnacle";
+> +      example = "pkgs.pinnacle";
+> +      extraDescription = "package containing the pinnacle server binary";
+> +    };
 
-This has to match the cudaPackages version or not?
+this is using `mkPackageOption`?
