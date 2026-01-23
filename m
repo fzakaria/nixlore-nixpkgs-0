@@ -1,15 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Fri, 23 Jan 2026 20:52:03 +0000
-Message-ID: <483071.c3792377729@nixpkgs.nixlore.dev>
-In-Reply-To: <483071@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geesefs: 0.43.2 -> 0.43.3
+Date: Fri, 23 Jan 2026 20:52:08 +0000
+Message-ID: <483087.r3699588781@nixpkgs.nixlore.dev>
+In-Reply-To: <483087@nixpkgs.nixlore.dev>
+References: <483087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#issuecomment-3792377729
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483087#pullrequestreview-3699588781
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this! Was hoping this would become a thing at some point, always lacked time to make it myself sadly.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
