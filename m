@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixinsight: rewrite
-Date: Fri, 23 Jan 2026 13:52:41 +0000
-Message-ID: <480103.r3697585692@nixpkgs.nixlore.dev>
-In-Reply-To: <480103@nixpkgs.nixlore.dev>
-References: <480103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yaramod: 4.5.0 -> 4.5.2
+Date: Fri, 23 Jan 2026 17:43:55 +0000
+Message-ID: <480440.r3698789362@nixpkgs.nixlore.dev>
+In-Reply-To: <480440@nixpkgs.nixlore.dev>
+References: <480440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#pullrequestreview-3697585692
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480440#pullrequestreview-3698789362
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
