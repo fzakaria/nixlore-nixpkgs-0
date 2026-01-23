@@ -1,48 +1,33 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "Julius Michaelis" <gitter@liftm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osmctools: fix build
-Date: Fri, 23 Jan 2026 04:58:02 +0000
-Message-ID: <482924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osmctools: fix build
+Date: Fri, 23 Jan 2026 04:58:03 +0000
+Message-ID: <482924.patch.4aa2c4286469@nixpkgs.nixlore.dev>
+In-Reply-To: <482924@nixpkgs.nixlore.dev>
+References: <482924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482924/commits/4aa2c4286469b61f39797a7e12e47f6e37cc44c8
 X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #482921
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. (no dependencies)
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`. (Only tested `osmconvert`)
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482924
-base-commit: 6654ccc3aacd0c789e0b94b4b973d382bff10d8d
+ pkgs/by-name/os/osmctools/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/os/osmctools/package.nix b/pkgs/by-name/os/osmctools/package.nix
+index c40175e388ae..116f0fdfbfe4 100644
+--- a/pkgs/by-name/os/osmctools/package.nix
++++ b/pkgs/by-name/os/osmctools/package.nix
+@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ zlib ];
+ 
++  # Fix build with gcc15 (-std=gnu23)
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=gnu17";
++
+   meta = {
+     description = "Command line tools for transforming Open Street Map files";
+     homepage = [
