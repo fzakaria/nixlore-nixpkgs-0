@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ari Gato" <ar@is-a.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] masscan: fix wrapper
-Date: Fri, 23 Jan 2026 12:43:28 +0000
-Message-ID: <483057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] masscan: fix wrapper
+Date: Fri, 23 Jan 2026 12:43:29 +0000
+Message-ID: <483057.patch.7e45ceaee1ab@nixpkgs.nixlore.dev>
+In-Reply-To: <483057@nixpkgs.nixlore.dev>
+References: <483057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483057/commits/7e45ceaee1ab5bd7cfed42002805d9e62157b605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483025.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2be958d305af623076a869a59f374dd02f20f344)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483057
-base-commit: 045938f4464e55ee47d90324d2be6798e8dfdd67
+ pkgs/by-name/ma/masscan/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/masscan/package.nix b/pkgs/by-name/ma/masscan/package.nix
+index a89cf351475e..c3a3f658d3c9 100644
+--- a/pkgs/by-name/ma/masscan/package.nix
++++ b/pkgs/by-name/ma/masscan/package.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     install -Dm444 -t $out/share/licenses/masscan LICENSE
+ 
+     wrapProgram $out/bin/masscan \
+-      --prefix LD_LIBRARY_PATH : "${libpcap}/lib"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpcap ]}"
+   '';
+ 
+   doInstallCheck = true;
