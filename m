@@ -1,17 +1,15 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-{settings-daemon,control-center,shell}: fix crash with hands-free profile
-Date: Fri, 23 Jan 2026 18:10:52 +0000
-Message-ID: <482791.c3791598807@nixpkgs.nixlore.dev>
-In-Reply-To: <482791@nixpkgs.nixlore.dev>
-References: <482791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: split man output
+Date: Fri, 23 Jan 2026 18:19:13 +0000
+Message-ID: <483003.merged.1769192353@nixpkgs.nixlore.dev>
+In-Reply-To: <483003@nixpkgs.nixlore.dev>
+References: <483003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482791#issuecomment-3791598807
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not continue to fetchpatch now that the MR is merged?
-
-I got a bit confused as to how that would work. I've reverted to use fetchpatch and I've also updated the hashes.
+Merged into master as 09911a052d43f5fd7d0109b9ae0354b8c611af28.
