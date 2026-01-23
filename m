@@ -1,27 +1,24 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kondo: 0.8 -> 0.9
-Date: Fri, 23 Jan 2026 09:52:12 +0000
-Message-ID: <482956.r3696693846@nixpkgs.nixlore.dev>
-In-Reply-To: <482956@nixpkgs.nixlore.dev>
-References: <482956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/nextcloud: Use certificates bundle from path
+Date: Fri, 23 Jan 2026 09:52:21 +0000
+Message-ID: <482996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482956#pullrequestreview-3696693846
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #481911.
 
-Command: `nixpkgs-review pr 482956`
-Commit: `abf870e458fa68bcc72812e152c2f8fdf955da5a`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kondo
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/482996
+base-commit: b6c6a671b02ece2d98228e69c6e656db3e232a31
