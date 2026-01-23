@@ -1,15 +1,23 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
-Date: Fri, 23 Jan 2026 23:06:50 +0000
-Message-ID: <483176.r3700066115@nixpkgs.nixlore.dev>
-In-Reply-To: <483176@nixpkgs.nixlore.dev>
-References: <483176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .devcontainer: change nixfmt-rfc-style to nixfmt
+Date: Fri, 23 Jan 2026 23:07:17 +0000
+Message-ID: <483193.r3700067661@nixpkgs.nixlore.dev>
+In-Reply-To: <483193@nixpkgs.nixlore.dev>
+References: <483193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176#pullrequestreview-3700066115
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483193#pullrequestreview-3700067661
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+The `nixfmt` package now refers to the new RFC style in all supported Nixpkgs versions (25.11 and 26.05-unstable). 25.05 support was dropped roughly a month ago in #476384
+
+On that basis, I agree. This is good to go, thanks!
+
+(FYI for topics like this, you can ping the @NixOS/nix-formatting team rather than individuals)
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
