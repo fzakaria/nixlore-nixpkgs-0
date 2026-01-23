@@ -1,46 +1,48 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: remove unused patch file
-Date: Fri, 23 Jan 2026 09:40:34 +0000
-Message-ID: <482992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: remove unused patch file
+Date: Fri, 23 Jan 2026 09:40:35 +0000
+Message-ID: <482992.patch.0349363cb9eb@nixpkgs.nixlore.dev>
+In-Reply-To: <482992@nixpkgs.nixlore.dev>
+References: <482992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482992/commits/0349363cb9eb03668386082a8b3d3ddd52adaf52
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/482992
-base-commit: c6578a37be34cdc9c3ee704c24678440bfc2a088
+ pkgs/development/web/nodejs/npm-patches.nix | 23 ---------------------
+ 1 file changed, 23 deletions(-)
+ delete mode 100644 pkgs/development/web/nodejs/npm-patches.nix
+
+diff --git a/pkgs/development/web/nodejs/npm-patches.nix b/pkgs/development/web/nodejs/npm-patches.nix
+deleted file mode 100644
+index 28432f806dc6..000000000000
+--- a/pkgs/development/web/nodejs/npm-patches.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ fetchpatch }:
+-
+-[
+-  # Makes `npm pack` obey `--foreground-scripts`
+-  (fetchpatch {
+-    name = "libnpmpack-obey-foreground-scripts.patch";
+-    url = "https://github.com/npm/cli/commit/e4e8ae20aef9e27e57282e87e8757d5b364abb39.patch";
+-    hash = "sha256-NQ8CZBfRqAOMe0Ysg3cq1FiferWKTzXC1QXgzX+f8OU=";
+-    stripLen = 2;
+-    extraPrefix = "deps/npm/node_modules/";
+-    includes = [ "deps/npm/node_modules/libnpmpack/lib/index.js" ];
+-  })
+-
+-  # Makes `npm pack` obey `--ignore-scripts`
+-  (fetchpatch {
+-    name = "libnpmpack-obey-ignore-scripts.patch";
+-    url = "https://github.com/npm/cli/commit/a990c3c9a0e67f0a8b6454213675e159fe49432d.patch";
+-    hash = "sha256-eA5YST9RxMMjk5FCwEbl1HQUpXZuwWZkx5WC4yJium8=";
+-    stripLen = 2;
+-    extraPrefix = "deps/npm/node_modules/";
+-    includes = [ "deps/npm/node_modules/libnpmpack/lib/index.js" ];
+-  })
+-]
