@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-verify-units-hook: init
-Date: Fri, 23 Jan 2026 06:33:06 +0000
-Message-ID: <481855.rc2719796869@nixpkgs.nixlore.dev>
-In-Reply-To: <481855.rc2707993161@nixpkgs.nixlore.dev>
-References: <481855@nixpkgs.nixlore.dev> <481855.rc2707993161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcsfuse: 3.5.6 -> 3.6.0
+Date: Fri, 23 Jan 2026 07:51:30 +0000
+Message-ID: <481965.r3696134123@nixpkgs.nixlore.dev>
+In-Reply-To: <481965@nixpkgs.nixlore.dev>
+References: <481965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481855#discussion_r2719796869
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481965#pullrequestreview-3696134123
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh b/pkgs/by-name/sy/systemd-verify-units-hook/hook.sh
-> @@ -0,0 +1,165 @@
-> [...]
-> +            for override in "${!output}"/{etc,lib}/systemd/system/*.{service,socket,device,mount,automount,swap,target,path,timer,snapshot,slice,scope}.d/*; do
-> +                unitsToCheck+=("$override")
-> +            done
-> +        done
-> +    fi
-> +
-> +    if [[ -n "${systemdVerifyExtraUnits-}" ]]; then
-> +        for p in $systemdVerifyExtraUnits; do
+Approved.
 
-What is the canonical way of going about this? Do I check for `__structuredAttrs` and handle both cases differently, or is there some fancy oneliner to make both cases consistent?
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
