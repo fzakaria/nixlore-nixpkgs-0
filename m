@@ -1,19 +1,48 @@
-From: "Marin" <supermarin@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-tpm: remove swtpm dependency
-Date: Fri, 23 Jan 2026 21:23:59 +0000
-Message-ID: <483190.patch.cee0ca3bca1f@nixpkgs.nixlore.dev>
-In-Reply-To: <483190@nixpkgs.nixlore.dev>
-References: <483190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.evergarden-nvim: add missing vim-plugin-names entry; fix meta.homepage; update
+Date: Fri, 23 Jan 2026 21:32:41 +0000
+Message-ID: <483179.c3792555503@nixpkgs.nixlore.dev>
+In-Reply-To: <483179@nixpkgs.nixlore.dev>
+References: <483179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483190/commits/cee0ca3bca1f6438211fd5c9f2a41511262504a6
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483179#issuecomment-3792555503
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-don't think this is needed anymore
----
-[nixlore: this commit changes 50817 files, too many to show as a patch.]
+## `nixpkgs-review` result
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/cee0ca3bca1f6438211fd5c9f2a41511262504a6.patch
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483179 --package vimPlugins.evergarden-nvim`
+Commit: `68854091176aecb7e783f703ac806230cd73de35`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.evergarden-nvim
