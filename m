@@ -1,17 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Fri, 23 Jan 2026 11:34:48 +0000
-Message-ID: <481112.c3789837741@nixpkgs.nixlore.dev>
-In-Reply-To: <481112@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
+Date: Fri, 23 Jan 2026 12:01:38 +0000
+Message-ID: <481461.c3789925991@nixpkgs.nixlore.dev>
+In-Reply-To: <481461@nixpkgs.nixlore.dev>
+References: <481461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3789837741
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461#issuecomment-3789925991
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone's got a protest with the git history, I'm happy to re-write it, since it goes a bit back and forth with the changes.
-
-Of course, none of them fail to be built.
+@ofborg build nodejs_25 nodejs_25.passthru.tests nodejs_22 nodejs_22.passthru.tests nodejs_20 nodejs_20.passthru.tests
