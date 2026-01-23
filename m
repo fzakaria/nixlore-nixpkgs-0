@@ -1,39 +1,24 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: 7772 -> 7815
-Date: Fri, 23 Jan 2026 12:05:44 +0000
-Message-ID: <482721.c3789941089@nixpkgs.nixlore.dev>
-In-Reply-To: <482721@nixpkgs.nixlore.dev>
-References: <482721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] kernel updates for 2026-01-23
+Date: Fri, 23 Jan 2026 12:05:52 +0000
+Message-ID: <483048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482721#issuecomment-3789941089
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #483043.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 482721`
-Commit: `5d0a22920001345349131a7ea01719c43c2059e5`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- haskellPackages.llama-cpp-hs
-- haskellPackages.llama-cpp-hs.doc
-- local-ai
-
-  :white_check_mark: 7 packages built:
-
-- llama-cpp
-- llama-cpp-rocm
-- llama-cpp-vulkan
-- nixpkgs-manual
-- ramalama
-- ramalama.dist
-- tabby
+GitHub: https://github.com/NixOS/nixpkgs/pull/483048
+base-commit: 9d4f4b969dd78a12ac4e1087136ed91831777629
