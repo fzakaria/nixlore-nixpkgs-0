@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update maintainer-list.nix
-Date: Fri, 23 Jan 2026 23:20:51 +0000
-Message-ID: <482316.closed.1769210451@nixpkgs.nixlore.dev>
-In-Reply-To: <482316@nixpkgs.nixlore.dev>
-References: <482316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_112: 1.12.1 -> 1.12.4
+Date: Fri, 23 Jan 2026 23:21:42 +0000
+Message-ID: <482104.merged.1769210502@nixpkgs.nixlore.dev>
+In-Reply-To: <482104@nixpkgs.nixlore.dev>
+References: <482104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482104
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 38d1e61c2d1e04460142440353d6ce8da3157d63.
