@@ -1,46 +1,28 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] opencc: patch CVE-2025-15536
-Date: Fri, 23 Jan 2026 11:30:49 +0000
-Message-ID: <482767.r3697067660@nixpkgs.nixlore.dev>
-In-Reply-To: <482767@nixpkgs.nixlore.dev>
-References: <482767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exfatprogs: split man output
+Date: Fri, 23 Jan 2026 11:31:05 +0000
+Message-ID: <483001.c3789825306@nixpkgs.nixlore.dev>
+In-Reply-To: <483001@nixpkgs.nixlore.dev>
+References: <483001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482767#pullrequestreview-3697067660
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483001#issuecomment-3789825306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@yuannan wants to merge this PR.
 
-Looks good.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: yuannan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yuannan is a maintainer of all touched packages.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482767`
-Commit: `0ac0e5e4b26ed0d1f2c3c562cfdcd66830b9c802`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- goldendict
-
-  :white_check_mark: 10 packages built:
-
-- brise
-- fcitx5-rime
-- goldendict-ng
-- ibus-engines.libpinyin
-- ibus-engines.rime
-- kdePackages.fcitx5-chinese-addons (qt6Packages.fcitx5-chinese-addons)
-- librime
-- opencc
-- rime-data
-- rime-ls
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
