@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .devcontainer: change nixfmt-rfc-style to nixfmt
-Date: Fri, 23 Jan 2026 21:40:32 +0000
-Message-ID: <483193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .devcontainer: change nixfmt-rfc-style to nixfmt
+Date: Fri, 23 Jan 2026 21:40:33 +0000
+Message-ID: <483193.patch.e830065e8d22@nixpkgs.nixlore.dev>
+In-Reply-To: <483193@nixpkgs.nixlore.dev>
+References: <483193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483193/commits/e830065e8d22de525c7dc7c36cd32d4c76b04721
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 It has been 5 months. We're probably good to go now.
 
-Related:
-- #430330
-- #431258
-- #425583
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483193
-base-commit: f542062d61602722091696e896a870a465d6fdbc
+ .devcontainer/devcontainer.json | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+index 7d5f60ba9b7f..21413b4fe79e 100644
+--- a/.devcontainer/devcontainer.json
++++ b/.devcontainer/devcontainer.json
+@@ -5,9 +5,7 @@
+     "ghcr.io/devcontainers/features/nix:1": {
+       // fails in the devcontainer sandbox, enable sandbox via config instead
+       "multiUser": false,
+-      // TODO: nixfmt-rfc-style → nixfmt (once it's in a stable release)
+-      // https://github.com/NixOS/nixpkgs/issues/425583
+-      "packages": "nixpkgs.nixd,nixpkgs.nixfmt-rfc-style",
++      "packages": "nixpkgs.nixd,nixpkgs.nixfmt",
+       "useAttributePath": true,
+       "extraNixConfig": "experimental-features = nix-command flakes,sandbox = true"
+     }
