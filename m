@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2-proxy: 7.13.0 -> 7.14.0
-Date: Fri, 23 Jan 2026 07:55:57 +0000
-Message-ID: <480989.merged.1769154957@nixpkgs.nixlore.dev>
-In-Reply-To: <480989@nixpkgs.nixlore.dev>
-References: <480989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [Backport release-25.11] codex: 0.63.0 -> 0.86.0
+Date: Fri, 23 Jan 2026 10:42:10 +0000
+Message-ID: <480963.c3789612815@nixpkgs.nixlore.dev>
+In-Reply-To: <480963@nixpkgs.nixlore.dev>
+References: <480963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480989
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480963#issuecomment-3789612815
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71d9da81e7b106a8f849bc9fa0cb4ef0f9ba9ddc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480963`
+Commit: `6294327a3991ab472186d993ab4584cbf9ad66fd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
