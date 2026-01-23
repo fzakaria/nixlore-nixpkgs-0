@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnome-{settings-daemon,control-center,shell}: fix crash with hands-free profile
-Date: Fri, 23 Jan 2026 17:26:00 +0000
-Message-ID: <482791.c3791392103@nixpkgs.nixlore.dev>
-In-Reply-To: <482791@nixpkgs.nixlore.dev>
-References: <482791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.97.2 -> 1.97.3
+Date: Fri, 23 Jan 2026 17:42:33 +0000
+Message-ID: <483042.c3791462682@nixpkgs.nixlore.dev>
+In-Reply-To: <483042@nixpkgs.nixlore.dev>
+References: <483042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482791#issuecomment-3791392103
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483042#issuecomment-3791462682
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not continue to fetchpatch now that the MR is merged?
+@NixOS/nixpkgs-merge-bot merge
