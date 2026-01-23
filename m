@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-colorizer: 6.3.0 -> 6.5.0
-Date: Fri, 23 Jan 2026 22:50:26 +0000
-Message-ID: <483204.patch.956037035a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <483204@nixpkgs.nixlore.dev>
-References: <483204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmscon: 9.0.0-unstable-2025-01-09 -> 9.3.0
+Date: Fri, 23 Jan 2026 22:51:12 +0000
+Message-ID: <483176.c3792921139@nixpkgs.nixlore.dev>
+In-Reply-To: <483176@nixpkgs.nixlore.dev>
+References: <483176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483204/commits/956037035a4cdf9a48a63a868f2c48770f5d3a75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483176#issuecomment-3792921139
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasma-panel-colorizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-index de0c3ed4eb29..b703deb83965 100644
---- a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-+++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "plasma-panel-colorizer";
--  version = "6.3.0";
-+  version = "6.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "luisbocanegra";
-     repo = "plasma-panel-colorizer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ekYNEx6Fa8/groKrQUINoscekxiOK6MCX+gueVoDGiU=";
-+    hash = "sha256-okqp0jgrAIUAkVmlWd3O1lnvSOTIXp+RJ9GJAAe5mIs=";
-   };
- 
-   nativeBuildInputs = [
+Related to #391574 and #467831
