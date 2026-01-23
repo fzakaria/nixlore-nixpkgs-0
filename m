@@ -1,17 +1,16 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: remove references to the xorg namespace
-Date: Fri, 23 Jan 2026 19:28:22 +0000
-Message-ID: <479692.rc2722543614@nixpkgs.nixlore.dev>
-In-Reply-To: <479692.rc2719887703@nixpkgs.nixlore.dev>
-References: <479692@nixpkgs.nixlore.dev> <479692.rc2719887703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: 10.0.1 -> 10.0.2
+Date: Fri, 23 Jan 2026 23:50:51 +0000
+Message-ID: <479793.c3793045864@nixpkgs.nixlore.dev>
+In-Reply-To: <479793@nixpkgs.nixlore.dev>
+References: <479793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479692#discussion_r2722543614
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479793#issuecomment-3793045864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/redirects.json b/doc/redirects.json
-
-Yup, looks good to me; thanks!
+Successfully created backport PR for `release-25.11`:
+- #483212
