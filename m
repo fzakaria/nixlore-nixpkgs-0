@@ -1,29 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
-Date: Fri, 23 Jan 2026 03:11:55 +0000
-Message-ID: <481815.rc2719421199@nixpkgs.nixlore.dev>
-In-Reply-To: <481815.patch.12c3b561df35@nixpkgs.nixlore.dev>
-References: <481815@nixpkgs.nixlore.dev> <481815.patch.12c3b561df35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
+Date: Fri, 23 Jan 2026 03:12:08 +0000
+Message-ID: <481847.c3787936452@nixpkgs.nixlore.dev>
+In-Reply-To: <481847@nixpkgs.nixlore.dev>
+References: <481847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2719421199
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3787936452
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
-> @@ -142,20 +164,24 @@ in
-> [...]
-> -        group = "stalwart-mail";
-> +      groups = {
-> +        ${cfg.group} = { };
-> +      };
-> +      users = {
-> +        ${cfg.user} = {
-> +          isSystemUser = true;
-> +          group = "${cfg.group}";
-
-```suggestion
-          inherit (cfg) group;
-```
+I'm asking the Tailscale folks... certainly appears to be.
