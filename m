@@ -1,35 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtools: split info & man outputs
-Date: Fri, 23 Jan 2026 10:39:41 +0000
-Message-ID: <483028.patch.d26ab8f9a5c9@nixpkgs.nixlore.dev>
-In-Reply-To: <483028@nixpkgs.nixlore.dev>
-References: <483028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Fri, 23 Jan 2026 10:44:23 +0000
+Message-ID: <483019.c3789620607@nixpkgs.nixlore.dev>
+In-Reply-To: <483019@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483028/commits/d26ab8f9a5c92f4418247224d0bd7af6488490c6
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3789620607
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtools/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> How about using `fetchpatch` from upstream instead of `substituteInPlace` ?
+> 
+> Link to the patch: https://patch-diff.githubusercontent.com/raw/RTimothyEdwards/magic/pull/485.patch
 
-diff --git a/pkgs/by-name/mt/mtools/package.nix b/pkgs/by-name/mt/mtools/package.nix
-index 8cfc3dcfab0d..96d6c2ff59fc 100644
---- a/pkgs/by-name/mt/mtools/package.nix
-+++ b/pkgs/by-name/mt/mtools/package.nix
-@@ -19,6 +19,12 @@ stdenv.mkDerivation rec {
-   # fails to find X on darwin
-   configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--without-x";
- 
-+  outputs = [
-+    "out"
-+    "info"
-+    "man"
-+  ];
-+
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
- 
-   enableParallelBuilding = true;
+Done.
