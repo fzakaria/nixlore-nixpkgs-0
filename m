@@ -1,12 +1,12 @@
 From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprtoolkit: 0.5.2 -> 0.5.3
-Date: Fri, 23 Jan 2026 10:15:45 +0000
-Message-ID: <482894.r3696798910@nixpkgs.nixlore.dev>
-In-Reply-To: <482894@nixpkgs.nixlore.dev>
-References: <482894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboard: 1.7.3 -> 1.7.4
+Date: Fri, 23 Jan 2026 10:15:55 +0000
+Message-ID: <482874.r3696799501@nixpkgs.nixlore.dev>
+In-Reply-To: <482874@nixpkgs.nixlore.dev>
+References: <482874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482894#pullrequestreview-3696798910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482874#pullrequestreview-3696799501
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
