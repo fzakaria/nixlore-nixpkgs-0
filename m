@@ -1,29 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus: 6.20.0 -> 6.21.0, incus-lts: 6.0.5 -> 6.0.5-unstable-2026-01-23
-Date: Fri, 23 Jan 2026 22:49:55 +0000
-Message-ID: <483095.c3792917083@nixpkgs.nixlore.dev>
-In-Reply-To: <483095@nixpkgs.nixlore.dev>
-References: <483095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] home-assistant: 2026.1.2 -> 2026.1.3
+Date: Fri, 23 Jan 2026 22:50:15 +0000
+Message-ID: <483194.r3700036240@nixpkgs.nixlore.dev>
+In-Reply-To: <483194@nixpkgs.nixlore.dev>
+References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483095#issuecomment-3792917083
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194#pullrequestreview-3700036240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483095`
-Commit: `7e1f8056e5b281d5e8b361b369065dfd9ad7a8ba`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- incus
-- incus.agent_loader
-- incus.doc
+The PR's base branch is set to `master`, but this PR causes 1051 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
