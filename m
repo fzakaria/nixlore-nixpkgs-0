@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
-Date: Fri, 23 Jan 2026 12:01:38 +0000
-Message-ID: <481461.c3789925991@nixpkgs.nixlore.dev>
-In-Reply-To: <481461@nixpkgs.nixlore.dev>
-References: <481461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {workflows/eval,ci/github-script}: check for mass and NixOS test rebuilds targeting master/release-* branches
+Date: Fri, 23 Jan 2026 12:58:18 +0000
+Message-ID: <481205.c3790123921@nixpkgs.nixlore.dev>
+In-Reply-To: <481205@nixpkgs.nixlore.dev>
+References: <481205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461#issuecomment-3789925991
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481205#issuecomment-3790123921
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nodejs_25 nodejs_25.passthru.tests nodejs_22 nodejs_22.passthru.tests nodejs_20 nodejs_20.passthru.tests
+https://github.com/NixOS/nixpkgs/pull/483048
+
+This catches the kernel update backports, had to bypass to merge. Maybe we could check if the PR only touches the `kernels-org.json` file?
