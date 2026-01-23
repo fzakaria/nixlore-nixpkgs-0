@@ -1,77 +1,34 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Fri, 23 Jan 2026 18:15:45 +0000
-Message-ID: <483099.c3791622049@nixpkgs.nixlore.dev>
-In-Reply-To: <483099@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-runtime-inmem: 0.22.1 -> 0.23.1
+Date: Fri, 23 Jan 2026 18:17:35 +0000
+Message-ID: <483131.c3791631553@nixpkgs.nixlore.dev>
+In-Reply-To: <483131@nixpkgs.nixlore.dev>
+References: <483131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3791622049
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483131#issuecomment-3791631553
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483099`
-Commit: [`8f3a5d57d0d666a62d2daa3f14459b7bf25fa9b8`](https://github.com/NixOS/nixpkgs/commit/8f3a5d57d0d666a62d2daa3f14459b7bf25fa9b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f3a5d57d0d666a62d2daa3f14459b7bf25fa9b8..pull/483099/head))
-Merge: [`c966c209617dc2a904c48bc0c60a285628934bca`](https://github.com/NixOS/nixpkgs/commit/c966c209617dc2a904c48bc0c60a285628934bca)
-
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/21295326662
+Command: `nixpkgs-review pr 483131`
+Commit: `f0ba9bbea4aae5433c3c1cd918e2ac04e0c9f52b`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- zotero
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zotero
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- zotero
-
----
-
-Error logs: `x86_64-darwin`
-
-zotero
-<pre>b&#x27;chrome/content/zotero/xpcom/translate/modules/utilities/resource/dateFormats.json&#x27;
----
-b&#x27;translators/CLAUDE.md&#x27;
-	is a duplicate of
-b&#x27;translators/AGENTS.md&#x27;
----
-WARNING: Found 842 duplicate files taking 2486114 bytes
-Stripped 0 bytes
-Deoptimized 0/7344 in ./omni.ja
-Building Zotero.app
-ChannelPrefs.framework/
-ChannelPrefs.framework/_CodeSignature/
-ChannelPrefs.framework/Resources/
-ChannelPrefs.framework/ChannelPrefs
-ChannelPrefs.framework/Resources/Info.plist
-ChannelPrefs.framework/_CodeSignature/CodeResources
-source not found twice in ChannelPrefs
-
-source
-stringWithCString:encoding:</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- zotero
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
