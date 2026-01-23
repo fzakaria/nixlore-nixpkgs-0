@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_hledger_1.50.2_=E2=86=92_1.51.1?=
-Date: Tue, 20 Jan 2026 22:01:28 +0000
-Message-ID: <474541.c3775151316@nixpkgs.nixlore.dev>
-In-Reply-To: <474541@nixpkgs.nixlore.dev>
-References: <474541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp3: 1.13.1 -> 1.14.0
+Date: Fri, 23 Jan 2026 11:12:20 +0000
+Message-ID: <474554.r3697007697@nixpkgs.nixlore.dev>
+In-Reply-To: <474554@nixpkgs.nixlore.dev>
+References: <474554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474541#issuecomment-3775151316
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474554#pullrequestreview-3697007697
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally these updates happen automatically anyway, so there is not really a reason to open an issue at all.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
