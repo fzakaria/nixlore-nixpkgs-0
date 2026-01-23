@@ -1,43 +1,36 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] zotero: Fix file chooser
-Date: Fri, 23 Jan 2026 15:16:57 +0000
-Message-ID: <483099.patch.545d8bcede9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] zotero: Remove unused and confusing check_requirements script
+Date: Fri, 23 Jan 2026 15:16:58 +0000
+Message-ID: <483099.patch.f39b6cc8bd97@nixpkgs.nixlore.dev>
 In-Reply-To: <483099@nixpkgs.nixlore.dev>
 References: <483099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/545d8bcede9dca295b0ea23e3e96ba3aee3f0116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099/commits/f39b6cc8bd979b37ae236f08e29e56c6dfe5315e
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like org.gtk.Settings.FileChooser.gschema.xml is provided by `gtk3` but not `gtk4`.
+This script is unused and will report some failures, as we patch out the dependency of e.g. git. As such, no one should use it here.
 
-Co-authored-by: locnide <49921473+locnide@users.noreply.github.com>
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/zo/zotero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zo/zotero/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 42e373fb84b6..c267d7150e65 100644
+index c267d7150e65..76cfaf681bc6 100644
 --- a/pkgs/by-name/zo/zotero/package.nix
 +++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -16,7 +16,7 @@
-   copyDesktopItems,
-   libGL,
-   pciutils,
--  wrapGAppsHook4,
-+  wrapGAppsHook3,
-   nix-update-script,
-   xvfb-run,
-   doCheck ? false,
-@@ -174,7 +174,7 @@ buildNpmPackage (finalAttrs: {
-     gawk
-     rsync
-     copyDesktopItems
--    wrapGAppsHook4
-+    wrapGAppsHook3
-   ];
+@@ -213,10 +213,6 @@ buildNpmPackage (finalAttrs: {
+     done
+   '';
  
-   patches = [
+-  #preBuild = ''
+-  #  ./app/scripts/check_requirements
+-  #'';
+-
+   buildPhase = ''
+     runHook preBuild
+ 
