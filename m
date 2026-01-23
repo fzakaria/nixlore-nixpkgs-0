@@ -1,24 +1,71 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpstan: 2.1.32 -> 2.1.34, switch to PHAR distribution, move to pkgs/by-name
-Date: Fri, 23 Jan 2026 09:02:38 +0000
-Message-ID: <481752.c3789158401@nixpkgs.nixlore.dev>
-In-Reply-To: <481752@nixpkgs.nixlore.dev>
-References: <481752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pdfding: init
+Date: Fri, 23 Jan 2026 09:09:34 +0000
+Message-ID: <481927.rc2720343594@nixpkgs.nixlore.dev>
+In-Reply-To: <481927.patch.364039cf2804@nixpkgs.nixlore.dev>
+References: <481927@nixpkgs.nixlore.dev> <481927.patch.364039cf2804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481752#issuecomment-3789158401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2720343594
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/pdfding.nix b/nixos/modules/services/web-apps/pdfding.nix
+> @@ -0,0 +1,484 @@
+> [...]
+> +      in
+> +      lib.mkMerge [
+> +        [ pdfding-manage ]
+> +        (lib.mkIf cfg.installTestHelpers [
+> +          consume-immediate
+> +          backup-immediate
+> +        ])
+> +      ];
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-481752-to-release-25.11 origin/release-25.11
-cd .worktree/backport-481752-to-release-25.11
-git switch --create backport-481752-to-release-25.11
-git cherry-pick -x 6e09f075ebbe2d793c09837cd40796efb62c8cc3
+DRY
+
+```suggestion
+    environment.systemPackages =
+      let
+        genWrapper =
+          name: cmd:
+          pkgs.writeShellScriptBin name ''
+            set -eou pipefail
+            set -a
+            ${lib.toShellVars cfg.extraEnvironment}
+            ${lib.concatMapStringsSep "\n" (f: "source ${f}") cfg.envFiles}
+            set +a
+            ${loadCreds}
+            sudo=exec
+            if [[ "$USER" != ${cfg.user} ]]; then
+              sudo='${config.security.wrapperDir}/sudo -E -u ${cfg.user}'
+            fi
+            ${cmd}
+          '';
+
+        commands.pdfding-manage = ''
+          $sudo ${lib.getExe cfg.package} "$@"
+        '';
+        commands.consume-immediate = ''
+          echo "from pdf.tasks import consume_function; consume_function(True)" | \
+            $sudo ${lib.getExe cfg.package} shell
+        '';
+        commands.backup-immediate = ''
+          echo "from backup.tasks import backup_function; backup_function()" | \
+            $sudo ${lib.getExe cfg.package} shell
+        '';
+
+        packages = lib.genAttrs (lib.attrNames commands) (name: genWrapper name commands.${name});
+      in
+      lib.mkMerge [
+        [
+          packages.pdfding-manage
+        ]
+        (lib.mkIf cfg.installTestHelpers [
+          packages.consume-immediate
+          packages.backup-immediate
+        ])
+      ];
 ```
