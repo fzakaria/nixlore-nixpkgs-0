@@ -1,29 +1,29 @@
 From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.capirca: init at 2.0.9
-Date: Fri, 23 Jan 2026 16:27:00 +0000
-Message-ID: <483109.patch.f9c42be4df57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pybatfish: init at 0.36.0
+Date: Fri, 23 Jan 2026 16:27:01 +0000
+Message-ID: <483109.patch.d00f2bad211e@nixpkgs.nixlore.dev>
 In-Reply-To: <483109@nixpkgs.nixlore.dev>
 References: <483109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109/commits/f9c42be4df579a906d1b1da574d06ce77450f507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109/commits/d00f2bad211eb79a8291e10d931c9218cf7fe65d
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/capirca/default.nix        | 73 +++++++++++++++++++
+ .../python-modules/pybatfish/default.nix      | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/capirca/default.nix
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybatfish/default.nix
 
-diff --git a/pkgs/development/python-modules/capirca/default.nix b/pkgs/development/python-modules/capirca/default.nix
+diff --git a/pkgs/development/python-modules/pybatfish/default.nix b/pkgs/development/python-modules/pybatfish/default.nix
 new file mode 100644
-index 000000000000..00c1a3102941
+index 000000000000..5e3eddc5c754
 --- /dev/null
-+++ b/pkgs/development/python-modules/capirca/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/pybatfish/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  buildPythonPackage,
 +  fetchFromGitHub,
@@ -34,62 +34,79 @@ index 000000000000..00c1a3102941
 +  setuptools,
 +
 +  # dependencies
-+  absl-py,
-+  ply,
++  attrs,
++  deepdiff,
++  pandas,
++  python-dateutil,
 +  pyyaml,
++  requests,
++  requests-toolbelt,
++  simplejson,
++  urllib3,
++
++  # optional dependencies
++  absl-py,
++  capirca,
 +
 +  # test dependencies
++  pytest-cov,
 +  pytestCheckHook,
-+  six,
++  responses,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "capirca";
-+  version = "2.0.9";
++  pname = "pybatfish";
++  version = "0.36.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "capirca";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-huCh7nKr8s6LJBE9LLOqGCdq9t7RON8TTBhs5ti9j58=";
++    owner = "batfish";
++    repo = "pybatfish";
++    tag = "v2025.07.07";
++    hash = "sha256-rjR/VgEwBAtINk1f0aGmO63OMzWuFgYiC7puLazTqBY=";
 +  };
 +
 +  patches = [
 +    (fetchpatch {
-+      url = "https://github.com/google/capirca/commit/9b16efdc2aa3df748c47ac0a5afe7d32b9467d14.patch";
-+      hash = "sha256-9SagnIuwd/3xY/K77y+f/HJqyxRRzWvaBUnq4O2uXek=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/google/capirca/commit/e5bda6a0b0e8bb6d8c66ac8f4b17e93350266a81.patch";
-+      hash = "sha256-vUbSaaPlDU5DpXbvOGXFachIQ2JRfNYpj0/80r67geM=";
++      url = "https://github.com/batfish/pybatfish/commit/f3e49aa456b53130a3d0b832d1306abbd17425cd.patch";
++      hash = "sha256-3fU5FYkiPAqgsZ6bNHs/RroHD8Ic8dJyO6X8xL3c61U=";
 +    })
 +  ];
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    absl-py
-+    ply
++    attrs
++    deepdiff
++    pandas
++    python-dateutil
 +    pyyaml
++    requests
++    requests-toolbelt
++    simplejson
++    urllib3
 +  ];
 +
-+  pythonRemoveDeps = [
-+    "mock" # unused dependency
-+    "six" # test dependency
-+  ];
++  optional-dependencies = {
++    capirca = [
++      absl-py
++      capirca
++    ];
++  };
 +
-+  pythonImportsCheck = [ "capirca" ];
++  pythonImportsCheck = [ "pybatfish" ];
 +
 +  nativeCheckInputs = [
++    pytest-cov
 +    pytestCheckHook
-+    six
-+  ];
++    responses
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 +
 +  meta = {
-+    description = "Multi-platform ACL generation system";
-+    homepage = "https://github.com/google/capirca";
++    description = "Python API and utilities for Batfish";
++    homepage = "https://github.com/batfish/pybatfish";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      de11n
@@ -98,15 +115,15 @@ index 000000000000..00c1a3102941
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f64756574ea..c7205f412d32 100644
+index c7205f412d32..a87eacd7d8e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2843,6 +2843,8 @@ self: super: with self; {
+@@ -14436,6 +14436,8 @@ self: super: with self; {
  
-   capa = callPackage ../development/python-modules/capa { };
+   pybase64 = callPackage ../development/python-modules/pybase64 { };
  
-+  capirca = callPackage ../development/python-modules/capirca { };
++  pybatfish = callPackage ../development/python-modules/pybatfish { };
 +
-   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
+   pybbox = callPackage ../development/python-modules/pybbox { };
  
-   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
+   pybcj = callPackage ../development/python-modules/pybcj { };
