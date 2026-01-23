@@ -1,27 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.codeowners: init at 0.8.0
-Date: Fri, 23 Jan 2026 12:08:00 +0000
-Message-ID: <482664.rc2720945934@nixpkgs.nixlore.dev>
-In-Reply-To: <482664.rc2718085389@nixpkgs.nixlore.dev>
-References: <482664@nixpkgs.nixlore.dev> <482664.rc2718085389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2.faust2ApplBase: set version and pname
+Date: Fri, 23 Jan 2026 12:08:21 +0000
+Message-ID: <482979.c3789950282@nixpkgs.nixlore.dev>
+In-Reply-To: <482979@nixpkgs.nixlore.dev>
+References: <482979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482664#discussion_r2720945934
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482979#issuecomment-3789950282
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/codeowners/default.nix b/pkgs/development/python-modules/codeowners/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    hash = "sha256-ZQVydXS2fbSDKj0NXkHA9+uA+IWO4nmW6FseBG+SZvg=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "poetry>=0.12" "poetry-core" \
-> +      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api"
-> +  '';
-
-Ah okay I see. You can probably just use pythonRemoveDeps then
+The stable branch yes but ths unstable one not,
+https://repology.org/projects/?search=faust2alsa&maintainer=&category=&inrepo=nix_unstable&notinrepo=&repos=&families=&repos_newest=&families_newest=
