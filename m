@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] finamp: fix pubcache hash
-Date: Fri, 23 Jan 2026 10:32:34 +0000
-Message-ID: <482989.merged.1769164354@nixpkgs.nixlore.dev>
-In-Reply-To: <482989@nixpkgs.nixlore.dev>
-References: <482989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exactaudiocopy: set pname and version instead of name
+Date: Fri, 23 Jan 2026 10:34:18 +0000
+Message-ID: <483007.c3789583346@nixpkgs.nixlore.dev>
+In-Reply-To: <483007@nixpkgs.nixlore.dev>
+References: <483007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482989
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483007#issuecomment-3789583346
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c3e1ec734f60ddbea83b79e64a0b85128d8a2875.
+cc @brendanreis listed as maintainer but not in the org
