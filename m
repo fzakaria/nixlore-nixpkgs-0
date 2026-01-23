@@ -1,48 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] home-assistant: 2026.1.2 -> 2026.1.3
-Date: Fri, 23 Jan 2026 21:40:38 +0000
-Message-ID: <483194@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] python3Packages.insteon-frontend-home-assistant: 0.6.0 -> 0.6.1
+Date: Fri, 23 Jan 2026 21:40:39 +0000
+Message-ID: <483194.patch.f0ed8080250b@nixpkgs.nixlore.dev>
+In-Reply-To: <483194@nixpkgs.nixlore.dev>
+References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/f0ed8080250b69f338570228c1eb066f4c6b5b4b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.1.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/pyinsteon/insteon-panel/releases/tag/0.6.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483194
-base-commit: 28528e01b00d737528b90d0ccb9cd468290fdc36
+ .../insteon-frontend-home-assistant/default.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+index 061e669dafca..c466b2a2ee58 100644
+--- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
++++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "insteon-frontend-home-assistant";
+-  version = "0.6.0";
++  version = "0.6.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "insteon_frontend_home_assistant";
+     inherit version;
+-    hash = "sha256-oBTk7gblJA6/w0wSx+efdEmY5ioJiRMUfDqjyg0LkFg=";
++    hash = "sha256-r6xXEZFAGgXByl+urpXfzhuCedBPjqkwT8Q0sEHQA2w=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
