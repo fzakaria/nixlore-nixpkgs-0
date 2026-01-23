@@ -1,41 +1,53 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.setuptools-rust: revert "adjust setupHook inclusion condition"
-Date: Fri, 23 Jan 2026 00:26:31 +0000
-Message-ID: <482866.patch.fbe782543081@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3: let lib.mkScopeWithSplicing do its job
+Date: Fri, 23 Jan 2026 00:26:32 +0000
+Message-ID: <482866.patch.642148268334@nixpkgs.nixlore.dev>
 In-Reply-To: <482866@nixpkgs.nixlore.dev>
 References: <482866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482866/commits/fbe7825430813229220b35ee475a69d3e7e57dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482866/commits/64214826833482bb3b4fd89b77aabf1248abe33b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/setuptools-rust/default.nix           | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Fixes #476822 and #480467 . By itself this change doesn't trigger many
+rebuilds, but it is easier to justify it in conjunction with the
+previous commit.
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-index 79158cf1ea63..a13c0e7be526 100644
---- a/pkgs/development/python-modules/setuptools-rust/default.nix
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -43,16 +43,11 @@ buildPythonPackage rec {
-   # integrate the setup hook to set up the build environment for cross compilation
-   # this hook is automatically propagated to consumers using setuptools-rust as build-system
-   #
--  # No need for the setup hook when python.pythonOnTargetForTarget is empty,
--  # or when the host & target platforms are the same.
--  #
-+  # Only include the setup hook if python.pythonOnTargetForTarget is not empty.
-   # python.pythonOnTargetForTarget is not always available, for example in
-   # pkgsLLVM.python3.pythonOnTargetForTarget. cross build with pkgsLLVM should not be affected.
-   setupHook =
--    if
--      python.pythonOnTargetForTarget == { }
--      || (lib.systems.equals stdenv.hostPlatform stdenv.targetPlatform)
--    then
-+    if python.pythonOnTargetForTarget == { } then
-       null
-     else
-       replaceVars ./setuptools-rust-hook.sh {
+Co-Authored-By: Colin <colin@uninsane.org>
+---
+ .../interpreters/python/cpython/default.nix          | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 13ede05bf2b7..b0fd13b6a928 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -152,8 +152,6 @@ let
+ 
+   passthru =
+     let
+-      # When we override the interpreter we also need to override the spliced versions of the interpreter
+-      inputs' = lib.filterAttrs (n: v: n != "passthruFun" && !lib.isDerivation v) inputs;
+       # Memoization of the splices to avoid re-evaluating this function for all combinations of splices e.g.
+       # python3.pythonOnBuildForHost.pythonOnBuildForTarget == python3.pythonOnBuildForTarget by consuming
+       # __splices as an arg and using the cache if populated.
+@@ -170,13 +168,9 @@ let
+       override =
+         attr:
+         let
+-          python = attr.override (
+-            inputs'
+-            // {
+-              self = python;
+-              __splices = splices;
+-            }
+-          );
++          python = attr.override {
++            self = python;
++          };
+         in
+         python;
+     in
