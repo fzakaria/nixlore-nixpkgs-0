@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] python3Packages.music-assistant-models: 1.1.70 -> 1.1.89
-Date: Fri, 23 Jan 2026 21:40:40 +0000
-Message-ID: <483194.patch.e67500f6c57f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] python3Packages.music-assistant-client: 1.3.2 -> 1.3.3
+Date: Fri, 23 Jan 2026 21:40:41 +0000
+Message-ID: <483194.patch.b7e6f5361efb@nixpkgs.nixlore.dev>
 In-Reply-To: <483194@nixpkgs.nixlore.dev>
 References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/e67500f6c57f8144cac4a71673548f6f945e00e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194/commits/b7e6f5361efbc73f0b16b6fc3fd4f4a441528f9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/models/releases/tag/1.1.89
+https://github.com/music-assistant/client/releases/tag/1.3.3
 ---
- .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ .../python-modules/music-assistant-client/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
-index cb50b72e6a94..2f9ebf8addda 100644
---- a/pkgs/development/python-modules/music-assistant-models/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-models/default.nix
-@@ -22,14 +22,14 @@ buildPythonPackage rec {
-   pname = "music-assistant-models";
-   # Must be compatible with music-assistant-client package
-   # nixpkgs-update: no auto update
--  version = "1.1.70";
-+  version = "1.1.89";
+diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
+index 92189df1ff8d..9684ce32e156 100644
+--- a/pkgs/development/python-modules/music-assistant-client/default.nix
++++ b/pkgs/development/python-modules/music-assistant-client/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "music-assistant-client";
+-  version = "1.3.2";
++  version = "1.3.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "music-assistant";
-     repo = "models";
+     repo = "client";
      tag = version;
--    hash = "sha256-yJ0MaXbzhvbqdMA1M2l7QC+0ExAHuTU1N4XIkJOj6pg=";
-+    hash = "sha256-/eNCgAB5G8g1r2fcW27lySEqg+q/1bJvwwyntigGWjo=";
+-    hash = "sha256-7u7P3uYFxx1UFzPIOgo0fCEEJrEEdBbBE7INhinkgLQ=";
++    hash = "sha256-f5+25MWuovG/g3PscWt0jls/5Y/Qdt2kq9Ai7/9P4aI=";
    };
  
    postPatch = ''
