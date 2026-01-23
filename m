@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-cabal-hashes: set pname and version
-Date: Fri, 23 Jan 2026 08:37:31 +0000
-Message-ID: <482573.c3789066608@nixpkgs.nixlore.dev>
-In-Reply-To: <482573@nixpkgs.nixlore.dev>
-References: <482573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli-pac: 0.40.0 -> 0.41.0
+Date: Fri, 23 Jan 2026 08:38:12 +0000
+Message-ID: <482915.merged.1769157492@nixpkgs.nixlore.dev>
+In-Reply-To: <482915@nixpkgs.nixlore.dev>
+References: <482915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482573#issuecomment-3789066608
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't think that makes any real difference.
+Merged into master as 7360ff076ddd5732053c82acb9e05f4ad8804849.
