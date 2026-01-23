@@ -1,32 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: fix lua support
-Date: Thu, 22 Jan 2026 15:08:10 +0000
-Message-ID: <465246.rc2717319087@nixpkgs.nixlore.dev>
-In-Reply-To: <465246.patch.28d56e13dabd@nixpkgs.nixlore.dev>
-References: <465246@nixpkgs.nixlore.dev> <465246.patch.28d56e13dabd@nixpkgs.nixlore.dev>
+Subject: Re: reaper: Nixpkgs ReaPack (and SWS, partly) not seen by REAPER without symlinking to store
+Date: Fri, 23 Jan 2026 04:45:49 +0000
+Message-ID: <465318.c3788200027@nixpkgs.nixlore.dev>
+In-Reply-To: <465318@nixpkgs.nixlore.dev>
+References: <465318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465246#discussion_r2717319087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465318#issuecomment-3788200027
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
-> @@ -61,6 +62,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    INSTALL_PATH=$out/lib64/doublecmd
-> +
-> +    install -vDm 555 ${lib.getLib lua}/lib/liblua.so.5.2.4 $INSTALL_PATH
-> +
-> +    cd $INSTALL_PATH
-> +
-> +    ln -vs ./liblua.so.5.2.4 ./liblua.so
-> +    ln -vs ./liblua.so.5.2.4 ./liblua.so.5.2
-
-```suggestion
-    cd $INSTALL_PATH
-    ln -vs ./liblua.so.${lua.version} ./liblua.so
-    ln -vs ./liblua.so.${lua.version} ./liblua.so.${lib.versions.majorMinor lua.version}
-    cd -
-```
+Thank you, @pancaek! I stumbled across this issue when grasping at straws. Can't wait to try out my https://novationmusic.com/products/launch-control-xl this weekend.
