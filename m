@@ -1,15 +1,87 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/55] Merge master into staging-nixos
-Date: Fri, 23 Jan 2026 12:06:28 +0000
-Message-ID: <483049.patch.e39600b25b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/55] linux-enable-ir-emitter: init at 6.1.2
+Date: Fri, 23 Jan 2026 12:06:29 +0000
+Message-ID: <483049.patch.6f3c7db34650@nixpkgs.nixlore.dev>
 In-Reply-To: <483049@nixpkgs.nixlore.dev>
 References: <483049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/e39600b25b1d4a6bf53e3057bf525107631da728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483049/commits/6f3c7db3465013faaa4dfb6f9beb1b5853c06628
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e39600b25b1d4a6bf53e3057bf525107631da728 is a merge and has no patch of its own.]
+---
+ .../li/linux-enable-ir-emitter/package.nix    | 62 +++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/li/linux-enable-ir-emitter/package.nix
+
+diff --git a/pkgs/by-name/li/linux-enable-ir-emitter/package.nix b/pkgs/by-name/li/linux-enable-ir-emitter/package.nix
+new file mode 100644
+index 000000000000..220faab6e30f
+--- /dev/null
++++ b/pkgs/by-name/li/linux-enable-ir-emitter/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  makeWrapper,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  argparse,
++  gtk3,
++  python3,
++  spdlog,
++  usbutils,
++  yaml-cpp,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "linux-enable-ir-emitter";
++  version = "6.1.2";
++
++  src = fetchFromGitHub {
++    owner = "EmixamPP";
++    repo = "linux-enable-ir-emitter";
++    tag = finalAttrs.version;
++    hash = "sha256-wSmWebX4H3Hj8bbFoVMq3DY3i/nKkQaeu3mXX0o6IaY=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    argparse
++    gtk3
++    spdlog
++    usbutils
++    yaml-cpp
++    python3.pkgs.opencv4Full
++  ];
++
++  mesonFlags = lib.lists.flatten [
++    (lib.attrsets.mapAttrsToList lib.strings.mesonOption {
++      config_dir = "/var/lib";
++      localstatedir = "/var";
++    })
++    (lib.attrsets.mapAttrsToList lib.strings.mesonBool {
++      create_config_dir = false;
++      create_log_dir = false;
++    })
++  ];
++
++  meta = {
++    description = "Provides support for infrared cameras that are not directly enabled out-of-the box";
++    homepage = "https://github.com/EmixamPP/linux-enable-ir-emitter";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fufexan ];
++    mainProgram = "linux-enable-ir-emitter";
++    platforms = lib.platforms.linux;
++  };
++})
