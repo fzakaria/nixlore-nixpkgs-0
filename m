@@ -1,15 +1,24 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-colorizer: 6.3.0 -> 6.5.0
-Date: Fri, 23 Jan 2026 23:33:19 +0000
-Message-ID: <483204.merged.1769211199@nixpkgs.nixlore.dev>
-In-Reply-To: <483204@nixpkgs.nixlore.dev>
-References: <483204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] signal-desktop{,-bin}: 7.85.0 -> 7.86.0
+Date: Fri, 23 Jan 2026 23:36:17 +0000
+Message-ID: <483210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483204
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d636f6c605d2769421ad2340cd4b0dd3939a11d3.
+Bot-based backport to `release-25.11`, triggered by a label in #482653.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483210
+base-commit: 0a76d26c26ad7d63ac32ae910a5ca15003a4ec80
