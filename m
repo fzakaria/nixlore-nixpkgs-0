@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcphost: 0.32.0 -> 0.33.2
-Date: Fri, 23 Jan 2026 07:52:09 +0000
-Message-ID: <478497.merged.1769154729@nixpkgs.nixlore.dev>
-In-Reply-To: <478497@nixpkgs.nixlore.dev>
-References: <478497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.ventura-psychrometric-panel: 5.0.4 -> 5.1.0
+Date: Fri, 23 Jan 2026 09:00:53 +0000
+Message-ID: <478338.c3789152079@nixpkgs.nixlore.dev>
+In-Reply-To: <478338@nixpkgs.nixlore.dev>
+References: <478338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478497
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478338#issuecomment-3789152079
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 910d06a2ba39323012ed09e8a1953a27b598b444.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478338`
+Commit: `3a945370b3d63ff5f2e8679d99ae2fcc627dd76a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.ventura-psychrometric-panel
