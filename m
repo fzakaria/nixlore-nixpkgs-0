@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warehouse: 2.1.0 -> 2.2.0
-Date: Fri, 23 Jan 2026 23:25:24 +0000
-Message-ID: <483208.patch.2470c5981f04@nixpkgs.nixlore.dev>
-In-Reply-To: <483208@nixpkgs.nixlore.dev>
-References: <483208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minilibx: fix build with gcc 15
+Date: Fri, 23 Jan 2026 23:27:17 +0000
+Message-ID: <483163.c3793000327@nixpkgs.nixlore.dev>
+In-Reply-To: <483163@nixpkgs.nixlore.dev>
+References: <483163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483208/commits/2470c5981f04a5844e607a96d5b3488a193fdc12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483163#issuecomment-3793000327
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warehouse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warehouse/package.nix b/pkgs/by-name/wa/warehouse/package.nix
-index b07aff78550a..d78541632775 100644
---- a/pkgs/by-name/wa/warehouse/package.nix
-+++ b/pkgs/by-name/wa/warehouse/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "warehouse";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "flattool";
-     repo = "warehouse";
-     tag = finalAttrs.version;
--    hash = "sha256-3xtC6pcZo6MTypeILy+cNMBaPK+PlshIXaeJW6KGyV0=";
-+    hash = "sha256-71nFtOLHVfJn8YW8HihoRnywn3fVr7JCO8ohEI3/Mgo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483163`
+Commit: [`bbcfaba24bb3e2eccbceb1b34c8e84825e052f09`](https://github.com/NixOS/nixpkgs/commit/bbcfaba24bb3e2eccbceb1b34c8e84825e052f09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbcfaba24bb3e2eccbceb1b34c8e84825e052f09..pull/483163/head))
+Merge: [`04e1d2b246f119f70427e873c909c84624df5b16`](https://github.com/NixOS/nixpkgs/commit/04e1d2b246f119f70427e873c909c84624df5b16)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21304438738
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- minilibx
+- minilibx.dev
+- minilibx.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- minilibx
+- minilibx.dev
+- minilibx.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- minilibx
+- minilibx.dev
+- minilibx.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- minilibx
+- minilibx.dev
+- minilibx.man
