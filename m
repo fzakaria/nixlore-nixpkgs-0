@@ -1,45 +1,46 @@
-From: "fomichevmi" <59839128+fomichevmi@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kronosnet: fix sources hash and build
-Date: Fri, 23 Jan 2026 11:59:19 +0000
-Message-ID: <483046.patch.6df44a09c88e@nixpkgs.nixlore.dev>
-In-Reply-To: <483046@nixpkgs.nixlore.dev>
-References: <483046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: fix cargoTestFlags for structuredAttrs
+Date: Fri, 23 Jan 2026 11:59:59 +0000
+Message-ID: <483047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483046/commits/6df44a09c88e67356841dbc374daed0ad7d0363c
-X-GitHub-Login: fomichevmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483047
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the archive with sources has changed and custom cache builders fail with hash mismatch error.
-Also, it looks like with new sources there is a problem with automake cannot find ltmain.sh in the expected location
----
- pkgs/by-name/kr/kronosnet/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/kr/kronosnet/package.nix b/pkgs/by-name/kr/kronosnet/package.nix
-index 8136a95f561e..7dfb1fa649c2 100644
---- a/pkgs/by-name/kr/kronosnet/package.nix
-+++ b/pkgs/by-name/kr/kronosnet/package.nix
-@@ -27,9 +27,19 @@ stdenv.mkDerivation rec {
-     owner = "kronosnet";
-     repo = "kronosnet";
-     rev = "v${version}";
--    sha256 = "sha256-g2AgVAFEmRlMaqH7uRabSNJP0ehUQ6Iws4LT2iB8kTA=";
-+    sha256 = "sha256-6W8b5M97L1KxissLJej67v1+OhB7Pm+qLDSpjp8PF4c=";
-   };
- 
-+  # Fix autoreconf issue: libtool puts ltmain.sh in ../../ but automake expects ./
-+  preAutorreconf = ''
-+    # Run libtollize first to generate ltmain.sh in the correct location
-+    libtoolize --copy --force --install
-+    # Now copy ltmain.sh to where automake expects it
-+    if [ -f ../../ltmain.sh ]; then
-+      cp ../../ltmain.sh ./ltmain.sh
-+    fi
-+  '';
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483047
+base-commit: 273168b962a3262fffcab5d6ecdb8506d07bf9d4
