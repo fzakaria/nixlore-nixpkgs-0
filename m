@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Fri, 23 Jan 2026 10:39:09 +0000
-Message-ID: <483019.c3789601620@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-install: document --closure, add --store-path alias.
+Date: Fri, 23 Jan 2026 10:39:12 +0000
+Message-ID: <483021.r3696889296@nixpkgs.nixlore.dev>
+In-Reply-To: <483021@nixpkgs.nixlore.dev>
+References: <483021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3789601620
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483021#pullrequestreview-3696889296
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How about using `fetchpatch` from upstream instead of `substituteInPlace` ?
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Link to the patch: https://patch-diff.githubusercontent.com/raw/RTimothyEdwards/magic/pull/485.patch
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
