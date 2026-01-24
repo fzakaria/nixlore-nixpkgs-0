@@ -1,50 +1,28 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra: 0-unstable-2025-11-06 -> 0-unstable-2026-01-23
-Date: Sat, 24 Jan 2026 15:02:39 +0000
-Message-ID: <483381.patch.aff6775f564f@nixpkgs.nixlore.dev>
-In-Reply-To: <483381@nixpkgs.nixlore.dev>
-References: <483381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengamepadui: 0.44.1 -> 0.44.2
+Date: Sat, 24 Jan 2026 15:02:56 +0000
+Message-ID: <483239.c3794780050@nixpkgs.nixlore.dev>
+In-Reply-To: <483239@nixpkgs.nixlore.dev>
+References: <483239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483381/commits/aff6775f564f813a6c2ae38b0c1d549b6fc09df7
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483239#issuecomment-3794780050
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/by-name/hy/hydra/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@ShadowApex wants to merge this PR.
 
-diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
-index 7856f5f43204..b3f3dc55b5b4 100644
---- a/pkgs/by-name/hy/hydra/package.nix
-+++ b/pkgs/by-name/hy/hydra/package.nix
-@@ -50,7 +50,7 @@
- }:
- 
- let
--  nix = nixVersions.nix_2_32;
-+  nix = nixVersions.nix_2_33;
- 
-   perlDeps = buildEnv {
-     name = "hydra-perl-deps";
-@@ -132,14 +132,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "0-unstable-2025-11-06";
-+  version = "0-unstable-2026-01-23";
-   # nixpkgs-update: no auto update
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "241ab718002ca5740b7e3f659d0fbd483ab40523";
--    hash = "sha256-ifmzQS+u/dODQXmMVQLIb4AF4dkWI9s7VGYpV6x/Iq4=";
-+    rev = "8bc95a96f787eb36f29ceec773f5bf48bd121097";
-+    hash = "sha256-Ro+qOHWmWuKJiUwX8bmNuGpb0cLUaPr0vsuZGAi2QCI=";
-   };
- 
-   outputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ShadowApex is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
