@@ -1,23 +1,27 @@
 From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Sat, 24 Jan 2026 02:07:31 +0000
-Message-ID: <473267.rc2723428259@nixpkgs.nixlore.dev>
-In-Reply-To: <473267.rc2712568990@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev> <473267.rc2712568990@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 02:08:15 +0000
+Message-ID: <473267.rc2723428712@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2712573319@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2712573319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2723428259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2723428712
 X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-> @@ -60,6 +60,8 @@
->    # https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
->    serviceSupport ? true,
->    tracingSupport ? false,
-> +  # Only build client libraries eg, for 32 bit games/applications on a 64 bit host
-> +  clientLibOnly ? false,
+> @@ -139,17 +143,40 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    # Help openxr-loader find this runtime
+>    setupHook = writeText "setup-hook" ''
+>      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
+>    '';
+>  
+> +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
+> +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
 
-That leaves the option ambiguous and in a negative state. I won't being doing that.
+At this point I'd rather limit the platforms to just x86, x64 and ARM64.
