@@ -1,16 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-cpp.service: add support for --models-dir flag
-Date: Sat, 24 Jan 2026 19:36:38 +0000
-Message-ID: <477593.c3795397574@nixpkgs.nixlore.dev>
-In-Reply-To: <477593@nixpkgs.nixlore.dev>
-References: <477593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] variety: 0.8.13 -> 0.9.0-b1
+Date: Sat, 24 Jan 2026 20:27:15 +0000
+Message-ID: <477721.rc2724584186@nixpkgs.nixlore.dev>
+In-Reply-To: <477721@nixpkgs.nixlore.dev>
+References: <477721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477593#issuecomment-3795397574
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477721#discussion_r2724584186
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what about the `--models-preset` suggestion ? Is it left as a follow up or for someone else ?
-Also I wonder (even before this PR) if the asserts aren't too restrictive. Now that we have --presets and even with the `--hf` options there are several ways to have llama-server working without having to specify `model`
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -28291,6 +28297,11 @@
+>      githubId = 5185341;
+>      name = "Will Cohen";
+>    };
+> +  willfish = {
+> +    github = "willfish";
+> +    githubId = 8156884;
+> +    name = "William Fish";
+> +  };
+
+please split this change into a separate commit titled `maintainers: add willfish` that precedes the version bump
