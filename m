@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.6.0 -> 12.6.1
-Date: Sat, 24 Jan 2026 01:47:45 +0000
-Message-ID: <483230.merged.1769219265@nixpkgs.nixlore.dev>
-In-Reply-To: <483230@nixpkgs.nixlore.dev>
-References: <483230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.6.0 -> 12.6.1
+Date: Sat, 24 Jan 2026 01:48:22 +0000
+Message-ID: <483236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483230
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483236
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 451a9b635653a7b0379d5ee80324a9bf42efe7d1.
+Bot-based backport to `release-25.11`, triggered by a label in #483230.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483236
+base-commit: 1efb45350b9b35b07f8ddf33770c7640d755c53d
