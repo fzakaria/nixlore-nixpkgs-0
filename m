@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tradingview: 2.14.0 -> 3.2.0
-Date: Sat, 24 Jan 2026 22:03:53 +0000
-Message-ID: <483478.patch.69c210ec6dfe@nixpkgs.nixlore.dev>
-In-Reply-To: <483478@nixpkgs.nixlore.dev>
-References: <483478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `pkgs/by-name`: nested `by-name` for package sets proof of concept
+Date: Sat, 24 Jan 2026 22:04:54 +0000
+Message-ID: <483432.c3795620949@nixpkgs.nixlore.dev>
+In-Reply-To: <483432@nixpkgs.nixlore.dev>
+References: <483432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483478/commits/69c210ec6dfe70d9c2df171cafeef6c6e362a424
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483432#issuecomment-3795620949
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tradingview/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While this seems better to me than #483128, i am still more fan of the first proposed solution with `pkgs/sets` to be honest.
 
-diff --git a/pkgs/by-name/tr/tradingview/package.nix b/pkgs/by-name/tr/tradingview/package.nix
-index 1963260b1c63..3f87bb3fb633 100644
---- a/pkgs/by-name/tr/tradingview/package.nix
-+++ b/pkgs/by-name/tr/tradingview/package.nix
-@@ -26,12 +26,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tradingview";
--  version = "2.14.0";
--  revision = "68";
-+  version = "3.2.0";
-+  revision = "71";
- 
-   src = fetchurl {
-     url = "https://api.snapcraft.io/api/v1/snaps/download/nJdITJ6ZJxdvfu8Ch7n5kH5P99ClzBYV_${finalAttrs.revision}.snap";
--    hash = "sha512-wuMQBfJfMbQdq4eUNl9bitf4IGcpczX0FDdnQAgyALBpHI7CbcIF9Aq4hIy0dblYgeISM1HFqPiSIcFCS+VuSQ==";
-+    hash = "sha512-hT4U+RGqZ4OliAiLqWKkuv/OxeOpKHmFY0/ia9V7MZz1ZhogIaCLUUXXCmlfX1zhQDA1Xrw1uiwl/aeijgdq7g==";
-   };
- 
-   nativeBuildInputs = [
+My main issue with this approach it that it break my expectation of `pkgs/by-name` with the introduction of nesting. Having conditional behavior with `if lib.pathIsRegularFile` seems like a bit wanky, and it would be solved by having a simple of `pkgs/sets` grouping everything together to in a flat structure.
+
+I am also concern about the possibility of some sets being hidden from simple github navigation, as it would be the case with `lixPackageSets`, since it end up at the end of `pkgs/by-name/li` which is already truncated.
