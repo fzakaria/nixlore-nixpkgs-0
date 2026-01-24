@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clashmi: 1.0.16.204 -> 1.0.17.300
-Date: Sat, 24 Jan 2026 19:52:34 +0000
-Message-ID: <483448.patch.28fbf3bf1ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <483448@nixpkgs.nixlore.dev>
-References: <483448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] javaPackages.compiler.openjdk21: 21.0.9+10 -> 21.0.10+7
+Date: Sat, 24 Jan 2026 20:02:07 +0000
+Message-ID: <483449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483448/commits/28fbf3bf1ce00c6adbd9fea99dea96588f912080
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clashmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #483189.
 
-diff --git a/pkgs/by-name/cl/clashmi/package.nix b/pkgs/by-name/cl/clashmi/package.nix
-index dfb5d0a28d68..deca35dbf5a7 100644
---- a/pkgs/by-name/cl/clashmi/package.nix
-+++ b/pkgs/by-name/cl/clashmi/package.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clashmi";
--  version = "1.0.16.204";
-+  version = "1.0.17.300";
- 
-   src = fetchurl {
-     url = "https://github.com/KaringX/clashmi/releases/download/v${finalAttrs.version}/clashmi_${finalAttrs.version}_linux_amd64.deb";
--    hash = "sha256-IOCrk4dl9BYf8rzhgXmRAaFP4pzsJMx6i2zTg/NpOCQ=";
-+    hash = "sha256-jsWDBIFKoainN8zu9kgFmaPpZXaZZbe8MQ1i/ICpNP4=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483449
+base-commit: 3b5f55c70e014ff0d0aa5aabe5a379aae6a0ed29
