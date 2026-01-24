@@ -1,40 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lv: pin to `-std=gun17`, `gcc-15` build fix
-Date: Sat, 24 Jan 2026 12:55:01 +0000
-Message-ID: <483357.patch.e529526f9846@nixpkgs.nixlore.dev>
-In-Reply-To: <483357@nixpkgs.nixlore.dev>
-References: <483357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gslapper: init at 1.4.0
+Date: Sat, 24 Jan 2026 12:55:03 +0000
+Message-ID: <483358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483357/commits/e529526f984652d651a9c7c14b3da6f5488dca5a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483358
+X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/319967619:
+## Things done
 
-    ../src/console.c: In function 'ConsoleGetWindowSize':
-    ../src/console.c:218:13: error: too many arguments to function 'tgetnum'; expected 0, have 1
-      218 |     WIDTH = tgetnum( "columns" );
-          |             ^~~~~~~  ~~~~~~~~~
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/lv/lv/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/lv/lv/package.nix b/pkgs/by-name/lv/lv/package.nix
-index b83d38d41efd..a60851fa7ba9 100644
---- a/pkgs/by-name/lv/lv/package.nix
-+++ b/pkgs/by-name/lv/lv/package.nix
-@@ -23,6 +23,10 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ ncurses ];
- 
-+  # Upstream needs quite a bit of porting to c23:
-+  #   https://github.com/ttdoda/lv/issues/3
-+  NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   preAutoreconf = "cd src";
-   postAutoreconf = "cd ..";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/483358
+base-commit: f19a7e10d8f5c226f9107d21965933fbeba3ab9e
