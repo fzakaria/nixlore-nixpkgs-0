@@ -1,52 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaoyang Zhang" <gy@blurgy.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.qcengine: 0.33.0 -> 0.34.0
-Date: Sat, 24 Jan 2026 03:50:21 +0000
-Message-ID: <483261.patch.611619a7712e@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] zfp: fix cuda stdenv
+Date: Sat, 24 Jan 2026 03:50:22 +0000
+Message-ID: <483261.patch.8db766584001@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/611619a7712eeadca68ecb4f330e9b25f016dc99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/8db766584001094d74bb1ea603a286ae984d0fbf
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Gaoyang Zhang <gy@blurgy.xyz>
 ---
- pkgs/development/python-modules/qcengine/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/zf/zfp/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcengine/default.nix b/pkgs/development/python-modules/qcengine/default.nix
-index 4a83cd6af40c..e8fe59a5878a 100644
---- a/pkgs/development/python-modules/qcengine/default.nix
-+++ b/pkgs/development/python-modules/qcengine/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/zf/zfp/package.nix b/pkgs/by-name/zf/zfp/package.nix
+index fffc9ccd8db1..12a0ce57d6b9 100644
+--- a/pkgs/by-name/zf/zfp/package.nix
++++ b/pkgs/by-name/zf/zfp/package.nix
+@@ -6,6 +6,7 @@
    lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonAtLeast,
-   ipykernel,
-   msgpack,
-   networkx,
-@@ -19,12 +20,12 @@
+   llvmPackages,
+   python3Packages,
++  cudaPackages,
+   stdenv,
+   config,
+   testers,
+@@ -15,9 +16,14 @@
+   enableOpenMP ? true,
+   enablePython ? true,
+   enableUtilities ? true,
+-}:
++}@inputs:
  
- buildPythonPackage rec {
-   pname = "qcengine";
--  version = "0.33.0";
-+  version = "0.34.0";
-   pyproject = true;
+-stdenv.mkDerivation (finalAttrs: {
++let
++  stdenv = throw "Use effectiveStdenv instead";
++  effectiveStdenv = if enableCuda then cudaPackages.backendStdenv else inputs.stdenv;
++in
++
++effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "zfp";
+   version = "1.0.1";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ute8puO2qc679ttZgzQRnVO8OuBmYnqLT3y7faHpRgA=";
-+    hash = "sha256-VKULy45bYn5TmxU7TbOVK98r0pRMWAwissmgx0Ee/8w=";
-   };
+@@ -48,7 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     );
  
-   build-system = [ setuptools ];
-@@ -60,5 +61,6 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ sheepforce ];
-     mainProgram = "qcengine";
-+    broken = pythonAtLeast "3.14"; # https://github.com/MolSSI/QCEngine/issues/481
-   };
- }
+-  propagatedBuildInputs = lib.optional (enableOpenMP && stdenv.cc.isClang) llvmPackages.openmp;
++  propagatedBuildInputs = lib.optionals (enableOpenMP && effectiveStdenv.cc.isClang) [
++    llvmPackages.openmp
++  ];
+ 
+   # compile CUDA code for all extant GPUs so the binary will work with any GPU
+   # and driver combination. to be ultimately solved upstream:
