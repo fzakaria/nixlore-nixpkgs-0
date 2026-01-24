@@ -1,15 +1,34 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exactaudiocopy: set pname and version instead of name
-Date: Sat, 24 Jan 2026 14:49:44 +0000
-Message-ID: <483007.merged.1769266184@nixpkgs.nixlore.dev>
-In-Reply-To: <483007@nixpkgs.nixlore.dev>
-References: <483007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonoid: 0.3.10 -> 0.3.21
+Date: Sat, 24 Jan 2026 15:10:22 +0000
+Message-ID: <482745.c3794790053@nixpkgs.nixlore.dev>
+In-Reply-To: <482745@nixpkgs.nixlore.dev>
+References: <482745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483007
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482745#issuecomment-3794790053
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2c2918e3aad824912ec9f1b68bb07d91529d4ad.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482745`
+Commit: `66014ce1bbe88461c4a989edda6c8b3d5595b4fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harmonoid
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- harmonoid
