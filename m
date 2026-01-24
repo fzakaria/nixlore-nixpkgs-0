@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_oc: 0.1.21 -> 0.1.24
-Date: Sat, 24 Jan 2026 05:47:34 +0000
-Message-ID: <483154.merged.1769233654@nixpkgs.nixlore.dev>
-In-Reply-To: <483154@nixpkgs.nixlore.dev>
-References: <483154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] maintainers: add brett
+Date: Sat, 24 Jan 2026 05:49:22 +0000
+Message-ID: <483261.c3793879523@nixpkgs.nixlore.dev>
+In-Reply-To: <483261@nixpkgs.nixlore.dev>
+References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483154
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261#issuecomment-3793879523
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3854d3188cbd13dd60c114b7d40ce5719edc00bc.
+Welcome to nixpkgs! Please add yourself to package you want to maintain in the next commit to this pr
