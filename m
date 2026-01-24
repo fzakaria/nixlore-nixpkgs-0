@@ -1,27 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] brotab: 1.4.2 -> 1.5.0
-Date: Sat, 24 Jan 2026 18:35:32 +0000
-Message-ID: <483416.rc2724476920@nixpkgs.nixlore.dev>
-In-Reply-To: <483416.rc2724468416@nixpkgs.nixlore.dev>
-References: <483416@nixpkgs.nixlore.dev> <483416.rc2724468416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] servo: 0.0.3 -> 0.0.4
+Date: Sat, 24 Jan 2026 18:37:48 +0000
+Message-ID: <483422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483416#discussion_r2724476920
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483422
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brotab/package.nix b/pkgs/by-name/br/brotab/package.nix
-> @@ -34,14 +24,28 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    "requests"
-> +    "werkzeug"
-> +    "setuptools"
-> +  ];
-> +
-> +  postInstall = ''
-> +    substituteInPlace $out/config/*json \
-> +      --replace-fail '$PWD/brotab_mediator.py' $out/bin/brotab
+## Things done
 
-Right, thanks!
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483422
+base-commit: 3be1809472600d16288dde64adbbeb09f3e23e04
