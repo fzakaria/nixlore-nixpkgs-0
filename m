@@ -1,13 +1,13 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-lsp: init at 261.13587.0
-Date: Sat, 24 Jan 2026 14:37:42 +0000
-Message-ID: <482845.c3794756393@nixpkgs.nixlore.dev>
-In-Reply-To: <482845@nixpkgs.nixlore.dev>
-References: <482845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapidraw: 1.4.5 -> 1.4.11
+Date: Sat, 24 Jan 2026 14:39:28 +0000
+Message-ID: <482780.c3794758210@nixpkgs.nixlore.dev>
+In-Reply-To: <482780@nixpkgs.nixlore.dev>
+References: <482780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482845#issuecomment-3794756393
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482780#issuecomment-3794758210
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 482845`
-Commit: `fa96183c01d97ba1a270eacc89621125f24dfbdc`
+Command: `nixpkgs-review pr 482780`
+Commit: `c7de2cbf831cbb718ee6d507c2309ff08cf65a07`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- kotlin-lsp
+- rapidraw
