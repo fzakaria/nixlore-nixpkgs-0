@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] telepresence2: 2.25.2 -> 2.26.0
-Date: Sat, 24 Jan 2026 03:51:04 +0000
-Message-ID: <483261.patch.d17af8fec68d@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] sqlitestudio: 3.4.20 -> 3.4.21
+Date: Sat, 24 Jan 2026 03:51:05 +0000
+Message-ID: <483261.patch.6816e6a2051c@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/d17af8fec68d3c57eda8fcdcf54c16228ce1f1cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/6816e6a2051c21857bafa7ca23050cf348466134
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/telepresence2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sq/sqlitestudio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/telepresence2/package.nix b/pkgs/by-name/te/telepresence2/package.nix
-index 23b2dc02d5e4..94a0c74c007b 100644
---- a/pkgs/by-name/te/telepresence2/package.nix
-+++ b/pkgs/by-name/te/telepresence2/package.nix
-@@ -44,13 +44,13 @@ let
- in
- buildGoModule rec {
-   pname = "telepresence2";
--  version = "2.25.2";
-+  version = "2.26.0";
+diff --git a/pkgs/by-name/sq/sqlitestudio/package.nix b/pkgs/by-name/sq/sqlitestudio/package.nix
+index 8a2c54465eb8..06a9e09c66d9 100644
+--- a/pkgs/by-name/sq/sqlitestudio/package.nix
++++ b/pkgs/by-name/sq/sqlitestudio/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "sqlitestudio";
+-  version = "3.4.20";
++  version = "3.4.21";
  
    src = fetchFromGitHub {
-     owner = "telepresenceio";
-     repo = "telepresence";
-     rev = "v${version}";
--    hash = "sha256-7QLx+t8Y9r8iO53gtbeK3SOEhYN6NZTWzCe+bhWl3JA=";
-+    hash = "sha256-/WFTOFThqnUDCTkTTTj9Y6x5iaucH1H5/10mZGcyvQM=";
+     owner = "pawelsalawa";
+     repo = "sqlitestudio";
+     rev = version;
+-    hash = "sha256-bylfbfYpXrXRolPmTRHEDyq6fjF1quVwwzg6q2XRmac=";
++    hash = "sha256-xs0+bB0gPoDkIldaTA/nFofx9KPvIcyxe6kzcHuboxA=";
    };
  
-   propagatedBuildInputs = [
-@@ -72,7 +72,7 @@ buildGoModule rec {
-     export CGO_ENABLED=0
-   '';
- 
--  vendorHash = "sha256-Zroh9/FKG+wm8nX+t+TpJQeT2nFi8UrzxAWnNAaMt8Q=";
-+  vendorHash = "sha256-t7gQhMcB2T/hL6m+nH7G2ePiAUPCTtpKScfjB44QQCQ=";
- 
-   # ldflags copied from Makefile
-   # ref: https://github.com/telepresenceio/telepresence/blob/7a2b9f553fb51ef252df957916c7b831bd65c1ce/build-aux/main.mk#L250-L251
+   nativeBuildInputs = [
