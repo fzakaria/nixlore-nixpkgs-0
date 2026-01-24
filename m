@@ -1,35 +1,27 @@
-From: "liquidnya" <liquidnya@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Sat, 24 Jan 2026 21:08:03 +0000
-Message-ID: <479368.rc2724611877@nixpkgs.nixlore.dev>
-In-Reply-To: <479368.rc2702067863@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev> <479368.rc2702067863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: disable failing test on darwin
+Date: Sat, 24 Jan 2026 21:23:23 +0000
+Message-ID: <479175.rc2724622174@nixpkgs.nixlore.dev>
+In-Reply-To: <479175.rc2723521010@nixpkgs.nixlore.dev>
+References: <479175@nixpkgs.nixlore.dev> <479175.rc2723521010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2724611877
-X-GitHub-Login: liquidnya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479175#discussion_r2724622174
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hytale-launcher/package.nix b/pkgs/by-name/hy/hytale-launcher/package.nix
-> @@ -0,0 +1,248 @@
-> [...]
-> +
-> +        update "x86_64-linux" \
-> +          "$(launcherJq '.download_url.linux.amd64.sha256')" \
-> +          "$(launcherJq '.download_url.linux.amd64.url')"
-> +
-> +        update "aarch64-darwin" \
-> +          "$(launcherJq '.download_url.darwin.arm64.sha256')" \
-> +          "$(launcherJq '.download_url.darwin.arm64.url')"
+> diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+> @@ -101,6 +101,8 @@ buildPythonPackage rec {
+>      "test_create_server_trigger_events"
+>      "test_multiple_uvloop_configs_display_warning"
+>      "test_uvloop_cannot_never_called_with_create_server"
+> +    # AssertionError: assert 'text/xml; charset=utf-8' == 'application/xml'
+> +    "test_guess_content_type"
 
-> Sure! By the way at the end all these commits will be squashed, we can keep the Co-authered-by on that. I can't add you as a maintainer as you don't have an entry in maintainer-list.nix.
+Thanks, that helps a lot!
 
-Thank you!
-I made an "maintainers: add liquidnya" commit, that you can fast forward to this branch if you want:
-```bash
-git pull --ff-only https://github.com/liquidnya/nixpkgs.git hytale-launcher-init
-```
-Fast forward to keep my GPG signature, to be able to verify the `7C2D E075 FA93 D61C C9A7  876F 7966 C19E 32F9 EF06` fingerprint.
-I also uploaded my public key to some key servers.
+I forgot to mention that sanic-ext only fails to build without msgspec 0.20.0 on Python 3.14.
+
+That msgspec bump is in `python-updates` now btw.
