@@ -1,150 +1,45 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "FlameFlag" <github@flameflag.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.fast-array-utils: cleanup, add optional-dependencies
-Date: Sat, 24 Jan 2026 03:50:53 +0000
-Message-ID: <483261.patch.760d3ef661fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] raycast: 1.104.1 -> 1.104.3
+Date: Sat, 24 Jan 2026 03:50:54 +0000
+Message-ID: <483261.patch.470fde06bbb1@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/760d3ef661fbe2c828cfd066b41ab009758d4fb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/470fde06bbb1a3dfefd3be8fac93e2db0d36802f
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fast-array-utils/default.nix              | 86 +++++++++++++++++--
- 1 file changed, 80 insertions(+), 6 deletions(-)
+ pkgs/by-name/ra/raycast/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fast-array-utils/default.nix b/pkgs/development/python-modules/fast-array-utils/default.nix
-index 422e8b1ac0ea..4d3815c78c26 100644
---- a/pkgs/development/python-modules/fast-array-utils/default.nix
-+++ b/pkgs/development/python-modules/fast-array-utils/default.nix
-@@ -1,22 +1,48 @@
- {
-+  lib,
-   buildPythonPackage,
--  dask,
-   fetchFromGitHub,
-+
-+  # build-system
-   hatch-docstring-description,
-   hatch-fancy-pypi-readme,
-   hatch-min-requirements,
-   hatch-vcs,
-   hatchling,
--  lib,
--  numba,
-+
-+  # dependencies
-   numpy,
-+
-+  # optional-dependencies
-+  # accel
-+  numba,
-+  # dask
-+  dask,
-+  # doc
-+  furo,
-+  pytest,
-+  sphinx,
-+  sphinx-autodoc-typehints,
-+  # full
-+  h5py,
-+  zarr,
-+  # test
-+  anndata,
-+  numcodecs,
-+  # test-min
-+  coverage,
-   pytest-codspeed,
-   pytest-doctestplus,
-+  pytest-xdist,
-+  # testing
-+  packaging,
-+
-+  # tests
-   pytestCheckHook,
-   scipy,
- }:
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+index 41b1c0da0a6b..5c9abf3bb91b 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -12,19 +12,19 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "fast-array-utils";
-   version = "1.3.1";
-   pyproject = true;
-@@ -24,7 +50,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "scverse";
-     repo = "fast-array-utils";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-FUzCdDFDqP+izlSWruWzslfPayzRN7MFx1LOikyMDss=";
-   };
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "raycast";
+-  version = "1.104.1";
++  version = "1.104.3";
  
-@@ -43,6 +69,53 @@ buildPythonPackage rec {
-     numpy
-   ];
- 
-+  optional-dependencies = lib.fix (self: {
-+    accel = [
-+      numba
-+    ];
-+    dask = [
-+      dask
-+    ];
-+    doc = [
-+      furo
-+      pytest
-+      # scanpydoc
-+      sphinx
-+      sphinx-autodoc-typehints
-+      # sphinx-autofixture
-+    ];
-+    full = [
-+      h5py
-+      zarr
-+    ]
-+    ++ self.accel
-+    ++ self.dask
-+    ++ self.sparse;
-+    sparse = [
-+      scipy
-+    ];
-+    test = [
-+      anndata
-+      numcodecs
-+      zarr
-+    ]
-+    ++ self.accel
-+    ++ self.test-min;
-+    test-min = [
-+      coverage
-+      pytest
-+      pytest-codspeed
-+      pytest-doctestplus
-+      pytest-xdist
-+    ]
-+    ++ coverage.optional-dependencies.toml
-+    ++ self.sparse
-+    ++ self.testing;
-+    testing = [
-+      packaging
-+    ];
-+  });
-+
-   nativeCheckInputs = [
-     dask
-     numba
-@@ -62,9 +135,10 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fast array utilities";
-     homepage = "https://icb-fast-array-utils.readthedocs-hosted.com";
-+    changelog = "https://github.com/scverse/fast-array-utils/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
-       samuela
-     ];
-   };
--}
-+})
+   src =
+     {
+       aarch64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
+-        hash = "sha256-zm+r7f7uTUPtvLTVyVf18VwADltyOur8lPqqvpWrRu8=";
++        hash = "sha256-+8ZVBZlOVaeH1m2TX2f+56hlXXZSifS4y+7qSNW6nlY=";
+       };
+       x86_64-darwin = fetchurl {
+         name = "Raycast.dmg";
+         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
+-        hash = "sha256-TQNWPQzrPw43heW+zOCei6rM5sQYcIz6MEXonj8F3WM=";
++        hash = "sha256-qGiZNBdtA24Hm8SXbYoNlcMlijHOQ1isSZAzCk0PVq8=";
+       };
+     }
+     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
