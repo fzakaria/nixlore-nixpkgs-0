@@ -1,78 +1,61 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "medv" <mikhail@infused.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] sptk: 4.2 -> 4.4, fix install failure for dangling symlinks
-Date: Sat, 24 Jan 2026 03:50:03 +0000
-Message-ID: <483261.patch.07c0b329855a@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] phase-cli: 1.20.0 -> 1.21.2
+Date: Sat, 24 Jan 2026 03:50:04 +0000
+Message-ID: <483261.patch.baaddf2e7e87@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/07c0b329855aa0c3b72aae7195ff0f4a106c3583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/baaddf2e7e8752e8374a8753b74259493574cdcf
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails as https://hydra.nixos.org/build/318191976:
-
-    ERROR: noBrokenSymlinks: the symlink /nix/store/h8v4y5s72czz0hd701jmf6kjj7bq81w4-sptk-4.2/bin/gspecgram points to /build directory: /build/source/src/draw/gspecgram.py
-
-Changes:
-- https://github.com/sp-nitech/SPTK/releases/tag/v4.3
-- https://github.com/sp-nitech/SPTK/releases/tag/v4.4
+Fix derivation, upstream runtime dependencies changed in https://github.com/phasehq/cli/releases/tag/v1.21.0.
+Add package maintainer.
 ---
- pkgs/by-name/sp/sptk/package.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/by-name/ph/phase-cli/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sp/sptk/package.nix b/pkgs/by-name/sp/sptk/package.nix
-index 5d8759c8e106..360550ac3cf8 100644
---- a/pkgs/by-name/sp/sptk/package.nix
-+++ b/pkgs/by-name/sp/sptk/package.nix
-@@ -4,26 +4,26 @@
-   cmake,
-   fetchFromGitHub,
-   fetchpatch,
-+  python3,
- }:
+diff --git a/pkgs/by-name/ph/phase-cli/package.nix b/pkgs/by-name/ph/phase-cli/package.nix
+index 2ee1db1e2a3b..e0e6f10a53f0 100644
+--- a/pkgs/by-name/ph/phase-cli/package.nix
++++ b/pkgs/by-name/ph/phase-cli/package.nix
+@@ -7,14 +7,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "sptk";
--  version = "4.2";
-+  version = "4.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "phase-cli";
+-  version = "1.20.0";
++  version = "1.21.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sp-nitech";
-     repo = "SPTK";
-     rev = "v${version}";
--    hash = "sha256-lIyOcN2AR3ilUZ9stpicjbwlredbwgGPwmMICxZEijU=";
-+    hash = "sha256-QdaXIFsFXL9/CtUJlOaUKOTmG/nm6ibBEsVfzW9pT/U=";
+     owner = "phasehq";
+     repo = "cli";
+     tag = "v${version}";
+-    hash = "sha256-vhjDXQutRdkeeId2shPWFtoZGH6FXvQcWhH8MLe9JqI=";
++    hash = "sha256-nj6vSq+2pquZ5A77EG9s2IXUsmAz41xD1OkaVHrKLIA=";
    };
  
-   patches = [
--    # Fix gcc-13 build failure:
--    #   https://github.com/sp-nitech/SPTK/pull/57
-+    # fix dangling symlinks: https://github.com/sp-nitech/SPTK/pull/90
-     (fetchpatch {
--      name = "gcc-13.patch";
--      url = "https://github.com/sp-nitech/SPTK/commit/060bc2ad7a753c1f9f9114a70d4c4337b91cb7e0.patch";
--      hash = "sha256-QfzpIS63LZyTHAaMGUZh974XLRNZLQG3om7ZJJ4RlgE=";
-+      name = "fix-dangling.patch";
-+      url = "https://github.com/sp-nitech/SPTK/commit/8798c94d19e930c0947a7d1d0bc9e59a02aab567.patch";
-+      hash = "sha256-G7yyJ0uiVzcP6wQVwiDpWVZOJmOpKZRfNyoETt3xam4=";
-     })
+   build-system = with python3Packages; [
+@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication rec {
+     pyyaml
+     toml
+     python-hcl2
++    botocore
    ];
  
-@@ -31,6 +31,14 @@ stdenv.mkDerivation rec {
-     cmake
-   ];
- 
-+  buildInputs = [
-+    (python3.withPackages (ps: [
-+      ps.numpy
-+      ps.plotly
-+      ps.scipy
-+    ]))
-+  ];
-+
-   doCheck = true;
- 
-   meta = {
+   nativeCheckInputs = [
+@@ -51,7 +52,10 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://github.com/phasehq/cli";
+     changelog = "https://github.com/phasehq/cli/releases/tag/${src.tag}";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ genga898 ];
++    maintainers = with lib.maintainers; [
++      genga898
++      medv
++    ];
+     mainProgram = "phase";
+   };
+ }
