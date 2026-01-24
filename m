@@ -1,48 +1,64 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/24] various: switch to finalAttrs pattern #2
-Date: Sat, 24 Jan 2026 17:15:40 +0000
-Message-ID: <483404@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/24] cider-2: migrate to finalAttrs
+Date: Sat, 24 Jan 2026 17:15:41 +0000
+Message-ID: <483404.patch.fe1def42ab04@nixpkgs.nixlore.dev>
+In-Reply-To: <483404@nixpkgs.nixlore.dev>
+References: <483404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/fe1def42ab042c28b76ecf0b10fd65eee79a06e6
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch to finalAttrs pattern
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483404
-base-commit: 31db8921ae8b93f0f51b4aab3fe82304c4ffc53c
+ pkgs/by-name/ci/cider-2/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
+index fef24e1b7101..b54b5b73508d 100644
+--- a/pkgs/by-name/ci/cider-2/package.nix
++++ b/pkgs/by-name/ci/cider-2/package.nix
+@@ -16,12 +16,12 @@
+   nss,
+   widevine-cdm,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cider-2";
+   version = "3.1.8";
+ 
+   src = fetchurl {
+-    url = "https://repo.cider.sh/apt/pool/main/cider-v${version}-linux-x64.deb";
++    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
+     hash = "sha256-cYtUVoDSESzElmmvhTPhLBXjiZF6fo3cJaw1QYCtVCg=";
+   };
+ 
+@@ -74,15 +74,15 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper $out/lib/cider/Cider $out/bin/${pname} \
++    makeWrapper $out/lib/cider/Cider $out/bin/cider-2 \
+       --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
+       --add-flags "--no-sandbox --disable-gpu-sandbox" \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}"
+ 
+-    mv $out/share/applications/cider.desktop $out/share/applications/${pname}.desktop
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace-warn 'Exec=cider' 'Exec=${pname}' \
+-      --replace-warn 'Exec=/usr/lib/cider/Cider' 'Exec=${pname}'
++    mv $out/share/applications/cider.desktop $out/share/applications/cider-2.desktop
++    substituteInPlace $out/share/applications/cider-2.desktop \
++      --replace-warn 'Exec=cider' 'Exec=cider-2' \
++      --replace-warn 'Exec=/usr/lib/cider/Cider' 'Exec=cider-2'
+ 
+     install -Dm444 $out/share/pixmaps/cider.png \
+       $out/share/icons/hicolor/256x256/apps/cider.png
+@@ -102,4 +102,4 @@ stdenv.mkDerivation rec {
+     ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
