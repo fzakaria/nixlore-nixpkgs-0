@@ -1,42 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.vllm: 0.15.0 -> 0.15.1
-Date: Sat, 24 Jan 2026 23:57:19 +0000
-Message-ID: <483505.patch.80282ca350ec@nixpkgs.nixlore.dev>
-In-Reply-To: <483505@nixpkgs.nixlore.dev>
-References: <483505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
+Date: Sat, 24 Jan 2026 23:57:47 +0000
+Message-ID: <483493.rc2724715730@nixpkgs.nixlore.dev>
+In-Reply-To: <483493.rc2724694911@nixpkgs.nixlore.dev>
+References: <483493@nixpkgs.nixlore.dev> <483493.rc2724694911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483505/commits/80282ca350ec642a06fdba485d51390164b51704
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#discussion_r2724715730
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vllm-project/vllm/compare/v0.15.0...v0.15.1
+> diff --git a/pkgs/build-support/mkfont/default.nix b/pkgs/build-support/mkfont/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      find -iname __MACOSX -type d -print0 | xargs -0 rm -rf
+> +
+> +      find -iname '*.ttf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/truetype
+> +      find -iname '*.ttc' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/truetype
+> +      find -iname '*.otf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/opentype
+> +      find -iname '*.bdf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/misc
+> +      find -iname '*.otb' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/misc
+> +      find -iname '*.psf' -print0 | xargs -0 -r install -m644 -D -t $out/share/consolefonts
 
-Changelog: https://github.com/vllm-project/vllm/releases/tag/v0.15.1
----
- pkgs/development/python-modules/vllm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index d2bc1fd37cea..9cf7eaca36a0 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -324,14 +324,14 @@ in
- 
- buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
-   pname = "vllm";
--  version = "0.15.0";
-+  version = "0.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vllm-project";
-     repo = "vllm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E6F69tVN4+uws9X8wJzwRrFYuLsf7Iv88n3zcVH1geg=";
-+    hash = "sha256-qsAvcOB8ugGlBqBrLfNHqaIUcxLwaXBTg8xWRnGyd94=";
-   };
- 
-   patches = [
+ooooh I see the concept, I guess the same could go for the other phase defaults. I will see what I can do.
