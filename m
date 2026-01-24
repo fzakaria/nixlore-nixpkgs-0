@@ -1,31 +1,34 @@
-From: "Kevin Cox" <kevincox@kevincox.ca>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gotenberg: Actually respect the `bindIP` setting
-Date: Sat, 24 Jan 2026 18:08:42 +0000
-Message-ID: <483417.patch.81dd33e4c44c@nixpkgs.nixlore.dev>
-In-Reply-To: <483417@nixpkgs.nixlore.dev>
-References: <483417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.80.4 -> 1.81.0
+Date: Sat, 24 Jan 2026 18:11:04 +0000
+Message-ID: <483415.rc2724458068@nixpkgs.nixlore.dev>
+In-Reply-To: <483415.patch.178938d10c9f@nixpkgs.nixlore.dev>
+References: <483415@nixpkgs.nixlore.dev> <483415.patch.178938d10c9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483417/commits/81dd33e4c44c3ad507628bce18a0015b8e3fff83
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483415#discussion_r2724458068
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT this setting was never respected, resulting in gotenberg binding to all IPs which is very unfortunate.
----
- nixos/modules/services/misc/gotenberg.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
+> @@ -13,13 +13,13 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      owner = "gitlab-org";
+>      repo = "cli";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-HjE7dhXA8RMS7Qm4rUENrAbCg072oxFpvcLRMzKzX28=";
+> +    hash = "sha256-L6KFxxg9zW1EZZ0nDd9ft3TsXV4M1P1AhK1/Gg5+4Xk=";
+>      leaveDotGit = true;
 
-diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
-index b2515f4f2af9..eb924966b4b2 100644
---- a/nixos/modules/services/misc/gotenberg.nix
-+++ b/nixos/modules/services/misc/gotenberg.nix
-@@ -8,6 +8,7 @@ let
-   cfg = config.services.gotenberg;
- 
-   args = [
-+    "--api-bind-ip=${cfg.bindIP}"
-     "--api-port=${toString cfg.port}"
-     "--api-timeout=${cfg.timeout}"
-     "--api-root-path=${cfg.rootPath}"
+Note for reviewers: Using leaveDotGit breaks auto-update system.
+
+With `leaveDotGit` enabled, the Git repository is cloned with https://gitlab.com/gitlab-org/cli.git URL (instead of the tarball URL) which breaks the fetch_gitlab_versions in nix-update.
+
+See
+
+* https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgitlab/default.nix#L111
+* https://github.com/Mic92/nix-update/blob/main/nix_update/version/gitlab.py#L14
