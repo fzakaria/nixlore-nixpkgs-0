@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/php-fpm: socket activate all units
-Date: Sat, 24 Jan 2026 18:23:45 +0000
-Message-ID: <481526.c3795307083@nixpkgs.nixlore.dev>
-In-Reply-To: <481526@nixpkgs.nixlore.dev>
-References: <481526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kimai: (re-)enable Composer plugins and asset install; fix running Kimai, 2.44.0 -> 2.46.0
+Date: Sat, 24 Jan 2026 18:29:49 +0000
+Message-ID: <481106.merged.1769279389@nixpkgs.nixlore.dev>
+In-Reply-To: <481106@nixpkgs.nixlore.dev>
+References: <481106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481526#issuecomment-3795307083
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481106
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe reach out to upstream via e.g. mailing list?
-The problem with an escape hatch is IMHO that if this is actually unsupported behavior (or subtly broken behavior that we just didn't notice during testing), then this shouldn't be the default in the first place.
+Merged into master as 3be1809472600d16288dde64adbbeb09f3e23e04.
