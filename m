@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.6.10 -> 0.6.11
-Date: Sat, 24 Jan 2026 09:42:18 +0000
-Message-ID: <483199.c3794323575@nixpkgs.nixlore.dev>
-In-Reply-To: <483199@nixpkgs.nixlore.dev>
-References: <483199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.5.7 -> 0.6.0
+Date: Sat, 24 Jan 2026 09:42:22 +0000
+Message-ID: <483249.c3794323652@nixpkgs.nixlore.dev>
+In-Reply-To: <483249@nixpkgs.nixlore.dev>
+References: <483249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483199#issuecomment-3794323575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483249#issuecomment-3794323652
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
