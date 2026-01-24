@@ -1,30 +1,15 @@
-From: "Igor Svistoun" <igor@svistoun.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] searxng: fix 2026-01-11 relaxing markdown-it-py
-Date: Sat, 24 Jan 2026 02:35:52 +0000
-Message-ID: <483247.patch.ddec51db1ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <483247@nixpkgs.nixlore.dev>
-References: <483247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xcaplib: 2.0.1-unstable-2025-03-20 -> 2.0.2-unstable-2026-01-23
+Date: Sat, 24 Jan 2026 02:36:10 +0000
+Message-ID: <483155.c3793560094@nixpkgs.nixlore.dev>
+In-Reply-To: <483155@nixpkgs.nixlore.dev>
+References: <483155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483247/commits/ddec51db1ebc3ad1ebab693db764c97dcc034706
-X-GitHub-Login: svistoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483155#issuecomment-3793560094
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index bdde132fe399..962ea9de7e4c 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -31,6 +31,7 @@ python.pkgs.toPythonModule (
-       "flask-babel"
-       "httpx-socks"
-       "lxml"
-+      "markdown-it-py"
-       "msgspec"
-       "typer-slim"
-       "whitenoise"
+https://github.com/NixOS/nixpkgs/pull/483164
