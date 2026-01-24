@@ -1,99 +1,88 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.mdformat-mkdocs: 4.4.2 -> 5.1.3
-Date: Sat, 24 Jan 2026 23:53:34 +0000
-Message-ID: <483504.patch.fdccb06c986c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.mdformat-myst: 0.2.0 -> 0.3.0
+Date: Sat, 24 Jan 2026 23:53:35 +0000
+Message-ID: <483504.patch.0f308bb8364c@nixpkgs.nixlore.dev>
 In-Reply-To: <483504@nixpkgs.nixlore.dev>
 References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/fdccb06c986cc32f4c552b66245d0519015b3eb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/0f308bb8364c6ce94936ccbb5a5ecc32b5d16c01
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KyleKing/mdformat-mkdocs/compare/v4.4.2...v5.1.3
+Diff:
+https://github.com/executablebooks/mdformat-myst/compare/v0.2.0...0.3.0
 
-Changelog: https://github.com/KyleKing/mdformat-mkdocs/releases/tag/v5.1.3
+Changelog:
+https://github.com/executablebooks/mdformat-myst/releases/tag/v0.3.0/CHANGELOG.md
 ---
- .../mdformat-mkdocs/default.nix               | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ .../python-modules/mdformat-myst/default.nix  | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index c824dd32655e..cd0aa4e37545 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -2,13 +2,15 @@
+diff --git a/pkgs/development/python-modules/mdformat-myst/default.nix b/pkgs/development/python-modules/mdformat-myst/default.nix
+index 01a5a327accb..5d6465b29b9a 100644
+--- a/pkgs/development/python-modules/mdformat-myst/default.nix
++++ b/pkgs/development/python-modules/mdformat-myst/default.nix
+@@ -2,26 +2,32 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
--  flit-core,
 +
 +  # build-system
-+  uv-build,
+   flit-core,
 +
-   mdformat-beautysh,
++  # dependencies
+   mdformat,
    mdformat-footnote,
 -  mdformat-frontmatter,
-+  mdformat-front-matters,
-   mdformat-gfm,
-   mdformat-simple-breaks,
 -  mdformat-tables,
-   mdformat,
++  mdformat-front-matters,
++  mdformat-gfm,
    mdit-py-plugins,
-   more-itertools,
-@@ -16,19 +18,26 @@
+   ruamel-yaml,
++
++  # tests
    pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "mdformat-mkdocs";
--  version = "4.4.2";
-+  version = "5.1.3";
+   pname = "mdformat-myst";
+-  version = "0.2.1";
++  version = "0.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "KyleKing";
-     repo = "mdformat-mkdocs";
+     owner = "executablebooks";
+     repo = "mdformat-myst";
 -    tag = "v${version}";
--    hash = "sha256-u3IHqllknX6ilReXRVyZoDfqid8Ioe+zvC3wPh04HXo=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PklT9LlaIQFG194zhHQhzR8kVe084Q+1Bo9180eOMd0=";
+-    hash = "sha256-Ty9QOsOTCNfhdLVuLfD0x63OFfHhODr14i/dhN+Sqnc=";
++    tag = finalAttrs.version;
++    hash = "sha256-y0zN47eK0UqTHx6ft/OrczAjdHdmPKIByCnz1c1JURQ=";
    };
  
--  build-system = [ flit-core ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.10" "uv_build"
-+  '';
-+
-+  build-system = [
-+    uv-build
-+  ];
- 
+   build-system = [ flit-core ];
+@@ -29,8 +35,8 @@ buildPythonPackage rec {
    dependencies = [
      mdformat
-@@ -42,10 +51,9 @@ buildPythonPackage rec {
-       mdformat-beautysh
-       # mdformat-config
-       mdformat-footnote
--      mdformat-frontmatter
-+      mdformat-front-matters
-       # mdformat-ruff
-       mdformat-simple-breaks
--      mdformat-tables
-       # mdformat-web
-       # mdformat-wikilink
-     ];
-@@ -66,8 +74,8 @@ buildPythonPackage rec {
+     mdformat-footnote
+-    mdformat-frontmatter
+-    mdformat-tables
++    mdformat-front-matters
++    mdformat-gfm
+     mdit-py-plugins
+     ruamel-yaml
+   ];
+@@ -42,8 +48,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Mdformat plugin for MkDocs";
-     homepage = "https://github.com/KyleKing/mdformat-mkdocs";
--    changelog = "https://github.com/KyleKing/mdformat-mkdocs/releases/tag/${src.tag}";
-+    changelog = "https://github.com/KyleKing/mdformat-mkdocs/releases/tag/${finalAttrs.src.tag}";
+     description = "Mdformat plugin for MyST compatibility";
+     homepage = "https://github.com/executablebooks/mdformat-myst";
+-    changelog = "https://github.com/executablebooks/mdformat-myst/releases/tag/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/executablebooks/mdformat-myst/releases/tag/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ aldoborrero ];
+     maintainers = with lib.maintainers; [ mattkang ];
    };
 -}
 +})
