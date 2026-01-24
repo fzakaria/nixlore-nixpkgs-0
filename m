@@ -1,29 +1,40 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stack: adjust overrides to stack 3.9.1
-Date: Sat, 24 Jan 2026 17:19:34 +0000
-Message-ID: <483395.rc2724392416@nixpkgs.nixlore.dev>
-In-Reply-To: <483395.patch.a7ed61ebf761@nixpkgs.nixlore.dev>
-References: <483395@nixpkgs.nixlore.dev> <483395.patch.a7ed61ebf761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] various: switch to finalAttrs pattern #2
+Date: Sat, 24 Jan 2026 17:21:06 +0000
+Message-ID: <483404.c3795151875@nixpkgs.nixlore.dev>
+In-Reply-To: <483404@nixpkgs.nixlore.dev>
+References: <483404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483395#discussion_r2724392416
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404#issuecomment-3795151875
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -68,6 +68,46 @@ in
-> [...]
-> +      (drv: {
-> +        setupHaskellDepends = drv.setupHaskellDepends or [ ] ++ [
-> +          self.Cabal-syntax_3_14_2_0
-> +          self.Cabal_3_14_2_0
-> +        ];
-> +        # We need to tell GHC to ignore the Cabal core libraries while compiling Setup.hs
-> +        # ATTN: This effectively assumes we are using GHC 9.10.3 since we need to give a
-> +        # specific Cfabal version
+## `nixpkgs-review` result
 
-```suggestion
-        # specific Cabal version
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483404`
+Commit: [`b875a96d0652c4838e4b1560c02ff4493746578c`](https://github.com/NixOS/nixpkgs/commit/b875a96d0652c4838e4b1560c02ff4493746578c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b875a96d0652c4838e4b1560c02ff4493746578c..pull/483404/head))
+Merge: [`be3ac8e5895a8ce9e74b9155ccb68e4367fa15a6`](https://github.com/NixOS/nixpkgs/commit/be3ac8e5895a8ce9e74b9155ccb68e4367fa15a6)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21318692770
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
