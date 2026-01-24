@@ -1,23 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.573 -> 8.3.593
-Date: Sat, 24 Jan 2026 17:07:06 +0000
-Message-ID: <482628.c3795102452@nixpkgs.nixlore.dev>
-In-Reply-To: <482628@nixpkgs.nixlore.dev>
-References: <482628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonoid: 0.3.10 -> 0.3.21
+Date: Sat, 24 Jan 2026 17:08:47 +0000
+Message-ID: <482745.c3795106826@nixpkgs.nixlore.dev>
+In-Reply-To: <482745@nixpkgs.nixlore.dev>
+References: <482745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482628#issuecomment-3795102452
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482745#issuecomment-3795106826
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 482628` Commit: `f1e4732c08e324e1216f821a925b29e3bb057136`
-> ### `x86_64-linux`
-> ❌ 3 packages failed to build:
+## `nixpkgs-review` result
 
-First https://github.com/NixOS/nixpkgs/pull/483019 and https://github.com/NixOS/nixpkgs/pull/483150 have to be merged.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482745`
+Commit: `66014ce1bbe88461c4a989edda6c8b3d5595b4fd`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- harmonoid
