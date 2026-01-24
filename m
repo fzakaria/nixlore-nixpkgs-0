@@ -1,24 +1,88 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] net-snmp: 5.9.4 -> 5.9.5.2
-Date: Sat, 24 Jan 2026 22:54:24 +0000
-Message-ID: <483487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-snmp: 5.9.4 -> 5.9.5.2
+Date: Sat, 24 Jan 2026 22:54:25 +0000
+Message-ID: <483487.patch.2a15037435e5@nixpkgs.nixlore.dev>
+In-Reply-To: <483487@nixpkgs.nixlore.dev>
+References: <483487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483487/commits/2a15037435e5a0b0cd60485c9de1f1bb66073d25
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478678.
+Fixes CVE-2025-68615
+https://github.com/net-snmp/net-snmp/security/advisories/GHSA-4389-rwqf-q9gq
+Other use-after-free and buffer overflows are also mentioned in the changes.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes:
+https://github.com/net-snmp/net-snmp/blob/v5.9.5.2/NEWS
+(cherry picked from commit fb8523fe4c023e2790f41c3034f6924e65095bb3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483487
-base-commit: c1ad3eb12036f1c8f39d87d827e2803433c038e5
+ pkgs/by-name/ne/net-snmp/package.nix | 27 ++++-----------------------
+ 1 file changed, 4 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/ne/net-snmp/package.nix b/pkgs/by-name/ne/net-snmp/package.nix
+index d7d759cf7943..b48964047045 100644
+--- a/pkgs/by-name/ne/net-snmp/package.nix
++++ b/pkgs/by-name/ne/net-snmp/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   file,
+   openssl,
+   perl,
+@@ -23,32 +22,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "net-snmp";
+-  version = "5.9.4";
++  version = "5.9.5.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/net-snmp/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-i03gE5HnTjxwFL60OWGi1tb6A6zDQoC5WF9JMHRbBUQ=";
++    hash = "sha256-FnB3GfgzGEpLcoNdrDWa4YgSOwa15CgXwAeQ19wThL8=";
+   };
+ 
+-  patches =
+-    let
+-      fetchAlpinePatch =
+-        name: sha256:
+-        fetchurl {
+-          url = "https://git.alpinelinux.org/aports/plain/main/net-snmp/${name}?id=ebb21045c31f4d5993238bcdb654f21d8faf8123";
+-          inherit name sha256;
+-        };
+-    in
+-    [
+-      (fetchAlpinePatch "fix-includes.patch" "0zpkbb6k366qpq4dax5wknwprhwnhighcp402mlm7950d39zfa3m")
+-      (fetchAlpinePatch "netsnmp-swinst-crash.patch" "0gh164wy6zfiwiszh58fsvr25k0ns14r3099664qykgpmickkqid")
+-      (fetchpatch {
+-        name = "configure-musl.patch";
+-        url = "https://github.com/net-snmp/net-snmp/commit/a62169f1fa358be8f330ea8519ade0610fac525b.patch";
+-        hash = "sha256-+vWH095fFL3wE6XLsTaPXgMDya0LRWdlL6urD5AIBUs=";
+-      })
+-    ];
+-
+   outputs = [
+     "bin"
+     "out"
+@@ -69,7 +49,7 @@ stdenv.mkDerivation rec {
+   ++ lib.optional stdenv.hostPlatform.isLinux "--with-mnttab=/proc/mounts";
+ 
+   postPatch = ''
+-    substituteInPlace testing/fulltests/support/simple_TESTCONF.sh --replace "/bin/netstat" "${net-tools}/bin/netstat"
++    substituteInPlace testing/fulltests/support/simple_TESTCONF.sh --replace-fail "/bin/netstat" "${net-tools}/bin/netstat"
+   '';
+ 
+   postConfigure = ''
+@@ -105,5 +85,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.net-snmp.org/";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.unix;
++    changelog = "https://github.com/net-snmp/net-snmp/blob/v${version}/NEWS";
+   };
+ }
