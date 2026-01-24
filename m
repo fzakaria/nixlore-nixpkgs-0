@@ -1,64 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/24] cider-2: migrate to finalAttrs
-Date: Sat, 24 Jan 2026 17:15:41 +0000
-Message-ID: <483404.patch.fe1def42ab04@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/24] cifs-utils: migrate to finalAttrs
+Date: Sat, 24 Jan 2026 17:15:42 +0000
+Message-ID: <483404.patch.9777b07f3612@nixpkgs.nixlore.dev>
 In-Reply-To: <483404@nixpkgs.nixlore.dev>
 References: <483404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/fe1def42ab042c28b76ecf0b10fd65eee79a06e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/9777b07f36122782d1791d2bb865a3bfaa95a406
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/cider-2/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/ci/cifs-utils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
-index fef24e1b7101..b54b5b73508d 100644
---- a/pkgs/by-name/ci/cider-2/package.nix
-+++ b/pkgs/by-name/ci/cider-2/package.nix
-@@ -16,12 +16,12 @@
-   nss,
-   widevine-cdm,
+diff --git a/pkgs/by-name/ci/cifs-utils/package.nix b/pkgs/by-name/ci/cifs-utils/package.nix
+index 916ba23f6a67..00ceda07056b 100644
+--- a/pkgs/by-name/ci/cifs-utils/package.nix
++++ b/pkgs/by-name/ci/cifs-utils/package.nix
+@@ -14,12 +14,12 @@
+   python3,
  }:
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "cider-2";
-   version = "3.1.8";
+   pname = "cifs-utils";
+   version = "7.5";
  
    src = fetchurl {
--    url = "https://repo.cider.sh/apt/pool/main/cider-v${version}-linux-x64.deb";
-+    url = "https://repo.cider.sh/apt/pool/main/cider-v${finalAttrs.version}-linux-x64.deb";
-     hash = "sha256-cYtUVoDSESzElmmvhTPhLBXjiZF6fo3cJaw1QYCtVCg=";
+-    url = "https://download.samba.org/pub/linux-cifs/cifs-utils/${pname}-${version}.tar.bz2";
++    url = "https://download.samba.org/pub/linux-cifs/cifs-utils/cifs-utils-${finalAttrs.version}.tar.bz2";
+     sha256 = "sha256-f6zoXj0tXrXnrb0YGt7mdZCX8TWxDW+zC+jgcK9+cFQ=";
    };
  
-@@ -74,15 +74,15 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postFixup = ''
--    makeWrapper $out/lib/cider/Cider $out/bin/${pname} \
-+    makeWrapper $out/lib/cider/Cider $out/bin/cider-2 \
-       --add-flags "\$\{NIXOS_OZONE_WL:+\$\{WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true\}\}" \
-       --add-flags "--no-sandbox --disable-gpu-sandbox" \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}"
- 
--    mv $out/share/applications/cider.desktop $out/share/applications/${pname}.desktop
--    substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace-warn 'Exec=cider' 'Exec=${pname}' \
--      --replace-warn 'Exec=/usr/lib/cider/Cider' 'Exec=${pname}'
-+    mv $out/share/applications/cider.desktop $out/share/applications/cider-2.desktop
-+    substituteInPlace $out/share/applications/cider-2.desktop \
-+      --replace-warn 'Exec=cider' 'Exec=cider-2' \
-+      --replace-warn 'Exec=/usr/lib/cider/Cider' 'Exec=cider-2'
- 
-     install -Dm444 $out/share/pixmaps/cider.png \
-       $out/share/icons/hicolor/256x256/apps/cider.png
-@@ -102,4 +102,4 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = [ "x86_64-linux" ];
+@@ -61,4 +61,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.lgpl3;
    };
 -}
 +})
