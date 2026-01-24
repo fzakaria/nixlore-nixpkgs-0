@@ -1,27 +1,48 @@
-From: "CodedNil" <CodedNil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Sat, 24 Jan 2026 10:40:36 +0000
-Message-ID: <483071.rc2724028123@nixpkgs.nixlore.dev>
-In-Reply-To: <483071.rc2723133707@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev> <483071.rc2723133707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytensor: 2.36.3 -> 2.37.0
+Date: Sat, 24 Jan 2026 10:47:04 +0000
+Message-ID: <483233.c3794448709@nixpkgs.nixlore.dev>
+In-Reply-To: <483233@nixpkgs.nixlore.dev>
+References: <483233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2724028123
-X-GitHub-Login: CodedNil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483233#issuecomment-3794448709
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rqbit.nix b/nixos/tests/rqbit.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      maintainers = with pkgs.lib.maintainers; [ CodedNil ];
-> +    };
-> +
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        services.rqbit = {
-> +          inherit port;
+## `nixpkgs-review` result
 
-I've added opening the peerPort, it also opens UDP for that which seems to be needed for some of the modern protocols like DHT but I'm not certain if the firewall needs opening for it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483233`
+Commit: `7d2ebeab5d21cb8fd5784af59a2f5850675921ed`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+- python313Packages.pymc
+- python313Packages.pymc.dist
+- python313Packages.pytensor
+- python313Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.bambi
+- python313Packages.bambi.dist
+- python313Packages.nutpie
+- python313Packages.nutpie.dist
+- python313Packages.pymc
+- python313Packages.pymc.dist
+- python313Packages.pytensor
+- python313Packages.pytensor.dist
