@@ -1,24 +1,24 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmctools: fix build
-Date: Sat, 24 Jan 2026 02:37:02 +0000
-Message-ID: <482924.rc2723456879@nixpkgs.nixlore.dev>
-In-Reply-To: <482924.rc2721190493@nixpkgs.nixlore.dev>
-References: <482924@nixpkgs.nixlore.dev> <482924.rc2721190493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.3.35 -> 2.3.41
+Date: Sat, 24 Jan 2026 02:38:37 +0000
+Message-ID: <482619.c3793565722@nixpkgs.nixlore.dev>
+In-Reply-To: <482619@nixpkgs.nixlore.dev>
+References: <482619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482924#discussion_r2723456879
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482619#issuecomment-3793565722
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osmctools/package.nix b/pkgs/by-name/os/osmctools/package.nix
-> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ autoreconfHook ];
->    buildInputs = [ zlib ];
-> +  env.CFLAGS = "-std=gnu17"; # declares false and true as enum constants
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Oo, surprising to see that it compiles in `pkgsLLVM` and `pkgsZig` as is…
-
-Btw, any reason to prefer NIX_CFLAGS_COMPILE? Just style?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-482619-to-release-25.11 origin/release-25.11
+cd .worktree/backport-482619-to-release-25.11
+git switch --create backport-482619-to-release-25.11
+git cherry-pick -x cae13786dc2bf8bc41222ee069bd2edbc91c7677
+```
