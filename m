@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tor: Issue with unix-socket targeting onion services.
-Date: Sat, 24 Jan 2026 15:57:56 +0000
-Message-ID: <481673.closed.1769270276@nixpkgs.nixlore.dev>
-In-Reply-To: <481673@nixpkgs.nixlore.dev>
-References: <481673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: fixup and make vscode work
+Date: Sat, 24 Jan 2026 16:06:35 +0000
+Message-ID: <481670.c3794910028@nixpkgs.nixlore.dev>
+In-Reply-To: <481670@nixpkgs.nixlore.dev>
+References: <481670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481673
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481670#issuecomment-3794910028
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6308
