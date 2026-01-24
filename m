@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immer: 0.8.1 -> 0.9.1, add passthru.tests
-Date: Sat, 24 Jan 2026 20:46:52 +0000
-Message-ID: <479977.rc2724598644@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 20:47:51 +0000
+Message-ID: <479977.rc2724599314@nixpkgs.nixlore.dev>
 In-Reply-To: <479977.patch.0783aa8bade9@nixpkgs.nixlore.dev>
 References: <479977@nixpkgs.nixlore.dev> <479977.patch.0783aa8bade9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977#discussion_r2724598644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977#discussion_r2724599314
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    passthru = {
 > +      tests.test = immer.overrideAttrs (attrs: {
 
-could you append `-test` to the pname? That makes it easier to tell when looking at the resulting store paths
+```suggestion
+      tests.test = finalAttrs.finalPackage.overrideAttrs (attrs: {
+```
+
+This may let you avoid the let-in
