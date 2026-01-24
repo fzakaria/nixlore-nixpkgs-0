@@ -1,46 +1,37 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "FlameFlag" <github@flameflag.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] maintainers: add brett
-Date: Sat, 24 Jan 2026 03:49:46 +0000
-Message-ID: <483261@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] soundsource: 5.8.10 -> 6.0.2
+Date: Sat, 24 Jan 2026 03:49:47 +0000
+Message-ID: <483261.patch.c96651cea1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <483261@nixpkgs.nixlore.dev>
+References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/c96651cea1d56d3308dc6bb24b9e2141db4149df
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483261
-base-commit: b3114f564d60bac6e81828654bae724239abb52f
+ pkgs/by-name/so/soundsource/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
+index 216e75ef17cb..9657e11a93ca 100644
+--- a/pkgs/by-name/so/soundsource/package.nix
++++ b/pkgs/by-name/so/soundsource/package.nix
+@@ -6,11 +6,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "soundsource";
+-  version = "5.8.10";
++  version = "6.0.2";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20251119083726/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
+-    hash = "sha256-kIGpIxlX+qyiXeOWq9DjKLZL4fPZdgsro9P6SqrPQHo=";
++    url = "https://web.archive.org/web/20251220113913/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
++    hash = "sha256-tzgGUYaY6mIZXs3xxGC3b3AoJ/DcaESYr49zcDS7+Fo=";
+   };
+ 
+   dontUnpack = true;
