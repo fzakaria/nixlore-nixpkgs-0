@@ -1,46 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] servo: 0.0.3 -> 0.0.4
-Date: Sat, 24 Jan 2026 18:37:48 +0000
-Message-ID: <483422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] servo: 0.0.3 -> 0.0.4
+Date: Sat, 24 Jan 2026 18:37:49 +0000
+Message-ID: <483422.patch.c8c6402c90e9@nixpkgs.nixlore.dev>
+In-Reply-To: <483422@nixpkgs.nixlore.dev>
+References: <483422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483422/commits/c8c6402c90e97af1e87a43e3efac924a336b88df
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483422
-base-commit: 3be1809472600d16288dde64adbbeb09f3e23e04
+ pkgs/by-name/se/servo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+index fd6b64e8ea70..1e0824be777d 100644
+--- a/pkgs/by-name/se/servo/package.nix
++++ b/pkgs/by-name/se/servo/package.nix
+@@ -65,13 +65,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "servo";
+-  version = "0.0.3";
++  version = "0.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XMDt3q3LgKtGCgwuf/+0ZF2EfkUENM+mp4icZAyqGiw=";
++    hash = "sha256-KKZDz0NTIEx1NpTjDtrZdZD2RLxtZYarwn54RbPPeCA=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-FR9/5aZ7e2ekYYCFQMr55JXuJScqjDKb4o+w6nNr4yo=";
++  cargoHash = "sha256-huQ3dq5tTLN53fOhj458aH00jFnt6CWZQhJ9MogktJM=";
+ 
+   # set `HOME` to a temp dir for write access
+   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
