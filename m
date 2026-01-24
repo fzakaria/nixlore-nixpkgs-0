@@ -1,36 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nagyv" <nagyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601231 -> 0.1.202601241
-Date: Sat, 24 Jan 2026 10:03:33 +0000
-Message-ID: <483308.c3794378955@nixpkgs.nixlore.dev>
-In-Reply-To: <483308@nixpkgs.nixlore.dev>
-References: <483308@nixpkgs.nixlore.dev>
+Subject: Re: antigravity: Package is damaged on MacOS
+Date: Sat, 24 Jan 2026 10:04:14 +0000
+Message-ID: <483180.c3794380547@nixpkgs.nixlore.dev>
+In-Reply-To: <483180@nixpkgs.nixlore.dev>
+References: <483180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483308#issuecomment-3794378955
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483180#issuecomment-3794380547
+X-GitHub-Login: nagyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The "fix" did not work. The issue persists.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483308`
-Commit: `8d70ff241f927b5f42c96532a0acda58b551c53b`
+On Saturday, January 24th, 2026 at 9:57 AM, Kamil Monicz ***@***.***> wrote:
 
----
-### `x86_64-linux`
+> Zaczero left a comment (NixOS/nixpkgs#483180)
+> 
 
-  :white_check_mark: 10 packages built:
+> Could you be able to test whether #483302 fixes it for you?
+> 
 
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+> —
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+> You are receiving this because you authored the thread.
