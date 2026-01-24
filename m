@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] li-ri: init at 3.1.6; rili: drop
-Date: Sat, 24 Jan 2026 19:31:24 +0000
-Message-ID: <475737.closed.1769283084@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 19:31:26 +0000
+Message-ID: <475737.reopened.1769283086@nixpkgs.nixlore.dev>
 In-Reply-To: <475737@nixpkgs.nixlore.dev>
 References: <475737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
