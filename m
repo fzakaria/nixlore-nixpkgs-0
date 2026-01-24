@@ -1,17 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 2025.2.2.8 -> 2025.2.3.9
-Date: Sat, 24 Jan 2026 16:09:54 +0000
-Message-ID: <480515.r3701909336@nixpkgs.nixlore.dev>
-In-Reply-To: <480515@nixpkgs.nixlore.dev>
-References: <480515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.7.2 -> 1.7.6, remove deprecated `daemonize` setting
+Date: Sat, 24 Jan 2026 16:37:59 +0000
+Message-ID: <480155.c3795029456@nixpkgs.nixlore.dev>
+In-Reply-To: <480155@nixpkgs.nixlore.dev>
+References: <480155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480515#pullrequestreview-3701909336
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480155#issuecomment-3795029456
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+@TornaxO7 I guess you'll need to rebase on top of latest master
