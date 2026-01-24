@@ -1,29 +1,63 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Sat, 24 Jan 2026 13:42:30 +0000
-Message-ID: <483071.rc2724169108@nixpkgs.nixlore.dev>
-In-Reply-To: <483071.rc2723133707@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev> <483071.rc2723133707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pybatfish: init at 0.36.0
+Date: Sat, 24 Jan 2026 13:45:29 +0000
+Message-ID: <483109.c3794657068@nixpkgs.nixlore.dev>
+In-Reply-To: <483109@nixpkgs.nixlore.dev>
+References: <483109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2724169108
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109#issuecomment-3794657068
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rqbit.nix b/nixos/tests/rqbit.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      maintainers = with pkgs.lib.maintainers; [ CodedNil ];
-> +    };
-> +
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        services.rqbit = {
-> +          inherit port;
+## `nixpkgs-review` result
 
-Yes it should. Its the same as with the peerPort. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-You or your peer needs this port to be opened. If you don't allow it in your firewall you can only exchange data with peers who allowed it in their firewall. By allowing it in your firewall you can also exchange data with peers who did not allow it in their firewall.
+Command: `nixpkgs-review pr 483109`
+Commit: `ab608a51b9519a6314908a9bf16802846b5f783c`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python314Packages.capirca
+- python314Packages.capirca.dist
+- python314Packages.pybatfish
+- python314Packages.pybatfish.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.capirca
+- python313Packages.capirca.dist
+- python313Packages.pybatfish
+- python313Packages.pybatfish.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python314Packages.capirca
+<pre>FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip125-exclude125-expected125] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip126-exclude126-expected126] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip127-exclude127-expected127] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip128-exclude128-expected128] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip129-exclude129-expected129] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip130-exclude130-expected130] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip131-exclude131-expected131] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip132-exclude132-expected132] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip133-exclude133-expected133] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip134-exclude134-expected134] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip135-exclude135-expected135] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip136-exclude136-expected136] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip137-exclude137-expected137] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip138-exclude138-expected138] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip139-exclude139-expected139] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip140-exclude140-expected140] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip141-exclude141-expected141] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip142-exclude142-expected142] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip143-exclude143-expected143] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
+======== 167 failed, 1337 passed, 1 deselected, 803 warnings in 58.11s =========</pre>
