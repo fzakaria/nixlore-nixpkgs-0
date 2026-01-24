@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] isabelle: fixup and make vscode work
-Date: Sat, 24 Jan 2026 16:06:35 +0000
-Message-ID: <481670.c3794910028@nixpkgs.nixlore.dev>
-In-Reply-To: <481670@nixpkgs.nixlore.dev>
-References: <481670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vampire: 5.0.0 -> 5.0.1
+Date: Sat, 24 Jan 2026 16:06:36 +0000
+Message-ID: <481619.c3794910102@nixpkgs.nixlore.dev>
+In-Reply-To: <481619@nixpkgs.nixlore.dev>
+References: <481619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481670#issuecomment-3794910028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481619#issuecomment-3794910102
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
