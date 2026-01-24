@@ -1,17 +1,27 @@
-From: "maxdexh" <maxdexh@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustup: updating system rustup causes toolchains in ~./.rustup/toolschain to point to the old rustup
-Date: Fri, 23 Jan 2026 19:39:03 +0000
-Message-ID: <473661.c3792030337@nixpkgs.nixlore.dev>
-In-Reply-To: <473661@nixpkgs.nixlore.dev>
-References: <473661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: fix for structuredAttrs
+Date: Sat, 24 Jan 2026 10:24:59 +0000
+Message-ID: <473943.rc2724018060@nixpkgs.nixlore.dev>
+In-Reply-To: <473943.rc2662312675@nixpkgs.nixlore.dev>
+References: <473943@nixpkgs.nixlore.dev> <473943.rc2662312675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/473661#issuecomment-3792030337
-X-GitHub-Login: maxdexh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473943#discussion_r2724018060
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> yeah i can confirm that reinstalling the toolchain does fix it:
+> diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+> @@ -44,9 +41,13 @@ let
+> [...]
+> -        substituteAll ${./wrapper.sh} $out/bin/bindgen
+> +        cincludes="$(< ${clang}/nix-support/cc-cflags) $(< ${clang}/nix-support/libc-cflags)"
+> +        cxxincludes="$(< ${clang}/nix-support/libcxx-cxxflags)"
+> +        substitute ${./wrapper.sh} $out/bin/bindgen \
+> +          --subst-var-by bash "${bash}" \
+> +          --subst-var-by cxxincludes "$cxxincludes" \
+> +          --subst-var-by cincludes "$cincludes" \
+> +          --subst-var-by unwrapped "${rust-bindgen-unwrapped}"
 
-It's also a good idea to delete `~/.local/share/cargo` and `~/.local/share/rustup` whenever you get weird behavior from the compiler. I had an issue where using any *newly* installed toolchain to compile one of my projects would result in a binary that fails with "cannot open shared object file" and it took me way too long to realize what was going on.
+Changed the substitution to use `--replace-fail` directly instead, and rebased to resolve merge conflicts.
