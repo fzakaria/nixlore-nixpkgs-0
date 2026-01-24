@@ -1,19 +1,31 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.13.12 -> 1.14.1
-Date: Sat, 24 Jan 2026 18:13:02 +0000
-Message-ID: <483377.r3702315282@nixpkgs.nixlore.dev>
-In-Reply-To: <483377@nixpkgs.nixlore.dev>
-References: <483377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgo: 0.2.9 -> 0.2.10
+Date: Sat, 24 Jan 2026 18:14:39 +0000
+Message-ID: <483380.c3795295286@nixpkgs.nixlore.dev>
+In-Reply-To: <483380@nixpkgs.nixlore.dev>
+References: <483380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483377#pullrequestreview-3702315282
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483380#issuecomment-3795295286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@DanNixon wants to merge this PR.
 
-LGTM!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
