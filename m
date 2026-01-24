@@ -1,27 +1,17 @@
 From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] harmonoid: 0.3.10 -> 0.3.21
-Date: Sat, 24 Jan 2026 17:08:47 +0000
-Message-ID: <482745.c3795106826@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 17:15:15 +0000
+Message-ID: <482745.r3702147795@nixpkgs.nixlore.dev>
 In-Reply-To: <482745@nixpkgs.nixlore.dev>
 References: <482745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482745#issuecomment-3795106826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482745#pullrequestreview-3702147795
 X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482745`
-Commit: `66014ce1bbe88461c4a989edda6c8b3d5595b4fd`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- harmonoid
+Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
