@@ -1,47 +1,40 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] brotab: 1.4.2 -> 1.5.0
-Date: Sat, 24 Jan 2026 18:05:11 +0000
-Message-ID: <483416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] brotab: replace susbstitution with pythonRelaxDeps
+Date: Sat, 24 Jan 2026 18:05:12 +0000
+Message-ID: <483416.patch.a22e908e854e@nixpkgs.nixlore.dev>
+In-Reply-To: <483416@nixpkgs.nixlore.dev>
+References: <483416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483416/commits/a22e908e854e880fe0907c1242c05450602489e8
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483416
-base-commit: 3be1809472600d16288dde64adbbeb09f3e23e04
+ pkgs/by-name/br/brotab/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/br/brotab/package.nix b/pkgs/by-name/br/brotab/package.nix
+index 90000a4e1264..a46bc6f3b482 100644
+--- a/pkgs/by-name/br/brotab/package.nix
++++ b/pkgs/by-name/br/brotab/package.nix
+@@ -37,12 +37,11 @@ python3Packages.buildPythonApplication rec {
+     setuptools
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace requirements/base.txt \
+-      --replace-fail "Flask==2.0.2" "Flask>=2.0.2" \
+-      --replace-fail "psutil==5.8.0" "psutil>=5.8.0" \
+-      --replace-fail "requests==2.24.0" "requests>=2.24.0"
+-  '';
++  pythonRelaxDeps = [
++    "flask"
++    "psutil"
++    "requests"
++  ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 
