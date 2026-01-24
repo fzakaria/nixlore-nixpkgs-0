@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Sat, 24 Jan 2026 00:08:41 +0000
-Message-ID: <473267.rc2723233080@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 00:09:40 +0000
+Message-ID: <473267.rc2723234641@nixpkgs.nixlore.dev>
 In-Reply-To: <473267.rc2712573319@nixpkgs.nixlore.dev>
 References: <473267@nixpkgs.nixlore.dev> <473267.rc2712573319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2723233080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2723234641
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
 > +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
 
-While I agree that this isn't an ideal solution, limiting this to just x86_64 and aarch64 does mean that we will have to change platforms/brokenPlatforms to match that.
+Note that the list of supported platforms is quite limited. Perhaps we can just list them all: https://github.com/KhronosGroup/OpenXR-SDK/blob/c15d38cb4bb10a5b7e075f74493ff13896e2597a/src/common/platform_utils.hpp#L40-L78
