@@ -1,27 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ada: add simdutf as build input
-Date: Sat, 24 Jan 2026 00:02:49 +0000
-Message-ID: <482746.rc2723224912@nixpkgs.nixlore.dev>
-In-Reply-To: <482746.rc2723143712@nixpkgs.nixlore.dev>
-References: <482746@nixpkgs.nixlore.dev> <482746.rc2723143712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Sat, 24 Jan 2026 00:02:50 +0000
+Message-ID: <482846.r3700156270@nixpkgs.nixlore.dev>
+In-Reply-To: <482846@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482746#discussion_r2723224912
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#pullrequestreview-3700156270
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-> @@ -2,28 +2,66 @@
-> [...]
-> +    gbenchmark
-> +  ];
->  
->    cmakeFlags = [
->      # uses CPM that requires network access
->      (lib.cmakeBool "ADA_TOOLS" false)
-> -    (lib.cmakeBool "ADA_TESTING" false)
-> +    (lib.cmakeBool "ADA_TESTING" finalAttrs.doCheck)
+Approved.
 
-I find one and the other being used across the repo, do you know what would be the difference?
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
