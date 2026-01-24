@@ -1,15 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Sat, 24 Jan 2026 07:08:24 +0000
-Message-ID: <476455.c3794028120@nixpkgs.nixlore.dev>
-In-Reply-To: <476455@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hydra
+Date: Sat, 24 Jan 2026 11:21:56 +0000
+Message-ID: <476278.c3794493502@nixpkgs.nixlore.dev>
+In-Reply-To: <476278@nixpkgs.nixlore.dev>
+References: <476278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3794028120
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476278#issuecomment-3794493502
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any blocker for merging?
+Took a while but this is through: https://github.com/NixOS/hydra/pull/1556 and libpqxx is fixed so all that is left is updating hydra to latest greatest.
