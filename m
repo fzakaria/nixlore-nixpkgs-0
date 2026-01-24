@@ -1,52 +1,38 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_rootbar:_unstable-2020-11-13_=E2=86=92_unstable-202?= =?utf-8?q?4-08-07?=
-Date: Sat, 24 Jan 2026 14:13:05 +0000
-Message-ID: <483371@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_rootbar:_unstable-2020-11-13_=E2=86=92_unstable-202?= =?utf-8?q?4-08-07?=
+Date: Sat, 24 Jan 2026 14:13:06 +0000
+Message-ID: <483371.patch.8c5b212c3d5c@nixpkgs.nixlore.dev>
+In-Reply-To: <483371@nixpkgs.nixlore.dev>
+References: <483371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483371/commits/8c5b212c3d5cf8cf793428aeb01585fff375a987
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed English issues too.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483371
-base-commit: e6cfdbc80633509f97cb1ef34980939dfdec822f
+ pkgs/by-name/ro/rootbar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ro/rootbar/package.nix b/pkgs/by-name/ro/rootbar/package.nix
+index 9b0fc884bef4..bcc14a36cb2e 100644
+--- a/pkgs/by-name/ro/rootbar/package.nix
++++ b/pkgs/by-name/ro/rootbar/package.nix
+@@ -14,12 +14,12 @@
+ 
+ stdenv.mkDerivation {
+   pname = "rootbar";
+-  version = "unstable-2020-11-13";
++  version = "unstable-2024-08-07";
+ 
+   src = fetchhg {
+     url = "https://hg.sr.ht/~scoopta/rootbar";
+-    rev = "a018e10cfc5e";
+-    sha256 = "sha256-t6oDIYCVaCxaYy4bS1vxESaFDNxsx5JQLQK77eVuafE=";
++    rev = "36333af9fd8d";
++    sha256 = "sha256-CpORCSJyHZhcK14EhjxoPt/h0026NU5J/kicL1dX96o=";
+   };
+ 
+   nativeBuildInputs = [
