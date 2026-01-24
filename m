@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
-Date: Sat, 24 Jan 2026 04:38:58 +0000
-Message-ID: <483252.rc2723610844@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 04:40:52 +0000
+Message-ID: <483252.rc2723614099@nixpkgs.nixlore.dev>
 In-Reply-To: <483252.rc2723551485@nixpkgs.nixlore.dev>
 References: <483252@nixpkgs.nixlore.dev> <483252.rc2723551485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723610844
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723614099
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    if [ -f ${aria2}/share/doc/aria2/COPYING ]; then
 
-touch an empty file should be enough.
+having a link in COPYING.txt may be better than a empty COPYING.txt
