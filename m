@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] home-assistant: 2026.1.2 -> 2026.1.3
-Date: Sat, 24 Jan 2026 02:36:50 +0000
-Message-ID: <483194.r3700441446@nixpkgs.nixlore.dev>
-In-Reply-To: <483194@nixpkgs.nixlore.dev>
-References: <483194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xcaplib: 2.0.1-unstable-2025-03-20 -> 2.0.2
+Date: Sat, 24 Jan 2026 02:37:04 +0000
+Message-ID: <483164.rc2723456890@nixpkgs.nixlore.dev>
+In-Reply-To: <483164.patch.c80822298fcd@nixpkgs.nixlore.dev>
+References: <483164@nixpkgs.nixlore.dev> <483164.patch.c80822298fcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194#pullrequestreview-3700441446
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483164#discussion_r2723456890
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1051 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/development/python-modules/xcaplib/default.nix b/pkgs/development/python-modules/xcaplib/default.nix
+> @@ -6,20 +6,20 @@
+> [...]
+> -  unstableGitUpdater,
+> +  nix-update-script,
+>  }:
+>  
+> -buildPythonPackage {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "xcaplib";
+>    # latest commit is needed for python 3.13 compat.
+
+This comment can be removed now.
