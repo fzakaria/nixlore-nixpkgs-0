@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yubikey-manager: 5.8.0 -> 5.9.0
-Date: Sat, 24 Jan 2026 02:36:47 +0000
-Message-ID: <482739.rc2723456707@nixpkgs.nixlore.dev>
-In-Reply-To: <482739.rc2719232639@nixpkgs.nixlore.dev>
-References: <482739@nixpkgs.nixlore.dev> <482739.rc2719232639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osmctools: fix build
+Date: Sat, 24 Jan 2026 02:37:02 +0000
+Message-ID: <482924.rc2723456879@nixpkgs.nixlore.dev>
+In-Reply-To: <482924.rc2721190493@nixpkgs.nixlore.dev>
+References: <482924@nixpkgs.nixlore.dev> <482924.rc2721190493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482739#discussion_r2723456707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482924#discussion_r2723456879
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-pskc/default.nix b/pkgs/development/python-modules/python-pskc/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pythonImportsCheck = [ "pskc" ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/arthurdejong/python-pskc/releases/tag/${version}";
-> +    description = "Python module for handling PSKC files";
-> +    homepage = "https://github.com/arthurdejong/python-pskc";
-> +    license = lib.licenses.lgpl21Plus;
-> +    maintainers = [ ];
+> diff --git a/pkgs/by-name/os/osmctools/package.nix b/pkgs/by-name/os/osmctools/package.nix
+> @@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ autoreconfHook ];
+>    buildInputs = [ zlib ];
+> +  env.CFLAGS = "-std=gnu17"; # declares false and true as enum constants
 
-Others also don't set it for mandatory dependencies which they do not want to maintain.
+Oo, surprising to see that it compiles in `pkgsLLVM` and `pkgsZig` as is…
+
+Btw, any reason to prefer NIX_CFLAGS_COMPILE? Just style?
