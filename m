@@ -1,13 +1,13 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-yuri: init at 0.7.6beta2
-Date: Sat, 24 Jan 2026 17:36:20 +0000
-Message-ID: <483375.c3795211931@nixpkgs.nixlore.dev>
-In-Reply-To: <483375@nixpkgs.nixlore.dev>
-References: <483375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sus-compiler: 0.3.0-unstable-2025-08-28 -> 0.3.7
+Date: Sat, 24 Jan 2026 17:36:25 +0000
+Message-ID: <483398.c3795212216@nixpkgs.nixlore.dev>
+In-Reply-To: <483398@nixpkgs.nixlore.dev>
+References: <483398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483375#issuecomment-3795211931
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483398#issuecomment-3795212216
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483375`
-Commit: `60735f029edd3f10e8b7b8b31e34379eea20740e`
+Command: `nixpkgs-review pr 483398`
+Commit: `96e1d20279f26d47ae87b0329dfbd1483f3fd459`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- onscripter-yuri
+- sus-compiler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sus-compiler
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sus-compiler
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sus-compiler
