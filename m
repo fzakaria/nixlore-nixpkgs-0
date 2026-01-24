@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urn-timer: 0-unstable-2025-10-18 -> 0-unstable-2026-01-18
-Date: Sat, 24 Jan 2026 22:59:18 +0000
-Message-ID: <483490.patch.3647d92e79f6@nixpkgs.nixlore.dev>
-In-Reply-To: <483490@nixpkgs.nixlore.dev>
-References: <483490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyppeteer-ng: 2.0.0rc11 -> 2.0.0rc12
+Date: Sat, 24 Jan 2026 22:59:57 +0000
+Message-ID: <483301.c3795673960@nixpkgs.nixlore.dev>
+In-Reply-To: <483301@nixpkgs.nixlore.dev>
+References: <483301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483490/commits/3647d92e79f66de846a0db97a44a4728bcabf405
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483301#issuecomment-3795673960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ur/urn-timer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thanegill wants to merge this PR.
 
-diff --git a/pkgs/by-name/ur/urn-timer/package.nix b/pkgs/by-name/ur/urn-timer/package.nix
-index 6ed09a4b14e8..ceacb81c3acf 100644
---- a/pkgs/by-name/ur/urn-timer/package.nix
-+++ b/pkgs/by-name/ur/urn-timer/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "urn-timer";
--  version = "0-unstable-2025-10-18";
-+  version = "0-unstable-2026-01-18";
- 
-   src = fetchFromGitHub {
-     owner = "paoloose";
-     repo = "urn";
--    rev = "cae0763f7d5c0d895faf6d2ab7448d1b05b60dff";
--    hash = "sha256-jG+Xibdsu53/aycUf/TzsQtegGY/buwswJ9ediZIJ4w=";
-+    rev = "e1c96fff0ee9763d35b0370deb4cbbbf805acdba";
-+    hash = "sha256-Iwne0R8qxrk7hvpUUD98cFwr+Izfw7dAqd0HFtwJ2KU=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thanegill is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
