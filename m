@@ -1,19 +1,27 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Sat, 24 Jan 2026 09:12:08 +0000
-Message-ID: <483019.c3794279236@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.573 -> 8.3.593
+Date: Sat, 24 Jan 2026 09:15:54 +0000
+Message-ID: <482628.rc2723904692@nixpkgs.nixlore.dev>
+In-Reply-To: <482628.rc2723156033@nixpkgs.nixlore.dev>
+References: <482628@nixpkgs.nixlore.dev> <482628.rc2723156033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3794279236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482628#discussion_r2723904692
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ❌ 2 packages failed to build:
-> 
-> I believe those errors are coming from or-tools trying to "pip install".
+> diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+> @@ -18,13 +18,13 @@
+> [...]
+> +  version = "8.3.593";
+>  
+>    src = fetchFromGitHub {
+>      owner = "RTimothyEdwards";
+>      repo = "magic";
+>      tag = version;
+> -    sha256 = "sha256-P5qfMsn3DGHjeF7zsZWeG9j38C6j5UEwUqGyjaEVO1E=";
+> +    sha256 = "sha256-6cYRXLHeLvG/+KVqXhAOk9QVLH/R8PsxJahE4tRw0Hc=";
 
-I checked that librelane would build again with the fixes here and the [or-tools fixes](https://github.com/NixOS/nixpkgs/pull/483150).
+Done.
