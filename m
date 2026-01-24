@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/eval/compare: don't try to get the attr of pkgs/by-name/README.md
-Date: Sat, 24 Jan 2026 21:14:04 +0000
-Message-ID: <483461.merged.1769289244@nixpkgs.nixlore.dev>
-In-Reply-To: <483461@nixpkgs.nixlore.dev>
-References: <483461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-language-platform: 2025-07-21 -> 2026-01-15
+Date: Sat, 24 Jan 2026 21:14:14 +0000
+Message-ID: <483462.r3702748500@nixpkgs.nixlore.dev>
+In-Reply-To: <483462@nixpkgs.nixlore.dev>
+References: <483462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483461
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483462#pullrequestreview-3702748500
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as fbe0437b19dac2f882f3e7b4efa9dbcb5a26e1a8.
+Approved.
+
+- This and a downstream derivation based on it build on x86_64-linux.
+- I come up with the same hashes when running the update script.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
