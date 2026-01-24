@@ -1,50 +1,38 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.16 -> 0.6.17
-Date: Sat, 24 Jan 2026 10:17:49 +0000
-Message-ID: <483317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] noriskclient-launcher-unwrapped: 0.6.16 -> 0.6.17
+Date: Sat, 24 Jan 2026 10:17:50 +0000
+Message-ID: <483317.patch.1bfd45c48011@nixpkgs.nixlore.dev>
+In-Reply-To: <483317@nixpkgs.nixlore.dev>
+References: <483317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483317/commits/1bfd45c48011f258ca18f83aeaa91a51220a912e
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NoRiskClient/noriskclient-launcher/compare/v0.6.16...v0.6.17
-
-The changes are very small...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483317
-base-commit: 1ddb77bbfc87b5d54a8bbb2971e30ef6233766df
+ pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
+index 28e138fb7fa0..8969d8c9c475 100644
+--- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
++++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
+@@ -18,13 +18,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "noriskclient-launcher-unwrapped";
+-  version = "0.6.16";
++  version = "0.6.17";
+ 
+   src = fetchFromGitHub {
+     owner = "NoRiskClient";
+     repo = "noriskclient-launcher";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xYbQC7KLYKB2nU+bTl8jMMkfSuq7p8RNr8nJyLEQb1c=";
++    hash = "sha256-N61/O2cCMIwqkNEwBO3QtHveNiZKXbwehybXFRrTsA0=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {
