@@ -1,19 +1,31 @@
-From: "Haennetz" <Haennetz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloudlog: 2.8.5 -> 2.8.6
-Date: Sat, 24 Jan 2026 09:48:17 +0000
-Message-ID: <481618.r3701124062@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 09:52:08 +0000
+Message-ID: <481618.c3794345948@nixpkgs.nixlore.dev>
 In-Reply-To: <481618@nixpkgs.nixlore.dev>
 References: <481618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481618#pullrequestreview-3701124062
-X-GitHub-Login: Haennetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481618#issuecomment-3794345948
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Haennetz wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Haennetz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Haennetz is a maintainer of all touched packages.
 
-Reviewed-by: Haennetz <Haennetz@users.noreply.github.com>
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
