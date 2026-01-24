@@ -1,17 +1,23 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ImSapphire" <ImSapphire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-init: read required data from boot.json
-Date: Sat, 24 Jan 2026 23:18:45 +0000
-Message-ID: <473273.r3702964588@nixpkgs.nixlore.dev>
-In-Reply-To: <473273@nixpkgs.nixlore.dev>
-References: <473273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Sat, 24 Jan 2026 23:20:42 +0000
+Message-ID: <473267.rc2724697278@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2712568990@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2712568990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#pullrequestreview-3702964588
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2724697278
+X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -60,6 +60,8 @@
+>    # https://gitlab.freedesktop.org/monado/monado/-/blob/master/doc/targets.md#xrt_feature_service-disabled
+>    serviceSupport ? true,
+>    tracingSupport ? false,
+> +  # Only build client libraries eg, for 32 bit games/applications on a 64 bit host
+> +  clientLibOnly ? false,
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+what exactly do you mean? how is it not correct?
