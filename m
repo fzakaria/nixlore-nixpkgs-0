@@ -1,21 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel2200BGFirmware: split doc output
-Date: Sat, 24 Jan 2026 18:12:47 +0000
-Message-ID: <482655.c3795293725@nixpkgs.nixlore.dev>
-In-Reply-To: <482655@nixpkgs.nixlore.dev>
-References: <482655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.consult: fix consult-flymake issue
+Date: Sat, 24 Jan 2026 18:45:32 +0000
+Message-ID: <482703.rc2724485616@nixpkgs.nixlore.dev>
+In-Reply-To: <482703.patch.33be3797be50@nixpkgs.nixlore.dev>
+References: <482703@nixpkgs.nixlore.dev> <482703.patch.33be3797be50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482655#issuecomment-3795293725
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482703#discussion_r2724485616
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the motivation for this? `LICENSE` is only 12K…
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-common-overrides.nix
+> @@ -76,6 +76,9 @@ in
+>  
+>    cl-print = null; # builtin
+>  
+> +  # missing optional dependencies https://github.com/minad/consult/issues/1231
 
-Well you are right :) This PR is part of a sprint of PRs trying to decouple #171666 to individual changes. See:
-
-- https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+author%3Adoronbehar+split+output
-
-Basically when trying to minimize an image for a cross target, every byte counts!
+This issue is not the same as "missing optional dependencies".  I just created an issue for it in https://github.com/NixOS/nixpkgs/issues/483425.  Could you reference https://github.com/NixOS/nixpkgs/issues/483425 in the comment and remove "missing optional dependencies" from the comment?
