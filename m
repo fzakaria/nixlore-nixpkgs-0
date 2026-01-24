@@ -1,43 +1,52 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] xloadimage: migrate to finalAttrs
-Date: Sat, 24 Jan 2026 17:16:02 +0000
-Message-ID: <483404.patch.33486c18172e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] xlockmore: migrate to finalAttrs
+Date: Sat, 24 Jan 2026 17:16:03 +0000
+Message-ID: <483404.patch.4bef421d2543@nixpkgs.nixlore.dev>
 In-Reply-To: <483404@nixpkgs.nixlore.dev>
 References: <483404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/33486c18172e908f773bc9b577e387dd55e296c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/4bef421d25437094895a2b3d70a768c37396f8db
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xl/xloadimage/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xl/xlockmore/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xl/xloadimage/package.nix b/pkgs/by-name/xl/xloadimage/package.nix
-index f80017007a1c..601954c0f3e3 100644
---- a/pkgs/by-name/xl/xloadimage/package.nix
-+++ b/pkgs/by-name/xl/xloadimage/package.nix
-@@ -29,12 +29,12 @@ let
-     hash = "sha256-5FbkiYjI8ASUyi1DTFiAcJ9y2z1sEKrNNyKoqnca30I=";
-   };
- in
+diff --git a/pkgs/by-name/xl/xlockmore/package.nix b/pkgs/by-name/xl/xlockmore/package.nix
+index ffb98a696a60..d7a22cfb025d 100644
+--- a/pkgs/by-name/xl/xlockmore/package.nix
++++ b/pkgs/by-name/xl/xlockmore/package.nix
+@@ -11,12 +11,12 @@
+   autoreconfHook,
+ }:
+ 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "xloadimage";
-   inherit version;
+   pname = "xlockmore";
+   version = "5.86";
  
    src = fetchurl {
--    url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${version}.orig.tar.gz";
-+    url = "mirror://debian/pool/main/x/xloadimage/xloadimage_${finalAttrs.version}.orig.tar.gz";
-     sha256 = "1i7miyvk5ydhi6yi8593vapavhwxcwciir8wg9d2dcyg9pccf2s0";
+-    url = "http://sillycycle.com/xlock/xlockmore-${version}.tar.xz";
++    url = "http://sillycycle.com/xlock/xlockmore-${finalAttrs.version}.tar.xz";
+     sha256 = "sha256-fvsR499tYAlTj9Ld8SpGpAbvh4iT5+USmZllCU3S9Fw=";
+     curlOpts = "--user-agent 'Mozilla/5.0'";
    };
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
  
-@@ -106,4 +106,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     platforms = lib.platforms.linux; # arbitrary choice
+   postPatch =
+     let
+-      makePath = p: lib.concatMapStringsSep " " (x: x + "/" + p) buildInputs;
++      makePath = p: lib.concatMapStringsSep " " (x: x + "/" + p) finalAttrs.buildInputs;
+       inputs = "${makePath "lib"} ${makePath "include"}";
+     in
+     ''
+@@ -60,4 +60,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     mainProgram = "xlock";
    };
 -}
 +})
