@@ -1,34 +1,19 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonoid: 0.3.10 -> 0.3.21
-Date: Sat, 24 Jan 2026 15:10:22 +0000
-Message-ID: <482745.c3794790053@nixpkgs.nixlore.dev>
-In-Reply-To: <482745@nixpkgs.nixlore.dev>
-References: <482745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Sat, 24 Jan 2026 15:12:50 +0000
+Message-ID: <482846.c3794794849@nixpkgs.nixlore.dev>
+In-Reply-To: <482846@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482745#issuecomment-3794790053
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#issuecomment-3794794849
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I believe citron should be safe to distribute with nixpkgs, since they share a similar anti-piracy stance to azahar, and since they have a clearnet download of the source available unlike some of the previous yuzu forks. Nintendo has admitted that emulation is legal, but maintain that anti-circumvention still apply. From my brief research it seems you must provide citron with decryption keys yourself.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> The first repo is licensed under `GPL-2.0-or-later` while there is no license statement in the second one. This means that work based on them cannot be legally incorporated into nixpkgs.
 
-Command: `nixpkgs-review pr 482745`
-Commit: `66014ce1bbe88461c4a989edda6c8b3d5595b4fd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- harmonoid
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- harmonoid
+Is it okay with you that this derivation is distributed under MIT @simonwjackson and @Zempashi?
