@@ -1,34 +1,46 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.80.4 -> 1.81.0
-Date: Sat, 24 Jan 2026 18:11:04 +0000
-Message-ID: <483415.rc2724458068@nixpkgs.nixlore.dev>
-In-Reply-To: <483415.patch.178938d10c9f@nixpkgs.nixlore.dev>
-References: <483415@nixpkgs.nixlore.dev> <483415.patch.178938d10c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-pass-cli: 1.3.5 -> 1.4.1
+Date: Sat, 24 Jan 2026 18:11:47 +0000
+Message-ID: <483418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483415#discussion_r2724458068
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483418
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glab/package.nix b/pkgs/by-name/gl/glab/package.nix
-> @@ -13,13 +13,13 @@
-> [...]
->  
->    src = fetchFromGitLab {
->      owner = "gitlab-org";
->      repo = "cli";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-HjE7dhXA8RMS7Qm4rUENrAbCg072oxFpvcLRMzKzX28=";
-> +    hash = "sha256-L6KFxxg9zW1EZZ0nDd9ft3TsXV4M1P1AhK1/Gg5+4Xk=";
->      leaveDotGit = true;
+## Things done
 
-Note for reviewers: Using leaveDotGit breaks auto-update system.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-With `leaveDotGit` enabled, the Git repository is cloned with https://gitlab.com/gitlab-org/cli.git URL (instead of the tarball URL) which breaks the fetch_gitlab_versions in nix-update.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-See
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-* https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgitlab/default.nix#L111
-* https://github.com/Mic92/nix-update/blob/main/nix_update/version/gitlab.py#L14
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483418
+base-commit: d08f00a9303f497eeaf1dca1f47089cf05c2169b
