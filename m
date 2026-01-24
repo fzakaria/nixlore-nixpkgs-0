@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.7.2 -> 1.7.6, remove deprecated `daemonize` setting
-Date: Sat, 24 Jan 2026 15:04:58 +0000
-Message-ID: <480155.merged.1769267098@nixpkgs.nixlore.dev>
-In-Reply-To: <480155@nixpkgs.nixlore.dev>
-References: <480155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2025.2.2.8 -> 2025.2.3.9
+Date: Sat, 24 Jan 2026 16:09:51 +0000
+Message-ID: <480515.c3794926603@nixpkgs.nixlore.dev>
+In-Reply-To: <480515@nixpkgs.nixlore.dev>
+References: <480515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480155
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480515#issuecomment-3794926603
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e862f608050af7d910e3c3462a11f83dcfa169d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480515`
+Commit: `6e5f736d5266c8ce6f7b475c98d8d682007ad469`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- android-studio (androidStudioPackages.stable)
