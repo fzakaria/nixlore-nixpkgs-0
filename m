@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: fix typos
-Date: Sat, 24 Jan 2026 21:44:51 +0000
-Message-ID: <479869.merged.1769291091@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 21:45:25 +0000
+Message-ID: <479869.c3795591622@nixpkgs.nixlore.dev>
 In-Reply-To: <479869@nixpkgs.nixlore.dev>
 References: <479869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479869
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479869#issuecomment-3795591622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 006ecdbdeb4b1c7c4cbd8963d64e80be95348436.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-479869-to-release-25.11 origin/release-25.11
+cd .worktree/backport-479869-to-release-25.11
+git switch --create backport-479869-to-release-25.11
+git cherry-pick -x c7e10647eadb53b7cf3552a53e8bb33c8248c8c3
+```
