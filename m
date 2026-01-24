@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zettlr: 3.4.4 -> 4.1.0
-Date: Sat, 24 Jan 2026 19:51:13 +0000
-Message-ID: <482097.c3795417784@nixpkgs.nixlore.dev>
-In-Reply-To: <482097@nixpkgs.nixlore.dev>
-References: <482097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-piv-tool: 2.7.2 -> 2.7.3
+Date: Sat, 24 Jan 2026 19:52:01 +0000
+Message-ID: <482123.merged.1769284321@nixpkgs.nixlore.dev>
+In-Reply-To: <482123@nixpkgs.nixlore.dev>
+References: <482123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482097#issuecomment-3795417784
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482123
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
+Merged into master as e67f5c771ac1d8e2cf5aff4b95ffef6021d4c14a.
