@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo-unwrapped: 2.7.3 -> 2.7.6
-Date: Sat, 24 Jan 2026 22:43:59 +0000
-Message-ID: <483484.patch.4e31dbba151f@nixpkgs.nixlore.dev>
-In-Reply-To: <483484@nixpkgs.nixlore.dev>
-References: <483484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netdata: use literalExpression on example of extraNdsudoPackages
+Date: Sat, 24 Jan 2026 22:48:09 +0000
+Message-ID: <483485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483484/commits/4e31dbba151f2005fa397951884499881e908473
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483485
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turbo-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Example of option `services.netdata.extraNdsudoPackages` was not using `lib.literalExample` while obviously using nix code. This PR fixes that.
 
-diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-index f710d42d58e8..a27bbcf4742b 100644
---- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
-+++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turbo-unwrapped";
--  version = "2.7.3";
-+  version = "2.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "vercel";
-     repo = "turborepo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DLe3gCMSSB8464DAKnzDk6iJVVL2yL02+1sUOGbdGxI=";
-+    hash = "sha256-skpTDC27F2S+rKB+24+I1OxgDX6AmdI9QwnUAr0Ps4o=";
-   };
- 
--  cargoHash = "sha256-1M0EGZIiYkQcEByKZFRVEfWDp9Yb/kHr/VijRFNronk=";
-+  cargoHash = "sha256-47ATXzlArTT+QsQvCQ7AfnFOXxTbPfXqmMS3zIimkEc=";
- 
-   nativeBuildInputs = [
-     capnproto
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483485
+base-commit: e7db63069bae38d98f3baf3578189c60e0d6dc74
