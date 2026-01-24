@@ -1,41 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_gnome-shell:_49.2_=E2=86=92_49.3?=
-Date: Sat, 24 Jan 2026 13:46:25 +0000
-Message-ID: <483366.patch.f906295f0c10@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_gnome-text-editor:_49.0_=E2=86=92_49.1?=
+Date: Sat, 24 Jan 2026 13:46:26 +0000
+Message-ID: <483366.patch.9121ec4d9483@nixpkgs.nixlore.dev>
 In-Reply-To: <483366@nixpkgs.nixlore.dev>
 References: <483366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483366/commits/f906295f0c10d344386449ca90d282f95b8ee377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483366/commits/9121ec4d9483f2cedfe07b63bd1b6e2ceca2bc7c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/49.2...49.3
+https://gitlab.gnome.org/GNOME/gnome-text-editor/-/compare/49.0...49.1
 ---
- pkgs/by-name/gn/gnome-shell/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-text-editor/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index 147c87770256..3ffad3a901a7 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -73,7 +73,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
--  version = "49.2";
-+  version = "49.3";
+diff --git a/pkgs/by-name/gn/gnome-text-editor/package.nix b/pkgs/by-name/gn/gnome-text-editor/package.nix
+index cadf6b5f04b1..7a25118f6a5d 100644
+--- a/pkgs/by-name/gn/gnome-text-editor/package.nix
++++ b/pkgs/by-name/gn/gnome-text-editor/package.nix
+@@ -23,11 +23,11 @@
  
-   outputs = [
-     "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-text-editor";
+-  version = "49.0";
++  version = "49.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    hash = "sha256-0TuFXY35nev37M+BC24FT9sK64fvixMZGKbkyRl6Asc=";
-+    hash = "sha256-KPDb1kRS8AVxKfImdTyV0nJt4H8fX0c63cfDxQem0xo=";
+     url = "mirror://gnome/sources/gnome-text-editor/${lib.versions.major finalAttrs.version}/gnome-text-editor-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-jkOwz6gVLNPHYw3lZd4taTDoh88ti4RID7+FOivCyKY=";
++    hash = "sha256-8ESPJHu1l5pQxgIixExFEYgK1HTiVJV2Xl7SJG5U27E=";
    };
  
-   patches = [
+   nativeBuildInputs = [
