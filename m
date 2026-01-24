@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaarli: 0.15.0 -> 0.16.0
-Date: Sat, 24 Jan 2026 02:33:02 +0000
-Message-ID: <483246.patch.45005d2e8a36@nixpkgs.nixlore.dev>
-In-Reply-To: <483246@nixpkgs.nixlore.dev>
-References: <483246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.6.0 -> 12.6.1
+Date: Sat, 24 Jan 2026 02:34:51 +0000
+Message-ID: <483236.c3793556355@nixpkgs.nixlore.dev>
+In-Reply-To: <483236@nixpkgs.nixlore.dev>
+References: <483236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483246/commits/45005d2e8a3642a21533eba53e83c817a97c22a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483236#issuecomment-3793556355
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shaarli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
-index 33a73693af60..44a7c63d0983 100644
---- a/pkgs/by-name/sh/shaarli/package.nix
-+++ b/pkgs/by-name/sh/shaarli/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shaarli";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "sha256-+UEtbEYHQrLtClk6VemMhSNx0OPh/JDVlDIfeIzdmRI=";
-+    sha256 = "sha256-e/iZ+SPMt6HphEbLY2hM7pnvXHxsCOYZoXyGpA5FMtg=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483236 --additional-package forgejo-runner.tests`
+Commit: `d109950b5cb27b2f26f0b1655897c769380e33bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.latest
+- forgejo-runner.tests.lts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.latest
+- forgejo-runner.tests.lts
