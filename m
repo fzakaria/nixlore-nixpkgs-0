@@ -1,96 +1,101 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.mdformat-gfm: 0.3.6 -> 1.0.0
-Date: Sat, 24 Jan 2026 23:53:32 +0000
-Message-ID: <483504.patch.4e9c0c4f3f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.mdformat-front-matters: init at 2.0.0
+Date: Sat, 24 Jan 2026 23:53:33 +0000
+Message-ID: <483504.patch.ca0b62810c98@nixpkgs.nixlore.dev>
 In-Reply-To: <483504@nixpkgs.nixlore.dev>
 References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/4e9c0c4f3f4b9abca947dbe7aee1b1e6be9261e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/ca0b62810c98d65f4739cade1f2f20bd972fd061
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hukkin/mdformat-gfm/compare/0.3.6...1.0.0
 ---
- .../python-modules/mdformat-gfm/default.nix   | 36 ++++++++++---------
- 1 file changed, 19 insertions(+), 17 deletions(-)
+ .../mdformat-front-matters/default.nix        | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-front-matters/default.nix
 
-diff --git a/pkgs/development/python-modules/mdformat-gfm/default.nix b/pkgs/development/python-modules/mdformat-gfm/default.nix
-index 440915bbd91d..1e5afc0290f4 100644
---- a/pkgs/development/python-modules/mdformat-gfm/default.nix
-+++ b/pkgs/development/python-modules/mdformat-gfm/default.nix
-@@ -2,53 +2,55 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  linkify-it-py,
+diff --git a/pkgs/development/python-modules/mdformat-front-matters/default.nix b/pkgs/development/python-modules/mdformat-front-matters/default.nix
+new file mode 100644
+index 000000000000..14752c8dae57
+--- /dev/null
++++ b/pkgs/development/python-modules/mdformat-front-matters/default.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +
 +  # build-system
-+  flit-core,
++  uv-build,
 +
 +  # dependencies
-   markdown-it-py,
-   mdformat,
--  mdformat-tables,
-   mdit-py-plugins,
--  poetry-core,
-+  wcwidth,
++  mdformat,
++  mdit-py-plugins,
++  ruamel-yaml,
++  toml,
 +
 +  # tests
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
++  pytestCheckHook,
++  typing-extensions,
++}:
++
 +buildPythonPackage (finalAttrs: {
-   pname = "mdformat-gfm";
--  version = "0.3.6";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hukkin";
-     repo = "mdformat-gfm";
--    tag = version;
--    hash = "sha256-c1jJwyTL8IgQnIAJFoPSuJ8VEYgnQ4slZyV0bHlUHLQ=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Vijt5P3KRL4jkU8AI2lAsJkvFne/l3utUkjHUs8PQHI=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
++  pname = "mdformat-front-matters";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "kyleking";
++    repo = "mdformat-front-matters";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-nfthUgOmKI57d+xLMmzveYPugzvvwkIzA//+CgvJGRw=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.10" "uv_build"
++  '';
++
 +  build-system = [
-+    flit-core
++    uv-build
 +  ];
- 
--  propagatedBuildInputs = [
++
 +  dependencies = [
-     markdown-it-py
-     mdformat
--    mdformat-tables
-     mdit-py-plugins
--    linkify-it-py
-+    wcwidth
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  disabledTests = [
--    "test_default_style__api"
--    "test_default_style__cli"
--  ];
--
-   pythonImportsCheck = [ "mdformat_gfm" ];
- 
-   meta = {
-     description = "Mdformat plugin for GitHub Flavored Markdown compatibility";
-     homepage = "https://github.com/hukkin/mdformat-gfm";
-+    changelog = "https://github.com/hukkin/mdformat-gfm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       aldoborrero
-       polarmutex
-     ];
-   };
--}
++    mdformat
++    mdit-py-plugins
++    ruamel-yaml
++    toml
++  ];
++
++  pythonImportsCheck = [ "mdformat_front_matters" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    typing-extensions
++  ];
++
++  meta = {
++    description = "mdformat plugin to format YAML, TOML, or JSON front matter";
++    homepage = "https://github.com/kyleking/mdformat-front-matters";
++    changelog = "https://github.com/KyleKing/mdformat-front-matters/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c0f172b404a1..25bc51721838 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9461,6 +9461,8 @@ self: super: with self; {
+ 
+   mdformat-footnote = callPackage ../development/python-modules/mdformat-footnote { };
+ 
++  mdformat-front-matters = callPackage ../development/python-modules/mdformat-front-matters { };
++
+   mdformat-frontmatter = callPackage ../development/python-modules/mdformat-frontmatter { };
+ 
+   mdformat-gfm = callPackage ../development/python-modules/mdformat-gfm { };
