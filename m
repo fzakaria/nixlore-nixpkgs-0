@@ -1,60 +1,68 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.mdformat-front-matters: init at 2.0.0
-Date: Sat, 24 Jan 2026 23:53:33 +0000
-Message-ID: <483504.patch.ca0b62810c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.mdformat-mkdocs: 4.4.2 -> 5.1.3
+Date: Sat, 24 Jan 2026 23:53:34 +0000
+Message-ID: <483504.patch.fdccb06c986c@nixpkgs.nixlore.dev>
 In-Reply-To: <483504@nixpkgs.nixlore.dev>
 References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/ca0b62810c98d65f4739cade1f2f20bd972fd061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/fdccb06c986cc32f4c552b66245d0519015b3eb2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mdformat-front-matters/default.nix        | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/mdformat-front-matters/default.nix
+Diff: https://github.com/KyleKing/mdformat-mkdocs/compare/v4.4.2...v5.1.3
 
-diff --git a/pkgs/development/python-modules/mdformat-front-matters/default.nix b/pkgs/development/python-modules/mdformat-front-matters/default.nix
-new file mode 100644
-index 000000000000..14752c8dae57
---- /dev/null
-+++ b/pkgs/development/python-modules/mdformat-front-matters/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+Changelog: https://github.com/KyleKing/mdformat-mkdocs/releases/tag/v5.1.3
+---
+ .../mdformat-mkdocs/default.nix               | 32 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+index c824dd32655e..cd0aa4e37545 100644
+--- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
++++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+@@ -2,13 +2,15 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
 +
 +  # build-system
 +  uv-build,
 +
-+  # dependencies
-+  mdformat,
-+  mdit-py-plugins,
-+  ruamel-yaml,
-+  toml,
-+
-+  # tests
-+  pytestCheckHook,
-+  typing-extensions,
-+}:
-+
+   mdformat-beautysh,
+   mdformat-footnote,
+-  mdformat-frontmatter,
++  mdformat-front-matters,
+   mdformat-gfm,
+   mdformat-simple-breaks,
+-  mdformat-tables,
+   mdformat,
+   mdit-py-plugins,
+   more-itertools,
+@@ -16,19 +18,26 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "mdformat-front-matters";
-+  version = "2.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kyleking";
-+    repo = "mdformat-front-matters";
+   pname = "mdformat-mkdocs";
+-  version = "4.4.2";
++  version = "5.1.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "KyleKing";
+     repo = "mdformat-mkdocs";
+-    tag = "v${version}";
+-    hash = "sha256-u3IHqllknX6ilReXRVyZoDfqid8Ioe+zvC3wPh04HXo=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nfthUgOmKI57d+xLMmzveYPugzvvwkIzA//+CgvJGRw=";
-+  };
-+
++    hash = "sha256-PklT9LlaIQFG194zhHQhzR8kVe084Q+1Bo9180eOMd0=";
+   };
+ 
+-  build-system = [ flit-core ];
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
 +      --replace-fail "uv_build>=0.9.10" "uv_build"
@@ -63,39 +71,29 @@ index 000000000000..14752c8dae57
 +  build-system = [
 +    uv-build
 +  ];
-+
-+  dependencies = [
-+    mdformat
-+    mdit-py-plugins
-+    ruamel-yaml
-+    toml
-+  ];
-+
-+  pythonImportsCheck = [ "mdformat_front_matters" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    typing-extensions
-+  ];
-+
-+  meta = {
-+    description = "mdformat plugin to format YAML, TOML, or JSON front matter";
-+    homepage = "https://github.com/kyleking/mdformat-front-matters";
-+    changelog = "https://github.com/KyleKing/mdformat-front-matters/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
+ 
+   dependencies = [
+     mdformat
+@@ -42,10 +51,9 @@ buildPythonPackage rec {
+       mdformat-beautysh
+       # mdformat-config
+       mdformat-footnote
+-      mdformat-frontmatter
++      mdformat-front-matters
+       # mdformat-ruff
+       mdformat-simple-breaks
+-      mdformat-tables
+       # mdformat-web
+       # mdformat-wikilink
+     ];
+@@ -66,8 +74,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Mdformat plugin for MkDocs";
+     homepage = "https://github.com/KyleKing/mdformat-mkdocs";
+-    changelog = "https://github.com/KyleKing/mdformat-mkdocs/releases/tag/${src.tag}";
++    changelog = "https://github.com/KyleKing/mdformat-mkdocs/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ aldoborrero ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c0f172b404a1..25bc51721838 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9461,6 +9461,8 @@ self: super: with self; {
- 
-   mdformat-footnote = callPackage ../development/python-modules/mdformat-footnote { };
- 
-+  mdformat-front-matters = callPackage ../development/python-modules/mdformat-front-matters { };
-+
-   mdformat-frontmatter = callPackage ../development/python-modules/mdformat-frontmatter { };
- 
-   mdformat-gfm = callPackage ../development/python-modules/mdformat-gfm { };
