@@ -1,27 +1,15 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sus-compiler: 0.3.0-unstable-2025-08-28 -> 0.3.7
-Date: Sat, 24 Jan 2026 16:47:23 +0000
-Message-ID: <483398.c3795058731@nixpkgs.nixlore.dev>
-In-Reply-To: <483398@nixpkgs.nixlore.dev>
-References: <483398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-11-06 -> 0-unstable-2026-01-23
+Date: Sat, 24 Jan 2026 16:48:06 +0000
+Message-ID: <483381.merged.1769273286@nixpkgs.nixlore.dev>
+In-Reply-To: <483381@nixpkgs.nixlore.dev>
+References: <483381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483398#issuecomment-3795058731
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483381
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483398`
-Commit: `96e1d20279f26d47ae87b0329dfbd1483f3fd459`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sus-compiler
+Merged into master as c61dbb4a8095aa486226de7704921e4d8f01f12b.
