@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-01-11 -> 0-unstable-2026-01-22
-Date: Sat, 24 Jan 2026 18:48:51 +0000
-Message-ID: <483191.c3795336920@nixpkgs.nixlore.dev>
-In-Reply-To: <483191@nixpkgs.nixlore.dev>
-References: <483191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spade: 0.13.0 -> 0.16.0
+Date: Sat, 24 Jan 2026 18:53:18 +0000
+Message-ID: <483389.c3795344570@nixpkgs.nixlore.dev>
+In-Reply-To: <483389@nixpkgs.nixlore.dev>
+References: <483389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483191#issuecomment-3795336920
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483389#issuecomment-3795344570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nadiaholmquist wants to merge this PR.
+The failure seems to be spade-surfer-plugin on macos. I tried fixing it properly but failed, The build succeeds however if I `--exclude` it on macos. 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nadiaholmquist is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+@TheZoq2 It seems you only test spade-surfer-plugin on alpine with musl, may i assume it is not needed on macos? The only difference is that there is no `libspade_surfer_plugin.dylib` being built.
