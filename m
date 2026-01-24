@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ncps: Add all options available and use config file
-Date: Sat, 24 Jan 2026 22:07:50 +0000
-Message-ID: <481209.merged.1769292470@nixpkgs.nixlore.dev>
-In-Reply-To: <481209@nixpkgs.nixlore.dev>
-References: <481209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
+Date: Sat, 24 Jan 2026 22:10:42 +0000
+Message-ID: <481461.c3795626566@nixpkgs.nixlore.dev>
+In-Reply-To: <481461@nixpkgs.nixlore.dev>
+References: <481461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481209
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461#issuecomment-3795626566
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dab65fe53a223428be22b5492a3a13ccc86d426.
+I think the current state of the PR matches @Ma27's suggestion – and thanks, it's indeed much more elegant that way. Are there more suggestions / concerns?
