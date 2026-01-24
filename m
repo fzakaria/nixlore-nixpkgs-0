@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whosthere: init at 0.2.1
-Date: Sat, 24 Jan 2026 16:13:44 +0000
-Message-ID: <483331.c3794942026@nixpkgs.nixlore.dev>
-In-Reply-To: <483331@nixpkgs.nixlore.dev>
-References: <483331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yourdfpy: 0.0.59 -> 0.0.60
+Date: Sat, 24 Jan 2026 16:15:25 +0000
+Message-ID: <483242.merged.1769271325@nixpkgs.nixlore.dev>
+In-Reply-To: <483242@nixpkgs.nixlore.dev>
+References: <483242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331#issuecomment-3794942026
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483242
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@faukah  you didn't notice `whosthere version` :laughing: ? I didn't either haha
+Merged into master as fb9ff42f96cc7feb04e3eb0a166b8a69f6aa5397.
