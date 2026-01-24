@@ -1,15 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mago: 1.0.3 -> 1.1.0, adopt
-Date: Sat, 24 Jan 2026 21:01:00 +0000
-Message-ID: <483447.c3795506277@nixpkgs.nixlore.dev>
-In-Reply-To: <483447@nixpkgs.nixlore.dev>
-References: <483447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/eval/compare: don't try to get the attr of pkgs/by-name/README.md
+Date: Sat, 24 Jan 2026 21:01:29 +0000
+Message-ID: <483461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483447#issuecomment-3795506277
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was quick haha, thanks!
+Bot-based backport to `release-25.11`, triggered by a label in #483455.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483461
+base-commit: 225308e449eafbb24df1d39def446af6dec3f264
