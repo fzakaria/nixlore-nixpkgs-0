@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.distributed: 2025.12.0 -> 2026.1.1
-Date: Sat, 24 Jan 2026 22:43:04 +0000
-Message-ID: <481343.r3702971021@nixpkgs.nixlore.dev>
-In-Reply-To: <481343@nixpkgs.nixlore.dev>
-References: <481343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.agate: 1.14.0 -> 1.14.1
+Date: Sat, 24 Jan 2026 22:43:55 +0000
+Message-ID: <481264.r3702972324@nixpkgs.nixlore.dev>
+In-Reply-To: <481264@nixpkgs.nixlore.dev>
+References: <481264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481343#pullrequestreview-3702971021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481264#pullrequestreview-3702972324
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
