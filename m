@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: 0.6.1 -> 0.6.2
-Date: Sat, 24 Jan 2026 12:20:43 +0000
-Message-ID: <483343.merged.1769257243@nixpkgs.nixlore.dev>
-In-Reply-To: <483343@nixpkgs.nixlore.dev>
-References: <483343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whosthere: init at 0.2.1
+Date: Sat, 24 Jan 2026 12:22:40 +0000
+Message-ID: <483331.c3794553937@nixpkgs.nixlore.dev>
+In-Reply-To: <483331@nixpkgs.nixlore.dev>
+References: <483331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483343
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331#issuecomment-3794553937
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63f2d913a920c5582a74a7f1296c7a30891dfd37.
+Reported: https://github.com/ramonvermeulen/whosthere/issues/41
