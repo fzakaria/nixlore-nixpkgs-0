@@ -1,19 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/rqbit: init service module
-Date: Sat, 24 Jan 2026 21:44:00 +0000
-Message-ID: <483457.r3702823949@nixpkgs.nixlore.dev>
-In-Reply-To: <483457@nixpkgs.nixlore.dev>
-References: <483457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gslapper: init at 1.4.0
+Date: Sat, 24 Jan 2026 21:45:37 +0000
+Message-ID: <483358.c3795592001@nixpkgs.nixlore.dev>
+In-Reply-To: <483358@nixpkgs.nixlore.dev>
+References: <483358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483457#pullrequestreview-3702823949
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483358#issuecomment-3795592001
+X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://github.com/Nomadcxx/gSlapper/archive/refs/tags/1.4.0.tar.gz returns 404
 
-Test run fine, i see no weird merge issues, package works fine, everything evals fine.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Missed a v in the version, fixed it.
