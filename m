@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] home-assistant: 2026.1.2 -> 2026.1.3
-Date: Sat, 24 Jan 2026 05:55:47 +0000
-Message-ID: <483194.r3700737139@nixpkgs.nixlore.dev>
-In-Reply-To: <483194@nixpkgs.nixlore.dev>
-References: <483194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.3.11 -> 2.3.12
+Date: Sat, 24 Jan 2026 05:58:33 +0000
+Message-ID: <483237.merged.1769234313@nixpkgs.nixlore.dev>
+In-Reply-To: <483237@nixpkgs.nixlore.dev>
+References: <483237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194#pullrequestreview-3700737139
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1055 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as c14478e8a90feaa36783faf77fb4b261d390336a.
