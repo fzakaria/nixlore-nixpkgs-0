@@ -1,37 +1,70 @@
-From: "FlameFlag" <github@flameflag.dev>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] soundsource: 5.8.10 -> 6.0.2
-Date: Sat, 24 Jan 2026 03:49:47 +0000
-Message-ID: <483261.patch.c96651cea1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/podman: fix starting unprivileged containers with sdnotify=conmon
+Date: Sat, 24 Jan 2026 03:49:48 +0000
+Message-ID: <483261.patch.b61927e5f35f@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/c96651cea1d56d3308dc6bb24b9e2141db4149df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/b61927e5f35fd085419c75fb3ec0ec707a4727ed
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #410857
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index 216e75ef17cb..9657e11a93ca 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "5.8.10";
-+  version = "6.0.2";
- 
-   src = fetchurl {
--    url = "https://web.archive.org/web/20251119083726/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-kIGpIxlX+qyiXeOWq9DjKLZL4fPZdgsro9P6SqrPQHo=";
-+    url = "https://web.archive.org/web/20251220113913/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-tzgGUYaY6mIZXs3xxGC3b3AoJ/DcaESYr49zcDS7+Fo=";
-   };
- 
-   dontUnpack = true;
+Back when I researched the correct combinations of settings, containers
+would hang indefinitely with `--sdnotify=conmon` when using lingering
+and Delegate=yes.
+
+Apparently, this changed now this is needed to get these containers to
+start.
+---
+ nixos/modules/virtualisation/oci-containers.nix | 12 ++++--------
+ nixos/tests/oci-containers.nix                  |  2 +-
+ 2 files changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+index 5b3576c97acd..6b7500d6c08e 100644
+--- a/nixos/modules/virtualisation/oci-containers.nix
++++ b/nixos/modules/virtualisation/oci-containers.nix
+@@ -542,7 +542,7 @@ let
+         Environment = "PODMAN_SYSTEMD_UNIT=%n";
+         Type = "notify";
+         NotifyAccess = "all";
+-        Delegate = mkIf (container.podman.sdnotify == "healthy") true;
++        Delegate = true;
+         User = effectiveUser;
+         RuntimeDirectory = escapedName;
+       };
+@@ -630,13 +630,9 @@ in
+               inherit (config.users.users.${podman.user}) linger;
+             in
+             warnings
+-            ++ lib.optional (podman.user != "root" && linger && podman.sdnotify == "conmon") ''
+-              Podman container ${name} is configured as rootless (user ${podman.user})
+-              with `--sdnotify=conmon`, but lingering for this user is turned on.
+-            ''
+-            ++ lib.optional (podman.user != "root" && !linger && podman.sdnotify == "healthy") ''
+-              Podman container ${name} is configured as rootless (user ${podman.user})
+-              with `--sdnotify=healthy`, but lingering for this user is turned off.
++            ++ lib.optional (podman.user != "root" && !linger) ''
++              Podman container ${name} is configured as rootless (user ${podman.user}),
++              but lingering for this user is turned off.
+             ''
+           ) [ ] cfg.containers
+         );
+diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
+index 9d41e4baffdf..71c35e8d4176 100644
+--- a/nixos/tests/oci-containers.nix
++++ b/nixos/tests/oci-containers.nix
+@@ -84,7 +84,7 @@ let
+               isSystemUser = true;
+               group = "redis";
+               home = "/var/lib/redis";
+-              linger = type == "healthy";
++              linger = true;
+               createHome = true;
+               uid = 2342;
+               subUidRanges = [
