@@ -1,80 +1,50 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] signwriting: use mkFont
-Date: Sat, 24 Jan 2026 23:09:29 +0000
-Message-ID: <483493.patch.7ac95157c00a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] agave: use mkFont
+Date: Sat, 24 Jan 2026 23:09:30 +0000
+Message-ID: <483493.patch.141a1c0c8076@nixpkgs.nixlore.dev>
 In-Reply-To: <483493@nixpkgs.nixlore.dev>
 References: <483493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493/commits/7ac95157c00a6b80e517f789d3fdce2219395f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493/commits/141a1c0c80769ad9fed611b59fca7fb3cb66d55c
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signwriting/package.nix | 44 +++++++++++--------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+ pkgs/by-name/ag/agave/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/si/signwriting/package.nix b/pkgs/by-name/si/signwriting/package.nix
-index 8be44d199ce1..add44a489955 100644
---- a/pkgs/by-name/si/signwriting/package.nix
-+++ b/pkgs/by-name/si/signwriting/package.nix
-@@ -1,37 +1,33 @@
+diff --git a/pkgs/by-name/ag/agave/package.nix b/pkgs/by-name/ag/agave/package.nix
+index 1a55a5d39e1f..95d8a3e1a60c 100644
+--- a/pkgs/by-name/ag/agave/package.nix
++++ b/pkgs/by-name/ag/agave/package.nix
+@@ -1,7 +1,7 @@
  {
    lib,
--  runCommand,
-+  mkFont,
    fetchurl,
+-  stdenv,
++  mkFont,
  }:
  
--runCommand "signwriting-1.1.4"
--  {
--    src1 = fetchurl {
-+mkFont {
-+  pname = "signwriting";
-+  version = "1.1.4";
-+
-+  srcs = [
-+    (fetchurl {
-       url = "https://github.com/Slevinski/signwriting_2010_fonts/raw/61c8e7123a1168657b5d34d85266a637f67b9d2b/fonts/SignWriting%202010.ttf";
-       name = "SignWriting_2010.ttf";
-       sha256 = "1abjzykbjx2hal8mrxp51rvblv3q84akyn9qhjfaj20rwphkf5zj";
--    };
--
--    src2 = fetchurl {
-+    })
-+    (fetchurl {
-       url = "https://github.com/Slevinski/signwriting_2010_fonts/raw/61c8e7123a1168657b5d34d85266a637f67b9d2b/fonts/SignWriting%202010%20Filling.ttf";
-       name = "SignWriting_2010_Filling.ttf";
-       sha256 = "0am5wbf7jdy9szxkbsc5f3959cxvbj7mr0hy1ziqmkz02c6xjw2m";
--    };
-+    })
-+  ];
+ let
+@@ -22,16 +22,11 @@ let
+   ];
  
--    outputHashAlgo = "sha256";
--    outputHashMode = "recursive";
--    outputHash = "0cn37s3lc7gbr8036l7ia2869qmxglkmgllh3r9q5j54g3sfjc7q";
+ in
+-stdenv.mkDerivation {
++mkFont {
+   inherit pname version;
+   srcs = fonts;
+-  sourceRoot = ".";
+ 
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    install -D $srcs -t $out/share/fonts/truetype/
+-  '';
 +  noUnpackFonts = true;
  
--    meta = {
--      homepage = "https://github.com/Slevinski/signwriting_2010_fonts";
--      description = "Typeface for written sign languages";
--      maintainers = with lib.maintainers; [ mathnerd314 ];
--      license = lib.licenses.ofl;
--      platforms = lib.platforms.all;
--    };
--  }
--  ''
--    mkdir -p $out/share/fonts/truetype
--    cp $src1 $out/share/fonts/truetype/SignWriting_2010.ttf
--    cp $src2 $out/share/fonts/truetype/SignWriting_2010_Filling.ttf
--  ''
-+  meta = {
-+    homepage = "https://github.com/Slevinski/signwriting_2010_fonts";
-+    description = "Typeface for written sign languages";
-+    maintainers = with lib.maintainers; [ mathnerd314 ];
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+  };
-+}
+   meta = {
+     description = "TrueType monospaced typeface designed for X environments";
