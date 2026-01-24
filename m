@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.{langchain*,langgraph*}: upgrades and fixes for python 3.14
-Date: Sat, 24 Jan 2026 22:53:35 +0000
-Message-ID: <483453.c3795669536@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 22:54:14 +0000
+Message-ID: <483453.c3795670045@nixpkgs.nixlore.dev>
 In-Reply-To: <483453@nixpkgs.nixlore.dev>
 References: <483453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483453#issuecomment-3795669536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483453#issuecomment-3795670045
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,14 @@ Command: `nixpkgs-review pr 483453`
 Commit: `39502e922b896e47d4ba3bf305f12dbe4b2b4564`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
 
   :white_check_mark: 152 packages built:
 
@@ -28,6 +35,8 @@ Commit: `39502e922b896e47d4ba3bf305f12dbe4b2b4564`
 - langgraph-cli.dist (python313Packages.langgraph-cli.dist)
 - mlflow-server
 - mlflow-server.dist
+- open-webui
+- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python313Packages.databricks-sdk
@@ -104,8 +113,6 @@ Commit: `39502e922b896e47d4ba3bf305f12dbe4b2b4564`
 - python313Packages.sagemaker-mlflow.dist
 - python313Packages.shiny
 - python313Packages.shiny.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
 - python314Packages.databricks-sdk
 - python314Packages.databricks-sdk.dist
 - python314Packages.great-tables
@@ -176,3 +183,29 @@ Commit: `39502e922b896e47d4ba3bf305f12dbe4b2b4564`
 - python314Packages.sagemaker-mlflow.dist
 - python314Packages.shiny
 - python314Packages.shiny.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.torchtune
+<pre>
+tests/torchtune/training/checkpointing/test_distributed_checkpointer.py::TestDistributedCheckpointer::test_save_load_checkpoint
+  /nix/store/0xml6r2v76pdfir18d1n7gw6j83rw6xy-python3.13-torch-2.9.1/lib/python3.13/site-packages/torch/distributed/checkpoint/state_dict_loader.py:160: UserWarning: torch.distributed is disabled, unavailable or uninitialized, assuming the intent is to load in a single process.
+    warnings.warn(
+
+tests/torchtune/training/test_model_util.py::TestDisableDropout::test_disable_dropout
+  /build/source/torchtune/training/_model_util.py:20: UserWarning: Found Dropout with value 0.5 in module Dropout(p=0.5, inplace=False). Setting to zero.
+    warnings.warn(
+
+tests/torchtune/training/test_model_util.py::TestDisableDropout::test_disable_dropout
+  /build/source/torchtune/training/_model_util.py:20: UserWarning: Found Dropout with value 0.3 in module Dropout(p=0.3, inplace=False). Setting to zero.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/torchtune/modules/_export/test_attention.py::AttentionTest::test_attention_aoti - RuntimeError: Error in dlopen: /tmp/tfEdWN/mha/data/aotinductor/model/cpv6idyh5wfi43mq76iyjst3kpcgypnwjsleuhyvmz4mkb3gt3mz.wrapper.so: cannot enable executable stack as shared object requires: Invalid argument
+FAILED tests/torchtune/modules/_export/test_export_position_embeddings.py::TilePositionalEmbeddingTest::test_tile_positional_embedding_aoti - RuntimeError: Error in dlopen: /tmp/h4vJNn/tpe/data/aotinductor/model/czsxekmkh425llisbsdtqc6gkq7du55cpaw3r3n2vsv7uorsxqlk.wrapper.so: cannot enable executable stack as shared object requires: Invalid argument
+FAILED tests/torchtune/modules/_export/test_export_position_embeddings.py::TiledTokenPositionalEmbeddingTest::test_tiled_token_positional_embedding_aoti - RuntimeError: Error in dlopen: /tmp/yN59bf/tpe/data/aotinductor/model/c6obodzaot56wszmluag42nfsd46qixeii2siknbrzoxk4iydrpc.wrapper.so: cannot enable executable stack as shared object requires: Invalid argument
+= 3 failed, 628 passed, 22 skipped, 79 deselected, 17 warnings in 61.96s (0:01:01) =
+&lt;sys&gt;:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute</pre>
