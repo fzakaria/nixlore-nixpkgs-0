@@ -1,35 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
-Date: Sat, 24 Jan 2026 09:41:45 +0000
-Message-ID: <483254.r3701118484@nixpkgs.nixlore.dev>
-In-Reply-To: <483254@nixpkgs.nixlore.dev>
-References: <483254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.6.10 -> 0.6.11
+Date: Sat, 24 Jan 2026 09:42:18 +0000
+Message-ID: <483199.c3794323575@nixpkgs.nixlore.dev>
+In-Reply-To: <483199@nixpkgs.nixlore.dev>
+References: <483199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483254#pullrequestreview-3701118484
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483199#issuecomment-3794323575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@matthiasbeyer wants to merge this PR.
 
-Changes LGTM. I'm not really sure if this needs another maintainer, but since you are employed there, it's fine I guess. Only a little nitpick, I'd separate the update and the commit where you add yourself as a maintainer. Since older versions are now blocked from the API we should definitely `backport` this to the stable branch.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483254`
-Commit: `0a841f10909775d7aa19313684f3308cf2f44638`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
-- nixpkgs-manual
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
