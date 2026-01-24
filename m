@@ -1,74 +1,40 @@
-From: "Collin Arnett" <collin@arnett.it>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] libtorch-bin: add missing runtime dependencies
-Date: Sat, 24 Jan 2026 03:50:01 +0000
-Message-ID: <483261.patch.31ceb42c573a@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] victoriametrics: 1.133.0 -> 1.134.0
+Date: Sat, 24 Jan 2026 03:50:02 +0000
+Message-ID: <483261.patch.e8f0af2c0ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/31ceb42c573a8a51d77f87f25e2847c7f8c07d82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/e8f0af2c0ff01878d6e12c42ab55daa63fd47ab0
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.134.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.133.0...v1.134.0
 ---
- .../libraries/science/math/libtorch/bin.nix   | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 7430977674dd..f0b5a08af427 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -3,15 +3,17 @@
-   stdenv,
-   fetchzip,
-   lib,
--  libcxx,
-   llvmPackages,
-   config,
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index 47fabecf15eb..2840fd26da46 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -13,13 +13,13 @@
  
--  addDriverRunpath,
-+  autoAddDriverRunpath,
-+  autoPatchelfHook,
-   patchelf,
-   fixDarwinDylibNames,
+ buildGoModule (finalAttrs: {
+   pname = "VictoriaMetrics";
+-  version = "1.133.0";
++  version = "1.134.0";
  
-   cudaSupport ? config.cudaSupport,
-+  cudaPackages_13,
-+  libz,
- }:
+   src = fetchFromGitHub {
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Svl/yFacg1/XI0BaBWeWLRxwBwUZJjRELlYLky+ihus=";
++    hash = "sha256-66iiAxm9vtBgDeZQ6g5B6uGTkv4k0nX3uTUEV6UwmWE=";
+   };
  
- let
-@@ -35,7 +37,11 @@ stdenv.mkDerivation {
-     if stdenv.hostPlatform.isDarwin then
-       [ fixDarwinDylibNames ]
-     else
--      [ patchelf ] ++ lib.optionals cudaSupport [ addDriverRunpath ];
-+      [
-+        patchelf
-+        autoPatchelfHook
-+      ]
-+      ++ lib.optionals cudaSupport [ autoAddDriverRunpath ];
- 
-   dontBuild = true;
-   dontConfigure = true;
-@@ -63,7 +69,17 @@ stdenv.mkDerivation {
- 
-   postFixup =
-     let
--      rpath = lib.makeLibraryPath [ stdenv.cc.cc ];
-+      rpath = lib.makeLibraryPath (
-+        [ stdenv.cc.cc ]
-+        ++ lib.optionals cudaSupport [
-+          cudaPackages_13.cuda_cudart # libcuda.so
-+          cudaPackages_13.libcufft
-+          cudaPackages_13.libcurand
-+          cudaPackages_13.libcusolver
-+          cudaPackages_13.libcusparse
-+          libz
-+        ]
-+      );
-     in
-     lib.optionalString stdenv.hostPlatform.isLinux ''
-       find $out/lib -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
+   vendorHash = null;
