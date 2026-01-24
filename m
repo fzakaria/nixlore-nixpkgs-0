@@ -1,16 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: 146.0.1-1 -> 147.0.1-3, fix update script
-Date: Sat, 24 Jan 2026 18:57:06 +0000
-Message-ID: <482551.c3795353097@nixpkgs.nixlore.dev>
-In-Reply-To: <482551@nixpkgs.nixlore.dev>
-References: <482551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: 2.0.14 -> 2.0.15
+Date: Sat, 24 Jan 2026 18:59:07 +0000
+Message-ID: <482254.c3795357447@nixpkgs.nixlore.dev>
+In-Reply-To: <482254@nixpkgs.nixlore.dev>
+References: <482254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482551#issuecomment-3795353097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482254#issuecomment-3795357447
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #483430
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482254`
+Commit: `e61d7a1b12f7bf3b67376f3218b08976083ff4e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- micro
+- micro-full
+- micro-full.man
+- micro-with-wl-clipboard
+- micro-with-wl-clipboard.man
+- micro-with-xclip
+- micro-with-xclip.man
+- micro.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- micro
+- micro-full
+- micro-full.man
+- micro-with-wl-clipboard
+- micro-with-wl-clipboard.man
+- micro-with-xclip
+- micro-with-xclip.man
+- micro.man
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- micro
+- micro-with-xclip
+- micro-with-xclip.man
+- micro.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- micro
+- micro-with-xclip
+- micro-with-xclip.man
+- micro.man
