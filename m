@@ -1,20 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "brett" <brett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: update ryantm so it also periodically updates gnomeExtensions.
-Date: Sat, 24 Jan 2026 19:28:54 +0000
-Message-ID: <483443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firewarden: init at 1.1.5
+Date: Sat, 24 Jan 2026 19:29:21 +0000
+Message-ID: <483386.c3795389160@nixpkgs.nixlore.dev>
+In-Reply-To: <483386@nixpkgs.nixlore.dev>
+References: <483386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483443
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483386#issuecomment-3795389160
+X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello. It seems like we still update gnome extensions by manually running the update script.
-
-It takes an hour of so for it to complete, since it has to scrape.
-
-Why can't we have the bot do it periodically once a week? So many extensions are not updated and require the user to run the script then patch nixpkgs.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/483443
+@sikmir Thank you for your help improving this initial contribution
