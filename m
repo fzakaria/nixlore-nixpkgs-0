@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nixpkgs-updaters-library: 3.0.0 -> 3.1.1
-Date: Sat, 24 Jan 2026 20:35:38 +0000
-Message-ID: <483456.patch.89030327d324@nixpkgs.nixlore.dev>
-In-Reply-To: <483456@nixpkgs.nixlore.dev>
-References: <483456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos/rqbit: init service module
+Date: Sat, 24 Jan 2026 20:36:23 +0000
+Message-ID: <483457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483456/commits/89030327d324c859284cbaf7d07feacedf21f1cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483457
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nixpkgs-updaters-library/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+backports #483071
 
-diff --git a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
-index fead292d58e0..e86a36b9aa61 100644
---- a/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
-+++ b/pkgs/development/python-modules/nixpkgs-updaters-library/default.nix
-@@ -30,7 +30,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "nixpkgs-updaters-library";
--  version = "3.0.0";
-+  version = "3.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "PerchunPak";
-     repo = "nixpkgs-updaters-library";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0N88valEw+QElMjy84TBKGuqqh9anKhHdW0jQfQ4qd4=";
-+    hash = "sha256-y6EVoxu/3aBRce2bQsnlt/faZY17b8Rr4hd7wsTPnjE=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483457
+base-commit: 225308e449eafbb24df1d39def446af6dec3f264
