@@ -1,71 +1,150 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] hubstaff: create .desktop file
-Date: Sat, 24 Jan 2026 03:50:52 +0000
-Message-ID: <483261.patch.d6f0aaa2f053@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.fast-array-utils: cleanup, add optional-dependencies
+Date: Sat, 24 Jan 2026 03:50:53 +0000
+Message-ID: <483261.patch.760d3ef661fb@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/d6f0aaa2f053473d10ff256becb83c45ef020348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/760d3ef661fbe2c828cfd066b41ab009758d4fb1
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hu/hubstaff/package.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../fast-array-utils/default.nix              | 86 +++++++++++++++++--
+ 1 file changed, 80 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/hu/hubstaff/package.nix b/pkgs/by-name/hu/hubstaff/package.nix
-index a0c25284f576..afb7e2c9256f 100644
---- a/pkgs/by-name/hu/hubstaff/package.nix
-+++ b/pkgs/by-name/hu/hubstaff/package.nix
-@@ -26,6 +26,8 @@
-   writeShellScript,
-   common-updater-scripts,
-   xmlstarlet,
-+  makeDesktopItem,
-+  copyDesktopItems,
+diff --git a/pkgs/development/python-modules/fast-array-utils/default.nix b/pkgs/development/python-modules/fast-array-utils/default.nix
+index 422e8b1ac0ea..4d3815c78c26 100644
+--- a/pkgs/development/python-modules/fast-array-utils/default.nix
++++ b/pkgs/development/python-modules/fast-array-utils/default.nix
+@@ -1,22 +1,48 @@
+ {
++  lib,
+   buildPythonPackage,
+-  dask,
+   fetchFromGitHub,
++
++  # build-system
+   hatch-docstring-description,
+   hatch-fancy-pypi-readme,
+   hatch-min-requirements,
+   hatch-vcs,
+   hatchling,
+-  lib,
+-  numba,
++
++  # dependencies
+   numpy,
++
++  # optional-dependencies
++  # accel
++  numba,
++  # dask
++  dask,
++  # doc
++  furo,
++  pytest,
++  sphinx,
++  sphinx-autodoc-typehints,
++  # full
++  h5py,
++  zarr,
++  # test
++  anndata,
++  numcodecs,
++  # test-min
++  coverage,
+   pytest-codspeed,
+   pytest-doctestplus,
++  pytest-xdist,
++  # testing
++  packaging,
++
++  # tests
+   pytestCheckHook,
+   scipy,
  }:
  
- let
-@@ -67,6 +69,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [
-     unzip
-     makeWrapper
-+    copyDesktopItems
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "fast-array-utils";
+   version = "1.3.1";
+   pyproject = true;
+@@ -24,7 +50,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "scverse";
+     repo = "fast-array-utils";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-FUzCdDFDqP+izlSWruWzslfPayzRN7MFx1LOikyMDss=";
+   };
+ 
+@@ -43,6 +69,53 @@ buildPythonPackage rec {
+     numpy
    ];
  
-   unpackCmd = ''
-@@ -81,7 +84,23 @@ stdenv.mkDerivation {
- 
-   dontBuild = true;
- 
-+  # Upstream doesn't seem to have a desktop item out of the box
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "netsoft-com.netsoft.hubstaff";
-+      desktopName = "Hubstaff";
-+      exec = "HubstaffClient";
-+      icon = "hubstaff";
-+      comment = "Time tracking software";
-+      categories = [
-+        "Office"
-+        "ProjectManagement"
-+      ];
-+    })
-+  ];
++  optional-dependencies = lib.fix (self: {
++    accel = [
++      numba
++    ];
++    dask = [
++      dask
++    ];
++    doc = [
++      furo
++      pytest
++      # scanpydoc
++      sphinx
++      sphinx-autodoc-typehints
++      # sphinx-autofixture
++    ];
++    full = [
++      h5py
++      zarr
++    ]
++    ++ self.accel
++    ++ self.dask
++    ++ self.sparse;
++    sparse = [
++      scipy
++    ];
++    test = [
++      anndata
++      numcodecs
++      zarr
++    ]
++    ++ self.accel
++    ++ self.test-min;
++    test-min = [
++      coverage
++      pytest
++      pytest-codspeed
++      pytest-doctestplus
++      pytest-xdist
++    ]
++    ++ coverage.optional-dependencies.toml
++    ++ self.sparse
++    ++ self.testing;
++    testing = [
++      packaging
++    ];
++  });
 +
-   installPhase = ''
-+    runHook preInstall
-     # remove files for 32-bit arch to skip building for this arch
-     # but add -f flag to not fail if files were not found (new versions dont provide 32-bit arch)
-     rm -rf x86 x86_64/lib64
-@@ -100,6 +119,7 @@ stdenv.mkDerivation {
- 
-     # Why is this needed? SEGV otherwise.
-     ln -s $opt/data/resources $opt/x86_64/resources
-+    runHook postInstall
-   '';
- 
-   # to test run:
+   nativeCheckInputs = [
+     dask
+     numba
+@@ -62,9 +135,10 @@ buildPythonPackage rec {
+   meta = {
+     description = "Fast array utilities";
+     homepage = "https://icb-fast-array-utils.readthedocs-hosted.com";
++    changelog = "https://github.com/scverse/fast-array-utils/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+       samuela
+     ];
+   };
+-}
++})
