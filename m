@@ -1,39 +1,33 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] gdscript-formatter: fix hash, remove `.git` from `src`
-Date: Sat, 24 Jan 2026 03:50:05 +0000
-Message-ID: <483261.patch.61d37580b28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] homepage-dashboard: fix non-determinism by using fetcherVersion 3
+Date: Sat, 24 Jan 2026 03:50:06 +0000
+Message-ID: <483261.patch.c9b2f6feef5a@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/61d37580b28a674d0be97bb8ddcea62608e0cf19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/c9b2f6feef5a61f94f1b4ccc4dffb00b530de5ff
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this, rebuilding `src` multiple times sometimes resulted in
-different hashes due to differences in `.git`.
-
-Hydra: https://hydra.nixos.org/build/319210955
 ---
- pkgs/by-name/gd/gdscript-formatter/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ho/homepage-dashboard/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdscript-formatter/package.nix b/pkgs/by-name/gd/gdscript-formatter/package.nix
-index 82aa6f6ae057..51ff27505dee 100644
---- a/pkgs/by-name/gd/gdscript-formatter/package.nix
-+++ b/pkgs/by-name/gd/gdscript-formatter/package.nix
-@@ -14,9 +14,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "GDQuest";
-     repo = "GDScript-formatter";
-     tag = finalAttrs.version;
--    hash = "sha256-nnLVmd7wVHdDcAnyCHCVYckmbzMdSGIVL2iSgDC+9cs=";
-+    hash = "sha256-V9zrL2Aku5e+9McXpXdXvsGJKjqVXIIaAsoAF2xHB4g=";
-     # Needed due to .gitattributes being used for the Godot addon and export-ignoring all files
-     deepClone = true;
-+    # Avoid hash differences due to differences in .git
-+    leaveDotGit = false;
+diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
+index 91877cebe2ca..98ed6979e6da 100644
+--- a/pkgs/by-name/ho/homepage-dashboard/package.nix
++++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
+@@ -47,8 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+       src
+       ;
+     pnpm = pnpm_10;
+-    fetcherVersion = 1;
+-    hash = "sha256-cDN01UlS4xEUWVUuHgOB0evZOUaSo9krNHyS1YV2/WE=";
++    fetcherVersion = 3;
++    hash = "sha256-iWKGDgZIdQzKSJx5MpqO83nvpawBhCKllWf3x6aCAtQ=";
    };
  
-   cargoHash = "sha256-xqGmv/e1Ch/EqutIb2claiJ8fQGDDdOriOZdt8SR8mw=";
+   nativeBuildInputs = [
