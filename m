@@ -1,19 +1,51 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS: Systemd unit-linking script rewrite for 60x speedups
-Date: Sat, 24 Jan 2026 00:04:15 +0000
-Message-ID: <479442.c3793072184@nixpkgs.nixlore.dev>
-In-Reply-To: <479442@nixpkgs.nixlore.dev>
-References: <479442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: 1.10.6 -> 1.11.5
+Date: Sat, 24 Jan 2026 00:45:30 +0000
+Message-ID: <479409.c3793256101@nixpkgs.nixlore.dev>
+In-Reply-To: <479409@nixpkgs.nixlore.dev>
+References: <479409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479442#issuecomment-3793072184
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479409#issuecomment-3793256101
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Each of these is its own significantly larger task though.
->
-> This is another major gripe I have with nixpkgs, obvious improvements are not done for long stretches of time because people have big plans for redesigns that might or might not happen, meanwhile every single nixos-rebuild takes 5 seconds more than it needs to because the straightforward fix was never reviewed and merged.
+## `nixpkgs-review` result
 
-I did not say that my other ideas on how to improve this stuff were reasons not to merge your PR. You are the reason I am not reviewing this PR. Someone else is free to.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479409`
+Commit: [`c7a85b42c6a299b5f0139b5a299f1984e357bbbf`](https://github.com/NixOS/nixpkgs/commit/c7a85b42c6a299b5f0139b5a299f1984e357bbbf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7a85b42c6a299b5f0139b5a299f1984e357bbbf..pull/479409/head))
+Merge: [`e14965f811904ab5727dc1eab44fbcaaa1ae42ee`](https://github.com/NixOS/nixpkgs/commit/e14965f811904ab5727dc1eab44fbcaaa1ae42ee)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21305181727
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- obsidian
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- obsidian
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- obsidian
