@@ -1,15 +1,29 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firewarden: init at 1.1.5
-Date: Sat, 24 Jan 2026 19:29:21 +0000
-Message-ID: <483386.c3795389160@nixpkgs.nixlore.dev>
-In-Reply-To: <483386@nixpkgs.nixlore.dev>
-References: <483386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcv: init at v0.3.1
+Date: Sat, 24 Jan 2026 19:31:40 +0000
+Message-ID: <483145.rc2724525225@nixpkgs.nixlore.dev>
+In-Reply-To: <483145.patch.0706b85cf06c@nixpkgs.nixlore.dev>
+References: <483145@nixpkgs.nixlore.dev> <483145.patch.0706b85cf06c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483386#issuecomment-3795389160
-X-GitHub-Login: brett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483145#discussion_r2724525225
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir Thank you for your help improving this initial contribution
+> diff --git a/pkgs/by-name/dc/dcv/package.nix b/pkgs/by-name/dc/dcv/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "TUI (Terminal User Interface) tool for monitoring Docker containers and Docker Compose applications";
+> +    homepage = "https://github.com/tokuhirom/dcv";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ FelixLusseau ];
+> +    mainProgram = "dcv";
+> +    platforms = lib.platforms.linux;
+
+```suggestion
+```
+darwin build is OK as well
