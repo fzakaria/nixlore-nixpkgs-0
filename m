@@ -1,47 +1,51 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-server: 2.2.55 -> 2.2.56
-Date: Sat, 24 Jan 2026 13:08:57 +0000
-Message-ID: <483296.c3794602776@nixpkgs.nixlore.dev>
-In-Reply-To: <483296@nixpkgs.nixlore.dev>
-References: <483296@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_bpftune:_0-unstable-2025-03-20_=E2=86=92_0.4-2?=
+Date: Sat, 24 Jan 2026 13:10:24 +0000
+Message-ID: <483359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483296#issuecomment-3794602776
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483359
+X-GitHub-Login: name-tar-xz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updated bpftune from 0-unstable-2025-03-20 → 0.4-2
+Added `pkgs.kmod` to path of bpftune.service to provide modprobe
+Removed unneeded hardening and changed the update script
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Fixes #473904 and supersedes #473980
+## Things done
 
-Command: `nixpkgs-review pr 483296`
-Commit: [`efe10221b063193066df19b5c17e9d576144138b`](https://github.com/NixOS/nixpkgs/commit/efe10221b063193066df19b5c17e9d576144138b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efe10221b063193066df19b5c17e9d576144138b..pull/483296/head))
-Merge: [`e2a427c3d6b3d0a5cbf41d1cbba12f672ed9f775`](https://github.com/NixOS/nixpkgs/commit/e2a427c3d6b3d0a5cbf41d1cbba12f672ed9f775)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21315528744
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gns3-server
-- gns3-server.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gns3-server
-- gns3-server.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/483359
+base-commit: ce5cae416327391b29e2c4d9c4c8a79ac5547adc
