@@ -1,17 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdscript-formatter: fix hash, remove `.git` from `src`
-Date: Fri, 23 Jan 2026 23:59:30 +0000
-Message-ID: <482330.r3700151869@nixpkgs.nixlore.dev>
-In-Reply-To: <482330@nixpkgs.nixlore.dev>
-References: <482330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: fix darwin build
+Date: Sat, 24 Jan 2026 00:04:48 +0000
+Message-ID: <482075.c3793073317@nixpkgs.nixlore.dev>
+In-Reply-To: <482075@nixpkgs.nixlore.dev>
+References: <482075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482330#pullrequestreview-3700151869
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482075#issuecomment-3793073317
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482075`
+Commit: `c609ed64d66f836fdfa8f05b7ce6a3555979ba99`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- azahar
