@@ -1,40 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.xdg-desktop-portal-pantheon: 8.0.4 -> 8.1.0
-Date: Sat, 24 Jan 2026 02:36:41 +0000
-Message-ID: <483248.patch.14b28f943162@nixpkgs.nixlore.dev>
-In-Reply-To: <483248@nixpkgs.nixlore.dev>
-References: <483248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] home-assistant: 2026.1.2 -> 2026.1.3
+Date: Sat, 24 Jan 2026 02:36:50 +0000
+Message-ID: <483194.r3700441446@nixpkgs.nixlore.dev>
+In-Reply-To: <483194@nixpkgs.nixlore.dev>
+References: <483194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483248/commits/14b28f943162f2242e64863d6c77f9f178acd0ec
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483194#pullrequestreview-3700441446
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/portals/compare/8.0.4...8.1.0
----
- .../services/xdg-desktop-portal-pantheon/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-index 5e36e438c573..e3428ab4db01 100644
---- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-pantheon";
--  version = "8.0.4";
-+  version = "8.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "portals";
--    rev = version;
--    sha256 = "sha256-I0GsdpaH4SoOVPLLZa0da8+rwmJs1HtLrhkglNmYtrQ=";
-+    tag = version;
-+    hash = "sha256-e02cVUEzRGVIJQQh2bONLUhrjRfeSpYQYWup5Sn9HhM=";
-   };
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `master`, but this PR causes 1051 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
