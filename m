@@ -1,15 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whosthere: init at 0.2.1
-Date: Sat, 24 Jan 2026 11:44:57 +0000
-Message-ID: <483331.c3794518886@nixpkgs.nixlore.dev>
-In-Reply-To: <483331@nixpkgs.nixlore.dev>
-References: <483331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {sigrok-cli, libsigrok, pulseview, libsigrok-sipeed}: bump version, init libsigrok fork
+Date: Sat, 24 Jan 2026 11:45:31 +0000
+Message-ID: <483165.c3794519303@nixpkgs.nixlore.dev>
+In-Reply-To: <483165@nixpkgs.nixlore.dev>
+References: <483165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331#issuecomment-3794518886
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483165#issuecomment-3794519303
+X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM! You can squash them.
+yes but you need to build everything against it for it to well work, also we could just fetchPatch from their PR to libsigrok adding device support 
+
+https://github.com/sigrokproject/libsigrok/pull/275
