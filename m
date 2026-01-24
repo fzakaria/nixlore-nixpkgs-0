@@ -1,22 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: remove geph5-client-gui
-Date: Fri, 23 Jan 2026 12:41:41 +0000
-Message-ID: <473540.rc2721046858@nixpkgs.nixlore.dev>
-In-Reply-To: <473540.patch.03e4b579841a@nixpkgs.nixlore.dev>
-References: <473540@nixpkgs.nixlore.dev> <473540.patch.03e4b579841a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Sat, 24 Jan 2026 00:08:41 +0000
+Message-ID: <473267.rc2723233080@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.rc2712573319@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.rc2712573319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473540#discussion_r2721046858
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2723233080
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-> @@ -55,6 +55,8 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+> @@ -139,17 +143,40 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
 >  
->  - `services.pingvin-share` has been removed as the `pingvin-share.backend` package was broken and the project was archived upstream.
+>    # Help openxr-loader find this runtime
+>    setupHook = writeText "setup-hook" ''
+>      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
+>    '';
 >  
-> +- `geph` package's built-in GUI `geph5-client-gui` has been [removed](https://github.com/geph-official/geph5/commit/f2221fb8386312daf2cef05483ebb353ff48bdb4) by the upstream. All users who wish to continue using the GUI should install the `gephgui-wry`, which is consistent with the official release version.
+> +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
+> +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
 
-Is `gephgui-wry` available somewhere in nixpkgs?
+While I agree that this isn't an ideal solution, limiting this to just x86_64 and aarch64 does mean that we will have to change platforms/brokenPlatforms to match that.
