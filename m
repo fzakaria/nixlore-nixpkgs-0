@@ -1,33 +1,38 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pretix: relax django-otp version constraints
-Date: Sat, 24 Jan 2026 11:55:01 +0000
-Message-ID: <483342.patch.530e979e9866@nixpkgs.nixlore.dev>
-In-Reply-To: <483342@nixpkgs.nixlore.dev>
-References: <483342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whosthere: init at 0.2.1
+Date: Sat, 24 Jan 2026 11:55:20 +0000
+Message-ID: <483331.c3794526300@nixpkgs.nixlore.dev>
+In-Reply-To: <483331@nixpkgs.nixlore.dev>
+References: <483331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483342/commits/530e979e9866db4a83ae87cf403d086835223645
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331#issuecomment-3794526300
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version has already been bumped upstream:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-483331-1]$ nix-build nixpkgs -A whosthere.tests
+this derivation will be built:
+  /nix/store/d0qgiqgrh8ifdr8m3l7ibjhj8w0zvksk-whosthere-0.2.1-test-version.drv
+building '/nix/store/d0qgiqgrh8ifdr8m3l7ibjhj8w0zvksk-whosthere-0.2.1-test-version.drv'...
+whosthere --version returned a non-zero exit code.
+Error: unknown flag: --version
+Usage:
+  whosthere [flags]
+  whosthere [command]
 
-https://github.com/pretix/pretix/pull/5779
----
- pkgs/by-name/pr/pretix/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Available Commands:
+  daemon      Run whosthere in daemon mode with an HTTP API
+  help        Help about any command
+  scan        Run network scanners standalone for debugging/experimentation
+  version     Print the version and exit
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 7c81b57c8346..194cd97887a5 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -90,6 +90,7 @@ python.pkgs.buildPythonApplication rec {
-     "django-formset-js-improved"
-     "django-i18nfield"
-     "django-localflavor"
-+    "django-otp"
-     "django-phonenumber-field"
-     "dnspython"
-     "drf_ujson2"
+Flags:
+  -c, --config-file string   Path to config file.
+  -h, --help                 help for whosthere
+      --pprof-port string    Port for pprof HTTP server for debugging and profiling purposes (e.g., 6060)
+
+```
+It turns out `whosthere` does not have a `--version` flag???? My bad, I shouldn't have suggested that.
