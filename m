@@ -1,57 +1,45 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spade: 0.13.0 -> 0.16.0
-Date: Sat, 24 Jan 2026 16:06:17 +0000
-Message-ID: <483389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swim: 0.13.0 -> 0.16.0
+Date: Sat, 24 Jan 2026 16:06:18 +0000
+Message-ID: <483389.patch.2e7c177e51f7@nixpkgs.nixlore.dev>
+In-Reply-To: <483389@nixpkgs.nixlore.dev>
+References: <483389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483389/commits/2e7c177e51f75a847207b6d0c5032fc723a8fa43
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **spade: 0.13.0 -> 0.16.0**
-- **swim: 0.13.0 -> 0.16.0**
+Diff: https://gitlab.com/spade-lang/swim/-/compare/v0.13.0...v0.16.0
 
-blogs:
-
-* https://blog.spade-lang.org/v0-14-0/
-* https://blog.spade-lang.org/v0-15-0/
-* https://blog.spade-lang.org/v0-16-0/
-
-closes https://github.com/NixOS/nixpkgs/pull/420405
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://gitlab.com/spade-lang/swim/-/blob/v0.16.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483389
-base-commit: 8436a592c27be618da836c11a43c24a70d8fd409
+ pkgs/by-name/sw/swim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sw/swim/package.nix b/pkgs/by-name/sw/swim/package.nix
+index 353065cc663c..0b56dd642b9b 100644
+--- a/pkgs/by-name/sw/swim/package.nix
++++ b/pkgs/by-name/sw/swim/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "swim";
+-  version = "0.13.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitLab {
+     owner = "spade-lang";
+     repo = "swim";
+     rev = "v${version}";
+-    hash = "sha256-0H45kOIwFMdp+eIQJNutLUC/jEpWKsPfEZXDUOUa12g=";
++    hash = "sha256-8JUy5gMZv7qzksrnoCwS4Wxk8xvy02sYGKHxwncAy7c=";
+   };
+ 
+-  cargoHash = "sha256-fF+43tZzr6lxVovMCIaDwf9JKweqiMMR+BNojIqQREY=";
++  cargoHash = "sha256-M4gwOAEPN3J7Ftirotbdk/UOE0hqbYpxBDO65YPXxBc=";
+ 
+   preConfigure = ''
+     # de-vendor spade git submodule
