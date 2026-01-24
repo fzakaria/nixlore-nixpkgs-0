@@ -1,36 +1,27 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hns: init at 1.0.8
-Date: Sat, 24 Jan 2026 14:03:40 +0000
-Message-ID: <483153.c3794701768@nixpkgs.nixlore.dev>
-In-Reply-To: <483153@nixpkgs.nixlore.dev>
-References: <483153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pawn-appetit: init at 0.11.0
+Date: Sat, 24 Jan 2026 14:04:05 +0000
+Message-ID: <483352.rc2724193157@nixpkgs.nixlore.dev>
+In-Reply-To: <483352.patch.12eaa179a59e@nixpkgs.nixlore.dev>
+References: <483352@nixpkgs.nixlore.dev> <483352.patch.12eaa179a59e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483153#issuecomment-3794701768
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483352#discussion_r2724193157
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pa/pawn-appetit/package.nix b/pkgs/by-name/pa/pawn-appetit/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "pawn-appetit";
+> +  version = "0.11.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Pawn-Appetit";
+> +    repo = "pawn-appetit";
+> +    tag = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483153`
-Commit: `52a22ceb72fdb9c7ddb8a3e5a4021866d46b9400`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- hns
-- hns.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- hns
-- hns.dist
+use `finalAttrs.version` pattern. Also in fetchPnpmDeps, `inherit (finalAttrs) pname version src;`
