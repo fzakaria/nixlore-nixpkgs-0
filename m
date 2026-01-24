@@ -1,39 +1,25 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.28.0 -> 4.x
-Date: Sat, 24 Jan 2026 23:41:08 +0000
-Message-ID: <480216.c3795703425@nixpkgs.nixlore.dev>
-In-Reply-To: <480216@nixpkgs.nixlore.dev>
-References: <480216@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
+Date: Sat, 24 Jan 2026 23:41:18 +0000
+Message-ID: <480355.c3795703521@nixpkgs.nixlore.dev>
+In-Reply-To: <480355@nixpkgs.nixlore.dev>
+References: <480355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480216#issuecomment-3795703425
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3795703521
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't read every detail yet
+> This issue is probably related to https://github.com/NixOS/nixpkgs/pull/427528, as [the corresponding comment in the breaking changes thread](https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/116) notes that certificates should be made accessible to the wpa_supplicant user.
 
----
+> Failed load CA in DER format error:80000002:system library::No such file or directory
 
-The server seems to work
+Yes, it could be due to the hardening. If the certificate is your home directory, this will not be bind-mounted into the namespace of wpa_supplicant, so the path will appear to not exist.
 
-But the server seems to be in readonly : when i restart the service, every downloaded backends / models are gone
+> we should modify the wpa_supplicant service to allow certs to be read everywhere, 
 
-I don't know yet if it is a package issue or a module issue
+We can surely document this better, but allowing full filesystem access just to read a certificate completely defeats the hardening.
 
----
-
-The module is next to the package
-
-This seems uncommon
-
-```sh
-ls -1 ./pkgs/by-name/*/*/module.nix
-./pkgs/by-name/lo/local-ai/module.nix
-./pkgs/by-name/sa/samsung-unified-linux-driver_1_00_36/module.nix
-```
-
-This is probably the reason why it is not listed in the search https://search.nixos.org/options?channel=unstable&query=local-ai
-
-I think the module should be moved to `nixos/modules/services/misc/local-ai.nix`
+Also, I suspect that most (if not all) certificates used by universities for eduroam are in fact signed by a trusted CA, so it would be enough to configure wpa_supplicant to use the sytem trust store and you wouldn't even need to add the certificate manually.
