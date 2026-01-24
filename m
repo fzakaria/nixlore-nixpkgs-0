@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] cargo-flamegraph: 0.6.10 -> 0.6.11
-Date: Sat, 24 Jan 2026 03:50:47 +0000
-Message-ID: <483261.patch.28a5faf30746@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Revert "nixos/home-assistant: do not set server_host by default"
+Date: Sat, 24 Jan 2026 03:50:48 +0000
+Message-ID: <483261.patch.4b528948ec1a@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/28a5faf3074658672dd8388d63f85de4a69a06e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/4b528948ec1a7e70ea29052e34e37b16f822c3de
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-flamegraph/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This reverts commit 62ac81aaf9afc9080b52b3a1f177cfef6e98d8b6.
 
-diff --git a/pkgs/by-name/ca/cargo-flamegraph/package.nix b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-index 19cf8c44c129..f87066b1cab9 100644
---- a/pkgs/by-name/ca/cargo-flamegraph/package.nix
-+++ b/pkgs/by-name/ca/cargo-flamegraph/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "sha256-WBJS+0RzFg8dgmxYuHOguJROPONdlkIfllpeCKxaSHY=";
-+    sha256 = "sha256-WPWS3NX6t8RNNALqYF2JMLI5HWVhsVmhg9ULZKt972I=";
-   };
- 
--  cargoHash = "sha256-nDZHkF3RvKdrXhfD0NGRL/xjCxIP2zRe4w1LVxHkdi8=";
-+  cargoHash = "sha256-U/Cs4HRNuxq7RaWHmmLoWbiZgqumSRFRLpe1N/63q+E=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
+The server_host deprecation has been reverted, so we're going back to
+defaulting it to dualstack wildcard.
+---
+ .../services/home-automation/home-assistant.nix     | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 315f536a8039..dc1900f52c1e 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -406,15 +406,14 @@ in
+             http = {
+               # https://www.home-assistant.io/integrations/http/
+               server_host = mkOption {
+-                type = types.nullOr (types.either types.str (types.listOf types.str));
+-                default = null;
+-                example = [
+-                  "::1"
+-                  "127.0.0.1"
++                type = types.either types.str (types.listOf types.str);
++                default = [
++                  "0.0.0.0"
++                  "::"
+                 ];
++                example = "::1";
+                 description = ''
+-                  Only listen to incoming requests on specific IP/host.
+-                  The option is unset by default, meaning that Home Assistant listens on all available addresses.
++                  Only listen to incoming requests on specific IP/host. The default listed assumes support for IPv4 and IPv6.
+                 '';
+               };
  
