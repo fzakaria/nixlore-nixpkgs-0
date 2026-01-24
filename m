@@ -1,28 +1,46 @@
-From: "nagyv" <nagyv@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antigravity: Package is damaged on MacOS
-Date: Sat, 24 Jan 2026 11:07:59 +0000
-Message-ID: <483180.c3794475619@nixpkgs.nixlore.dev>
-In-Reply-To: <483180@nixpkgs.nixlore.dev>
-References: <483180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Test] python3Packages.fenics-{basix/dolfinx}: hardening enable glibcxxassertions
+Date: Sat, 24 Jan 2026 11:08:13 +0000
+Message-ID: <483329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483180#issuecomment-3794475619
-X-GitHub-Login: nagyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483329
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying `antigravity`, not `fhs`
+## Things done
 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-On Saturday, January 24th, 2026 at 11:18 AM, Kamil Monicz ***@***.***> wrote:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> Zaczero left a comment (NixOS/nixpkgs#483180)
-> 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-> Hm... do you run antigravity-fhs or antigravity?
-> 
-
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you authored the thread.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483329
+base-commit: bbf0903f42ecf7d2c45ca63daab7a725436d9428
