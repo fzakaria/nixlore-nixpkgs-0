@@ -1,101 +1,66 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.mdformat-tables: drop
-Date: Sat, 24 Jan 2026 23:53:36 +0000
-Message-ID: <483504.patch.86c9e1693f3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.mdformat-nix-alejandra: relax mdformat dep
+Date: Sat, 24 Jan 2026 23:53:37 +0000
+Message-ID: <483504.patch.7d1437b3e782@nixpkgs.nixlore.dev>
 In-Reply-To: <483504@nixpkgs.nixlore.dev>
 References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/86c9e1693f3c62763edce32bd445c847cc2a057b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/7d1437b3e78274faf41abaf290ac186d72f1a25d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mdformat-tables/default.nix               | 49 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/development/python-modules/mdformat-tables/default.nix
+ .../mdformat-nix-alejandra/default.nix             | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-tables/default.nix b/pkgs/development/python-modules/mdformat-tables/default.nix
-deleted file mode 100644
-index 99ca4ca99ad5..000000000000
---- a/pkgs/development/python-modules/mdformat-tables/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--
--  # build dependencies
--  flit-core,
--
--  # dependencies
--  mdformat,
--  wcwidth,
--
--  # tests
--  pytestCheckHook,
--}:
--
+diff --git a/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
+index 6eac79a7dc9e..df9f773e3af7 100644
+--- a/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
++++ b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
+ 
 -buildPythonPackage rec {
--  pname = "mdformat-tables";
--  version = "1.0.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "executablebooks";
--    repo = "mdformat-tables";
--    tag = "v${version}";
--    hash = "sha256-7MbpGBGprhGrQ9P31HUU2h0bjyHWap6DETVN/dCDA1w=";
--  };
--
--  build-system = [ flit-core ];
--
--  dependencies = [
--    mdformat
--    wcwidth
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "mdformat_tables" ];
--
--  meta = {
--    description = "Mdformat plugin for rendering tables";
--    homepage = "https://github.com/executablebooks/mdformat-tables";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      aldoborrero
--      polarmutex
--    ];
--  };
++buildPythonPackage (finalAttrs: {
+   pname = "mdformat-nix-alejandra";
+   version = "0.1.0";
+   pyproject = true;
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "aldoborrero";
+     repo = "mdformat-nix-alejandra";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-jUXApGsxCA+pRm4m4ZiHWlxmVkqCPx3A46oQdtyKz5g=";
+   };
+ 
+@@ -25,9 +25,12 @@ buildPythonPackage rec {
+       --replace-fail '"alejandra"' '"${lib.getExe alejandra}"'
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [ mdformat ];
++  pythonRelaxDeps = [
++    "mdformat"
++  ];
++  dependencies = [ mdformat ];
+ 
+   pythonImportsCheck = [ "mdformat_nix_alejandra" ];
+ 
+@@ -35,8 +38,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Mdformat plugin format Nix code blocks with alejandra";
++    changelog = "https://github.com/aldoborrero/mdformat-nix-alejandra/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/aldoborrero/mdformat-nix-alejandra";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ aldoborrero ];
+   };
 -}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 76cc374d42c7..f858cb4d6982 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -267,6 +267,7 @@ mapAliases {
-   Markups = throw "'Markups' has been renamed to/replaced by 'markups'"; # Converted to throw 2025-10-29
-   mathlibtools = throw "mathlibtools has been removed because the upstream repository was archived in 2023"; # added 2025-07-09
-   matlink-gpapi = throw "'matlink-gpapi' has been removed as it was broken and unmaintained"; # Added 2025-11-09
-+  mdformat-tables = "'mdformat-tables' has been archived and replaced by 'mdformat-gfm"; # added 2025-01-25
-   MDP = throw "'MDP' has been renamed to/replaced by 'mdp'"; # Converted to throw 2025-10-29
-   MechanicalSoup = throw "'MechanicalSoup' has been renamed to/replaced by 'mechanicalsoup'"; # Converted to throw 2025-10-29
-   memcached = throw "'memcached' has been renamed to/replaced by 'python-memcached'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25bc51721838..da84d3a7976f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9477,8 +9477,6 @@ self: super: with self; {
- 
-   mdformat-simple-breaks = callPackage ../development/python-modules/mdformat-simple-breaks { };
- 
--  mdformat-tables = callPackage ../development/python-modules/mdformat-tables { };
--
-   mdformat-toc = callPackage ../development/python-modules/mdformat-toc { };
- 
-   mdformat-wikilink = callPackage ../development/python-modules/mdformat-wikilink { };
++})
