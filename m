@@ -1,15 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slimserver: doesn't start
-Date: Sat, 24 Jan 2026 21:18:51 +0000
-Message-ID: <477209.c3795524067@nixpkgs.nixlore.dev>
-In-Reply-To: <477209@nixpkgs.nixlore.dev>
-References: <477209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimserver: fix perl 5.42 runtime compatibility
+Date: Sat, 24 Jan 2026 21:19:52 +0000
+Message-ID: <477286.rc2724619779@nixpkgs.nixlore.dev>
+In-Reply-To: <477286.rc2664143175@nixpkgs.nixlore.dev>
+References: <477286@nixpkgs.nixlore.dev> <477286.rc2664143175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477209#issuecomment-3795524067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477286#discussion_r2724619779
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I found some time to dig into this again. I reworked the slimserver package in #477286 to limit using our perl packages only for the precompiled modules. In my testing on my server, this successfully played content from web, tidal and local. I'd appreciate any feedback on that PR.
+> diff --git a/pkgs/by-name/sl/slimserver/package.nix b/pkgs/by-name/sl/slimserver/package.nix
+> @@ -99,12 +99,13 @@ perlPackages.buildPerlPackage rec {
+> [...]
+> +      MROCompat
+>        NetHTTP
+>        NetHTTPSNB
+>        PathClass
+>        ProcBackground
+>        # SQLAbstract # DBI Exception: DBD::SQLite::db prepare_cached failed: no such function: ARRAY
+> -      SQLAbstractLimit
+> +      # SQLAbstractLimit
+
+No longer relevant.
