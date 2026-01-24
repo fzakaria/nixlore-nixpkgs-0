@@ -1,50 +1,50 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra: 0-unstable-2025-11-06 -> 0-unstable-2026-01-23
-Date: Sat, 24 Jan 2026 15:02:38 +0000
-Message-ID: <483381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: 0-unstable-2025-11-06 -> 0-unstable-2026-01-23
+Date: Sat, 24 Jan 2026 15:02:39 +0000
+Message-ID: <483381.patch.aff6775f564f@nixpkgs.nixlore.dev>
+In-Reply-To: <483381@nixpkgs.nixlore.dev>
+References: <483381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483381/commits/aff6775f564f813a6c2ae38b0c1d549b6fc09df7
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/hydra/compare/241ab718002ca5740b7e3f659d0fbd483ab40523...8bc95a96f787eb36f29ceec773f5bf48bd121097
-
-Fixes: #476278
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483381
-base-commit: c5241360747a8a0c6cb829ab6ac0838e0ef57ed3
+ pkgs/by-name/hy/hydra/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
+index 7856f5f43204..b3f3dc55b5b4 100644
+--- a/pkgs/by-name/hy/hydra/package.nix
++++ b/pkgs/by-name/hy/hydra/package.nix
+@@ -50,7 +50,7 @@
+ }:
+ 
+ let
+-  nix = nixVersions.nix_2_32;
++  nix = nixVersions.nix_2_33;
+ 
+   perlDeps = buildEnv {
+     name = "hydra-perl-deps";
+@@ -132,14 +132,14 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hydra";
+-  version = "0-unstable-2025-11-06";
++  version = "0-unstable-2026-01-23";
+   # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "241ab718002ca5740b7e3f659d0fbd483ab40523";
+-    hash = "sha256-ifmzQS+u/dODQXmMVQLIb4AF4dkWI9s7VGYpV6x/Iq4=";
++    rev = "8bc95a96f787eb36f29ceec773f5bf48bd121097";
++    hash = "sha256-Ro+qOHWmWuKJiUwX8bmNuGpb0cLUaPr0vsuZGAi2QCI=";
+   };
+ 
+   outputs = [
