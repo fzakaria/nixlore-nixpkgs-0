@@ -1,82 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.mdformat-frontmatter: 2.0.8 -> 2.0.10
-Date: Sat, 24 Jan 2026 23:53:31 +0000
-Message-ID: <483504.patch.e41dd7e6697e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.mdformat-gfm: 0.3.6 -> 1.0.0
+Date: Sat, 24 Jan 2026 23:53:32 +0000
+Message-ID: <483504.patch.4e9c0c4f3f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <483504@nixpkgs.nixlore.dev>
 References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/e41dd7e6697ec489412bb9ca435fdc7239371453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504/commits/4e9c0c4f3f4b9abca947dbe7aee1b1e6be9261e6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/butler54/mdformat-frontmatter/compare/v2.0.8...v2.0.10
-
-Changelog: https://github.com/butler54/mdformat-frontmatter/blob/v2.0.10/CHANGELOG.md
+Diff: https://github.com/hukkin/mdformat-gfm/compare/0.3.6...1.0.0
 ---
- .../mdformat-frontmatter/default.nix          | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/mdformat-gfm/default.nix   | 36 ++++++++++---------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-frontmatter/default.nix b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-index 56d6ff7d04bb..8cb60804f62a 100644
---- a/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-+++ b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-@@ -2,27 +2,34 @@
+diff --git a/pkgs/development/python-modules/mdformat-gfm/default.nix b/pkgs/development/python-modules/mdformat-gfm/default.nix
+index 440915bbd91d..1e5afc0290f4 100644
+--- a/pkgs/development/python-modules/mdformat-gfm/default.nix
++++ b/pkgs/development/python-modules/mdformat-gfm/default.nix
+@@ -2,53 +2,55 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
+-  linkify-it-py,
 +
 +  # build-system
-   flit-core,
++  flit-core,
 +
 +  # dependencies
+   markdown-it-py,
    mdformat,
+-  mdformat-tables,
    mdit-py-plugins,
-   ruamel-yaml,
+-  poetry-core,
++  wcwidth,
 +
 +  # tests
-+  pytestCheckHook,
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "mdformat-frontmatter";
--  version = "2.0.8";
-+  version = "2.0.10";
+   pname = "mdformat-gfm";
+-  version = "0.3.6";
++  version = "1.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "butler54";
-     repo = "mdformat-frontmatter";
--    tag = "v${version}";
--    hash = "sha256-2heQw8LL/ILY36oItBeQq33qjVBGT51qGG4CcCEDutA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-snW9L9vnRHjNchhWZ5sIrn1r4piEYJeKQwib/4rarOo=";
+     owner = "hukkin";
+     repo = "mdformat-gfm";
+-    tag = version;
+-    hash = "sha256-c1jJwyTL8IgQnIAJFoPSuJ8VEYgnQ4slZyV0bHlUHLQ=";
++    tag = finalAttrs.version;
++    hash = "sha256-Vijt5P3KRL4jkU8AI2lAsJkvFne/l3utUkjHUs8PQHI=";
    };
  
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [
++    flit-core
++  ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
+     markdown-it-py
      mdformat
+-    mdformat-tables
      mdit-py-plugins
-     ruamel-yaml
-@@ -30,14 +37,18 @@ buildPythonPackage rec {
+-    linkify-it-py
++    wcwidth
+   ];
  
-   pythonImportsCheck = [ "mdformat_frontmatter" ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
+-  disabledTests = [
+-    "test_default_style__api"
+-    "test_default_style__cli"
+-  ];
+-
+   pythonImportsCheck = [ "mdformat_gfm" ];
+ 
    meta = {
-     description = "Mdformat plugin to ensure frontmatter is respected";
-     homepage = "https://github.com/butler54/mdformat-frontmatter";
--    changelog = "https://github.com/butler54/mdformat-frontmatter/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/butler54/mdformat-frontmatter/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Mdformat plugin for GitHub Flavored Markdown compatibility";
+     homepage = "https://github.com/hukkin/mdformat-gfm";
++    changelog = "https://github.com/hukkin/mdformat-gfm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [
        aldoborrero
