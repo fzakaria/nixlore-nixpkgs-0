@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-pass-cli: 1.3.5 -> 1.4.1
-Date: Sat, 24 Jan 2026 22:11:03 +0000
-Message-ID: <483418.r3702887205@nixpkgs.nixlore.dev>
-In-Reply-To: <483418@nixpkgs.nixlore.dev>
-References: <483418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redmine: symlink /run/redmine dirs in preStart
+Date: Sat, 24 Jan 2026 22:15:13 +0000
+Message-ID: <483102.c3795631086@nixpkgs.nixlore.dev>
+In-Reply-To: <483102@nixpkgs.nixlore.dev>
+References: <483102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483418#pullrequestreview-3702887205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483102#issuecomment-3795631086
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I just noticed that aarch64 fails to start; is that a regression? If not, please mark it as broken.
