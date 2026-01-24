@@ -1,47 +1,63 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 2.17.0 -> 2.17.1
-Date: Sat, 24 Jan 2026 14:18:29 +0000
-Message-ID: <483373.patch.091df17a33e5@nixpkgs.nixlore.dev>
-In-Reply-To: <483373@nixpkgs.nixlore.dev>
-References: <483373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
+Date: Sat, 24 Jan 2026 14:19:24 +0000
+Message-ID: <483150.c3794737492@nixpkgs.nixlore.dev>
+In-Reply-To: <483150@nixpkgs.nixlore.dev>
+References: <483150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483373/commits/091df17a33e55aff975a74fbf16c833bd6643667
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3794737492
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/muety/wakapi/compare/2.17.0...2.17.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/muety/wakapi/releases/tag/2.17.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483150`
+Commit: `d5e6ca0eaa85d0593f44fd4390305c1b8f3d7ce6`
+
 ---
- pkgs/by-name/wa/wakapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/wa/wakapi/package.nix b/pkgs/by-name/wa/wakapi/package.nix
-index c6fe08a53e84..985240c16377 100644
---- a/pkgs/by-name/wa/wakapi/package.nix
-+++ b/pkgs/by-name/wa/wakapi/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- let
--  version = "2.17.0";
-+  version = "2.17.1";
- in
- buildGoLatestModule {
-   pname = "wakapi";
-@@ -16,10 +16,10 @@ buildGoLatestModule {
-     owner = "muety";
-     repo = "wakapi";
-     tag = version;
--    hash = "sha256-aQh1Jn718sk/Wvsjk9xFJ5NBSmsF6OOYtj22g6kwY8k=";
-+    hash = "sha256-/7jYfLs9IcAWYVWISdDeXWV+PfHGFjkxcFkpqH2lxS8=";
-   };
- 
--  vendorHash = "sha256-wlpTC050EYEjA5fteaGOGVKonMNOr7Ym2uoGUj0fw/M=";
-+  vendorHash = "sha256-AA9gIIUsoJG4RnDZ1fAJu+iqeXXbRbprBVxuVvR1tzo=";
- 
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
+  :x: 1 package failed to build:
+
+- python314Packages.ortools (python314Packages.ortools.python)
+
+  :white_check_mark: 7 packages built:
+
+- librelane
+- librelane.dist
+- magic-vlsi
+- nixpkgs-manual
+- openroad
+- or-tools
+- or-tools.python (python313Packages.ortools, python313Packages.ortools.python)
+
+---
+
+Error logs: `x86_64-linux`
+
+python314Packages.ortools
+<pre>E       + (x0 + x1 + x2 + x3 + x4 + y0)
+E       ?                        +++++
+
+../../../ortools/linear_solver/python/model_builder_test.py:2271: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../ortools/linear_solver/python/model_builder_test.py::ModelBuilderExamplesTest::testInPlaceSumModifications
+======================= 1 failed, 10410 passed in 40.10s =======================
+
+212/213 Test  #14: cxx_algorithms_radix_sort_test ...................................   Passed   75.71 sec
+213/213 Test  #55: cxx_sat_cp_model_presolve_random_test ............................   Passed   82.19 sec
+
+99% tests passed, 2 tests failed out of 213
+
+Total Test time (real) =  83.16 sec
+
+The following tests FAILED:
+	173 - python_linear_solver_model_builder_test (Failed)
+	180 - python_sat_cp_model_test (Failed)
+Errors while running CTest
+make: *** [Makefile:71: test] Error 8</pre>
