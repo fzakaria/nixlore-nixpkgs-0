@@ -1,63 +1,46 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pybatfish: init at 0.36.0
-Date: Sat, 24 Jan 2026 13:45:29 +0000
-Message-ID: <483109.c3794657068@nixpkgs.nixlore.dev>
-In-Reply-To: <483109@nixpkgs.nixlore.dev>
-References: <483109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] GNOME updates 2026-01-24
+Date: Sat, 24 Jan 2026 13:46:24 +0000
+Message-ID: <483366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483109#issuecomment-3794657068
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483366
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 483109`
-Commit: `ab608a51b9519a6314908a9bf16802846b5f783c`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python314Packages.capirca
-- python314Packages.capirca.dist
-- python314Packages.pybatfish
-- python314Packages.pybatfish.dist
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.capirca
-- python313Packages.capirca.dist
-- python313Packages.pybatfish
-- python313Packages.pybatfish.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python314Packages.capirca
-<pre>FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip125-exclude125-expected125] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip126-exclude126-expected126] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip127-exclude127-expected127] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip128-exclude128-expected128] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip129-exclude129-expected129] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip130-exclude130-expected130] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip131-exclude131-expected131] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip132-exclude132-expected132] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip133-exclude133-expected133] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip134-exclude134-expected134] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip135-exclude135-expected135] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip136-exclude136-expected136] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip137-exclude137-expected137] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip138-exclude138-expected138] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip139-exclude139-expected139] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip140-exclude140-expected140] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip141-exclude141-expected141] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip142-exclude142-expected142] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-FAILED tests/utils/iputils_test.py::TestIPUtils::test_exclude_address[ip143-exclude143-expected143] - AttributeError: &#x27;IPv4&#x27; object has no attribute &#x27;_version&#x27;. Did you mean: &#x27;v...
-======== 167 failed, 1337 passed, 1 deselected, 803 warnings in 58.11s =========</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/483366
+base-commit: b9153a1d5c646ec0d236bacdfe222b084e8934ba
