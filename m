@@ -1,27 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/newt: declarative resource management
-Date: Fri, 23 Jan 2026 04:29:35 +0000
-Message-ID: <445279.rc2719548124@nixpkgs.nixlore.dev>
-In-Reply-To: <445279.patch.17315e63f896@nixpkgs.nixlore.dev>
-References: <445279@nixpkgs.nixlore.dev> <445279.patch.17315e63f896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
+Date: Sat, 24 Jan 2026 13:19:34 +0000
+Message-ID: <445224.c3794618004@nixpkgs.nixlore.dev>
+In-Reply-To: <445224@nixpkgs.nixlore.dev>
+References: <445224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445279#discussion_r2719548124
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-3794618004
+X-GitHub-Login: name-tar-xz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/newt.nix b/nixos/modules/services/networking/newt.nix
-> @@ -48,13 +50,35 @@ in
-> [...]
-> 
->        # provide path to file to keep secrets out of the nix store
->        environmentFile = lib.mkOption {
->          type = with lib.types; nullOr path;
->          default = null;
->          description = ''
-> -          Path to a file containing sensitive environment variables for Newt. See <https://docs.fossorial.io/Newt/overview#cli-args>
-> +          Path to a file containing sensitive environment variables for Newt. See https://docs.pangolin.net/#cli-args
-
-The only documentation for this is the github repo, it seems. The link goes nowhere.
+Upstream fixed https://github.com/sched-ext/scx/issues/2847 and migrated to a new repo, made a new PR to add this package + module #483360
