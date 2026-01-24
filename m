@@ -1,41 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_mutter:_49.2_=E2=86=92_49.3?=
-Date: Sat, 24 Jan 2026 13:46:28 +0000
-Message-ID: <483366.patch.b90b0db0d692@nixpkgs.nixlore.dev>
-In-Reply-To: <483366@nixpkgs.nixlore.dev>
-References: <483366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.6.4 -> 1.6.5
+Date: Sat, 24 Jan 2026 13:48:01 +0000
+Message-ID: <483103.c3794662363@nixpkgs.nixlore.dev>
+In-Reply-To: <483103@nixpkgs.nixlore.dev>
+References: <483103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483366/commits/b90b0db0d69232bb7c95390c5e2a930915521c17
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483103#issuecomment-3794662363
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/49.2...49.3
----
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 7e4936322523..7dce4468738a 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -71,7 +71,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "49.2";
-+  version = "49.3";
- 
-   outputs = [
-     "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-J2ORoIDlCVaSQKyGECVdd4q2qIoyUPmxd0AlXxNOPAo=";
-+    hash = "sha256-nvH2HW/kAcyj/L5tmjsqT5tCY4y/hENzVmamGWSo8MM=";
-   };
- 
-   mesonFlags = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483103`
+Commit: `a244719097b257caf66e53a8ba7d0ca0a5d953aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- metals
