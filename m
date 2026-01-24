@@ -1,75 +1,39 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whosthere: init at 0.2.1
-Date: Sat, 24 Jan 2026 11:10:37 +0000
-Message-ID: <483331.patch.1d22eb4b227c@nixpkgs.nixlore.dev>
-In-Reply-To: <483331@nixpkgs.nixlore.dev>
-References: <483331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noriskclient-launcher-unwrapped: 0.6.16 -> 0.6.17
+Date: Sat, 24 Jan 2026 11:11:52 +0000
+Message-ID: <483317.c3794480564@nixpkgs.nixlore.dev>
+In-Reply-To: <483317@nixpkgs.nixlore.dev>
+References: <483317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331/commits/1d22eb4b227c3453571224dd0d4fe45f7158693c
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483317#issuecomment-3794480564
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/wh/whosthere/package.nix | 49 +++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/wh/whosthere/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
-new file mode 100644
-index 000000000000..ce799e938efa
---- /dev/null
-+++ b/pkgs/by-name/wh/whosthere/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  testers,
-+  whosthere,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "whosthere";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ramonvermeulen";
-+    repo = "whosthere";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-jwXJ+mF3r+Xg3lyQzwzfGp3TmfVjnxO9Lg272zeTREY=";
-+  };
-+
-+  vendorHash = "sha256-ZiomQ+Md0kFkq7nERsnLZwkA9nlcvglMtzJV7NX3Igs=";
-+
-+  checkFlags =
-+    let
-+      # Skip tests that require filesystem access
-+      skippedTests = [
-+        "TestResolveLogPath"
-+        "TestStateDir"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+  passthru.tests.version = testers.testVersion { package = whosthere; };
-+
-+  meta = {
-+    description = "Local Area Network discovery tool";
-+    longDescription = ''
-+      Local Area Network discovery tool with a modern Terminal User Interface
-+      (TUI) written in Go. Discover, explore, and understand your LAN in an
-+      intuitive way. Knock Knock.. who's there?
-+    '';
-+    homepage = "https://github.com/ramonvermeulen/whosthere";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ matthiasbeyer ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "whosthere";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483317`
+Commit: [`565234b5ed69435d44b44eb48cb6bb9614eb3cd9`](https://github.com/NixOS/nixpkgs/commit/565234b5ed69435d44b44eb48cb6bb9614eb3cd9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/565234b5ed69435d44b44eb48cb6bb9614eb3cd9..pull/483317/head))
+Merge: [`ff607bf217f917b3276e1b33c6005997fa0376ca`](https://github.com/NixOS/nixpkgs/commit/ff607bf217f917b3276e1b33c6005997fa0376ca)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21313557063
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- noriskclient-launcher
+- noriskclient-launcher-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- noriskclient-launcher
+- noriskclient-launcher-unwrapped
