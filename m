@@ -1,27 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.6.10 -> 0.6.11
-Date: Sat, 24 Jan 2026 09:34:46 +0000
-Message-ID: <483199.c3794308632@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jan 2026 09:34:47 +0000
+Message-ID: <483199.r3701108218@nixpkgs.nixlore.dev>
 In-Reply-To: <483199@nixpkgs.nixlore.dev>
 References: <483199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483199#issuecomment-3794308632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483199#pullrequestreview-3701108218
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 483199`
-Commit: `28a5faf3074658672dd8388d63f85de4a69a06e7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-flamegraph
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
