@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boulder: 0.20260331.0 -> 0.20260413.0
-Date: Sat, 24 Jan 2026 09:32:18 +0000
-Message-ID: <483304.patch.e4dfb4751fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <483304@nixpkgs.nixlore.dev>
-References: <483304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.5.7 -> 0.6.0
+Date: Sat, 24 Jan 2026 09:32:46 +0000
+Message-ID: <483249.c3794306181@nixpkgs.nixlore.dev>
+In-Reply-To: <483249@nixpkgs.nixlore.dev>
+References: <483249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483304/commits/e4dfb4751fa166909f967d0255e90f2ff1602d9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483249#issuecomment-3794306181
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boulder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/boulder/package.nix b/pkgs/by-name/bo/boulder/package.nix
-index 1a26b442a091..404168f329a6 100644
---- a/pkgs/by-name/bo/boulder/package.nix
-+++ b/pkgs/by-name/bo/boulder/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "boulder";
--  version = "0.20260331.0";
-+  version = "0.20260413.0";
- 
-   src = fetchFromGitHub {
-     owner = "letsencrypt";
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-       find $out -name .git -print0 | xargs -0 rm -rf
-       popd
-     '';
--    hash = "sha256-2kYZp/cU9OuXmy8EDoX7htqlM7NpAl45Nf2S5MTVn6Y=";
-+    hash = "sha256-8saRz7g0KsXNr5oR4a2qd4kKDR686J0TIFMzsX/zlV0=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483249`
+Commit: `e855657fc9f02a952610e4ed98dc0ac951ca1012`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- serie
