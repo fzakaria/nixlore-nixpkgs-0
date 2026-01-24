@@ -1,17 +1,28 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "encode42" <encode42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] incus: 6.20.0 -> 6.21.0, incus-lts: 6.0.5 -> 6.0.5-unstable-2026-01-23
-Date: Sat, 24 Jan 2026 03:07:00 +0000
-Message-ID: <483243.r3700511777@nixpkgs.nixlore.dev>
-In-Reply-To: <483243@nixpkgs.nixlore.dev>
-References: <483243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
+Date: Sat, 24 Jan 2026 03:07:02 +0000
+Message-ID: <483254.c3793624397@nixpkgs.nixlore.dev>
+In-Reply-To: <483254@nixpkgs.nixlore.dev>
+References: <483254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483243#pullrequestreview-3700511777
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483254#issuecomment-3793624397
+X-GitHub-Login: encode42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483254`
+Commit: `0a841f10909775d7aa19313684f3308cf2f44638`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped
