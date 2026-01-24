@@ -1,28 +1,15 @@
-From: "saltrocks" <saltrocks@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hns: init at 1.0.8
-Date: Sat, 24 Jan 2026 13:36:02 +0000
-Message-ID: <483153.c3794639712@nixpkgs.nixlore.dev>
-In-Reply-To: <483153@nixpkgs.nixlore.dev>
-References: <483153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.300.4 -> 0.300.5
+Date: Sat, 24 Jan 2026 13:41:10 +0000
+Message-ID: <483297.merged.1769262070@nixpkgs.nixlore.dev>
+In-Reply-To: <483297@nixpkgs.nixlore.dev>
+References: <483297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483153#issuecomment-3794639712
-X-GitHub-Login: saltrocks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483297
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483153`
-Commit: `52a22ceb72fdb9c7ddb8a3e5a4021866d46b9400`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- hns
-- hns.dist
+Merged into master as b9153a1d5c646ec0d236bacdfe222b084e8934ba.
