@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantlib: 1.40 -> 1.41
-Date: Sat, 24 Jan 2026 10:15:08 +0000
-Message-ID: <481355.merged.1769249708@nixpkgs.nixlore.dev>
-In-Reply-To: <481355@nixpkgs.nixlore.dev>
-References: <481355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: fix unsubstituted placeholders in `.desktop`
+Date: Sat, 24 Jan 2026 10:16:31 +0000
+Message-ID: <481440.c3794411969@nixpkgs.nixlore.dev>
+In-Reply-To: <481440@nixpkgs.nixlore.dev>
+References: <481440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481355
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481440#issuecomment-3794411969
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c774fbf8b2656f7e53d06ac61087c019a03dff6.
+Sounds good to me. Thanks for the fix :)
