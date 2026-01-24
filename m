@@ -1,56 +1,50 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-25.11] kimai: 2.44.0 -> 2.46.0; fixes CVE-2026-23626
-Date: Sat, 24 Jan 2026 22:50:02 +0000
-Message-ID: <483486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kimai: 2.44.0 -> 2.46.0
+Date: Sat, 24 Jan 2026 22:50:03 +0000
+Message-ID: <483486.patch.d03901e62926@nixpkgs.nixlore.dev>
+In-Reply-To: <483486@nixpkgs.nixlore.dev>
+References: <483486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483486/commits/d03901e62926acbb6bec812266d33ff55e981ebc
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/kimai/kimai/releases/tag/2.45.0
-- https://github.com/kimai/kimai/releases/tag/2.46.0
+[peathot@hotmail.com: correct vendorHash for NixOS 25.11]
 
-Unfortunately, fix for CVE-2026-23626 is not in a form which can be easily chery-picked, so instead I've decided to upgrade Kimai in NixOS 25.11 to 2.46.0. Kimai 2.45.0 and 2.46.0, while not merely patch releases, don't seem to contain breaking changes, so it should be safe to bring to NixOS 25.11.
-
-Fixes #481730 [^1] for NixOS 25.11.
-
-[^1]: https://github.com/NixOS/nixpkgs/issues/481730
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit c35f0b8688554fdfaf97f52f8da441ad2d68fe97)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483486
-base-commit: d883cc940fa8433c393fcca6beec22c4613ba463
+ pkgs/by-name/ki/kimai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
+index facaff5e5a48..f796c8d104ef 100644
+--- a/pkgs/by-name/ki/kimai/package.nix
++++ b/pkgs/by-name/ki/kimai/package.nix
+@@ -7,13 +7,13 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "kimai";
+-  version = "2.44.0";
++  version = "2.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kimai";
+     repo = "kimai";
+     tag = finalAttrs.version;
+-    hash = "sha256-Y2nLM4OK5FsX4e1o0mar5PizwLsqcFdnq4NISp936gE=";
++    hash = "sha256-sZjDl3nQ4i5KVnM2fLVvaQxMlE225q7EBkgFmTn+ugc=";
+   };
+ 
+   php = php.buildEnv {
+@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-x62+uhrwlbjRGitMlvxSZpN1Pb1VrWGVJ+WxCvO2w9A=";
++  vendorHash = "sha256-GuaPJVE97WHediCi7kbGk/CqDR55H5lkpz/QHiBSk7A=";
+ 
+   composerNoPlugins = false;
+ 
