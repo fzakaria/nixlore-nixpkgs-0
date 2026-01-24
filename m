@@ -1,15 +1,27 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-olm: 1.3.0 -> 1.4.0
-Date: Sat, 24 Jan 2026 04:14:02 +0000
-Message-ID: <483166.c3793746079@nixpkgs.nixlore.dev>
-In-Reply-To: <483166@nixpkgs.nixlore.dev>
-References: <483166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
+Date: Sat, 24 Jan 2026 04:14:14 +0000
+Message-ID: <483252.rc2723584821@nixpkgs.nixlore.dev>
+In-Reply-To: <483252.rc2723551485@nixpkgs.nixlore.dev>
+References: <483252@nixpkgs.nixlore.dev> <483252.rc2723551485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483166#issuecomment-3793746079
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723584821
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/do/downkyicore/package.nix b/pkgs/by-name/do/downkyicore/package.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +  postInstall = ''
+> +    mkdir -p $out/lib/downkyicore/{aria2,ffmpeg}
+> +
+> +    ln -s ${aria2}/bin/aria2c $out/lib/downkyicore/aria2/aria2c
+> +    ln -s ${ffmpeg}/bin/ffmpeg $out/lib/downkyicore/ffmpeg/ffmpeg
+> +    ln -s ${ffmpeg}/bin/ffprobe $out/lib/downkyicore/ffmpeg/ffprobe
+> +
+> +    if [ -f ${aria2}/share/doc/aria2/COPYING ]; then
+
+`if` is not needed. removed
