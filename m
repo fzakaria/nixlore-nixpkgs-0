@@ -1,27 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: fix for structuredAttrs
-Date: Sat, 24 Jan 2026 10:24:59 +0000
-Message-ID: <473943.rc2724018060@nixpkgs.nixlore.dev>
-In-Reply-To: <473943.rc2662312675@nixpkgs.nixlore.dev>
-References: <473943@nixpkgs.nixlore.dev> <473943.rc2662312675@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_bpftune:_0-unstable-2025-03-20_=E2=86=92_0.4-2?=
+Date: Sat, 24 Jan 2026 13:11:02 +0000
+Message-ID: <473980.c3794605748@nixpkgs.nixlore.dev>
+In-Reply-To: <473980@nixpkgs.nixlore.dev>
+References: <473980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473943#discussion_r2724018060
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473980#issuecomment-3794605748
+X-GitHub-Login: name-tar-xz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-> @@ -44,9 +41,13 @@ let
-> [...]
-> -        substituteAll ${./wrapper.sh} $out/bin/bindgen
-> +        cincludes="$(< ${clang}/nix-support/cc-cflags) $(< ${clang}/nix-support/libc-cflags)"
-> +        cxxincludes="$(< ${clang}/nix-support/libcxx-cxxflags)"
-> +        substitute ${./wrapper.sh} $out/bin/bindgen \
-> +          --subst-var-by bash "${bash}" \
-> +          --subst-var-by cxxincludes "$cxxincludes" \
-> +          --subst-var-by cincludes "$cincludes" \
-> +          --subst-var-by unwrapped "${rust-bindgen-unwrapped}"
-
-Changed the substitution to use `--replace-fail` directly instead, and rebased to resolve merge conflicts.
+Since this PR has seen no activity I made one at #483359
