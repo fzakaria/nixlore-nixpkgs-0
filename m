@@ -1,48 +1,40 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgejo-runner: 12.6.0 -> 12.6.1
-Date: Sat, 24 Jan 2026 00:49:56 +0000
-Message-ID: <483230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo-runner: 12.6.0 -> 12.6.1
+Date: Sat, 24 Jan 2026 00:49:57 +0000
+Message-ID: <483230.patch.73d52928ef62@nixpkgs.nixlore.dev>
+In-Reply-To: <483230@nixpkgs.nixlore.dev>
+References: <483230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483230/commits/73d52928ef62640697a2a9436460348c98a855e4
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://code.forgejo.org/forgejo/runner/releases/tag/v12.6.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483230
-base-commit: e9d0a94a8123c0db3f119782120dfd44c06e4055
+ pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
+index 74678dc7894a..9d0cdb34865b 100644
+--- a/pkgs/by-name/fo/forgejo-runner/package.nix
++++ b/pkgs/by-name/fo/forgejo-runner/package.nix
+@@ -49,14 +49,14 @@ let
+ in
+ buildGoModule rec {
+   pname = "forgejo-runner";
+-  version = "12.6.0";
++  version = "12.6.1";
+ 
+   src = fetchFromGitea {
+     domain = "code.forgejo.org";
+     owner = "forgejo";
+     repo = "runner";
+     rev = "v${version}";
+-    hash = "sha256-Otvv8NSGfze/WKN78nipVWkycqHh94ReHkVjYR8L0/E=";
++    hash = "sha256-RMrFuxcPDJ3LJgsPzZhs/Zd2A9m3uqgUbHpwQ6+ojys=";
+   };
+ 
+   vendorHash = "sha256-fvSiEIE4XSJ8Ot4Tcmt8chD11fHVsECD2/8xrgIKhJs=";
