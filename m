@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel2200BGFirmware: split doc output
-Date: Sat, 24 Jan 2026 20:49:40 +0000
-Message-ID: <482655.c3795495502@nixpkgs.nixlore.dev>
-In-Reply-To: <482655@nixpkgs.nixlore.dev>
-References: <482655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcd_3_{5,6}: set pname instead of name
+Date: Sat, 24 Jan 2026 21:09:20 +0000
+Message-ID: <483015.r3702740963@nixpkgs.nixlore.dev>
+In-Reply-To: <483015@nixpkgs.nixlore.dev>
+References: <483015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482655#issuecomment-3795495502
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483015#pullrequestreview-3702740963
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose given this is firmware that is fair.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
