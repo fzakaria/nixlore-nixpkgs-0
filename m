@@ -1,15 +1,15 @@
-From: "kenshineto" <kenshineto@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Sat, 24 Jan 2026 14:21:29 +0000
-Message-ID: <480355.c3794739674@nixpkgs.nixlore.dev>
-In-Reply-To: <480355@nixpkgs.nixlore.dev>
-References: <480355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.7.2 -> 1.7.6, remove deprecated `daemonize` setting
+Date: Sat, 24 Jan 2026 14:27:03 +0000
+Message-ID: <480155.r3701746171@nixpkgs.nixlore.dev>
+In-Reply-To: <480155@nixpkgs.nixlore.dev>
+References: <480155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3794739674
-X-GitHub-Login: kenshineto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480155#pullrequestreview-3701746171
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj could you take a look at this. thanks!
+1.7.6 is out. Could you also please add `buildGoModule (finalAttrs: ...` instead of `rec`.
