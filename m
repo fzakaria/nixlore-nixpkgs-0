@@ -1,27 +1,15 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidraw: 1.4.5 -> 1.4.11
-Date: Sat, 24 Jan 2026 14:39:28 +0000
-Message-ID: <482780.c3794758210@nixpkgs.nixlore.dev>
-In-Reply-To: <482780@nixpkgs.nixlore.dev>
-References: <482780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: install only limited node dependencies
+Date: Sat, 24 Jan 2026 14:40:06 +0000
+Message-ID: <483037.c3794758894@nixpkgs.nixlore.dev>
+In-Reply-To: <483037@nixpkgs.nixlore.dev>
+References: <483037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482780#issuecomment-3794758210
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483037#issuecomment-3794758894
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482780`
-Commit: `c7de2cbf831cbb718ee6d507c2309ff08cf65a07`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- rapidraw
+Looks like we got a clean Hydra build 🎉
