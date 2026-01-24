@@ -1,61 +1,39 @@
-From: "medv" <mikhail@infused.io>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] phase-cli: 1.20.0 -> 1.21.2
-Date: Sat, 24 Jan 2026 03:50:04 +0000
-Message-ID: <483261.patch.baaddf2e7e87@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gdscript-formatter: fix hash, remove `.git` from `src`
+Date: Sat, 24 Jan 2026 03:50:05 +0000
+Message-ID: <483261.patch.61d37580b28a@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/baaddf2e7e8752e8374a8753b74259493574cdcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/61d37580b28a674d0be97bb8ddcea62608e0cf19
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix derivation, upstream runtime dependencies changed in https://github.com/phasehq/cli/releases/tag/v1.21.0.
-Add package maintainer.
----
- pkgs/by-name/ph/phase-cli/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Before this, rebuilding `src` multiple times sometimes resulted in
+different hashes due to differences in `.git`.
 
-diff --git a/pkgs/by-name/ph/phase-cli/package.nix b/pkgs/by-name/ph/phase-cli/package.nix
-index 2ee1db1e2a3b..e0e6f10a53f0 100644
---- a/pkgs/by-name/ph/phase-cli/package.nix
-+++ b/pkgs/by-name/ph/phase-cli/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "phase-cli";
--  version = "1.20.0";
-+  version = "1.21.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "phasehq";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-vhjDXQutRdkeeId2shPWFtoZGH6FXvQcWhH8MLe9JqI=";
-+    hash = "sha256-nj6vSq+2pquZ5A77EG9s2IXUsmAz41xD1OkaVHrKLIA=";
+Hydra: https://hydra.nixos.org/build/319210955
+---
+ pkgs/by-name/gd/gdscript-formatter/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gd/gdscript-formatter/package.nix b/pkgs/by-name/gd/gdscript-formatter/package.nix
+index 82aa6f6ae057..51ff27505dee 100644
+--- a/pkgs/by-name/gd/gdscript-formatter/package.nix
++++ b/pkgs/by-name/gd/gdscript-formatter/package.nix
+@@ -14,9 +14,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "GDQuest";
+     repo = "GDScript-formatter";
+     tag = finalAttrs.version;
+-    hash = "sha256-nnLVmd7wVHdDcAnyCHCVYckmbzMdSGIVL2iSgDC+9cs=";
++    hash = "sha256-V9zrL2Aku5e+9McXpXdXvsGJKjqVXIIaAsoAF2xHB4g=";
+     # Needed due to .gitattributes being used for the Godot addon and export-ignoring all files
+     deepClone = true;
++    # Avoid hash differences due to differences in .git
++    leaveDotGit = false;
    };
  
-   build-system = with python3Packages; [
-@@ -31,6 +31,7 @@ python3Packages.buildPythonApplication rec {
-     pyyaml
-     toml
-     python-hcl2
-+    botocore
-   ];
- 
-   nativeCheckInputs = [
-@@ -51,7 +52,10 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://github.com/phasehq/cli";
-     changelog = "https://github.com/phasehq/cli/releases/tag/${src.tag}";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ genga898 ];
-+    maintainers = with lib.maintainers; [
-+      genga898
-+      medv
-+    ];
-     mainProgram = "phase";
-   };
- }
+   cargoHash = "sha256-xqGmv/e1Ch/EqutIb2claiJ8fQGDDdOriOZdt8SR8mw=";
