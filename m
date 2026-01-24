@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix typos
-Date: Sat, 24 Jan 2026 21:45:25 +0000
-Message-ID: <479869.c3795591622@nixpkgs.nixlore.dev>
-In-Reply-To: <479869@nixpkgs.nixlore.dev>
-References: <479869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbo-unwrapped: 2.7.3 -> 2.7.6, adopt
+Date: Sat, 24 Jan 2026 22:38:26 +0000
+Message-ID: <480028.c3795657154@nixpkgs.nixlore.dev>
+In-Reply-To: <480028@nixpkgs.nixlore.dev>
+References: <480028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479869#issuecomment-3795591622
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480028#issuecomment-3795657154
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-479869-to-release-25.11 origin/release-25.11
-cd .worktree/backport-479869-to-release-25.11
-git switch --create backport-479869-to-release-25.11
-git cherry-pick -x c7e10647eadb53b7cf3552a53e8bb33c8248c8c3
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480028`
+Commit: `979ae0b9c2290d49790580b8fe20409293b07452`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- gitbutler
+- modrinth-app
+- modrinth-app-unwrapped
+- nixpkgs-manual
+- perses
+- perses.cue
+- turbo
+- turbo-unwrapped
