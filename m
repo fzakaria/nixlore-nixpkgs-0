@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.music-assistant-client: 1.3.2 -> 1.3.3
-Date: Sat, 24 Jan 2026 03:50:44 +0000
-Message-ID: <483261.patch.b7e6f5361efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.opower: 0.16.4 -> 0.16.5
+Date: Sat, 24 Jan 2026 03:50:45 +0000
+Message-ID: <483261.patch.611683f79f07@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/b7e6f5361efbc73f0b16b6fc3fd4f4a441528f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/611683f79f07be6251c164aa680d11b8fc53c943
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/client/releases/tag/1.3.3
+https://github.com/tronikos/opower/releases/tag/v0.16.5
 ---
- .../python-modules/music-assistant-client/default.nix         | 4 ++--
+ pkgs/development/python-modules/opower/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
-index 92189df1ff8d..9684ce32e156 100644
---- a/pkgs/development/python-modules/music-assistant-client/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-client/default.nix
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+index 117ac904cf18..e8f455f7650c 100644
+--- a/pkgs/development/python-modules/opower/default.nix
++++ b/pkgs/development/python-modules/opower/default.nix
 @@ -15,14 +15,14 @@
  
- buildPythonPackage rec {
-   pname = "music-assistant-client";
--  version = "1.3.2";
-+  version = "1.3.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "opower";
+-  version = "0.16.4";
++  version = "0.16.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "client";
-     tag = version;
--    hash = "sha256-7u7P3uYFxx1UFzPIOgo0fCEEJrEEdBbBE7INhinkgLQ=";
-+    hash = "sha256-f5+25MWuovG/g3PscWt0jls/5Y/Qdt2kq9Ai7/9P4aI=";
+     owner = "tronikos";
+     repo = "opower";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r1evfPKvuMXlOvpwqqOSyC80TpZWphYhDVQCi9IiI+8=";
++    hash = "sha256-MeHM6ro6SNz9w4PTCJhc3zZAIkXKujthEJaq9A5zbI8=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
