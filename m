@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-semver-checks: 0.45.0 -> 0.46.0
-Date: Sat, 24 Jan 2026 18:34:18 +0000
-Message-ID: <483421.patch.07e4c10b9f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <483421@nixpkgs.nixlore.dev>
-References: <483421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] brotab: 1.4.2 -> 1.5.0
+Date: Sat, 24 Jan 2026 18:35:32 +0000
+Message-ID: <483416.rc2724476920@nixpkgs.nixlore.dev>
+In-Reply-To: <483416.rc2724468416@nixpkgs.nixlore.dev>
+References: <483416@nixpkgs.nixlore.dev> <483416.rc2724468416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483421/commits/07e4c10b9f3cea00763e1f5df37a0c72ee82158a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483416#discussion_r2724476920
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-semver-checks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/br/brotab/package.nix b/pkgs/by-name/br/brotab/package.nix
+> @@ -34,14 +24,28 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +    "requests"
+> +    "werkzeug"
+> +    "setuptools"
+> +  ];
+> +
+> +  postInstall = ''
+> +    substituteInPlace $out/config/*json \
+> +      --replace-fail '$PWD/brotab_mediator.py' $out/bin/brotab
 
-diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-index 0dc65b843a93..945ba91c9cdf 100644
---- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
-+++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-semver-checks";
--  version = "0.45.0";
-+  version = "0.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "obi1kenobi";
-     repo = "cargo-semver-checks";
-     tag = "v${version}";
--    hash = "sha256-sDx449IXsFUeNL7rXbGC+HUshwqcbpjvGwl0WIJZmwo=";
-+    hash = "sha256-y2tkTPctit5rx6OyohPPVo117sGICg6UEDg7RWFmtMA=";
-   };
- 
--  cargoHash = "sha256-meF1qnISB60JXKZyYfnwE2LywGqKEVgZbwzZQEZ1Cmc=";
-+  cargoHash = "sha256-lP4yXCuJ89NqUBZR6zgGi5B570y+5IaabWyzd9qqa3o=";
- 
-   nativeBuildInputs = [
-     cmake
+Right, thanks!
