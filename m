@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "brett" <brett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] home-assistant-custom-components.mypyllant: 0.9.10 -> 0.9.11
-Date: Sat, 24 Jan 2026 03:51:25 +0000
-Message-ID: <483261.patch.4be14ba978d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nvidia_oc: 0.1.21 -> 0.1.24 (#483154)
+Date: Sat, 24 Jan 2026 03:51:26 +0000
+Message-ID: <483261.patch.3854d3188cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/4be14ba978d67625ea8773e51982c852048d7a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/3854d3188cbd13dd60c114b7d40ce5719edc00bc
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/signalkraft/mypyllant-component/compare/v0.9.10...v0.9.11
-
-Changelog: https://github.com/signalkraft/mypyllant-component/releases/tag/v0.9.11
----
- .../home-assistant/custom-components/mypyllant/package.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-index 58d1d6b962e9..2ba2941f7cc9 100644
---- a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
-@@ -19,13 +19,13 @@
- buildHomeAssistantComponent rec {
-   owner = "signalkraft";
-   domain = "mypyllant";
--  version = "0.9.10";
-+  version = "0.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "signalkraft";
-     repo = "mypyllant-component";
-     tag = "v${version}";
--    hash = "sha256-4IfLd+NEaWyxgdnAz7YGM/6i0usoqwgKlBJFzDOlJ4A=";
-+    hash = "sha256-wkUz5pPO50yfWbZBa+Z+9WKIZKCJhJVn8/HlzZwSZVY=";
-   };
- 
-   dependencies = [
+[nixlore: commit 3854d3188cbd13dd60c114b7d40ce5719edc00bc is a merge and has no patch of its own.]
