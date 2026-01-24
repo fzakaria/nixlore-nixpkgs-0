@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.posthog: 7.5.1 -> 7.6.0
-Date: Sat, 24 Jan 2026 03:51:21 +0000
-Message-ID: <483261.patch.eb69dd34443c@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.307 -> 0.13.308
+Date: Sat, 24 Jan 2026 03:51:22 +0000
+Message-ID: <483261.patch.312d00490911@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/eb69dd34443c6342ab5295e1041be59bd4cc377c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/312d004909111c838fccb2405eda14d20e832e92
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.307...0.13.308
+
+Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.308/CHANGELOG.md
 ---
- pkgs/development/python-modules/posthog/default.nix | 4 ++--
+ .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index a40b28b12341..8353d9eb076c 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index 226ab2f0217e..80f78b7ecdc6 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -18,7 +18,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "posthog";
--  version = "7.5.1";
-+  version = "7.6.0";
+ buildPythonPackage rec {
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.307";
++  version = "0.13.308";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "PostHog";
-     repo = "posthog-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bIWgVi3HVBgomrG7plbLhMEwF0LS/0hNSDDU8vJpWOg=";
-+    hash = "sha256-eMfFiNqILLom1Q4uCY76LOJijqnzD07KgD69GCxexGY=";
+   disabled = pythonOlder "3.13";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
+     tag = version;
+-    hash = "sha256-E3kZEwyEmUxeRzwXQgI769mikyL1FkazmZXQFaknvlA=";
++    hash = "sha256-ErRtbRwlke4UMJuXgfvEz6rM5VY583a7Jn+sU0nLnNo=";
    };
  
    build-system = [ setuptools ];
