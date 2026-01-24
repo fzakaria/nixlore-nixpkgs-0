@@ -1,32 +1,36 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
-Date: Sat, 24 Jan 2026 22:11:52 +0000
-Message-ID: <473267.rc2724656459@nixpkgs.nixlore.dev>
-In-Reply-To: <473267.rc2712574123@nixpkgs.nixlore.dev>
-References: <473267@nixpkgs.nixlore.dev> <473267.rc2712574123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-init: read required data from boot.json
+Date: Sat, 24 Jan 2026 22:39:31 +0000
+Message-ID: <473273.rc2724675766@nixpkgs.nixlore.dev>
+In-Reply-To: <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
+References: <473273@nixpkgs.nixlore.dev> <473273.patch.b5bb5d22da42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2724656459
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273#discussion_r2724675766
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-> @@ -139,17 +143,40 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ni/nixos-init/src/find_etc.rs b/pkgs/by-name/ni/nixos-init/src/find_etc.rs
+> @@ -12,20 +13,25 @@ use crate::{SYSROOT_PATH, canonicalize_in_chroot, find_toplevel_in_prefix};
 > [...]
->    setupHook = writeText "setup-hook" ''
->      export XDG_CONFIG_DIRS=@out@/etc/xdg''${XDG_CONFIG_DIRS:+:''${XDG_CONFIG_DIRS}}
->    '';
->  
-> +  # While it seems like you could use stdenv.hostPlatform.parsed.cpu.arch for the next variable, you can't, as this always sets the correct host CPU, even if you're using i686 packages on x86_64
-> +  # This may not be correct on every CPU architecture as per, https://registry.khronos.org/OpenXR/specs/1.1/loader.html#architecture-identifiers
-> +  postInstall = ''
-> +    cp "$out/share/openxr/1/openxr_monado.json" "$out/share/openxr/1/openxr_monado.${stdenv.hostPlatform.parsed.cpu.name}.json"
+>      let toplevel = find_toplevel_in_prefix(SYSROOT_PATH)?;
+> +    let config = Config::from_toplevel(&toplevel, SYSROOT_PATH)?;
+> 
+> -    let etc_metadata_image = Path::new(SYSROOT_PATH).join(
+> -        canonicalize_in_chroot(SYSROOT_PATH, &toplevel.join("etc-metadata-image"))?
+> -            .strip_prefix("/")?,
+> -    );
+> +    if let (Some(basedir), Some(metadata_image)) = (config.etc_basedir, config.etc_metadata_image) {
 
-Ah, no I see it now. At a glance I'd assumed it's the other way around. The cleaner way to do this would be to
+nit: I just realited this can be vastly simplified by unwrapping the values immediately via `.context()` and dropping the if clause entirely:
 
 ```suggestion
-    mv "$out/share/openxr/1/openxr_monado.json" "$out/share/openxr/1/openxr_monado.${stdenv.hostPlatform.parsed.cpu.name}.json"
-    ln -sfn "$out/share/openxr/1/openxr_monado.${stdenv.hostPlatform.parsed.cpu.name}.json" "$out/share/openxr/1/openxr_monado.json"
+    let basedir = config
+        .etc_basedir
+        .context("Failed to read etc_basedir from bootspec")?;
+    let metadata_image = config
+        .etc_metadata_image
+        .context("Failed to read etc_metadata_image from nixos bootspec")?;
 ```
