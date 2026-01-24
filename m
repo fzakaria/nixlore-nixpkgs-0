@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytdl-sub: 2026.01.16.post1 -> 2026.01.24.post1
-Date: Sat, 24 Jan 2026 14:50:20 +0000
-Message-ID: <483376.patch.045fbac8ee5d@nixpkgs.nixlore.dev>
-In-Reply-To: <483376@nixpkgs.nixlore.dev>
-References: <483376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.np2kai: 0-unstable-2024-11-03 -> 0-unstable-2026-01-19
+Date: Sat, 24 Jan 2026 14:51:09 +0000
+Message-ID: <483271.r3701791025@nixpkgs.nixlore.dev>
+In-Reply-To: <483271@nixpkgs.nixlore.dev>
+References: <483271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483376/commits/045fbac8ee5dd6d833ad5151a3d5c5ababd5cbda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483271#pullrequestreview-3701791025
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
-index dc33dd6669a9..bf3c3f60a7b1 100644
---- a/pkgs/by-name/yt/ytdl-sub/package.nix
-+++ b/pkgs/by-name/yt/ytdl-sub/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytdl-sub";
--  version = "2026.01.16.post1";
-+  version = "2026.01.24.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jmbannon";
-     repo = "ytdl-sub";
-     tag = version;
--    hash = "sha256-G48veVi4aeDngpJeYiY5ri0Vv/tg2GzVIzrtoqlGjwc=";
-+    hash = "sha256-MxnJVglteXALiEeNisZiK3pXoD/eyj1irenUKPywEnc=";
-   };
- 
-   postPatch = ''
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
