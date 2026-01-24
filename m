@@ -1,40 +1,46 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firewarden: init at 1.1.5
-Date: Sat, 24 Jan 2026 19:12:44 +0000
-Message-ID: <483386.rc2724510050@nixpkgs.nixlore.dev>
-In-Reply-To: <483386.patch.355a3580f7bd@nixpkgs.nixlore.dev>
-References: <483386@nixpkgs.nixlore.dev> <483386.patch.355a3580f7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] garage_1: 1.3.0 -> 1.3.1, garage_2: 2.1.0 -> 2.2.0
+Date: Sat, 24 Jan 2026 19:12:57 +0000
+Message-ID: <483438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483386#discussion_r2724510050
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483438
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firewarden/package.nix b/pkgs/by-name/fi/firewarden/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      sandboxing, creating isolated environments with temporary filesystems.
-> +      It is particularly useful for mitigating harm caused by opening potentially
-> +      malicious files, such as PDFs and images.
-> +    '';
-> +    homepage = "https://github.com/pigmonkey/firewarden";
-> +    license = licenses.unlicense;
-> +    maintainers = [ lib.maintainers.brett ];
-> +    platforms = platforms.linux;
+## Things done
 
-```suggestion
-  meta = {
-    description = "Open a program within a private Firejail sandbox";
-    longDescription = ''
-      Firewarden is a bash script that wraps application launches with Firejail
-      sandboxing, creating isolated environments with temporary filesystems.
-      It is particularly useful for mitigating harm caused by opening potentially
-      malicious files, such as PDFs and images.
-    '';
-    homepage = "https://github.com/pigmonkey/firewarden";
-    license = lib.licenses.unlicense;
-    maintainers = [ lib.maintainers.brett ];
-    platforms = lib.platforms.linux;
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483438
+base-commit: 5826413e75154d6dca0d76d8909ac08dce8023f3
