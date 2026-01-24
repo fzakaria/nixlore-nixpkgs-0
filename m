@@ -1,44 +1,52 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lix-diff: 1.1.1 -> 1.2.0
-Date: Sat, 24 Jan 2026 14:12:52 +0000
-Message-ID: <483370.patch.ead0643c412d@nixpkgs.nixlore.dev>
-In-Reply-To: <483370@nixpkgs.nixlore.dev>
-References: <483370@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_rootbar:_unstable-2020-11-13_=E2=86=92_unstable-202?= =?utf-8?q?4-08-07?=
+Date: Sat, 24 Jan 2026 14:13:05 +0000
+Message-ID: <483371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483370/commits/ead0643c412d9ee5f0082812c6016b0fd6f1de29
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483371
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tgirlcloud/lix-diff/compare/v1.1.1...v1.2.0
-(cherry picked from commit 8a6c3a34fcd8193c3c9aa36a0e1577e5540063c0)
----
- pkgs/by-name/li/lix-diff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixed English issues too.
 
-diff --git a/pkgs/by-name/li/lix-diff/package.nix b/pkgs/by-name/li/lix-diff/package.nix
-index 04cc71c5a9ce..8653b5ef8264 100644
---- a/pkgs/by-name/li/lix-diff/package.nix
-+++ b/pkgs/by-name/li/lix-diff/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lix-diff";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tgirlcloud";
-     repo = "lix-diff";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uZd8xoQWsvJCmHtxtKJzKtaupUdXMXKWqSjXnK/BZco=";
-+    hash = "sha256-ehASke8ZpvHkQI9bCV3/9i1QG67hjSIMoIMQDlbODxU=";
-   };
- 
--  cargoHash = "sha256-ydB65V879tW42FXSgdoUDeQbovsVf8qXku9uW4mqAfs=";
-+  cargoHash = "sha256-ghwCwIg0PDfUfiHnwiUy8kNjPEgVWk92zA5ZnlD8BO8=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483371
+base-commit: e6cfdbc80633509f97cb1ef34980939dfdec822f
