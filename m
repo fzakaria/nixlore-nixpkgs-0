@@ -1,53 +1,59 @@
 From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/redmine: add test for restarting the service
-Date: Sat, 24 Jan 2026 03:50:29 +0000
-Message-ID: <483261.patch.a4a9bc3cf1e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/redmine: symlink /run/redmine dirs in preStart
+Date: Sat, 24 Jan 2026 03:50:30 +0000
+Message-ID: <483261.patch.871f07ed704c@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/a4a9bc3cf1e20969254f2669fd5571b2442e5d36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/871f07ed704c66bae73194460369a9291a3a333f
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/redmine.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ nixos/modules/services/misc/redmine.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
-index dd1af128b386..1d87c18d8cb3 100644
---- a/nixos/tests/redmine.nix
-+++ b/nixos/tests/redmine.nix
-@@ -46,4 +46,30 @@ in
-     name = "pgsql";
-     type = "postgresql";
-   };
+diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+index e853d55840c5..c017dd333e1a 100644
+--- a/nixos/modules/services/misc/redmine.nix
++++ b/nixos/modules/services/misc/redmine.nix
+@@ -356,16 +356,6 @@ in
+       "d '${cfg.stateDir}/public/plugin_assets' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/themes' 0750 ${cfg.user} ${cfg.group} - -"
+       "d '${cfg.stateDir}/tmp' 0750 ${cfg.user} ${cfg.group} - -"
+-
+-      "d /run/redmine/public - - - - -"
+-      "L+ /run/redmine/config - - - - ${cfg.stateDir}/config"
+-      "L+ /run/redmine/files - - - - ${cfg.stateDir}/files"
+-      "L+ /run/redmine/log - - - - ${cfg.stateDir}/log"
+-      "L+ /run/redmine/plugins - - - - ${cfg.stateDir}/plugins"
+-      "L+ /run/redmine/public/assets - - - - ${cfg.stateDir}/public/assets"
+-      "L+ /run/redmine/public/plugin_assets - - - - ${cfg.stateDir}/public/plugin_assets"
+-      "L+ /run/redmine/themes - - - - ${cfg.stateDir}/themes"
+-      "L+ /run/redmine/tmp - - - - ${cfg.stateDir}/tmp"
+     ];
+ 
+     systemd.services.redmine = {
+@@ -392,6 +382,19 @@ in
+         ++ lib.optional cfg.components.ghostscript ghostscript;
+ 
+       preStart = ''
++        # Create symlinks for the basic directory layout the redmine package
++        # expects. This part must be done in preStart rather than tmpfiles,
++        # because /run/redmine is re-created when the service is restarted
++        mkdir /run/redmine/public
++        ln -s "${cfg.stateDir}/config" /run/redmine/config
++        ln -s "${cfg.stateDir}/files" /run/redmine/files
++        ln -s "${cfg.stateDir}/log" /run/redmine/log
++        ln -s "${cfg.stateDir}/plugins" /run/redmine/plugins
++        ln -s "${cfg.stateDir}/public/assets" /run/redmine/public/assets
++        ln -s "${cfg.stateDir}/public/plugin_assets" /run/redmine/public/plugin_assets
++        ln -s "${cfg.stateDir}/themes" /run/redmine/themes
++        ln -s "${cfg.stateDir}/tmp" /run/redmine/tmp
 +
-+  restart = makeTest {
-+    name = "redmine-restart";
-+    nodes.machine =
-+      { config, pkgs, ... }:
-+      {
-+        services.redmine = {
-+          enable = true;
-+          package = pkgs.redmine;
-+        };
-+      };
-+
-+    testScript = ''
-+      start_all()
-+      machine.wait_for_unit("redmine.service")
-+      machine.wait_for_open_port(3000)
-+      machine.succeed("curl --fail http://localhost:3000/")
-+
-+      machine.systemctl("stop redmine.service")
-+      machine.systemctl("start redmine.service")
-+
-+      machine.wait_for_unit("redmine.service")
-+      machine.wait_for_open_port(3000)
-+      machine.succeed("curl --fail http://localhost:3000/")
-+    '';
-+  };
- }
+         rm -rf "${cfg.stateDir}/plugins/"*
+         rm -rf "${cfg.stateDir}/themes/"*
+ 
