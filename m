@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsmonster: 1.1.0 -> 1.2.9
-Date: Sat, 24 Jan 2026 06:48:44 +0000
-Message-ID: <483280.patch.7b9325053617@nixpkgs.nixlore.dev>
-In-Reply-To: <483280@nixpkgs.nixlore.dev>
-References: <483280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turso-cli: 1.0.15 -> 1.0.16
+Date: Sat, 24 Jan 2026 06:56:07 +0000
+Message-ID: <483144.c3794005251@nixpkgs.nixlore.dev>
+In-Reply-To: <483144@nixpkgs.nixlore.dev>
+References: <483144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483280/commits/7b93250536176f01d8bf7dd92873072b2b5ec9d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483144#issuecomment-3794005251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnsmonster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/by-name/dn/dnsmonster/package.nix b/pkgs/by-name/dn/dnsmonster/package.nix
-index 64c59922f958..6589c7474daa 100644
---- a/pkgs/by-name/dn/dnsmonster/package.nix
-+++ b/pkgs/by-name/dn/dnsmonster/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnsmonster";
--  version = "1.1.0";
-+  version = "1.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "mosajjal";
-     repo = "dnsmonster";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+GFkGUR3XKDgrxVAZ3MuPxGyI0oGROdhHKMBwMSvoBI=";
-+    hash = "sha256-SDAD5OBactf0dynUmLgdrg+m0bZATh4wGW/NZ2gG+dI=";
-   };
- 
-   vendorHash = "sha256-7rIBbaYr1dgC0ArcuwZelHKG5TLIQDV9JSBoYOcz+C0=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
