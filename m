@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argononed: unstable-2022-03-25 -> 0.4.1-unstable-2025-12-26
-Date: Sat, 24 Jan 2026 20:07:42 +0000
-Message-ID: <481187.merged.1769285262@nixpkgs.nixlore.dev>
-In-Reply-To: <481187@nixpkgs.nixlore.dev>
-References: <481187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.google-api-python-client: 2.185 -> 2.188
+Date: Sat, 24 Jan 2026 20:12:35 +0000
+Message-ID: <481400.merged.1769285555@nixpkgs.nixlore.dev>
+In-Reply-To: <481400@nixpkgs.nixlore.dev>
+References: <481400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481187
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481400
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be2f4b751cb63bcdeeee89c374389dddb8dddbf0.
+Merged into master as 5ba75d34fc78a36905537a03677afad2d9cac005.
