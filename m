@@ -1,61 +1,78 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freeipmi: enable for darwin
-Date: Sat, 24 Jan 2026 02:03:22 +0000
-Message-ID: <483240.patch.a5f8e948b1d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nut: enable for darwin
+Date: Sat, 24 Jan 2026 02:03:23 +0000
+Message-ID: <483240.patch.e279d4affc67@nixpkgs.nixlore.dev>
 In-Reply-To: <483240@nixpkgs.nixlore.dev>
 References: <483240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483240/commits/a5f8e948b1d28dade979075398edd126c05e487f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483240/commits/e279d4affc67c2eeb7eb3036586a71ee042f4a84
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freeipmi/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/nu/nut/package.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index 122aa61f986c..817cd64e49d8 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -3,6 +3,7 @@
-   fetchurl,
-   lib,
-   stdenv,
-+  argp-standalone,
-   libgcrypt,
-   readline,
-   libgpg-error,
-@@ -17,12 +18,22 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-W872u562gOSbSjYjV5kwrOeJn1OSWyBF/p+RrWkEER0=";
-   };
- 
-+  postPatch = lib.optionalString stdenv.cc.isClang ''
-+    substituteInPlace man/Makefile.in \
-+      --replace-fail \
-+        '$(CPP_FOR_BUILD) -nostdinc -w -C -P -I. -I$(top_srcdir)/man $@.pre $@' \
-+        '$(CPP_FOR_BUILD) -nostdinc -w -C -P -I. -I$(top_srcdir)/man -o $@ $@.pre'
-+  '';
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   buildInputs = [
-     libgcrypt
-     readline
-     libgpg-error
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    argp-standalone
+diff --git a/pkgs/by-name/nu/nut/package.nix b/pkgs/by-name/nu/nut/package.nix
+index f9f7441c6331..471c1d3911d9 100644
+--- a/pkgs/by-name/nu/nut/package.nix
++++ b/pkgs/by-name/nu/nut/package.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+     (replaceVars ./hardcode-paths.patch {
+       avahi = "${avahi}/lib";
+       freeipmi = "${freeipmi}/lib";
+-      libgpiod = "${libgpiod_1}/lib";
++      libgpiod = if stdenv.hostPlatform.isLinux then "${libgpiod_1}/lib" else "/homeless-shelter";
+       libusb = "${libusb1}/lib";
+       neon = "${neon}/lib";
+       libmodbus = "${modbus}/lib";
+@@ -76,18 +76,20 @@ stdenv.mkDerivation rec {
    ];
  
-   configureFlags = [
-@@ -63,6 +74,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3Plus;
+   buildInputs = [
+-    neon
+-    libusb1
+-    openssl
+-    udev
+     avahi
+     freeipmi
+-    libgpiod_1
+-    libtool
+-    i2c-tools
+-    net-snmp
+     gd
++    libtool
++    libusb1
+     modbus
++    neon
++    net-snmp
++    openssl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    i2c-tools
++    libgpiod_1
++    udev
+   ];
  
-     maintainers = with lib.maintainers; [ raskin ];
--    platforms = lib.platforms.gnu ++ lib.platforms.linux; # arbitrary choice
-+    platforms = lib.platforms.gnu ++ lib.platforms.unix;
-   };
- }
+   nativeBuildInputs = [
+@@ -129,7 +131,7 @@ stdenv.mkDerivation rec {
+     "sbin"
+   ];
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace $out/lib/systemd/system-shutdown/nutshutdown \
+       --replace /bin/sed "${gnused}/bin/sed" \
+       --replace /bin/sleep "${coreutils}/bin/sleep" \
+@@ -155,7 +157,7 @@ stdenv.mkDerivation rec {
+       It uses a layered approach to connect all of the parts.
+     '';
+     homepage = "https://networkupstools.org/";
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.pierron ];
+     license = with lib.licenses; [
+       gpl1Plus
