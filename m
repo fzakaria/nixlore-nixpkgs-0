@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.50.0 -> 2.51.0
-Date: Sat, 24 Jan 2026 06:56:08 +0000
-Message-ID: <482676.c3794005315@nixpkgs.nixlore.dev>
-In-Reply-To: <482676@nixpkgs.nixlore.dev>
-References: <482676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.3.41 -> 2.4.21
+Date: Sat, 24 Jan 2026 06:57:19 +0000
+Message-ID: <482802.merged.1769237839@nixpkgs.nixlore.dev>
+In-Reply-To: <482802@nixpkgs.nixlore.dev>
+References: <482802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482676#issuecomment-3794005315
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482802
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 161f923603973314d454d0a5c68c40f1aaebc62d.
