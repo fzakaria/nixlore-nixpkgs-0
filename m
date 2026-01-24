@@ -1,29 +1,28 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whosthere: init at 0.2.1
-Date: Sat, 24 Jan 2026 11:23:53 +0000
-Message-ID: <483331.rc2724056642@nixpkgs.nixlore.dev>
-In-Reply-To: <483331.patch.1d22eb4b227c@nixpkgs.nixlore.dev>
-References: <483331@nixpkgs.nixlore.dev> <483331.patch.1d22eb4b227c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-01-17 -> 0-unstable-2026-01-24
+Date: Sat, 24 Jan 2026 11:25:37 +0000
+Message-ID: <483306.c3794497361@nixpkgs.nixlore.dev>
+In-Reply-To: <483306@nixpkgs.nixlore.dev>
+References: <483306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483331#discussion_r2724056642
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483306#issuecomment-3794497361
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "whosthere";
-> +  version = "0.2.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ramonvermeulen";
-> +    repo = "whosthere";
-> +    rev = "v${version}";
+@delafthi wants to merge this PR.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
