@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] python3Packages.pyasn1: 0.6.1 -> 0.6.2
-Date: Sat, 24 Jan 2026 08:43:10 +0000
-Message-ID: <482801.merged.1769244190@nixpkgs.nixlore.dev>
-In-Reply-To: <482801@nixpkgs.nixlore.dev>
-References: <482801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: re-export missing builtins in lib
+Date: Sat, 24 Jan 2026 08:45:34 +0000
+Message-ID: <482743.c3794242842@nixpkgs.nixlore.dev>
+In-Reply-To: <482743@nixpkgs.nixlore.dev>
+References: <482743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482801
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482743#issuecomment-3794242842
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 3b5f55c70e014ff0d0aa5aabe5a379aae6a0ed29.
+`builtins.hasFile` is not a thing it seems. Proposed a cleanup as:
+- https://github.com/NixOS/nixpkgs/pull/483299
