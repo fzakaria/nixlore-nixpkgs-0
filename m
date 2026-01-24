@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goda: 0.7.1 -> 0.8.1
-Date: Sat, 24 Jan 2026 16:32:25 +0000
-Message-ID: <483399.patch.33f082b3054e@nixpkgs.nixlore.dev>
-In-Reply-To: <483399@nixpkgs.nixlore.dev>
-References: <483399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libredirect: add more functions and fixes
+Date: Sat, 24 Jan 2026 16:36:27 +0000
+Message-ID: <483171.rc2724338951@nixpkgs.nixlore.dev>
+In-Reply-To: <483171.rc2724079612@nixpkgs.nixlore.dev>
+References: <483171@nixpkgs.nixlore.dev> <483171.rc2724079612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483399/commits/33f082b3054e841fae30beaed1162db254149b02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483171#discussion_r2724338951
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goda/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libredirect/libredirect.c b/pkgs/by-name/li/libredirect/libredirect.c
+> @@ -383,6 +383,26 @@ WRAPPER(DIR *, opendir)(const char * path)
+>  }
+>  WRAPPER_DEF(opendir)
+>  
+> +#if !defined(__APPLE__)
+> +WRAPPER(ssize_t, getxattr)(const char * path, const char * name, void * value, size_t size)
+> +{
+> +    int (*getxattr_real) (const char *, const char *, void *, size_t) = LOOKUP_REAL(getxattr);
 
-diff --git a/pkgs/by-name/go/goda/package.nix b/pkgs/by-name/go/goda/package.nix
-index 284d0238ba52..b230824caeab 100644
---- a/pkgs/by-name/go/goda/package.nix
-+++ b/pkgs/by-name/go/goda/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "goda";
--  version = "0.7.1";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "loov";
-     repo = "goda";
-     rev = "v${version}";
--    hash = "sha256-byRficALfYADK2lXskAvYeLxwrzOQXACTLlDRrMoHrw=";
-+    hash = "sha256-Cwt2tIP8S+76meuUT/GDUcMGKhJKBg3qGFwen2sEG8I=";
-   };
- 
--  vendorHash = "sha256-AkO3Ag2FiAC46ZXmG3mVhhWpcaw/Z3oik2cyGmoJFpc=";
-+  vendorHash = "sha256-ZDiDAabLUGa/NFs2EQpwWAd8ypxUZ32I8AOeYCm/ntA=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Oops, I didn't intend to do that! Fixed.
+
+> it doesn't look like you're the first to do it here
+
+Maybe you're seeing my similar mistake from the previous PR? I fixed that up here now, in the (new) first commit.
