@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
-Date: Sat, 24 Jan 2026 06:09:28 +0000
-Message-ID: <483252.rc2723748713@nixpkgs.nixlore.dev>
-In-Reply-To: <483252.rc2723632758@nixpkgs.nixlore.dev>
-References: <483252@nixpkgs.nixlore.dev> <483252.rc2723632758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2025.11.1 -> 2026.1.1
+Date: Sat, 24 Jan 2026 06:09:39 +0000
+Message-ID: <483065.merged.1769234979@nixpkgs.nixlore.dev>
+In-Reply-To: <483065@nixpkgs.nixlore.dev>
+References: <483065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723748713
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483065
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/downkyicore/package.nix b/pkgs/by-name/do/downkyicore/package.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +    ''} "$app/Contents/Info.plist"
-> +
-> +    install -Dm755 ${builtins.toFile "DownKyi" ''
-> +      #!/bin/sh
-> +      exec "$out/bin/DownKyi" "$@"
-> +    ''} "$app/Contents/MacOS/DownKyi"
-> +
-> +    cp DownKyi/Resources/favicon.ico "$app/Contents/Resources/downkyicore.ico"
-
-ok
+Merged into master as a0f0747b1b04f477856f97e2f1e21878f14405f0.
