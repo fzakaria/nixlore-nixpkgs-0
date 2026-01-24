@@ -1,17 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] btdu: 0.6.0 -> 0.7.2
-Date: Sat, 24 Jan 2026 18:43:29 +0000
-Message-ID: <457875.c3795331681@nixpkgs.nixlore.dev>
-In-Reply-To: <457875@nixpkgs.nixlore.dev>
-References: <457875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfv: 3.1.0 -> 3.2.0
+Date: Sat, 24 Jan 2026 19:11:59 +0000
+Message-ID: <457889.merged.1769281919@nixpkgs.nixlore.dev>
+In-Reply-To: <457889@nixpkgs.nixlore.dev>
+References: <457889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457875#issuecomment-3795331681
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457889
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the (other) maintainer is unresponsive. I have also tried reaching out by email, with no response.
-
-@AleXoundOS Would you be interested in co-maintaining btdu in nixpkgs?
+Merged into master as c76e47bf339306b53101fb497969d6eb9fb3403c.
