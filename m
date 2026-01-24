@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "alex-nt" <alex-nt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redmine: symlink /run/redmine dirs in preStart
-Date: Sat, 24 Jan 2026 14:36:49 +0000
-Message-ID: <483102.merged.1769265409@nixpkgs.nixlore.dev>
-In-Reply-To: <483102@nixpkgs.nixlore.dev>
-References: <483102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.libusb-package: add platform darwin
+Date: Sat, 24 Jan 2026 14:37:24 +0000
+Message-ID: <483361.c3794756027@nixpkgs.nixlore.dev>
+In-Reply-To: <483361@nixpkgs.nixlore.dev>
+References: <483361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483102
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483361#issuecomment-3794756027
+X-GitHub-Login: alex-nt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794c5b62600f3cb6d84d020a3dc2fb979ba9c8d1.
+@gaelj weird that `esphome` didn't build, that's exactly why I made this change and locally it worked (I was able to build and use it to deploy the latest version of my config). Is there anything else that I should change?
