@@ -1,54 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] home-assistant-custom-components.fellow: 0-unstable-2026-01-11 -> 1.2.1
-Date: Sat, 24 Jan 2026 03:51:24 +0000
-Message-ID: <483261.patch.dce820c5c01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] home-assistant-custom-components.mypyllant: 0.9.10 -> 0.9.11
+Date: Sat, 24 Jan 2026 03:51:25 +0000
+Message-ID: <483261.patch.4be14ba978d6@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/dce820c5c01efe83b36ffd890bb1e3a806145364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/4be14ba978d67625ea8773e51982c852048d7a8b
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NewsGuyTor/FellowAiden-HomeAssistant/compare/3a999d0e761fa1e791339753d3ccc9938adf27f6...v1.2.1
+Diff: https://github.com/signalkraft/mypyllant-component/compare/v0.9.10...v0.9.11
 
-Changelog: https://github.com/NewsGuyTor/FellowAiden-HomeAssistant/releases/tag/v1.2.1
+Changelog: https://github.com/signalkraft/mypyllant-component/releases/tag/v0.9.11
 ---
- .../home-assistant/custom-components/fellow/package.nix  | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../home-assistant/custom-components/mypyllant/package.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/fellow/package.nix b/pkgs/servers/home-assistant/custom-components/fellow/package.nix
-index 31ff24b090f3..416bea768d9f 100644
---- a/pkgs/servers/home-assistant/custom-components/fellow/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/fellow/package.nix
-@@ -7,16 +7,16 @@
-   pydantic,
- }:
- 
--buildHomeAssistantComponent {
-+buildHomeAssistantComponent rec {
-   owner = "NewsGuyTor";
-   domain = "fellow";
--  version = "0-unstable-2026-01-11";
-+  version = "1.2.1";
+diff --git a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
+index 58d1d6b962e9..2ba2941f7cc9 100644
+--- a/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/mypyllant/package.nix
+@@ -19,13 +19,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "signalkraft";
+   domain = "mypyllant";
+-  version = "0.9.10";
++  version = "0.9.11";
  
    src = fetchFromGitHub {
-     owner = "NewsGuyTor";
-     repo = "FellowAiden-HomeAssistant";
--    rev = "3a999d0e761fa1e791339753d3ccc9938adf27f6";
--    hash = "sha256-2sR8LQsV+qXrmuhr2uKuzBhM6G9IySJVA/UjRr4crDQ=";
-+    tag = "v${version}";
-+    hash = "sha256-cGyGobR0lMNReWCxK7RzeqsnYJZQNRPjYqirLHjeCFI=";
+     owner = "signalkraft";
+     repo = "mypyllant-component";
+     tag = "v${version}";
+-    hash = "sha256-4IfLd+NEaWyxgdnAz7YGM/6i0usoqwgKlBJFzDOlJ4A=";
++    hash = "sha256-wkUz5pPO50yfWbZBa+Z+9WKIZKCJhJVn8/HlzZwSZVY=";
    };
  
-   passthru.updateScript = unstableGitUpdater { };
-@@ -27,6 +27,7 @@ buildHomeAssistantComponent {
-   ];
- 
-   meta = {
-+    changelog = "https://github.com/NewsGuyTor/FellowAiden-HomeAssistant/releases/tag/${src.tag}";
-     description = "Home Assistant integration for Fellow Aiden coffee brewer";
-     homepage = "https://github.com/NewsGuyTor/FellowAiden-HomeAssistant";
-     license = lib.licenses.gpl3Only;
+   dependencies = [
