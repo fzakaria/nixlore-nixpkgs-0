@@ -1,62 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] home-assistant: 2026.1.2 -> 2026.1.3
-Date: Sat, 24 Jan 2026 03:50:46 +0000
-Message-ID: <483261.patch.26820a118679@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] cargo-flamegraph: 0.6.10 -> 0.6.11
+Date: Sat, 24 Jan 2026 03:50:47 +0000
+Message-ID: <483261.patch.28a5faf30746@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/26820a1186799b92f9b846d45f2c6eb3ed3d82c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/28a5faf3074658672dd8388d63f85de4a69a06e7
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.1.3
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ca/cargo-flamegraph/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index b35dccf0ef82..dfa6dd19b2d0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/by-name/ca/cargo-flamegraph/package.nix b/pkgs/by-name/ca/cargo-flamegraph/package.nix
+index 19cf8c44c129..f87066b1cab9 100644
+--- a/pkgs/by-name/ca/cargo-flamegraph/package.nix
++++ b/pkgs/by-name/ca/cargo-flamegraph/package.nix
+@@ -10,16 +10,16 @@
  
- {
--  version = "2026.1.2";
-+  version = "2026.1.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index c41d1d010d3b..5b99da4241ab 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -293,7 +293,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-flamegraph";
+-  version = "0.6.10";
++  version = "0.6.11";
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.1.2";
-+  hassVersion = "2026.1.3";
- 
- in
- python.pkgs.buildPythonApplication rec {
-@@ -314,13 +314,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-+H+ujcJ7uYLNFfm05V7FBdogGGUSkC1b6PaWJ5Zu24k=";
-+    hash = "sha256-zmS5OZaUFe45rbCil7sbVlhy0wwA+F9tBO10KvBM2PY=";
+   src = fetchFromGitHub {
+     owner = "flamegraph-rs";
+     repo = "flamegraph";
+     rev = "v${version}";
+-    sha256 = "sha256-WBJS+0RzFg8dgmxYuHOguJROPONdlkIfllpeCKxaSHY=";
++    sha256 = "sha256-WPWS3NX6t8RNNALqYF2JMLI5HWVhsVmhg9ULZKt972I=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-uWcSCmarOtfYIVYPz8wAgO8tx15MJcEP1Wv3h8YT0xI=";
-+    hash = "sha256-gs5YyR1MofSMV8TDeBGp9keIREcszZGcLvtnHOYR7uc=";
-   };
+-  cargoHash = "sha256-nDZHkF3RvKdrXhfD0NGRL/xjCxIP2zRe4w1LVxHkdi8=";
++  cargoHash = "sha256-U/Cs4HRNuxq7RaWHmmLoWbiZgqumSRFRLpe1N/63q+E=";
  
-   build-system = with python.pkgs; [
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ];
+ 
