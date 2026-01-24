@@ -1,34 +1,52 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-desktop: refactor
-Date: Sat, 24 Jan 2026 21:12:10 +0000
-Message-ID: <483392.c3795517761@nixpkgs.nixlore.dev>
-In-Reply-To: <483392@nixpkgs.nixlore.dev>
-References: <483392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lavalink: refactor
+Date: Sat, 24 Jan 2026 21:13:03 +0000
+Message-ID: <483466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483392#issuecomment-3795517761
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483466
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Improved settings and plugins to be more nix idiomatic
+- Removed 'password' in favor of 'passwordFile'
+- Update associated tests to match the module update
+- Hardened the lavalink service
+- Added a release note describing the changes
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 483392`
-Commit: `00d18043399d39354e1186f69c58a03825b91154`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- filen-desktop
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- filen-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/483466
+base-commit: b3989950a0a0cd14d264d1a70642b00b024b0749
