@@ -1,52 +1,47 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "gigamonster256" <gigamonster256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mago: 1.0.3 -> 1.1.0, adopt
-Date: Sat, 24 Jan 2026 20:44:38 +0000
-Message-ID: <483447.c3795489845@nixpkgs.nixlore.dev>
-In-Reply-To: <483447@nixpkgs.nixlore.dev>
-References: <483447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.11 -> 0.0.12
+Date: Sat, 24 Jan 2026 20:44:42 +0000
+Message-ID: <483459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483447#issuecomment-3795489845
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483459
+X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## `nixpkgs-review` result
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Command: `nixpkgs-review pr 483447`
-Commit: [`e0915828ad6993823afbd1a453e447a23601a5fb`](https://github.com/NixOS/nixpkgs/commit/e0915828ad6993823afbd1a453e447a23601a5fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0915828ad6993823afbd1a453e447a23601a5fb..pull/483447/head))
-Merge: [`eb7bea8cde890425c54b955b4fd5d0c4805be6e5`](https://github.com/NixOS/nixpkgs/commit/eb7bea8cde890425c54b955b4fd5d0c4805be6e5)
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21320611940
+fixes typo and license
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mago
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mago
+GitHub: https://github.com/NixOS/nixpkgs/pull/483459
+base-commit: bf0b53b4c59408fe072a8a5ef0cbf379483a2cef
