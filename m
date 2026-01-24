@@ -1,27 +1,63 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
-Date: Sat, 24 Jan 2026 04:14:14 +0000
-Message-ID: <483252.rc2723584821@nixpkgs.nixlore.dev>
-In-Reply-To: <483252.rc2723551485@nixpkgs.nixlore.dev>
-References: <483252@nixpkgs.nixlore.dev> <483252.rc2723551485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] languagetool: use minimal jre
+Date: Sat, 24 Jan 2026 04:14:53 +0000
+Message-ID: <483238.c3793747352@nixpkgs.nixlore.dev>
+In-Reply-To: <483238@nixpkgs.nixlore.dev>
+References: <483238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723584821
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#issuecomment-3793747352
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/downkyicore/package.nix b/pkgs/by-name/do/downkyicore/package.nix
-> @@ -0,0 +1,172 @@
-> [...]
-> +  postInstall = ''
-> +    mkdir -p $out/lib/downkyicore/{aria2,ffmpeg}
-> +
-> +    ln -s ${aria2}/bin/aria2c $out/lib/downkyicore/aria2/aria2c
-> +    ln -s ${ffmpeg}/bin/ffmpeg $out/lib/downkyicore/ffmpeg/ffmpeg
-> +    ln -s ${ffmpeg}/bin/ffprobe $out/lib/downkyicore/ffmpeg/ffprobe
-> +
-> +    if [ -f ${aria2}/share/doc/aria2/COPYING ]; then
+## `nixpkgs-review` result
 
-`if` is not needed. removed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483238`
+Commit: [`069ad2bab51db3a364ee65bf74538e84e2e23523`](https://github.com/NixOS/nixpkgs/commit/069ad2bab51db3a364ee65bf74538e84e2e23523) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/069ad2bab51db3a364ee65bf74538e84e2e23523..pull/483238/head))
+Merge: [`5fd9210afea9365618c61369911383a76f8939d0`](https://github.com/NixOS/nixpkgs/commit/5fd9210afea9365618c61369911383a76f8939d0)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21308887722
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- eloquent
+- languagetool
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- eloquent
+- languagetool
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- languagetool
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- languagetool
