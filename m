@@ -1,15 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/nextcloud: Use certificates bundle from path
-Date: Sat, 24 Jan 2026 10:03:16 +0000
-Message-ID: <482996.merged.1769248996@nixpkgs.nixlore.dev>
-In-Reply-To: <482996@nixpkgs.nixlore.dev>
-References: <482996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal2nix: add pname and version, also move to by-name
+Date: Sat, 24 Jan 2026 10:14:48 +0000
+Message-ID: <482978.rc2724009983@nixpkgs.nixlore.dev>
+In-Reply-To: <482978.patch.f9369208ac89@nixpkgs.nixlore.dev>
+References: <482978@nixpkgs.nixlore.dev> <482978.patch.f9369208ac89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482996
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482978#discussion_r2724009983
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c0301d62ba146fee37e79fbc4b6323af52a2834e.
+> diff --git a/pkgs/by-name/ca/cabal2nix/package.nix b/pkgs/by-name/ca/cabal2nix/package.nix
+> @@ -0,0 +1,23 @@
+> +{
+> +  lib,
+> +  symlinkJoin,
+> +  cabal2nix-unwrapped,
+> +  buildPackages,
+
+```suggestion
+  makeWrapper,
+```
