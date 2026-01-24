@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] shaarli: 0.15.0 -> 0.16.0
-Date: Sat, 24 Jan 2026 03:50:59 +0000
-Message-ID: <483261.patch.45005d2e8a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] serie: 0.5.7 -> 0.6.0
+Date: Sat, 24 Jan 2026 03:51:00 +0000
+Message-ID: <483261.patch.e855657fc9f0@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/45005d2e8a3642a21533eba53e83c817a97c22a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/e855657fc9f02a952610e4ed98dc0ac951ca1012
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shaarli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/serie/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
-index 33a73693af60..44a7c63d0983 100644
---- a/pkgs/by-name/sh/shaarli/package.nix
-+++ b/pkgs/by-name/sh/shaarli/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/se/serie/package.nix b/pkgs/by-name/se/serie/package.nix
+index a46da3cc41e7..71e50906cad3 100644
+--- a/pkgs/by-name/se/serie/package.nix
++++ b/pkgs/by-name/se/serie/package.nix
+@@ -9,16 +9,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "shaarli";
--  version = "0.15.0";
-+  version = "0.16.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "serie";
+-  version = "0.5.7";
++  version = "0.6.0";
  
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "sha256-+UEtbEYHQrLtClk6VemMhSNx0OPh/JDVlDIfeIzdmRI=";
-+    sha256 = "sha256-e/iZ+SPMt6HphEbLY2hM7pnvXHxsCOYZoXyGpA5FMtg=";
+   src = fetchFromGitHub {
+     owner = "lusingander";
+     repo = "serie";
+     rev = "v${version}";
+-    hash = "sha256-JWpqF19rZIw4GyKAzoGYsuCEDJOLDRiHRFJBsguISZ0=";
++    hash = "sha256-iHhm71z1DH2oDcgl5bwFVO0U5ks0LmoqMrlUZfIQkf4=";
    };
  
-   outputs = [
+-  cargoHash = "sha256-0pJDz6R/3EJl7K+cuy9ftngvOig/DO52cyUgkdnWa10=";
++  cargoHash = "sha256-9jWXr/43zPe+7VpbRHj5k8eptXnhMKU073KAKJtG5+E=";
+ 
+   nativeCheckInputs = [ gitMinimal ];
+ 
