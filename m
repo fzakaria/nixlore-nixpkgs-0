@@ -1,48 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval/compare: don't try to get the attr of pkgs/by-name/README.md
-Date: Sat, 24 Jan 2026 20:24:10 +0000
-Message-ID: <483455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval/compare: don't try to get the attr of pkgs/by-name/README.md
+Date: Sat, 24 Jan 2026 20:24:11 +0000
+Message-ID: <483455.patch.3711d8fc80e5@nixpkgs.nixlore.dev>
+In-Reply-To: <483455@nixpkgs.nixlore.dev>
+References: <483455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483455/commits/3711d8fc80e5a4aae9b347770278db9d32970e1e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should address https://github.com/NixOS/nixpkgs/pull/479869#issuecomment-3747398659.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483455
-base-commit: be2eb5aaf9443bd243c5acdd9662b1fba825f8ac
+ ci/eval/compare/maintainers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index 7f945f2c387f..6eb983c9c5f6 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -20,7 +20,7 @@ let
+   # Extract attributes that changed from by-name paths.
+   # This allows pinging reviewers for pure refactors.
+   touchedattrs = lib.pipe changedpaths [
+-    (lib.filter (changed: lib.hasPrefix "pkgs/by-name/" changed))
++    (lib.filter (changed: lib.hasPrefix "pkgs/by-name/" changed && changed != "pkgs/by-name/README.md"))
+     (map (lib.splitString "/"))
+     (map (path: lib.elemAt path 3))
+     lib.unique
