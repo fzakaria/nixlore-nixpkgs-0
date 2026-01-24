@@ -1,48 +1,34 @@
-From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
+From: "tarzst" <git.3myp3@slmail.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
-Date: Sat, 24 Jan 2026 13:17:56 +0000
-Message-ID: <483360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add name-tar-xz
+Date: Sat, 24 Jan 2026 13:17:57 +0000
+Message-ID: <483360.patch.1bb78ff11774@nixpkgs.nixlore.dev>
+In-Reply-To: <483360@nixpkgs.nixlore.dev>
+References: <483360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360/commits/1bb78ff11774715ed36ee3e83464d42331fad2f9
 X-GitHub-Login: name-tar-xz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package scx_loader as `pkgs.scx.loader`
-Added module `services.scx-loader`
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483360
-base-commit: 0e2000d4dee4e97ab84d124b2361ec5a73bbf080
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba6d2b7ed416..bfc27e98e0f2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19125,6 +19125,11 @@
+     githubId = 72071763;
+     name = "Yusup Urazaev";
+   };
++  name-tar-xz = {
++    github = "name-tar-xz";
++    githubId = 54463026;
++    name = "name-tar-xz";
++  };
+   namore = {
+     email = "namor@hemio.de";
+     github = "namore";
