@@ -1,64 +1,50 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] barlow: use mkFont
-Date: Sat, 24 Jan 2026 23:09:27 +0000
-Message-ID: <483493.patch.d263ce5aad93@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] newcomputermodern: use mkFont
+Date: Sat, 24 Jan 2026 23:09:28 +0000
+Message-ID: <483493.patch.e2328cbe2450@nixpkgs.nixlore.dev>
 In-Reply-To: <483493@nixpkgs.nixlore.dev>
 References: <483493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493/commits/d263ce5aad9362cbe5b180dd2b00dab8012ac88a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493/commits/e2328cbe24508cd00addee9095d0a887b7114b59
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/barlow/package.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/by-name/ne/newcomputermodern/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ba/barlow/package.nix b/pkgs/by-name/ba/barlow/package.nix
-index dc0b0439c40f..b342600a9424 100644
---- a/pkgs/by-name/ba/barlow/package.nix
-+++ b/pkgs/by-name/ba/barlow/package.nix
-@@ -1,31 +1,21 @@
+diff --git a/pkgs/by-name/ne/newcomputermodern/package.nix b/pkgs/by-name/ne/newcomputermodern/package.nix
+index b7aaa298159e..d334ec9ff0db 100644
+--- a/pkgs/by-name/ne/newcomputermodern/package.nix
++++ b/pkgs/by-name/ne/newcomputermodern/package.nix
+@@ -1,12 +1,12 @@
  {
    lib,
 -  stdenvNoCC,
 +  mkFont,
-   fetchFromGitHub,
+   fetchgit,
+   fontforge,
+   gitUpdater,
  }:
  
--stdenvNoCC.mkDerivation rec {
+-stdenvNoCC.mkDerivation (finalAttrs: {
 +mkFont (finalAttrs: {
-   pname = "barlow";
-   version = "1.422";
+   pname = "newcomputermodern";
+   version = "7.1.1";
  
-   src = fetchFromGitHub {
-     owner = "jpt";
-     repo = "barlow";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-FG68o6qN/296RhSNDHFXYXbkhlXSZJgGhVjzlJqsksY=";
-   };
+@@ -31,12 +31,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
  
 -  installPhase = ''
 -    runHook preInstall
--
--    install -Dm644 fonts/otf/*.otf -t $out/share/fonts/opentype
--    install -Dm644 fonts/ttf/*.ttf fonts/gx/*.ttf -t $out/share/fonts/truetype
--    install -Dm644 fonts/eot/*.eot -t $out/share/fonts/eot
--    install -Dm644 fonts/woff/*.woff -t $out/share/fonts/woff
--    install -Dm644 fonts/woff2/*.woff2 -t $out/share/fonts/woff2
--
+-    install -m444 -Dt $out/share/fonts/opentype/public sfd/*.otf
 -    runHook postInstall
 -  '';
-+  installWebfonts = true;
+-
+   passthru.updateScript = gitUpdater { };
  
    meta = {
-     description = "Grotesk variable font superfamily";
-@@ -34,4 +24,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
