@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
-Date: Sat, 24 Jan 2026 19:28:29 +0000
-Message-ID: <483071.merged.1769282909@nixpkgs.nixlore.dev>
-In-Reply-To: <483071@nixpkgs.nixlore.dev>
-References: <483071@nixpkgs.nixlore.dev>
+Subject: Request: update ryantm so it also periodically updates gnomeExtensions.
+Date: Sat, 24 Jan 2026 19:28:54 +0000
+Message-ID: <483443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483443
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3dba92c0353fda3d247937e9f2b10aa8c6b8eb4.
+Hello. It seems like we still update gnome extensions by manually running the update script.
+
+It takes an hour of so for it to complete, since it has to scrape.
+
+Why can't we have the bot do it periodically once a week? So many extensions are not updated and require the user to run the script then patch nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483443
