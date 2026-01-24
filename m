@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] async-profiler: 4.2.1 -> 4.3
-Date: Sat, 24 Jan 2026 20:05:37 +0000
-Message-ID: <483451.patch.d1bf5a68f49c@nixpkgs.nixlore.dev>
-In-Reply-To: <483451@nixpkgs.nixlore.dev>
-References: <483451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] shorewall: 5.2.3.3 -> 5.2.8
+Date: Sat, 24 Jan 2026 20:06:01 +0000
+Message-ID: <483452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483451/commits/d1bf5a68f49c216c3c14038a4923d2ea72f9bb82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/async-profiler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #477439.
 
-diff --git a/pkgs/by-name/as/async-profiler/package.nix b/pkgs/by-name/as/async-profiler/package.nix
-index c7e916bf6466..dbe0d483fa63 100644
---- a/pkgs/by-name/as/async-profiler/package.nix
-+++ b/pkgs/by-name/as/async-profiler/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "async-profiler";
--  version = "4.2.1";
-+  version = "4.3";
- 
-   src = fetchFromGitHub {
-     owner = "jvm-profiling-tools";
-     repo = "async-profiler";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-ggqfBndcwHUerWjsvDqmRQ5uEyL6zhNgwVl18R18k0Q=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wysOjirCfxm0SmwDW7GS+S73lAT8/0g4avu7T5+qy2Q=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483452
+base-commit: 49bf620b6437a35808c16b294eb371b59c12fda0
