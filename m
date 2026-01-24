@@ -1,48 +1,36 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustical: remove postPatch phase
-Date: Sat, 24 Jan 2026 08:16:53 +0000
-Message-ID: <483290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustical: remove postPatch phase
+Date: Sat, 24 Jan 2026 08:16:54 +0000
+Message-ID: <483290.patch.521f58fba253@nixpkgs.nixlore.dev>
+In-Reply-To: <483290@nixpkgs.nixlore.dev>
+References: <483290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483290/commits/521f58fba253cfcfd40119f5bd3acbccd970d8eb
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustc in nixpkgs has been updated to 1.92.0, which satisfies the minimum required version for rustical. So the postPatch is no longer necessary.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+rustc in nixpkgs has been updated to 1.92.0, which satisfies the minimum
+required version for rustical. So the postPatch is no longer necessary.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483290
-base-commit: 659742fdf80f1b5dc3d3ba296913d04c48852849
+ pkgs/by-name/ru/rustical/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
+index a5345b62acc9..13c962e0d9a2 100644
+--- a/pkgs/by-name/ru/rustical/package.nix
++++ b/pkgs/by-name/ru/rustical/package.nix
+@@ -19,11 +19,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-TNIAdxOmAgZOGe3aBcKmeEzuGP8LuhGNDMNY/MUwiTw=";
+ 
+-  postPatch = ''
+-    substituteInPlace Cargo.toml \
+-      --replace-fail 'rust-version = "1.92"' 'rust-version = "1.91"'
+-  '';
+-
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
+ 
