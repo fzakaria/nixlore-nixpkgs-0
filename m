@@ -1,30 +1,34 @@
-From: "encode42" <me@encode42.dev>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modrinth-app,modrinth-app-unwrapped: add encode42 as maintainer
-Date: Sat, 24 Jan 2026 03:01:46 +0000
-Message-ID: <483254.patch.ed827a0d5b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <483254@nixpkgs.nixlore.dev>
-References: <483254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] incus: 6.20.0 -> 6.21.0, incus-lts: 6.0.5 -> 6.0.5-unstable-2026-01-23
+Date: Sat, 24 Jan 2026 03:06:38 +0000
+Message-ID: <483243.c3793623715@nixpkgs.nixlore.dev>
+In-Reply-To: <483243@nixpkgs.nixlore.dev>
+References: <483243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483254/commits/ed827a0d5b0a1f0461eefe3cdbc5ce994b6e0e7e
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483243#issuecomment-3793623715
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index e0ec4649c622..a0ccf8aff638 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -163,6 +163,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       getchoo
-       hythera
-+      encode42
-     ];
-     mainProgram = "ModrinthApp";
-     platforms = with lib.platforms; linux ++ darwin;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483243 --additional-package incus.tests --additional-package incus-lts.tests`
+Commit: `bfd9dd8b5243cf98fd3372bb3b93623cfeafbcad`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- incus
+- incus-lts
+- incus-lts.agent_loader
+- incus-lts.doc
+- incus-lts.tests
+- incus.agent_loader
+- incus.doc
+- incus.tests
