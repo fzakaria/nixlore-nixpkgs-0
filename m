@@ -1,30 +1,15 @@
-From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.async-prompt: add samasaur as maintainer
-Date: Sat, 24 Jan 2026 21:09:21 +0000
-Message-ID: <483464.patch.0709963310ce@nixpkgs.nixlore.dev>
-In-Reply-To: <483464@nixpkgs.nixlore.dev>
-References: <483464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empire-compiler: 0.4.2 -> 0.4.3
+Date: Sat, 24 Jan 2026 21:09:47 +0000
+Message-ID: <483282.c3795515621@nixpkgs.nixlore.dev>
+In-Reply-To: <483282@nixpkgs.nixlore.dev>
+References: <483282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483464/commits/0709963310ce2ce9414c0b7eeb8c9e255c8a3572
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483282#issuecomment-3795515621
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/async-prompt.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/shells/fish/plugins/async-prompt.nix b/pkgs/shells/fish/plugins/async-prompt.nix
-index 61285a90c84c..a548550ee6d0 100644
---- a/pkgs/shells/fish/plugins/async-prompt.nix
-+++ b/pkgs/shells/fish/plugins/async-prompt.nix
-@@ -19,6 +19,6 @@ buildFishPlugin rec {
-     description = "Make your prompt asynchronous to improve the reactivity";
-     homepage = "https://github.com/acomagu/fish-async-prompt";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.samasaur ];
-   };
- }
+@NixOS/nixpkgs-merge-bot merge
