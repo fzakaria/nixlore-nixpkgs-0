@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trimesh: 4.11.0 -> 4.11.1
-Date: Sat, 24 Jan 2026 00:30:41 +0000
-Message-ID: <483224.patch.65831ee3e57d@nixpkgs.nixlore.dev>
-In-Reply-To: <483224@nixpkgs.nixlore.dev>
-References: <483224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rqbit: init service module
+Date: Sat, 24 Jan 2026 00:30:44 +0000
+Message-ID: <483071.rc2723277012@nixpkgs.nixlore.dev>
+In-Reply-To: <483071.rc2723115814@nixpkgs.nixlore.dev>
+References: <483071@nixpkgs.nixlore.dev> <483071.rc2723115814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483224/commits/65831ee3e57db8cf9d9225fc0fe2d80b8aaff890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483071#discussion_r2723277012
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/torrent/rqbit.nix b/nixos/modules/services/torrent/rqbit.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      environment = {
+> +        HOME = stateDir;
+> +        RQBIT_HTTP_API_LISTEN_ADDR = "${
+> +          if (lib.hasInfix ":" cfg.httpBindAddress) then "[${cfg.httpBindAddress}]" else cfg.httpBindAddress
+> +        }:${toString cfg.httpPort}";
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 9f1af2a96d3b..f413c8958260 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "4.11.0";
-+  version = "4.11.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mikedh";
-     repo = "trimesh";
-     tag = version;
--    hash = "sha256-jp+ac2tqNrL9uxdfzyrm5F2+0zvxfDvMEYCq0yQSZqE=";
-+    hash = "sha256-N9loKQ+xcUtug98K2nsCs5kXUnLLtxCqNH8L8wStb74=";
-   };
- 
-   build-system = [ setuptools ];
+If you mean without the if, wouldn't that then put brackets around ipv4 host addresses which wouldn't work I think?
