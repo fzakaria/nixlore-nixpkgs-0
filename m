@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rocketchat-api: 2.1.0 -> 3.1.0
-Date: Sat, 24 Jan 2026 03:26:23 +0000
-Message-ID: <483258.patch.0488e44aaa3a@nixpkgs.nixlore.dev>
-In-Reply-To: <483258@nixpkgs.nixlore.dev>
-References: <483258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
+Date: Sat, 24 Jan 2026 03:35:34 +0000
+Message-ID: <483252.rc2723550207@nixpkgs.nixlore.dev>
+In-Reply-To: <483252.patch.358f36a564f5@nixpkgs.nixlore.dev>
+References: <483252@nixpkgs.nixlore.dev> <483252.patch.358f36a564f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483258/commits/0488e44aaa3a65a8694a96e23b4e6b5f52dac839
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2723550207
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rocketchat-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/do/downkyicore/package.nix b/pkgs/by-name/do/downkyicore/package.nix
+> @@ -0,0 +1,172 @@
+> [...]
+> +buildDotnetModule (finalAttrs: {
+> +  pname = "downkyicore";
+> +  version = "1.0.23";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "yaobiao131";
+> +    repo = "downkyicore";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/rocketchat-api/default.nix b/pkgs/development/python-modules/rocketchat-api/default.nix
-index 0fee7f4214a6..628547e877f2 100644
---- a/pkgs/development/python-modules/rocketchat-api/default.nix
-+++ b/pkgs/development/python-modules/rocketchat-api/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "rocketchat-api";
--  version = "2.1.0";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jadolg";
-     repo = "rocketchat_API";
-     tag = version;
--    hash = "sha256-rkjo2DdWGOekr0VICH6+08wQxI8XkLKtznfjFDkeK04=";
-+    hash = "sha256-K3b50mknji+pRTHfLdOBfvvr/zI8knjAzt5/0jhn3Tg=";
-   };
- 
-   build-system = [
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
