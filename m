@@ -1,52 +1,42 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] circt: migrate to finalAttrs
-Date: Sat, 24 Jan 2026 17:15:45 +0000
-Message-ID: <483404.patch.5ced81f21a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] gama: migrate to finalAttrs
+Date: Sat, 24 Jan 2026 17:15:46 +0000
+Message-ID: <483404.patch.17e481d8d43f@nixpkgs.nixlore.dev>
 In-Reply-To: <483404@nixpkgs.nixlore.dev>
 References: <483404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/5ced81f21a9420012b7b812f224fb0b6d843226a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483404/commits/17e481d8d43f50d1cd9c1ff8a6497f21a3997d7f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/circt/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ga/gama/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
-index ecd37191a65a..4597e7b1b291 100644
---- a/pkgs/by-name/ci/circt/package.nix
-+++ b/pkgs/by-name/ci/circt/package.nix
-@@ -25,13 +25,13 @@ let
-   pythonEnv = python3.withPackages (ps: [ ps.psutil ]);
-   circt-llvm = callPackage ./circt-llvm.nix { };
- in
+diff --git a/pkgs/by-name/ga/gama/package.nix b/pkgs/by-name/ga/gama/package.nix
+index 3e9c7df5a84d..e1e066e9de0d 100644
+--- a/pkgs/by-name/ga/gama/package.nix
++++ b/pkgs/by-name/ga/gama/package.nix
+@@ -8,12 +8,12 @@
+   texinfo,
+   zip,
+ }:
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "circt";
-   version = "1.139.0";
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "circt";
--    rev = "firtool-${version}";
-+    rev = "firtool-${finalAttrs.version}";
-     hash = "sha256-Yj9BqmmotIaTUHIUslaOmRXYC4ujQ9GNjEmaAfLgLgU=";
-     fetchSubmodules = true;
+   pname = "gama";
+   version = "2.28";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/gama/gama-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-Xcc/4JB7hyM+KHeO32+JlQWUBfH8RXuOL3Z2P0imaxo=";
    };
-@@ -121,7 +121,7 @@ stdenv.mkDerivation rec {
-     # circt uses git to check its version, but when cloned on nix it can't access git.
-     # So this hard codes the version.
-     substituteInPlace cmake/modules/GenVersionFile.cmake \
--      --replace-fail "unknown git version" "${src.rev}"
-+      --replace-fail "unknown git version" "${finalAttrs.src.rev}"
-     # Increase timeout on tests because some were failing on hydra.
-     # Using `replace-warn` so it doesn't break when upstream changes the timeout.
-     substituteInPlace integration_test/CMakeLists.txt \
-@@ -181,4 +181,4 @@ stdenv.mkDerivation rec {
-     ];
+ 
+@@ -38,4 +38,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
      platforms = lib.platforms.all;
    };
 -}
