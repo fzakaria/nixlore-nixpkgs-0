@@ -1,17 +1,42 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: 4.1.1 -> 4.2.5
-Date: Sat, 24 Jan 2026 14:21:41 +0000
-Message-ID: <483293.rc2724213917@nixpkgs.nixlore.dev>
-In-Reply-To: <483293.patch.be0bf5252e95@nixpkgs.nixlore.dev>
-References: <483293@nixpkgs.nixlore.dev> <483293.patch.be0bf5252e95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exactaudiocopy: fix build 404 error
+Date: Sat, 24 Jan 2026 14:22:39 +0000
+Message-ID: <483369.c3794740890@nixpkgs.nixlore.dev>
+In-Reply-To: <483369@nixpkgs.nixlore.dev>
+References: <483369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483293#discussion_r2724213917
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483369#issuecomment-3794740890
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
+## `nixpkgs-review` result
 
-`gpu-screen-recorder` support was moved to an optional plugin in v`4.0.0`, maybe we should default to false or add a comment?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483369`
+Commit: [`d1971cb5e0188131cadb929ff68444970d6b5d32`](https://github.com/NixOS/nixpkgs/commit/d1971cb5e0188131cadb929ff68444970d6b5d32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1971cb5e0188131cadb929ff68444970d6b5d32..pull/483369/head))
+Merge: [`f060397a867d95e1bfbde2dbb35850099fe395c6`](https://github.com/NixOS/nixpkgs/commit/f060397a867d95e1bfbde2dbb35850099fe395c6)
+
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/21316390166
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exactaudiocopy
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
