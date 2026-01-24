@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.307 -> 0.13.308
-Date: Sat, 24 Jan 2026 03:51:22 +0000
-Message-ID: <483261.patch.312d00490911@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] home-assistant-custom-components.daikin_onecta: 4.4.4 -> 4.4.5
+Date: Sat, 24 Jan 2026 03:51:23 +0000
+Message-ID: <483261.patch.5f1162599dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <483261@nixpkgs.nixlore.dev>
 References: <483261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/312d004909111c838fccb2405eda14d20e832e92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483261/commits/5f1162599dbe5293bc0117dc8016814f6608b219
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/compare/0.13.307...0.13.308
+Diff: https://github.com/jwillemsen/daikin_onecta/compare/v4.4.4...v4.4.5
 
-Changelog: https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/0.13.308/CHANGELOG.md
+Changelog: https://github.com/jwillemsen/daikin_onecta/releases/tag/v4.4.5
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../custom-components/daikin_onecta/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 226ab2f0217e..80f78b7ecdc6 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+index 5cdbfaa03631..575c12ab8d8d 100644
+--- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "jwillemsen";
+   domain = "daikin_onecta";
+-  version = "4.4.4";
++  version = "4.4.5";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.307";
-+  version = "0.13.308";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     tag = version;
--    hash = "sha256-E3kZEwyEmUxeRzwXQgI769mikyL1FkazmZXQFaknvlA=";
-+    hash = "sha256-ErRtbRwlke4UMJuXgfvEz6rM5VY583a7Jn+sU0nLnNo=";
+   src = fetchFromGitHub {
+     owner = "jwillemsen";
+     repo = "daikin_onecta";
+     tag = "v${version}";
+-    hash = "sha256-8a5P+eoa3iEER4b2SlsYi+feyPnc4n4RYzl6Lg+nqmQ=";
++    hash = "sha256-NO0ZRNSKE3fSSTpw9cwyD8jmKVV986bEKh27d4iiJpk=";
    };
  
-   build-system = [ setuptools ];
+   meta = {
