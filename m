@@ -1,13 +1,13 @@
-From: "wenjinnn" <wenjinnn@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server: 1.54.0 -> 1.55.0
-Date: Sun, 25 Jan 2026 12:42:28 +0000
-Message-ID: <481416.c3796595687@nixpkgs.nixlore.dev>
-In-Reply-To: <481416@nixpkgs.nixlore.dev>
-References: <481416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.62.2 -> 0.63.2
+Date: Sun, 25 Jan 2026 12:54:38 +0000
+Message-ID: <481303.c3796621867@nixpkgs.nixlore.dev>
+In-Reply-To: <481303@nixpkgs.nixlore.dev>
+References: <481303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481416#issuecomment-3796595687
-X-GitHub-Login: wenjinnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481303#issuecomment-3796621867
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
