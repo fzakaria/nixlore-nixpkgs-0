@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
-Date: Sun, 25 Jan 2026 21:37:01 +0000
-Message-ID: <481464.c3797273086@nixpkgs.nixlore.dev>
-In-Reply-To: <481464@nixpkgs.nixlore.dev>
-References: <481464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
+Date: Sun, 25 Jan 2026 21:47:44 +0000
+Message-ID: <481370.c3797286344@nixpkgs.nixlore.dev>
+In-Reply-To: <481370@nixpkgs.nixlore.dev>
+References: <481370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#issuecomment-3797273086
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#issuecomment-3797286344
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you remember if this was similiar to :
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It was. See the logs in [nixpkgs-review previous comment](https://github.com/NixOS/nixpkgs/pull/481464#issuecomment-3797209854).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6313
