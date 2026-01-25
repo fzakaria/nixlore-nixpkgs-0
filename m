@@ -1,54 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bsh: 2.0b5 -> 2.1.1
-Date: Sun, 25 Jan 2026 18:50:03 +0000
-Message-ID: <483720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bsh: 2.0b5 -> 2.1.1
+Date: Sun, 25 Jan 2026 18:50:04 +0000
+Message-ID: <483720.patch.cf7c226dfd0f@nixpkgs.nixlore.dev>
+In-Reply-To: <483720@nixpkgs.nixlore.dev>
+References: <483720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483720/commits/cf7c226dfd0fedc84f2672a64584ea68c1938c60
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Switch download location, homepage refers to the new one on GitHub
-
-As suggested in #482980 
-
-Checked that LibreOffice Still/Fresh build fine, and did a basic functionality test of Fresh.
-
-Maybe will self-merge.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483720
-base-commit: 64a080cfbfc6ef4ea64ba021f18a717bf21d52dd
+ pkgs/by-name/bs/bsh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bs/bsh/package.nix b/pkgs/by-name/bs/bsh/package.nix
+index c235d9323340..37b75963ea4f 100644
+--- a/pkgs/by-name/bs/bsh/package.nix
++++ b/pkgs/by-name/bs/bsh/package.nix
+@@ -3,7 +3,7 @@
+ fetchurl (finalAttrs: {
+   name = "${finalAttrs.pname}-${finalAttrs.version}.jar";
+   pname = "bsh";
+-  version = "2.0b5";
+-  url = "http://www.beanshell.org/bsh-${finalAttrs.version}.jar";
+-  hash = "sha256-YjIZlWOAc1SzvLWs6z3BNlAvAixrDvdDmHqD9m/uWlw=";
++  version = "2.1.1";
++  url = "https://github.com/beanshell/beanshell/releases/download/${finalAttrs.version}/bsh-${finalAttrs.version}.jar";
++  hash = "sha256-cRksu+Seeiac/LoF3Fy5WcM7myba/NYmbKMoi0YfhqM=";
+ })
