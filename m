@@ -1,15 +1,36 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.4.0 -> 4.4.1
-Date: Sun, 25 Jan 2026 13:31:09 +0000
-Message-ID: <483327.merged.1769347869@nixpkgs.nixlore.dev>
-In-Reply-To: <483327@nixpkgs.nixlore.dev>
-References: <483327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.48.4 -> 3.48.5
+Date: Sun, 25 Jan 2026 13:38:33 +0000
+Message-ID: <483126.c3796678062@nixpkgs.nixlore.dev>
+In-Reply-To: <483126@nixpkgs.nixlore.dev>
+References: <483126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483327
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483126#issuecomment-3796678062
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0c3d6ca7182070edb7059f00b21c937478091c3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483126`
+Commit: `48dde2b8ff052bc7fdba1ef92e7a24385b363d95`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man
