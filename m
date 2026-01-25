@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 26_10 database dep hashes
-Date: Sun, 25 Jan 2026 13:32:58 +0000
-Message-ID: <483598.closed.1769347978@nixpkgs.nixlore.dev>
-In-Reply-To: <483598@nixpkgs.nixlore.dev>
-References: <483598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.2.16 -> 2.3.0
+Date: Sun, 25 Jan 2026 13:33:38 +0000
+Message-ID: <483599.merged.1769348018@nixpkgs.nixlore.dev>
+In-Reply-To: <483599@nixpkgs.nixlore.dev>
+References: <483599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483598
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483599
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 848ca6ea7b591395cf4eda4ce8034eeb6e5a8c91.
