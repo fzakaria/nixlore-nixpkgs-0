@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: 0.3.28 -> 0.3.29
-Date: Sun, 25 Jan 2026 12:22:10 +0000
-Message-ID: <483608.merged.1769343730@nixpkgs.nixlore.dev>
-In-Reply-To: <483608@nixpkgs.nixlore.dev>
-References: <483608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.fff-nvim: e3f788f-unstable-2025-12-13 -> 6b01f95-unstable-2026-01-24
+Date: Sun, 25 Jan 2026 12:23:43 +0000
+Message-ID: <483569.c3796553513@nixpkgs.nixlore.dev>
+In-Reply-To: <483569@nixpkgs.nixlore.dev>
+References: <483569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483608
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483569#issuecomment-3796553513
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 173bfc97b5cbad409d13ea69909ba02f97f52d0c.
+The PR name should be `vimPlugins.fff-nvim: e3f788f-unstable-2025-12-13 -> 6b01f95-unstable-2026-01-24`, otherwise LGTM
