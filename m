@@ -1,54 +1,54 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makeBinaryWrapper: fix passthru.extractCmd on darwin
-Date: Sun, 25 Jan 2026 18:47:43 +0000
-Message-ID: <483719.patch.6057da3eeab8@nixpkgs.nixlore.dev>
-In-Reply-To: <483719@nixpkgs.nixlore.dev>
-References: <483719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bsh: 2.0b5 -> 2.1.1
+Date: Sun, 25 Jan 2026 18:50:03 +0000
+Message-ID: <483720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483719/commits/6057da3eeab871ffb1af89e06707eca0ff4adff5
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483720
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin, strings does not support -d. Regardless of darwin, the
-generated extract script has `strings` without a full nix store path,
-making it potentially impure.
+Switch download location, homepage refers to the new one on GitHub
 
-The solution is to always pull `strings` from GNU toolchain, regardless
-of the platform.
+As suggested in #482980 
 
-Note: this change should have no implications for darwin bootstrap
-because `passthru.extractCmd` has very limited use in the tree,
-basically only used when building Firefox, and is not evaluated
-otherwise.
+Checked that LibreOffice Still/Fresh build fine, and did a basic functionality test of Fresh.
 
-Note: previous attempt to resolve the issue was incorrect, effectively
-doing nothing on Darwin, see #379014. (The
-`targetPackages.gnuStdenv.cc.bintools.targetPrefix` was empty.)
+Maybe will self-merge.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ma/makeBinaryWrapper/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/makeBinaryWrapper/package.nix b/pkgs/by-name/ma/makeBinaryWrapper/package.nix
-index 749851d547e2..fd51da369068 100644
---- a/pkgs/by-name/ma/makeBinaryWrapper/package.nix
-+++ b/pkgs/by-name/ma/makeBinaryWrapper/package.nix
-@@ -24,9 +24,13 @@ makeSetupHook {
- 
-   passthru = {
-     # Extract the function call used to create a binary wrapper from its embedded docstring
--    extractCmd = writeShellScript "extract-binary-wrapper-cmd" ''
--      ${targetPackages.gnuStdenv.cc.bintools.targetPrefix}strings -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
--    '';
-+    extractCmd =
-+      let
-+        bintools = targetPackages.gnuStdenv.cc.bintools;
-+      in
-+      writeShellScript "extract-binary-wrapper-cmd" ''
-+        ${lib.getExe' bintools "${bintools.targetPrefix}strings"} -dw "$1" | sed -n '/^makeCWrapper/,/^$/ p'
-+      '';
- 
-     tests = tests.makeBinaryWrapper;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/483720
+base-commit: 64a080cfbfc6ef4ea64ba021f18a717bf21d52dd
