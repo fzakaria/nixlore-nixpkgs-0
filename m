@@ -1,45 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv: 1.18.2 -> 1.18.3
-Date: Sun, 25 Jan 2026 01:08:34 +0000
-Message-ID: <483518.patch.cb16b66a897a@nixpkgs.nixlore.dev>
-In-Reply-To: <483518@nixpkgs.nixlore.dev>
-References: <483518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bitsandbytes: fix cuda build
+Date: Sun, 25 Jan 2026 01:09:31 +0000
+Message-ID: <483507.c3795789072@nixpkgs.nixlore.dev>
+In-Reply-To: <483507@nixpkgs.nixlore.dev>
+References: <483507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483518/commits/cb16b66a897aab0779f34614b022946c669a4997
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483507#issuecomment-3795789072
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/makemkv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+i got it working by patching cuda 
 
-diff --git a/pkgs/by-name/ma/makemkv/package.nix b/pkgs/by-name/ma/makemkv/package.nix
-index 65b9292569c0..d41778ef3915 100644
---- a/pkgs/by-name/ma/makemkv/package.nix
-+++ b/pkgs/by-name/ma/makemkv/package.nix
-@@ -26,19 +26,19 @@ stdenv.mkDerivation (
-         "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-         "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-       ];
--      hash = "sha256-v8THzrwPAEl2cf/Vbmo08HcKnmr37/LwEn76FD8oY24=";
-+      hash = "sha256-we5yCukbJ2p8ib6GEUbFuTRjGDHo1sj0U0BkNXJOkr0=";
-     };
-     srcs.oss = fetchurl {
-       urls = [
-         "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-         "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-       ];
--      hash = "sha256-uUl/VVXCV/XTx/GLarA8dM/z6kQ36ANJ1hjRFb9fpEU=";
-+      hash = "sha256-vIuwhK46q81QPVu5PvwnPgRuT9RmPTmpg2zgwEf+6CM=";
-     };
-   in
-   {
-     pname = "makemkv";
--    version = "1.18.2";
-+    version = "1.18.3";
- 
-     srcs = lib.attrValues finalAttrs.passthru.srcs;
-     sourceRoot = "makemkv-oss-${version}";
+```
+       cuda_nvcc = prevCuda.cuda_nvcc.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            for f in $(find $out -name math_functions.h); do
+              sed -i -E "s/(\b(sinpi|cospi|rsqrt)\s*\(\s*double\s*x\s*\))\s*;/\1 noexcept (true);/g" "$f"
+              sed -i -E "s/(\b(sinpi|cospi|rsqrt)f\s*\(\s*float\s*x\s*\))\s*;/\1 noexcept (true);/g" "$f"
+            done
+          '';
+        });
+        cuda_crt = if prevCuda ? cuda_crt then prevCuda.cuda_crt.overrideAttrs (old: {
+          postInstall = (old.postInstall or "") + ''
+            for f in $(find $out -name math_functions.h); do
+              sed -i -E "s/(\b(sinpi|cospi|rsqrt)\s*\(\s*double\s*x\s*\))\s*;/\1 noexcept (true);/g" "$f"
+              sed -i -E "s/(\b(sinpi|cospi|rsqrt)f\s*\(\s*float\s*x\s*\))\s*;/\1 noexcept (true);/g" "$f"
+            done
+          '';
+```
+
+maybe there are upstream fixes ?
