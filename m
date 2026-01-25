@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchtune: skip failing tests on x86_64-linux
-Date: Sun, 25 Jan 2026 00:35:03 +0000
-Message-ID: <482990.c3795758884@nixpkgs.nixlore.dev>
-In-Reply-To: <482990@nixpkgs.nixlore.dev>
-References: <482990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud-upload-image: init at 1.3.0
+Date: Sun, 25 Jan 2026 01:09:18 +0000
+Message-ID: <482716.c3795788918@nixpkgs.nixlore.dev>
+In-Reply-To: <482716@nixpkgs.nixlore.dev>
+References: <482716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482990#issuecomment-3795758884
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482716#issuecomment-3795788918
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So this is caused by aotinductor (from torch) creating so with executable stack, is it possible to fix the root cause?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That would be great indeed. For now, I have absolutely no idea what would be the underlying cause.
-I heavily suspect this being a regression brought by https://github.com/NixOS/nixpkgs/pull/479279.
-
-If anyone has an idea, please feel free to chime in :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6310
