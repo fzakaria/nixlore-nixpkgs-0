@@ -1,41 +1,15 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.pynacl: 1.6.0 -> 1.6.2
-Date: Sun, 25 Jan 2026 09:59:18 +0000
-Message-ID: <483601.patch.88ade8ca68f2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_026/100]_[Backport_staging-25.11]_python3Packages.pynacl?= =?utf-8?q?:_1.6.0_->_1.6.2;_libs=E2=80=A6?=
+Date: Sun, 25 Jan 2026 09:59:19 +0000
+Message-ID: <483601.patch.116ff434613d@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/88ade8ca68f2b62fb5016694b86a2836556c1045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/116ff434613d6ec2c14cca8ade7bcaa0a9155bdf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f426f342aef1b75cfaf66686e6084e7710b57809)
----
- pkgs/development/python-modules/pynacl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
-index 11a60e232336..1606ab44db30 100644
---- a/pkgs/development/python-modules/pynacl/default.nix
-+++ b/pkgs/development/python-modules/pynacl/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pynacl";
--  version = "1.6.0";
-+  version = "1.6.2";
-   outputs = [
-     "out"
-     "doc"
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "pyca";
-     repo = "pynacl";
-     tag = version;
--    hash = "sha256-7SDJB2bXn0IGJQi597yehs9epdfmS7slbQ97vFVUkEA=";
-+    hash = "sha256-EzzJVRDgYQO6T8YIQjad/Eb9O+BXT4IpOpa48fpBPnc=";
-   };
- 
-   build-system = [
+[nixlore: commit 116ff434613d6ec2c14cca8ade7bcaa0a9155bdf is a merge and has no patch of its own.]
