@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kdenlive
-Date: Sun, 25 Jan 2026 06:28:35 +0000
-Message-ID: <483540.c3796079519@nixpkgs.nixlore.dev>
-In-Reply-To: <483540@nixpkgs.nixlore.dev>
-References: <483540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-relay: 0.62.1 -> 0.64.1
+Date: Sun, 25 Jan 2026 06:32:19 +0000
+Message-ID: <483538.r3703326597@nixpkgs.nixlore.dev>
+In-Reply-To: <483538@nixpkgs.nixlore.dev>
+References: <483538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483540#issuecomment-3796079519
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483538#pullrequestreview-3703326597
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #479279, possibly https://github.com/NixOS/nixpkgs/pull/477464#issuecomment-3756420230?
+Approved.
+
+Reviewed-by: nazarewk <nazarewk@users.noreply.github.com>
