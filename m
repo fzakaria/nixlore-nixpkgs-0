@@ -1,15 +1,28 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.1.87 -> 0.1.88
-Date: Sun, 25 Jan 2026 11:11:21 +0000
-Message-ID: <483133.c3796452279@nixpkgs.nixlore.dev>
-In-Reply-To: <483133@nixpkgs.nixlore.dev>
-References: <483133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-24
+Date: Sun, 25 Jan 2026 11:14:18 +0000
+Message-ID: <483481.c3796455047@nixpkgs.nixlore.dev>
+In-Reply-To: <483481@nixpkgs.nixlore.dev>
+References: <483481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483133#issuecomment-3796452279
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483481#issuecomment-3796455047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you see where the settings are read? Maybe we could patch the code changing the default from true to false? That might be sufficient.
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
