@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.19.0 -> 0.20.0
-Date: Sun, 25 Jan 2026 14:04:19 +0000
-Message-ID: <483535.c3796710765@nixpkgs.nixlore.dev>
-In-Reply-To: <483535@nixpkgs.nixlore.dev>
-References: <483535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] en-croissant: 0.11.1 -> 0.12.2
+Date: Sun, 25 Jan 2026 14:06:09 +0000
+Message-ID: <483350.merged.1769349969@nixpkgs.nixlore.dev>
+In-Reply-To: <483350@nixpkgs.nixlore.dev>
+References: <483350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483535#issuecomment-3796710765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483350
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autrimpo wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: autrimpo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: autrimpo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 36fc8ef86093fe62ae628473e202d527e349bd86.
