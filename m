@@ -1,52 +1,48 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccinifier-cli: 9.0.0 -> 9.1.0
-Date: Sun, 25 Jan 2026 14:24:44 +0000
-Message-ID: <483649.patch.4f035a06869a@nixpkgs.nixlore.dev>
-In-Reply-To: <483649@nixpkgs.nixlore.dev>
-References: <483649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/syncoid: add home directory to serviceConfig.BindPaths
+Date: Sun, 25 Jan 2026 14:25:31 +0000
+Message-ID: <483650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483649/commits/4f035a06869aacb969fec23658421f39a3ee40dd
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483650
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lighttigerXIV/catppuccinifier/compare/9.0.0...9.1.0
----
- pkgs/by-name/ca/catppuccinifier-cli/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+If users.user.syncoid.home is outside of /var (say under some /persist on an impermanence system) it is not accessible unless explicitly added to BindPaths.
 
-diff --git a/pkgs/by-name/ca/catppuccinifier-cli/package.nix b/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-index 6f5fe96ce128..8ba45625dfd8 100644
---- a/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-+++ b/pkgs/by-name/ca/catppuccinifier-cli/package.nix
-@@ -2,23 +2,26 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "catppuccinifier-cli";
--  version = "9.0.0";
-+  version = "9.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "lighttigerXIV";
-     repo = "catppuccinifier";
-     tag = finalAttrs.version;
--    hash = "sha256-YlHb8gueKyXB2JJeRJmo8oFLOeYcmthup4n4BkEHNTA=";
-+    hash = "sha256-e8sLYp+0YhC/vAn4vag9UUaw3VYDRERGnLD1RuW1TXE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/catppuccinifier-cli";
- 
-   cargoHash = "sha256-mIzRK4rqD8ON8LqkG3QhOseZLM5+Rr1Rhj1uuu+KRMI=";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Apply catppuccin flavors to your wallpapers";
-     homepage = "https://github.com/lighttigerXIV/catppuccinifier";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483650
+base-commit: bb98d71deb7c775828e5e6199c405b5462fcc70c
