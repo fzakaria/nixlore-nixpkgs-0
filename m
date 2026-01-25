@@ -1,24 +1,19 @@
-From: "dhwisema" <dhwisema@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Sat, 24 Jan 2026 23:56:40 +0000
-Message-ID: <480355.c3795715432@nixpkgs.nixlore.dev>
-In-Reply-To: <480355@nixpkgs.nixlore.dev>
-References: <480355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] local-ai: 2.28.0 -> 4.x
+Date: Sun, 25 Jan 2026 00:37:09 +0000
+Message-ID: <480216.c3795760698@nixpkgs.nixlore.dev>
+In-Reply-To: <480216@nixpkgs.nixlore.dev>
+References: <480216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3795715432
-X-GitHub-Login: dhwisema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480216#issuecomment-3795760698
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what my schools eduroam setup script leaves behind though its not the normal eduroam setup thing.
-```
-irrelevancy@Jester ~/.joinnow> eza -T
-.
-├── 006849589d21d212487f81448c7a530c9b4488fc.pem
-├── 7ac9ce4cc3bdb2c7f6818d3e82dba590a7c64735.pem
-└── tls-client-certs
-    ├── sw2-joinnow-client-cert-da39a3ee5e6b4b0d3255bfef95601890afd80709_20260108-145935_7700.crt
-    └── sw2-joinnow-client-cert-da39a3ee5e6b4b0d3255bfef95601890afd80709_20260108-145935_7700.p12
-```
+Maybe variants could be added like `ollama-cpu`, `ollama-vulkan`...
+
+https://github.com/NixOS/nixpkgs/blob/634b10c1d151ab5620b4ce6f72ec4f4d366c3b21/pkgs/top-level/all-packages.nix#L380-L383
+
+So we could have `local-ai-cpu`, `local-ai-vulkan`...
