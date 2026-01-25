@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 144.0.3719.82 -> 144.0.3719.92
-Date: Sun, 25 Jan 2026 13:23:48 +0000
-Message-ID: <483625.c3796656913@nixpkgs.nixlore.dev>
-In-Reply-To: <483625@nixpkgs.nixlore.dev>
-References: <483625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.17.0 -> 3.17.1
+Date: Sun, 25 Jan 2026 13:25:09 +0000
+Message-ID: <483632.merged.1769347509@nixpkgs.nixlore.dev>
+In-Reply-To: <483632@nixpkgs.nixlore.dev>
+References: <483632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483625#issuecomment-3796656913
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483632
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 926343be417da77850493584564f81ab6c73d811.
