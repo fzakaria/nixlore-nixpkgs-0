@@ -1,44 +1,54 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/gnome: install xdg-user-dirs{,-gtk} systemd units
-Date: Sun, 25 Jan 2026 09:59:38 +0000
-Message-ID: <483601.patch.fcea73015248@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] libtasn1: 4.20.0 -> 4.21.0
+Date: Sun, 25 Jan 2026 09:59:39 +0000
+Message-ID: <483601.patch.b1bcdca82dd9@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/fcea730152483cb0bb070bb45b2defd7a699666f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/b1bcdca82dd921362eeaa6293eeaa0e2176c4e18
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME 49 has completely removed the built-in service manager, which allowed
-.desktop files to be used for launching services. This mechanism was used by
-xdg-user-dirs and xdg-user-dirs-gtk to update the xdg user directories.
+https://gitlab.com/gnutls/libtasn1/-/blob/v4.21.0/NEWS.md
+https://www.openwall.com/lists/oss-security/2026/01/08/5
 
-In recent versions of xdg-user-dirs and xdg-user-dirs-gtk, systemd units are
-included in the installation to work around that. This commit installs those
-units when gnome-shell is enabled.
-
-Link: https://gitlab.gnome.org/GNOME/gnome-session/-/blob/49.2/NEWS?ref_type=tags#L51-54
-Link: https://gitlab.freedesktop.org/xdg/xdg-user-dirs/-/commit/2a63d3f0ffb76135790bb1168a3270a599904380
-(cherry picked from commit a46c0676118a011612ff6ff2fca51c85734ce8b4)
+Fixes: CVE-2025-13151
+(cherry picked from commit 8b91f725c2e219f1631a775a415eaeb7bbdea771)
 ---
- nixos/modules/services/desktop-managers/gnome.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/li/libtasn1/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-index bfad0efc7f65..4fddcf9903cb 100644
---- a/nixos/modules/services/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/desktop-managers/gnome.nix
-@@ -390,6 +390,10 @@ in
-       systemd.packages = [
-         pkgs.gnome-session
-         pkgs.gnome-shell
-+      ]
-+      ++ removeExcluded [
-+        pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-+        pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
-       ];
+diff --git a/pkgs/by-name/li/libtasn1/package.nix b/pkgs/by-name/li/libtasn1/package.nix
+index c8e506d2bd53..7de5f9bc2b74 100644
+--- a/pkgs/by-name/li/libtasn1/package.nix
++++ b/pkgs/by-name/li/libtasn1/package.nix
+@@ -11,13 +11,13 @@
+   qemu,
+ }:
  
-       services.udev.packages = [
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libtasn1";
+-  version = "4.20.0";
++  version = "4.21.0";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/libtasn1/libtasn1-${version}.tar.gz";
+-    sha256 = "sha256-kuDjvUwC1K7udgNrLd2D8McyukzaXLcdWDJysjWHp2w=";
++    url = "mirror://gnu/libtasn1/libtasn1-${finalAttrs.version}.tar.gz";
++    hash = "sha256-HYpESiI8xUZCQHdzRuEl3lHY5qvwuLrHQqyEYJFn3Ic=";
+   };
+ 
+   outputs = [
+@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = lib.licenses.lgpl2Plus;
+     platforms = lib.platforms.all;
+-    changelog = "https://gitlab.com/gnutls/libtasn1/-/blob/v${version}/NEWS";
++    changelog = "https://gitlab.com/gnutls/libtasn1/-/blob/v${finalAttrs.version}/NEWS.md";
+   };
+-}
++})
