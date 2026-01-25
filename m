@@ -1,43 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.aiohttp: 3.13.2 -> 3.13.3
-Date: Sun, 25 Jan 2026 09:59:34 +0000
-Message-ID: <483601.patch.aa1adb73f503@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.brotlicffi: 1.1.0.0 -> 1.2.0.0
+Date: Sun, 25 Jan 2026 09:59:35 +0000
+Message-ID: <483601.patch.6ebc8443b43c@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/aa1adb73f503063d25162fb9a579a20190e2da7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/6ebc8443b43c37936ddb22ac278e9647af1bcdb5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.2...v3.13.3
+Diff: https://github.com/python-hyper/brotlicffi/compare/v1.1.0.0...v1.2.0.0
 
-Changelog: https://docs.aiohttp.org/en/v3.13.3/changes.html
-(cherry picked from commit 28a7d239f858e22377c84b573d0bf192a4fa0286)
+Changelog: https://github.com/python-hyper/brotlicffi/blob/v1.2.0.0/HISTORY.rst
+(cherry picked from commit b2e35ab78256222e9473013882d0791118794b11)
 ---
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/brotlicffi/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 2706b731c80a..a3beffd1a863 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -51,14 +51,14 @@
+diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
+index 7f7171a6ebb9..618bffa99933 100644
+--- a/pkgs/development/python-modules/brotlicffi/default.nix
++++ b/pkgs/development/python-modules/brotlicffi/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
+-  pythonOlder,
+   cffi,
+   # overridden as pkgs.brotli
+   brotli,
+@@ -13,15 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.13.2";
-+  version = "3.13.3";
+   pname = "brotlicffi";
+-  version = "1.1.0.0";
++  version = "1.2.0.0";
    pyproject = true;
+-  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     tag = "v${version}";
--    hash = "sha256-LqYGrrWgSZazk0hjQvTFwqtU/PtMEaPi+m1Ya8Ds+pU=";
-+    hash = "sha256-V+digrfigdA3hwd2xW47BACh3r07j6pGE8WFAGivZnA=";
+     owner = "python-hyper";
+     repo = "brotlicffi";
+-    rev = "v${version}";
+-    sha256 = "sha256-oW4y1WBJ7+4XwNwwSSR0qUqN03cZYXUYQ6EAwce9dzI=";
++    tag = "v${version}";
++    hash = "sha256-3/68qBfsFtH+7h3gPxUdkyHwG6qLbh+bVLrxzsb3bc4=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
+@@ -49,6 +47,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "brotlicffi" ];
+ 
+   meta = {
++    changelog = "https://github.com/python-hyper/brotlicffi/blob/${src.tag}/HISTORY.rst";
+     description = "Python CFFI bindings to the Brotli library";
+     homepage = "https://github.com/python-hyper/brotlicffi";
+     license = lib.licenses.mit;
