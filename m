@@ -1,15 +1,33 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_rootbar:_unstable-2020-11-13_=E2=86=92_unstable?= =?utf-8?q?-2024-08-07?=
-Date: Sun, 25 Jan 2026 07:27:41 +0000
-Message-ID: <483371.c3796135914@nixpkgs.nixlore.dev>
-In-Reply-To: <483371@nixpkgs.nixlore.dev>
-References: <483371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-24
+Date: Sun, 25 Jan 2026 07:46:55 +0000
+Message-ID: <483481.c3796152256@nixpkgs.nixlore.dev>
+In-Reply-To: <483481@nixpkgs.nixlore.dev>
+References: <483481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483371#issuecomment-3796135914
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483481#issuecomment-3796152256
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm…I could have sworn it built on my machine earlier. I suppose it didn’t. I set the `gcc` version to 14 which does compiles with this project’s rules.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483481`
+Commit: `cf37ecf7dcfb0a27bdde669160c06dc0c3c1b679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- yaziPlugins.compress
+- yaziPlugins.diff
+- yaziPlugins.lsar
+- yaziPlugins.mediainfo
+- yaziPlugins.piper
+- yaziPlugins.recycle-bin
+- yaziPlugins.vcs-files
