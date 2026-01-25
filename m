@@ -1,63 +1,57 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ricochet-refresh: remove top-level override
-Date: Sun, 25 Jan 2026 17:02:54 +0000
-Message-ID: <483689.patch.0b7124802703@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] shadps4: remove top-level override
+Date: Sun, 25 Jan 2026 17:02:55 +0000
+Message-ID: <483689.patch.fbdf49f0973e@nixpkgs.nixlore.dev>
 In-Reply-To: <483689@nixpkgs.nixlore.dev>
 References: <483689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483689/commits/0b71248027031895874a0b8c623977b9269426fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483689/commits/fbdf49f0973e92e231bdf26ef021cf7d2efab809
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/ricochet-refresh/package.nix | 7 ++++---
- pkgs/top-level/all-packages.nix              | 4 ----
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/sh/shadps4/package.nix | 5 +++--
+ pkgs/top-level/all-packages.nix     | 5 -----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
-index 8c36c14fbb06..83e05cccc2df 100644
---- a/pkgs/by-name/ri/ricochet-refresh/package.nix
-+++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
-@@ -4,7 +4,8 @@
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 70ce23705a25..87b323bf5a9a 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  gcc14Stdenv,
    fetchFromGitHub,
-   qt5,
-   openssl,
--  protobuf,
-+  # https://github.com/blueprint-freespeech/ricochet-refresh/issues/178
-+  protobuf_21,
-   pkg-config,
-   cmake,
- }:
-@@ -35,12 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ])
-     ++ [
-       openssl
--      protobuf
-+      protobuf_21
-     ];
  
-   nativeBuildInputs = [
-     pkg-config
--    protobuf
-+    protobuf_21
-     cmake
-     qt5.wrapQtAppsHook
-   ];
+   nixosTests,
+@@ -54,7 +54,8 @@
+   nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++# relies on std::sinf & co, which was broken in GCC until GCC 14: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79700
++gcc14Stdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+   version = "0.13.0";
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09abfc5f7dbe..9cfb0c2a119b 100644
+index 9cfb0c2a119b..25fa1f6b9e6e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9899,10 +9899,6 @@ with pkgs;
+@@ -1315,11 +1315,6 @@ with pkgs;
+     withWayland = true;
+   };
  
-   polychromatic = qt6Packages.callPackage ../applications/misc/polychromatic { };
- 
--  ricochet-refresh = callPackage ../by-name/ri/ricochet-refresh/package.nix {
--    protobuf = protobuf_21; # https://github.com/blueprint-freespeech/ricochet-refresh/issues/178
+-  shadps4 = callPackage ../by-name/sh/shadps4/package.nix {
+-    # relies on std::sinf & co, which was broken in GCC until GCC 14: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=79700
+-    stdenv = gcc14Stdenv;
 -  };
 -
-   scheherazade-new = scheherazade.override {
-     version = "4.400";
-   };
+   winetricks = callPackage ../applications/emulators/wine/winetricks.nix { };
+ 
+   zsnes = pkgsi686Linux.callPackage ../applications/emulators/zsnes { };
