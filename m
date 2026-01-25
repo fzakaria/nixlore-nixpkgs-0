@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.86.0 -> 0.87.0
-Date: Sun, 25 Jan 2026 20:27:18 +0000
-Message-ID: <480965.c3797195317@nixpkgs.nixlore.dev>
-In-Reply-To: <480965@nixpkgs.nixlore.dev>
-References: <480965@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_codex_0.63.0_=E2=86=92_0.86.0?=
+Date: Sun, 25 Jan 2026 20:33:18 +0000
+Message-ID: <480894.c3797202187@nixpkgs.nixlore.dev>
+In-Reply-To: <480894@nixpkgs.nixlore.dev>
+References: <480894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480965#issuecomment-3797195317
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480894#issuecomment-3797202187
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #483751
+The updates are merged into the unstable branch, but we manually have to backport the changes, which requires extra effort. Many people who want the latest and greatest are on the unstable branch, which is why we usually don’t backport updates. If you want the latest version, it would be better to use nixpkgs-unstable for codex.
