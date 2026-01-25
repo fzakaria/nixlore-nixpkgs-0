@@ -1,61 +1,50 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gamescope: remove top-level override
-Date: Sun, 25 Jan 2026 20:18:40 +0000
-Message-ID: <483747.patch.d2975a9cc0e3@nixpkgs.nixlore.dev>
-In-Reply-To: <483747@nixpkgs.nixlore.dev>
-References: <483747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/caddy: add options for ports and openFirewall
+Date: Sun, 25 Jan 2026 20:20:09 +0000
+Message-ID: <483748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483747/commits/d2975a9cc0e356f6e76a710ee30f70c400de2b6c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483748
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gamescope/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix       | 6 ------
- 2 files changed, 2 insertions(+), 8 deletions(-)
+Continuation of #344586 to fix #338015.
 
-diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index 2453a491ad79..7224f1591a3d 100644
---- a/pkgs/by-name/ga/gamescope/package.nix
-+++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -29,7 +29,7 @@
-   glslang,
-   hwdata,
-   stb,
--  wlroots,
-+  wlroots_0_17,
-   libdecor,
-   lcms,
-   lib,
-@@ -138,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
-     vulkan-headers
-   ]
-   ++ lib.optionals enableExecutable (
--    wlroots.buildInputs
-+    wlroots_0_17.buildInputs
-     ++ [
-       # gamescope uses a custom wlroots branch
-       xorg.libXcomposite
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7ffbbb9ccf7f..e343386853f8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1000,15 +1000,9 @@ with pkgs;
-     libgamemode32 = pkgsi686Linux.gamemode.lib;
-   };
- 
--  gamescope = callPackage ../by-name/ga/gamescope/package.nix {
--    wlroots = wlroots_0_17;
--  };
--
-   gamescope-wsi = callPackage ../by-name/ga/gamescope/package.nix {
-     enableExecutable = false;
-     enableWsi = true;
--
--    wlroots = wlroots_0_17;
-   };
- 
-   font-v = with python3Packages; toPythonApplication font-v;
+I force-pushed the branch to resolve the merge conflict before re-opening the PR and not the other way around, meaning that re-opening the old PR is no longer possible (didn't know that).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483748
+base-commit: 2898dbae4a4c7c74dfc8c549f208b4db7d8eb3e8
