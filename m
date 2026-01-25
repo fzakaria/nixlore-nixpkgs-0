@@ -1,62 +1,57 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
+Subject: [PATCH 2/5] ci(bot): add fork compatibility for maintainer map
 Date: Sun, 25 Jan 2026 20:41:49 +0000
-Message-ID: <483749.c3797210164@nixpkgs.nixlore.dev>
-In-Reply-To: <483749@nixpkgs.nixlore.dev>
-References: <483749@nixpkgs.nixlore.dev>
+Message-ID: <483755.patch.b71f8fd34957@nixpkgs.nixlore.dev>
+In-Reply-To: <483755@nixpkgs.nixlore.dev>
+References: <483755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749#issuecomment-3797210164
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483755/commits/b71f8fd349576a33dea82da65f7f5266f0908aea
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In forks without merge-group history, return empty maintainer
+map instead of throwing an error.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 483749`
-Commit: [`9ff302f58c39cfa3599b591e00ac43ce8c8de0c1`](https://github.com/NixOS/nixpkgs/commit/9ff302f58c39cfa3599b591e00ac43ce8c8de0c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ff302f58c39cfa3599b591e00ac43ce8c8de0c1..pull/483749/head))
-Merge: [`caf88761d6e232a819e10c1a4f1bb4e4c72e8717`](https://github.com/NixOS/nixpkgs/commit/caf88761d6e232a819e10c1a4f1bb4e4c72e8717)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21339140129
-
+(cherry picked from commit 0557411308fa3914d23a120b2b0c74b654c0223c)
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ ci/github-script/bot.js | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- models-dev
-- opencode
-
----
-
-Error logs: `x86_64-darwin`
-
-models-dev
-<pre>Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/sis64ai0av4siygbac9s5740w0vxjipf-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
-  https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-darwin-x64-baseline.zip
-error: Invalid DNS result order.</pre>
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index f0155e8edd1c..415593c7aec4 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -9,6 +9,9 @@ module.exports = async ({ github, context, core, dry }) => {
+ 
+   const artifactClient = new DefaultArtifactClient()
+ 
++  // Detect if running in a fork (not NixOS/nixpkgs)
++  const isFork = context.repo.owner !== 'NixOS'
++
+   async function downloadMaintainerMap(branch) {
+     let run
+ 
+@@ -68,9 +71,18 @@ module.exports = async ({ github, context, core, dry }) => {
+ 
+     // We get here when none of the 10 commits we looked at contained a maintainer map.
+     // For the master branch, we don't have any fallback options, so we error out.
+-    // For other branches, we select a suitable fallback below.
+-    if (branch === 'master') throw new Error('No maintainer map found.')
++    // In forks without merge-group history, return empty map to allow testing.
++    if (branch === 'master') {
++      if (isFork) {
++        core.warning(
++          'No maintainer map found. Using empty map (expected in forks without merge-group history).',
++        )
++        return {}
++      }
++      throw new Error('No maintainer map found.')
++    }
+ 
++    // For other branches, we select a suitable fallback below.
+     const { stable, version } = classify(branch)
+ 
+     const release = `release-${version}`
