@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] javaPackages.compiler.openjdk21: 21.0.9+10 -> 21.0.10+7
-Date: Sun, 25 Jan 2026 11:08:48 +0000
-Message-ID: <483449.merged.1769339328@nixpkgs.nixlore.dev>
-In-Reply-To: <483449@nixpkgs.nixlore.dev>
-References: <483449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.1.87 -> 0.1.88
+Date: Sun, 25 Jan 2026 11:11:21 +0000
+Message-ID: <483133.c3796452279@nixpkgs.nixlore.dev>
+In-Reply-To: <483133@nixpkgs.nixlore.dev>
+References: <483133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483449
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483133#issuecomment-3796452279
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-25.11 as 830942eddd43010c5c9c22eae67ce0aee5a2affb.
+Do you see where the settings are read? Maybe we could patch the code changing the default from true to false? That might be sufficient.
