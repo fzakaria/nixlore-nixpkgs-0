@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: 6.18 -> 6.18.7
-Date: Sun, 25 Jan 2026 13:00:55 +0000
-Message-ID: <483627.patch.73ec40079a94@nixpkgs.nixlore.dev>
-In-Reply-To: <483627@nixpkgs.nixlore.dev>
-References: <483627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lightway: 0-unstable-2025-09-19 -> 0-unstable-2026-01-02
+Date: Sun, 25 Jan 2026 13:02:22 +0000
+Message-ID: <483628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483627/commits/73ec40079a94b5e8f34feb78db9f28c1d6eb621a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #478014.
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 9c228e1f4f1e..af1bb0c2319b 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -152,13 +152,13 @@ in
- 
-   linuxHeaders =
-     let
--      version = "6.18";
-+      version = "6.18.7";
-     in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
--        hash = "sha256-kQakYF2p4x/xdlnZWHgrgV+VkaswjQOw7iGq1sfc7Us=";
-+        hash = "sha256-tyak0Vz5rgYhm1bYeCB3bjTYn7wTflX7VKm5wwFbjx4=";
-       };
-       patches = [
-         ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483628
+base-commit: 067c9f0d4376432e1b2c746f5bab4e37bca9923a
