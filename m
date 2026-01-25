@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] rkik: 2.0.0 -> 2.1.0
-Date: Sun, 25 Jan 2026 11:16:48 +0000
-Message-ID: <483612.patch.7109a793402d@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] cargo-semver-checks: 0.45.0 -> 0.46.0
+Date: Sun, 25 Jan 2026 11:16:49 +0000
+Message-ID: <483612.patch.07e4c10b9f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <483612@nixpkgs.nixlore.dev>
 References: <483612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/7109a793402ddda454865c517b97fbd5ee78afbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/07e4c10b9f3cea00763e1f5df37a0c72ee82158a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rk/rkik/package.nix | 6 +++---
+ pkgs/by-name/ca/cargo-semver-checks/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rk/rkik/package.nix b/pkgs/by-name/rk/rkik/package.nix
-index a2dbef583ffb..81b4c8ee4c84 100644
---- a/pkgs/by-name/rk/rkik/package.nix
-+++ b/pkgs/by-name/rk/rkik/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+index 0dc65b843a93..945ba91c9cdf 100644
+--- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
++++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
+@@ -11,16 +11,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rkik";
--  version = "2.0.0";
-+  version = "2.1.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-semver-checks";
+-  version = "0.45.0";
++  version = "0.46.0";
  
    src = fetchFromGitHub {
-     owner = "aguacero7";
-     repo = "rkik";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qZVHDWVCRW/xuiEXBo923R2Wn8rK5VqKatwekWxkSnk=";
-+    hash = "sha256-RueOfDzWgWkrQC0PqsyCewsU/8cC0HLpi+OFHi+qz6c=";
+     owner = "obi1kenobi";
+     repo = "cargo-semver-checks";
+     tag = "v${version}";
+-    hash = "sha256-sDx449IXsFUeNL7rXbGC+HUshwqcbpjvGwl0WIJZmwo=";
++    hash = "sha256-y2tkTPctit5rx6OyohPPVo117sGICg6UEDg7RWFmtMA=";
    };
  
--  cargoHash = "sha256-zJ7xqidEkfxSIL/rR/hLR/vDn0Ac85AOFn6mluUER/8=";
-+  cargoHash = "sha256-qT5P28TkClb3hY+5vYb/MJ5gyt/EONs94ct93uw2YPM=";
+-  cargoHash = "sha256-meF1qnISB60JXKZyYfnwE2LywGqKEVgZbwzZQEZ1Cmc=";
++  cargoHash = "sha256-lP4yXCuJ89NqUBZR6zgGi5B570y+5IaabWyzd9qqa3o=";
  
-   passthru.updateScript = nix-update-script { };
- 
+   nativeBuildInputs = [
+     cmake
