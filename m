@@ -1,27 +1,28 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] electron_40: init at 40.0.0
-Date: Sun, 25 Jan 2026 11:26:28 +0000
-Message-ID: <483081.c3796468153@nixpkgs.nixlore.dev>
-In-Reply-To: <483081@nixpkgs.nixlore.dev>
-References: <483081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.13.0 -> 0.13.4
+Date: Sun, 25 Jan 2026 11:27:39 +0000
+Message-ID: <483547.c3796469822@nixpkgs.nixlore.dev>
+In-Reply-To: <483547@nixpkgs.nixlore.dev>
+References: <483547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483081#issuecomment-3796468153
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483547#issuecomment-3796469822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's pretty crazy that ofborg can *almost* build electron
+@vincentbernat wants to merge this PR.
 
-```
-[43019/44734] CXX obj/extensions/browser/browser_sources/sandboxed_unpacker.o
-[43020/44734] CXX obj/extensions/browser/browser_sources/extension_protocols.o
-[43021/44734] CXX obj/extensions/browser/browser_sources/state_store_test_observer.o
-[43022/44734] CXX obj/extensions/browser/browser_sources/state_store.o
-[43023/44734] CXX obj/extensions/browser/browser_sources/supervised_user_extensions_delegate.o
-error: building of '/nix/store/wz8kvhixila8ky5swway2j6bakvqzsir-electron-unwrapped-40.0.0.drv' from in-memory derivation timed out after 18000 seconds
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: vincentbernat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vincentbernat is a maintainer of all touched packages.
 
-I believe the rest of the build would have gone fine as well.
-I'll merge this soon.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
