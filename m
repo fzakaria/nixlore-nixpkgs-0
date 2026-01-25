@@ -1,15 +1,15 @@
-From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimserver: fix perl 5.42 runtime compatibility
-Date: Sun, 25 Jan 2026 00:07:29 +0000
-Message-ID: <477286.c3795725604@nixpkgs.nixlore.dev>
-In-Reply-To: <477286@nixpkgs.nixlore.dev>
-References: <477286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.async-prompt: 1.2.0 -> 1.3.0
+Date: Sun, 25 Jan 2026 00:10:24 +0000
+Message-ID: <477166.c3795728398@nixpkgs.nixlore.dev>
+In-Reply-To: <477166@nixpkgs.nixlore.dev>
+References: <477166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477286#issuecomment-3795725604
-X-GitHub-Login: edgar-vincent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477166#issuecomment-3795728398
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, this seems to work fine here. Thanks a lot!
+@NixOS/nixpkgs-merge-bot merge
