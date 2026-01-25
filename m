@@ -1,65 +1,55 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] firezone-server: remove top-level override
-Date: Sun, 25 Jan 2026 17:03:34 +0000
-Message-ID: <483690.patch.65c67c3fc23a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] g-wrap: remove top-level override
+Date: Sun, 25 Jan 2026 17:03:35 +0000
+Message-ID: <483690.patch.f44cfd1f47eb@nixpkgs.nixlore.dev>
 In-Reply-To: <483690@nixpkgs.nixlore.dev>
 References: <483690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/65c67c3fc23af151ecb7207a91fbf60d1848ebec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/f44cfd1f47ebf14ad0fafc8759d816a642905368
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firezone-server/package.nix | 6 +++---
- pkgs/top-level/all-packages.nix             | 4 ----
- 2 files changed, 3 insertions(+), 7 deletions(-)
+ pkgs/by-name/g-/g-wrap/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix    | 3 ---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fi/firezone-server/package.nix b/pkgs/by-name/fi/firezone-server/package.nix
-index f2d302a66f61..5b1014691275 100644
---- a/pkgs/by-name/fi/firezone-server/package.nix
-+++ b/pkgs/by-name/fi/firezone-server/package.nix
+diff --git a/pkgs/by-name/g-/g-wrap/package.nix b/pkgs/by-name/g-/g-wrap/package.nix
+index f31445c28561..2c410bd7c602 100644
+--- a/pkgs/by-name/g-/g-wrap/package.nix
++++ b/pkgs/by-name/g-/g-wrap/package.nix
 @@ -2,7 +2,7 @@
+   fetchurl,
    lib,
-   nixosTests,
-   fetchFromGitHub,
--  beamPackages,
-+  beam27Packages,
-   gitMinimal,
-   pnpm_9,
-   fetchPnpmDeps,
-@@ -13,7 +13,7 @@
- 
-   mixReleaseName ? "domain", # "domain" "web" or "api"
- }:
--beamPackages.mixRelease rec {
-+beam27Packages.mixRelease rec {
-   pname = "firezone-server-${mixReleaseName}";
-   version = "0-unstable-2025-08-31";
- 
-@@ -69,7 +69,7 @@ beamPackages.mixRelease rec {
- 
-   inherit mixReleaseName;
- 
--  mixFodDeps = beamPackages.fetchMixDeps {
-+  mixFodDeps = beam27Packages.fetchMixDeps {
-     pname = "mix-deps-${pname}-${version}";
-     inherit src version;
-     hash = "sha256-h3l7HK9dxNmkHWfJyCOCXmCvFOK+mZtmszhRv0zxqoo=";
+   stdenv,
+-  guile,
++  guile_2_2,
+   guile-lib,
+   libffi,
+   pkg-config,
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   # Note: Glib support is optional, but it's quite useful (e.g., it's used by
+   # Guile-GNOME).
+   buildInputs = [
+-    guile
++    guile_2_2
+     glib
+     guile-lib
+   ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70ccf79c0a4a..cd2c7d907ec4 100644
+index cd2c7d907ec4..4a1bdcee0f0a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2478,10 +2478,6 @@ with pkgs;
+@@ -6102,9 +6102,6 @@ with pkgs;
+   griffe = with python3Packages; toPythonApplication griffe;
  
-   fcitx5-table-other = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-other.nix { };
- 
--  firezone-server = callPackage ../by-name/fi/firezone-server/package.nix {
--    beamPackages = beam27Packages;
+   gwrap = g-wrap;
+-  g-wrap = callPackage ../by-name/g-/g-wrap/package.nix {
+-    guile = guile_2_2;
 -  };
--
-   flannel = callPackage ../tools/networking/flannel { };
-   cni-plugin-flannel = callPackage ../tools/networking/flannel/plugin.nix { };
  
+   hadolint =
+     # TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
