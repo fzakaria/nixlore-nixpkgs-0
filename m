@@ -1,31 +1,45 @@
-From: "Dima" <dgoldin+github@protonmail.ch>
+From: "ttrssreal" <ttrssreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imwheel: fixing build
-Date: Sun, 25 Jan 2026 13:37:52 +0000
-Message-ID: <483638.patch.70ef3448b134@nixpkgs.nixlore.dev>
-In-Reply-To: <483638@nixpkgs.nixlore.dev>
-References: <483638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] particle-cli: patch usb udev rules to not apply the `plugdev` group
+Date: Sun, 25 Jan 2026 13:39:07 +0000
+Message-ID: <483570.c3796678646@nixpkgs.nixlore.dev>
+In-Reply-To: <483570@nixpkgs.nixlore.dev>
+References: <483570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483638/commits/70ef3448b1348761bd3458ac0f58ad7d37be3b69
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483570#issuecomment-3796678646
+X-GitHub-Login: ttrssreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imwheel/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/imwheel/package.nix b/pkgs/by-name/im/imwheel/package.nix
-index 55fffc8aa8eb..2fd756c0f52d 100644
---- a/pkgs/by-name/im/imwheel/package.nix
-+++ b/pkgs/by-name/im/imwheel/package.nix
-@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
-     libXtst
-   ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
-+
-   makeFlags = [
-     "sysconfdir=/etc"
-     "ETCDIR=/etc"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483570`
+Commit: [`76f12ff23d9060b06ddb52390bccfdebb874d554`](https://github.com/NixOS/nixpkgs/commit/76f12ff23d9060b06ddb52390bccfdebb874d554) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76f12ff23d9060b06ddb52390bccfdebb874d554..pull/483570/head))
+Merge: [`b67d24aed4207c2d4a5a3a4be25facc2cbab1586`](https://github.com/NixOS/nixpkgs/commit/b67d24aed4207c2d4a5a3a4be25facc2cbab1586)
+
+Logs: https://github.com/ttrssreal/nixpkgs-review-gha/actions/runs/21333363377
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- particle-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- particle-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
