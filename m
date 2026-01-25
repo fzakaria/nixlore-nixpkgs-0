@@ -1,15 +1,16 @@
-From: "dmfrpro" <dmfrpro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.idanp.checkpatch: init at 0.0.9
-Date: Sun, 25 Jan 2026 00:59:04 +0000
-Message-ID: <478592.closed.1769302744@nixpkgs.nixlore.dev>
-In-Reply-To: <478592@nixpkgs.nixlore.dev>
-References: <478592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: add meta.mainProgram
+Date: Sun, 25 Jan 2026 07:32:21 +0000
+Message-ID: <478896.c3796140700@nixpkgs.nixlore.dev>
+In-Reply-To: <478896@nixpkgs.nixlore.dev>
+References: <478896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478592
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478896#issuecomment-3796140700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-25.11`:
+- #483572
