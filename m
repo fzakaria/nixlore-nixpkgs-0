@@ -1,42 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] imagemagick: 7.1.2-10 -> 7.1.2-11
-Date: Sun, 25 Jan 2026 09:58:55 +0000
-Message-ID: <483601.patch.fb77441cce3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] wolfssl: 5.8.2 -> 5.8.4
+Date: Sun, 25 Jan 2026 09:58:56 +0000
+Message-ID: <483601.patch.bd688bfbcdc0@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/fb77441cce3c34534c42c12669111b278c2bb4f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/bd688bfbcdc0439824d9fb255cacf811260b5eb0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-10...7.1.2-11
+Fixes CVE-2025-12888, CVE-2025-11936, CVE-2025-11935, CVE-2025-11934,
+CVE-2025-11933, CVE-2025-11931, CVE-2025-11932 and CVE-2025-12889.
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 8688a2923322a5e994ce706640ff5228d254fc06)
+Fixes #470470
+Fixes #470471
+
+Changes:
+https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.4-stable
+(cherry picked from commit b4bdc1b3773e487a577b57b4daaf91157fa47026)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 05c4735524da..774b76f89fe0 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
+diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
+index b85e2c2016e0..e904c4dfefcc 100644
+--- a/pkgs/by-name/wo/wolfssl/package.nix
++++ b/pkgs/by-name/wo/wolfssl/package.nix
+@@ -17,13 +17,13 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-10";
-+  version = "7.1.2-11";
+   pname = "wolfssl-${variant}";
+-  version = "5.8.2";
++  version = "5.8.4";
  
    src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-96lhd0B4yV2s/zVazKrqAcDZvn+yIiXxp8fqyKSfxLc=";
-+    hash = "sha256-RFiE23VW8AbVb7iglxjQMT6njDw+P7vLW6+nSKqN0p8=";
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     tag = "v${finalAttrs.version}-stable";
+-    hash = "sha256-rWBfpI6tdpKvQA/XdazBvU5hzyai5PtKRBpM4iplZDU=";
++    hash = "sha256-vfJKmDdM0r591t5GnuSS7NyiUYXCQOTKbWLVydB3N9s=";
    };
  
-   outputs = [
+   postPatch = ''
