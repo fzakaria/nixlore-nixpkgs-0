@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.92.5 -> 1.94.0
-Date: Sun, 25 Jan 2026 18:41:10 +0000
-Message-ID: <481847.c3797072245@nixpkgs.nixlore.dev>
-In-Reply-To: <481847@nixpkgs.nixlore.dev>
-References: <481847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.20.0
+Date: Sun, 25 Jan 2026 19:05:28 +0000
+Message-ID: <482034.c3797102500@nixpkgs.nixlore.dev>
+In-Reply-To: <482034@nixpkgs.nixlore.dev>
+References: <482034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481847#issuecomment-3797072245
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482034#issuecomment-3797102500
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we revert this because it's a prerelease?
+Not sure why the bot keeps posting wrong maven hashes. If I run included update script, it produces a different hash. Posted here: https://github.com/NixOS/nixpkgs/pull/483728
