@@ -1,31 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.2.16 -> 2.3.0
+Subject: [PATCH 056/100] Merge release-25.11 into staging-next-25.11
 Date: Sun, 25 Jan 2026 09:59:49 +0000
-Message-ID: <483599.c3796351598@nixpkgs.nixlore.dev>
-In-Reply-To: <483599@nixpkgs.nixlore.dev>
-References: <483599@nixpkgs.nixlore.dev>
+Message-ID: <483601.patch.058d1cc1cd47@nixpkgs.nixlore.dev>
+In-Reply-To: <483601@nixpkgs.nixlore.dev>
+References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483599#issuecomment-3796351598
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/058d1cc1cd47dd873f69a7738229d8066e69b1d5
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483599`
-Commit: `60915ee928b0285ab2cb2bf3edab88498eff8cc6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- grepm
-- mutt
-- mutt.doc
-- mutt.info
-- nixpkgs-manual
+[nixlore: commit 058d1cc1cd47dd873f69a7738229d8066e69b1d5 is a merge and has no patch of its own.]
