@@ -1,53 +1,60 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "hellconnon" <hellconnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elmPackages.lamdera: 1.3.2 -> 1.4.0
-Date: Sun, 25 Jan 2026 17:28:11 +0000
-Message-ID: <483699.patch.bbafb49fdc35@nixpkgs.nixlore.dev>
-In-Reply-To: <483699@nixpkgs.nixlore.dev>
-References: <483699@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rust-parallel_1.20.0_=E2=86=92_1.21.0?=
+Date: Sun, 25 Jan 2026 17:28:25 +0000
+Message-ID: <483700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483699/commits/bbafb49fdc354bb353b80f85409db49bca80e180
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483700
+X-GitHub-Login: hellconnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/elm/packages/lamdera/default.nix       | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/compilers/elm/packages/lamdera/default.nix b/pkgs/development/compilers/elm/packages/lamdera/default.nix
-index 06f0624da630..cd074c316f07 100644
---- a/pkgs/development/compilers/elm/packages/lamdera/default.nix
-+++ b/pkgs/development/compilers/elm/packages/lamdera/default.nix
-@@ -8,16 +8,16 @@ let
-   os = if stdenv.hostPlatform.isDarwin then "macos" else "linux";
-   arch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64";
-   hashes = {
--    "x86_64-linux" = "15a69bfa98155651749e31c68d05a04fcf48bdccb86bce77b7c8872f545cecfa";
--    "aarch64-linux" = "68a16bbbd2ed0ee19c36112a4c2d0abca66cf17465747e55adf2596b0921f8d7";
--    "x86_64-darwin" = "af2c63a60a689091a01bfd212e0ce141a6d7ba61d34a585d8f83159d0ed39c6f";
--    "aarch64-darwin" = "06f9f7fdcbb392a0a8a5034baf915d2b95b2876255aa8df8397ddafd1e540b7a";
-+    "x86_64-linux" = "1i3mhm1swphkimm4dfdiyabxd6w3xni14cnlffz0da1p6a2x11v2";
-+    "aarch64-linux" = "0p7dxnnxh0nskbdaq5ldf33rqmbgj0ymhqdi89y3pk1yxjlk7bcf";
-+    "x86_64-darwin" = "0mw5a28nlq0ra69q5fcl2spmvc88qrffzw7ngh5fdmdmvkd9f3wb";
-+    "aarch64-darwin" = "0j20i5g92h8zx6p3hzxdrh298dkipxxhyvp28asddrxbiscfca1b";
-   };
- in
- 
- stdenv.mkDerivation rec {
-   pname = "lamdera";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchurl {
-     url = "https://static.lamdera.com/bin/lamdera-${version}-${os}-${arch}";
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     homepage = "https://lamdera.com";
--    license = lib.licenses.unfree;
-+    license = lib.licenses.bsd3;
-     description = "Delightful platform for full-stack web apps";
-     platforms = [
-       "aarch64-linux"
+- Unstable (26.05)
+
+### Package name
+
+rust-parallel
+
+### Upstream version
+
+1.21.0
+
+### Nixpkgs version
+
+1.20.0
+
+### Changelog
+
+https://github.com/aaronriekenberg/rust-parallel/releases/tag/v1.21.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@sedlund 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483700
