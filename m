@@ -1,12 +1,12 @@
 From: "PoshPoro" <poshestporo1@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] forgot to add patch
-Date: Sun, 25 Jan 2026 01:06:56 +0000
-Message-ID: <483517.patch.b2160aab65ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] etterna: Add patch file for replay file location change
+Date: Sun, 25 Jan 2026 01:06:57 +0000
+Message-ID: <483517.patch.fbe9c39cc8db@nixpkgs.nixlore.dev>
 In-Reply-To: <483517@nixpkgs.nixlore.dev>
 References: <483517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483517/commits/b2160aab65ec061bac278f75350ac982d8af1f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483517/commits/fbe9c39cc8dbb50024bac2df2a631aa4408abcf8
 X-GitHub-Login: PoshestPoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
