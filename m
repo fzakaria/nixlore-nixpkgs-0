@@ -1,15 +1,16 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "sirati" <sirati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-modules: use clr.localGpuTargets everywhere
-Date: Sun, 25 Jan 2026 18:57:22 +0000
-Message-ID: <482549.merged.1769367442@nixpkgs.nixlore.dev>
-In-Reply-To: <482549@nixpkgs.nixlore.dev>
-References: <482549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.219.4 -> 0.220.3
+Date: Sun, 25 Jan 2026 19:11:38 +0000
+Message-ID: <482367.c3797108412@nixpkgs.nixlore.dev>
+In-Reply-To: <482367@nixpkgs.nixlore.dev>
+References: <482367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482549
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482367#issuecomment-3797108412
+X-GitHub-Login: sirati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2592becc33625cc7e4cae28eb320fa91997d017.
+@vikingnope idk how to get the cargo hash, so could you do another pull request to update, there was a critical bug fixed
+https://github.com/zed-industries/zed/releases/tag/v0.220.6
