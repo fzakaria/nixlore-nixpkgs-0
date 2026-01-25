@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msgspec: 0.19.0 -> 0.20.0
-Date: Sat, 24 Jan 2026 19:16:48 +0000
-Message-ID: <470239.closed.1769282208@nixpkgs.nixlore.dev>
-In-Reply-To: <470239@nixpkgs.nixlore.dev>
-References: <470239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchItchIo: init
+Date: Sun, 25 Jan 2026 01:13:58 +0000
+Message-ID: <470088.r3703064825@nixpkgs.nixlore.dev>
+In-Reply-To: <470088@nixpkgs.nixlore.dev>
+References: <470088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470239
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470088#pullrequestreview-3703064825
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+This should really use `lib.extendMkDerivation` rather than an ad-hoc `lib.makeOverridable`
