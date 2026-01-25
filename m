@@ -1,52 +1,37 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atlauncher: 3.4.38.2 -> 3.4.40.2
-Date: Sun, 25 Jan 2026 07:34:17 +0000
-Message-ID: <483573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atlauncher: drop postPatch
+Date: Sun, 25 Jan 2026 07:34:18 +0000
+Message-ID: <483573.patch.aefe709b072a@nixpkgs.nixlore.dev>
+In-Reply-To: <483573@nixpkgs.nixlore.dev>
+References: <483573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483573/commits/aefe709b072ad6a8e888744734d4fddf8daca574
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this _doesn't_ fix #396123.
+UI tests were removed from the default set of tests upstream
 
-I didn't see the error mentioned in the issue _after_ the version bump, but given the previous upgrade attempts saw it intermittently, I think the rate limiting includes the launcher version as some unique key.
-
-Also note that I wasn't able to login, so I couldn't launch Minecraft; but I don't expect that to break with this version bump. I invite others to test this PR out.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ref: https://github.com/ATLauncher/ATLauncher/commit/0cc353e87e57e7cf8f52e20fbe05b22ced8f2633
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483573
-base-commit: e6cfdbc80633509f97cb1ef34980939dfdec822f
+ pkgs/by-name/at/atlauncher/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+index 2ec41ca791d2..068bce7b792c 100644
+--- a/pkgs/by-name/at/atlauncher/package.nix
++++ b/pkgs/by-name/at/atlauncher/package.nix
+@@ -33,11 +33,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-x8ch8BdUckweuwEvsOxYG2M5UmbW4fRjF/jJ6feIjIA=";
+   };
+ 
+-  postPatch = ''
+-    # exclude UI tests
+-    sed -i "/test {/a\    exclude '**/BasicLauncherUiTest.class'" build.gradle
+-  '';
+-
+   nativeBuildInputs = [
+     gradle
+     makeWrapper
