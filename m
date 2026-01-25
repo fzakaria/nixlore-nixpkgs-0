@@ -1,15 +1,27 @@
-From: "raffaelschneider" <raffaelschneider@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hx: init at 0.4.2
-Date: Sun, 25 Jan 2026 16:42:29 +0000
-Message-ID: <483671.c3796925922@nixpkgs.nixlore.dev>
-In-Reply-To: <483671@nixpkgs.nixlore.dev>
-References: <483671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.devShellTools.nixos: deprecate phases
+Date: Sun, 25 Jan 2026 16:44:06 +0000
+Message-ID: <483682.c3796927605@nixpkgs.nixlore.dev>
+In-Reply-To: <483682@nixpkgs.nixlore.dev>
+References: <483682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483671#issuecomment-3796925922
-X-GitHub-Login: raffaelschneider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483682#issuecomment-3796927605
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to v0.4.3 with correct hashes computed. The package should now build successfully.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483682`
+Commit: `37275c8058a48b82d7cc445d3a1e370329f28c09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tests.devShellTools.nixos
