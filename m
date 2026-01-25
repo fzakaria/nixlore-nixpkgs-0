@@ -1,19 +1,15 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.142.0 -> 0.144.0
-Date: Sun, 25 Jan 2026 19:49:27 +0000
-Message-ID: <478370.r3704203691@nixpkgs.nixlore.dev>
-In-Reply-To: <478370@nixpkgs.nixlore.dev>
-References: <478370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk-no-jcef-17: drop
+Date: Sun, 25 Jan 2026 21:32:41 +0000
+Message-ID: <478430.merged.1769376761@nixpkgs.nixlore.dev>
+In-Reply-To: <478430@nixpkgs.nixlore.dev>
+References: <478430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478370#pullrequestreview-3704203691
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478430
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and runs on `aarch64-darwin`.
-
-Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
+Merged into master as 96b20a8a0d15a6f0bf9088860148d626c9e14f28.
