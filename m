@@ -1,42 +1,64 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.grumphp: 2.17.0 -> 2.18.0
-Date: Sun, 25 Jan 2026 22:13:18 +0000
-Message-ID: <483779.patch.516c699fdb6e@nixpkgs.nixlore.dev>
-In-Reply-To: <483779@nixpkgs.nixlore.dev>
-References: <483779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update botocore packages
+Date: Sun, 25 Jan 2026 22:14:36 +0000
+Message-ID: <483780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483779/commits/516c699fdb6e4e05d5744d2805d54f4ad6883713
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483780
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/grumphp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* python3Packages.cfn-lint: 1.41.0 -> 1.43.4
+  * Diff: https://github.com/aws-cloudformation/cfn-lint/compare/v1.41.0...v1.43.4
+  * Changelog: https://github.com/aws-cloudformation/cfn-lint/blob/v1.43.4/CHANGELOG.md
+* python3Packages.aws-sam-translator: 1.103.0 -> 1.106.0
+  * Diff: https://github.com/aws/serverless-application-model/compare/v1.103.0...v1.106.0
+  * Changelog: https://github.com/aws/serverless-application-model/releases/tag/v1.106.0
+* python3Packages.aiobotocore: 2.24.2 -> 3.1.1
+  * Diff: https://github.com/aio-libs/aiobotocore/compare/2.24.2...3.1.1
+  * Changelog: https://github.com/aio-libs/aiobotocore/blob/3.1.1/CHANGES.rst
+* python3Packages.s3transfer: 0.13.1 -> 0.16.0
+  * Diff: https://github.com/boto/s3transfer/compare/0.13.1...0.16.0
+  * Changelog: https://github.com/boto/s3transfer/blob/0.16.0/CHANGELOG.rst
+* python3Packages.{botocore,boto3}: 1.40.18 -> 1.42.36
+  * Diff: https://github.com/boto/botocore/compare/1.40.18...1.42.36
+  * Changelog: https://github.com/boto/botocore/blob/1.42.36/CHANGELOG.rst
+* awscli: 1.42.18 -> 1.44.26
+  * Diff: https://github.com/aws/aws-cli/compare/1.42.18...1.44.26
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index 622996584858..9413e46f1f1b 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -7,16 +7,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "grumphp";
--  version = "2.17.0";
-+  version = "2.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpro";
-     repo = "grumphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g2V2clNI0+KzKAPStq1vJZ3gHpBV1EbduWBmzRnuzv8=";
-+    hash = "sha256-JNpgIba+Y3qURegZFNeBKwigynSVzSfaAxM2RwcILMc=";
-   };
- 
--  vendorHash = "sha256-lgXDxfBTCtGlrDzi+leeE8J8VIsaKpwyB1CUTUvdpMg=";
-+  vendorHash = "sha256-Abi+NIXqD8HVTI1OVimeYmzybKXGGNA+l2MHUkx7CpQ=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483780
+base-commit: 38b9d1c9196105fa0d2d916cf3876cf94097b089
