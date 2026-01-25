@@ -1,31 +1,36 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/run0: add a shebang to the run0 sudo-alias script
-Date: Sun, 25 Jan 2026 23:02:05 +0000
-Message-ID: <483795.patch.85d1295e040b@nixpkgs.nixlore.dev>
-In-Reply-To: <483795@nixpkgs.nixlore.dev>
-References: <483795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zodb: 6.1 -> 6.2 (python 3.14)
+Date: Sun, 25 Jan 2026 23:02:15 +0000
+Message-ID: <483794.c3797369673@nixpkgs.nixlore.dev>
+In-Reply-To: <483794@nixpkgs.nixlore.dev>
+References: <483794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483795/commits/85d1295e040b5ab420e51f7efda4352a7106facb
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483794#issuecomment-3797369673
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/run0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-index 430c03706063..22296a76c95e 100644
---- a/nixos/modules/security/run0.nix
-+++ b/nixos/modules/security/run0.nix
-@@ -8,7 +8,7 @@
- let
-   cfg = config.security.run0;
- 
--  sudoAlias = pkgs.writeScriptBin "sudo" ''
-+  sudoAlias = pkgs.writeShellScriptBin "sudo" ''
-     if [[ "$1" == -* ]]; then
-       echo "This script is a sudo-alias to systemd's run0 and does not support any sudo parameters."
-       exit 1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483794`
+Commit: `6418da566d405cb9030cecd963d9ad6e14f28da7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.zodb
+- python313Packages.zodb.dist
+- python314Packages.zodb
+- python314Packages.zodb.dist
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
