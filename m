@@ -1,51 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 5.3.0-2.25604.5 -> 5.4.0-2.26062.9
-Date: Sun, 25 Jan 2026 12:35:07 +0000
-Message-ID: <483089.c3796581777@nixpkgs.nixlore.dev>
-In-Reply-To: <483089@nixpkgs.nixlore.dev>
-References: <483089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity: skip fixup on darwin
+Date: Sun, 25 Jan 2026 12:35:48 +0000
+Message-ID: <483302.c3796582466@nixpkgs.nixlore.dev>
+In-Reply-To: <483302@nixpkgs.nixlore.dev>
+References: <483302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483089#issuecomment-3796581777
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483302#issuecomment-3796582466
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 483089`
-Commit: [`28e364016e6c2521bb6eb7d33a2c4de27ac4d73e`](https://github.com/NixOS/nixpkgs/commit/28e364016e6c2521bb6eb7d33a2c4de27ac4d73e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28e364016e6c2521bb6eb7d33a2c4de27ac4d73e..pull/483089/head))
-Merge: [`9d03fa740670dfb072bbcfe119fae4310824f1fe`](https://github.com/NixOS/nixpkgs/commit/9d03fa740670dfb072bbcfe119fae4310824f1fe)
-
-Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/21331309659
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- roslyn-ls
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- roslyn-ls
+I don't know about that fix because the person reports the issue still persists. I don't have a Mac, so I'm just guessing blindly. I have no idea what else could be causing the Darwin issues. See https://github.com/NixOS/nixpkgs/issues/483180#issuecomment-3794380547
