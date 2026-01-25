@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "alikindsys" <alikindsys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curv: 0.5-unstable-2026-01-17 -> 0.5-unstable-2026-01-23
-Date: Sun, 25 Jan 2026 19:50:52 +0000
-Message-ID: <483458.merged.1769370652@nixpkgs.nixlore.dev>
-In-Reply-To: <483458@nixpkgs.nixlore.dev>
-References: <483458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etterna: fix replay directory
+Date: Sun, 25 Jan 2026 19:52:31 +0000
+Message-ID: <483528.c3797151108@nixpkgs.nixlore.dev>
+In-Reply-To: <483528@nixpkgs.nixlore.dev>
+References: <483528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483458
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483528#issuecomment-3797151108
+X-GitHub-Login: alikindsys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c76ae2f741dc65e34221b20817ddc6b97fd356.
+@NixOS/nixpkgs-merge-bot merge
