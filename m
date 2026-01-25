@@ -1,29 +1,30 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Sun, 25 Jan 2026 00:19:32 +0000
-Message-ID: <483493.rc2724728790@nixpkgs.nixlore.dev>
-In-Reply-To: <483493.rc2724694911@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev> <483493.rc2724694911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xcaplib: 2.0.1-unstable-2025-03-20 -> 2.0.2
+Date: Sun, 25 Jan 2026 00:23:16 +0000
+Message-ID: <483164.c3795745467@nixpkgs.nixlore.dev>
+In-Reply-To: <483164@nixpkgs.nixlore.dev>
+References: <483164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#discussion_r2724728790
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483164#issuecomment-3795745467
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkfont/default.nix b/pkgs/build-support/mkfont/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      find -iname __MACOSX -type d -print0 | xargs -0 rm -rf
-> +
-> +      find -iname '*.ttf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/truetype
-> +      find -iname '*.ttc' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/truetype
-> +      find -iname '*.otf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/opentype
-> +      find -iname '*.bdf' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/misc
-> +      find -iname '*.otb' -print0 | xargs -0 -r install -m644 -D -t $out/share/fonts/misc
-> +      find -iname '*.psf' -print0 | xargs -0 -r install -m644 -D -t $out/share/consolefonts
+## `nixpkgs-review` result
 
-Actually, isn't that the same as doing nothing to these variables? the main cases would be when stdenv runs default phases that do exist, but we don't care about. I'm not very knowledgeable about phases, so then maybe these things don't matter then? 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-seems like the fixupPhase is the only one that really takes much time here, shrinking RPATH, we could honestly probably just handle that, maybe?
+Command: `nixpkgs-review pr 483164`
+Commit: `7403a54a12badb3c4580e2887525d539e51bdec8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.xcaplib
+- python313Packages.xcaplib.dist
+- python314Packages.xcaplib
+- python314Packages.xcaplib.dist
