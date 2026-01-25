@@ -1,33 +1,80 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] various: remove by-name overrides (part 1)
-Date: Sun, 25 Jan 2026 16:32:09 +0000
-Message-ID: <483681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] zeroad-unwrapped: remove top-level override
+Date: Sun, 25 Jan 2026 16:32:10 +0000
+Message-ID: <483681.patch.682ede8ddf52@nixpkgs.nixlore.dev>
+In-Reply-To: <483681@nixpkgs.nixlore.dev>
+References: <483681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483681/commits/682ede8ddf523f0ef03c593b1602a2325b68b39d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are all taken from #474456. My hope is that this PR is easier to review, and contains fewer (or no!) objectionable changes.
-
-## Things done
-
-- [x] 0 rebuilds.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483681
-base-commit: c65409508878d63185ee476dc35d43124e4304e2
+ pkgs/by-name/ze/zeroad-unwrapped/package.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix              |  5 -----
+ 2 files changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zeroad-unwrapped/package.nix b/pkgs/by-name/ze/zeroad-unwrapped/package.nix
+index 3a16aaf5c3b6..88b8637d90e9 100644
+--- a/pkgs/by-name/ze/zeroad-unwrapped/package.nix
++++ b/pkgs/by-name/ze/zeroad-unwrapped/package.nix
+@@ -4,7 +4,7 @@
+   perl,
+   fetchurl,
+   python3,
+-  fmt,
++  fmt_9,
+   libidn,
+   pkg-config,
+   spidermonkey_115,
+@@ -34,7 +34,7 @@
+   cxxtest,
+   freetype,
+   withEditor ? true,
+-  wxGTK,
++  wxGTK32,
+ }:
+ 
+ # You can find more instructions on how to build 0ad here:
+@@ -80,19 +80,19 @@ stdenv.mkDerivation rec {
+     gloox
+     nvidia-texture-tools
+     libsodium
+-    fmt
++    fmt_9
+     freetype
+     premake5
+     cxxtest
+   ]
+-  ++ lib.optional withEditor wxGTK;
++  ++ lib.optional withEditor wxGTK32;
+ 
+   env.NIX_CFLAGS_COMPILE = toString [
+     "-I${xorgproto}/include"
+     "-I${libX11.dev}/include"
+     "-I${libXcursor.dev}/include"
+     "-I${SDL2}/include/SDL2"
+-    "-I${fmt.dev}/include"
++    "-I${fmt_9.dev}/include"
+     "-I${nvidia-texture-tools.dev}/include"
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 344288d86e77..eee777b4bcfe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12473,11 +12473,6 @@ with pkgs;
+     yquake2-all-games
+     ;
+ 
+-  zeroad-unwrapped = callPackage ../by-name/ze/zeroad-unwrapped/package.nix {
+-    wxGTK = wxGTK32;
+-    fmt = fmt_9;
+-  };
+-
+   ### DESKTOP ENVIRONMENTS
+ 
+   arcan-wrapped = arcan.wrapper.override { };
