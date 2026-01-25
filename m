@@ -1,55 +1,45 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] g-wrap: remove top-level override
-Date: Sun, 25 Jan 2026 17:03:35 +0000
-Message-ID: <483690.patch.f44cfd1f47eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gwrap: remove alias
+Date: Sun, 25 Jan 2026 17:03:36 +0000
+Message-ID: <483690.patch.b19e26917ad3@nixpkgs.nixlore.dev>
 In-Reply-To: <483690@nixpkgs.nixlore.dev>
 References: <483690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/f44cfd1f47ebf14ad0fafc8759d816a642905368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/b19e26917ad387e9a099d72bf6f6ef53cb0199d1
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
- pkgs/by-name/g-/g-wrap/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix    | 3 ---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/g-/g-wrap/package.nix b/pkgs/by-name/g-/g-wrap/package.nix
-index f31445c28561..2c410bd7c602 100644
---- a/pkgs/by-name/g-/g-wrap/package.nix
-+++ b/pkgs/by-name/g-/g-wrap/package.nix
-@@ -2,7 +2,7 @@
-   fetchurl,
-   lib,
-   stdenv,
--  guile,
-+  guile_2_2,
-   guile-lib,
-   libffi,
-   pkg-config,
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   # Note: Glib support is optional, but it's quite useful (e.g., it's used by
-   # Guile-GNOME).
-   buildInputs = [
--    guile
-+    guile_2_2
-     glib
-     guile-lib
-   ];
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5a0a032508a3..117509bec4f1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -816,6 +816,7 @@ mapAliases {
+   guile-disarchive = throw "'guile-disarchive' has been renamed to/replaced by 'disarchive'"; # Converted to throw 2025-10-27
+   guile-sdl = throw "guile-sdl has been removed, as it was broken"; # Added 2025-08-25
+   gutenprintBin = gutenprint-bin; # Added 2025-08-21
++  gwrap = warnAlias "The 'gwrap' alias has been removed. The correct name of the package is 'g-wrap'" g-wrap; # Added 2026-01-25
+   gxneur = throw "'gxneur' has been removed due to lack of maintenance and reliance on gnome2 and 2to3."; # Added 2025-08-17
+   hacpack = throw "hacpack has been removed from nixpkgs, as it has been taken down upstream"; # Added 2025-09-26
+   harmony-music = throw "harmony-music is unmaintained and has been removed"; # Added 2025-08-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd2c7d907ec4..4a1bdcee0f0a 100644
+index 4a1bdcee0f0a..b48374fd69e4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6102,9 +6102,6 @@ with pkgs;
+@@ -6101,8 +6101,6 @@ with pkgs;
+ 
    griffe = with python3Packages; toPythonApplication griffe;
  
-   gwrap = g-wrap;
--  g-wrap = callPackage ../by-name/g-/g-wrap/package.nix {
--    guile = guile_2_2;
--  };
- 
+-  gwrap = g-wrap;
+-
    hadolint =
      # TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
+     (
