@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "denyago" <denyago@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] en-croissant: 0.11.1 -> 0.12.2
-Date: Sun, 25 Jan 2026 11:17:39 +0000
-Message-ID: <483350.c3796458370@nixpkgs.nixlore.dev>
-In-Reply-To: <483350@nixpkgs.nixlore.dev>
-References: <483350@nixpkgs.nixlore.dev>
+Subject: Re: mactop: 2.0.5 fails to build
+Date: Sun, 25 Jan 2026 11:19:15 +0000
+Message-ID: <483467.c3796460031@nixpkgs.nixlore.dev>
+In-Reply-To: <483467@nixpkgs.nixlore.dev>
+References: <483467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483350#issuecomment-3796458370
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483467#issuecomment-3796460031
+X-GitHub-Login: denyago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the initiative.
-A small thing: please take out the `v` from the commit message and PR title
+@yzhou216, no [2.0.5](https://github.com/metaspartan/mactop/releases/tag/v2.0.5) as per `[1/0/1 built, 0.0 MiB DL] building mactop-2.0.5 (buildPhase): Building subPackag`.
