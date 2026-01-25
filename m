@@ -1,41 +1,52 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_014/100]_mutter:_49.2_=E2=86=92_49.3?=
-Date: Sun, 25 Jan 2026 11:15:40 +0000
-Message-ID: <483612.patch.b90b0db0d692@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python313Packages.yourdfpy: migrate to finalAttrs
+Date: Sun, 25 Jan 2026 11:15:41 +0000
+Message-ID: <483612.patch.076b3287ce79@nixpkgs.nixlore.dev>
 In-Reply-To: <483612@nixpkgs.nixlore.dev>
 References: <483612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/b90b0db0d69232bb7c95390c5e2a930915521c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/076b3287ce79b7587210ee21e73f11b9ace9f0ee
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/49.2...49.3
 ---
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yourdfpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 7e4936322523..7dce4468738a 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -71,7 +71,7 @@
+diff --git a/pkgs/development/python-modules/yourdfpy/default.nix b/pkgs/development/python-modules/yourdfpy/default.nix
+index d1b8bdda4a2e..625b2dbee0bb 100644
+--- a/pkgs/development/python-modules/yourdfpy/default.nix
++++ b/pkgs/development/python-modules/yourdfpy/default.nix
+@@ -19,7 +19,7 @@
+   pytest-cov-stub,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "49.2";
-+  version = "49.3";
- 
-   outputs = [
-     "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-J2ORoIDlCVaSQKyGECVdd4q2qIoyUPmxd0AlXxNOPAo=";
-+    hash = "sha256-nvH2HW/kAcyj/L5tmjsqT5tCY4y/hENzVmamGWSo8MM=";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "yourdfpy";
+   version = "0.0.60";
+   pyproject = true;
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "clemense";
+     repo = "yourdfpy";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tXFrwtxjLvHNxT/MhrAiV2CGcbKj1JRi/Yo8Qt6UBfk=";
    };
  
-   mesonFlags = [
+@@ -55,9 +55,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python parser for URDFs";
+     homepage = "https://github.com/clemense/yourdfpy/";
+-    changelog = "https://github.com/clemense/yourdfpy/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/clemense/yourdfpy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ nim65s ];
+     mainProgram = "yourdfpy";
+   };
+-}
++})
