@@ -1,16 +1,15 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reevr: init at 1.4.0
-Date: Sun, 25 Jan 2026 09:30:38 +0000
-Message-ID: <482839.c3796270742@nixpkgs.nixlore.dev>
-In-Reply-To: <482839@nixpkgs.nixlore.dev>
-References: <482839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-documentserver: reintroduce mobile assets
+Date: Sun, 25 Jan 2026 09:56:07 +0000
+Message-ID: <483023.merged.1769334967@nixpkgs.nixlore.dev>
+In-Reply-To: <483023@nixpkgs.nixlore.dev>
+References: <483023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#issuecomment-3796270742
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483023
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I've made PRs for these packages a couple of months ago. Why these were merged while mine stay without attention? No pressure, just want to know the process to get my other PRs reviewed :/
-https://github.com/NixOS/nixpkgs/pull/460099 https://github.com/NixOS/nixpkgs/pull/460260 https://github.com/NixOS/nixpkgs/pull/460273 https://github.com/NixOS/nixpkgs/pull/460283
+Merged into master as 8f0cbd3e33065023b1db887218f4067acf42cead.
