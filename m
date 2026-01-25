@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gwcs: 1.0.0 -> 1.0.1
-Date: Sun, 25 Jan 2026 14:12:35 +0000
-Message-ID: <483578.c3796724614@nixpkgs.nixlore.dev>
-In-Reply-To: <483578@nixpkgs.nixlore.dev>
-References: <483578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: 1.1.0 -> 1.13.3
+Date: Sun, 25 Jan 2026 14:12:54 +0000
+Message-ID: <483640.c3796724980@nixpkgs.nixlore.dev>
+In-Reply-To: <483640@nixpkgs.nixlore.dev>
+References: <483640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483578#issuecomment-3796724614
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483640#issuecomment-3796724980
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,35 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483578`
-Commit: `3d578e8848eacff460b6ad40e1e69761206a1670`
+Command: `nixpkgs-review pr 483640`
+Commit: `60195eec3d3f8506e7dfdaff1d5154084e34aa2a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.aplpy
-- python313Packages.aplpy.dist
-- python313Packages.gwcs
-- python313Packages.gwcs.dist
-- python313Packages.pvextractor
-- python313Packages.pvextractor.dist
-- python313Packages.reproject
-- python313Packages.reproject.dist
-- python313Packages.spectral-cube
-- python313Packages.spectral-cube.dist
-- python313Packages.sunpy
-- python313Packages.sunpy.dist
-- python314Packages.aplpy
-- python314Packages.aplpy.dist
-- python314Packages.gwcs
-- python314Packages.gwcs.dist
-- python314Packages.pvextractor
-- python314Packages.pvextractor.dist
-- python314Packages.reproject
-- python314Packages.reproject.dist
-- python314Packages.spectral-cube
-- python314Packages.spectral-cube.dist
-- python314Packages.sunpy
-- python314Packages.sunpy.dist
+- mago
