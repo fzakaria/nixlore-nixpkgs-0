@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.15.0 -> 1.15.2
-Date: Sun, 25 Jan 2026 10:41:44 +0000
-Message-ID: <483542.merged.1769337704@nixpkgs.nixlore.dev>
-In-Reply-To: <483542@nixpkgs.nixlore.dev>
-References: <483542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
+Date: Sun, 25 Jan 2026 10:55:23 +0000
+Message-ID: <483254.r3703714848@nixpkgs.nixlore.dev>
+In-Reply-To: <483254@nixpkgs.nixlore.dev>
+References: <483254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483542
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483254#pullrequestreview-3703714848
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 695a3abc334d690a822d7bf14808063779e18012.
+Approved.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
