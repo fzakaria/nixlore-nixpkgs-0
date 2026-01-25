@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.grafana_grafana: 4.23.0 -> 4.25.0
-Date: Sun, 25 Jan 2026 09:55:25 +0000
-Message-ID: <483600.patch.68ff3be88072@nixpkgs.nixlore.dev>
-In-Reply-To: <483600@nixpkgs.nixlore.dev>
-References: <483600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepods: init at 0.1.0-unstable-2025-12-07
+Date: Sun, 25 Jan 2026 09:57:39 +0000
+Message-ID: <483597.c3796343572@nixpkgs.nixlore.dev>
+In-Reply-To: <483597@nixpkgs.nixlore.dev>
+References: <483597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483600/commits/68ff3be880725a94653558ab64436eb4b6e87a6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483597#issuecomment-3796343572
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index dcadcab4e118..b488ba390b04 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -472,13 +472,13 @@
-     "vendorHash": "sha256-mzDFyk2oImRXt72kFV5Ln++ScgoecpJEJtzUKjvCaws="
-   },
-   "grafana_grafana": {
--    "hash": "sha256-gfS+sJREaObaXSgfVK7oUAgm05EqSRhiLauGP6V9Vhw=",
-+    "hash": "sha256-EO18AHTtuchRpHxcXa5shmCpoLR91Ows8doBUTjollI=",
-     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
-     "owner": "grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v4.23.0",
-+    "rev": "v4.25.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-sP86GbNZUmltn5a7AREyw54Fa3eFNwW/lMIFZIEj/Bo="
-+    "vendorHash": "sha256-5+nBYEAdiyNYsZsWvghciCYixQB3ojRlpSiSdjNWDHY="
-   },
-   "gridscale_gridscale": {
-     "hash": "sha256-FAKvQ/MEod5Ck0PG4ffQ+gQp6zZ0JDRXPOrOiDpWMls=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483597`
+Commit: `5829878640f2918caf04eceec5ad97a00d51bc3c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- librepods
+- nixpkgs-manual
