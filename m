@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustical: 0.12.1 -> 0.12.5
-Date: Sun, 25 Jan 2026 19:19:37 +0000
-Message-ID: <483730.patch.66472f7957f8@nixpkgs.nixlore.dev>
-In-Reply-To: <483730@nixpkgs.nixlore.dev>
-References: <483730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: remove by-name overrides (part 2)
+Date: Sun, 25 Jan 2026 19:22:27 +0000
+Message-ID: <483689.c3797122506@nixpkgs.nixlore.dev>
+In-Reply-To: <483689@nixpkgs.nixlore.dev>
+References: <483689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483730/commits/66472f7957f81fb873b733c15836a7a5eca07c1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483689#issuecomment-3797122506
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm aware that that objection has been made in the past. (See also #469771, where Aleksanaa noted that others have made that objection, but where no objection was made.)
 
-diff --git a/pkgs/by-name/ru/rustical/package.nix b/pkgs/by-name/ru/rustical/package.nix
-index 13c962e0d9a2..a3766b61e419 100644
---- a/pkgs/by-name/ru/rustical/package.nix
-+++ b/pkgs/by-name/ru/rustical/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustical";
--  version = "0.12.1";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "lennart-k";
-     repo = "rustical";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+JWpb0Hi8qyVjnwsxlYAlrqH3GhLqTFj2tbAWFIN+mg=";
-+    hash = "sha256-egvvC5XGnf3TeDTk2AwaZV6M6zHurQZ5/jdd19382Tc=";
-   };
- 
--  cargoHash = "sha256-TNIAdxOmAgZOGe3aBcKmeEzuGP8LuhGNDMNY/MUwiTw=";
-+  cargoHash = "sha256-QbEZuPQI6ZPOT5mUFPou5Q8SQK4ejMBttM4egD1FzdE=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ];
+My opinion is:
+* Yeah, it could be taken as a breaking change, that's why I'm not backporting it. :)
+* The breaking change (if it even counts as one) is absolutely worth it: at a minimum, it will enable substantial simplification of nixpkgs-vet (NixOS/nixpkgs-vet#181), which will allow us to add support for other by-name directories in a clean and easy manner.
