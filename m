@@ -1,51 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.0 -> 1.2026.1
-Date: Sun, 25 Jan 2026 20:26:34 +0000
-Message-ID: <483636.c3797194575@nixpkgs.nixlore.dev>
-In-Reply-To: <483636@nixpkgs.nixlore.dev>
-References: <483636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] codex: 0.86.0 -> 0.87.0
+Date: Sun, 25 Jan 2026 20:27:17 +0000
+Message-ID: <483751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483636#issuecomment-3797194575
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483751
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #480965.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 483636`
-Commit: [`9aee2c87738f7a2bbfbfd5ec127b3a645f0e6590`](https://github.com/NixOS/nixpkgs/commit/9aee2c87738f7a2bbfbfd5ec127b3a645f0e6590) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9aee2c87738f7a2bbfbfd5ec127b3a645f0e6590..pull/483636/head))
-Merge: [`f7e14a302aa06d9f05c592ec82b662fe466c768f`](https://github.com/NixOS/nixpkgs/commit/f7e14a302aa06d9f05c592ec82b662fe466c768f)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21338942776
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plantuml-server
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- plantuml-server
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- plantuml-server
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- plantuml-server
+GitHub: https://github.com/NixOS/nixpkgs/pull/483751
+base-commit: d7ce475e6bf95e7c66c6c980b959a0445d7b9abd
