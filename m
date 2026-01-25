@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] turingplus: init at 6.2.1, opentxl: init at 11.3.7
-Date: Sat, 24 Jan 2026 00:47:23 +0000
-Message-ID: <446211.merged.1769215643@nixpkgs.nixlore.dev>
-In-Reply-To: <446211@nixpkgs.nixlore.dev>
-References: <446211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor architecture
+Date: Sun, 25 Jan 2026 16:08:40 +0000
+Message-ID: <446307.c3796877777@nixpkgs.nixlore.dev>
+In-Reply-To: <446307@nixpkgs.nixlore.dev>
+References: <446307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446211
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446307#issuecomment-3796877777
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02565e88bda1ee6b4278c43a07ad72ebf5c87e52.
+After updating to the latest version (from a version dating before the comments that required some adaptations in my config), `systemctl status crowdsec.service` now shows it has an error on startup:
+
+`plugin broker: loading plugin: fork/exec /var/lib/crowdsec/plugins/notification-http: operation not permitted`
+
+Any idea how to fix this ?
+
+```
+janv. 25 16:59:02 aero-server systemd[1]: Starting CrowdSec Security Engine...
+janv. 25 16:59:03 aero-server crowdsec[96718]: time="2026-01-25T16:59:03+01:00" level=info msg="Loading yaml file: '/etc/crowdsec/config.yaml' with additional values from '/etc/crowdsec/config.yaml.local'"
+janv. 25 16:59:03 aero-server crowdsec[96718]: time="2026-01-25T16:59:03+01:00" level=debug msg="starting plugin" args="[/var/lib/crowdsec/plugins/notification-http]" module=plugin path=/var/lib/crowdsec/plugins/notification-http
+janv. 25 16:59:03 aero-server crowdsec[96718]: time="2026-01-25T16:59:03+01:00" level=fatal msg="api server init: plugin broker: loading plugin: fork/exec /var/lib/crowdsec/plugins/notification-http: operation not permitted"
+janv. 25 16:59:03 aero-server systemd[1]: crowdsec.service: Control process exited, code=exited, status=1/FAILURE
+```
