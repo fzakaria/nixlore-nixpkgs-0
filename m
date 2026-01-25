@@ -1,93 +1,110 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PoshPoro" <poshestporo1@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] etterna: fix replay directory location
-Date: Sun, 25 Jan 2026 01:07:02 +0000
-Message-ID: <483517.patch.46b0494f7164@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] etterna: Add patch file for replay file location change
+Date: Sun, 25 Jan 2026 01:07:03 +0000
+Message-ID: <483517.patch.bd5da600ae6d@nixpkgs.nixlore.dev>
 In-Reply-To: <483517@nixpkgs.nixlore.dev>
 References: <483517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483517/commits/46b0494f716441214a1e1493d4f056ff70916bfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483517/commits/bd5da600ae6da0aa59a7529518ddc28cd8bed31f
 X-GitHub-Login: PoshestPoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/etterna/package.nix  | 35 ++++++++++++++--------------
- pkgs/by-name/fz/fzf-make/package.nix |  6 ++---
- 2 files changed, 21 insertions(+), 20 deletions(-)
+ .../et/etterna/0002-change-replay-dirs.patch  | 85 +++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/et/etterna/0002-change-replay-dirs.patch
 
-diff --git a/pkgs/by-name/et/etterna/package.nix b/pkgs/by-name/et/etterna/package.nix
-index 842495a98dab..2b68167f4423 100644
---- a/pkgs/by-name/et/etterna/package.nix
-+++ b/pkgs/by-name/et/etterna/package.nix
-@@ -1,20 +1,20 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  makeDesktopItem,
--  copyDesktopItems,
--  # deps
--  cmake,
--  pkg-config,
--  openssl,
--  libGLU,
--  xorg,
--  alsa-lib,
--  libjack2,
--  libpulseaudio,
--  libogg,
--  sse2neon,
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, makeDesktopItem
-+, copyDesktopItems
-+, # deps
-+  cmake
-+, pkg-config
-+, openssl
-+, libGLU
-+, xorg
-+, alsa-lib
-+, libjack2
-+, libpulseaudio
-+, libogg
-+, sse2neon
-+,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "etterna";
-@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # https://github.com/etternagame/etterna/pull/1396
-     ./0001-Add-aarch64-linux-support.patch
-+    ./0002-change-replay-dirs.patch
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/fz/fzf-make/package.nix b/pkgs/by-name/fz/fzf-make/package.nix
-index 9bce264bc85b..789c44dbac92 100644
---- a/pkgs/by-name/fz/fzf-make/package.nix
-+++ b/pkgs/by-name/fz/fzf-make/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fzf-make";
--  version = "0.65.0";
-+  version = "0.67.0";
- 
-   src = fetchFromGitHub {
-     owner = "kyu08";
-     repo = "fzf-make";
-     tag = "v${version}";
--    hash = "sha256-KL2dRyfwwa365hEMeVixAP9DFx3QObJVeesj95tOUmo=";
-+    hash = "sha256-ciUixT+ELBL90rPe1wUyp41ZL2a6YhEDY+n66cOB1xk=";
-   };
- 
--  cargoHash = "sha256-QaR0Se8ecNKj7OcngwEOrK63VT200D+/Xm3RaIiLdec=";
-+  cargoHash = "sha256-pVkoxMYcPUjzpN3nbyECtLS8wXo78P1ybOdl3P05Zkc=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
- 
+diff --git a/pkgs/by-name/et/etterna/0002-change-replay-dirs.patch b/pkgs/by-name/et/etterna/0002-change-replay-dirs.patch
+new file mode 100644
+index 000000000000..211891de09f7
+--- /dev/null
++++ b/pkgs/by-name/et/etterna/0002-change-replay-dirs.patch
+@@ -0,0 +1,85 @@
++diff --git a/src/Etterna/Models/HighScore/Replay.cpp b/src/Etterna/Models/HighScore/Replay.cpp
++index 77e85b7ca0..aa70c42555 100644
++--- a/src/Etterna/Models/HighScore/Replay.cpp
+++++ b/src/Etterna/Models/HighScore/Replay.cpp
++@@ -156,7 +156,7 @@ auto
++ Replay::GetNoteData(Steps* pSteps, bool bTransform) -> NoteData
++ {
++ 	if (pSteps == nullptr) {
++-		pSteps = GetSteps();	
+++		pSteps = GetSteps();
++ 	}
++ 	if (pSteps != nullptr) {
++ 		auto noteData = pSteps->GetNoteData();
++@@ -344,7 +344,7 @@ Replay::WriteReplayData() -> bool
++ 		return false;
++ 	}
++ 
++-	const auto path = FULL_REPLAY_DIR + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(FULL_REPLAY_DIR + scoreKey);
++ 
++ 	std::ofstream fileStream(path, std::ios::binary);
++ 	if (!fileStream) {
++@@ -412,7 +412,7 @@ Replay::WriteInputData() -> bool
++ 		SetHighScoreMods();
++ 	}
++ 
++-	const auto path = INPUT_DATA_DIR + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(INPUT_DATA_DIR + scoreKey);
++ 	const auto path_z = path + "z";
++ 
++ 	std::ofstream fileStream(path, std::ios::binary);
++@@ -566,7 +566,7 @@ Replay::LoadInputData(const std::string& replayDir) -> bool
++ 		return loadResultInputData;
++ 	}
++ 
++-	const auto path = replayDir + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(replayDir + scoreKey);
++ 	const auto path_z = path + "z";
++ 	std::vector<InputDataEvent> readInputs;
++ 	std::vector<HoldReplayResult> vHoldReplayDataVector;
++@@ -827,7 +827,7 @@ Replay::LoadReplayDataBasic(const std::string& replayDir) -> bool
++ 	std::string profiledir;
++ 	std::vector<int> vNoteRowVector;
++ 	std::vector<float> vOffsetVector;
++-	const auto path = replayDir + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(replayDir + scoreKey);
++ 
++ 	std::ifstream fileStream(path, std::ios::binary);
++ 	std::string line;
++@@ -917,7 +917,7 @@ Replay::LoadReplayDataFull(const std::string& replayDir) -> bool
++ 	std::vector<int> vTrackVector;
++ 	std::vector<TapNoteType> vTapNoteTypeVector;
++ 	std::vector<HoldReplayResult> vHoldReplayDataVector;
++-	const auto path = replayDir + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(replayDir + scoreKey);
++ 
++ 	std::ifstream fileStream(path, std::ios::binary);
++ 	std::string line;
++@@ -1050,7 +1050,7 @@ Replay::LoadOnlineDataFromDisk(const std::string& replayDir) -> bool
++ 	std::vector<int> tracks;
++ 	std::vector<int> rows;
++ 	std::vector<TapNoteType> types;
++-	const auto path = replayDir + scoreKey;
+++	const auto path = FILEMAN->ResolvePath(replayDir + scoreKey);
++ 
++ 	std::ifstream fileStream(path, std::ios::binary);
++ 
++@@ -1409,7 +1409,7 @@ Replay::GeneratePrimitiveVectors() -> bool
++ 			return true;
++ 		}
++ 	}
++-	
+++
++ 	if (!LoadInputData()) {
++ 		if (useReprioritizedNoterows) {
++ 			if (!GenerateInputData()) {
++@@ -2900,7 +2900,7 @@ Replay::GenerateInputData() -> bool
++ 			evt.nearestTapNoterow = noterow;
++ 			evt.offsetFromNearest = offset;
++ 			evt.songPositionSeconds = positionSeconds;
++-			
+++
++ 			InputDataEvent lift_evt(evt);
++ 			lift_evt.is_press = !lift_evt.is_press;
++ 			lift_evt.songPositionSeconds =
