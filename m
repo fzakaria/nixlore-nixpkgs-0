@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.11.10 -> 0.11.11
-Date: Sun, 25 Jan 2026 16:15:31 +0000
-Message-ID: <483677.patch.14377b17ccb6@nixpkgs.nixlore.dev>
-In-Reply-To: <483677@nixpkgs.nixlore.dev>
-References: <483677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veridian: add updateScript
+Date: Sun, 25 Jan 2026 16:17:12 +0000
+Message-ID: <483678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483677/commits/14377b17ccb6f5d109b4f727c82cc643ced72ce8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483678
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Addresses https://github.com/NixOS/nixpkgs/pull/466822#pullrequestreview-3688369961
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 4ae0088d3625..92353e205628 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS/JSON) wrapper plugin";
--  hash = "sha256-P5mAFdr+vw6ogju0Qg6E9sbuTASaZD1Wr4BHt70lCy8=";
-+  hash = "sha256-RQAApULPcEGBUeEUZsJic1yEkmP5XMzbzazfSc5e1uw=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -17,6 +17,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.11.10.wasm";
--  version = "0.11.10";
-+  url = "https://plugins.dprint.dev/biome-0.11.11.wasm";
-+  version = "0.11.11";
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483678
+base-commit: da1a98afa33751284b2ece09b1fd9f5f5e7372e9
