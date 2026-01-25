@@ -1,15 +1,32 @@
-From: "kenshineto" <kenshineto@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Sun, 25 Jan 2026 01:26:57 +0000
-Message-ID: <480355.c3795802085@nixpkgs.nixlore.dev>
-In-Reply-To: <480355@nixpkgs.nixlore.dev>
-References: <480355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2025.2.2.8 -> 2025.2.3.9
+Date: Sun, 25 Jan 2026 01:48:01 +0000
+Message-ID: <480515.r3703077821@nixpkgs.nixlore.dev>
+In-Reply-To: <480515@nixpkgs.nixlore.dev>
+References: <480515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3795802085
-X-GitHub-Login: kenshineto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480515#pullrequestreview-3703077821
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also @GwendalBeaumont could you rename this issue to something along the lines of 'Broken EAP-TLS though wpa_supplicant', as that would more align with the real issue. :)
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480515`
+Commit: `6e5f736d5266c8ce6f7b475c98d8d682007ad469`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- android-studio
+- nixpkgs-manual
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
