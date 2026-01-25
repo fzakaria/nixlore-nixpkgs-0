@@ -1,20 +1,59 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pygame-{original,ce}: skip failing tests
-Date: Sun, 25 Jan 2026 23:00:01 +0000
-Message-ID: <483604.c3797364570@nixpkgs.nixlore.dev>
-In-Reply-To: <483604@nixpkgs.nixlore.dev>
-References: <483604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: 0.27.0 -> 1.1.0
+Date: Sun, 25 Jan 2026 23:00:25 +0000
+Message-ID: <483793.c3797365039@nixpkgs.nixlore.dev>
+In-Reply-To: <483793@nixpkgs.nixlore.dev>
+References: <483793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483604#issuecomment-3797364570
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483793#issuecomment-3797365039
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe there is a precedent for not being too familiar with the `nixos/` part of nixpkgs and still being granted the commit-bit.
-And the fact that you know where you may be confident and where you should defer to others is in my view only positive.
-Do not feel pressured to review and merge PRs outside your comfort zone/area of expertise just because of a commit bit.
+## `nixpkgs-review` result for [#483793](https://github.com/NixOS/nixpkgs/pull/483793)
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I'm typing up a nomination now, what pronouns may I refer to you with?
+Command: `nixpkgs-review pr 483793`
+Commit: [`71c9b3ff5d46b798f6001e3bdb378cecb7d7fc76`](https://github.com/NixOS/nixpkgs/commit/71c9b3ff5d46b798f6001e3bdb378cecb7d7fc76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71c9b3ff5d46b798f6001e3bdb378cecb7d7fc76..pull/483793/head))
+Merge: [`1eb341141967f3cffa83ea141eb735800459dcf2`](https://github.com/NixOS/nixpkgs/commit/1eb341141967f3cffa83ea141eb735800459dcf2)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21340926375
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Packages.castor
+- php83Packages.castor
+- phpPackages.castor (php84Packages.castor)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Packages.castor
+- php83Packages.castor
+- phpPackages.castor (php84Packages.castor)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Packages.castor
+- php83Packages.castor
+- phpPackages.castor (php84Packages.castor)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Packages.castor
+- php83Packages.castor
+- phpPackages.castor (php84Packages.castor)
