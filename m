@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2025-11-20 -> 2026-01-25
-Date: Sun, 25 Jan 2026 09:29:04 +0000
-Message-ID: <483460.c3796269071@nixpkgs.nixlore.dev>
-In-Reply-To: <483460@nixpkgs.nixlore.dev>
-References: <483460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifile: 0.9.14.0 -> 0.9.15.1
+Date: Sun, 25 Jan 2026 09:29:15 +0000
+Message-ID: <483388.c3796269260@nixpkgs.nixlore.dev>
+In-Reply-To: <483388@nixpkgs.nixlore.dev>
+References: <483388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483460#issuecomment-3796269071
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483388#issuecomment-3796269260
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe another bump before we merge?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483388`
+Commit: `36fadaf216daec0f6acf1eb663a448ec84ded50e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hifile
