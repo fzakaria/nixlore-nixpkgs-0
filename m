@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{pygame,pytest-markdown-docs,pysdl2}: fix build
-Date: Sun, 25 Jan 2026 22:55:27 +0000
-Message-ID: <483784.merged.1769381727@nixpkgs.nixlore.dev>
-In-Reply-To: <483784@nixpkgs.nixlore.dev>
-References: <483784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phing: 3.1.0 -> 3.1.1
+Date: Sun, 25 Jan 2026 22:56:19 +0000
+Message-ID: <483787.merged.1769381779@nixpkgs.nixlore.dev>
+In-Reply-To: <483787@nixpkgs.nixlore.dev>
+References: <483787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483784
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483787
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 65ae195c987d18ef2ec4e0e217c69214e553d9a8.
+Merged into master as 8ce3e6b69eadbef75a7a964ef81c6c20fa8efa1f.
