@@ -1,17 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: remove by-name overrides (part 3)
-Date: Sun, 25 Jan 2026 21:24:20 +0000
-Message-ID: <483690.r3704255765@nixpkgs.nixlore.dev>
-In-Reply-To: <483690@nixpkgs.nixlore.dev>
-References: <483690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] codex: 0.88.0 -> 0.89.0
+Date: Sun, 25 Jan 2026 21:27:00 +0000
+Message-ID: <483765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690#pullrequestreview-3704255765
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #483118.
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483765
+base-commit: 1d9fd067ffc08eb9db02fb217b6a60c8761e09ba
