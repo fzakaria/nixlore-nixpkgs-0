@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wikipedia-api: 0.8.1 -> 0.9.0
-Date: Sun, 25 Jan 2026 23:48:52 +0000
-Message-ID: <483808.patch.188d81ad111f@nixpkgs.nixlore.dev>
-In-Reply-To: <483808@nixpkgs.nixlore.dev>
-References: <483808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jhentai, gpt-box, evolve-core, convertall: drop
+Date: Sun, 25 Jan 2026 23:51:27 +0000
+Message-ID: <483563.rc2726032728@nixpkgs.nixlore.dev>
+In-Reply-To: <483563.rc2726010986@nixpkgs.nixlore.dev>
+References: <483563@nixpkgs.nixlore.dev> <483563.rc2726010986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483808/commits/188d81ad111fcee3ed860aea71f333f2b1d5f6cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483563#discussion_r2726032728
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wikipedia-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -795,6 +797,7 @@ mapAliases {
+>    goocanvas = warnAlias "'goocanvas' has been renamed to goocanvas_1" goocanvas_1; # Added 2026-01-17
+>    gphotos-sync = throw "'gphotos-sync' has been removed, as it was archived upstream due to API changes that ceased its functions"; # Added 2025-11-06
+>    gprbuild-boot = throw "'gprbuild-boot' has been renamed to/replaced by 'gnatPackages.gprbuild-boot'"; # Converted to throw 2025-10-27
+> +  gpt-box = throw "'gpt-box' has been removed, as it is unmaintained"; # Added 2026-01-25
 
-diff --git a/pkgs/development/python-modules/wikipedia-api/default.nix b/pkgs/development/python-modules/wikipedia-api/default.nix
-index 67183f19e39d..bd3ec4f13d50 100644
---- a/pkgs/development/python-modules/wikipedia-api/default.nix
-+++ b/pkgs/development/python-modules/wikipedia-api/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "wikipedia-api";
--  version = "0.8.1";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "martin-majlis";
-     repo = "Wikipedia-API";
-     tag = "v${version}";
--    hash = "sha256-5wi1HVkD36RnmIAKSKRYTc30HtYMiFrRoYzZRWENd/M=";
-+    hash = "sha256-kIZnKb0dzvXBgK1UNoG0gVIy5BvHnOjZbRo+xsLeQ/g=";
-   };
- 
-   build-system = [ setuptools ];
+The upstream was last updated 5 months ago, which isn't too long ago.
