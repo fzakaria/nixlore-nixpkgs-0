@@ -1,19 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cccc: mark for removal (`gcc-15` build failure)
-Date: Sun, 25 Jan 2026 15:07:35 +0000
-Message-ID: <483637.r3703959242@nixpkgs.nixlore.dev>
-In-Reply-To: <483637@nixpkgs.nixlore.dev>
-References: <483637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.tree-sitter-orgmode: fix build with strictDeps
+Date: Sun, 25 Jan 2026 15:08:37 +0000
+Message-ID: <483635.merged.1769353717@nixpkgs.nixlore.dev>
+In-Reply-To: <483635@nixpkgs.nixlore.dev>
+References: <483635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483637#pullrequestreview-3703959242
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483635
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Upstream is indeed unmaintained since 2006
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Merged into master as ac8d05ea188755719cf6e3e54026646d95480b07.
