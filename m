@@ -1,35 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gamescope: remove all-packages.nix override
-Date: Sun, 25 Jan 2026 20:18:38 +0000
-Message-ID: <483747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gamescope: change a default and remove some all-packages.nix arguments
+Date: Sun, 25 Jan 2026 20:18:39 +0000
+Message-ID: <483747.patch.5703b0c8f8ad@nixpkgs.nixlore.dev>
+In-Reply-To: <483747@nixpkgs.nixlore.dev>
+References: <483747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483747/commits/5703b0c8f8ade1871b0487594a25cb148f8dd91a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from #474456.
+Overriding the argument with the same default value as in package.nix
+is pointless.
 
-This is a step towards #454525, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
-
-## Things done
-
-- [x] 0 rebuilds
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+And having the real value be different than what package.nix
+implies is confusing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483747
-base-commit: 2898dbae4a4c7c74dfc8c549f208b4db7d8eb3e8
+ pkgs/by-name/ga/gamescope/package.nix | 2 +-
+ pkgs/top-level/all-packages.nix       | 3 ---
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
+index 682b71e2b338..2453a491ad79 100644
+--- a/pkgs/by-name/ga/gamescope/package.nix
++++ b/pkgs/by-name/ga/gamescope/package.nix
+@@ -37,7 +37,7 @@
+   makeBinaryWrapper,
+   nix-update-script,
+   enableExecutable ? true,
+-  enableWsi ? true,
++  enableWsi ? false,
+ }:
+ let
+   frogShaders = fetchFromGitHub {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55dc09810337..7ffbbb9ccf7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1001,9 +1001,6 @@ with pkgs;
+   };
+ 
+   gamescope = callPackage ../by-name/ga/gamescope/package.nix {
+-    enableExecutable = true;
+-    enableWsi = false;
+-
+     wlroots = wlroots_0_17;
+   };
+ 
