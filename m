@@ -1,55 +1,26 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmotor: init at 0.6.1
-Date: Sat, 24 Jan 2026 23:57:50 +0000
-Message-ID: <469999.c3795716162@nixpkgs.nixlore.dev>
-In-Reply-To: <469999@nixpkgs.nixlore.dev>
-References: <469999@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deb-compile (`(import pkgs/build-support/vm/test.nix).buildInDebian`)
+Date: Sun, 25 Jan 2026 12:53:41 +0000
+Message-ID: <469998.c3796620912@nixpkgs.nixlore.dev>
+In-Reply-To: <469998@nixpkgs.nixlore.dev>
+References: <469998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469999#issuecomment-3795716162
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469998#issuecomment-3796620912
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+hey @Jayman2000 ,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+i can confirm this did not work back then:
 
-Command: `nixpkgs-review pr 469999`
-Commit: [`4944ef688993b1dd6f265d219af39b421d3b4b01`](https://github.com/NixOS/nixpkgs/commit/4944ef688993b1dd6f265d219af39b421d3b4b01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4944ef688993b1dd6f265d219af39b421d3b4b01..pull/469999/head))
-Merge: [`08b86f16a0ea40924b54302676cb15f4ca0824d5`](https://github.com/NixOS/nixpkgs/commit/08b86f16a0ea40924b54302676cb15f4ca0824d5)
+`ubuntu1804i386` was not defined in the main file:
+https://github.com/NixOS/nixpkgs/blob/cd3325f49144f731e5ae3c13ac7f2cfb62dcd1f4/pkgs/build-support/vm/default.nix#L992-L1051
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21323024714
+the commit you are using references a very old ubuntu version: https://github.com/NixOS/nixpkgs/blob/cd3325f49144f731e5ae3c13ac7f2cfb62dcd1f4/pkgs/build-support/vm/test.nix#L44
 
----
-### `x86_64-linux`
+the definition of the 1804 was removed in #409108 , but the tests was missed out.
 
-  :white_check_mark: 2 packages built:
-
-- openmotor
-- openmotor.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openmotor
-- openmotor.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- openmotor
-- openmotor.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- openmotor
-- openmotor.dist
+in this MR #471901 it was shown, that it works. so please use the commit cf33c290c28c375d9539d0afd4d7ba09a444e7a1 or the latest on master (i suggest this)
