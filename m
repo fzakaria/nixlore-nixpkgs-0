@@ -1,56 +1,87 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update AWS packages
-Date: Sun, 25 Jan 2026 22:31:07 +0000
-Message-ID: <483789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aws-encryption-sdk-cli: 4.2.0 -> 4.3.0
+Date: Sun, 25 Jan 2026 22:31:08 +0000
+Message-ID: <483789.patch.b596562eab84@nixpkgs.nixlore.dev>
+In-Reply-To: <483789@nixpkgs.nixlore.dev>
+References: <483789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483789/commits/b596562eab846ca0f6a19a76aeb4463bd21fcb57
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* aws-encryption-sdk-cli: 4.2.0 -> 4.3.0
-  * Diff: https://github.com/aws/aws-encryption-sdk-cli/compare/v4.2.0...v4.3.0
-  * Also removed the obsolete urllib3 dependency override.
-* python3Packages.s3fs: 2025.12.0 -> 2026.1.0
-  * Diff: https://github.com/fsspec/s3fs/compare/2025.12.0...2026.1.0
-  * Changelog: https://github.com/fsspec/s3fs/blob/2026.1.0/docs/source/changelog.rst
-* python3Packages.aioboto3: 15.1.0 -> 15.5.0
-  * Diff: https://github.com/terricain/aioboto3/compare/v15.1.0...v15.5.0
-  * Changelog: https://github.com/terricain/aioboto3/blob/refs/tags/v15.5.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/aws/aws-encryption-sdk-cli/compare/v4.2.0...v4.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483789
-base-commit: 90e0b24f27174ac7ff8a88f0c87d57a6bc3589de
+ .../aw/aws-encryption-sdk-cli/package.nix     | 36 +++++--------------
+ 1 file changed, 9 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
+index b5a07237c8b9..81120245a6dd 100644
+--- a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
++++ b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
+@@ -3,46 +3,28 @@
+   aws-encryption-sdk-cli,
+   fetchPypi,
+   nix-update-script,
+-  python3,
++  python3Packages,
+   testers,
+ }:
+ 
+-let
+-  localPython = python3.override {
+-    self = localPython;
+-    packageOverrides = final: prev: {
+-      urllib3 = prev.urllib3.overridePythonAttrs (prev: rec {
+-        version = "1.26.18";
+-        build-system = with final; [
+-          setuptools
+-        ];
+-        postPatch = null;
+-        src = prev.src.override {
+-          inherit version;
+-          hash = "sha256-+OzBu6VmdBNFfFKauVW/jGe0XbeZ0VkGYmFxnjKFgKA=";
+-        };
+-      });
+-    };
+-  };
+-in
+-
+-localPython.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "aws-encryption-sdk-cli";
+-  version = "4.2.0";
++  version = "4.3.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-gORrscY+Bgmz2FrKdSBd56jP0yuEklytMeA3wr8tTZU=";
++    inherit version;
++    pname = "aws_encryption_sdk_cli";
++    hash = "sha256-FfLgR7gocZ0cLV7bxqvKNI+Fs7kQF0XhR3zf6tHXwOE=";
+   };
+ 
+   pythonRelaxDeps = [ "aws-encryption-sdk" ];
+ 
+-  build-system = with localPython.pkgs; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  dependencies = with localPython.pkgs; [
++  dependencies = with python3Packages; [
+     attrs
+     aws-encryption-sdk
+     base64io
+@@ -52,7 +34,7 @@ localPython.pkgs.buildPythonApplication rec {
+ 
+   doCheck = true;
+ 
+-  nativeCheckInputs = with localPython.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     mock
+     pytest-mock
+     pytest7CheckHook
