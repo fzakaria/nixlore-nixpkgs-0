@@ -1,17 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "PadowYT2" <PadowYT2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] canaille: 0.0.74 -> 0.2.1
-Date: Fri, 23 Jan 2026 17:34:26 +0000
-Message-ID: <456442.r3698750791@nixpkgs.nixlore.dev>
-In-Reply-To: <456442@nixpkgs.nixlore.dev>
-References: <456442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
+Date: Sun, 25 Jan 2026 11:26:08 +0000
+Message-ID: <456521.c3796467843@nixpkgs.nixlore.dev>
+In-Reply-To: <456521@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456442#pullrequestreview-3698750791
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#issuecomment-3796467843
+X-GitHub-Login: PadowYT2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1629 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 456521`
+Commit: `cf059b0a790b25b376397caaf3fa00f68c1c7814`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- pterodactyl-panel
+- pterodactyl-wings
