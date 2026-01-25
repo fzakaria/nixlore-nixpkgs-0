@@ -1,15 +1,27 @@
-From: "aware70" <aware70@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Sun, 25 Jan 2026 21:42:45 +0000
-Message-ID: <476455.c3797281165@nixpkgs.nixlore.dev>
-In-Reply-To: <476455@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bino3d: 2.5 -> 2.6, fix build, move to by-name
+Date: Sun, 25 Jan 2026 23:33:23 +0000
+Message-ID: <476484.c3797402665@nixpkgs.nixlore.dev>
+In-Reply-To: <476484@nixpkgs.nixlore.dev>
+References: <476484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3797281165
-X-GitHub-Login: aware70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476484#issuecomment-3797402665
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi - should have some time Monday to take a look.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476484`
+Commit: `d38c9968972117f632d1c43ffd0edad8c4f67775`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bino3d
