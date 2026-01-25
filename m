@@ -1,62 +1,15 @@
-From: "CactiChameleon9" <51231053+CactiChameleon9@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] micro: 2.0.14 -> 2.0.15
-Date: Sun, 25 Jan 2026 11:16:35 +0000
-Message-ID: <483612.patch.e61d7a1b12f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] sus-compiler: 0.3.0-unstable-2025-08-28 -> 0.3.7 (#483398)
+Date: Sun, 25 Jan 2026 11:16:36 +0000
+Message-ID: <483612.patch.5ac140891b05@nixpkgs.nixlore.dev>
 In-Reply-To: <483612@nixpkgs.nixlore.dev>
 References: <483612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/e61d7a1b12f7bf3b67376f3218b08976083ff4e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483612/commits/5ac140891b059cc14051352c2419a4f5b20aea49
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/micro/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/mi/micro/package.nix b/pkgs/by-name/mi/micro/package.nix
-index 1573cc4c4bb4..9db5cb978321 100644
---- a/pkgs/by-name/mi/micro/package.nix
-+++ b/pkgs/by-name/mi/micro/package.nix
-@@ -15,16 +15,17 @@
- let
-   self = buildGoModule {
-     pname = "micro";
--    version = "2.0.14";
-+    version = "2.0.15";
- 
-     src = fetchFromGitHub {
--      owner = "zyedidia";
-+      owner = "micro-editor";
-       repo = "micro";
-       rev = "v${self.version}";
--      hash = "sha256-avLVl6mn0xKgIy0BNnPZ8ypQhn8Ivj7gTgWbebDSjt0=";
-+      hash = "sha256-4C6TtMU6PIYX7lO+o4GRVnIsKnYJxjAqPdoOyAwi7Gc=";
-     };
- 
--    vendorHash = "sha256-ePhObvm3m/nT+7IyT0W6K+y+9UNkfd2kYjle2ffAd9Y=";
-+    vendorHash = "sha256-bkPd6zB9e4q6N20wbKS8n8zGGITOoScajdPYv7Race0=";
-+    proxyVendor = true;
- 
-     nativeBuildInputs = [ installShellFiles ];
- 
-@@ -38,6 +39,8 @@ let
-     ldflags =
-       let
-         t = "github.com/zyedidia/micro/v2/internal";
-+        # TODO: switch to this once the source code uses it, passthru.tests.version checks for this
-+        # t = "github.com/micro-editor/micro/v2/internal";
-       in
-       [
-         "-s"
-@@ -68,7 +71,7 @@ let
- 
-     meta = {
-       homepage = "https://micro-editor.github.io";
--      changelog = "https://github.com/zyedidia/micro/releases/";
-+      changelog = "https://github.com/micro-editor/micro/releases/";
-       description = "Modern and intuitive terminal-based text editor";
-       longDescription = ''
-         micro is a terminal-based text editor that aims to be easy to use and
+[nixlore: commit 5ac140891b059cc14051352c2419a4f5b20aea49 is a merge and has no patch of its own.]
