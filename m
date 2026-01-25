@@ -1,47 +1,39 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] wolfssl: 5.8.2 -> 5.8.4
-Date: Sun, 25 Jan 2026 09:58:56 +0000
-Message-ID: <483601.patch.bd688bfbcdc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] systemd: 258.2 -> 258.3
+Date: Sun, 25 Jan 2026 09:58:57 +0000
+Message-ID: <483601.patch.2b76e8b4af7f@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/bd688bfbcdc0439824d9fb255cacf811260b5eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/2b76e8b4af7f66723110149e8992902bd3c817a7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-12888, CVE-2025-11936, CVE-2025-11935, CVE-2025-11934,
-CVE-2025-11933, CVE-2025-11931, CVE-2025-11932 and CVE-2025-12889.
-
-Fixes #470470
-Fixes #470471
-
-Changes:
-https://github.com/wolfSSL/wolfssl/releases/tag/v5.8.4-stable
-(cherry picked from commit b4bdc1b3773e487a577b57b4daaf91157fa47026)
+(cherry picked from commit 32119d46c05d77e689607aa95890e6d5995f8383)
 ---
- pkgs/by-name/wo/wolfssl/package.nix | 4 ++--
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wo/wolfssl/package.nix b/pkgs/by-name/wo/wolfssl/package.nix
-index b85e2c2016e0..e904c4dfefcc 100644
---- a/pkgs/by-name/wo/wolfssl/package.nix
-+++ b/pkgs/by-name/wo/wolfssl/package.nix
-@@ -17,13 +17,13 @@
- }:
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 49710f5123c5..4de92454d3b5 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -207,13 +207,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.8.2";
-+  version = "5.8.4";
+   inherit pname;
+-  version = "258.2";
++  version = "258.3";
  
    src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     tag = "v${finalAttrs.version}-stable";
--    hash = "sha256-rWBfpI6tdpKvQA/XdazBvU5hzyai5PtKRBpM4iplZDU=";
-+    hash = "sha256-vfJKmDdM0r591t5GnuSS7NyiUYXCQOTKbWLVydB3N9s=";
+     owner = "systemd";
+     repo = "systemd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-1iWeuNefDOIEUSTzxzvt+jfcs6sSMPhxQfdwp0mqUjQ=";
++    hash = "sha256-wpg/0z7xrB8ysPaa/zNp1mz+yYRCGyXz0ODZcKapovM=";
    };
  
-   postPatch = ''
+   # On major changes, or when otherwise required, you *must* :
