@@ -1,17 +1,27 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions.vadimcn.vscode-lldb: assumes Xcode installed, fails with Command Line Tools only
-Date: Sun, 25 Jan 2026 11:42:50 +0000
-Message-ID: <483511.c3796491792@nixpkgs.nixlore.dev>
-In-Reply-To: <483511@nixpkgs.nixlore.dev>
-References: <483511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] en-croissant: 0.11.1 -> 0.12.2
+Date: Sun, 25 Jan 2026 11:55:18 +0000
+Message-ID: <483350.rc2725433252@nixpkgs.nixlore.dev>
+In-Reply-To: <483350.rc2725391412@nixpkgs.nixlore.dev>
+References: <483350@nixpkgs.nixlore.dev> <483350.rc2725391412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483511#issuecomment-3796491792
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483350#discussion_r2725433252
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am no longer maintain this one. But here's some new version that may help you:
+> diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
+> @@ -4,66 +4,80 @@
+> [...]
+> -    libsoup_2_4
+> -    # webkitgtk_4_0
+> +    webkitgtk_4_1
+>      gst_all_1.gstreamer
+>      gst_all_1.gst-plugins-base
+> -    gst_all_1.gst-plugins-bad
+>      gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
 
-https://github.com/nix-community/nix-vscode-extensions/pull/173
+Ah, I already reverted it now 😉
