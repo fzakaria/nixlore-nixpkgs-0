@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixbit: 0.7.1 -> 0.7.2
-Date: Sun, 25 Jan 2026 06:54:44 +0000
-Message-ID: <483553.merged.1769324084@nixpkgs.nixlore.dev>
-In-Reply-To: <483553@nixpkgs.nixlore.dev>
-References: <483553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: patch to fix nix specific crash on startup
+Date: Sun, 25 Jan 2026 07:24:15 +0000
+Message-ID: <483506.c3796133296@nixpkgs.nixlore.dev>
+In-Reply-To: <483506@nixpkgs.nixlore.dev>
+References: <483506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483553
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483506#issuecomment-3796133296
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6cfdbc80633509f97cb1ef34980939dfdec822f.
+Hey @neilforrest , thanks for fixing this! Would you mind squashing the two patches together? I'd use a separate patches for unrelated fixes and adaptations, but in this case they are clearly correlated. Happy to help in case you need support!
