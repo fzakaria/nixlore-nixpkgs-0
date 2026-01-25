@@ -1,12 +1,12 @@
 From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zipperposition: init at 2.1-unstable-2024-02-08
-Date: Sun, 25 Jan 2026 20:05:22 +0000
-Message-ID: <476874.c3797163677@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 20:17:16 +0000
+Message-ID: <476874.c3797178829@nixpkgs.nixlore.dev>
 In-Reply-To: <476874@nixpkgs.nixlore.dev>
 References: <476874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476874#issuecomment-3797163677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476874#issuecomment-3797178829
 X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,13 +25,13 @@ target/release/srcbot verify --full-eval --prs 476874 --nixpkgs /home/jrestivo/d
 2 packages passed
 | Package | Steps Built |
 |---------|-------------|
-| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.zipperposition.package.log) |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.nixpkgs-manual.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/x86_64-linux.nixpkgs-manual.package.log) |
+| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/x86_64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/x86_64-linux.zipperposition.package.log) |
 
 ### aarch64-linux (remote: jrestivo@100.104.74.94)
 
 2 packages passed
 | Package | Steps Built |
 |---------|-------------|
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.nixpkgs-manual.package.log) |
-| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.zipperposition.package.log) |
+| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/aarch64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/aarch64-linux.zipperposition.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_7/aarch64-linux.nixpkgs-manual.package.log) |
