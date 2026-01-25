@@ -1,88 +1,69 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.pyeclib: 1.6.4 -> 1.7.0
-Date: Sun, 25 Jan 2026 14:27:44 +0000
-Message-ID: <483651.patch.1436a81f4fe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.cliff: 4.10.0 -> 4.13.1
+Date: Sun, 25 Jan 2026 14:27:45 +0000
+Message-ID: <483651.patch.4722a965af4d@nixpkgs.nixlore.dev>
 In-Reply-To: <483651@nixpkgs.nixlore.dev>
 References: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/1436a81f4fe68a4ce933155016cc07266c69aa19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/4722a965af4d847a4c742ba614b51a02c3fad266
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/pyeclib/compare/1.6.4...1.7.0
+https://github.com/openstack/cliff/compare/4.10.0...4.13.1
 ---
- .../python-modules/pyeclib/default.nix        | 28 +++----------------
- 1 file changed, 4 insertions(+), 24 deletions(-)
+ pkgs/development/python-modules/cliff/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyeclib/default.nix b/pkgs/development/python-modules/pyeclib/default.nix
-index d6ac936cfcb9..d323075207e0 100644
---- a/pkgs/development/python-modules/pyeclib/default.nix
-+++ b/pkgs/development/python-modules/pyeclib/default.nix
-@@ -1,53 +1,32 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
--  distutils,
-   fetchFromGitHub,
-   liberasurecode,
-   pytestCheckHook,
-   setuptools,
--  six,
- }:
+diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
+index 60dc896af747..2f97f988ad51 100644
+--- a/pkgs/development/python-modules/cliff/default.nix
++++ b/pkgs/development/python-modules/cliff/default.nix
+@@ -4,13 +4,10 @@
+   fetchPypi,
+   autopage,
+   cmd2,
+-  importlib-metadata,
+   openstackdocstheme,
+   pbr,
+   prettytable,
+-  pyparsing,
+   pyyaml,
+-  setuptools,
+   stevedore,
+   sphinxHook,
+   callPackage,
+@@ -18,17 +15,17 @@
  
  buildPythonPackage rec {
-   pname = "pyeclib";
--  version = "1.6.4";
-+  version = "1.7.0";
+   pname = "cliff";
+-  version = "4.10.0";
++  version = "4.13.1";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "openstack";
-     repo = "pyeclib";
-     tag = version;
--    hash = "sha256-oRitXlQunfqLSKMaSW3E1BnL0otA4UPj/y6bbiN0kPM=";
-+    hash = "sha256-wYzZUtr80KgVTznD0ISy7qhGngm4Xmt8Mauu9lP+2T4=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jB9baCdBoDsMRgfILor0HU6cKFkCRkZWL4bN6ylZqG0=";
++    hash = "sha256-t5zAssGfbG54yCvZI+BnhQNdd8sNKhpIMinwooNvDKc=";
    };
  
--  postPatch = ''
--    # python's platform.platform() doesn't return "Darwin" (anymore?)
--    substituteInPlace setup.py \
--      --replace-fail '"Darwin"' '"macOS"'
--  '';
--
    build-system = [
--    distutils
-     setuptools
+     openstackdocstheme
+-    setuptools
++    pbr
+     sphinxHook
    ];
  
--  preBuild =
--    let
--      ldLibraryPathEnvName =
--        if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
--    in
--    ''
--      # required for the custom _find_library function in setup.py
--      export ${ldLibraryPathEnvName}="${lib.makeLibraryPath [ liberasurecode ]}"
--    '';
--
--  dependencies = [ liberasurecode ];
-+  buildInputs = [ liberasurecode ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    six
+@@ -37,10 +34,7 @@ buildPythonPackage rec {
+   dependencies = [
+     autopage
+     cmd2
+-    importlib-metadata
+-    pbr
+     prettytable
+-    pyparsing
+     pyyaml
+     stevedore
    ];
- 
-   disabledTests = [
-@@ -61,6 +40,7 @@ buildPythonPackage rec {
-     description = "This library provides a simple Python interface for implementing erasure codes";
-     homepage = "https://github.com/openstack/pyeclib";
-     license = lib.licenses.bsd2;
-+    mainProgram = "pyeclib-backend";
-     teams = [ lib.teams.openstack ];
-   };
- }
