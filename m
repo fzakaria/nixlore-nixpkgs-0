@@ -1,28 +1,15 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
-Date: Sun, 25 Jan 2026 14:54:45 +0000
-Message-ID: <482827.c3796797434@nixpkgs.nixlore.dev>
-In-Reply-To: <482827@nixpkgs.nixlore.dev>
-References: <482827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickable: 8.6.0 -> 8.7.0
+Date: Sun, 25 Jan 2026 15:18:32 +0000
+Message-ID: <482861.c3796826345@nixpkgs.nixlore.dev>
+In-Reply-To: <482861@nixpkgs.nixlore.dev>
+References: <482861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3796797434
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482861#issuecomment-3796826345
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482827`
-Commit: `62e781572451ae007706025f5ab597eeb9deab48`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
+Ah, hang on. The test failures on aarch64 seem real…
