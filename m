@@ -1,41 +1,46 @@
-From: "Max Siling" <root@goldstein.lol>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betula: 1.5.0 -> 1.6.0
-Date: Sun, 25 Jan 2026 21:37:18 +0000
-Message-ID: <483769.patch.459801c02a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <483769@nixpkgs.nixlore.dev>
-References: <483769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ly: cleanup
+Date: Sun, 25 Jan 2026 21:40:18 +0000
+Message-ID: <483770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483769/commits/459801c02a7b700a46c41e2426430b385316b732
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483770
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betula/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/be/betula/package.nix b/pkgs/by-name/be/betula/package.nix
-index 0d4f48597e61..9c98a2193d17 100644
---- a/pkgs/by-name/be/betula/package.nix
-+++ b/pkgs/by-name/be/betula/package.nix
-@@ -5,15 +5,15 @@
- }:
- buildGoModule rec {
-   pname = "betula";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromSourcehut {
-     owner = "~bouncepaw";
-     repo = "betula";
-     rev = "v${version}";
--    hash = "sha256-zrJkQNQmkp0JiXZL3YSPEkeavEJhu5KnONfOze9pttY=";
-+    hash = "sha256-14ws/iVVnvS6SRwco1iSBOZzYP6pIGhBwX5CDiwm93o=";
-   };
--  vendorHash = "sha256-8YDilb03J7fd6dj9CohvDDe9ylwXrrREvCP83yGpTyg=";
-+  vendorHash = "sha256-PFvMZZUvHDE8onTxrqI53+gEFvZ42zJn4Q7gtDrmRdo=";
- 
-   env.CGO_ENABLED = 1;
-   # These tests use internet, so are failing in Nix build.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483770
+base-commit: 2b6477a55a59ffa92cea2e0e91a63566b76b2a30
