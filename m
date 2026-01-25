@@ -1,34 +1,59 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove by-name overrides
-Date: Sun, 25 Jan 2026 21:48:37 +0000
-Message-ID: <474456.rc2725951369@nixpkgs.nixlore.dev>
-In-Reply-To: <474456.patch.1d96fe4f4108@nixpkgs.nixlore.dev>
-References: <474456@nixpkgs.nixlore.dev> <474456.patch.1d96fe4f4108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.phalcon: 5.9.3 -> 5.10.0
+Date: Sun, 25 Jan 2026 22:05:12 +0000
+Message-ID: <474274.c3797311510@nixpkgs.nixlore.dev>
+In-Reply-To: <474274@nixpkgs.nixlore.dev>
+References: <474274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474456#discussion_r2725951369
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474274#issuecomment-3797311510
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
-> @@ -27,6 +27,7 @@
->  }:
->  
->  let
-> +  codec2' = codec2.override { freedvSupport = true; };
+## `nixpkgs-review` result for [#474274](https://github.com/NixOS/nixpkgs/pull/474274)
 
-If we want to keep the overriding interface, we could pass these as an argument at the top "imports".
-So instead of putting it in a let block, we could do:
-```nix
-{
-  codec2,
-  codec2' ? codec2.override { freedvSupport = true; },
-  # other dependencies
-}:
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-This solves the problem which the previous PR was blocked for (and partially why this PR was stalled for), as it makes it possible to use a custom `codec2` as before, except the user has to use `freedv.override { codec2' = someCustomCodec2; }` instead of `freedv.override { codec2 = someCustomCodec2; }`.
+Command: `nixpkgs-review pr 474274`
+Commit: [`0245de2fef7109d257ac24974d05edd425729437`](https://github.com/NixOS/nixpkgs/commit/0245de2fef7109d257ac24974d05edd425729437) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0245de2fef7109d257ac24974d05edd425729437..pull/474274/head))
+Merge: [`2ef5ad6a9f67101db25d8a4d7d02d7c0056f7835`](https://github.com/NixOS/nixpkgs/commit/2ef5ad6a9f67101db25d8a4d7d02d7c0056f7835)
 
-Best would be to split these kinds of changes to it's own PR and hopefully get some feedback from other people if we should even keep the possibility of overriding dependencies as they were in `all-packages.nix` in the cost of introducing this pattern treewide. We already introduced it for some packages.
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21340122719
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.phalcon
+- php83Extensions.phalcon
+- phpExtensions.phalcon (php84Extensions.phalcon)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.phalcon
+- php83Extensions.phalcon
+- phpExtensions.phalcon (php84Extensions.phalcon)
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.phalcon
+- php83Extensions.phalcon
+- phpExtensions.phalcon (php84Extensions.phalcon)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- php82Extensions.phalcon
+- php83Extensions.phalcon
+- phpExtensions.phalcon (php84Extensions.phalcon)
