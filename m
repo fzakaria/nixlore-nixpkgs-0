@@ -1,40 +1,19 @@
-From: "Moritz Andrich" <moritz.rumpf@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linkwarden: 2.13.4 -> 2.13.5
-Date: Sun, 25 Jan 2026 21:22:51 +0000
-Message-ID: <483764.patch.c44b1cd5894e@nixpkgs.nixlore.dev>
-In-Reply-To: <483764@nixpkgs.nixlore.dev>
-References: <483764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamescope: remove all-packages.nix override
+Date: Sun, 25 Jan 2026 21:23:46 +0000
+Message-ID: <483747.r3704255533@nixpkgs.nixlore.dev>
+In-Reply-To: <483747@nixpkgs.nixlore.dev>
+References: <483747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483764/commits/c44b1cd5894e010d0dc6aa826b1ab3d9a9b1532a
-X-GitHub-Login: MoritzR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483747#pullrequestreview-3704255533
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updaten the hash unsing "nix-prefetch-github linkwarden linkwarden --rev
-v2.13.5"
----
- pkgs/by-name/li/linkwarden/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index d25eab008b58..5088e4bdb769 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -57,13 +57,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "linkwarden";
--  version = "2.13.4";
-+  version = "2.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "linkwarden";
-     repo = "linkwarden";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z5yf9EyKoAeSauTst3BT/M/J2jrrTvnlJmJaYB9SIaw=";
-+    hash = "sha256-S6MjWXiB3eJLy5V1kQsGD1zzce/trIGUwadDlDxZMiE=";
-   };
- 
-   patches = [
+Thanks!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
