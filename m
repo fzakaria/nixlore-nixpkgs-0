@@ -1,19 +1,15 @@
-From: "BachErik" <BachErik@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: fix desktop entry, so other programs can open jetbrains-toolbox
-Date: Thu, 22 Jan 2026 15:36:51 +0000
-Message-ID: <453271.c3785059754@nixpkgs.nixlore.dev>
-In-Reply-To: <453271@nixpkgs.nixlore.dev>
-References: <453271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mdformat: 0.7.22 -> 1.0.0
+Date: Sun, 25 Jan 2026 15:12:02 +0000
+Message-ID: <453503.c3796819476@nixpkgs.nixlore.dev>
+In-Reply-To: <453503@nixpkgs.nixlore.dev>
+References: <453503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453271#issuecomment-3785059754
-X-GitHub-Login: BachErik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453503#issuecomment-3796819476
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't understand it at that time, but now I do:
-The `buildFHSEnv` only takes certain arguments as the wiki states/lists: https://nixos.org/manual/nixpkgs/unstable/#sec-fhs-environments
-`nativeBuildInputs`, which is needed for `copyDesktopItems`, is not one of those arguments.
-That's why you can use `copyDesktopItems` in a `buildFHSEnv`.
-I am sorry for the confusion.
+overridden by #483504
