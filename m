@@ -1,16 +1,15 @@
-From: "sirati" <sirati@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.219.4 -> 0.220.3
-Date: Sun, 25 Jan 2026 19:11:38 +0000
-Message-ID: <482367.c3797108412@nixpkgs.nixlore.dev>
-In-Reply-To: <482367@nixpkgs.nixlore.dev>
-References: <482367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ci: auto add '8.has: package (new)' and '8.has: package (update)' labels
+Date: Sun, 25 Jan 2026 20:41:13 +0000
+Message-ID: <482478.merged.1769373673@nixpkgs.nixlore.dev>
+In-Reply-To: <482478@nixpkgs.nixlore.dev>
+References: <482478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482367#issuecomment-3797108412
-X-GitHub-Login: sirati
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482478
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vikingnope idk how to get the cargo hash, so could you do another pull request to update, there was a critical bug fixed
-https://github.com/zed-industries/zed/releases/tag/v0.220.6
+Merged into master as 1260a929cf19b961b3a59c5e41ceb6cf158c6d74.
