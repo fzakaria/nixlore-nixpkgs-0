@@ -1,27 +1,50 @@
-From: "alikindsys" <alikindsys@users.noreply.github.com>
+From: "ThanePatrol" <ThanePatrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etterna: fix replay directory
-Date: Sun, 25 Jan 2026 02:56:57 +0000
-Message-ID: <483528.rc2724800957@nixpkgs.nixlore.dev>
-In-Reply-To: <483528.r3703116093@nixpkgs.nixlore.dev>
-References: <483528@nixpkgs.nixlore.dev> <483528.r3703116093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] contour: remove unused pcre dependency
+Date: Sun, 25 Jan 2026 02:57:12 +0000
+Message-ID: <483543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483528#discussion_r2724800957
-X-GitHub-Login: alikindsys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483543
+X-GitHub-Login: ThanePatrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etterna/0002-change-replay-dirs.patch b/pkgs/by-name/et/etterna/0002-change-replay-dirs.patch
-> @@ -0,0 +1,85 @@
-> [...]
-> + 		if (useReprioritizedNoterows) {
-> + 			if (!GenerateInputData()) {
-> +@@ -2900,7 +2900,7 @@ Replay::GenerateInputData() -> bool
-> + 			evt.nearestTapNoterow = noterow;
-> + 			evt.offsetFromNearest = offset;
-> + 			evt.songPositionSeconds = positionSeconds;
-> +-
-> ++
+Per issue https://github.com/NixOS/nixpkgs/issues/356387 we would like to remove pcre from nixpkgs.
 
-Same with those
+## Things done
+
+Removed pcre from build inputs. It is no longer required as pcre2 is propagated via qt6's build inputs. Built the package and ran it to test.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483543
+base-commit: d33f940b617cb63dc0652b174d11517046c664c6
