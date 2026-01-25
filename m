@@ -1,31 +1,17 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "MoritzR" <MoritzR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ly: add yiyu as maintainer
-Date: Sun, 25 Jan 2026 21:40:20 +0000
-Message-ID: <483770.patch.c00f9638d5af@nixpkgs.nixlore.dev>
-In-Reply-To: <483770@nixpkgs.nixlore.dev>
-References: <483770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkwarden: 2.13.4 -> 2.13.5
+Date: Sun, 25 Jan 2026 21:40:52 +0000
+Message-ID: <483764.c3797278248@nixpkgs.nixlore.dev>
+In-Reply-To: <483764@nixpkgs.nixlore.dev>
+References: <483764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483770/commits/c00f9638d5affb77842e98a636c1224d7d67a3f1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483764#issuecomment-3797278248
+X-GitHub-Login: MoritzR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/ly/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Not sure what I am doing wrong here, I specified 2.13.5 as the tag but it still seems to pull 2.13.4.
 
-diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 76f57db43fc7..5119ca1660ad 100644
---- a/pkgs/by-name/ly/ly/package.nix
-+++ b/pkgs/by-name/ly/ly/package.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://codeberg.org/fairyglade/ly";
-     license = lib.licenses.wtfpl;
-     mainProgram = "ly";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ yiyu ];
-     platforms = lib.platforms.unix;
-   };
- })
+`/nix/store/jsjidnwxdbb224c07s4syiwaw48q8cn9-linkwarden-2.13.5/share/linkwarden/apps/web/package.json` still shows version 2.13.4.
