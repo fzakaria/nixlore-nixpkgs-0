@@ -1,15 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: Add termios2 patches for glibc 2.42 compat
-Date: Sun, 25 Jan 2026 15:00:17 +0000
-Message-ID: <471270.c3796806002@nixpkgs.nixlore.dev>
-In-Reply-To: <471270@nixpkgs.nixlore.dev>
-References: <471270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
+Date: Sun, 25 Jan 2026 15:15:47 +0000
+Message-ID: <471304.c3796823691@nixpkgs.nixlore.dev>
+In-Reply-To: <471304@nixpkgs.nixlore.dev>
+References: <471304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471270#issuecomment-3796806002
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#issuecomment-3796823691
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. Patches now fetched from upstream repo. Changed patches confirmed be context changes only.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471304`
+Commit: `bd69ab7156ca09b763617299f9f83d6a1ce979a2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gephgui-wry
