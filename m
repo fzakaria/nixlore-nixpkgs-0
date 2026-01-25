@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 0.1.2 -> 0.1.3
-Date: Sun, 25 Jan 2026 10:16:40 +0000
-Message-ID: <483593.c3796391646@nixpkgs.nixlore.dev>
-In-Reply-To: <483593@nixpkgs.nixlore.dev>
-References: <483593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.mongodb_mongodbatlas: 2.4.0 -> 2.5.0
+Date: Sun, 25 Jan 2026 10:18:41 +0000
+Message-ID: <483566.merged.1769336321@nixpkgs.nixlore.dev>
+In-Reply-To: <483566@nixpkgs.nixlore.dev>
+References: <483566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483593#issuecomment-3796391646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483566
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arikgrahl wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: arikgrahl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arikgrahl is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 5ed9d3e90b12dbff0ff496d7047e9d2faa7c2add.
