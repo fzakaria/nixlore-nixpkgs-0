@@ -1,59 +1,49 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.17.0 -> 2.18.0
-Date: Sun, 25 Jan 2026 22:29:03 +0000
-Message-ID: <483779.c3797336097@nixpkgs.nixlore.dev>
-In-Reply-To: <483779@nixpkgs.nixlore.dev>
-References: <483779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-dawn: init at v20260624.223603
+Date: Sun, 25 Jan 2026 22:29:43 +0000
+Message-ID: <483788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483779#issuecomment-3797336097
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483788
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#483779](https://github.com/NixOS/nixpkgs/pull/483779)
+Fixes https://github.com/NixOS/nixpkgs/issues/179352
+Revives https://github.com/NixOS/nixpkgs/pull/378114
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 483779`
-Commit: [`516c699fdb6e4e05d5744d2805d54f4ad6883713`](https://github.com/NixOS/nixpkgs/commit/516c699fdb6e4e05d5744d2805d54f4ad6883713) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/516c699fdb6e4e05d5744d2805d54f4ad6883713..pull/483779/head))
-Merge: [`a9074b2c954ada8acdd291538959bd79e7762893`](https://github.com/NixOS/nixpkgs/commit/a9074b2c954ada8acdd291538959bd79e7762893)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21340483756
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.grumphp
-- php83Packages.grumphp
-- phpPackages.grumphp (php84Packages.grumphp)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.grumphp
-- php83Packages.grumphp
-- phpPackages.grumphp (php84Packages.grumphp)
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.grumphp
-- php83Packages.grumphp
-- phpPackages.grumphp (php84Packages.grumphp)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 3 packages built:
-
-- php82Packages.grumphp
-- php83Packages.grumphp
-- phpPackages.grumphp (php84Packages.grumphp)
+GitHub: https://github.com/NixOS/nixpkgs/pull/483788
+base-commit: 0813ec5292fe3184ededa5995a5944f72d65804b
