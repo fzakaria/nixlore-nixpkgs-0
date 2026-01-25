@@ -1,20 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] norgolith: init at 0.3.1
-Date: Sun, 25 Jan 2026 10:58:26 +0000
-Message-ID: <483351.r3703716924@nixpkgs.nixlore.dev>
-In-Reply-To: <483351@nixpkgs.nixlore.dev>
-References: <483351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-01-24
+Date: Sun, 25 Jan 2026 11:05:38 +0000
+Message-ID: <483481.c3796444754@nixpkgs.nixlore.dev>
+In-Reply-To: <483481@nixpkgs.nixlore.dev>
+References: <483481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483351#pullrequestreview-3703716924
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483481#issuecomment-3796444754
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now.
-You could optionally add their GitHub releases as `meta.changelog` (https://github.com/NTBBloodbath/norgolith/releases/tag/v0.3.1), to help with automatic updates.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
