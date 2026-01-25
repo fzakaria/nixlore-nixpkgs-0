@@ -1,58 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cursor-cli: 0-unstable-2026-01-17 -> 0-unstable-2026-01-28
-Date: Sun, 25 Jan 2026 08:04:06 +0000
-Message-ID: <483579.patch.fa7daa588a24@nixpkgs.nixlore.dev>
-In-Reply-To: <483579@nixpkgs.nixlore.dev>
-References: <483579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] impala: 0.6.0 -> 0.7.2
+Date: Sun, 25 Jan 2026 08:07:44 +0000
+Message-ID: <483580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483579/commits/fa7daa588a24f5ef4334c76d4a70c6f6aa0dccca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cursor-cli/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #475157.
 
-diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
-index abe3e2a3cc3c..46356e6f5d17 100644
---- a/pkgs/by-name/cu/cursor-cli/package.nix
-+++ b/pkgs/by-name/cu/cursor-cli/package.nix
-@@ -9,26 +9,26 @@ let
-   inherit (stdenv) hostPlatform;
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.01.17-d239e66/linux/x64/agent-cli-package.tar.gz";
--      hash = "sha256-gZPjmxJxppni1tBL+4KNzP7It8vN0qG0e+xG42Cu/tM=";
-+      url = "https://downloads.cursor.com/lab/2026.01.28-fd13201/linux/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-Nj6q11iaa++b5stsEu1eBRAYUFRPft84XcHuTCZL5D0=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.01.17-d239e66/linux/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-+ZTHbrRzte79MPrgCBb+Yj8GZaPCcDjc0v9vLI8wmoI=";
-+      url = "https://downloads.cursor.com/lab/2026.01.28-fd13201/linux/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-6oajVZw599vzy2c1olEzoIlqbmfZRK1atb85fiR72y0=";
-     };
-     x86_64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.01.17-d239e66/darwin/x64/agent-cli-package.tar.gz";
--      hash = "sha256-6LNXzVh7hpAFZWCZUECJKIv9RzuWih3G/+9cFjof2zM=";
-+      url = "https://downloads.cursor.com/lab/2026.01.28-fd13201/darwin/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-G23LC7Sl1GjfaECndSuyCxHK4drkJKG3B1U2k5SAHJA=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.01.17-d239e66/darwin/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-mUjH/9ADFgsCdCvUmSUMbepJUHA/4bz7I01c51tlAM8=";
-+      url = "https://downloads.cursor.com/lab/2026.01.28-fd13201/darwin/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-R5kEfd84IaUXuN+PIzpGD1NGPzD6xxM9NAXAAt6d0N8=";
-     };
-   };
- in
- stdenv.mkDerivation {
-   pname = "cursor-cli";
--  version = "0-unstable-2026-01-17";
-+  version = "0-unstable-2026-01-28";
- 
-   src = sources.${hostPlatform.system};
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483580
+base-commit: 8a14f3a9229375ae4e95a6b8370f05c8b544a179
