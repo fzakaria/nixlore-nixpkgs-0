@@ -1,40 +1,53 @@
-From: "Jasi" <jawsi@posteo.net>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] libpng: 1.6.52 -> 1.6.53
-Date: Sun, 25 Jan 2026 10:00:18 +0000
-Message-ID: <483601.patch.b3e46e09431d@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] libpng: 1.6.53 -> 1.6.54
+Date: Sun, 25 Jan 2026 10:00:19 +0000
+Message-ID: <483601.patch.6075009403e2@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/b3e46e09431df52b6cabc14222ea08c3c1cc278c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/6075009403e27e166a1572e0530ef624477e84df
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--
-https://raw.githubusercontent.com/pnggroup/libpng/refs/tags/v1.6.53/CHANGES
+And refresh the APNG patches, too.
+https://github.com/pnggroup/libpng/blob/02f2b4f4699f0ef9111a6534f093b53732df4452/ANNOUNCE
+Medium severity fixes: CVE-2026-22695 + CVE-2026-22801
 
-(cherry picked from commit 22d8a9fdc070c43054e9c2ca4051272ade33a056)
+(cherry picked from commit 6eb2c0976417d5311b4ede14818916c2b5169c1d)
 ---
- pkgs/development/libraries/libpng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libpng/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index 7af29dedd1ac..c16b6d4a17a2 100644
+index c16b6d4a17a2..e548f82bdbb8 100644
 --- a/pkgs/development/libraries/libpng/default.nix
 +++ b/pkgs/development/libraries/libpng/default.nix
-@@ -20,11 +20,11 @@ let
+@@ -10,21 +10,21 @@
+ assert zlib != null;
+ 
+ let
+-  patchVersion = "1.6.50";
++  patchVersion = "1.6.54";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+-    hash = "sha256-aH3cDHyxKKPqWOFZtRKSUlN8J+3gwyqT8R8DEn8MAWU=";
++    hash = "sha256-Vjj8RQDq9IRXtNfJ5VP9gqsB13MEpwB32DNoQp1E8bQ=";
+   };
+   whenPatched = lib.optionalString apngSupport;
+ 
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "libpng" + whenPatched "-apng";
--  version = "1.6.52";
-+  version = "1.6.53";
+-  version = "1.6.53";
++  version = "1.6.54";
  
    src = fetchurl {
      url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Nr1yYijsk6O2wi/bSelKZ7FvL+mzm3i3y2V3KWZmHMw=";
-+    hash = "sha256-HT+4zMKTLQSqNmPiLvXvSQJENw9OVo14UBZQaHeNmNQ=";
+-    hash = "sha256-HT+4zMKTLQSqNmPiLvXvSQJENw9OVo14UBZQaHeNmNQ=";
++    hash = "sha256-AcnYowPJQewsURwUMSo7HTbO20Hi9RaMzaqF1TuIeAU=";
    };
    postPatch =
      whenPatched "gunzip < ${patch_src} | patch -Np1"
