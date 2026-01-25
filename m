@@ -1,49 +1,79 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
-Date: Sun, 25 Jan 2026 18:01:39 +0000
-Message-ID: <483708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] claude-code: 2.1.17 -> 2.1.19
+Date: Sun, 25 Jan 2026 18:01:40 +0000
+Message-ID: <483708.patch.8d784d4d6b12@nixpkgs.nixlore.dev>
+In-Reply-To: <483708@nixpkgs.nixlore.dev>
+References: <483708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708/commits/8d784d4d6b12f780d6ff0ca72df83800246ef9ae
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **claude-code: 2.1.17 -> 2.1.19**
-- **vscode-extensions.anthropic.claude-code: 2.1.17 -> 2.1.19**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483708
-base-commit: 68aef776b7ac90c5438347fbccb5690bd1de9c34
+ pkgs/by-name/cl/claude-code/package-lock.json |  4 ++--
+ pkgs/by-name/cl/claude-code/package.nix       | 12 ++++--------
+ 2 files changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
+index 87ceac62db7b..adb3cafb5d2a 100644
+--- a/pkgs/by-name/cl/claude-code/package-lock.json
++++ b/pkgs/by-name/cl/claude-code/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@anthropic-ai/claude-code",
+-  "version": "2.1.17",
++  "version": "2.1.19",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@anthropic-ai/claude-code",
+-      "version": "2.1.17",
++      "version": "2.1.19",
+       "license": "SEE LICENSE IN README.md",
+       "bin": {
+         "claude": "cli.js"
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index b9a8bc3bd664..1b8c63bcab41 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -15,24 +15,19 @@
+ }:
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-code";
+-  version = "2.1.17";
++  version = "2.1.19";
+ 
+   src = fetchzip {
+     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
+-    hash = "sha256-cLJ8qKa8OhGpjdB7l1KAcG73EvH5T+OUww3flAKWihI=";
++    hash = "sha256-K2fJf1eRAyqmtAvKBzpAtMohQ4B1icwC9yf5zEf52C8=";
+   };
+ 
+-  npmDepsHash = "sha256-aUqPXF5L78wZ34pNRvpEJi6l2wl15Og1yCEvVoeV0tE=";
++  npmDepsHash = "sha256-C8HVKSz1ZQmYNMoLUKk2XUpf5y+Np4nTacCGMVEqO8c=";
+ 
+   strictDeps = true;
+ 
+   postPatch = ''
+     cp ${./package-lock.json} package-lock.json
+-
+-    # Replace hardcoded `/bin/bash` with `/usr/bin/env bash` for Nix compatibility
+-    # https://github.com/anthropics/claude-code/issues/15195
+-    substituteInPlace cli.js \
+-      --replace-warn '#!/bin/bash' '#!/usr/bin/env bash'
+   '';
+ 
+   dontNpmBuild = true;
+@@ -45,6 +40,7 @@ buildNpmPackage (finalAttrs: {
+   postInstall = ''
+     wrapProgram $out/bin/claude \
+       --set DISABLE_AUTOUPDATER 1 \
++      --set DISABLE_INSTALLATION_CHECKS 1
+       --unset DEV \
+       --prefix PATH : ${
+         lib.makeBinPath (
