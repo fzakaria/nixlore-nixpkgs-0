@@ -1,43 +1,28 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ci(bot): auto-label package updates with '8.has: package (update)'
-Date: Sun, 25 Jan 2026 20:41:52 +0000
-Message-ID: <483755.patch.a5020f456448@nixpkgs.nixlore.dev>
-In-Reply-To: <483755@nixpkgs.nixlore.dev>
-References: <483755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] codex: 0.86.0 -> 0.87.0
+Date: Sun, 25 Jan 2026 20:44:18 +0000
+Message-ID: <483751.c3797212529@nixpkgs.nixlore.dev>
+In-Reply-To: <483751@nixpkgs.nixlore.dev>
+References: <483751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483755/commits/a5020f4564484d2d1f0ce7cb4d74e05cdc0bbaee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483751#issuecomment-3797212529
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checks all PR commit messages for version update pattern
-like 'packagename: X.Y.Z -> A.B.C'.
+@delafthi wants to merge this PR.
 
-Matches: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
-(cherry picked from commit bf5645a0edffd6d7bfe8048a023b8255427cdb71)
----
- ci/github-script/bot.js | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index ba53aded5e37..b3c3af8ec389 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -344,6 +344,15 @@ module.exports = async ({ github, context, core, dry }) => {
-       evalLabels['8.has: package (new)'] =
-         hasNewPackages && commitsIndicateNewPackage
- 
-+      // Label package update PRs: "packagename: X.Y.Z -> A.B.C"
-+      // Matches versions like: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
-+      // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
-+      const updatePackagePattern = /(?<!nixos\/\S+): [\w.-]+ (->|→) [\w.-]+/
-+      const commitsIndicateUpdate = commitMessages.some((msg) =>
-+        updatePackagePattern.test(msg),
-+      )
-+      evalLabels['8.has: package (update)'] = commitsIndicateUpdate
-+
-       // TODO: Get "changed packages" information from list of changed by-name files
-       // in addition to just the Eval results, to make this work for these packages
-       // when Eval results have expired as well.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
