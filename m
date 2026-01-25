@@ -1,19 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 26_10 database dep hashes
-Date: Sun, 25 Jan 2026 11:04:47 +0000
-Message-ID: <483598.r3703723980@nixpkgs.nixlore.dev>
-In-Reply-To: <483598@nixpkgs.nixlore.dev>
-References: <483598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.71 -> 1.0.72
+Date: Sun, 25 Jan 2026 11:05:26 +0000
+Message-ID: <483565.c3796444506@nixpkgs.nixlore.dev>
+In-Reply-To: <483565@nixpkgs.nixlore.dev>
+References: <483565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483598#pullrequestreview-3703723980
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483565#issuecomment-3796444506
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please consider using the `updateScript` next time. Manually updating `rebar-deps.nix` may miss some newly added/removed dependencies
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
