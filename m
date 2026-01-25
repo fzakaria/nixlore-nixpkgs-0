@@ -1,34 +1,55 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.17 -> 2.1.19
-Date: Sun, 25 Jan 2026 18:01:41 +0000
-Message-ID: <483708.patch.678eaf735304@nixpkgs.nixlore.dev>
-In-Reply-To: <483708@nixpkgs.nixlore.dev>
-References: <483708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teleport_18: 18.6.1 -> 18.6.5
+Date: Sun, 25 Jan 2026 18:01:58 +0000
+Message-ID: <483688.c3797023837@nixpkgs.nixlore.dev>
+In-Reply-To: <483688@nixpkgs.nixlore.dev>
+References: <483688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708/commits/678eaf735304791b8a36f12b7244e3495565e64c
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483688#issuecomment-3797023837
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index b2a7a48bf3ce..6ab1011a5295 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.1.17";
--    hash = "sha256-m8uRQeTyM0iM7sCSwKABnQH2dxMo/CGqC97ybW6Oq7g=";
-+    version = "2.1.19";
-+    hash = "sha256-Qh7wUa+WK5FNsIcxJ2HxO1LHlRVdIcM7Y9ubtRONczc=";
-   };
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483688`
+Commit: [`fcd43e90f734cb195892e0dd7d9c4a70f081f366`](https://github.com/NixOS/nixpkgs/commit/fcd43e90f734cb195892e0dd7d9c4a70f081f366) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcd43e90f734cb195892e0dd7d9c4a70f081f366..pull/483688/head))
+Merge: [`1ac2c5aa6eece80a9b5b76e2382a0ae0bb2132cd`](https://github.com/NixOS/nixpkgs/commit/1ac2c5aa6eece80a9b5b76e2382a0ae0bb2132cd)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/21336178044
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport.client (teleport_18.client)
