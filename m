@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_py-libzfs_24.04.0_=E2=86=92_25.10.1?=
-Date: Sun, 25 Jan 2026 05:32:19 +0000
-Message-ID: <481971.closed.1769319139@nixpkgs.nixlore.dev>
-In-Reply-To: <481971@nixpkgs.nixlore.dev>
-References: <481971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pantheon: Default to mutter 48
+Date: Sun, 25 Jan 2026 08:32:52 +0000
+Message-ID: <481657.r3703482043@nixpkgs.nixlore.dev>
+In-Reply-To: <481657@nixpkgs.nixlore.dev>
+References: <481657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481971
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481657#pullrequestreview-3703482043
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: amz-x <amz-x@users.noreply.github.com>
