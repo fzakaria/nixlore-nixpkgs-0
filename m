@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add plasmaSupport option
-Date: Sun, 25 Jan 2026 14:46:57 +0000
-Message-ID: <483541.c3796761863@nixpkgs.nixlore.dev>
-In-Reply-To: <483541@nixpkgs.nixlore.dev>
-References: <483541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gvm: 26.9.0 -> 26.9.1
+Date: Sun, 25 Jan 2026 14:51:42 +0000
+Message-ID: <483400.merged.1769352702@nixpkgs.nixlore.dev>
+In-Reply-To: <483400@nixpkgs.nixlore.dev>
+References: <483400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483541#issuecomment-3796761863
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A previous PR https://github.com/NixOS/nixpkgs/pull/375279 added basic support for this (by including qt6 as a derivation dependency), but it was broken
-
-Yeah I am not sure how to fix this. CC @K900
+Merged into master as 2d1773ed804edcbd155428cdc45db445a5a4f637.
