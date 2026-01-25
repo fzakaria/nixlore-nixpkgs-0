@@ -1,71 +1,106 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inetutils: 2.6 -> 2.7, apply patches for CVE-2026-24061
-Date: Sun, 25 Jan 2026 08:53:53 +0000
-Message-ID: <483583.patch.d50d56f49691@nixpkgs.nixlore.dev>
-In-Reply-To: <483583@nixpkgs.nixlore.dev>
-References: <483583@nixpkgs.nixlore.dev>
+Subject: Build failure: swift on darwin
+Date: Sun, 25 Jan 2026 09:02:34 +0000
+Message-ID: <483584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483583/commits/d50d56f4969129f4f028704c1cab957b2a6b1552
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/bug-inetutils/2026-01/msg00004.html
+### Nixpkgs version
 
-2.7 release also seems to include another security fix:
-> syslogd: Fix a stack-based buffer overflow (CWE-121).
+- Unstable (26.05)
 
-Changes:
-https://codeberg.org/inetutils/inetutils/src/tag/v2.7/NEWS.md
-(cherry picked from commit b28f663543e73d26b8ba87685fc080885c97208f)
+### Steps to reproduce
+
+build a dotnet package like ryubing
+
+```
+┃                   ┌─ ⏸ clang-wrapper-21.1.8 waiting for 1 ⚠
+┃                   ├─ ⚠ swift-5.10.1 failed with exit code 1 after ⏱ 1h59m6s
+┃                ┌─ ⏸ swift-wrapper-5.10.1
+┃             ┌─ ⏸ dotnet-vmr-8.0.23
+┃          ┌─ ⏸ Microsoft.NETCore.App.Ref-8.0.23
+```
+
+### Can Hydra reproduce this build failure?
+
+Hydra is currently rebuilding this package.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/job/nixpkgs/unstable/swift.aarch64-darwin
+
+### Relevant log output
+
+```console
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/tools/SourceKit/lib/SwiftLang/SwiftASTManager.cpp:16:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/tools/SourceKit/lib/SwiftLang/SwiftLangSupport.h:30:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/IDETool/CompileInstance.h:16:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/Frontend/Frontend.h:43:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/Subsystems.h:20:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/AST/TBDGenRequests.h:24:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/IRGen/Linking.h:23:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/SIL/SILFunction.h:26:
+In file included from /nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/SIL/SILBasicBlock.h:24:
+/nix/var/nix/builds/nix-build-swift-5.10.1.drv-0/b/src/swift/include/swift/SIL/SILInstruction.h:1150:17: warning: 'offsetof' on non-standard-layout type 'NonSingleValueInstruction' [-Winvalid-offsetof]
+ 1150 |                 offsetof(NonSingleValueInstruction, kind),
+      |                 ^                                   ~~~~
+/nix/store/rzggksbv3l3rp8appk6dw71b0wn4ar18-clang-wrapper-21.1.8/resource-root/include/__stddef_offsetof.h:16:24: note: expanded from macro 'offsetof'
+   16 | #define offsetof(t, d) __builtin_offsetof(t, d)
+      |                        ^                     ~
+7 warnings generated.
+ninja: build stopped: subcommand failed.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.6.0, macOS 15.7.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: aarch64-darwin
+Additional system types: x86_64-darwin
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /Users/user/.config/nix/nix.conf:/Users/user/.nix-profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/98457fs34arnx4davas2zcsnb5lzcjsp-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/i07gh1w1s6ddp00fj70hp1ybs7gdnk1v-source`
+
+
+
+### Notify maintainers
+
+@dduan @Samasaur1 @stephank @trepetti
+
 ---
- pkgs/by-name/in/inetutils/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/in/inetutils/package.nix b/pkgs/by-name/in/inetutils/package.nix
-index 05cdabb47d26..ebbcb629359a 100644
---- a/pkgs/by-name/in/inetutils/package.nix
-+++ b/pkgs/by-name/in/inetutils/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  fetchpatch,
-   ncurses,
-   perl,
-   help2man,
-@@ -12,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "inetutils";
--  version = "2.6";
-+  version = "2.7";
- 
-   src = fetchurl {
--    url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-aL7b/q9z99hr4qfZm8+9QJPYKfUncIk5Ga4XTAsjV8o=";
-+    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
-+    hash = "sha256-oVa+HN48XA/+/CYhgNk2mmBIQIeQeqVUxieH0vQOwIY=";
-   };
- 
-   outputs = [
-@@ -29,6 +30,17 @@ stdenv.mkDerivation rec {
-     ./inetutils-1_9-PATH_PROCNET_DEV.patch
- 
-     ./tests-libls.sh.patch
-+
-+    (fetchpatch {
-+      name = "CVE-2026-24061_1.patch";
-+      url = "https://codeberg.org/inetutils/inetutils/commit/fd702c02497b2f398e739e3119bed0b23dd7aa7b.patch";
-+      hash = "sha256-d/FdQyLD0gYr+erFqKDr8Okf04DFXknFaN03ls2aonQ=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-24061_2.patch";
-+      url = "https://codeberg.org/inetutils/inetutils/commit/ccba9f748aa8d50a38d7748e2e60362edd6a32cc.patch";
-+      hash = "sha256-ws+ed5vb7kVMHEbqK7yj6FUT355pTv2RZEYuXs5M7Io=";
-+    })
-   ];
- 
-   strictDeps = true;
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483584
