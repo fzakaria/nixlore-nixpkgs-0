@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickable: 8.6.0 -> 8.7.0
-Date: Sun, 25 Jan 2026 14:50:02 +0000
-Message-ID: <482861.r3703935707@nixpkgs.nixlore.dev>
-In-Reply-To: <482861@nixpkgs.nixlore.dev>
-References: <482861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
+Date: Sun, 25 Jan 2026 14:54:45 +0000
+Message-ID: <482827.c3796797434@nixpkgs.nixlore.dev>
+In-Reply-To: <482827@nixpkgs.nixlore.dev>
+References: <482827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482861#pullrequestreview-3703935707
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3796797434
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 482861`
-Commit: `0a1ea3088c2238f05d9eddcca11b0e268f259593`
+Command: `nixpkgs-review pr 482827`
+Commit: `62e781572451ae007706025f5ab597eeb9deab48`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- clickable
-- clickable.dist
-- nixpkgs-manual
-
----
-
-https://github.com/user-attachments/assets/bc69423b-1ae5-47bc-855b-368839bb1ccd
-
-Seems to work fine for current Lomiri projects.
+- harper
+- vscode-extensions.elijah-potter.harper
