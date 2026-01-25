@@ -1,53 +1,88 @@
-From: "rszyma" <rszyma@users.noreply.github.com>
+From: "rszyma" <rszyma.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] airshipper: fix patches
-Date: Sun, 25 Jan 2026 17:31:27 +0000
-Message-ID: <483701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] airshipper: fix patches
+Date: Sun, 25 Jan 2026 17:31:28 +0000
+Message-ID: <483701.patch.db3cdac7c7bc@nixpkgs.nixlore.dev>
+In-Reply-To: <483701@nixpkgs.nixlore.dev>
+References: <483701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483701/commits/db3cdac7c7bcfb0cd6d8afc199674eef31cc34ed
 X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: see https://github.com/NixOS/nixpkgs/pull/483660#issuecomment-3796845703
-
-Changes:
-- Updated patchers - upstream no longer uses `VELOREN_PATCHER` env var, instead there are new vars `VELOREN_VOXYGEN_PATCHER` and `VELOREN_SERVER_CLI_PATCHER`.
-- Reverted #458641 - `wayland` dependency can be added to patcher deps instead.
-- Added openssl - build fails without it
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483701
-base-commit: f36330bf81e58a7df04a603806c9d01eefc7a4bb
+ pkgs/by-name/ai/airshipper/package.nix | 34 ++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/ai/airshipper/package.nix b/pkgs/by-name/ai/airshipper/package.nix
+index 73f838a1f1e4..9f03cb46ff0c 100644
+--- a/pkgs/by-name/ai/airshipper/package.nix
++++ b/pkgs/by-name/ai/airshipper/package.nix
+@@ -27,8 +27,8 @@
+ }:
+ let
+   version = "0.17.0";
+-  # Patch for airshipper to install veloren
+-  patch =
++
++  patchVoxygen =
+     let
+       runtimeLibs = [
+         udev
+@@ -42,20 +42,28 @@ let
+         libXi
+         vulkan-loader
+         libGL
++        wayland
++        wayland-protocols
+       ];
+     in
+-    writeShellScript "patch" ''
+-      echo "making binaries executable"
+-      chmod +x {veloren-voxygen,veloren-server-cli}
+-      echo "patching dynamic linkers"
+-      ${patchelf}/bin/patchelf \
+-        --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+-        veloren-server-cli
++    writeShellScript "patch-veloren-voxygen" ''
++      echo "making veloren-voxygen executable"
++      chmod +x veloren-voxygen
++      echo "patching veloren-voxygen dynamic linker"
+       ${patchelf}/bin/patchelf \
+         --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+         --set-rpath "${lib.makeLibraryPath runtimeLibs}" \
+         veloren-voxygen
+     '';
++
++  patchServerCLI = writeShellScript "patch-veloren-server-cli" ''
++    echo "making veloren-server-cli executable"
++    chmod +x veloren-server-cli
++    echo "patching veloren-server-cli dynamic linker"
++    ${patchelf}/bin/patchelf \
++      --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
++      veloren-server-cli
++  '';
+ in
+ rustPlatform.buildRustPackage {
+   pname = "airshipper";
+@@ -109,14 +117,14 @@ rustPlatform.buildRustPackage {
+         libXrandr
+         libXi
+         libXcursor
++        openssl
+       ];
+     in
+     ''
+-      # We set LD_LIBRARY_PATH instead of using patchelf in order to propagate the libs
+-      # to both Airshipper itself as well as the binaries downloaded by Airshipper.
++      patchelf --set-rpath "${libPath}" "$out/bin/airshipper"
+       wrapProgram "$out/bin/airshipper" \
+-        --set VELOREN_PATCHER "${patch}" \
+-        --prefix LD_LIBRARY_PATH : "${libPath}"
++        --set VELOREN_VOXYGEN_PATCHER "${patchVoxygen}" \
++        --set VELOREN_SERVER_CLI_PATCHER "${patchServerCLI}"
+     '';
+ 
+   doCheck = false;
