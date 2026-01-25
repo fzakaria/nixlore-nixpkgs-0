@@ -1,48 +1,50 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_whatsapp-chat-exporter:_0.12.1_=E2=86=92_0.13.0?=
-Date: Sun, 25 Jan 2026 09:04:39 +0000
-Message-ID: <483588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_whatsapp-chat-exporter:_0.12.1_=E2=86=92_0.13.0?=
+Date: Sun, 25 Jan 2026 09:04:40 +0000
+Message-ID: <483588.patch.200072673725@nixpkgs.nixlore.dev>
+In-Reply-To: <483588@nixpkgs.nixlore.dev>
+References: <483588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483588/commits/2000726737259f9a3de88f09f0f808c9513f311e
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes: https://github.com/KnugiHK/WhatsApp-Chat-Exporter/releases/tag/0.13.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483588
-base-commit: 48698d12cc10555a4f3e3222d9c669b884a49dfe
+ pkgs/by-name/wh/whatsapp-chat-exporter/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
+index 33164edb834e..5ad15e58459d 100644
+--- a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
++++ b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "0.12.1";
++  version = "0.13.0";
+ in
+ python3Packages.buildPythonApplication {
+   pname = "whatsapp-chat-exporter";
+@@ -16,15 +16,15 @@ python3Packages.buildPythonApplication {
+     owner = "KnugiHK";
+     repo = "Whatsapp-Chat-Exporter";
+     tag = version;
+-    hash = "sha256-AyxRIjcAGjxCe0m2cSESQWd75v5tzpsCmb+3wChbH7c=";
++    hash = "sha256-nD8rpA1BbKbHpjAuIDdhaiMUjQCypDuo0pNAYbkoOxo=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+     bleach
++    javaobj-py3
+     jinja2
+     pycryptodome
+-    javaobj-py3
+-    vobject
++    tqdm
+   ];
+ 
+   meta = {
