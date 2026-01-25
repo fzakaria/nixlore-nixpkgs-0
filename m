@@ -1,17 +1,28 @@
-From: "zstg" <zstg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.18.3 -> 0.19.2
-Date: Sun, 25 Jan 2026 14:02:44 +0000
-Message-ID: <483508.r3703899603@nixpkgs.nixlore.dev>
-In-Reply-To: <483508@nixpkgs.nixlore.dev>
-References: <483508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: 0.19.0 -> 0.20.0
+Date: Sun, 25 Jan 2026 14:04:19 +0000
+Message-ID: <483535.c3796710765@nixpkgs.nixlore.dev>
+In-Reply-To: <483535@nixpkgs.nixlore.dev>
+References: <483535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483508#pullrequestreview-3703899603
-X-GitHub-Login: zstg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483535#issuecomment-3796710765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@autrimpo wants to merge this PR.
 
-Reviewed-by: zstg <zstg@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: autrimpo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: autrimpo is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
