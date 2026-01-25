@@ -1,59 +1,38 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nixos/tests/systemd-boot: only run tests on x86_64-linux
-Date: Sun, 25 Jan 2026 09:58:59 +0000
-Message-ID: <483601.patch.e2fd562499e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] mpg123: 1.33.3 -> 1.33.4
+Date: Sun, 25 Jan 2026 09:59:00 +0000
+Message-ID: <483601.patch.27dcf5b41623@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/e2fd562499e065e0ea24fa614c0cc33d769d329b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/27dcf5b416231dae7ab7abc5872b23ff06771ceb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're all broken on aarch64-linux and makes it impossible
-for me to test systemd bumps by building the passthru tests
-
-Disable them on the platforms in question. We can fix them
-later.
-
-(cherry picked from commit 19c82da75a3c89664e4e53f7c4016e5aefa2f4c7)
+Changes: https://www.mpg123.de/#2025-12-20
+(cherry picked from commit e70fb322aa2663fba12452f5841ce52447602952)
 ---
- nixos/tests/systemd-boot.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/mpg123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index fe0bde317646..53f8db7a808c 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -158,7 +158,8 @@ in
-     }
-   );
+diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+index fb95111cbfe5..e526288734e1 100644
+--- a/pkgs/applications/audio/mpg123/default.nix
++++ b/pkgs/applications/audio/mpg123/default.nix
+@@ -21,11 +21,11 @@ assert withConplay -> !libOnly;
  
--  basicXbootldr = runTest (
-+  # TODO: Fix on aarch64-linux
-+  basicXbootldr = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-xbootldr";
-@@ -282,7 +283,8 @@ in
-     }
-   );
+ stdenv.mkDerivation rec {
+   pname = "${lib.optionalString libOnly "lib"}mpg123";
+-  version = "1.33.3";
++  version = "1.33.4";
  
--  update = runTest (
-+  # TODO: Fix on aarch64-linux
-+  update = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-update";
-@@ -457,7 +459,8 @@ in
-     }
-   );
+   src = fetchurl {
+     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
+-    hash = "sha256-agxkct0VbiE8IGj0ARXru3OXjC2HPma64qJQ4tIZjSY=";
++    hash = "sha256-OujJ/4Cpe/wOIuifvNdGh+yk/B2zFbEmB/J/ActaR9k=";
+   };
  
--  entryFilenameXbootldr = runTest (
-+  # TODO: Fix on aarch64-linux
-+  entryFilenameXbootldr = runTestOn [ "x86_64-linux" ] (
-     { lib, ... }:
-     {
-       name = "systemd-boot-entry-filename-xbootldr";
+   outputs = [
