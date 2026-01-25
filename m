@@ -1,29 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/rqbit: convert to runTest
-Date: Sun, 25 Jan 2026 01:16:32 +0000
-Message-ID: <483516.rc2724754050@nixpkgs.nixlore.dev>
-In-Reply-To: <483516.patch.6b22df9c5cbb@nixpkgs.nixlore.dev>
-References: <483516@nixpkgs.nixlore.dev> <483516.patch.6b22df9c5cbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.42.8 -> 0.42.9
+Date: Sun, 25 Jan 2026 01:16:37 +0000
+Message-ID: <483396.merged.1769303797@nixpkgs.nixlore.dev>
+In-Reply-To: <483396@nixpkgs.nixlore.dev>
+References: <483396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483516#discussion_r2724754050
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483396
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/rqbit.nix b/nixos/tests/rqbit.nix
-> @@ -1,30 +1,29 @@
-> [...]
->  
-> -    testScript = /* python */ ''
-> -      machine.start()
-> -      machine.wait_for_unit("rqbit.service")
-> -      machine.wait_for_open_port(${toString port})
-> +    machine.succeed("curl --fail http://localhost:${toString port}")
-> +  '';
-> +}
-
-Treefmt complains about trailing newline.
-```suggestion
-```
+Merged into master as 44088fa16922cc0af6af7a54d97e4dfb3a4e8ca5.
