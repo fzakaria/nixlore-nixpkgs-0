@@ -1,50 +1,90 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{calysto-scheme,yasi}: drop
-Date: Sun, 25 Jan 2026 23:21:37 +0000
-Message-ID: <483801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.calysto-scheme: drop
+Date: Sun, 25 Jan 2026 23:21:38 +0000
+Message-ID: <483801.patch.ba4ce686c0da@nixpkgs.nixlore.dev>
+In-Reply-To: <483801@nixpkgs.nixlore.dev>
+References: <483801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483801/commits/ba4ce686c0da3b9a862d5264165e15202ba59d01
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled due to 1) it's not building on python 3.14, 2) no maintainer, and 3) it hasn't been updated in six years. A handful of packages depend on it.
-
-Tracking #475732
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483801
-base-commit: 5b2b3fa993bbab64b723988ef1f6bfc6a3784b91
+ .../python-modules/calysto-scheme/default.nix | 38 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/calysto-scheme/default.nix
+
+diff --git a/pkgs/development/python-modules/calysto-scheme/default.nix b/pkgs/development/python-modules/calysto-scheme/default.nix
+deleted file mode 100644
+index a514a15ea0d3..000000000000
+--- a/pkgs/development/python-modules/calysto-scheme/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  metakernel,
+-  pytestCheckHook,
+-  yasi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "calysto-scheme";
+-  version = "1.4.8";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "Calysto";
+-    repo = "calysto_scheme";
+-    tag = "v${version}";
+-    hash = "sha256-gTBXdjm6Ry6DpjO9tP+acYxM+DQDh4dZQF+pyXrUCiI=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    yasi
+-    metakernel
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "calysto_scheme" ];
+-
+-  meta = {
+-    description = "Scheme kernel for Jupyter that can use Python libraries";
+-    homepage = "https://github.com/Calysto/calysto_scheme";
+-    changelog = "https://github.com/Calysto/calysto_scheme/blob/${src.rev}/ChangeLog.md";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index f858cb4d6982..db858b4ee0b2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -96,6 +96,7 @@ mapAliases {
+   bugzilla = throw "'bugzilla' has been renamed to/replaced by 'python-bugzilla'"; # Converted to throw 2025-10-29
+   bunch = throw "bunch has been removed as it is unmaintained since inception"; # added 2025-05-31
+   bz2file = throw "'bz2file' has beem removed, as it was not longed maintained upstream since 2020"; # added 2025-08-26
++  calysto-scheme = throw "'calysto-scheme' has been removed as it is no longer maintained upstream"; # Added 2026-01-31
+   can = throw "'can' has been renamed to/replaced by 'python-can'"; # Converted to throw 2025-10-29
+   casbin = pycasbin; # added 2025-06-12
+   cchardet = throw "'cchardet' has been renamed to/replaced by 'faust-cchardet'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d590ca186700..f8fe9b9d571d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2416,8 +2416,6 @@ self: super: with self; {
+ 
+   calysto = callPackage ../development/python-modules/calysto { };
+ 
+-  calysto-scheme = callPackage ../development/python-modules/calysto-scheme { };
+-
+   camel-converter = callPackage ../development/python-modules/camel-converter { };
+ 
+   camelot = callPackage ../development/python-modules/camelot { };
