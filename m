@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] codex: 0.87.0 -> 0.88.0
-Date: Sun, 25 Jan 2026 20:51:02 +0000
-Message-ID: <483756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codex: 0.87.0 -> 0.88.0
+Date: Sun, 25 Jan 2026 20:51:03 +0000
+Message-ID: <483756.patch.4e2ee42f5492@nixpkgs.nixlore.dev>
+In-Reply-To: <483756@nixpkgs.nixlore.dev>
+References: <483756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483756/commits/4e2ee42f5492dd3b979bd815f40b68f0d572b74e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482419.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0a8db1ea10ac3c7ba2987a324b7f5d9de06dd864)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483756
-base-commit: 145fdb350cfaa360ff356edf6e85430b231dd5c6
+ pkgs/by-name/co/codex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 06140b708772..04e8b608b7d6 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -14,18 +14,18 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "codex";
+-  version = "0.87.0";
++  version = "0.88.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "codex";
+     tag = "rust-v${finalAttrs.version}";
+-    hash = "sha256-XdfB0izL2w5IYLr8RUiP9Dytg6cOONNk9EtVnvzv83k=";
++    hash = "sha256-Ff6Ut1GwRPd2oB4/YojKgS/CYMG0TVizXOHKfpKClqY=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ 
+-  cargoHash = "sha256-Ryr5mFc+StT1d+jBtRsrOzMtyEJf7W1HbMbnC84ps4s=";
++  cargoHash = "sha256-eLao+Jaq7+Bu9QNHDJYD3zX2BQvlX/BSTYr4gpCD++Q=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
