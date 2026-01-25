@@ -1,15 +1,18 @@
-From: "GKHWB" <GKHWB@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: 1.3.0 -> 1.3.1
-Date: Sun, 25 Jan 2026 13:46:06 +0000
-Message-ID: <482844.c3796686013@nixpkgs.nixlore.dev>
-In-Reply-To: <482844@nixpkgs.nixlore.dev>
-References: <482844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reevr: init at 1.4.0
+Date: Sun, 25 Jan 2026 13:50:13 +0000
+Message-ID: <482839.c3796692041@nixpkgs.nixlore.dev>
+In-Reply-To: <482839@nixpkgs.nixlore.dev>
+References: <482839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482844#issuecomment-3796686013
-X-GitHub-Login: GKHWB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#issuecomment-3796692041
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> I'll update my PRs this week, so the changes can be merged.
+
+Cool, maybe you'd like to add qdelay as well? 
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/qd/qdelay/package.nix
