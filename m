@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hcloud: 2.15.0 -> 2.16.0
-Date: Sun, 25 Jan 2026 14:19:05 +0000
-Message-ID: <483514.merged.1769350745@nixpkgs.nixlore.dev>
-In-Reply-To: <483514@nixpkgs.nixlore.dev>
-References: <483514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darkmx: init at 1.42
+Date: Sun, 25 Jan 2026 14:19:40 +0000
+Message-ID: <483088.rc2725569543@nixpkgs.nixlore.dev>
+In-Reply-To: <483088.patch.aff7e17033f0@nixpkgs.nixlore.dev>
+References: <483088@nixpkgs.nixlore.dev> <483088.patch.aff7e17033f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483088#discussion_r2725569543
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd48426c45ce889e760cb08bb5bdffcb6b71e757.
+> diff --git a/pkgs/by-name/da/darkmx/package.nix b/pkgs/by-name/da/darkmx/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  autoPatchelfHook,
+> +  wrapGAppsHook3,
+> +
+> +  dbus-glib,
+> +  gtk3,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation rec {
+```
+
+Using `finalAttrs` seems to be more preferred, but it's also fine using `rec` (see #315337).
