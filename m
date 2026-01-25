@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cucumber-tag-expressions: 6.2.0 -> 7.0.0
-Date: Sun, 25 Jan 2026 05:39:25 +0000
-Message-ID: <449971.closed.1769319565@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 05:39:29 +0000
+Message-ID: <449971.reopened.1769319569@nixpkgs.nixlore.dev>
 In-Reply-To: <449971@nixpkgs.nixlore.dev>
 References: <449971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
