@@ -1,13 +1,13 @@
-From: "liquidnya" <liquidnya@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Sun, 25 Jan 2026 10:53:35 +0000
-Message-ID: <479368.rc2725373073@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 11:29:19 +0000
+Message-ID: <479368.rc2725401518@nixpkgs.nixlore.dev>
 In-Reply-To: <479368.rc2702067863@nixpkgs.nixlore.dev>
 References: <479368@nixpkgs.nixlore.dev> <479368.rc2702067863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2725373073
-X-GitHub-Login: liquidnya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2725401518
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "$(launcherJq '.download_url.darwin.arm64.sha256')" \
 > +          "$(launcherJq '.download_url.darwin.arm64.url')"
 
-I rebased and added a "hytale-launcher: add maintainer liquidnya" commit.
+Thanks, added it.
