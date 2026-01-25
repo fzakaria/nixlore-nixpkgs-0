@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] [Backport staging-25.11] sdl3: fix dynamic loading of vulkan (#479065)
-Date: Sun, 25 Jan 2026 09:59:48 +0000
-Message-ID: <483601.patch.1e8a5870612f@nixpkgs.nixlore.dev>
-In-Reply-To: <483601@nixpkgs.nixlore.dev>
-References: <483601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.2.16 -> 2.3.0
+Date: Sun, 25 Jan 2026 09:59:49 +0000
+Message-ID: <483599.c3796351598@nixpkgs.nixlore.dev>
+In-Reply-To: <483599@nixpkgs.nixlore.dev>
+References: <483599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/1e8a5870612f27d8ef219d88d5da6b52a82c16f1
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483599#issuecomment-3796351598
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1e8a5870612f27d8ef219d88d5da6b52a82c16f1 is a merge and has no patch of its own.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483599`
+Commit: `60915ee928b0285ab2cb2bf3edab88498eff8cc6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- grepm
+- mutt
+- mutt.doc
+- mutt.info
+- nixpkgs-manual
