@@ -1,15 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "neilforrest" <neilforrest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hayase: init at 6.4.50
-Date: Sun, 25 Jan 2026 00:01:01 +0000
-Message-ID: <483405.c3795718467@nixpkgs.nixlore.dev>
-In-Reply-To: <483405@nixpkgs.nixlore.dev>
-References: <483405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdrpp: patch to fix nix specific crash on startup
+Date: Sun, 25 Jan 2026 00:04:44 +0000
+Message-ID: <483506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483405#issuecomment-3795718467
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483506
+X-GitHub-Login: neilforrest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been several similar PRs before, suggesting that the software should not be added unless it can be proven to be safe and trustworthy.
+Fixes https://github.com/NixOS/nixpkgs/issues/467610 to address a crash on startup.
+
+The original patch was intended to adjust the paths to the plugin directories to make them compatible with nix. However if auto-save was triggered before the plugins were loaded invalid paths would exist in the in-memory config leading to a crash on startup.
+
+The solution here modifies the paths on a temporary copy of the config so that changes to the paths do not affect any in-memory usage of the config. Only the paths of the serialized on-disk config are affected.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483506
+base-commit: 283d16dfc07a8d1be369a82446be631ec5ed33d0
