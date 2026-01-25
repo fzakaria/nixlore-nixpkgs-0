@@ -1,57 +1,42 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ejabberd: 26_10 database dep hashes
-Date: Sun, 25 Jan 2026 09:50:04 +0000
-Message-ID: <483598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ejabberd: 26_10 database dep hashes
+Date: Sun, 25 Jan 2026 09:50:05 +0000
+Message-ID: <483598.patch.d3d0aa7e656c@nixpkgs.nixlore.dev>
+In-Reply-To: <483598@nixpkgs.nixlore.dev>
+References: <483598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483598/commits/d3d0aa7e656c3c4388598c817422f2d28d77b838
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it built on my machine & I had been running the patch in production, I didn’t yet garbage collect which left these empty. Filled.
-```console
-$ nix-build -A ejabberd
-/nix/store/7ysmjb01p05ji99d55x20andkbw4k2vp-ejabberd-26.01
-$ nix-build -A nixosTests.movim.ejabberd-h2o
-/nix/store/pzd6ydikxld3gwkygz3flrhf09psgm29-vm-test-run-movim-ejabberd-h2o
-```
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
+While it built on my machine & I had been running the patch in
+production, I didn’t yet garbage collect which left these empty. Filled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483598
-base-commit: 7390f30392c42c6a83073cd668493849783f0ebd
+ pkgs/by-name/ej/ejabberd/rebar-deps.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ej/ejabberd/rebar-deps.nix b/pkgs/by-name/ej/ejabberd/rebar-deps.nix
+index 3d16f909dff9..054fdc4b1628 100644
+--- a/pkgs/by-name/ej/ejabberd/rebar-deps.nix
++++ b/pkgs/by-name/ej/ejabberd/rebar-deps.nix
+@@ -128,7 +128,7 @@ let
+       src = fetchHex {
+         pkg = "p1_pgsql";
+         version = "1.1.38";
+-        sha256 = "";
++        sha256 = "sha256-Bs9kQwCBeOujh7ou6STTYgBBuuTaGyyWloAoSgXMdZ4=";
+       };
+       beamDeps = [ xmpp ];
+     };
+@@ -148,7 +148,7 @@ let
+       src = fetchHex {
+         pkg = "p1_mysql";
+         version = "1.0.27";
+-        sha256 = "";
++        sha256 = "sha256-BmBR8kACenZzJUfmnZagl05w3BTe2UU77yYyIYQe2ps=";
+       };
+       beamDeps = [ ];
+     };
