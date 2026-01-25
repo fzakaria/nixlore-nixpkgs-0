@@ -1,82 +1,87 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] auto-patchelf: introduce Logger.debug function
-Date: Sun, 25 Jan 2026 19:51:30 +0000
-Message-ID: <483740.patch.45a5479dc18b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] auto-patchelf: add IgnoredDependency event
+Date: Sun, 25 Jan 2026 19:51:31 +0000
+Message-ID: <483740.patch.c45f0081875e@nixpkgs.nixlore.dev>
 In-Reply-To: <483740@nixpkgs.nixlore.dev>
 References: <483740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483740/commits/45a5479dc18bf27c1662158d9a7f5d2c32355328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483740/commits/c45f0081875eaa814e774ccc86f417d0a394a3d2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is used when printing a simple string only in the case of
-non-structured logging is desired.
+This logs when there was a missing dependency that was matched by an
+ignore pattern.
+
+The test case is extended to also check for having the IgnoredDependency
+events in the structured log output.
 ---
- .../au/auto-patchelf/source/auto-patchelf.py  | 24 +++++++++----------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ .../by-name/au/auto-patchelf/source/auto-patchelf.py | 11 ++++++++++-
+ pkgs/test/auto-patchelf-structured-log/default.nix   | 12 ++++++++----
+ 2 files changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-index 358e0a1fad2a..87081048343b 100644
+index 87081048343b..33813168f560 100644
 --- a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
 +++ b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-@@ -285,6 +285,11 @@ class Logger:
-     def __init__(self, structured: bool = False):
-         self.structured = structured
+@@ -256,6 +256,15 @@ class SetInterpreter:
+         return f"setting interpreter of {self.file}"
  
-+    def debug(self, message: str):
-+        """Output a debug log message (text), only if not in structured mode."""
-+        if not self.structured:
-+            print(message)
+ 
++@dataclass
++class IgnoredDependency:
++    file: Path                          # The file that contains the ignored dependency
++    name: Path                          # The name of the dependency
++    pattern: str                        # The pattern that caused this missing dep to be ignored
 +
-     def log(self, event: Event) -> None:
-         """Output an event immediately. In structured mode, output JSON. In human-readable mode, output human-readable text."""
-         if self.structured:
-@@ -342,8 +347,7 @@ def auto_patchelf_file(logger: Logger, path: Path, runtime_deps: list[Path], app
-                 check=True)
-         rpath += runtime_deps
- 
--    if not logger.structured:
--        print(f"searching for dependencies of {path}")
-+    logger.debug(f"searching for dependencies of {path}")
-     dependencies = []
-     # Be sure to get the output of all missing dependencies instead of
-     # failing at the first one, because it's more useful when working
-@@ -455,18 +459,15 @@ def auto_patchelf(
-     missing = [dep for dep in dependencies if not dep.found]
- 
-     # Print a summary of the missing dependencies at the end
--    if not logger.structured:
--        print(f"auto-patchelf: {len(missing)} dependencies could not be satisfied")
-+    logger.debug(f"auto-patchelf: {len(missing)} dependencies could not be satisfied")
-     failure = False
++    def to_human_readable_str(self) -> str:
++        return f"warn: auto-patchelf ignoring missing {self.name} wanted by {self.file}"
++
+ @dataclass
+ class Dependency:
+     file: Path                          # The file that contains the dependency
+@@ -464,7 +473,7 @@ def auto_patchelf(
      for dep in missing:
          for pattern in ignore_missing:
              if fnmatch(dep.name.name, pattern):
--                if not logger.structured:
--                    print(f"warn: auto-patchelf ignoring missing {dep.name} wanted by {dep.file}")
-+                logger.debug(f"warn: auto-patchelf ignoring missing {dep.name} wanted by {dep.file}")
+-                logger.debug(f"warn: auto-patchelf ignoring missing {dep.name} wanted by {dep.file}")
++                logger.log(IgnoredDependency(file=dep.file, name=dep.name, pattern=pattern))
                  break
          else:
--            if not logger.structured:
--                print(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
-+            logger.debug(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
-             failure = True
+             logger.debug(f"error: auto-patchelf could not satisfy dependency {dep.name} wanted by {dep.file}")
+diff --git a/pkgs/test/auto-patchelf-structured-log/default.nix b/pkgs/test/auto-patchelf-structured-log/default.nix
+index b75e5cb58ca1..b8e73f040964 100644
+--- a/pkgs/test/auto-patchelf-structured-log/default.nix
++++ b/pkgs/test/auto-patchelf-structured-log/default.nix
+@@ -31,7 +31,8 @@ stdenv.mkDerivation {
+     auto-patchelf \
+       --paths ./usr/bin/ToneLib-Jam \
+       --libs ${lib.getLib freetype}/lib \
+-      --structured-logs > log.jsonl || true
++      --ignore-missing "libasound.so.*" "libGL.so.*" \
++      --structured-logs | tee log.jsonl
  
-     if failure:
-@@ -563,11 +564,8 @@ def main() -> None:
+     # Expect 1 SetInterpreter line
+     jq -e -s '[.[] | select(has("SetInterpreter"))] | length == 1' log.jsonl
+@@ -39,13 +40,16 @@ stdenv.mkDerivation {
+     # We expect 3 Dependency lines
+     jq -e -s '[.[] | select(has("Dependency"))] | length == 3' log.jsonl
  
-     args = parser.parse_args()
-     logger = Logger(structured=args.structured_logs)
--    if not logger.structured:
--        print("automatically fixing dependencies for ELF files")
--
--    if not logger.structured:
--        pprint.pprint(vars(args))
-+    logger.debug("automatically fixing dependencies for ELF files")
-+    logger.debug(pprint.pformat(vars(args)))
+-    # Expect the last line to set the rpath as expected
+-    jq -e -s 'last == {
++    # We expect 2 IgnoredDependency lines
++    jq -e -s '[.[] | select(has("IgnoredDependency"))] | length == 2' log.jsonl
++
++    # Expect there to be a SetRpath event using the expected rpath
++    jq -e -s 'any(.[]; . == {
+       "SetRpath": {
+         "file": "usr/bin/ToneLib-Jam",
+         "rpath": "${lib.getLib freetype}/lib"
+       }
+-    }' log.jsonl
++    })' log.jsonl
  
-     auto_patchelf(
-         logger,
+     cp log.jsonl $out
+   '';
