@@ -1,66 +1,48 @@
-From: "Pui Yong Qing" <puiyongqing@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.uosc-danmaku: init at 2.0.0
-Date: Sun, 25 Jan 2026 19:27:13 +0000
-Message-ID: <483731.patch.45bcd8e3f2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <483731@nixpkgs.nixlore.dev>
-References: <483731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulsar: 1.129.0 -> 1.130.1
+Date: Sun, 25 Jan 2026 19:28:32 +0000
+Message-ID: <483732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483731/commits/45bcd8e3f2bcb24a23833409105e019eb373f7f0
-X-GitHub-Login: puiyq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483732
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/uosc-danmaku.nix | 41 ++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/mp/mpv/scripts/uosc-danmaku.nix
+Changelog: https://github.com/pulsar-edit/pulsar/blob/v1.130.1/CHANGELOG.md
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/uosc-danmaku.nix b/pkgs/by-name/mp/mpv/scripts/uosc-danmaku.nix
-new file mode 100644
-index 000000000000..ea673c52b76f
---- /dev/null
-+++ b/pkgs/by-name/mp/mpv/scripts/uosc-danmaku.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gitUpdater,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "uosc-danmaku";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Tony15246";
-+    repo = "uosc_danmaku";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r4HcrDh4iW8ErfClfX1gkEWp7lVKbLE88fpj3tjYBAI=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 main.lua $out/share/mpv/scripts/uosc_danmaku/main.lua
-+    cp -r modules apis dicts $out/share/mpv/scripts/uosc_danmaku/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = gitUpdater { };
-+    scriptName = "uosc_danmaku";
-+  };
-+
-+  meta = {
-+    description = "Load DanDanPlay danmaku in MPV player";
-+    homepage = "https://github.com/Tony15246/uosc_danmaku";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ puiyq ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483732
+base-commit: eb1a53ae25f22f743cd25c3cb027bc38b6b77a24
