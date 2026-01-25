@@ -1,17 +1,21 @@
-From: "SMFloris" <SMFloris@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/virtualisation: nixos-container improve imperative container options
-Date: Sun, 25 Jan 2026 10:48:39 +0000
-Message-ID: <478888.c3796426996@nixpkgs.nixlore.dev>
-In-Reply-To: <478888@nixpkgs.nixlore.dev>
-References: <478888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms: 2.17 -> 2.18
+Date: Sun, 25 Jan 2026 13:01:53 +0000
+Message-ID: <478580.r3703842340@nixpkgs.nixlore.dev>
+In-Reply-To: <478580@nixpkgs.nixlore.dev>
+References: <478580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478888#issuecomment-3796426996
-X-GitHub-Login: SMFloris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478580#pullrequestreview-3703842340
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the case for imperative containers is just to one-off test things quickly. After that, in prod, is easy to upgrade to a more sturdy declarative config.
+Approved.
 
-Since the tool is already in nixpkgs and I am also using it one-off for agentic coding and such on my machine - I thought why not give it some missing features?
+Built and tested krita with this, works fine
+
+This is mostly a bug fix release so it's relatively safe to marge I guess
+
+Reviewed-by: sifmelcara <sifmelcara@users.noreply.github.com>
