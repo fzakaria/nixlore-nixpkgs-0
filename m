@@ -1,42 +1,48 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] awscli: 1.42.18 -> 1.44.26
-Date: Sun, 25 Jan 2026 22:14:42 +0000
-Message-ID: <483780.patch.62b5818d897a@nixpkgs.nixlore.dev>
-In-Reply-To: <483780@nixpkgs.nixlore.dev>
-References: <483780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: enable Percentile extension
+Date: Sun, 25 Jan 2026 22:16:20 +0000
+Message-ID: <483781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483780/commits/62b5818d897accd3861578aabbba2abdd0583489
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483781
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws/aws-cli/compare/1.42.18...1.44.26
----
- pkgs/by-name/aw/awscli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/aw/awscli/package.nix b/pkgs/by-name/aw/awscli/package.nix
-index 35018deb4cf7..66bfedea5720 100644
---- a/pkgs/by-name/aw/awscli/package.nix
-+++ b/pkgs/by-name/aw/awscli/package.nix
-@@ -13,15 +13,15 @@ let
-   self = python3Packages.buildPythonApplication rec {
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
--    # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
--    version = "1.42.18";
-+    # check e.g. https://github.com/aws/aws-cli/blob/1.44.26/setup.py
-+    version = "1.44.26";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "aws";
-       repo = "aws-cli";
-       tag = version;
--      hash = "sha256-f6CVQotsdvU2g/GjOMWPay/7FxxRvhtBrVZE5TLHTNY=";
-+      hash = "sha256-Dck9yBgpgkq9Zoq9FodtaYyP83zz84nePJAsLHW8b2I=";
-     };
- 
-     pythonRelaxDeps = [
+Node.js expects it since https://github.com/nodejs/node/pull/61295
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483781
+base-commit: c3cad4b3f9124e8ad492967af2a5c29837b6406a
