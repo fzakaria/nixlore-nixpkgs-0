@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: leave comment why ffmpeg was pinned
-Date: Sun, 25 Jan 2026 23:31:44 +0000
-Message-ID: <483790.rc2726019830@nixpkgs.nixlore.dev>
-In-Reply-To: <483790.rc2726005421@nixpkgs.nixlore.dev>
-References: <483790@nixpkgs.nixlore.dev> <483790.rc2726005421@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 23:33:21 +0000
+Message-ID: <483790.rc2726020847@nixpkgs.nixlore.dev>
+In-Reply-To: <483790.rc2726006833@nixpkgs.nixlore.dev>
+References: <483790@nixpkgs.nixlore.dev> <483790.rc2726006833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2726019830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2726020847
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,6 @@ Content-Transfer-Encoding: 8bit
 >  
 >    ## various stuff that can be plugged in
 > -  ffmpeg_7,
+> +  ffmpeg-headless,
 
-i've checked esr version and ffmpeg8 indeed breaks av playback as  mentioned https://bugzilla.mozilla.org/show_bug.cgi?id=1962139
-
-but headless_7 still works
+but does firefox use any libraries that are removed by headless version ? everything seems to be working
