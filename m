@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update AWS packages
-Date: Sun, 25 Jan 2026 22:35:31 +0000
-Message-ID: <483789.r3704292854@nixpkgs.nixlore.dev>
-In-Reply-To: <483789@nixpkgs.nixlore.dev>
-References: <483789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.grumphp: 2.17.0 -> 2.18.0
+Date: Sun, 25 Jan 2026 22:37:40 +0000
+Message-ID: <483779.merged.1769380660@nixpkgs.nixlore.dev>
+In-Reply-To: <483779@nixpkgs.nixlore.dev>
+References: <483779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483789#pullrequestreview-3704292854
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483779
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1612 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 3f18799936b7d425e2fc3a5e194bbe468521cec7.
