@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 2.38.0 -> 2.39.0
-Date: Sun, 25 Jan 2026 05:45:26 +0000
-Message-ID: <483268.merged.1769319926@nixpkgs.nixlore.dev>
-In-Reply-To: <483268@nixpkgs.nixlore.dev>
-References: <483268@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdenlive
+Date: Sun, 25 Jan 2026 06:28:35 +0000
+Message-ID: <483540.c3796079519@nixpkgs.nixlore.dev>
+In-Reply-To: <483540@nixpkgs.nixlore.dev>
+References: <483540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483268
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483540#issuecomment-3796079519
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2583202cf4544ee9a8189429afe135fe00f3b221.
+Related to #479279, possibly https://github.com/NixOS/nixpkgs/pull/477464#issuecomment-3756420230?
