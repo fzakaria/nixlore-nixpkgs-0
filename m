@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_fde_boot_pw: init at 0.1
-Date: Sun, 25 Jan 2026 18:14:57 +0000
-Message-ID: <481342.merged.1769364897@nixpkgs.nixlore.dev>
-In-Reply-To: <481342@nixpkgs.nixlore.dev>
-References: <481342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.google-cloud-iam: 2.20.0 -> 2.21.0
+Date: Sun, 25 Jan 2026 18:15:16 +0000
+Message-ID: <481549.c3797037997@nixpkgs.nixlore.dev>
+In-Reply-To: <481549@nixpkgs.nixlore.dev>
+References: <481549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481549#issuecomment-3797037997
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6077bc4fb29be43d525984f63b69d37b9b1e62fe.
+@mweinelt ~~confirmed not in~~ rebased onto python-updates. Please take a look.
