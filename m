@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luaPackages.wrapLua: Fix the wrapper on cross
-Date: Sun, 25 Jan 2026 20:53:16 +0000
-Message-ID: <481464.c3797221222@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 21:09:59 +0000
+Message-ID: <481464.c3797242963@nixpkgs.nixlore.dev>
 In-Reply-To: <481464@nixpkgs.nixlore.dev>
 References: <481464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#issuecomment-3797221222
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481464#issuecomment-3797242963
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(while I dont mind breaking a few packages for some big/complex PRs, rocks.nvim is a neovim plugin manager, one of those root packages we dont wanna break. And this has nothing to do with me using it ;) )
+The rocks failure doesn't seem related, could be a lua bug or upstream builder bug
+
+https://github.com/lumen-oss/rocks.nvim/blob/691f0a72f499df923b12e8ee79cbe546b2ef223c/spec/operations/pin_commands_spec.lua#L31
