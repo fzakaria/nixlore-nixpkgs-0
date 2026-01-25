@@ -1,36 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zodb: 6.1 -> 6.2 (python 3.14)
-Date: Sun, 25 Jan 2026 22:59:20 +0000
-Message-ID: <483794.c3797363943@nixpkgs.nixlore.dev>
-In-Reply-To: <483794@nixpkgs.nixlore.dev>
-References: <483794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pygame-{original,ce}: skip failing tests
+Date: Sun, 25 Jan 2026 23:00:01 +0000
+Message-ID: <483604.c3797364570@nixpkgs.nixlore.dev>
+In-Reply-To: <483604@nixpkgs.nixlore.dev>
+References: <483604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483794#issuecomment-3797363943
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483604#issuecomment-3797364570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I believe there is a precedent for not being too familiar with the `nixos/` part of nixpkgs and still being granted the commit-bit.
+And the fact that you know where you may be confident and where you should defer to others is in my view only positive.
+Do not feel pressured to review and merge PRs outside your comfort zone/area of expertise just because of a commit bit.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483794`
-Commit: `6418da566d405cb9030cecd963d9ad6e14f28da7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- python313Packages.zodb
-- python313Packages.zodb.dist
-- python314Packages.zodb
-- python314Packages.zodb.dist
-- sbomnix
-- sbomnix.dist
-- vulnix
-- vulnix.dist
-- vulnix.doc
-- vulnix.man
+I'm typing up a nomination now, what pronouns may I refer to you with?
