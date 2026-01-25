@@ -1,50 +1,63 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] banjorecomp: init at 1.0.1
-Date: Sun, 25 Jan 2026 17:16:09 +0000
-Message-ID: <483692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rarezip: init at 0-unstable-2023-09-05
+Date: Sun, 25 Jan 2026 17:16:10 +0000
+Message-ID: <483692.patch.996dbf7db303@nixpkgs.nixlore.dev>
+In-Reply-To: <483692@nixpkgs.nixlore.dev>
+References: <483692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483692/commits/996dbf7db3031a94900bd43ab71dba3e1e18ff52
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BanjoRecomp/BanjoRecomp
-
-Banjo: Recompiled is a project that uses [N64: Recompiled](https://github.com/N64Recomp/N64Recomp) to statically recompile Banjo-Kazooie into a native port with many new features, enhancements, and extensive mod support.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483692
-base-commit: d3a34fb73da66fc54d5c07cff1a35c28dd3c038a
+ pkgs/by-name/ra/rarezip/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rarezip/package.nix
+
+diff --git a/pkgs/by-name/ra/rarezip/package.nix b/pkgs/by-name/ra/rarezip/package.nix
+new file mode 100644
+index 000000000000..83f780a9a831
+--- /dev/null
++++ b/pkgs/by-name/ra/rarezip/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rarezip";
++  version = "0-unstable-2023-09-05";
++
++  src = fetchFromGitHub {
++    owner = "MittenzHugg";
++    repo = "rarezip";
++    rev = "2c4ba146c1b2fec851d3db8cf455c6af090bc544";
++    hash = "sha256-t4/DgDeUOZAiX3yc2FUrm5mCRIgX0THFVBFSEYOSAhI=";
++  };
++
++  buildPhase = ''
++    substituteInPlace gzip/zip.c \
++      --replace-fail "size_t bufs_init();" ""
++
++    mkdir c
++    make c
++  '';
++
++  installPhase = ''
++    mkdir -p $out/lib
++    cp c/librarezip.a $out/lib
++  '';
++
++  meta = {
++    description = "Library version gzip v1.2.4 with foreign function interfaces to multiple languages";
++    homepage = "https://github.com/MittenzHugg/rarezip";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ qubitnano ];
++    platforms = lib.platforms.all;
++  };
++})
