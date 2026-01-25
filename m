@@ -1,30 +1,51 @@
-From: "far-cake7739" <257163206+far-cake7739@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stash: add far-cake7739 as contributor
-Date: Sun, 25 Jan 2026 19:32:14 +0000
-Message-ID: <483734.patch.71fb5658a2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <483734@nixpkgs.nixlore.dev>
-References: <483734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc-danmaku: init at 2.0.0
+Date: Sun, 25 Jan 2026 19:33:14 +0000
+Message-ID: <483731.c3797133003@nixpkgs.nixlore.dev>
+In-Reply-To: <483731@nixpkgs.nixlore.dev>
+References: <483731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483734/commits/71fb5658a2ab89079e03f786b67aa3bbcc90dc82
-X-GitHub-Login: far-cake7739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483731#issuecomment-3797133003
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stash/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
-index e9dcfcf0168a..4ff0fa526f0e 100644
---- a/pkgs/by-name/st/stash/package.nix
-+++ b/pkgs/by-name/st/stash/package.nix
-@@ -133,6 +133,7 @@ buildGoModule (
-       maintainers = with lib.maintainers; [
-         Golo300
-         DrakeTDL
-+        far-cake7739
-       ];
-       platforms = [
-         "x86_64-linux"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483731`
+Commit: [`45bcd8e3f2bcb24a23833409105e019eb373f7f0`](https://github.com/NixOS/nixpkgs/commit/45bcd8e3f2bcb24a23833409105e019eb373f7f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45bcd8e3f2bcb24a23833409105e019eb373f7f0..pull/483731/head))
+Merge: [`b587c44bdc717a10a6749c3af6fed63254bc4755`](https://github.com/NixOS/nixpkgs/commit/b587c44bdc717a10a6749c3af6fed63254bc4755)
+
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/21338247380
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mpvScripts.uosc-danmaku
