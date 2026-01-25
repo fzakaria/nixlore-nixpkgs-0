@@ -1,19 +1,15 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] high-tide: 1.1.0 -> 1.2.0
-Date: Sun, 25 Jan 2026 21:13:56 +0000
-Message-ID: <483576.r3704249634@nixpkgs.nixlore.dev>
-In-Reply-To: <483576@nixpkgs.nixlore.dev>
-References: <483576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merge: fix comment syntax
+Date: Sun, 25 Jan 2026 21:13:59 +0000
+Message-ID: <483727.merged.1769375639@nixpkgs.nixlore.dev>
+In-Reply-To: <483727@nixpkgs.nixlore.dev>
+References: <483727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483576#pullrequestreview-3704249634
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483727
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: jiriks74 <jiriks74@users.noreply.github.com>
+Merged into master as f5d93a1e69ddb844e776bef52d249b9c90231052.
