@@ -1,65 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cucumber-tag-expressions: 7.0.0 -> 8.1.0
-Date: Sun, 25 Jan 2026 15:55:52 +0000
-Message-ID: <483674.patch.0f9989d81486@nixpkgs.nixlore.dev>
-In-Reply-To: <483674@nixpkgs.nixlore.dev>
-References: <483674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mlterm: fix darwin build
+Date: Sun, 25 Jan 2026 15:58:26 +0000
+Message-ID: <483664.c3796866354@nixpkgs.nixlore.dev>
+In-Reply-To: <483664@nixpkgs.nixlore.dev>
+References: <483664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483674/commits/0f9989d81486ebcd64e853c619d4ddcd15d91ed4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483664#issuecomment-3796866354
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cucumber/tag-expressions/compare/v7.0.0...v8.1.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cucumber/tag-expressions/blob/v8.1.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483664`
+Commit: `d835b5640c8de72c331f452b785d0db571b4872e`
+
 ---
- .../cucumber-tag-expressions/default.nix              | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-index c470b58b890b..dc11e4570d3f 100644
---- a/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-+++ b/pkgs/development/python-modules/cucumber-tag-expressions/default.nix
-@@ -5,27 +5,25 @@
-   pytestCheckHook,
-   pytest-html,
-   pyyaml,
--  setuptools,
--  setuptools-scm,
-+  uv-build,
- }:
- 
- buildPythonPackage rec {
-   pname = "cucumber-tag-expressions";
--  version = "7.0.0";
-+  version = "8.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cucumber";
-     repo = "tag-expressions";
-     tag = "v${version}";
--    hash = "sha256-U8x7c4NeP9GdwormQD79RWcAA2B39Yvrf/Zk0xTUtNA=";
-+    hash = "sha256-3uePEu+4StDP2IV3u/AUZLxxbVVegW7ZSUllWnXU8w0=";
-   };
- 
-   sourceRoot = "${src.name}/python";
- 
-   build-system = [
--    setuptools
--    setuptools-scm
-+    uv-build
-   ];
- 
-   nativeCheckInputs = [
-@@ -35,6 +33,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
-+    changelog = "https://github.com/cucumber/tag-expressions/blob/${src.tag}/CHANGELOG.md";
-     homepage = "https://github.com/cucumber/tag-expressions";
-     description = "Provides tag-expression parser for cucumber/behave";
-     license = lib.licenses.mit;
+  :x: 1 package failed to build:
+
+- mlterm (mlterm-wayland)
