@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitify: 6.15.0 -> 6.16.0
-Date: Sun, 25 Jan 2026 18:07:05 +0000
-Message-ID: <483710.patch.d4e330dad049@nixpkgs.nixlore.dev>
-In-Reply-To: <483710@nixpkgs.nixlore.dev>
-References: <483710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
+Date: Sun, 25 Jan 2026 18:09:34 +0000
+Message-ID: <483708.c3797032116@nixpkgs.nixlore.dev>
+In-Reply-To: <483708@nixpkgs.nixlore.dev>
+References: <483708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483710/commits/d4e330dad0497bc00751a89a11d6992170b7e6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#issuecomment-3797032116
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
-index d3eba9bdda68..31cf5440fc04 100644
---- a/pkgs/by-name/gi/gitify/package.nix
-+++ b/pkgs/by-name/gi/gitify/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitify";
--  version = "6.15.0";
-+  version = "6.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "gitify-app";
-     repo = "gitify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rSz8lBlKIBVIEhFZayeFweMSzR4QtH+JxI1ltzIzB8M=";
-+    hash = "sha256-yNgVcf7V1TPc6L5SaKhMulUlGJeBnqs/gZGeaz1AtW8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 2;
--    hash = "sha256-2sDJazY9VB87cKUwfVyhk/muoWxmcPlzJdepbJ83Rrk=";
-+    hash = "sha256-l61t3UKNAoBldquzXJPomrKDbiXXJMSdcsk43pQpcgc=";
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483708`
+Commit: [`13f0d4ec70f54caf08cfba448fafa14ba8ff6239`](https://github.com/NixOS/nixpkgs/commit/13f0d4ec70f54caf08cfba448fafa14ba8ff6239) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13f0d4ec70f54caf08cfba448fafa14ba8ff6239..pull/483708/head))
+Merge: [`5dcb147a54e7012d2d7b458700ab7401032f1db7`](https://github.com/NixOS/nixpkgs/commit/5dcb147a54e7012d2d7b458700ab7401032f1db7)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21337087164
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
