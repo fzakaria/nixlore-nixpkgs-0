@@ -1,31 +1,17 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: remove JohnRTitor as co-maintainer
-Date: Sun, 25 Jan 2026 17:33:43 +0000
-Message-ID: <483702.patch.c97df140fe49@nixpkgs.nixlore.dev>
-In-Reply-To: <483702@nixpkgs.nixlore.dev>
-References: <483702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1291 -> 1.0.1297
+Date: Sun, 25 Jan 2026 17:34:01 +0000
+Message-ID: <483654.r3704108434@nixpkgs.nixlore.dev>
+In-Reply-To: <483654@nixpkgs.nixlore.dev>
+References: <483654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483702/commits/c97df140fe4981f9203a20700c7497e00f42493f
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483654#pullrequestreview-3704108434
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per request in https://github.com/NixOS/nixpkgs/pull/483541#issuecomment-3796760529.
----
- pkgs/by-name/go/google-chrome/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index b11bf84e58ab..3eb22dcaa055 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -315,7 +315,6 @@ let
-     homepage = "https://www.google.com/chrome/browser/";
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
--      johnrtitor
-       mdaniels5757
-     ];
-     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
