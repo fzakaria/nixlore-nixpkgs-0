@@ -1,56 +1,31 @@
 From: "Mirko Lenz" <mirko@mirkolenz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/caddy: add openFirewall option
-Date: Sun, 25 Jan 2026 20:20:11 +0000
-Message-ID: <483748.patch.690c1ad2813c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/doc: add release notes about caddy ports/firewall
+Date: Sun, 25 Jan 2026 20:20:12 +0000
+Message-ID: <483748.patch.177499a5afa7@nixpkgs.nixlore.dev>
 In-Reply-To: <483748@nixpkgs.nixlore.dev>
 References: <483748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483748/commits/690c1ad2813c42e8c5d6e3cce92f57b0113aa994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483748/commits/177499a5afa7047b30b84ad2119dba4ec09cfa8e
 X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/caddy/default.nix    | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-index d42998b43e81..8d60ab71771e 100644
---- a/nixos/modules/services/web-servers/caddy/default.nix
-+++ b/nixos/modules/services/web-servers/caddy/default.nix
-@@ -394,6 +394,19 @@ in
-         [here](https://caddyserver.com/docs/caddyfile/concepts#environment-variables)
-       '';
-     };
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      example = true;
-+      description = ''
-+        Whether to enable opening the specified http(s) ports in the firewall.
-+        Any port set to `null` will not be opened.
-+
-+        ::: {.note}
-+        If you use other ports for your virtual hosts, you need to open them manually.
-+        :::
-+      '';
-+    };
-   };
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index 5c6f687894ed..1fbb8c984154 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -134,6 +134,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
  
-   # implementation
-@@ -510,5 +523,13 @@ in
-       listToAttrs certCfg;
+ - `services.openssh` now supports generating host SSH keys by setting `services.openssh.generateHostKeys = true` while leaving `services.openssh.enable` disabled.  This is particularly useful for systems that have no need of an SSH daemon but want SSH host keys for other purposes such as using agenix or sops-nix.
  
-     environment.etc.${etcConfigFile}.source = cfg.configFile;
++- `services.caddy` now supports setting `httpPort` and `httpsPort` and opening them in the firewall via `openFirewall`.
 +
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = filter (port: port != null) [
-+        cfg.httpPort
-+        cfg.httpsPort
-+      ];
-+      allowedUDPPorts = optional (cfg.httpsPort != null) cfg.httpsPort;
-+    };
-   };
- }
+ - `services.slurm` now supports slurmrestd usage through the `services.slurm.rest` NixOS options.
+ 
+ - `glibc` has been updated to version 2.42.
