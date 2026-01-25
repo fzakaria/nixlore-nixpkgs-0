@@ -1,27 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gephgui-wry: init at 5.4.1
-Date: Sun, 25 Jan 2026 15:15:47 +0000
-Message-ID: <471304.c3796823691@nixpkgs.nixlore.dev>
-In-Reply-To: <471304@nixpkgs.nixlore.dev>
-References: <471304@nixpkgs.nixlore.dev>
+Subject: Re: pantalaimon: builder failed with exit code 1
+Date: Sun, 25 Jan 2026 15:18:31 +0000
+Message-ID: <471407.c3796826324@nixpkgs.nixlore.dev>
+In-Reply-To: <471407@nixpkgs.nixlore.dev>
+References: <471407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471304#issuecomment-3796823691
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471407#issuecomment-3796826324
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Meanwhile, we can disable the failing pytests:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+nixpkgs.overlays = [ 
+  (final: prev: { 
+    pantalaimon = prev.pantalaimon.overrideAttrs { dontUsePytestCheck = "please dont"; };
+  })
+];
+```
 
-Command: `nixpkgs-review pr 471304`
-Commit: `bd69ab7156ca09b763617299f9f83d6a1ce979a2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gephgui-wry
+Yes, I am also confused by the specialized flag: https://discourse.nixos.org/t/disable-python-testing-in-flake/46381/6
