@@ -1,37 +1,27 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] proton-ge-bin: GE-Proton10-28 -> GE-Proton10-29
-Date: Sun, 25 Jan 2026 13:39:13 +0000
-Message-ID: <483639.patch.87d967afdf9c@nixpkgs.nixlore.dev>
-In-Reply-To: <483639@nixpkgs.nixlore.dev>
-References: <483639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscreen: init at 1.1.0
+Date: Sun, 25 Jan 2026 13:39:52 +0000
+Message-ID: <483633.c3796679405@nixpkgs.nixlore.dev>
+In-Reply-To: <483633@nixpkgs.nixlore.dev>
+References: <483633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483639/commits/87d967afdf9cc93402bb04ab88ef9fb78d4c33e6
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483633#issuecomment-3796679405
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfc1ff230f4522ae5d7e45f8d5d1df4cf26fd1ef)
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 85e659856088..9b177adc74ad 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "proton-ge-bin";
--  version = "GE-Proton10-28";
-+  version = "GE-Proton10-29";
- 
-   src = fetchzip {
-     url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-6NvSGX8445la6WU6z9UaaKJm30eg094cuTyhHVDjbOo=";
-+    hash = "sha256-ATtKLEKA+r557FVnBoW/iYrRR4Ki9G8rjlV4+2rki0I=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483633`
+Commit: `83acb6c6e60227e77d1fd5b39bf713caaffec7a8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openscreen
