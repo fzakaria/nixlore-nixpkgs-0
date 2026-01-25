@@ -1,105 +1,81 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua51Packages.orgmode: enable tests
-Date: Sun, 25 Jan 2026 17:19:49 +0000
-Message-ID: <483694.patch.255b9d1a8333@nixpkgs.nixlore.dev>
-In-Reply-To: <483694@nixpkgs.nixlore.dev>
-References: <483694@nixpkgs.nixlore.dev>
+Subject: nixos/grub: `memtest86.enable` produces invalid bootloader entry
+Date: Sun, 25 Jan 2026 17:20:07 +0000
+Message-ID: <483695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483694/commits/255b9d1a8333f4169af5c005556b5479ea2d7c40
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483695
+X-GitHub-Login: Sk7Str1p3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's a complex plugin so make sense to run its tests.
-The official launcher `make test-ci` runs the tests 3 times and tries to
-fetch treesitter grammars + plenary so we bypass it since we dont have
-network access in the sandbox.
-I've removed the failing tests hoping we can work with upstream to fix
-that later.
----
- pkgs/development/lua-modules/overrides.nix | 39 +++++++++++++++++++++-
- 1 file changed, 38 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 2214cef83526..bdbe2f6a4545 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -17,6 +17,7 @@
-   fetchurl,
-   fzf,
-   glib,
-+  glibcLocalesUtf8,
-   gmp,
-   gnulib,
-   gnum4,
-@@ -50,6 +51,7 @@
-   tree-sitter,
-   unbound,
-   unzip,
-+  util-linux,
-   versionCheckHook,
-   vimPlugins,
-   yajl,
-@@ -871,7 +873,14 @@ in
-   };
- 
-   orgmode = prev.orgmode.overrideAttrs {
--    strictDeps = false;
-+    doCheck = stdenv.hostPlatform.isLinux;
-+    nativeCheckInputs = [
-+      neovim-unwrapped
-+      glibcLocalesUtf8 # the tests run "vim.cmd.language('en_US.utf-8')"
-+      writableTmpDirAsHomeHook
-+      util-linux # for uuidgen
-+    ];
-+
-     # Patch in tree-sitter-orgmode dependency
-     postPatch = ''
-       substituteInPlace lua/orgmode/config/init.lua \
-@@ -882,6 +891,32 @@ in
-         "require('orgmode.utils.treesitter.install').reinstall()" \
-         "pcall(function() vim.treesitter.language.add('org', { path = '${final.tree-sitter-orgmode}/lib/lua/${final.tree-sitter-orgmode.lua.luaversion}/parser/org.so'}) end)"
-     '';
-+
-+    preCheck = ''LUA_PATH="lua/?.lua;lua/?/init.lua;$LUA_PATH"'';
-+
-+    checkPhase = ''
-+      runHook preCheck
-+
-+      # bypass the download of plenary
-+      substituteInPlace  tests/minimal_init.lua --replace-fail \
-+        "plenary = 'https://github.com/nvim-lua/plenary.nvim.git'," \
-+        ""
-+
-+      # remove failing tests
-+      rm tests/plenary/colors/colors_spec.lua # colors depend on neovim version usually
-+      rm tests/plenary/capture/capture_spec.lua # because clipboard not available
-+
-+      # not sure why yet
-+      rm tests/plenary/ui/mappings/date_spec.lua \
-+        tests/plenary/capture/templates_spec.lua
-+
-+      # bypass upstream launcher that interacts with network
-+      nvim --headless -i NONE \
-+        -u test/minimal_init.vim --cmd "set rtp+=${vimPlugins.plenary-nvim}" \
-+        -c "PlenaryBustedDirectory tests { sequential = true, minimal_init = './tests/minimal_init.lua' }"
-+
-+      runHook postCheck
-+    '';
-   };
- 
-   plenary-nvim = prev.plenary-nvim.overrideAttrs {
-@@ -1009,9 +1044,11 @@ in
- 
-     # we override 'luarocks test' because otherwise neovim doesn't find/loldd the plenary plugin
-     checkPhase = ''
-+      runHook preCheck
-       nvim --headless -i NONE \
-         -u test/minimal_init.vim --cmd "set rtp+=${vimPlugins.plenary-nvim}" \
-         -c "PlenaryBustedDirectory test/auto/ { sequential = true, minimal_init = './test/minimal_init.vim' }"
-+      runHook postCheck
-     '';
-   };
- 
+- Unstable (26.05)
+
+### Describe the bug
+
+Installer puts `memtest.bin` to ESP, but grub searches it on another partition
+
+### Steps to reproduce
+
+- Enable memtest86+
+- boot to grub and catch `no such file or directory` error
+
+### Expected behaviour
+
+memtest86 boots successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+I have 3 partitions: 
+- ESP, `/boot/efi`, only `grubx64.efi` there
+- additional boot partition, `/boot`, contains bootloader files and kernels
+- root, LUKS2 encrypted
+
+Grub searches all materials on `/boot` partition, but `memtest.bin` is being installed to `/boot/efi`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.7, NixOS, 26.05 (Yarara), 26.05.20260123.a1bab9e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/c9sa43ck4afar6y2mq2rc1qgi35j968b-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483695
