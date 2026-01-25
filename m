@@ -1,46 +1,38 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] curl: 8.17.0 -> 8.18.0
-Date: Sun, 25 Jan 2026 10:00:11 +0000
-Message-ID: <483601.patch.153d30f3c333@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] go_1_25: 1.25.5 -> 1.25.6
+Date: Sun, 25 Jan 2026 10:00:12 +0000
+Message-ID: <483601.patch.1fd45bc42794@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/153d30f3c33389a6da4ebcbf69d9febbbe92d9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/1fd45bc4279480e6838ab7fd12355473c31aa669
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.18.0.html
-
-https://github.com/curl/curl/releases/tag/curl-8_18_0
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit c81d7b2acdbd6ba81a7fcf92c743c143d0c93ac2)
+Changelog: https://go.dev/doc/devel/release#go1.25.minor
+(cherry picked from commit 841730db5ceb7fa28a050cf288b6f905ba2f3c1e)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ pkgs/development/compilers/go/1.25.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f64a4c9de767..48cd59798c61 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -86,7 +86,7 @@ assert
- 
+diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
+index acc8569de85c..7e7601780142 100644
+--- a/pkgs/development/compilers/go/1.25.nix
++++ b/pkgs/development/compilers/go/1.25.nix
+@@ -25,11 +25,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.17.0";
-+  version = "8.18.0";
+   pname = "go";
+-  version = "1.25.5";
++  version = "1.25.6";
  
    src = fetchurl {
-     urls = [
-@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-lV9ucprWs1ZiYOj+9oYg52ujwxrPChhSRBahhaz3eZI=";
-+    hash = "sha256-QN95Fm50qiAUk2XhHuTHmKRq1Xw05PaP0TEA4smpGUY=";
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-IqX9CpHvzSihsFNxBrmVmygEth9Zw3WLUejlQpwalU8=";
++    hash = "sha256-WMv3ceRNdt5vVtGeM7d9dFoeSJNAkih15GWFuXXCsFk=";
    };
  
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   strictDeps = true;
