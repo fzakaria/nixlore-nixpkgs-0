@@ -1,32 +1,37 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luciole: init at 2026-01-19
-Date: Sun, 25 Jan 2026 00:51:56 +0000
-Message-ID: <479390.rc2724743706@nixpkgs.nixlore.dev>
-In-Reply-To: <479390.rc2704430974@nixpkgs.nixlore.dev>
-References: <479390@nixpkgs.nixlore.dev> <479390.rc2704430974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: add updateScript
+Date: Sun, 25 Jan 2026 01:11:10 +0000
+Message-ID: <479289.c3795790237@nixpkgs.nixlore.dev>
+In-Reply-To: <479289@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479390#discussion_r2724743706
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#issuecomment-3795790237
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luciole/package.nix b/pkgs/by-name/lu/luciole/package.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
-> +}:
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "luciole";
-> +  version = "1.0";
+## `nixpkgs-review` result
 
-I can't speak for others, but I am hesitant to approve because upstream doesn't appear to offer a stable download URL. For example, if upstream were to release a new version tomorrow:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-1. The download URL would not change, but the file at the URL would change.
-2. This package would be broken on every platform because `src.hash` would no longer match the available file.
-3. This package would remain broken indefinitely until the hash is manually updated.
+Command: `nixpkgs-review pr 479289`
+Commit: [`548e5bd535abe049fefd9af3753fc43aaedfc7d7`](https://github.com/NixOS/nixpkgs/commit/548e5bd535abe049fefd9af3753fc43aaedfc7d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/548e5bd535abe049fefd9af3753fc43aaedfc7d7..pull/479289/head))
+Merge: [`504b70c2b72f0986232e0cc66687d5f780bad43f`](https://github.com/NixOS/nixpkgs/commit/504b70c2b72f0986232e0cc66687d5f780bad43f)
 
-Until upstream offers versioned downloads, my opinion is that this package would be a better in a [user repository](https://github.com/nix-community/NUR) than in nixpkgs proper.
+Logs: https://github.com/mlyxshi/nixpkgs-review-gha/actions/runs/21324534590
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snell
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- snell
