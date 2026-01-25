@@ -1,27 +1,27 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
-Date: Sun, 25 Jan 2026 09:39:54 +0000
-Message-ID: <483150.rc2725227336@nixpkgs.nixlore.dev>
-In-Reply-To: <483150.rc2724646880@nixpkgs.nixlore.dev>
-References: <483150@nixpkgs.nixlore.dev> <483150.rc2724646880@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 09:40:05 +0000
+Message-ID: <483150.rc2725228001@nixpkgs.nixlore.dev>
+In-Reply-To: <483150.rc2724647058@nixpkgs.nixlore.dev>
+References: <483150@nixpkgs.nixlore.dev> <483150.rc2724647058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#discussion_r2725227336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#discussion_r2725228001
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/package.nix b/pkgs/by-name/or/or-tools/package.nix
-> @@ -47,26 +41,21 @@ let
+> diff --git a/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix b/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix
+> @@ -53,72 +55,24 @@ buildPythonPackage rec {
 > [...]
-> -  # to what upstream still calls it. Apply this patch to scipopt-scip.
->    scipopt-scip' = scipopt-scip.overrideAttrs (old: {
-> -    patches = old.patches or [ ] ++ [
-> -      # from https://github.com/google/or-tools/commit/77a28070b9c4c83995ac6bbfa9544722ff3342ce#diff-c95174a817e73db366d414af1e329c1856f70e5158ed3994d43da88765ccc98f
-> -      # and updated with https://github.com/google/or-tools/pull/4932/files#diff-e6b0a69b2e4b97ec922abc459d909483d440a1e0d2868bed263927b106b6efe6
-> -      ./scip.patch
-> -    ];
-> -    # Their patch forgets to find_package() soplex, bring it back.
+> -    fi
+> -  '';
+> -
+>    cmakeFlags = [
+>      "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
+>      "-DCATCH_INCLUDE_DIR=${lib.getDev catch2}/include/catch2"
+>      "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
+> +    "-DBUILD_TESTING=OFF"
 
-You're right, I went to far. Restored.
+Done.
