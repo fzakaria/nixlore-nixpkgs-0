@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] google-chrome: allow symlinking $out/bin/google-chrome-stable to $out/bin/google-chrome
-Date: Sun, 25 Jan 2026 15:44:57 +0000
-Message-ID: <483669.r3703985014@nixpkgs.nixlore.dev>
-In-Reply-To: <483669@nixpkgs.nixlore.dev>
-References: <483669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/bluesky-pds: prefer goat & add rate limit by deafult
+Date: Sun, 25 Jan 2026 15:45:14 +0000
+Message-ID: <483670.r3703985140@nixpkgs.nixlore.dev>
+In-Reply-To: <483670@nixpkgs.nixlore.dev>
+References: <483670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483669#pullrequestreview-3703985014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483670#pullrequestreview-3703985140
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,34 +24,52 @@ If you need to merge this PR despite the warnings, please [dismiss](https://docs
 <blockquote>
 
 [!WARNING]
-Difference between 8baf3644ad22ac9218b2ba908e01726b1c9b0b5c and original 2bf6179b2e357cdcef6e2aa254661172bf889812 may warrant inspection.
+Difference between f12784b88755039cad37e5d67eb1de499d58de5d and original 35b20dfd9ec9a4d8953ffd8877e8c82b801b5bf7 may warrant inspection.
 Show diff
 ``````````diff
-@@ Metadata
- Author: Michael Daniels <mdaniels5757@gmail.com>
+@@ Commit message
+     and
+     https://github.com/bluesky-social/pds/commit/9a72155fee4e7e1de0e0add5454c5571b89e05e0
  
-  ## Commit message ##
--    google-chrome: symlink $out/bin/google-chrome-stable to $out/bin/google-chrome
-+    google-chrome: allow symlinking $out/bin/google-chrome-stable to $out/bin/google-chrome
++    (cherry picked from commit 35b20dfd9ec9a4d8953ffd8877e8c82b801b5bf7)
 +
-+    Disable on stable by default: maybe some people could have a conflicting item
-+    in their PATH.
-+
-+    (cherry picked from commit 2bf6179b2e357cdcef6e2aa254661172bf889812)
- 
-  ## pkgs/by-name/go/google-chrome/package.nix ##
- @@
-@@ pkgs/by-name/go/google-chrome/package.nix
-    qt6,
- +
- +  # Create a symlink at $out/bin/google-chrome
--+  withSymlink ? true,
-++  withSymlink ? false,
-  }:
+  ## nixos/modules/services/web-apps/bluesky-pds.nix ##
+ @@ nixos/modules/services/web-apps/bluesky-pds.nix: let
+      concatMapStringsSep
+@@ nixos/modules/services/web-apps/bluesky-pds.nix: in
+        };
   
-  let
+ @@ nixos/modules/services/web-apps/bluesky-pds.nix: in
++         description = "Add pdsadmin script to PATH";
+        };
+- 
+-     pdsadmin = {
++     };
+++
+++    goat = {
+ +      enable = mkOption {
+ +        type = types.bool;
+ +        default = false;
+ +        defaultText = false;
+-+        description = "Add pdsadmin script to PATH";
+++        description = "Add goat to PATH";
+ +      };
+ +    };
+-+
+-+    goat = {
+-       enable = mkOption {
+-         type = types.bool;
+-         default = cfg.enable;
+-         defaultText = literalExpression "config.services.bluesky-pds.enable";
+--        description = "Add pdsadmin script to PATH";
+-+        description = "Add goat to PATH";
+-       };
+-     };
+    };
+  
+    config = mkIf cfg.enable {
 
 ``````````
 </blockquote>
 
-_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/21335223273/job/61406027900?pr=483669) with slightly better highlighting._
+_Hint: The full diffs are also available in the [runner logs](https://github.com/NixOS/nixpkgs/actions/runs/21335226362/job/61406034623?pr=483670) with slightly better highlighting._
