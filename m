@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tcping-rs: 1.2.21 -> 1.2.24
-Date: Sun, 25 Jan 2026 01:28:50 +0000
-Message-ID: <483524.patch.34271feb6e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tcping-rs: add changelog to meta
+Date: Sun, 25 Jan 2026 01:28:51 +0000
+Message-ID: <483524.patch.5eca146ae35b@nixpkgs.nixlore.dev>
 In-Reply-To: <483524@nixpkgs.nixlore.dev>
 References: <483524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483524/commits/34271feb6e5d4fc0ccbaf6eb3019ead58d7e2715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483524/commits/5eca146ae35bd20407adc7debfcbecf437d7c3ef
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add changelog URL to tcping-rs package metadata
 ---
- pkgs/by-name/tc/tcping-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tc/tcping-rs/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tc/tcping-rs/package.nix b/pkgs/by-name/tc/tcping-rs/package.nix
-index dadc075793b6..786f9e55e450 100644
+index 786f9e55e450..89084aae1ef0 100644
 --- a/pkgs/by-name/tc/tcping-rs/package.nix
 +++ b/pkgs/by-name/tc/tcping-rs/package.nix
-@@ -6,16 +6,16 @@
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   nix-update-script,
  }:
++
  rustPlatform.buildRustPackage rec {
    pname = "tcping-rs";
--  version = "1.2.21";
-+  version = "1.2.24";
- 
-   src = fetchFromGitHub {
-     owner = "lvillis";
-     repo = "tcping-rs";
-     tag = version;
--    hash = "sha256-n8eYxq3zFj1337lC7OJ32p9AaMU4HJDWVk0Bkw/STJ0=";
-+    hash = "sha256-gsTZls5guqtDk8x+3q4nFYGwhr+TAV5iE9kiZgbmzCI=";
-   };
- 
--  cargoHash = "sha256-l1VzdBuwNANT9rUEEPuESfOp7/f3tghJrX/SEY9fSeA=";
-+  cargoHash = "sha256-m/juo6+SPFAxQ7E2JgTkv47kxn4LhwfI4UGSDzHAXMc=";
- 
-   checkFlags = [
-     # This test requires external network access
+   version = "1.2.24";
+@@ -27,6 +28,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "TCP Ping (tcping) Utility for Port Reachability";
+     homepage = "https://github.com/lvillis/tcping-rs";
++    changelog = "https://github.com/lvillis/tcping-rs/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     mainProgram = "tcping";
+     maintainers = with lib.maintainers; [ heitorPB ];
