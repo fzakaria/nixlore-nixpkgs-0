@@ -1,74 +1,31 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.osc-lib: disable broken test with Python 3.14+
-Date: Sun, 25 Jan 2026 14:27:47 +0000
-Message-ID: <483651.patch.06a4df7b600e@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] papis: ignore failing test
+Date: Sun, 25 Jan 2026 14:27:48 +0000
+Message-ID: <483651.patch.e83b1509d144@nixpkgs.nixlore.dev>
 In-Reply-To: <483651@nixpkgs.nixlore.dev>
 References: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/06a4df7b600e6e8659ec499cfb5ddc368975d1b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/e83b1509d1442245ed17ea88717e0e1f95a876fc
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See upstream issue: https://bugs.launchpad.net/python-openstackclient/+bug/2138684
 ---
- .../python-modules/osc-lib/default.nix        | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/papis/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
-index 73ed4068d829..a0f03b93ba4e 100644
---- a/pkgs/development/python-modules/osc-lib/default.nix
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -8,12 +8,14 @@
-   oslo-i18n,
-   oslo-utils,
-   pbr,
-+  pythonAtLeast,
-   requests,
-   requests-mock,
-   setuptools,
-   stdenv,
-   stestr,
-   stevedore,
-+  writeText,
- }:
- 
- buildPythonPackage rec {
-@@ -56,15 +58,26 @@ buildPythonPackage rec {
-     stestr
+diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+index 111bf954bef4..2a6a1f2ee37a 100644
+--- a/pkgs/development/python-modules/papis/default.nix
++++ b/pkgs/development/python-modules/papis/default.nix
+@@ -122,6 +122,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Require network access
+     "test_yaml_unicode_dump"
++    # FileNotFoundError: Command not found: 'init'
++    "test_git_cli"
    ];
  
--  checkPhase = ''
--    stestr run -e <(echo "
--    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
--      osc_lib.tests.test_shell.TestShellCli.test_shell_args_cloud_public
--      osc_lib.tests.test_shell.TestShellCli.test_shell_args_precedence
--      osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_1
--      osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_2
--    ''}")
--  '';
-+  checkPhase =
-+    let
-+      disabledTests =
-+        lib.optionals stdenv.hostPlatform.isDarwin [
-+          "osc_lib.tests.test_shell.TestShellCli.test_shell_args_cloud_public"
-+          "osc_lib.tests.test_shell.TestShellCli.test_shell_args_precedence"
-+          "osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_1"
-+          "osc_lib.tests.test_shell.TestShellCliPrecedence.test_shell_args_precedence_2"
-+        ]
-+        ++ lib.optionals (pythonAtLeast "3.14") [
-+          # Disable test incompatible with Python 3.14+
-+          # See upstream issue: https://bugs.launchpad.net/python-openstackclient/+bug/2138684
-+          "osc_lib.tests.utils.test_tags.TestTagHelps"
-+        ];
-+    in
-+    ''
-+      runHook preCheck
-+      stestr run -e <(echo "${lib.concatStringsSep "\n" disabledTests}")
-+      runHook postCheck
-+    '';
- 
-   pythonImportsCheck = [ "osc_lib" ];
- 
+   patches = [
