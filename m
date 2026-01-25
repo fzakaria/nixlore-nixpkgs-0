@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aalib: Allow shared library creation on POWER Linux
-Date: Sun, 25 Jan 2026 13:54:33 +0000
-Message-ID: <479843.merged.1769349273@nixpkgs.nixlore.dev>
-In-Reply-To: <479843@nixpkgs.nixlore.dev>
-References: <479843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: 0-unstable-2026-01-11 -> 0-unstable-2026-01-14
+Date: Sun, 25 Jan 2026 16:52:04 +0000
+Message-ID: <480029.c3796936951@nixpkgs.nixlore.dev>
+In-Reply-To: <480029@nixpkgs.nixlore.dev>
+References: <480029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479843
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480029#issuecomment-3796936951
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 353e7283c21a0e3af637908bc3c9bad85d3c6290.
+> No idea...
+
+What will it take to revisit this change, and allow use on Darwin X64_64 again in the future?
