@@ -1,48 +1,48 @@
-From: "gigamonster256" <gigamonster256@users.noreply.github.com>
+From: "Caleb Norton" <n0603919@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libepoxy: build egl support with x11Support = false
-Date: Sun, 25 Jan 2026 04:14:49 +0000
-Message-ID: <483550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libepoxy: build egl support with x11Support = false
+Date: Sun, 25 Jan 2026 04:14:50 +0000
+Message-ID: <483550.patch.c22fab6faaa4@nixpkgs.nixlore.dev>
+In-Reply-To: <483550@nixpkgs.nixlore.dev>
+References: <483550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483550/commits/c22fab6faaa45635169263bd517bdacd7f422b60
 X-GitHub-Login: gigamonster256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-allows building EGL support through libGL (libglvnd) even if x11 and GLX are disabled
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483550
-base-commit: e0ea62bae5907ed38d7230ae2f261ceb54674483
+ pkgs/by-name/li/libepoxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libepoxy/package.nix b/pkgs/by-name/li/libepoxy/package.nix
+index ba41e23ae2f1..0c8cd7170e2e 100644
+--- a/pkgs/by-name/li/libepoxy/package.nix
++++ b/pkgs/by-name/li/libepoxy/package.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   propagatedBuildInputs =
+-    lib.optionals (x11Support && !stdenv.hostPlatform.isDarwin) [
++    lib.optionals (!stdenv.hostPlatform.isDarwin) [
+       libGL
+     ]
+     ++ lib.optionals x11Support [
+@@ -63,14 +63,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+ 
+   mesonFlags = [
+-    "-Degl=${lib.boolToYesNo (x11Support && !stdenv.hostPlatform.isDarwin)}"
++    "-Degl=${lib.boolToYesNo (!stdenv.hostPlatform.isDarwin)}"
+     "-Dglx=${lib.boolToYesNo x11Support}"
+     "-Dtests=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+     "-Dx11=${lib.boolToString x11Support}"
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (
+-    x11Support && !stdenv.hostPlatform.isDarwin
++    !stdenv.hostPlatform.isDarwin
+   ) ''-DLIBGL_PATH="${lib.getLib libGL}/lib"'';
+ 
+   doCheck = true;
