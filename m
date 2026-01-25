@@ -1,15 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: patch to fix nix specific crash on startup
-Date: Sun, 25 Jan 2026 07:24:15 +0000
-Message-ID: <483506.c3796133296@nixpkgs.nixlore.dev>
-In-Reply-To: <483506@nixpkgs.nixlore.dev>
-References: <483506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.mdformat: 0.7.22 -> 1.0.0
+Date: Sun, 25 Jan 2026 07:24:53 +0000
+Message-ID: <483504.c3796133718@nixpkgs.nixlore.dev>
+In-Reply-To: <483504@nixpkgs.nixlore.dev>
+References: <483504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483506#issuecomment-3796133296
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483504#issuecomment-3796133718
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @neilforrest , thanks for fixing this! Would you mind squashing the two patches together? I'd use a separate patches for unrelated fixes and adaptations, but in this case they are clearly correlated. Happy to help in case you need support!
+does this override #453503?
