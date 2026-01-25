@@ -1,74 +1,54 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pekwm: remove top-level override
-Date: Sun, 25 Jan 2026 17:02:52 +0000
-Message-ID: <483689.patch.58f82bd0e57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] renpy: remove top-level override
+Date: Sun, 25 Jan 2026 17:02:53 +0000
+Message-ID: <483689.patch.e4fe1974396d@nixpkgs.nixlore.dev>
 In-Reply-To: <483689@nixpkgs.nixlore.dev>
 References: <483689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483689/commits/58f82bd0e57b8f2e815720ee61a8dd17fb60efe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483689/commits/e4fe1974396d84df6c70ed8ae265e64ac6f20c42
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pe/pekwm/package.nix | 12 ++++++------
- pkgs/top-level/all-packages.nix   |  6 ------
- 2 files changed, 6 insertions(+), 12 deletions(-)
+ pkgs/by-name/re/renpy/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix   | 2 --
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pe/pekwm/package.nix b/pkgs/by-name/pe/pekwm/package.nix
-index d6aea6bd8b9b..b8dbf284a0b5 100644
---- a/pkgs/by-name/pe/pekwm/package.nix
-+++ b/pkgs/by-name/pe/pekwm/package.nix
-@@ -2,9 +2,9 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  awk,
-+  gawk,
-   cmake,
--  grep,
-+  gnugrep,
-   libXext,
-   libXft,
-   libXinerama,
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
+index 22e835c7b1c9..69003c992bed 100644
+--- a/pkgs/by-name/re/renpy/package.nix
++++ b/pkgs/by-name/re/renpy/package.nix
+@@ -12,7 +12,7 @@
    libpng,
+   makeWrapper,
    pkg-config,
-   runtimeShell,
--  sed,
-+  gnused,
+-  python3,
++  python312,
+   SDL2,
+   stdenv,
+   versionCheckHook,
+@@ -21,7 +21,7 @@
  }:
  
+ let
+-  python = python3;
++  python = python312;
+ in
  stdenv.mkDerivation (finalAttrs: {
-@@ -51,9 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   cmakeFlags = [
--    "-DAWK=${lib.getBin awk}/bin/awk"
--    "-DGREP=${lib.getBin grep}/bin/grep"
--    "-DSED=${lib.getBin sed}/bin/sed"
-+    "-DAWK=${lib.getBin gawk}/bin/awk"
-+    "-DGREP=${lib.getBin gnugrep}/bin/grep"
-+    "-DSED=${lib.getBin gnused}/bin/sed"
-     "-DSH=${runtimeShell}"
-   ];
- 
+   pname = "renpy";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index edd0c8e5fe8b..faf1b9d828da 100644
+index faf1b9d828da..09abfc5f7dbe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11212,12 +11212,6 @@ with pkgs;
+@@ -2024,8 +2024,6 @@ with pkgs;
  
-   parsec-bin = callPackage ../applications/misc/parsec/bin.nix { };
+   psrecord = python3Packages.callPackage ../tools/misc/psrecord { };
  
--  pekwm = callPackage ../by-name/pe/pekwm/package.nix {
--    awk = gawk;
--    grep = gnugrep;
--    sed = gnused;
--  };
+-  renpy = callPackage ../by-name/re/renpy/package.nix { python3 = python312; };
 -
-   pdfpc = callPackage ../applications/misc/pdfpc {
-     inherit (gst_all_1)
-       gstreamer
+   remarkable-mouse = python3Packages.callPackage ../applications/misc/remarkable/remarkable-mouse { };
+ 
+   ropgadget = with python3Packages; toPythonApplication ropgadget;
