@@ -1,17 +1,15 @@
-From: "ZarredFelicite" <ZarredFelicite@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowfi: enable the scrape feature
-Date: Sun, 25 Jan 2026 00:41:22 +0000
-Message-ID: <462541.r3703051894@nixpkgs.nixlore.dev>
-In-Reply-To: <462541@nixpkgs.nixlore.dev>
-References: <462541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpr: 1.12.0 -> 1.13.0
+Date: Sun, 25 Jan 2026 09:44:51 +0000
+Message-ID: <462153.closed.1769334291@nixpkgs.nixlore.dev>
+In-Reply-To: <462153@nixpkgs.nixlore.dev>
+References: <462153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462541#pullrequestreview-3703051894
-X-GitHub-Login: ZarredFelicite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462153
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZarredFelicite <ZarredFelicite@users.noreply.github.com>
+Closed without merging.
