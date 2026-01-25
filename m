@@ -1,19 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] librewolf-bin-unwrapped: 146.0.1-1 -> 147.0.1-3, fix update script
-Date: Sun, 25 Jan 2026 15:50:07 +0000
-Message-ID: <483430.r3703990412@nixpkgs.nixlore.dev>
-In-Reply-To: <483430@nixpkgs.nixlore.dev>
-References: <483430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/rqbit: convert to runTest
+Date: Sun, 25 Jan 2026 16:00:22 +0000
+Message-ID: <483516.merged.1769356822@nixpkgs.nixlore.dev>
+In-Reply-To: <483516@nixpkgs.nixlore.dev>
+References: <483516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483430#pullrequestreview-3703990412
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483516
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Strictly speaking this is a breaking change because it drops support for `i686-linux` - however that's due to upstream itself dropping support in their binary releases, and the security implications outweigh this.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as da1a98afa33751284b2ece09b1fd9f5f5e7372e9.
