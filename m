@@ -1,33 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.sourcegraph.amp: 0.0.1768796962 -> 0.0.1769378769
-Date: Sun, 25 Jan 2026 23:34:18 +0000
-Message-ID: <483805.patch.834fdc77dddf@nixpkgs.nixlore.dev>
-In-Reply-To: <483805@nixpkgs.nixlore.dev>
-References: <483805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: leave comment why ffmpeg was pinned
+Date: Sun, 25 Jan 2026 23:36:23 +0000
+Message-ID: <483790.rc2726022728@nixpkgs.nixlore.dev>
+In-Reply-To: <483790.rc2726005421@nixpkgs.nixlore.dev>
+References: <483790@nixpkgs.nixlore.dev> <483790.rc2726005421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483805/commits/834fdc77dddfd6bcad3325246379edee76a35104
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2726022728
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/sourcegraph.amp/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -11,7 +11,7 @@
+>    writeText,
+>  
+>    ## various stuff that can be plugged in
+> -  ffmpeg_7,
 
-diff --git a/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
-index f3cb6de99203..d69aba1d33fe 100644
---- a/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/sourcegraph.amp/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "sourcegraph";
-     name = "amp";
--    version = "0.0.1768796962";
--    hash = "sha256-uZb5QI6JDv8FdLU0yZzFsJ43J0P0X5c16dl5Poa8n/w=";
-+    version = "0.0.1769378769";
-+    hash = "sha256-IZINJWzQ9/3YWprSYaH4IAksZtNFiTPC9+YDAOde3LU=";
-   };
- 
-   meta = {
+Beyond the intention of the ffmpeg profiles, I think ffmpeg vs ffmpeg-headless boils down to libva vs libva-minimal, whether it has x11 and wayland deps or not. I don't know what that changes.
