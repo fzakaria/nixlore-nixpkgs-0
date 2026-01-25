@@ -1,46 +1,91 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/rqbit: convert to runTest
-Date: Sun, 25 Jan 2026 01:02:47 +0000
-Message-ID: <483516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/rqbit: convert to runTest
+Date: Sun, 25 Jan 2026 01:02:48 +0000
+Message-ID: <483516.patch.6b22df9c5cbb@nixpkgs.nixlore.dev>
+In-Reply-To: <483516@nixpkgs.nixlore.dev>
+References: <483516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483516/commits/6b22df9c5cbb23fcde7a03999e1e14ae8e0bcc02
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483516
-base-commit: 3e9cc126099e3f6e35c0d88c6a745eaac55ced6f
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/rqbit.nix     | 50 +++++++++++++++++++--------------------
+ 2 files changed, 25 insertions(+), 27 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index ed08e308eed0..da285ba3e7d0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1389,7 +1389,7 @@ in
+   rosenpass = runTest ./rosenpass.nix;
+   roundcube = runTest ./roundcube.nix;
+   routinator = handleTest ./routinator.nix { };
+-  rqbit = handleTest ./rqbit.nix { };
++  rqbit = runTest ./rqbit.nix;
+   rshim = handleTest ./rshim.nix { };
+   rspamd = handleTest ./rspamd.nix { };
+   rspamd-trainer = runTest ./rspamd-trainer.nix;
+diff --git a/nixos/tests/rqbit.nix b/nixos/tests/rqbit.nix
+index dcef770839b6..15dcea4fb97e 100644
+--- a/nixos/tests/rqbit.nix
++++ b/nixos/tests/rqbit.nix
+@@ -1,30 +1,28 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  let
+-    port = 3030;
+-  in
+-  {
+-    name = "rqbit";
+-    meta = {
+-      maintainers = with pkgs.lib.maintainers; [ CodedNil ];
+-    };
++{ pkgs, ... }:
++let
++  port = 3030;
++in
++{
++  name = "rqbit";
++  meta = {
++    maintainers = with pkgs.lib.maintainers; [ CodedNil ];
++  };
+ 
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.rqbit = {
+-          httpPort = port;
+-          enable = true;
+-          openFirewall = true;
+-        };
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.rqbit = {
++        httpPort = port;
++        enable = true;
++        openFirewall = true;
+       };
++    };
+ 
+-    testScript = /* python */ ''
+-      machine.start()
+-      machine.wait_for_unit("rqbit.service")
+-      machine.wait_for_open_port(${toString port})
++  testScript = /* python */ ''
++    machine.start()
++    machine.wait_for_unit("rqbit.service")
++    machine.wait_for_open_port(${toString port})
+ 
+-      machine.succeed("curl --fail http://localhost:${toString port}")
+-    '';
+-  }
+-)
++    machine.succeed("curl --fail http://localhost:${toString port}")
++  '';
++}
