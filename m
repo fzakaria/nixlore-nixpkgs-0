@@ -1,24 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: remove default inhibitors and add release notes
-Date: Sat, 24 Jan 2026 22:09:09 +0000
-Message-ID: <476820.rc2724654924@nixpkgs.nixlore.dev>
-In-Reply-To: <476820.rc2701359843@nixpkgs.nixlore.dev>
-References: <476820@nixpkgs.nixlore.dev> <476820.rc2701359843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zipperposition: init at 2.1-unstable-2024-02-08
+Date: Sun, 25 Jan 2026 20:05:22 +0000
+Message-ID: <476874.c3797163677@nixpkgs.nixlore.dev>
+In-Reply-To: <476874@nixpkgs.nixlore.dev>
+References: <476874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476820#discussion_r2724654924
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476874#issuecomment-3797163677
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-> @@ -87,6 +87,8 @@
->    If your SQLite database is corrupted, the migration might fail and require [manual intervention](https://github.com/louislam/uptime-kuma/issues/5281).
->    See the [migration guide](https://github.com/louislam/uptime-kuma/wiki/Migration-From-v1-To-v2) for more information.
->  
-> +- Switch inhibitors were introduced, which add a pre-switch check that compares a list of strings between the previous and the new generation, and refuses to switch into the new generation when there is a difference between the two lists. This allows to avoid switching into a system when for instance the systemd version changed by adding `config.systemd.package.version` to the switch inhibitors for your system. You can still forcefully switch into any generation by setting `NIXOS_NO_CHECK=1`.
+## srcbot: Full Evaluation Results for PR #476874 (base: `2389884f`, head: `a8c1112b`)
 
-It turns out #477800 does not contain any update.
+Command
+```bash
+target/release/srcbot verify --full-eval --prs 476874 --nixpkgs /home/jrestivo/dev/nixpkgs --remote-builder jrestivo@100.104.74.94 --remote-system aarch64-linux --remote-build-jobs 2 --build-jobs 2 --eval-workers 1 --false-positive --verify-full-drvs --save-location /srv/srcbot --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ --remote-gc-threshold 180G --remote-gc-keep-days 1
+```
+**Status**: 4/4 packages passed, 0 failed across 2 architectures
 
-In addition, this should be in the nixos release notes instead of nixpkgs release notes.
+### x86_64-linux (local)
+
+2 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.zipperposition.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/x86_64-linux.nixpkgs-manual.package.log) |
+
+### aarch64-linux (remote: jrestivo@100.104.74.94)
+
+2 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.nixpkgs-manual.package.log) |
+| zipperposition | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.zipperposition.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/476874_6/aarch64-linux.zipperposition.package.log) |
