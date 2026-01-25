@@ -1,29 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: re-export missing pure builtins in lib
-Date: Sun, 25 Jan 2026 00:12:39 +0000
-Message-ID: <483020.rc2724723381@nixpkgs.nixlore.dev>
-In-Reply-To: <483020.patch.7b16ea8b4e37@nixpkgs.nixlore.dev>
-References: <483020@nixpkgs.nixlore.dev> <483020.patch.7b16ea8b4e37@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: adding assertion for use of googleAuthenticator
+Date: Sun, 25 Jan 2026 00:28:55 +0000
+Message-ID: <483040.c3795751209@nixpkgs.nixlore.dev>
+In-Reply-To: <483040@nixpkgs.nixlore.dev>
+References: <483040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483020#discussion_r2724723381
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483040#issuecomment-3795751209
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/flakes.nix b/lib/flakes.nix
-> @@ -0,0 +1,12 @@
-> [...]
-> +{
-> +
-> +  inherit (builtins)
-> +    parseFlakeRef
-> +    flakeRefToString
-> +    ;
-> +
-> +}
+## `nixpkgs-review` result
 
-IMO this gets at the tension of `lib` being the Nix language standard library vs `lib` being the nixpkgs standard library (where this stuff shouldn't be used).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I hope @infinisil can do his plan to split out the `lib` into its own repo, which would clarify this a bit.
+Command: `nixpkgs-review pr 483040`
+Commit: `29fe7df22b212617a00aa5a04b1199e36c29c70c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
