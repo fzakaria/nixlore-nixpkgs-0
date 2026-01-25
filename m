@@ -1,19 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: 4.1.1 -> 4.2.5
-Date: Sun, 25 Jan 2026 09:04:41 +0000
-Message-ID: <483293.r3703501394@nixpkgs.nixlore.dev>
-In-Reply-To: <483293@nixpkgs.nixlore.dev>
-References: <483293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.compit-inext-api: 0.3.4 -> 0.5.0
+Date: Sun, 25 Jan 2026 09:08:37 +0000
+Message-ID: <483298.merged.1769332117@nixpkgs.nixlore.dev>
+In-Reply-To: <483298@nixpkgs.nixlore.dev>
+References: <483298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483293#pullrequestreview-3703501394
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, LGTM!
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Merged into master as 283d16dfc07a8d1be369a82446be631ec5ed33d0.
