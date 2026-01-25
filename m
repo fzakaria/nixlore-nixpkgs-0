@@ -1,27 +1,16 @@
-From: "flaxeneel2" <flaxeneel2@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hayase: init at 6.4.50
-Date: Sun, 25 Jan 2026 01:11:19 +0000
-Message-ID: <483405.rc2724751799@nixpkgs.nixlore.dev>
-In-Reply-To: <483405.rc2724506523@nixpkgs.nixlore.dev>
-References: <483405@nixpkgs.nixlore.dev> <483405.rc2724506523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.vllm: 0.14.0 -> 0.15.1
+Date: Sun, 25 Jan 2026 01:12:02 +0000
+Message-ID: <483505.c3795790889@nixpkgs.nixlore.dev>
+In-Reply-To: <483505@nixpkgs.nixlore.dev>
+References: <483505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483405#discussion_r2724751799
-X-GitHub-Login: flaxeneel2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483505#issuecomment-3795790889
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hayase/package.nix b/pkgs/by-name/ha/hayase/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Hayase is a bring your own torrent streaming application primarily geared towards anime watchers";
-> +    homepage = "https://hayase.watch";
-> +    license = licenses.bsl11;
-> +    maintainers = [
-> +      maintainers.flaxeneel2
-> +    ];
-
-Thank you! I have implemented the suggestion on commit [7a9df4](https://github.com/NixOS/nixpkgs/commit/7a9df48193f233571548c72446213cc6f3ec97bf)
+- `torchrl` fails because its dependency `pygame` is broken (see https://github.com/NixOS/nixpkgs/pull/483784, merged in `python-updates`)
+- the cuda build is broken because of `bitsandbytes` (see https://github.com/NixOS/nixpkgs/pull/483507)
