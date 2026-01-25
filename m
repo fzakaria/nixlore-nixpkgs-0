@@ -1,15 +1,15 @@
-From: "fluiderson" <fluiderson@users.noreply.github.com>
+From: "louiss0" <louiss0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.resolved: incorrectly generates the configuration file
-Date: Sun, 25 Jan 2026 20:00:42 +0000
-Message-ID: <480964.c3797158685@nixpkgs.nixlore.dev>
-In-Reply-To: <480964@nixpkgs.nixlore.dev>
-References: <480964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_codex_0.63.0_=E2=86=92_0.86.0?=
+Date: Sun, 25 Jan 2026 20:05:01 +0000
+Message-ID: <480894.c3797163308@nixpkgs.nixlore.dev>
+In-Reply-To: <480894@nixpkgs.nixlore.dev>
+References: <480894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480964#issuecomment-3797158685
-X-GitHub-Login: fluiderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480894#issuecomment-3797163308
+X-GitHub-Login: louiss0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latter. Though I'm not sure whether there's any documentation for how lists are transformed into values for `systemd`'s configuration options. I'm just expecting that lists are transformed as I described above.
+The latest version is `0.91.0` now! I can't seem to upgrade to that either!
