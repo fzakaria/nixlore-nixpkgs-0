@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.13.12 -> 1.14.1
-Date: Sun, 25 Jan 2026 23:44:56 +0000
-Message-ID: <483496.merged.1769384696@nixpkgs.nixlore.dev>
-In-Reply-To: <483496@nixpkgs.nixlore.dev>
-References: <483496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkShell: use extendMkDerivation
+Date: Sun, 25 Jan 2026 23:48:27 +0000
+Message-ID: <483532.r3704328453@nixpkgs.nixlore.dev>
+In-Reply-To: <483532@nixpkgs.nixlore.dev>
+References: <483532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483496
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483532#pullrequestreview-3704328453
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 950c21d37660ce1170574791c5cd3d58781a6fd8.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
