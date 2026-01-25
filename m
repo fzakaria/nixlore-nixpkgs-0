@@ -1,27 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.18.3 -> 0.19.2
-Date: Sun, 25 Jan 2026 15:09:36 +0000
-Message-ID: <483508.c3796816687@nixpkgs.nixlore.dev>
-In-Reply-To: <483508@nixpkgs.nixlore.dev>
-References: <483508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tcping-rs: 1.2.21 -> 1.2.24
+Date: Sun, 25 Jan 2026 15:16:21 +0000
+Message-ID: <483524.c3796824235@nixpkgs.nixlore.dev>
+In-Reply-To: <483524@nixpkgs.nixlore.dev>
+References: <483524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483508#issuecomment-3796816687
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483524#issuecomment-3796824235
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result (for 0.19.2)
+## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483508`
-Commit: `447c407daa9fc9bd3446056f7249a57891bf5efb`
+Command: `nixpkgs-review pr 483524`
+Commit: `f8c15a6f0f80277d8ac1d364ad1d8b456f6e3dc6`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- vicinae
+- tcping-rs
