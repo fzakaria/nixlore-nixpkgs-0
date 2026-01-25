@@ -1,34 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threema-desktop: 1.2.48 -> 1.2.49
-Date: Sun, 25 Jan 2026 20:29:49 +0000
-Message-ID: <478010.r3704226732@nixpkgs.nixlore.dev>
-In-Reply-To: <478010@nixpkgs.nixlore.dev>
-References: <478010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voxtype: init at 0.4.16
+Date: Sun, 25 Jan 2026 22:47:45 +0000
+Message-ID: <478040.c3797353625@nixpkgs.nixlore.dev>
+In-Reply-To: <478040@nixpkgs.nixlore.dev>
+References: <478040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478010#pullrequestreview-3704226732
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478040#issuecomment-3797353625
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 478010`
-Commit: `0f7922e6b6c7797851e469246c3a71f78c8921e4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nixpkgs-manual
-- threema-desktop
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Can you update to the new 0.5.0 release?
