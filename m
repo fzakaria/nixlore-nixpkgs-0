@@ -1,39 +1,91 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.mongodb_mongodbatlas: 2.4.0 -> 2.5.0
-Date: Sun, 25 Jan 2026 06:56:52 +0000
-Message-ID: <483566.patch.8bb27ea86914@nixpkgs.nixlore.dev>
-In-Reply-To: <483566@nixpkgs.nixlore.dev>
-References: <483566@nixpkgs.nixlore.dev>
+Subject: github-desktop: WIndow doesn't open on KDE Wayland
+Date: Sun, 25 Jan 2026 07:06:58 +0000
+Message-ID: <483567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483566/commits/8bb27ea86914c604c056cf0d0588df45ce469025
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483567
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index dcadcab4e118..fecf26c62459 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -923,13 +923,13 @@
-     "vendorHash": "sha256-5cqj1O57snU+NoVqmWc/KIGnowQNMww+rJxYfIPvHWU="
-   },
-   "mongodb_mongodbatlas": {
--    "hash": "sha256-yVkhW1cYH+1biC1kUI6MdAK00QpiCyG/sGbOOxTEmm8=",
-+    "hash": "sha256-PACDH+CIEzUC/LYmppXin93vi0xp+1fMev2xn9iroRo=",
-     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
-     "owner": "mongodb",
-     "repo": "terraform-provider-mongodbatlas",
--    "rev": "v2.4.0",
-+    "rev": "v2.5.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-5xHm81ribxzdgSkMPAY7JEnlwf7wN/QGD8UyxUx2FOQ="
-+    "vendorHash": "sha256-3LMym5LFcrtEPA1exhrqbn3lqur7Vh8RP9wOwWChuKc="
-   },
-   "namecheap_namecheap": {
-     "hash": "sha256-fHH9sHI1mqQ9q9nX9DHJ0qfEfmDB4/2uzyVvUuIAF18=",
+- Unstable (26.05)
+
+### Describe the bug
+
+The app window doesn't open on KDE 6 running wayland, apparently due to wayland shenanigans.
+
+Running it with `github-desktop --ozone-platform=x11` fixes the issue for me.
+
+### Steps to reproduce
+
+[Non-minimalistic config](https://github.com/chrisheib/nixconfig/)
+
+- Add github-desktop to Packages
+- Use KDE-Wayland
+- Start the app from the launcher
+- App icon appears, but window doesn't open
+
+### Expected behaviour
+
+App window correctly opens
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[340475:0125/075319.400233:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
+[340475:0125/075319.400278:ERROR:gbm_pixmap_wayland.cc(82)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
+[340475:0125/075319.400292:ERROR:shared_image_factory.cc(946)] CreateSharedImage: could not create backing.
+[340475:0125/075319.400725:ERROR:shared_image_manager.cc(224)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[340475:0125/075319.400764:ERROR:gpu_service_impl.cc(1164)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
+[340428:0125/075319.411936:ERROR:gpu_process_host.cc(1007)] GPU process exited unexpectedly: exit_code=8704
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.5-xanmod1, NixOS, 26.05 (Yarara), 26.05.20260121.88d3861`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/m6ji2a8jp7w4ck7vvrjh4grs4p3n7r26-source`
+```
+
+### Notify maintainers
+
+Package is marked as unmaintained, but @drupol @34j worked on this package last, so I'm pinging them.
+
+Sorry wolfgang, didnt see the 'treewide' in time.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483567
