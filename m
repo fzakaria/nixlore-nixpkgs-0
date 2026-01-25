@@ -1,17 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] threema-desktop: 1.2.48 -> 1.2.49
-Date: Sat, 24 Jan 2026 21:09:00 +0000
-Message-ID: <478010.c3795514768@nixpkgs.nixlore.dev>
-In-Reply-To: <478010@nixpkgs.nixlore.dev>
-References: <478010@nixpkgs.nixlore.dev>
+Subject: Re: wivrn: no audio
+Date: Sun, 25 Jan 2026 06:09:07 +0000
+Message-ID: <477714.c3796053861@nixpkgs.nixlore.dev>
+In-Reply-To: <477714@nixpkgs.nixlore.dev>
+References: <477714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478010#issuecomment-3795514768
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477714#issuecomment-3796053861
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merge conflict.
-
-Fixed. Sorry :)
+That is very weird. I think you should open an issue in the WiVRn repository regarding the audio problems since I doubt this is related to the nix package and I don't have any idea how to troubleshoot this anyways. As for exiting from VR, I don't think it kills all the running programs when the headset disconnects so that you can reconnect and resume. You would have to exit the game from within or kill it (I think the WiVRn gui in the headset can do that)
