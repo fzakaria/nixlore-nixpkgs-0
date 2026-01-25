@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dill: 0.4.0-unstable-2025-11-09 -> 0.4.1
-Date: Sun, 25 Jan 2026 05:23:18 +0000
-Message-ID: <481704.reopened.1769318598@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 05:25:18 +0000
+Message-ID: <481704.closed.1769318718@nixpkgs.nixlore.dev>
 In-Reply-To: <481704@nixpkgs.nixlore.dev>
 References: <481704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
 X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481704
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
