@@ -1,15 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonic: 0.19.0 -> 0.20.0
-Date: Sun, 25 Jan 2026 14:09:08 +0000
-Message-ID: <483535.merged.1769350148@nixpkgs.nixlore.dev>
-In-Reply-To: <483535@nixpkgs.nixlore.dev>
-References: <483535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] keycloak: 26.5.1 -> 26.5.2
+Date: Sun, 25 Jan 2026 14:11:37 +0000
+Message-ID: <483305.r3703905941@nixpkgs.nixlore.dev>
+In-Reply-To: <483305@nixpkgs.nixlore.dev>
+References: <483305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483305#pullrequestreview-3703905941
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b82918a1b8c0d577999ae7d2e7711317ba1320ce.
+Approved.
+
+Tests succeed!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483305`
+Commit: `f6cfbd5cd11f7689bdd08a7eb49bbfa56d3797b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keycloak
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
