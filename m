@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge staging-next-25.11 into staging-25.11
-Date: Sun, 25 Jan 2026 10:00:33 +0000
-Message-ID: <483601.patch.63b1069ea2cc@nixpkgs.nixlore.dev>
-In-Reply-To: <483601@nixpkgs.nixlore.dev>
-References: <483601@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift on darwin
+Date: Sun, 25 Jan 2026 10:00:43 +0000
+Message-ID: <483584.c3796355487@nixpkgs.nixlore.dev>
+In-Reply-To: <483584@nixpkgs.nixlore.dev>
+References: <483584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/63b1069ea2cc72761cf4b3677cd5d536fd95a598
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3796355487
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 63b1069ea2cc72761cf4b3677cd5d536fd95a598 is a merge and has no patch of its own.]
+Maybe related to #483276 ?
