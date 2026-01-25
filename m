@@ -1,45 +1,48 @@
-From: "RockWolf" <git@rockwolf.eu>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nm-file-secret-agent: add `trim` option
-Date: Sun, 25 Jan 2026 16:08:55 +0000
-Message-ID: <483675.patch.04d2bad3cbaa@nixpkgs.nixlore.dev>
-In-Reply-To: <483675@nixpkgs.nixlore.dev>
-References: <483675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] woeusb-ng: include upstream packaging fixes
+Date: Sun, 25 Jan 2026 16:15:01 +0000
+Message-ID: <483676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483675/commits/04d2bad3cbaa6207f3f9b5060d3ba130c659f390
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483676
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `trim` option has been introduced in v1.2.0
+include fixes from https://github.com/WoeUSB/WoeUSB-ng/pull/79
 
-https://git.hanse.de/lilly/nm-file-secret-agent/releases/tag/v1.2.0
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/nm-file-secret-agent.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/modules/services/networking/nm-file-secret-agent.nix b/nixos/modules/services/networking/nm-file-secret-agent.nix
-index 7078b998d575..f1cac3dd279d 100644
---- a/nixos/modules/services/networking/nm-file-secret-agent.nix
-+++ b/nixos/modules/services/networking/nm-file-secret-agent.nix
-@@ -24,6 +24,7 @@ let
-       // lib.optionalAttrs (i.matchSetting != null) {
-         match_setting = i.matchSetting;
-       }
-+      // lib.optionalAttrs (i.trim != null) { trim = i.trim; }
-     ) cfg.ensureProfiles.secrets.entries;
-   };
-   nmFileSecretAgentConfigFile = toml.generate "config.toml" nmFileSecretAgentConfig;
-@@ -108,6 +109,11 @@ in
-                 description = "file from which the secret value is read";
-                 type = lib.types.str;
-               };
-+              trim = lib.mkOption {
-+                description = "whether leading and trailing whitespace should be stripped from the files content before being passed to NetworkManager";
-+                type = lib.types.nullOr lib.types.bool;
-+                default = null;
-+              };
-             };
-           }
-         );
+GitHub: https://github.com/NixOS/nixpkgs/pull/483676
+base-commit: 06cdfd79b264465054e779b81a1d377dfe4e4be4
