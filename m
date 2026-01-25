@@ -1,28 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: fix cygwin build
-Date: Sun, 25 Jan 2026 02:26:05 +0000
-Message-ID: <483426.rc2724785877@nixpkgs.nixlore.dev>
-In-Reply-To: <483426.patch.e73a1743e7b5@nixpkgs.nixlore.dev>
-References: <483426@nixpkgs.nixlore.dev> <483426.patch.e73a1743e7b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minigalaxy: 1.4.0 -> 1.4.1
+Date: Sun, 25 Jan 2026 02:26:39 +0000
+Message-ID: <483531.c3795848256@nixpkgs.nixlore.dev>
+In-Reply-To: <483531@nixpkgs.nixlore.dev>
+References: <483531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483426#discussion_r2724785877
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483531#issuecomment-3795848256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/modular/src/libstore/package.nix b/pkgs/tools/package-management/nix/modular/src/libstore/package.nix
-> @@ -25,7 +25,8 @@
->  
->    withAWS ?
->      # Default is this way because there have been issues building this dependency
-> -    lib.meta.availableOn stdenv.hostPlatform aws-c-common,
-> +    # TODO: aws-crt-cpp is broken on cygwin, find a good way to check that here
-> +    lib.meta.availableOn stdenv.hostPlatform aws-c-common && !stdenv.hostPlatform.isCygwin,
+@RoGreat wants to merge this PR.
 
-Can we do 
-```suggestion
-    lib.meta.availableOn stdenv.hostPlatform aws-c-common && lib.meta.availableOn stdenv.hostPlatform somethingElse,
-```
-for this?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
