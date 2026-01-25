@@ -1,55 +1,48 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
-Date: Sun, 25 Jan 2026 18:09:34 +0000
-Message-ID: <483708.c3797032116@nixpkgs.nixlore.dev>
-In-Reply-To: <483708@nixpkgs.nixlore.dev>
-References: <483708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 12.3.0 -> 12.3.2
+Date: Sun, 25 Jan 2026 18:12:26 +0000
+Message-ID: <483711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#issuecomment-3797032116
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483711
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Minor update that includes [12.3.1](https://github.com/harfbuzz/harfbuzz/releases/tag/12.3.1) and [12.3.2](https://github.com/harfbuzz/harfbuzz/releases/tag/12.3.2).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 483708`
-Commit: [`13f0d4ec70f54caf08cfba448fafa14ba8ff6239`](https://github.com/NixOS/nixpkgs/commit/13f0d4ec70f54caf08cfba448fafa14ba8ff6239) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13f0d4ec70f54caf08cfba448fafa14ba8ff6239..pull/483708/head))
-Merge: [`5dcb147a54e7012d2d7b458700ab7401032f1db7`](https://github.com/NixOS/nixpkgs/commit/5dcb147a54e7012d2d7b458700ab7401032f1db7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21337087164
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/483711
+base-commit: d853cf2a84eb1170ec55308800a49354fbfc2908
