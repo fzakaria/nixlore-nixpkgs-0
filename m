@@ -1,34 +1,38 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] python3Packages.oslo-metrics: 0.11.0 - 0.14.0
-Date: Sun, 25 Jan 2026 14:27:41 +0000
-Message-ID: <483651.patch.9c8ae4c4bcbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] python3Packages.stevedore: 5.4.1 -> 5.6.0
+Date: Sun, 25 Jan 2026 14:27:42 +0000
+Message-ID: <483651.patch.162f42698b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <483651@nixpkgs.nixlore.dev>
 References: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/9c8ae4c4bcbe7887605abd875208b3555e9d2f6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/162f42698b4ace231117ad7f3e828b700af3c7c1
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/oslo.metrics/compare/0.11.0...0.14.0
+https://github.com/openstack/stevedore/compare/5.4.1...5.6.0
 ---
- pkgs/development/python-modules/oslo-metrics/default.nix | 4 ++--
+ pkgs/development/python-modules/stevedore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-metrics/default.nix b/pkgs/development/python-modules/oslo-metrics/default.nix
-index 9ffca9456e20..bcae5f3b226f 100644
---- a/pkgs/development/python-modules/oslo-metrics/default.nix
-+++ b/pkgs/development/python-modules/oslo-metrics/default.nix
-@@ -19,8 +19,8 @@
+diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
+index 19b1a74da856..639bffac6623 100644
+--- a/pkgs/development/python-modules/stevedore/default.nix
++++ b/pkgs/development/python-modules/stevedore/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "oslo-metrics";
--  version = "0.11.0";
--  format = "setuptools";
-+  version = "0.14.0";
-+  pyproject = true;
+   pname = "stevedore";
+-  version = "5.4.1";
++  version = "5.6.0";
+   pyproject = true;
  
-   src = fetchFromGitea {
-     domain = "opendev.org";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-MTW1rlD+EoFu8pG6/0IKy3J/zTVhBuPpy/qeWYXNb0s=";
++    hash = "sha256-8i0VxurUDFu/qcpUqn57SgfVmzauA+0SztGlTPC1GUU=";
+   };
+ 
+   build-system = [
