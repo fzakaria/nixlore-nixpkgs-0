@@ -1,20 +1,45 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "RockWolf" <git@rockwolf.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nm-file-secret-agent: add `trim` option
-Date: Sun, 25 Jan 2026 16:08:54 +0000
-Message-ID: <483675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nm-file-secret-agent: add `trim` option
+Date: Sun, 25 Jan 2026 16:08:55 +0000
+Message-ID: <483675.patch.04d2bad3cbaa@nixpkgs.nixlore.dev>
+In-Reply-To: <483675@nixpkgs.nixlore.dev>
+References: <483675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483675/commits/04d2bad3cbaa6207f3f9b5060d3ba130c659f390
 X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nm-file-secret-agent` was updated to `v1.2.0` in https://github.com/NixOS/nixpkgs/pull/469889
-This release added the `trim` option.
+The `trim` option has been introduced in v1.2.0
 
-We could consider making the default `true`, but that could be a breaking change for some people.
-
+https://git.hanse.de/lilly/nm-file-secret-agent/releases/tag/v1.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483675
-base-commit: da1a98afa33751284b2ece09b1fd9f5f5e7372e9
+ nixos/modules/services/networking/nm-file-secret-agent.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/nixos/modules/services/networking/nm-file-secret-agent.nix b/nixos/modules/services/networking/nm-file-secret-agent.nix
+index 7078b998d575..f1cac3dd279d 100644
+--- a/nixos/modules/services/networking/nm-file-secret-agent.nix
++++ b/nixos/modules/services/networking/nm-file-secret-agent.nix
+@@ -24,6 +24,7 @@ let
+       // lib.optionalAttrs (i.matchSetting != null) {
+         match_setting = i.matchSetting;
+       }
++      // lib.optionalAttrs (i.trim != null) { trim = i.trim; }
+     ) cfg.ensureProfiles.secrets.entries;
+   };
+   nmFileSecretAgentConfigFile = toml.generate "config.toml" nmFileSecretAgentConfig;
+@@ -108,6 +109,11 @@ in
+                 description = "file from which the secret value is read";
+                 type = lib.types.str;
+               };
++              trim = lib.mkOption {
++                description = "whether leading and trailing whitespace should be stripped from the files content before being passed to NetworkManager";
++                type = lib.types.nullOr lib.types.bool;
++                default = null;
++              };
+             };
+           }
+         );
