@@ -1,28 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Sun, 25 Jan 2026 02:27:11 +0000
-Message-ID: <480355.c3795848702@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 02:34:04 +0000
+Message-ID: <480355.c3795853698@nixpkgs.nixlore.dev>
 In-Reply-To: <480355@nixpkgs.nixlore.dev>
 References: <480355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3795848702
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3795853698
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Its fine and all to document this, but I really think this NEEDS TO BE opt-in. It is breaking peoples system. This is not okay. It may be fine to tell a developer how to fix this, but this will NOT work for normal users.
+Yes breaking changes happen, but breaking peoples system's or the guise of security is not okay. Just because you think it is okay, just because YOU want hardening does not mean you get to break other peoples systems. This should not be done by default. At all. Period. Stop trying to tell other people how to use their systems.
 
-Well, breaking changes sometimes happen: this is expected in the unstable channel and was communicated properly, I think. I also just opened https://github.com/NixOS/nixpkgs/pull/483534 to make this even clearer.
+An no it would not be complicated to add a toggle. And if it is, the hardening should not of been there in the first place.
 
-I'm sorry, but I will not easily change my mind on this point: the hardening needs to be done by default, precisely to protect the normal users, otherwise it's as good as nothing.
-
-I guess it would be possible to add a toggle for the hardening (it is complicated and need to build two wpa_supplicant packages, though) or adding exceptions using
-```
-services.systemd.wpa_supplicant.serviceConfig = {
-  ProtectHome = lib.mkForce false;
-  BindReadOnlyPaths = [ "/path/to/cert" ];
-};
-```
-but it seems a lot more complicated than just moving the certificate to `/etc/wpa_supplicant`.
+Again documentation is good at all, but this is not standard, at all. People are going to download NixOS, try to connect to eduroam, its not going to work, they are going to get frustrated, and go back to arch. I already know multiple people that switched back to arch FOR THIS EXACT REASON. You are alienating people.
