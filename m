@@ -1,51 +1,46 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminusdb: use installShellFiles and add man page
+Subject: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
 Date: Sun, 25 Jan 2026 17:47:32 +0000
-Message-ID: <483696.c3797009281@nixpkgs.nixlore.dev>
-In-Reply-To: <483696@nixpkgs.nixlore.dev>
-References: <483696@nixpkgs.nixlore.dev>
+Message-ID: <483705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483696#issuecomment-3797009281
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 483696`
-Commit: [`14142805c495dc9d63cf24cc6cfddb2399045312`](https://github.com/NixOS/nixpkgs/commit/14142805c495dc9d63cf24cc6cfddb2399045312) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14142805c495dc9d63cf24cc6cfddb2399045312..pull/483696/head))
-Merge: [`0ab7deaf4eabc1457cc6389eeec4c65ea9d47e98`](https://github.com/NixOS/nixpkgs/commit/0ab7deaf4eabc1457cc6389eeec4c65ea9d47e98)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/21336526444
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terminusdb
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- terminusdb
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- terminusdb
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- terminusdb
+GitHub: https://github.com/NixOS/nixpkgs/pull/483705
+base-commit: d32d9a3925740c4fa7802f28ba9e0c7964eb4e56
