@@ -1,27 +1,15 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] en-croissant: 0.11.1 -> 0.12.2
-Date: Sun, 25 Jan 2026 11:55:18 +0000
-Message-ID: <483350.rc2725433252@nixpkgs.nixlore.dev>
-In-Reply-To: <483350.rc2725391412@nixpkgs.nixlore.dev>
-References: <483350@nixpkgs.nixlore.dev> <483350.rc2725391412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.88 -> 2.89
+Date: Sun, 25 Jan 2026 11:55:23 +0000
+Message-ID: <483498.merged.1769342123@nixpkgs.nixlore.dev>
+In-Reply-To: <483498@nixpkgs.nixlore.dev>
+References: <483498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483350#discussion_r2725433252
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483498
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
-> @@ -4,66 +4,80 @@
-> [...]
-> -    libsoup_2_4
-> -    # webkitgtk_4_0
-> +    webkitgtk_4_1
->      gst_all_1.gstreamer
->      gst_all_1.gst-plugins-base
-> -    gst_all_1.gst-plugins-bad
->      gst_all_1.gst-plugins-good
-> +    gst_all_1.gst-plugins-bad
-
-Ah, I already reverted it now 😉
+Merged into master as b09d3302dd9c7321942a0a44af4d182eb73dfae8.
