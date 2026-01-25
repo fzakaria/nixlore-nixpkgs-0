@@ -1,15 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Sun, 25 Jan 2026 02:46:34 +0000
-Message-ID: <483493.c3795862870@nixpkgs.nixlore.dev>
-In-Reply-To: <483493@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] roots: init at 0.4.1
+Date: Sun, 25 Jan 2026 02:47:03 +0000
+Message-ID: <483433.c3795863253@nixpkgs.nixlore.dev>
+In-Reply-To: <483433@nixpkgs.nixlore.dev>
+References: <483433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#issuecomment-3795862870
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483433#issuecomment-3795863253
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-running into an issue with multioutput when no woff are found, because then we have an empty output and nix gets angry, we'd have to get nix to compute `hasWebfont` for us so that we can conditionally add webfont output at eval-time if we want this to be automatic. I tried a few things, but got basically nowhere, so any suggestions would be very welcome, seems like we need recursion and i'm Struggling. Might not be possible tbh, so the previous commit might be our best bet overall.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483433`
+Commit: `ff20d65e8553a8c30acaa57d5e1284999c228088`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- roots
