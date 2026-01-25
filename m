@@ -1,54 +1,56 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] djv: remove top-level override
-Date: Sun, 25 Jan 2026 17:03:30 +0000
-Message-ID: <483690.patch.c156640f8816@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] dwl: remove top-level override
+Date: Sun, 25 Jan 2026 17:03:31 +0000
+Message-ID: <483690.patch.d346c4ef8df3@nixpkgs.nixlore.dev>
 In-Reply-To: <483690@nixpkgs.nixlore.dev>
 References: <483690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/c156640f8816aa3f4ce6a4791cb60392a04b7098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483690/commits/d346c4ef8df3ea939ec123a056ec403971d17d33
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dj/djv/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 2 --
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/dw/dwl/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 4 ----
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/dj/djv/package.nix b/pkgs/by-name/dj/djv/package.nix
-index 2a861f28d7c8..e7f2da7adcc9 100644
---- a/pkgs/by-name/dj/djv/package.nix
-+++ b/pkgs/by-name/dj/djv/package.nix
-@@ -19,7 +19,7 @@
-   nativefiledialog-extended,
-   nlohmann_json,
-   opencolorio,
--  openexr,
-+  openexr_2,
-   openssl,
-   opentimelineio,
-   plutovg,
-@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     nativefiledialog-extended
-     nlohmann_json
-     opencolorio
--    openexr
-+    openexr_2
-     openssl
-     opentimelineio
-     plutovg
+diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
+index f5e52b90cbf2..ae12368f19e1 100644
+--- a/pkgs/by-name/dw/dwl/package.nix
++++ b/pkgs/by-name/dw/dwl/package.nix
+@@ -14,7 +14,7 @@
+   wayland,
+   wayland-protocols,
+   wayland-scanner,
+-  wlroots,
++  wlroots_0_18,
+   writeText,
+   xcbutilwm,
+   xwayland,
+@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pixman
+     wayland
+     wayland-protocols
+-    wlroots
++    wlroots_0_18
+   ]
+   ++ lib.optionals enableXWayland [
+     libX11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d14ff23b43a1..e3863b54437a 100644
+index e3863b54437a..82f81beedc87 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10112,8 +10112,6 @@ with pkgs;
+@@ -10144,10 +10144,6 @@ with pkgs;
  
-   inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
+   droopy = python3Packages.callPackage ../applications/networking/droopy { };
  
--  djv = callPackage ../by-name/dj/djv/package.nix { openexr = openexr_2; };
+-  dwl = callPackage ../by-name/dw/dwl/package.nix {
+-    wlroots = wlroots_0_18;
+-  };
 -
-   djview4 = djview;
- 
-   dmenu-rs-enable-plugins = dmenu-rs.override { enablePlugins = true; };
+   evilwm = callPackage ../applications/window-managers/evilwm {
+     patches = config.evilwm.patches or [ ];
+   };
