@@ -1,15 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TheConcierge" <TheConcierge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kagglehub: 0.4.0 -> 0.4.2
-Date: Sun, 25 Jan 2026 23:14:53 +0000
-Message-ID: <482901.c3797385102@nixpkgs.nixlore.dev>
-In-Reply-To: <482901@nixpkgs.nixlore.dev>
-References: <482901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
+Date: Sun, 25 Jan 2026 23:16:20 +0000
+Message-ID: <482926.c3797386492@nixpkgs.nixlore.dev>
+In-Reply-To: <482926@nixpkgs.nixlore.dev>
+References: <482926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482901#issuecomment-3797385102
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#issuecomment-3797386492
+X-GitHub-Login: TheConcierge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need for https://github.com/meta-pytorch/torchtune/issues/2946 to be fixed first.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482926`
+Commit: `e6c7d43225052258486e3ec9eb32e323c54ac1bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.gpiodevice
+- python313Packages.gpiodevice.dist
+- python313Packages.inky
+- python313Packages.inky.dist
+- python314Packages.gpiodevice
+- python314Packages.gpiodevice.dist
+- python314Packages.inky
+- python314Packages.inky.dist
