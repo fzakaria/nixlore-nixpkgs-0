@@ -1,69 +1,88 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.cliff: 4.10.0 -> 4.13.1
-Date: Sun, 25 Jan 2026 14:27:45 +0000
-Message-ID: <483651.patch.4722a965af4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3Packages.oslo-concurrency: disable broken test with Python 3.14+
+Date: Sun, 25 Jan 2026 14:27:46 +0000
+Message-ID: <483651.patch.f01210db2e83@nixpkgs.nixlore.dev>
 In-Reply-To: <483651@nixpkgs.nixlore.dev>
 References: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/4722a965af4d847a4c742ba614b51a02c3fad266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651/commits/f01210db2e8346d740fdca49ec6ffa96fb783f0b
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/cliff/compare/4.10.0...4.13.1
+See proposed change upstream:
+https://review.opendev.org/c/openstack/oslo.concurrency/+/971765
 ---
- pkgs/development/python-modules/cliff/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ .../oslo-concurrency/default.nix              | 46 +++++++++++++------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index 60dc896af747..2f97f988ad51 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
-@@ -4,13 +4,10 @@
-   fetchPypi,
-   autopage,
-   cmd2,
--  importlib-metadata,
-   openstackdocstheme,
+diff --git a/pkgs/development/python-modules/oslo-concurrency/default.nix b/pkgs/development/python-modules/oslo-concurrency/default.nix
+index e9244c7bc843..d36546dde389 100644
+--- a/pkgs/development/python-modules/oslo-concurrency/default.nix
++++ b/pkgs/development/python-modules/oslo-concurrency/default.nix
+@@ -15,9 +15,11 @@
+   oslo-utils,
+   oslotest,
    pbr,
-   prettytable,
--  pyparsing,
-   pyyaml,
--  setuptools,
-   stevedore,
-   sphinxHook,
-   callPackage,
-@@ -18,17 +15,17 @@
++  pythonAtLeast,
+   setuptools,
+   stdenv,
+   stestr,
++  writeText,
+ }:
  
  buildPythonPackage rec {
-   pname = "cliff";
--  version = "4.10.0";
-+  version = "4.13.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jB9baCdBoDsMRgfILor0HU6cKFkCRkZWL4bN6ylZqG0=";
-+    hash = "sha256-t5zAssGfbG54yCvZI+BnhQNdd8sNKhpIMinwooNvDKc=";
-   };
- 
-   build-system = [
-     openstackdocstheme
--    setuptools
-+    pbr
-     sphinxHook
+@@ -64,22 +66,36 @@ buildPythonPackage rec {
+     stestr
    ];
  
-@@ -37,10 +34,7 @@ buildPythonPackage rec {
-   dependencies = [
-     autopage
-     cmd2
--    importlib-metadata
--    pbr
-     prettytable
--    pyparsing
-     pyyaml
-     stevedore
-   ];
+-  checkPhase = ''
+-    echo "nameserver 127.0.0.1" > resolv.conf
+-    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
++  checkPhase =
++    let
++      disabledTests = [
++        "oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn"
++        "oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn_n"
++        "oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn"
++        "oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn_n"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        "oslo_concurrency.tests.unit.test_lockutils.FileBasedLockingTestCase.test_interprocess_nonblocking_external_lock"
++        "oslo_concurrency.tests.unit.test_lockutils.LockTestCase.test_lock_externally"
++        "oslo_concurrency.tests.unit.test_lockutils.LockTestCase.test_lock_externally_lock_dir_not_exist"
++        "oslo_concurrency.tests.unit.test_processutils.PrlimitTestCase.test_stack_size"
++      ]
++      ++ lib.optionals (pythonAtLeast "3.14") [
++        # Disable test incompatible with Python 3.14+
++        # See proposed change upstream: https://review.opendev.org/c/openstack/oslo.concurrency/+/971765
++        "oslo_concurrency.tests.unit.test_lockutils"
++      ];
++    in
++    ''
++      runHook preCheck
+ 
+-    stestr run -e <(echo "
+-    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn
+-    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_fair_lock_with_spawn_n
+-    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn
+-    oslo_concurrency.tests.unit.test_lockutils_eventlet.TestInternalLock.test_lock_with_spawn_n
+-    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      oslo_concurrency.tests.unit.test_lockutils.FileBasedLockingTestCase.test_interprocess_nonblocking_external_lock
+-      oslo_concurrency.tests.unit.test_lockutils.LockTestCase.test_lock_externally
+-      oslo_concurrency.tests.unit.test_lockutils.LockTestCase.test_lock_externally_lock_dir_not_exist
+-      oslo_concurrency.tests.unit.test_processutils.PrlimitTestCase.test_stack_size
+-    ''}")
+-  '';
++      echo "nameserver 127.0.0.1" > resolv.conf
++      export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
++
++      stestr run -e <(echo "${lib.concatStringsSep "\n" disabledTests}")
++
++      runHook postCheck
++    '';
+ 
+   pythonImportsCheck = [ "oslo_concurrency" ];
+ 
