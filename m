@@ -1,38 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] go_1_25: 1.25.5 -> 1.25.6
-Date: Sun, 25 Jan 2026 10:00:12 +0000
-Message-ID: <483601.patch.1fd45bc42794@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] [Backport staging-25.11] go_1_25: 1.25.5 -> 1.25.6 (#480621)
+Date: Sun, 25 Jan 2026 10:00:13 +0000
+Message-ID: <483601.patch.847025bad3b3@nixpkgs.nixlore.dev>
 In-Reply-To: <483601@nixpkgs.nixlore.dev>
 References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/1fd45bc4279480e6838ab7fd12355473c31aa669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601/commits/847025bad3b3bb1fe5b7ff8168ce34029ba3a248
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://go.dev/doc/devel/release#go1.25.minor
-(cherry picked from commit 841730db5ceb7fa28a050cf288b6f905ba2f3c1e)
----
- pkgs/development/compilers/go/1.25.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.25.nix b/pkgs/development/compilers/go/1.25.nix
-index acc8569de85c..7e7601780142 100644
---- a/pkgs/development/compilers/go/1.25.nix
-+++ b/pkgs/development/compilers/go/1.25.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.25.5";
-+  version = "1.25.6";
- 
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-IqX9CpHvzSihsFNxBrmVmygEth9Zw3WLUejlQpwalU8=";
-+    hash = "sha256-WMv3ceRNdt5vVtGeM7d9dFoeSJNAkih15GWFuXXCsFk=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 847025bad3b3bb1fe5b7ff8168ce34029ba3a248 is a merge and has no patch of its own.]
