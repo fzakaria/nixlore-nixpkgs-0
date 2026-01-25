@@ -1,12 +1,12 @@
 From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reevr: init at 1.4.0
-Date: Sun, 25 Jan 2026 13:30:43 +0000
-Message-ID: <482839.c3796668553@nixpkgs.nixlore.dev>
+Date: Sun, 25 Jan 2026 13:30:44 +0000
+Message-ID: <482839.c3796668570@nixpkgs.nixlore.dev>
 In-Reply-To: <482839@nixpkgs.nixlore.dev>
 References: <482839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#issuecomment-3796668553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#issuecomment-3796668570
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
