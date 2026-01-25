@@ -1,26 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freeipmi: enable for darwin; nut: enable for darwin
-Date: Sun, 25 Jan 2026 18:41:47 +0000
-Message-ID: <483240.rc2725813951@nixpkgs.nixlore.dev>
-In-Reply-To: <483240.rc2725733438@nixpkgs.nixlore.dev>
-References: <483240@nixpkgs.nixlore.dev> <483240.rc2725733438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
+Date: Sun, 25 Jan 2026 18:44:00 +0000
+Message-ID: <483493.c3797075311@nixpkgs.nixlore.dev>
+In-Reply-To: <483493@nixpkgs.nixlore.dev>
+References: <483493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483240#discussion_r2725813951
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#issuecomment-3797075311
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-> @@ -17,12 +18,22 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-W872u562gOSbSjYjV5kwrOeJn1OSWyBF/p+RrWkEER0=";
->    };
->  
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace man/Makefile.in \
-> +      --replace-fail \
-> +        '$(CPP_FOR_BUILD) -nostdinc -w -C -P -I. -I$(top_srcdir)/man $@.pre $@' \
-> +        '$(CPP_FOR_BUILD) -nostdinc -w -C -P -I. -I$(top_srcdir)/man -o $@ $@.pre'
-
-Questions asked immediately after «wait, upstream uses _what_ functionality of GCC CPP» are better marked as incompetent, even if they are in fact relevant!
+Not quite as automated as I would like this way, but I do still like the result being a split output. We have to keep the 'installWebfonts' bool around so that we can do the conditionals, looks like.
