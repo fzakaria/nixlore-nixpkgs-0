@@ -1,49 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: 16.9.4 -> 17.0.2
-Date: Sun, 25 Jan 2026 20:28:04 +0000
-Message-ID: <483752.patch.182979b6fae7@nixpkgs.nixlore.dev>
-In-Reply-To: <483752@nixpkgs.nixlore.dev>
-References: <483752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rauthy: 0.34.0 -> 0.34.1
+Date: Sun, 25 Jan 2026 20:31:25 +0000
+Message-ID: <483753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483752/commits/182979b6fae7fa31c7ff0e58f8a632e34de06707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483753
+X-GitHub-Login: angelodlfrtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/sebadob/rauthy/compare/v0.34.0...v0.34.1
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 0255ab6d3dbd..a670ee66e996 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -18,7 +18,7 @@ let
- in
- buildNpmPackage rec {
-   pname = "super-productivity";
--  version = "16.9.4";
-+  version = "17.0.2";
- 
-   inherit nodejs;
- 
-@@ -26,7 +26,7 @@ buildNpmPackage rec {
-     owner = "johannesjo";
-     repo = "super-productivity";
-     tag = "v${version}";
--    hash = "sha256-XCpExMXWLvRFagi453T9g00hsNZtOKGQ9Qmp+KHE5aQ=";
-+    hash = "sha256-3NbWdKWLSqPyZfZmLzrkqwA/yEI4quhfnvtIhgbRPFA=";
- 
-     postFetch = ''
-       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
-@@ -69,7 +69,7 @@ buildNpmPackage rec {
-       dontInstall = true;
- 
-       outputHashMode = "recursive";
--      hash = "sha256-s/TfHMAol3rfq/4mSMQLDaukL1HHHAdc/1rkuj7s8+A=";
-+      hash = "sha256-mWx0pNxTthqSeSwNM8BrsAf/hzbsclEqMFxGicKosZw=";
-     }
-   );
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483753
+base-commit: 2898dbae4a4c7c74dfc8c549f208b4db7d8eb3e8
