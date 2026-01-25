@@ -1,38 +1,63 @@
-From: "Viktor Sonesten" <v@tmplt.dev>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncoid: add home directory to serviceConfig.BindPaths
-Date: Sun, 25 Jan 2026 14:25:32 +0000
-Message-ID: <483650.patch.710fafd1fed6@nixpkgs.nixlore.dev>
-In-Reply-To: <483650@nixpkgs.nixlore.dev>
-References: <483650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Update OpenStack packages
+Date: Sun, 25 Jan 2026 14:27:39 +0000
+Message-ID: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483650/commits/710fafd1fed6ae198d3fb9d35bc334c92e154e2f
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If users.users.syncoid.home is outside of /var (say, under some
-/persist on an impermanence system) it is not accessible unless
-explicitly added to BindPaths.
----
- nixos/modules/services/backup/syncoid.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+* python3Packages.oslo-config: 10.1.0 -> 10.2.
+  * Diff: https://github.com/openstack/oslo.config/compare/10.1.0...10.2.0
+* python3Packages.oslo-metrics: 0.11.0 - 0.14.0
+  * Diff: https://github.com/openstack/oslo.metrics/compare/0.11.0...0.14.0
+* python3Packages.stevedore: 5.4.1 -> 5.6.0
+  * Diff: https://github.com/openstack/stevedore/compare/5.4.1...5.6.0
+* python3Packages.oslo-utils: 9.1.0 -> 9.2.0
+  * Diff: https://github.com/openstack/oslo.utils/compare/9.1.0...9.2.0
+* python3Packages.pyeclib: 1.6.4 -> 1.7.0
+  * Diff: https://github.com/openstack/pyeclib/compare/1.6.4...1.7.0
+* python3Packages.cliff: 4.10.0 -> 4.13.1
+  * Diff: https://github.com/openstack/cliff/compare/4.10.0...4.13.1
+* python3Packages.oslo-concurrency: disable broken test with Python 3.14+
+  * See proposed change upstream: https://review.opendev.org/c/openstack/oslo.concurrency/+/971765
+* python3Packages.osc-lib: disable broken test with Python 3.14+
+  * See upstream issue: https://bugs.launchpad.net/python-openstackclient/+bug/2138684
 
-diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-index 4fda57e8214c..ad589f57f3d6 100644
---- a/nixos/modules/services/backup/syncoid.nix
-+++ b/nixos/modules/services/backup/syncoid.nix
-@@ -433,7 +433,11 @@ in
-               RestrictSUIDSGID = true;
-               RootDirectory = "/run/syncoid/${escapeUnitName name}";
-               RootDirectoryStartOnly = true;
--              BindPaths = [ "/dev/zfs" ];
-+              BindPaths = [
-+                "/dev/zfs"
-+                # Required if outside of /var
-+                config.users.users.syncoid.home
-+              ];
-               BindReadOnlyPaths = [
-                 builtins.storeDir
-                 "/etc"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483651
+base-commit: b3ac5a8a8ca2e8a57b387b1dda5e790132afdd8c
