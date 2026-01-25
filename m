@@ -1,61 +1,33 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 1.4.1 -> 1.5.1
-Date: Sun, 25 Jan 2026 13:08:46 +0000
-Message-ID: <482827.c3796637401@nixpkgs.nixlore.dev>
-In-Reply-To: <482827@nixpkgs.nixlore.dev>
-References: <482827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reevr: init at 1.4.0
+Date: Sun, 25 Jan 2026 13:25:28 +0000
+Message-ID: <482839.c3796659007@nixpkgs.nixlore.dev>
+In-Reply-To: <482839@nixpkgs.nixlore.dev>
+References: <482839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482827#issuecomment-3796637401
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482839#issuecomment-3796659007
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mrtnvgr Oh, my bad, I didn't check for existing PR's before I made these, sorry!
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+A few questions: for me, none of the standalone versions ran, and when I asked upstream, they said it was [not supported](https://github.com/tiagolr/qdelay/issues/8#issuecomment-3794932919).  (Same error on this plugin by the same maker)
+Did they run for you?
+I guess I was missing:
+```
+  NIX_LDFLAGS = [
+    "-lX11"
+  ];
+  ```
 
-Command: `nixpkgs-review pr 482827`
-Commit: [`62e781572451ae007706025f5ab597eeb9deab48`](https://github.com/NixOS/nixpkgs/commit/62e781572451ae007706025f5ab597eeb9deab48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62e781572451ae007706025f5ab597eeb9deab48..pull/482827/head))
-Merge: [`b51bbeb0ce547d274a670aa2dbab405f0e66b606`](https://github.com/NixOS/nixpkgs/commit/b51bbeb0ce547d274a670aa2dbab405f0e66b606)
+Where these lines also for the standalone, cause I didn't seem to need them:
+```
+    (lib.cmakeFeature "CMAKE_AR" (lib.getExe' stdenv.cc.cc "gcc-ar"))
+    (lib.cmakeFeature "CMAKE_RANLIB" (lib.getExe' stdenv.cc.cc "gcc-ranlib"))
+```
 
-Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/21332874890
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- harper
-- vscode-extensions.elijah-potter.harper
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.elijah-potter.harper
-
-  :white_check_mark: 1 package built:
-
-- harper
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vscode-extensions.elijah-potter.harper
-
-  :white_check_mark: 1 package built:
-
-- harper
+Maybe you'd like to do a PR for the more granular build?
+Feel free to add yourself as a maintainer, if you want!
