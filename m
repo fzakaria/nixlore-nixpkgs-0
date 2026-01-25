@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tixati: init at 3.42
-Date: Sun, 25 Jan 2026 16:41:46 +0000
-Message-ID: <483026.c3796925039@nixpkgs.nixlore.dev>
-In-Reply-To: <483026@nixpkgs.nixlore.dev>
-References: <483026@nixpkgs.nixlore.dev>
+Subject: Re: libreoffice-collabora has no executables
+Date: Sun, 25 Jan 2026 16:53:26 +0000
+Message-ID: <482858.c3796940609@nixpkgs.nixlore.dev>
+In-Reply-To: <482858@nixpkgs.nixlore.dev>
+References: <482858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483026#issuecomment-3796925039
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482858#issuecomment-3796940609
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-the-tixati-package-removed/48964/14
+Why should there be any? It is one part of the backend for `collabora-online`, as far as I can say.
