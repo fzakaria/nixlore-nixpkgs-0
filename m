@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadical: 2.2.0 -> 3.0.0
-Date: Sun, 25 Jan 2026 01:57:02 +0000
-Message-ID: <480637.merged.1769306222@nixpkgs.nixlore.dev>
-In-Reply-To: <480637@nixpkgs.nixlore.dev>
-References: <480637@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: compiler-rt-libc on x86_64-darwin
+Date: Sun, 25 Jan 2026 04:19:57 +0000
+Message-ID: <480849.c3795943751@nixpkgs.nixlore.dev>
+In-Reply-To: <480849@nixpkgs.nixlore.dev>
+References: <480849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480637
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480849#issuecomment-3795943751
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e0498955fa99e29bc176e7e4b833a49599fec73.
+Also broken on aarch64-darwin
