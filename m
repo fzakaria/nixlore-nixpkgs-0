@@ -1,15 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: init at 0.4.16
-Date: Mon, 26 Jan 2026 14:04:18 +0000
-Message-ID: <478040.c3799778916@nixpkgs.nixlore.dev>
-In-Reply-To: <478040@nixpkgs.nixlore.dev>
-References: <478040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.116 -> 0.9.124
+Date: Mon, 26 Jan 2026 15:25:04 +0000
+Message-ID: <477626.r3706573610@nixpkgs.nixlore.dev>
+In-Reply-To: <477626@nixpkgs.nixlore.dev>
+References: <477626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478040#issuecomment-3799778916
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477626#pullrequestreview-3706573610
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the tag of the latest release is weird though.. https://github.com/peteonrails/voxtype/releases/tag/untagged-00e098cd2b6c2baca59b
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
