@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.16.8 -> 2.16.11
-Date: Mon, 26 Jan 2026 16:33:39 +0000
-Message-ID: <484070.patch.5f864d5f5ad9@nixpkgs.nixlore.dev>
-In-Reply-To: <484070@nixpkgs.nixlore.dev>
-References: <484070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.btf: init
+Date: Mon, 26 Jan 2026 16:38:50 +0000
+Message-ID: <484057.c3800548184@nixpkgs.nixlore.dev>
+In-Reply-To: <484057@nixpkgs.nixlore.dev>
+References: <484057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484070/commits/5f864d5f5ad9af3bfa90279523f37fa4d0627a6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484057#issuecomment-3800548184
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index e43b97d22ecb..1ba07eaf8971 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.16.8";
-+  version = "2.16.11";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-VC9dGG1NCY2rQJNtUyeBusAdrDyW6h1/7hDlb502eqs=";
-+    hash = "sha256-fPJuWyVjs3Lbd2P4U6r9qb2yvTSYPtqtJoDyP2kRm9c=";
-   };
- 
-   nativeBuildInputs = [
+Seems I neglected to search before writing this, I'll look over the discussion
