@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 6.15.0 -> 6.16.0
-Date: Mon, 26 Jan 2026 12:56:43 +0000
-Message-ID: <483710.c3799478484@nixpkgs.nixlore.dev>
-In-Reply-To: <483710@nixpkgs.nixlore.dev>
-References: <483710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 16.9.4 -> 17.0.2
+Date: Mon, 26 Jan 2026 12:56:48 +0000
+Message-ID: <483752.c3799478792@nixpkgs.nixlore.dev>
+In-Reply-To: <483752@nixpkgs.nixlore.dev>
+References: <483752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483710#issuecomment-3799478484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483752#issuecomment-3799478792
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
