@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.fastcore: 1.11.0 -> 1.12.2
-Date: Mon, 26 Jan 2026 11:28:44 +0000
-Message-ID: <481922.merged.1769426924@nixpkgs.nixlore.dev>
-In-Reply-To: <481922@nixpkgs.nixlore.dev>
-References: <481922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.weasyprint: 66.0 -> 68.0
+Date: Mon, 26 Jan 2026 12:15:22 +0000
+Message-ID: <481900.c3799278263@nixpkgs.nixlore.dev>
+In-Reply-To: <481900@nixpkgs.nixlore.dev>
+References: <481900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481922
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481900#issuecomment-3799278263
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1030477efc2bee5c83f45742e68e77e3ab0c39a.
+25.11: https://github.com/NixOS/nixpkgs/pull/482601
