@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ari Lotter" <arilotter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] cudaPackages.cudnn: add missing nvrtc runtime dependency
-Date: Mon, 26 Jan 2026 23:31:31 +0000
-Message-ID: <484211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.cudnn: add nvrtc to runpath
+Date: Mon, 26 Jan 2026 23:31:32 +0000
+Message-ID: <484211.patch.f445cd9a16b9@nixpkgs.nixlore.dev>
+In-Reply-To: <484211@nixpkgs.nixlore.dev>
+References: <484211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484211/commits/f445cd9a16b911ad05e65b6f2bdbec366c76a25a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #471394.
+cudnn uses nvrtc at runtime on some hardware (e.g. H100). without this
+runpath, we fail when triggering cudnn runtime compilation from pytorch
+(see issue #461334)
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+closes #461334
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d893175673bfcfd8f2cf5604443c2a9b52508dfa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484211
-base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
+ pkgs/development/cuda-modules/packages/cudnn.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/cuda-modules/packages/cudnn.nix b/pkgs/development/cuda-modules/packages/cudnn.nix
+index dfe581b72dab..594b94daa414 100644
+--- a/pkgs/development/cuda-modules/packages/cudnn.nix
++++ b/pkgs/development/cuda-modules/packages/cudnn.nix
+@@ -4,6 +4,7 @@
+   buildRedist,
+   lib,
+   libcublas,
++  cuda_nvrtc,
+   patchelf,
+   zlib,
+ }:
+@@ -42,6 +43,12 @@ buildRedist (
+       ${lib.getExe patchelf} ''${!outputLib:?}/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
+     '';
+ 
++    # CuDNN depends on libnvrtc.so at runtime, as mentioned here in one small error description
++    # https://docs.nvidia.com/deeplearning/cudnn/backend/latest/api/cudnn-graph-library.html
++    appendRunpaths = [
++      "${lib.getLib cuda_nvrtc}/lib"
++    ];
++
+     # NOTE:
+     #   With cuDNN forward compatiblity, all non-natively supported compute capabilities JIT compile PTX kernels.
+     #
