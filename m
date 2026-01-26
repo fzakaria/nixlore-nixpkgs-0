@@ -1,45 +1,37 @@
-From: "kilianar" <mail@kilianar.de>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxipng: 10.0.0 -> 10.1.0
-Date: Mon, 26 Jan 2026 09:04:58 +0000
-Message-ID: <483913.patch.c0dc960a4956@nixpkgs.nixlore.dev>
-In-Reply-To: <483913@nixpkgs.nixlore.dev>
-References: <483913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-gui: init at 1.92.3
+Date: Mon, 26 Jan 2026 09:06:07 +0000
+Message-ID: <483910.c3798540308@nixpkgs.nixlore.dev>
+In-Reply-To: <483910@nixpkgs.nixlore.dev>
+References: <483910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483913/commits/c0dc960a4956998a3710e272ed3434ca2f0f4e4f
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483910#issuecomment-3798540308
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/oxipng/oxipng/releases/tag/v10.1.0
----
- pkgs/by-name/ox/oxipng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ox/oxipng/package.nix b/pkgs/by-name/ox/oxipng/package.nix
-index b8a682040b5f..81f4a09c0ddb 100644
---- a/pkgs/by-name/ox/oxipng/package.nix
-+++ b/pkgs/by-name/ox/oxipng/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- rustPlatform.buildRustPackage rec {
--  version = "10.0.0";
-+  version = "10.1.0";
-   pname = "oxipng";
- 
-   # do not use fetchCrate (only repository includes tests)
-@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "shssoichiro";
-     repo = "oxipng";
-     tag = "v${version}";
--    hash = "sha256-c8NNTO+6GuFb5BBPpdyDSHbtmojq+9ceOic54Zq3nwE=";
-+    hash = "sha256-fPzdko8qcg9zcr79SrEakLqTFj9hDCakl6hTVpW9al8=";
-   };
- 
--  cargoHash = "sha256-YStZ2j2gjC5uVUnHaQIk6xtSbnPm0IoNONRr/nFOOUg=";
-+  cargoHash = "sha256-P8PT75TwdYeS9xJ7EEdIhlgHfd0VlIPUaLkM0SfRPq0=";
- 
-   # don't require qemu for aarch64-linux tests
-   # error: linker `aarch64-linux-gnu-gcc` not found
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483910`
+Commit: [`98e983708328f7f51096ee61d6f70f3afe20a81e`](https://github.com/NixOS/nixpkgs/commit/98e983708328f7f51096ee61d6f70f3afe20a81e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98e983708328f7f51096ee61d6f70f3afe20a81e..pull/483910/head))
+Merge: [`4be3e45436e683219bbbd72b031eab3429ea07de`](https://github.com/NixOS/nixpkgs/commit/4be3e45436e683219bbbd72b031eab3429ea07de)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21351843402
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tailscale-gui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tailscale-gui
