@@ -1,15 +1,15 @@
-From: "nemonical" <nemonical@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freenet: 1503 -> 1504
-Date: Mon, 26 Jan 2026 12:53:09 +0000
-Message-ID: <483999.c3799465968@nixpkgs.nixlore.dev>
-In-Reply-To: <483999@nixpkgs.nixlore.dev>
-References: <483999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] build(deps): bump cachix/cachix-action from 0fc020193b5a1fa3ac4575aa3a7d3aa6a35435ad to 3ba601ff5bbb07c7220846facfa2cd81eeee15a1
+Date: Mon, 26 Jan 2026 12:53:43 +0000
+Message-ID: <483995.merged.1769432023@nixpkgs.nixlore.dev>
+In-Reply-To: <483995@nixpkgs.nixlore.dev>
+References: <483995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483999#issuecomment-3799465968
-X-GitHub-Login: nemonical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483995
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nagy
+Merged into release-25.11 as 6d44b038d42b008e2b7fe679e1f167eae345bb69.
