@@ -1,27 +1,15 @@
-From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apachetomcatscanner: Remove urllib3 DEFAULT_CIPHERS to support urllib3 2.x & Fix mainProgram executable
-Date: Mon, 26 Jan 2026 20:52:16 +0000
-Message-ID: <483857.rc2729210302@nixpkgs.nixlore.dev>
-In-Reply-To: <483857.rc2727745145@nixpkgs.nixlore.dev>
-References: <483857@nixpkgs.nixlore.dev> <483857.rc2727745145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: patch math_functions.h signatures
+Date: Mon, 26 Jan 2026 20:52:24 +0000
+Message-ID: <484031.c3801700556@nixpkgs.nixlore.dev>
+In-Reply-To: <484031@nixpkgs.nixlore.dev>
+References: <484031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483857#discussion_r2729210302
-X-GitHub-Login: Mag1cByt3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484031#issuecomment-3801700556
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apachetomcatscanner/package.nix b/pkgs/by-name/ap/apachetomcatscanner/package.nix
-> @@ -16,10 +16,17 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
-> +
-> +    for f in apachetomcatscanner/utils/network.py apachetomcatscanner/utils/scan.py; do
-> +      if [ -f "$f" ] && grep -Fq 'requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS' "$f"; then
-> +        substituteInPlace "$f" \
-> +          --replace-fail 'requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS += ":HIGH:!DH:!aNULL"' \
-> +          "$replacement"
-> +      fi
-> +    done
-
-Good idea. Just pushed a patch.
+Remind me, does this affect all versions of CUDA? If that includes CUDA 13.0, do we need to package cuda_crt instead of cuda_nvcc (I can't remember if cuda_crt is the one that provides the CRT headers, if we copy them into cuda_nvcc, or something else).
