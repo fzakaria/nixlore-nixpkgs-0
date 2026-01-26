@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Mon, 26 Jan 2026 07:08:07 +0000
-Message-ID: <483493.rc2726538630@nixpkgs.nixlore.dev>
-In-Reply-To: <483493.rc2726275672@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev> <483493.rc2726275672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
+Date: Mon, 26 Jan 2026 07:45:05 +0000
+Message-ID: <483150.r3704915713@nixpkgs.nixlore.dev>
+In-Reply-To: <483150@nixpkgs.nixlore.dev>
+References: <483150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#discussion_r2726538630
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#pullrequestreview-3704915713
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/mkfont/default.nix b/pkgs/build-support/mkfont/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      unpackCmd = lib.optionalString noUnpackFonts ''
-> +        filename="$(basename "$(stripHash "$curSrc")")"
-> +        cp "$curSrc" "./$filename"
-> +      '';
-> +
-> +      outputs = [ "out" ] ++ lib.optional installWebfonts "webfont";
-> +
-> +      installPhase = ''
-
-`args.installPahse or` maybe?
+Can you please remove the changes related to `magic-vlsi` ? It is very confusing to review since you opened many PRs (e.g., https://github.com/NixOS/nixpkgs/pull/483019).
