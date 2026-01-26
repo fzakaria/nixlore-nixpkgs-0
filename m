@@ -1,34 +1,50 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshfs-fuse: split man output
-Date: Mon, 26 Jan 2026 20:29:56 +0000
-Message-ID: <484139.patch.544bfaadb52f@nixpkgs.nixlore.dev>
-In-Reply-To: <484139@nixpkgs.nixlore.dev>
-References: <484139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Re-add OroraTech maintainers with new ownership approach
+Date: Mon, 26 Jan 2026 20:29:57 +0000
+Message-ID: <484140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484139/commits/544bfaadb52fe3878c57c2dd95dea1aac19e0662
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484140
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sshfs-fuse/common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Follow up on https://github.com/NixOS/nixpkgs/pull/478835, re-adding maintainer-ship to some packages.
 
-diff --git a/pkgs/by-name/ss/sshfs-fuse/common.nix b/pkgs/by-name/ss/sshfs-fuse/common.nix
-index 404d9c5e3768..6c07df8fe07f 100644
---- a/pkgs/by-name/ss/sshfs-fuse/common.nix
-+++ b/pkgs/by-name/ss/sshfs-fuse/common.nix
-@@ -66,6 +66,11 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/sshfs --prefix PATH : "${openssh}/bin"
-   '';
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   # doCheck = true;
-   checkPhase = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-     # The tests need fusermount:
+## Things done
+
+Re-added myself and @victormeriqui, as well as @sbc64 as a new addition.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484140
+base-commit: 293cbecfdaf0cf814843f6204af850654ee13903
