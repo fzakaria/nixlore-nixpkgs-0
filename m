@@ -1,36 +1,91 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ci: make reviews sticky; ci/github-script/check-target-branch: do not "Request changes", add exemptions
-Date: Mon, 26 Jan 2026 00:50:30 +0000
-Message-ID: <483828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ci/github-script/reviews: enable typescript
+Date: Mon, 26 Jan 2026 00:50:31 +0000
+Message-ID: <483828.patch.3fb23e683762@nixpkgs.nixlore.dev>
+In-Reply-To: <483828@nixpkgs.nixlore.dev>
+References: <483828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828/commits/3fb23e683762fe516331c1b42fb5270697d6c315
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please review commit-by-commit. See the commit message on the last commit for the rationale.
-
-## Things done
-
-- Tested
-  - [x] mdaniels5757/unconnected-nixpkgs#71
-  - [x] mdaniels5757/unconnected-nixpkgs#74
-  - [x] mdaniels5757/unconnected-nixpkgs#75
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483828
-base-commit: ba18cdfd960c4bbc8a4195052e0227d0133be9a2
+ ci/github-script/reviews.js | 36 +++++++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
+
+diff --git a/ci/github-script/reviews.js b/ci/github-script/reviews.js
+index e2880f3c5a01..786073da2995 100644
+--- a/ci/github-script/reviews.js
++++ b/ci/github-script/reviews.js
+@@ -1,3 +1,5 @@
++// @ts-check
++
+ const eventToState = {
+   COMMENT: 'COMMENTED',
+   REQUEST_CHANGES: 'CHANGES_REQUESTED',
+@@ -6,13 +8,17 @@ const eventToState = {
+ /**
+  * @param {{
+  *  github: InstanceType<import('@actions/github/lib/utils').GitHub>,
+- *  context: import('@actions/github/lib/context').Context
+- *  core: import('@actions/core')
+- *  dry: boolean
+- * }} CheckTargetBranchProps
++ *  context: import('@actions/github/lib/context').Context,
++ *  core: import('@actions/core'),
++ *  dry: boolean,
++ * }} DismissReviewsProps
+  */
+-async function dismissReviews({ github, context, dry }) {
+-  const pull_number = context.payload.pull_request.number
++async function dismissReviews({ github, context, core, dry }) {
++  const pull_number = context.payload.pull_request?.number
++  if (!pull_number) {
++    core.warning('dismissReviews called outside of pull_request context')
++    return
++  }
+ 
+   if (dry) {
+     return
+@@ -49,6 +55,16 @@ async function dismissReviews({ github, context, dry }) {
+   )
+ }
+ 
++/**
++ * @param {{
++ *  github: InstanceType<import('@actions/github/lib/utils').GitHub>,
++ *  context: import('@actions/github/lib/context').Context
++ *  core: import('@actions/core'),
++ *  dry: boolean,
++ *  body: string,
++ *  event: keyof eventToState,
++ * }} PostReviewProps
++ */
+ async function postReview({
+   github,
+   context,
+@@ -57,7 +73,11 @@ async function postReview({
+   body,
+   event = 'REQUEST_CHANGES',
+ }) {
+-  const pull_number = context.payload.pull_request.number
++  const pull_number = context.payload.pull_request?.number
++  if (!pull_number) {
++    core.warning('postReview called outside of pull_request context')
++    return
++  }
+ 
+   const pendingReview = (
+     await github.paginate(github.rest.pulls.listReviews, {
+@@ -67,8 +87,6 @@ async function postReview({
+   ).find(
+     (review) =>
+       review.user?.login === 'github-actions[bot]' &&
+-      // If a review is still pending, we can just update this instead
+-      // of posting a new one.
+       review.state === eventToState[event],
+   )
+ 
