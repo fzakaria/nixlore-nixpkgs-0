@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: 1.3.9-stable -> 1.3.11-stable
-Date: Mon, 26 Jan 2026 01:28:08 +0000
-Message-ID: <483582.c3797559852@nixpkgs.nixlore.dev>
-In-Reply-To: <483582@nixpkgs.nixlore.dev>
-References: <483582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.229.0 -> 2.233.0
+Date: Mon, 26 Jan 2026 01:28:11 +0000
+Message-ID: <483758.c3797559903@nixpkgs.nixlore.dev>
+In-Reply-To: <483758@nixpkgs.nixlore.dev>
+References: <483758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483582#issuecomment-3797559852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483758#issuecomment-3797559903
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
