@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: remove postPatch phase
-Date: Mon, 26 Jan 2026 21:35:40 +0000
-Message-ID: <483290.merged.1769463340@nixpkgs.nixlore.dev>
-In-Reply-To: <483290@nixpkgs.nixlore.dev>
-References: <483290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyppeteer-ng: 2.0.0rc11 -> 2.0.0rc12
+Date: Mon, 26 Jan 2026 21:36:49 +0000
+Message-ID: <483301.merged.1769463409@nixpkgs.nixlore.dev>
+In-Reply-To: <483301@nixpkgs.nixlore.dev>
+References: <483301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483301
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a839fd76a75ed9e07accca686af6821a5fa8e6a.
+Merged into master as 49d7081ec1d2eeb962fc1ee89a510699585c9cc1.
