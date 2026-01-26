@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroic{,-unwrapped}: adopt, bump to electron_39
-Date: Mon, 26 Jan 2026 20:22:18 +0000
-Message-ID: <484034.c3801587679@nixpkgs.nixlore.dev>
-In-Reply-To: <484034@nixpkgs.nixlore.dev>
-References: <484034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 2.14.3 -> 2.14.4
+Date: Mon, 26 Jan 2026 20:27:17 +0000
+Message-ID: <483950.merged.1769459237@nixpkgs.nixlore.dev>
+In-Reply-To: <483950@nixpkgs.nixlore.dev>
+References: <483950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484034#issuecomment-3801587679
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483950
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I successfully managed to update the package.
-I made a separate PR for it: https://github.com/NixOS/nixpkgs/pull/484137
-so that we can merge this PR earlier if we want to.
+Merged into master as 2740b26457356ba97103b84a2e77554f5c563c06.
