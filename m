@@ -1,50 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.18.1 -> 1.18.2
+Subject: [PATCH 0/1] pika-backup: fix build
 Date: Mon, 26 Jan 2026 21:58:13 +0000
-Message-ID: <484164.c3801952253@nixpkgs.nixlore.dev>
-In-Reply-To: <484164@nixpkgs.nixlore.dev>
-References: <484164@nixpkgs.nixlore.dev>
+Message-ID: <484174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484164#issuecomment-3801952253
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484174
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fixes https://github.com/NixOS/nixpkgs/issues/483933
+cc @ShadowRZ
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 484164`
-Commit: `5de4352872f88c106cd8d0c6ce1eb9e37fec7f40`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- nvidia-container-toolkit (nvidiaCtkPackages.nvidia-container-toolkit-docker)
-- nvidia-container-toolkit.tools (nvidiaCtkPackages.nvidia-container-toolkit-docker.tools)
-- nvidia-docker (nvidiaCtkPackages.nvidia-docker)
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- nvidia-container-toolkit (nvidiaCtkPackages.nvidia-container-toolkit-docker)
-- nvidia-container-toolkit.tools (nvidiaCtkPackages.nvidia-container-toolkit-docker.tools)
-- nvidia-docker (nvidiaCtkPackages.nvidia-docker)
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/484174
+base-commit: 9574f6a6e5f358f14ce78233e7d754ad321722da
