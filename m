@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add plasmaSupport option
-Date: Mon, 26 Jan 2026 03:08:56 +0000
-Message-ID: <483541.merged.1769396936@nixpkgs.nixlore.dev>
-In-Reply-To: <483541@nixpkgs.nixlore.dev>
-References: <483541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
+Date: Mon, 26 Jan 2026 03:47:46 +0000
+Message-ID: <483493.rc2726272885@nixpkgs.nixlore.dev>
+In-Reply-To: <483493.patch.a553f0af7a83@nixpkgs.nixlore.dev>
+References: <483493@nixpkgs.nixlore.dev> <483493.patch.a553f0af7a83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483541
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#discussion_r2726272885
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a6c25300028cc0dbc6af1002b279cb112fd895.
+> diff --git a/pkgs/build-support/mkfont/default.nix b/pkgs/build-support/mkfont/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +    {
+> +      noUnpackFonts ? false,
+> +      installWebfonts ? false,
+> +      ...
+> +    }:
+> +    {
+> +      dontFixup = !lib.hasAttr "fixupPhase" finalAttrs;
+
+This attribute sshould always be set in the final derivation, so I would not set this.
