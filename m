@@ -1,36 +1,37 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/stage: assert no by-name overwrites
-Date: Mon, 26 Jan 2026 00:34:43 +0000
-Message-ID: <483820.patch.e07663a62187@nixpkgs.nixlore.dev>
-In-Reply-To: <483820@nixpkgs.nixlore.dev>
-References: <483820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airshipper: fix patches
+Date: Mon, 26 Jan 2026 00:35:32 +0000
+Message-ID: <483701.c3797478325@nixpkgs.nixlore.dev>
+In-Reply-To: <483701@nixpkgs.nixlore.dev>
+References: <483701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483820/commits/e07663a621873b45e8421696090059c4ad0e94b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483701#issuecomment-3797478325
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This asserts that no by-name packages are overwritten by definitions in
-all-packages.nix.
----
- pkgs/top-level/stage.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index be333d3bddc1..6c237bc6dd55 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -155,7 +155,11 @@ let
-           overlays
-           ;
-       } res self super;
-+
-+      conflictingAttrs = lib.intersectAttrs res super;
-     in
-+    assert lib.assertMsg (conflictingAttrs == { })
-+      "The following attributes were defined both in `pkgs/top-level/all-packages.nix` and elsewhere, most likely in `pkgs/by-name/`: ${lib.concatStringsSep ", " (lib.attrNames conflictingAttrs)}";
-     res;
- 
-   aliases = self: super: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib self super);
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483701`
+Commit: [`db3cdac7c7bcfb0cd6d8afc199674eef31cc34ed`](https://github.com/NixOS/nixpkgs/commit/db3cdac7c7bcfb0cd6d8afc199674eef31cc34ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db3cdac7c7bcfb0cd6d8afc199674eef31cc34ed..pull/483701/head))
+Merge: [`e5907d1d9bbea1b3b5971a05ac2dec7af0f638c9`](https://github.com/NixOS/nixpkgs/commit/e5907d1d9bbea1b3b5971a05ac2dec7af0f638c9)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21342220826
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airshipper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airshipper
