@@ -1,28 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2026-01-17 -> 0.4.0-unstable-2026-01-22
-Date: Mon, 26 Jan 2026 15:39:36 +0000
-Message-ID: <483901.c3800257410@nixpkgs.nixlore.dev>
-In-Reply-To: <483901@nixpkgs.nixlore.dev>
-References: <483901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rapidocr-onnruntime: disable checks on aarch64-linux
+Date: Mon, 26 Jan 2026 15:39:47 +0000
+Message-ID: <484052.c3800258240@nixpkgs.nixlore.dev>
+In-Reply-To: <484052@nixpkgs.nixlore.dev>
+References: <484052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483901#issuecomment-3800257410
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484052#issuecomment-3800258240
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Emantor wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Emantor is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Emantor is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 484052`
+Commit: `aecf396c4c1f574c8fc4cf2a8548d2d01efc9194`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- open-webui
+- open-webui.dist
+- python313Packages.rapidocr-onnxruntime
+- python313Packages.rapidocr-onnxruntime.dist
+- python314Packages.rapidocr-onnxruntime
+- python314Packages.rapidocr-onnxruntime.dist
