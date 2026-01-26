@@ -1,27 +1,27 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
-Date: Mon, 26 Jan 2026 17:45:27 +0000
-Message-ID: <479132.rc2728616434@nixpkgs.nixlore.dev>
-In-Reply-To: <479132.rc2727924944@nixpkgs.nixlore.dev>
-References: <479132@nixpkgs.nixlore.dev> <479132.rc2727924944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] minimal-bootstrap: Hook up with stdenv
+Date: Mon, 26 Jan 2026 19:46:27 +0000
+Message-ID: <479322.rc2728998314@nixpkgs.nixlore.dev>
+In-Reply-To: <479322.rc2704095198@nixpkgs.nixlore.dev>
+References: <479322@nixpkgs.nixlore.dev> <479322.rc2704095198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2728616434
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#discussion_r2728998314
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
+> @@ -0,0 +1,93 @@
 > [...]
-> +  gtk3,
-> +  libsoup_3,
-> +  librsvg,
-> +  libappindicator-gtk3,
-> +  glib-networking,
-> +  openssl,
-> +  webkitgtk_4_1,
-> +  gst_all_1,
+> +      --enable-wrapper
+> +
+> +    # Build
+> +    make -j $NIX_BUILD_CORES
+> +
+> +    # Install
+> +    make -j $NIX_BUILD_CORES install
+> +    sed -i 's|/bin/sh|${bash}/bin/bash|' $out/bin/*
 
-I will test the PR with nixpkgs-review later when I have some time
+Thanks, done!
