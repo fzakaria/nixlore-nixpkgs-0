@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.116 -> 0.9.124
-Date: Mon, 26 Jan 2026 15:44:31 +0000
-Message-ID: <477626.merged.1769442271@nixpkgs.nixlore.dev>
-In-Reply-To: <477626@nixpkgs.nixlore.dev>
-References: <477626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.solarlog-cli: 0.6.1 -> 0.7.0
+Date: Mon, 26 Jan 2026 17:15:14 +0000
+Message-ID: <477709.c3800722785@nixpkgs.nixlore.dev>
+In-Reply-To: <477709@nixpkgs.nixlore.dev>
+References: <477709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477709#issuecomment-3800722785
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 674ffd9136eafefc124468ad19b65fe2fa4d7958.
+CC: #475732 for trio-asyncio
