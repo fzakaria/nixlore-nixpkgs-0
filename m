@@ -1,24 +1,48 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.dataframe: pin to 0.3.3.6
-Date: Mon, 26 Jan 2026 14:19:29 +0000
-Message-ID: <479504.rc2727793478@nixpkgs.nixlore.dev>
-In-Reply-To: <479504.rc2725502873@nixpkgs.nixlore.dev>
-References: <479504@nixpkgs.nixlore.dev> <479504.rc2725502873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Mon, 26 Jan 2026 14:46:41 +0000
+Message-ID: <479132.c3799971343@nixpkgs.nixlore.dev>
+In-Reply-To: <479132@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479504#discussion_r2727793478
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#issuecomment-3799971343
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -788,6 +777,9 @@ with haskellLib;
->    hoodle-core = dontHaddock super.hoodle-core;
->    hsc3-db = dontHaddock super.hsc3-db;
->  
-> +  # 2026-01-23: uses a version of base belonging to GHC 7
-> +  linux-ptrace = markBroken super.linux-ptrace;
-> +
+## `nixpkgs-review` result
 
-How? In CI, or do I need to send separate PR?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 479132`
+Commit: [`1ece3dc66e7a8c25f35686e9568b738979e07be8`](https://github.com/NixOS/nixpkgs/commit/1ece3dc66e7a8c25f35686e9568b738979e07be8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ece3dc66e7a8c25f35686e9568b738979e07be8..pull/479132/head))
+Merge: [`c53c6684daec284d5169233e98eae0832ba95873`](https://github.com/NixOS/nixpkgs/commit/c53c6684daec284d5169233e98eae0832ba95873)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21361327030
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode-desktop
