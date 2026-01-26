@@ -1,16 +1,28 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] winetricks: 20250102 -> 20260125
-Date: Mon, 26 Jan 2026 23:11:16 +0000
-Message-ID: <484159.c3802196744@nixpkgs.nixlore.dev>
-In-Reply-To: <484159@nixpkgs.nixlore.dev>
-References: <484159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] influxdb: 1.12.0 -> 1.12.2
+Date: Mon, 26 Jan 2026 23:11:27 +0000
+Message-ID: <484126.c3802197274@nixpkgs.nixlore.dev>
+In-Reply-To: <484126@nixpkgs.nixlore.dev>
+References: <484126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484159#issuecomment-3802196744
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484126#issuecomment-3802197274
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternatively can't we use unrar-free? winetricks itself recommends it:
-`sudo apt install 7zip aria2 binutils cabextract pkexec tor unrar-free unzip wine xdg-utils xz-utils zenity`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484126 --additional-package influxdb.passthru.tests`
+Commit: `99719beffa46bcb0693d39978ac2333cc0814cba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- influxdb
+- influxdb.passthru.tests.influxdb
