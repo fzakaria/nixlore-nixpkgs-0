@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/32] winbox3: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:12 +0000
-Message-ID: <483842.patch.05fdd11b7da9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/32] unetbootin: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:13 +0000
+Message-ID: <483842.patch.27b5db0b8290@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/05fdd11b7da91faa9c85beab1bfd9bc9d3368aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/27b5db0b82904009e76f709f6cea3510720ae973
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,214 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/wi/winbox3/package.nix | 78 +++++++++++++++++++++++++++++
- pkgs/tools/admin/winbox/default.nix | 77 ----------------------------
- pkgs/top-level/all-packages.nix     |  3 --
- 3 files changed, 78 insertions(+), 80 deletions(-)
- create mode 100644 pkgs/by-name/wi/winbox3/package.nix
- delete mode 100644 pkgs/tools/admin/winbox/default.nix
+ pkgs/by-name/un/unetbootin/package.nix   | 88 +++++++++++++++++++++++
+ pkgs/tools/cd-dvd/unetbootin/default.nix | 91 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 88 insertions(+), 93 deletions(-)
+ create mode 100644 pkgs/by-name/un/unetbootin/package.nix
+ delete mode 100644 pkgs/tools/cd-dvd/unetbootin/default.nix
 
-diff --git a/pkgs/by-name/wi/winbox3/package.nix b/pkgs/by-name/wi/winbox3/package.nix
+diff --git a/pkgs/by-name/un/unetbootin/package.nix b/pkgs/by-name/un/unetbootin/package.nix
 new file mode 100644
-index 000000000000..f9687ca6785c
+index 000000000000..f0179e7ec99c
 --- /dev/null
-+++ b/pkgs/by-name/wi/winbox3/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/un/unetbootin/package.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  makeBinaryWrapper,
-+  wineWowPackages,
++  stdenv,
++  coreutils,
++  fetchFromGitHub,
++  mtools,
++  p7zip,
++  qt5,
++  syslinux,
++  util-linux,
++  which,
 +}:
 +
-+let
-+  wine = wineWowPackages.stable;
-+  # The icon is also from the winbox AUR package (see above).
-+  icon = fetchurl {
-+    name = "winbox.png";
-+    url = "https://aur.archlinux.org/cgit/aur.git/plain/winbox.png?h=winbox";
-+    hash = "sha256-YD6u2N+1thRnEsXO6AHm138fRda9XEtUX5+EGTg004A=";
++stdenv.mkDerivation rec {
++  pname = "unetbootin";
++  version = "702";
++
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-psX15XicPXAsd36BhuvK0G3GQS8hV/hazzO0HByCqV4=";
 +  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "winbox";
-+  version = "3.43";
 +
-+  src = fetchurl (
-+    if (wine.meta.mainProgram == "wine64") then
-+      {
-+        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox64.exe";
-+        hash = "sha256-W0HPUf2B6NCCaH9rUiFZz0q6IubfjtxIZyHU4JUHtuk=";
-+      }
-+    else
-+      {
-+        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox.exe";
-+        hash = "sha256-pAOOTgmjQoXI2o2MKTDuOOpb7q0rb/zWATDNyAMOLms=";
-+      }
-+  );
++  setSourceRoot = ''
++    sourceRoot=$(echo */src/unetbootin)
++  '';
 +
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    copyDesktopItems
++  buildInputs = [
++    qt5.qtbase
++    qt5.qttools
++    qt5.qmake
 +  ];
++
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++
++  # Lots of nice hard-coded paths...
++  postPatch = ''
++    substituteInPlace unetbootin.cpp \
++      --replace /bin/df             ${coreutils}/bin/df \
++      --replace /sbin/blkid         ${util-linux}/sbin/blkid \
++      --replace /sbin/fdisk         ${util-linux}/sbin/fdisk \
++      --replace /sbin/sfdisk        ${util-linux}/sbin/sfdisk \
++      --replace /usr/bin/syslinux   ${syslinux}/bin/syslinux \
++      --replace /usr/bin/extlinux   ${syslinux}/sbin/extlinux \
++      --replace /usr/share/syslinux ${syslinux}/share/syslinux
++
++    substituteInPlace main.cpp \
++      --replace /usr/share/unetbootin $out/share/unetbootin
++
++    substituteInPlace unetbootin.desktop \
++      --replace /usr/bin $out/bin
++  '';
++
++  preConfigure = ''
++    lupdate unetbootin.pro
++    lrelease unetbootin.pro
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/{bin,libexec,share/pixmaps}
-+
-+    ln -s "${icon}" "$out/share/pixmaps/winbox.png"
-+
-+    makeWrapper ${lib.getExe wine} $out/bin/winbox \
-+      --add-flags $src
++    install -Dm755 -t $out/bin                unetbootin
++    install -Dm644 -t $out/share/unetbootin   unetbootin_*.qm
++    install -Dm644 -t $out/share/applications unetbootin.desktop
 +
 +    runHook postInstall
 +  '';
 +
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "winbox";
-+      desktopName = "Winbox";
-+      comment = "GUI administration for Mikrotik RouterOS";
-+      exec = "winbox";
-+      icon = "winbox";
-+      categories = [ "Utility" ];
-+    })
++  qtWrapperArgs = [
++    "--prefix PATH : ${
++      lib.makeBinPath [
++        mtools
++        p7zip
++        which
++      ]
++    }"
++    "--set QT_X11_NO_MITSHM 1"
 +  ];
 +
 +  meta = {
-+    description = "Graphical configuration utility for RouterOS-based devices";
-+    homepage = "https://mikrotik.com";
-+    downloadPage = "https://mikrotik.com/download";
-+    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    mainProgram = "winbox";
-+    maintainers = with lib.maintainers; [ yrd ];
++    description = "Tool to create bootable live USB drives from ISO images";
++    homepage = "https://unetbootin.github.io/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "unetbootin";
 +  };
-+})
-diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
++}
+diff --git a/pkgs/tools/cd-dvd/unetbootin/default.nix b/pkgs/tools/cd-dvd/unetbootin/default.nix
 deleted file mode 100644
-index 752522c436c8..000000000000
---- a/pkgs/tools/admin/winbox/default.nix
+index c51e3b8a9df0..000000000000
+--- a/pkgs/tools/cd-dvd/unetbootin/default.nix
 +++ /dev/null
-@@ -1,77 +0,0 @@
+@@ -1,91 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
--  fetchurl,
--  copyDesktopItems,
--  makeDesktopItem,
--  makeBinaryWrapper,
--  wine,
+-  stdenv,
+-  coreutils,
+-  fetchFromGitHub,
+-  mtools,
+-  p7zip,
+-  wrapQtAppsHook,
+-  qtbase,
+-  qttools,
+-  qmake,
+-  syslinux,
+-  util-linux,
+-  which,
 -}:
 -
--let
--  # The icon is also from the winbox AUR package (see above).
--  icon = fetchurl {
--    name = "winbox.png";
--    url = "https://aur.archlinux.org/cgit/aur.git/plain/winbox.png?h=winbox";
--    hash = "sha256-YD6u2N+1thRnEsXO6AHm138fRda9XEtUX5+EGTg004A=";
+-stdenv.mkDerivation rec {
+-  pname = "unetbootin";
+-  version = "702";
+-
+-  src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-psX15XicPXAsd36BhuvK0G3GQS8hV/hazzO0HByCqV4=";
 -  };
--in
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "winbox";
--  version = "3.43";
 -
--  src = fetchurl (
--    if (wine.meta.mainProgram == "wine64") then
--      {
--        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox64.exe";
--        hash = "sha256-W0HPUf2B6NCCaH9rUiFZz0q6IubfjtxIZyHU4JUHtuk=";
--      }
--    else
--      {
--        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox.exe";
--        hash = "sha256-pAOOTgmjQoXI2o2MKTDuOOpb7q0rb/zWATDNyAMOLms=";
--      }
--  );
+-  setSourceRoot = ''
+-    sourceRoot=$(echo */src/unetbootin)
+-  '';
 -
--  dontUnpack = true;
--
--  nativeBuildInputs = [
--    makeBinaryWrapper
--    copyDesktopItems
+-  buildInputs = [
+-    qtbase
+-    qttools
+-    qmake
 -  ];
+-
+-  nativeBuildInputs = [ wrapQtAppsHook ];
+-
+-  # Lots of nice hard-coded paths...
+-  postPatch = ''
+-    substituteInPlace unetbootin.cpp \
+-      --replace /bin/df             ${coreutils}/bin/df \
+-      --replace /sbin/blkid         ${util-linux}/sbin/blkid \
+-      --replace /sbin/fdisk         ${util-linux}/sbin/fdisk \
+-      --replace /sbin/sfdisk        ${util-linux}/sbin/sfdisk \
+-      --replace /usr/bin/syslinux   ${syslinux}/bin/syslinux \
+-      --replace /usr/bin/extlinux   ${syslinux}/sbin/extlinux \
+-      --replace /usr/share/syslinux ${syslinux}/share/syslinux
+-
+-    substituteInPlace main.cpp \
+-      --replace /usr/share/unetbootin $out/share/unetbootin
+-
+-    substituteInPlace unetbootin.desktop \
+-      --replace /usr/bin $out/bin
+-  '';
+-
+-  preConfigure = ''
+-    lupdate unetbootin.pro
+-    lrelease unetbootin.pro
+-  '';
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/{bin,libexec,share/pixmaps}
--
--    ln -s "${icon}" "$out/share/pixmaps/winbox.png"
--
--    makeWrapper ${lib.getExe wine} $out/bin/winbox \
--      --add-flags $src
+-    install -Dm755 -t $out/bin                unetbootin
+-    install -Dm644 -t $out/share/unetbootin   unetbootin_*.qm
+-    install -Dm644 -t $out/share/applications unetbootin.desktop
 -
 -    runHook postInstall
 -  '';
 -
--  desktopItems = [
--    (makeDesktopItem {
--      name = "winbox";
--      desktopName = "Winbox";
--      comment = "GUI administration for Mikrotik RouterOS";
--      exec = "winbox";
--      icon = "winbox";
--      categories = [ "Utility" ];
--    })
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${
+-      lib.makeBinPath [
+-        mtools
+-        p7zip
+-        which
+-      ]
+-    }"
+-    "--set QT_X11_NO_MITSHM 1"
 -  ];
 -
 -  meta = {
--    description = "Graphical configuration utility for RouterOS-based devices";
--    homepage = "https://mikrotik.com";
--    downloadPage = "https://mikrotik.com/download";
--    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.unfree;
--    mainProgram = "winbox";
--    maintainers = with lib.maintainers; [ yrd ];
+-    description = "Tool to create bootable live USB drives from ISO images";
+-    homepage = "https://unetbootin.github.io/";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    mainProgram = "unetbootin";
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c1865e2018e..954a9fa90031 100644
+index 954a9fa90031..3a5ab01cdb65 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1066,9 +1066,6 @@ with pkgs;
-   waydroid-nftables = waydroid.override { withNftables = true; };
+@@ -3675,8 +3675,6 @@ with pkgs;
+     withPython = true;
+   };
  
-   winbox = winbox3;
--  winbox3 = callPackage ../tools/admin/winbox {
--    wine = wineWowPackages.stable;
--  };
+-  unetbootin = libsForQt5.callPackage ../tools/cd-dvd/unetbootin { };
+-
+   unrpa = with python3Packages; toPythonApplication unrpa;
  
-   yabridge = callPackage ../tools/audio/yabridge {
-     wine = wineWowPackages.yabridge;
+   usort = with python3Packages; toPythonApplication usort;
