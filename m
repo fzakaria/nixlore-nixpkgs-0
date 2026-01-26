@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-bin-utils: enable strictDeps
-Date: Mon, 26 Jan 2026 21:02:31 +0000
-Message-ID: <480975.merged.1769461351@nixpkgs.nixlore.dev>
-In-Reply-To: <480975@nixpkgs.nixlore.dev>
-References: <480975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: init at 0.1.32
+Date: Mon, 26 Jan 2026 21:24:27 +0000
+Message-ID: <481033.c3801828325@nixpkgs.nixlore.dev>
+In-Reply-To: <481033@nixpkgs.nixlore.dev>
+References: <481033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480975
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481033#issuecomment-3801828325
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ecaaf728f47add9e48b65f44d5052b340d046bf.
+Updated to 0.1.15 and added shell completions from maintainer feedback at Use-Tusk/fence#21
