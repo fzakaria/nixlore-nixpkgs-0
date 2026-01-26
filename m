@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] servo: 0.0.3 -> 0.0.4
-Date: Mon, 26 Jan 2026 16:19:10 +0000
-Message-ID: <484064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] servo: 0.0.3 -> 0.0.4
+Date: Mon, 26 Jan 2026 16:19:11 +0000
+Message-ID: <484064.patch.cccc50d57cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <484064@nixpkgs.nixlore.dev>
+References: <484064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484064/commits/cccc50d57cb415a0c0d9398486de1e77decb9961
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483422.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c8c6402c90e97af1e87a43e3efac924a336b88df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484064
-base-commit: a335440badb4d557f6f922e1843f00229d0e8068
+ pkgs/by-name/se/servo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
+index fd6b64e8ea70..1e0824be777d 100644
+--- a/pkgs/by-name/se/servo/package.nix
++++ b/pkgs/by-name/se/servo/package.nix
+@@ -65,13 +65,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "servo";
+-  version = "0.0.3";
++  version = "0.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "servo";
+     repo = "servo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XMDt3q3LgKtGCgwuf/+0ZF2EfkUENM+mp4icZAyqGiw=";
++    hash = "sha256-KKZDz0NTIEx1NpTjDtrZdZD2RLxtZYarwn54RbPPeCA=";
+     # Breaks reproducibility depending on whether the picked commit
+     # has other ref-names or not, which may change over time, i.e. with
+     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
+@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-FR9/5aZ7e2ekYYCFQMr55JXuJScqjDKb4o+w6nNr4yo=";
++  cargoHash = "sha256-huQ3dq5tTLN53fOhj458aH00jFnt6CWZQhJ9MogktJM=";
+ 
+   # set `HOME` to a temp dir for write access
+   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
