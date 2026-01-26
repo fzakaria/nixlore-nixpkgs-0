@@ -1,28 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neowall: 0.4.5 -> 0.4.6
-Date: Mon, 26 Jan 2026 05:04:54 +0000
-Message-ID: <483737.c3797913244@nixpkgs.nixlore.dev>
-In-Reply-To: <483737@nixpkgs.nixlore.dev>
-References: <483737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: use stdenv.mkDerivation instead of qt5.mkDerivation
+Date: Mon, 26 Jan 2026 05:09:35 +0000
+Message-ID: <483875.c3797919994@nixpkgs.nixlore.dev>
+In-Reply-To: <483875@nixpkgs.nixlore.dev>
+References: <483875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483737#issuecomment-3797913244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483875#issuecomment-3797919994
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lonerOrz wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lonerOrz is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+note to reviewers:
+There are duplicate `wrapQtAppsHook` in some packages `nativeBuildInputs`. Deduping them would have caused rebuilds.
