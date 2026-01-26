@@ -1,85 +1,53 @@
-From: "rachitvrma" <rachitvrma@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyprtoolkit: hyprtoolkit binary is missing
-Date: Mon, 26 Jan 2026 18:29:20 +0000
-Message-ID: <483620.c3801080148@nixpkgs.nixlore.dev>
-In-Reply-To: <483620@nixpkgs.nixlore.dev>
-References: <483620@nixpkgs.nixlore.dev>
+Subject: Re: silverbullet: plugs not packaged with the server
+Date: Mon, 26 Jan 2026 18:30:01 +0000
+Message-ID: <483982.c3801082967@nixpkgs.nixlore.dev>
+In-Reply-To: <483982@nixpkgs.nixlore.dev>
+References: <483982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483620#issuecomment-3801080148
-X-GitHub-Login: rachitvrma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483982#issuecomment-3801082967
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a module for it, to configure `~/.config/hypr/hyprtoolkit.conf` using your hyprland module:
+Hi!
+
+Could you please provide the steps to reproduce it on a clean instance?
+
+For example I just installed it on a clean x86 linux system with:
+
+```nix
+services.silverbullet.enable = true;
 ```
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  cfg = config.wayland.windowManager.hyprland.hyprtoolkit;
-in
-{
-  options.wayland.windowManager.hyprland.hyprtoolkit = {
-    package = lib.mkPackageOption pkgs "hyprtoolkit" {
-      nullable = true;
-      extraDescription = "Hyprland packages it by default, it can be left null";
-    };
 
-    settings = lib.mkOption {
-      type =
-        with lib.types;
-        let
-          valueType =
-            nullOr (oneOf [
-              bool
-              int
-              float
-              str
-              path
-              (attrsOf valueType)
-              (listOf valueType)
-            ])
-            // {
-              description = "Hyprtoolkit configuration value";
-            };
-        in
+Without further configuration, the data directory for silverbullet lives on `/var/lib/silverbullet` and the owner is `silverbullet`:
 
-        valueType;
-      default = { };
-      example = lib.literalExpression ''
-        background = "0xFF181818";
-        base = "0xFF202020";
-        text = "0xFF00FFCC";
-        font_family = "Sans Serif";
-      '';
-      description = ''
-        Hyprtoolkit configuration written in Nix.Entries with the same key should
-        be written as lists. Variables' and colors' names should be quoted. See
-        <https://wiki.hypr.land/Hypr-Ecosystem/hyprlock/> for more examples.
-      '';
-    };
-  };
-
-  config = lib.mkIf config.wayland.windowManager.hyprland.enable {
-    home.packages = lib.mkIf (cfg.package != null) [ cfg.package ];
-
-    xdg.configFile."hypr/hyprtoolkit.conf" =
-      let
-        shouldGenerate = cfg.settings != { };
-      in
-      lib.mkIf shouldGenerate {
-        text = lib.optionalString (cfg.settings != { }) (
-          lib.hm.generators.toHyprconf {
-            attrs = cfg.settings;
-          }
-        );
-      };
-  };
-}
+```sh
+$ sudo ls -l /var/lib/silverbullet/
+total 12
+-rw-r--r-- 1 silverbullet silverbullet  284 ene  9 21:03  CONFIG.md
+-rw-r--r-- 1 silverbullet silverbullet 2986 ene  9 21:03  index.md
 ```
-It's not really complete, but maybe a stylix integration can be accomplished.
+
+After that I went to `Library Manager` and installed two "std" plugins:
+
+- Tree View
+- Silversearch
+
+When the download & install was done I was able to search using silversearch or open the tree view.
+
+On disk the following files/dirs where created:
+
+```
+$ sudo ls -l /var/lib/silverbullet/Library/mrmugame/
+total 112
+-rw-r--r-- 1 silverbullet silverbullet   7285 ene 26 19:22 Silversearch.md
+-rw-r--r-- 1 silverbullet silverbullet 104145 ene 26 19:22 silversearch.plug.js
+
+$ sudo ls -l /var/lib/silverbullet/Library/joekrill/
+total 104
+-rw-r--r-- 1 silverbullet silverbullet  3072 ene 26 19:22 silverbullet-treeview.md
+-rw-r--r-- 1 silverbullet silverbullet 98388 ene 26 19:22 treeview.plug.js
+```
