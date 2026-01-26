@@ -1,38 +1,50 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "jrrom" <jrrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift on darwin
-Date: Mon, 26 Jan 2026 15:33:35 +0000
-Message-ID: <483584.c3800223870@nixpkgs.nixlore.dev>
-In-Reply-To: <483584@nixpkgs.nixlore.dev>
-References: <483584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add jrrom
+Date: Mon, 26 Jan 2026 15:33:53 +0000
+Message-ID: <484053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3800223870
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484053
+X-GitHub-Login: jrrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanth glad to be of help! This is slightly off-topic and is a self-plug so feel free to ignore, but in the future you may find [`npc`](https://github.com/samestep/npc) useful in situations like this. For instance, if you also have [nom](https://github.com/maralorn/nix-output-monitor) installed, you could use `npc` to find the last working commit that also passed all the usual checks from `nixpkgs-unstable` (rather than just some random commit from `master`):
+This PR adds jrrom as a new maintainer to the maintainer list. I also added myself as a new maintainer to a package that is about to lose its only maintainer (see https://github.com/NixOS/nixpkgs/pull/482468). I hope that it is not an issue.
 
-```
-git clone https://github.com/xanth/nix-config.git
-cd nix-config
-git checkout 89fbde66b3c0ed14a9df611a281ace74d6e3bf2d
-git apply --reverse flake.patch
-nix flake lock
-npc bisect start
-npc checkout e8d16d2186d6ed9f047eb30948e97e7e01886d10
-nom build --no-link .#darwinConfigurations.rhys-lap-osx.system
-npc bisect good
-npc checkout 48698d12cc10555a4f3e3222d9c669b884a49dfe
-npc bisect bad
-nom build --no-link .#darwinConfigurations.rhys-lap-osx.system
-```
+Thank you
 
-Then you just keep alternating between those `npc bisect` and `nom build` commands (using `^C` on the `nom build` if it looks like it's trying to build `swift` from source) until eventually you see that the last `nixpkgs-unstable` commit with a working `swift` was b579d443b37c9c5373044201ea77604e37e748c8, with a1bab9e494f5f4939442a57a58d0449a109593fe being the first broken `nixpkgs-unstable` commit:
+## Things done
 
-```
-done bisecting nixpkgs-unstable for flake input nixpkgs
-a1bab9e494f5f4939442a57a58d0449a109593fe is the first bad commit
-b579d443b37c9c5373044201ea77604e37e748c8 is the last good commit
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484053
+base-commit: d4497552a403ad456439fe2383311b5d05ed8c86
