@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.env-canada: 0.12.2 -> 0.12.4
-Date: Mon, 26 Jan 2026 13:45:21 +0000
-Message-ID: <483938.merged.1769435121@nixpkgs.nixlore.dev>
-In-Reply-To: <483938@nixpkgs.nixlore.dev>
-References: <483938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: use stdenv.mkDerivation instead of qt5.mkDerivation
+Date: Mon, 26 Jan 2026 13:45:30 +0000
+Message-ID: <483875.rc2727671372@nixpkgs.nixlore.dev>
+In-Reply-To: <483875.patch.6f158658d28b@nixpkgs.nixlore.dev>
+References: <483875@nixpkgs.nixlore.dev> <483875.patch.6f158658d28b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483938
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483875#discussion_r2727671372
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e14eba0b026968368e60406d557d226865c580ef.
+> diff --git a/pkgs/by-name/po/pokerth/package.nix b/pkgs/by-name/po/pokerth/package.nix
+> @@ -62,6 +63,7 @@ qt5.mkDerivation rec {
+>    nativeBuildInputs = [
+>      qt5.qmake
+>      qt5.wrapQtAppsHook
+> +    qt5.wrapQtAppsHook
+
+```suggestion
+```
