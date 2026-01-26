@@ -1,19 +1,17 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.6.20 -> 0.8.1
-Date: Mon, 26 Jan 2026 19:09:46 +0000
-Message-ID: <484104.r3707572799@nixpkgs.nixlore.dev>
-In-Reply-To: <484104@nixpkgs.nixlore.dev>
-References: <484104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] age-plugin-tpm: fix version
+Date: Mon, 26 Jan 2026 19:11:46 +0000
+Message-ID: <484081.c3801280511@nixpkgs.nixlore.dev>
+In-Reply-To: <484081@nixpkgs.nixlore.dev>
+References: <484081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484104#pullrequestreview-3707572799
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484081#issuecomment-3801280511
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Merging this so we can move on to #484077
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Feel free to add a separate PR for `finalAttrs`
