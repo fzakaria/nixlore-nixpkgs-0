@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inih: add dev output
-Date: Mon, 26 Jan 2026 13:05:32 +0000
-Message-ID: <482249.merged.1769432732@nixpkgs.nixlore.dev>
-In-Reply-To: <482249@nixpkgs.nixlore.dev>
-References: <482249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-01-21
+Date: Mon, 26 Jan 2026 13:21:11 +0000
+Message-ID: <482364.c3799579427@nixpkgs.nixlore.dev>
+In-Reply-To: <482364@nixpkgs.nixlore.dev>
+References: <482364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482249
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364#issuecomment-3799579427
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94ad77ea76e023e00139342b9a9bf8ff6d7b5302.
+https://shells.darmstadt.ccc.de/~hexa/943.html
