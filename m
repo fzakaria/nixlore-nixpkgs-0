@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchgha: 2.6.0 -> 2.7.0
-Date: Mon, 26 Jan 2026 17:53:06 +0000
-Message-ID: <483526.merged.1769449986@nixpkgs.nixlore.dev>
-In-Reply-To: <483526@nixpkgs.nixlore.dev>
-References: <483526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hayase: init at 6.4.50
+Date: Mon, 26 Jan 2026 17:55:40 +0000
+Message-ID: <483405.c3800895063@nixpkgs.nixlore.dev>
+In-Reply-To: <483405@nixpkgs.nixlore.dev>
+References: <483405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483526
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483405#issuecomment-3800895063
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed4ecd3a0874a3fecddf9580748037756f15888e.
+Several contributors to nixpkgs have previously expressed concerns about the security of the software.
