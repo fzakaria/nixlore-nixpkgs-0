@@ -1,32 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: disable hanging tests on Darwin
-Date: Mon, 26 Jan 2026 19:34:14 +0000
-Message-ID: <484125.c3801367189@nixpkgs.nixlore.dev>
-In-Reply-To: <484125@nixpkgs.nixlore.dev>
-References: <484125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] influxdb: 1.12.0 -> 1.12.2
+Date: Mon, 26 Jan 2026 19:34:33 +0000
+Message-ID: <484126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484125#issuecomment-3801367189
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #481267.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 484125`
-Commit: `c0b5242bddefd3f37e275083d6b4cd63cd696e5f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- snakemake (python313Packages.snakemake)
-- python313Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-s3.dist
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python313Packages.snakemake.dist)
+GitHub: https://github.com/NixOS/nixpkgs/pull/484126
+base-commit: 3bd3dd5d12d5920d7e1ddb5c242a4ed69186081a
