@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozc: make ibus dependency optional (opt-in)
-Date: Mon, 26 Jan 2026 14:21:55 +0000
-Message-ID: <483843.c3799857144@nixpkgs.nixlore.dev>
-In-Reply-To: <483843@nixpkgs.nixlore.dev>
-References: <483843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pihole-ftl: 6.2.3 -> 6.4.1
+Date: Mon, 26 Jan 2026 14:22:11 +0000
+Message-ID: <483836.r3706266060@nixpkgs.nixlore.dev>
+In-Reply-To: <483836@nixpkgs.nixlore.dev>
+References: <483836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483843#issuecomment-3799857144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483836#pullrequestreview-3706266060
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Users configuring their system using `(pkgs.)mozc` would obtain a non-ibus version, possibly breaking configurations. As the [NixOS Packages Search](https://search.nixos.org/packages) turns up `ibus-engines.mozc` alone, I expect this scenario to be uncommon.
+Approved.
 
-The search also doesn't return python3, so I would be careful with that assumption.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
