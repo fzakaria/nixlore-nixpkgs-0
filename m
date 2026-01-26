@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: remove postPatch phase
-Date: Mon, 26 Jan 2026 21:27:10 +0000
-Message-ID: <483290.r3708089852@nixpkgs.nixlore.dev>
-In-Reply-To: <483290@nixpkgs.nixlore.dev>
-References: <483290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mousam: 1.4.0 -> 1.4.2
+Date: Mon, 26 Jan 2026 21:27:39 +0000
+Message-ID: <483345.merged.1769462859@nixpkgs.nixlore.dev>
+In-Reply-To: <483345@nixpkgs.nixlore.dev>
+References: <483345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483290#pullrequestreview-3708089852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483345
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6f09df4a52f959ad86c27930f035f366cf7ebdcc.
