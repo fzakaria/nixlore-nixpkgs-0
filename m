@@ -1,48 +1,61 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "Marin" <git@mar.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] age-plugin-tpm: use finalAttrs
-Date: Mon, 26 Jan 2026 19:57:22 +0000
-Message-ID: <484132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] age-plugin-tpm: use finalAttrs
+Date: Mon, 26 Jan 2026 19:57:23 +0000
+Message-ID: <484132.patch.3de2bf58379a@nixpkgs.nixlore.dev>
+In-Reply-To: <484132@nixpkgs.nixlore.dev>
+References: <484132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484132/commits/3de2bf58379a6fd07b984c597a5c3f6d22663c20
 X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to #484081
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484132
-base-commit: 88ab93e4532cd58e8602ba5894065f8a66504476
+ pkgs/by-name/ag/age-plugin-tpm/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+index 38af494ca43e..5798f66db3c0 100644
+--- a/pkgs/by-name/ag/age-plugin-tpm/package.nix
++++ b/pkgs/by-name/ag/age-plugin-tpm/package.nix
+@@ -10,14 +10,14 @@
+   versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "age-plugin-tpm";
+   version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Foxboron";
+     repo = "age-plugin-tpm";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-1BHVQY8ZexwdjchQiG8aQMEPukq/3ez+QYY1X67DgPc=";
+   };
+ 
+@@ -38,7 +38,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version}"
++    "-X main.version=${finalAttrs.version}"
+   ];
+ 
+   passthru.tests = {
+@@ -50,10 +50,11 @@ buildGoModule rec {
+     description = "TPM 2.0 plugin for age (This software is experimental, use it at your own risk)";
+     mainProgram = "age-plugin-tpm";
+     homepage = "https://github.com/Foxboron/age-plugin-tpm";
++    changelog = "https://github.com/Foxboron/age-plugin-tpm/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+       sgo
+     ];
+   };
+-}
++})
