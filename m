@@ -1,29 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.6.1 -> 12.6.2
-Date: Mon, 26 Jan 2026 14:21:44 +0000
-Message-ID: <483878.c3799856291@nixpkgs.nixlore.dev>
-In-Reply-To: <483878@nixpkgs.nixlore.dev>
-References: <483878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozc: make ibus dependency optional (opt-in)
+Date: Mon, 26 Jan 2026 14:21:55 +0000
+Message-ID: <483843.c3799857144@nixpkgs.nixlore.dev>
+In-Reply-To: <483843@nixpkgs.nixlore.dev>
+References: <483843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483878#issuecomment-3799856291
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483843#issuecomment-3799857144
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> * Users configuring their system using `(pkgs.)mozc` would obtain a non-ibus version, possibly breaking configurations. As the [NixOS Packages Search](https://search.nixos.org/packages) turns up `ibus-engines.mozc` alone, I expect this scenario to be uncommon.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483878 --additional-package forgejo-runner.tests`
-Commit: `ec7cb80dee95a8a652b10c85fe6432ef137b245a`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- forgejo-runner
-- forgejo-runner.tests.latest
-- forgejo-runner.tests.lts
+The search also doesn't return python3, so I would be careful with that assumption.
