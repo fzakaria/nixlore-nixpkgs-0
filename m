@@ -1,23 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroic{,-unwrapped}: adopt, bump to electron_39
-Date: Mon, 26 Jan 2026 16:37:56 +0000
-Message-ID: <484034.r3706917963@nixpkgs.nixlore.dev>
-In-Reply-To: <484034@nixpkgs.nixlore.dev>
-References: <484034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32Packages.apps.memories: 7.7.0 -> 7.8.1
+Date: Mon, 26 Jan 2026 16:41:05 +0000
+Message-ID: <483908.r3706931841@nixpkgs.nixlore.dev>
+In-Reply-To: <483908@nixpkgs.nixlore.dev>
+References: <483908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484034#pullrequestreview-3706917963
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483908#pullrequestreview-3706931841
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> Thanks for the ping.
-
-Thanks for being receptive to random pings! Appreciate it.
-
-I could go either way on getting this merged or waiting for the version bump.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
