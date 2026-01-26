@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "VanDoge" <VanDoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ly: cleanup
-Date: Mon, 26 Jan 2026 14:22:37 +0000
-Message-ID: <483770.merged.1769437357@nixpkgs.nixlore.dev>
-In-Reply-To: <483770@nixpkgs.nixlore.dev>
-References: <483770@nixpkgs.nixlore.dev>
+Subject: Re: systemd / run0: run0 faild to start
+Date: Mon, 26 Jan 2026 14:23:14 +0000
+Message-ID: <483872.c3799864232@nixpkgs.nixlore.dev>
+In-Reply-To: <483872@nixpkgs.nixlore.dev>
+References: <483872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483872#issuecomment-3799864232
+X-GitHub-Login: VanDoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7eb1c60ad4361f21c3d71d7fd070003098c2810.
+fixed with a update today not sure what caused it
