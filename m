@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scarlett2: 0-unstable-2024-04-06 -> 1.0-unstable-2026-06-15
-Date: Mon, 26 Jan 2026 18:22:39 +0000
-Message-ID: <484103.patch.d60b95eeab33@nixpkgs.nixlore.dev>
-In-Reply-To: <484103@nixpkgs.nixlore.dev>
-References: <484103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-llvm-cov: 0.6.20 -> 0.8.1
+Date: Mon, 26 Jan 2026 18:26:18 +0000
+Message-ID: <484104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484103/commits/d60b95eeab3324fc60ed355fe664f2901070bcb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484104
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scarlett2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sc/scarlett2/package.nix b/pkgs/by-name/sc/scarlett2/package.nix
-index 30eb6364b48c..3b7cacbe0763 100644
---- a/pkgs/by-name/sc/scarlett2/package.nix
-+++ b/pkgs/by-name/sc/scarlett2/package.nix
-@@ -22,13 +22,13 @@ stdenv.mkDerivation {
- 
-   pname = "scarlett2";
- 
--  version = "0-unstable-2024-04-06";
-+  version = "1.0-unstable-2026-06-15";
- 
-   src = fetchFromGitHub {
-     owner = "geoffreybennett";
-     repo = "scarlett2";
--    rev = "1c262bcac11bceb6da8334b8f5b56d3c9331bfc8";
--    hash = "sha256-yhmXVfys300NwZ8UJ7WvOyNkGP3OkIVoRaToF+SenQA=";
-+    rev = "c8eba1425e7162fb76ce3df42090b6b10482cae1";
-+    hash = "sha256-Un838hdM7t2A/ttmtl4gN6P0S8zLv4fNALTNHMFjzW4=";
-   };
- 
-   buildInputs = [
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484104
+base-commit: 8f871be83e45032cda3e08f7e1b91adec8db6cf7
