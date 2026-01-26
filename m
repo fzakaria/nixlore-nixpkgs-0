@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.indent-tools-nvim: 0.5.1-unstable-2023-10-28 -> 0.5.2-unstable-2026-01-23
-Date: Mon, 26 Jan 2026 15:16:00 +0000
-Message-ID: <484030.merged.1769440560@nixpkgs.nixlore.dev>
-In-Reply-To: <484030@nixpkgs.nixlore.dev>
-References: <484030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: patch math_functions.h signatures
+Date: Mon, 26 Jan 2026 15:17:32 +0000
+Message-ID: <484031.c3800125845@nixpkgs.nixlore.dev>
+In-Reply-To: <484031@nixpkgs.nixlore.dev>
+References: <484031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484031#issuecomment-3800125845
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c13c80d7e5aa5f41fea1f1e19223f786eec4da4.
+This indeed fixes `bitsandbytes`' `configurePhase` with `cudaSupport` enabled.
