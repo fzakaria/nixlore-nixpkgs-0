@@ -1,71 +1,51 @@
-From: "hideyosh1" <penelope.zhong@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] winetricks: add versionCheckHook
-Date: Mon, 26 Jan 2026 21:33:22 +0000
-Message-ID: <484159.patch.cfcd72b91e43@nixpkgs.nixlore.dev>
-In-Reply-To: <484159@nixpkgs.nixlore.dev>
-References: <484159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.finetuning-scheduler: 2.10.0 -> 2.10.0.post0
+Date: Mon, 26 Jan 2026 21:33:45 +0000
+Message-ID: <484160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484159/commits/cfcd72b91e43d6012cafa6d161a8bb3a75030dd7
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484160
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also add postInstall to replace PATH hacks
----
- .../emulators/wine/winetricks.nix             | 24 ++++---------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/wine/winetricks.nix b/pkgs/applications/emulators/wine/winetricks.nix
-index 609aadfb0fc5..76a3eef7a497 100644
---- a/pkgs/applications/emulators/wine/winetricks.nix
-+++ b/pkgs/applications/emulators/wine/winetricks.nix
-@@ -11,13 +11,13 @@
-   gnugrep,
-   gnused,
-   gnutar,
--  unrar-free,
-   gzip,
-   p7zip,
-   perl,
-   unzip,
-   which,
-   zenity,
-+  unrar-free,
-   versionCheckHook,
- }:
- 
-@@ -33,29 +33,13 @@ stdenv.mkDerivation rec {
-     makeWrapper
-   ];
- 
--  # coreutils is for sha1sum
--  pathAdd = lib.makeBinPath [
--    perl
--    which
--    coreutils
--    zenity
--    curl
--    cabextract
--    unzip
--    p7zip
--    gnused
--    gnugrep
--    bash
--    gawk
--    gnutar
--    gzip
--    unrar-free
--  ];
--
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   doCheck = false; # requires "bashate"
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   postPatch = ''
-     patchShebangs src/winetricks
-     substituteInPlace src/winetricks \
+Diff: https://github.com/speediedan/finetuning-scheduler/compare/v2.10.0...v2.10.0.post0
+Changelog: https://github.com/speediedan/finetuning-scheduler/blob/v2.10.0.post0/CHANGELOG.md
+
+(no-op)
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484160
+base-commit: 3c8c47b6a92c2a3a1a9ffb67c3689576a88d7371
