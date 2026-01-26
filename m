@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "neilforrest" <neilforrest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyairobotrest: 0.2.0 -> 0.3.0
-Date: Mon, 26 Jan 2026 09:17:42 +0000
-Message-ID: <483313.merged.1769419062@nixpkgs.nixlore.dev>
-In-Reply-To: <483313@nixpkgs.nixlore.dev>
-References: <483313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: patch to fix nix specific crash on startup
+Date: Mon, 26 Jan 2026 09:24:45 +0000
+Message-ID: <483506.c3798616916@nixpkgs.nixlore.dev>
+In-Reply-To: <483506@nixpkgs.nixlore.dev>
+References: <483506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483313
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483506#issuecomment-3798616916
+X-GitHub-Login: neilforrest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 593dfcdc49564f5c1d2d3f73ca9c4025a6b577cd.
+@rafaelrc7 Thanks for the review and tips - I wasn't sure if the checklist was for the author or the reviewer. I have updated the PR description now.
