@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hns: add maintainer dwt
-Date: Mon, 26 Jan 2026 21:55:44 +0000
-Message-ID: <483631.merged.1769464544@nixpkgs.nixlore.dev>
-In-Reply-To: <483631@nixpkgs.nixlore.dev>
-References: <483631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.0.34 -> 3.0.37
+Date: Mon, 26 Jan 2026 22:00:30 +0000
+Message-ID: <483796.r3708211361@nixpkgs.nixlore.dev>
+In-Reply-To: <483796@nixpkgs.nixlore.dev>
+References: <483796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483631
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483796#pullrequestreview-3708211361
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ef10a667b7281a94b7dc47b71d783a91322823.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
