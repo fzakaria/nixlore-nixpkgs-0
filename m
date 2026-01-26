@@ -1,38 +1,38 @@
-From: "kbwhodat" <byantalok@yahoo.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.14.3 -> 0.15.1
-Date: Mon, 26 Jan 2026 17:01:20 +0000
-Message-ID: <484074.patch.e01add8063f2@nixpkgs.nixlore.dev>
-In-Reply-To: <484074@nixpkgs.nixlore.dev>
-References: <484074@nixpkgs.nixlore.dev>
+Subject: Policy for closing abandoned PRs
+Date: Mon, 26 Jan 2026 17:01:46 +0000
+Message-ID: <484075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484074/commits/e01add8063f24c460e0350a4992452f71270adcb
-X-GitHub-Login: kbwhodat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484075
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Somewhat related: https://github.com/NixOS/nixpkgs/issues/427163
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 945bb3bb32c5..27410ec85644 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -138,13 +138,13 @@ in
- goBuild (finalAttrs: {
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.14.3";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SVzJDuy5qXaqxE4HqiqVhoyGLTOt57370q8r3YV18Og=";
-+    hash = "sha256-uuv0UMw/8eUcDlyglMxqFWbUlS2OzLEMBNhsbFx8qmg=";
-   };
- 
-   vendorHash = "sha256-WdHAjCD20eLj0d9v1K6VYP8vJ+IZ8BEZ3CciYLLMtxc=";
+In my opinion, open pull requests that have unaddressed suggestions and were not updated by the author for a long time should be closed to make the discovery of PRs that are ready to review easier. Any maintainer can already close PRs and this is often exercised in case of duplicates or superseded PRs but closing due to inactivity seems to be rare. To encourage this I would propose adding something along the following criteria in the docs to make the expectations in this regard clear:
+
+> If PR
+> - is not a draft
+> - was marked as stale by the bot
+> - has suggestion for changes that were unaddressed by the author
+> 
+> then it may be closed.
+
+The last point is subjective so I do not propose to add any automation at this point, the addition in docs is so that maintainers can point to some authoritative document when closing such PRs. Since reopening is very easy (just click the button) I would avoid any procedures with prior warnings, just note in a closing message that they are free to reopen.
+
+Examples of PRs that I think should be closed according to the above criteria:
+
+- https://github.com/NixOS/nixpkgs/pull/153356
+- https://github.com/NixOS/nixpkgs/pull/348944
+- https://github.com/NixOS/nixpkgs/pull/412192
+- https://github.com/NixOS/nixpkgs/pull/412487
+- https://github.com/NixOS/nixpkgs/pull/413215
+- https://github.com/NixOS/nixpkgs/pull/420574
+- https://github.com/NixOS/nixpkgs/pull/426678
+- https://github.com/NixOS/nixpkgs/pull/426684
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/484075
