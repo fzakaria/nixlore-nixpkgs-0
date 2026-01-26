@@ -1,17 +1,661 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Mon, 26 Jan 2026 03:55:15 +0000
-Message-ID: <483493.r3704562809@nixpkgs.nixlore.dev>
-In-Reply-To: <483493@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 1.4.0 -> 1.4.1
+Date: Mon, 26 Jan 2026 04:00:39 +0000
+Message-ID: <483473.c3797810289@nixpkgs.nixlore.dev>
+In-Reply-To: <483473@nixpkgs.nixlore.dev>
+References: <483473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#pullrequestreview-3704562809
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483473#issuecomment-3797810289
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Great! I do have a few nits though :)
+1.4.1 seems to be partially broken? When run in an activation script or pre-switch check as part of a deployment on seven machines, it worked correctly on three but failed on the others. Two of the failures showed only an error but the other three also showed that the entire closure was removed.
+```
+<<< /run/current-system
+>>> /nix/store/rn6dwhpqixdx8jpi316dwc0vif68y8ky-nixos-system-build05-26.05.20260125.16036e9
+CHANGED
+[U*] dix                  1.4.0 -> 1.4.1
+[U.] nixos-system-build05 26.05.20260123.ff1238a -> 26.05.20260125.16036e9
+SIZE: 3.78 GiB -> 3.78 GiB
+DIFF: 169 KiB
+```
+```
+<<< /run/current-system
+>>> /nix/store/jf1qf4dyjkvx25zg9c2zp68s66zpbvlv-nixos-system-build03-26.05.20260125.16036e9
+error: invalid column type Null at index: 0, name: sum
+```
+full closure and error
+```
+<<< /run/current-system
+>>> /nix/store/pp8i8m03pj01yydpdaz96ha3jsaj821b-nixos-system-build04-26.05.20260125.16036e9
+REMOVED
+[R.] 50-coredump.conf                                        <none>
+[R.] X-Reload-Triggers-systemd-networkd                      <none>
+[R.] X-Reload-Triggers-systemd-resolved                      <none>
+[R.] X-Restart-Triggers-dbus-broker                          <none>
+[R.] X-Restart-Triggers-nix-daemon                           <none>
+[R.] X-Restart-Triggers-reload-systemd-vconsole-setup        <none>
+[R.] X-Restart-Triggers-sshd                                 <none>
+[R.] X-Restart-Triggers-systemd-journald                     <none>
+[R.] X-Restart-Triggers-systemd-journald-                    <none>
+[R.] X-Restart-Triggers-systemd-modules-load                 <none>
+[R.] X-Restart-Triggers-systemd-networkd                     <none>
+[R.] X-Restart-Triggers-systemd-sysctl                       <none>
+[R.] X-Restart-Triggers-systemd-timesyncd                    <none>
+[R.] X-Restart-Triggers-systemd-tmpfiles-resetup             <none>
+[R.] X-Restart-Triggers-systemd-udevd                        <none>
+[R-] acl                                                     2.3.2, 2.3.2-bin
+[R.] adisbladis-authorized_keys                              <none>
+[R.] alsa-firmware                                           1.2.4-zstd
+[R-] attr                                                    2.5.2, 2.5.2-bin
+[R.] audit                                                   4.1.2-unstable-2025-09-06-lib
+[R.] aws-c-auth                                              0.9.1
+[R.] aws-c-cal                                               0.9.2
+[R.] aws-c-common                                            0.12.4
+[R.] aws-c-compression                                       0.3.1
+[R.] aws-c-event-stream                                      0.5.7
+[R.] aws-c-http                                              0.10.4
+[R.] aws-c-io                                                0.22.0
+[R.] aws-c-mqtt                                              0.13.3
+[R.] aws-c-s3                                                0.8.7
+[R.] aws-c-sdkutils                                          0.2.4
+[R.] aws-checksums                                           0.2.7
+[R.] aws-crt-cpp                                             0.34.3
+[R.] aws-sdk-cpp                                             1.11.647
+[R.] bash                                                    5.3p9
+[R.] bash-completion                                         2.17.0
+[R-] bash-interactive                                        5.3p9
+[R-] bcache-tools                                            1.1
+[R-] bind                                                    9.20.17-dnsutils, 9.20.17-host, 9.20.17-lib
+[R.] binfmt_nixos.conf                                       <none>
+[R.] boehm-gc                                                8.2.8
+[R.] boost                                                   1.87.0
+[R.] boot-compare                                            <none>
+[R.] brotli                                                  1.2.0-lib
+[R.] btrfs-progs                                             6.17.1
+[R.] build-vms.nix                                           <none>
+[R.] busybox                                                 1.37.0
+[R-] bzip2                                                   1.0.8, 1.0.8-bin
+[R.] c-dvar                                                  1.2.0
+[R.] c-ini                                                   1.1.0
+[R.] c-rbtree                                                3.2.0
+[R.] c-shquote                                               1.1.0
+[R.] c-utf8                                                  1.1.0
+[R.] chfn.pam                                                <none>
+[R.] chpasswd.pam                                            <none>
+[R.] chsh.pam                                                <none>
+[R.] config.toml                                             <none>
+[R.] console-env                                             <none>
+[R.] coreutils                                               9.9
+[R-] coreutils-full                                          9.9
+[R-] cpio                                                    2.15
+[R.] cracklib                                                2.10.3
+[R.] criu                                                    4.1.1
+[R.] crun                                                    1.26
+[R.] cryptsetup                                              2.8.3
+[R-] curl                                                    8.17.0, 8.17.0-bin
+[R.] cyrus-sasl                                              2.1.28
+[R.] dash                                                    0.5.13.1
+[R.] db                                                      4.8.30, 5.3.28
+[R-] dbus                                                    1, 1.14.10, 1.14.10-lib
+[R-] dbus-broker                                             37
+[R-] diffutils                                               3.12
+[R-] dix                                                     1.4.0
+[R.] dns-root-data                                           2025-04-14
+[R-] dosfstools                                              4.2
+[R.] e2fsprogs                                               1.47.3
+[R.] ed                                                      1.22.4
+[R.] editline                                                1.17.1-unstable-2025-05-24
+[R.] efibootmgr                                              18
+[R.] efivar                                                  39
+[R.] elfutils                                                0.194
+[R.] etc                                                     <none>
+[R.] etc-bash_logout                                         <none>
+[R.] etc-bashrc                                              <none>
+[R.] etc-flake-inputs.prom                                   <none>
+[R.] etc-fstab                                               <none>
+[R.] etc-fuse.conf                                           <none>
+[R.] etc-gai.conf                                            <none>
+[R.] etc-host.conf                                           <none>
+[R.] etc-hostname                                            <none>
+[R.] etc-lsb-release                                         <none>
+[R.] etc-lvm-lvm.conf                                        <none>
+[R.] etc-modprobe.d-firmware.conf                            <none>
+[R.] etc-modprobe.d-nixos.conf                               <none>
+[R.] etc-nanorc                                              <none>
+[R.] etc-netgroup                                            <none>
+[R.] etc-nix-registry.json                                   <none>
+[R.] etc-nscd.conf                                           <none>
+[R.] etc-nsswitch.conf                                       <none>
+[R.] etc-os-release                                          <none>
+[R.] etc-pam-environment                                     <none>
+[R.] etc-profile                                             <none>
+[R.] etc-resolvconf.conf                                     <none>
+[R.] etc-shells                                              <none>
+[R.] etc-ssh-ssh_config                                      <none>
+[R.] etc-ssh-ssh_known_hosts                                 <none>
+[R.] etc-sysctl.d                                            60-nixos.conf
+[R.] etc-systemd-coredump.conf                               <none>
+[R.] etc-systemd-journald.conf                               <none>
+[R.] etc-systemd-logind.conf                                 <none>
+[R.] etc-systemd-networkd.conf                               <none>
+[R.] etc-systemd-oomd.conf                                   <none>
+[R.] etc-systemd-resolved.conf                               <none>
+[R.] etc-systemd-sleep.conf                                  <none>
+[R.] etc-systemd-system-preset                               00-nixos.preset
+[R.] etc-systemd-system.conf                                 <none>
+[R.] etc-systemd-timesyncd.conf                              <none>
+[R.] etc-systemd-user-preset                                 00-nixos.preset
+[R.] etc-systemd-user.conf                                   <none>
+[R.] etc-zfs-zed.d-zed.rc                                    <none>
+[R.] expat                                                   2.7.3
+[R.] file                                                    5.45
+[R-] findutils                                               4.10.0
+[R.] firmware                                                <none>
+[R.] freetype                                                2.13.3
+[R.] fstrm                                                   0.6.1
+[R-] fuse                                                    2.9.9, 2.9.9-bin, 3.17.4, 3.17.4-bin
+[R-] gawk                                                    5.3.2
+[R.] gcc                                                     15.2.0-lib, 15.2.0-libgcc
+[R.] gdbm                                                    1.26-lib
+[R-] gdu                                                     5.32.0
+[R.] gen-hostid                                              <none>
+[R-] getent-glibc                                            2.42-47
+[R.] gettext                                                 0.25.1
+[R.] getty                                                   <none>
+[R.] git                                                     2.52.0, 2.52.0-doc
+[R-] git-minimal                                             2.52.0
+[R-] glibc                                                   2.42-47, 2.42-47-bin, 2.42-47-getent
+[R-] glibc-locales                                           2.42-47
+[R.] gmp-with-cxx                                            6.3.0
+[R-] gnugrep                                                 3.12
+[R.] gnupg                                                   2.4.8
+[R-] gnused                                                  4.9
+[R-] gnutar                                                  1.35
+[R.] gnutls                                                  3.8.11
+[R.] groff                                                   1.23.0
+[R.] groupadd.pam                                            <none>
+[R.] groupdel.pam                                            <none>
+[R.] groupmems.pam                                           <none>
+[R.] groupmod.pam                                            <none>
+[R-] grub                                                    2.12
+[R.] grub-config.xml                                         <none>
+[R-] gzip                                                    1.14
+[R.] hercules-ci-agent                                       0.10.8
+[R.] hercules-ci-agent.toml                                  <none>
+[R.] host-info                                               <none>
+[R.] hostname-debian                                         3.25, 3.25-man
+[R-] hostname-hostname-debian                                3.25
+[R.] hosts                                                   <none>
+[R-] htop                                                    3.4.1
+[R.] hwdb.bin                                                <none>
+[R.] hwloc                                                   2.12.2-lib
+[R.] iana-etc                                                20250505
+[R.] icu4c                                                   76.1
+[R.] initrd-linux                                            6.12.67
+[R.] initrd-passwd                                           <none>
+[R.] initrd-release                                          <none>
+[R.] initrd-shells                                           <none>
+[R.] inputrc                                                 <none>
+[R.] install-grub.pl                                         <none>
+[R.] install-grub.sh                                         <none>
+[R.] intel2200BGFirmware                                     3.1-zstd
+[R-] iproute2                                                6.18.0
+[R.] iptables                                                1.8.11, 1.8.11-lib
+[R-] iputils                                                 20250605
+[R.] ipv6-dad-check                                          <none>
+[R.] issue                                                   <none>
+[R.] jansson                                                 2.14.1
+[R.] jemalloc                                                5.3.0-unstable-2025-09-12
+[R-] jq                                                      1.8.1, 1.8.1-bin
+[R.] json-c                                                  0.18
+[R-] kbd                                                     2.9.0
+[R.] kernel-params                                           <none>
+[R-] kexec-tools                                             2.0.32
+[R.] keyutils                                                1.6.3-lib
+[R-] kmod                                                    31, 31-lib
+[R.] kmod-blacklist                                          31+20240202-2ubuntu8
+[R.] kmod-debian-aliases.conf                                30+20230601-2
+[R.] krb5                                                    1.22.1-lib
+[R.] ldns                                                    1.8.4
+[R-] less                                                    685
+[R.] lessconfig                                              <none>
+[R.] lib.sh                                                  <none>
+[R.] libaio                                                  0.3.113
+[R.] libapparmor                                             4.1.3
+[R.] libarchive                                              3.8.4-lib
+[R.] libassuan                                               3.0.2
+[R.] libblake3                                               1.8.2
+[R.] libbpf                                                  1.6.2
+[R.] libbsd                                                  0.12.2
+[R-] libcap                                                  2.77, 2.77-lib
+[R.] libcap-ng                                               0.8.5
+[R.] libcbor                                                 0.13.0
+[R.] libedit                                                 20251016-3.1
+[R.] libevent                                                2.1.12
+[R.] libffi                                                  3.5.2
+[R.] libfido2                                                1.16.0
+[R.] libgcrypt                                               1.11.2-lib
+[R.] libgit2                                                 1.9.2-lib
+[R.] libgpg-error                                            1.55
+[R.] libice                                                  1.1.2
+[R.] libidn2                                                 2.3.8
+[R.] libmd                                                   1.1.0
+[R.] libmicrohttpd                                           1.0.2
+[R.] libmnl                                                  1.0.5
+[R.] libnet                                                  1.3
+[R.] libnetfilter_conntrack                                  1.1.0
+[R.] libnfnetlink                                            1.0.2
+[R.] libnftnl                                                1.3.1
+[R.] libnl                                                   3.12.0
+[R.] libnvme                                                 1.15
+[R.] libpcap                                                 1.10.6-lib
+[R.] libpipeline                                             1.5.8
+[R.] libpng-apng                                             1.6.53
+[R.] libpsl                                                  0.21.5
+[R.] libpwquality                                            1.4.5-lib
+[R.] libreelec-dvb-firmware                                  1.5.0-zstd
+[R-] libressl                                                4.2.1, 4.2.1-nc
+[R.] libseccomp                                              2.6.0-lib
+[R.] libsm                                                   1.2.6
+[R.] libsodium                                               1.0.20-unstable-2025-12-31
+[R.] libssh2                                                 1.11.1
+[R.] libtasn1                                                4.21.0
+[R.] libtirpc                                                1.3.7
+[R.] libtool                                                 2.5.4-lib
+[R.] libtpms                                                 0.10.2
+[R.] libtraceevent                                           1.8.7
+[R.] libunistring                                            1.4.1
+[R.] liburcu                                                 0.15.5
+[R.] libutempter                                             1.2.1
+[R.] libuv                                                   1.51.0
+[R.] libx11                                                  1.8.12
+[R.] libxau                                                  1.0.12
+[R.] libxcb                                                  1.17.0
+[R.] libxcrypt                                               4.5.2
+[R.] libxdmcp                                                1.1.5
+[R.] libxext                                                 1.3.6
+[R.] libxml2                                                 2.15.1
+[R.] libxmu                                                  1.2.1
+[R.] libxt                                                   1.3.1
+[R.] libyaml                                                 0.2.5
+[R.] limits.conf                                             <none>
+[R.] linux                                                   6.12.67, 6.12.67-modules, 6.12.67-modules-shrunk
+[R.] linux-firmware                                          20260110-zstd
+[R.] linux-headers-static                                    6.18
+[R-] linux-pam                                               1.7.1
+[R.] llhttp                                                  9.3.0
+[R.] lm-sensors                                              3.6.2
+[R.] local-cmds                                              <none>
+[R.] locale.conf                                             <none>
+[R.] login.defs                                              <none>
+[R.] login.pam                                               <none>
+[R.] logrotate                                               3.22.0
+[R.] logrotate.conf                                          <none>
+[R.] lowdown                                                 2.0.4-lib
+[R-] lvm2                                                    2.03.38, 2.03.38-bin, 2.03.38-lib
+[R.] lz4                                                     1.10.0-lib
+[R.] lzo                                                     2.10
+[R.] mailcap                                                 2.1.54
+[R.] make-initrd-ng                                          0.1.0
+[R.] man-db                                                  2.13.1
+[R.] manifest.json                                           <none>
+[R.] mdadm                                                   4.4
+[R.] mic92-authorized_keys                                   <none>
+[R-] mkpasswd                                                5.6.5
+[R.] mounts.sh                                               <none>
+[R.] mpdecimal                                               4.0.1
+[R-] mtools                                                  4.0.49
+[R.] multiuser.nix                                           <none>
+[R-] nano                                                    8.7
+[R-] ncurses                                                 6.6
+[R.] nettle                                                  3.10.2
+[R.] nfs-utils                                               2.8.4, 2.8.4-lib
+[R-] nftables                                                1.1.6
+[R.] nftables-cleanup-deletions                              <none>
+[R.] nftables-deletions                                      <none>
+[R.] nftables-ensure-deletions                               <none>
+[R.] nftables-rules                                          <none>
+[R.] nftables-save-deletions                                 <none>
+[R.] nghttp2                                                 1.67.1-lib
+[R.] nghttp3                                                 1.13.1
+[R.] ngtcp2                                                  1.18.0
+[R-] nix                                                     2.31.3
+[R.] nix-authorized_keys                                     <none>
+[R-] nix-bash-completions                                    0.6.8
+[R.] nix-cmd                                                 2.31.3
+[R-] nix-diff                                                1.0.21
+[R.] nix-expr                                                2.31.3
+[R.] nix-fetchers                                            2.31.3
+[R.] nix-flake                                               2.31.3
+[R-] nix-info                                                <none>
+[R.] nix-main                                                2.31.3
+[R-] nix-output-monitor                                      2.1.8
+[R.] nix-ssh-wrapper                                         <none>
+[R.] nix-store                                               2.31.3
+[R-] nix-tree                                                0.8.0
+[R.] nix-util                                                2.31.3
+[R.] nix-wallpaper-simple-dark-gray_bootloader.png           <none>
+[R.] nix.conf                                                <none>
+[R-] nixos-build-vms                                         <none>
+[R-] nixos-enter                                             <none>
+[R-] nixos-firewall-tool                                     <none>
+[R-] nixos-generate-config                                   <none>
+[R-] nixos-install                                           <none>
+[R-] nixos-option                                            <none>
+[R.] nixos-option.nix                                        <none>
+[R-] nixos-rebuild-ng                                        26.05
+[R.] nixos-system-build04                                    26.05.20260123.ff1238a
+[R.] nixos-tmpfiles.d                                        <none>
+[R-] nixos-version                                           <none>
+[R.] nixos.conf                                              <none>
+[R.] npth                                                    1.8
+[R.] nsncd                                                   1.5.2
+[R.] nss-cacert                                              3.119.1, 3.119.1-p11kit
+[R.] numactl                                                 2.0.18
+[R.] nvme-cli                                                2.15
+[R.] onetbb                                                  2022.3.0
+[R.] oniguruma                                               6.9.10-lib
+[R.] openldap                                                2.6.9
+[R-] openssh                                                 10.2p1
+[R.] openssl                                                 3.6.0
+[R.] other.pam                                               <none>
+[R.] p11-kit                                                 0.25.10
+[R.] passwd.pam                                              <none>
+[R-] patch                                                   2.8
+[R.] pciutils                                                3.14.0
+[R.] pcre2                                                   10.46
+[R.] pcsclite                                                2.3.0-lib
+[R-] perl                                                    5.42.0, 5.42.0-env, 5.42.0-man
+[R.] perl5.42.0-Authen-SASL                                  2.1900
+[R.] perl5.42.0-CGI                                          4.59
+[R.] perl5.42.0-CGI-Fast                                     2.16
+[R.] perl5.42.0-Clone                                        0.46
+[R.] perl5.42.0-Config-IniFiles                              3.000003
+[R.] perl5.42.0-Crypt-URandom                                0.54
+[R.] perl5.42.0-DBD-SQLite                                   1.74
+[R.] perl5.42.0-DBI                                          1.644
+[R.] perl5.42.0-Digest-HMAC                                  1.05
+[R.] perl5.42.0-Encode-Locale                                1.05
+[R.] perl5.42.0-FCGI                                         0.82
+[R.] perl5.42.0-FCGI-ProcManager                             0.28
+[R.] perl5.42.0-File-Copy-Recursive                          0.45
+[R.] perl5.42.0-File-Listing                                 6.16
+[R.] perl5.42.0-File-Slurp                                   9999.32
+[R.] perl5.42.0-HTML-Parser                                  3.81
+[R.] perl5.42.0-HTML-TagCloud                                0.38
+[R.] perl5.42.0-HTML-Tagset                                  3.20
+[R.] perl5.42.0-HTTP-CookieJar                               0.014
+[R.] perl5.42.0-HTTP-Cookies                                 6.10
+[R.] perl5.42.0-HTTP-Daemon                                  6.16
+[R.] perl5.42.0-HTTP-Date                                    6.06
+[R.] perl5.42.0-HTTP-Message                                 6.45
+[R.] perl5.42.0-HTTP-Negotiate                               6.01
+[R.] perl5.42.0-IO-HTML                                      1.004
+[R.] perl5.42.0-IO-Socket-SSL                                2.083
+[R.] perl5.42.0-IO-Stringy                                   2.113
+[R.] perl5.42.0-JSON                                         4.10
+[R.] perl5.42.0-LWP-MediaTypes                               6.04
+[R.] perl5.42.0-List-Compare                                 0.55
+[R.] perl5.42.0-Mozilla-CA                                   20230821
+[R.] perl5.42.0-Net-HTTP                                     6.23
+[R.] perl5.42.0-Net-SMTP-SSL                                 1.04
+[R.] perl5.42.0-Net-SSLeay                                   1.92
+[R.] perl5.42.0-TermReadKey                                  2.38
+[R.] perl5.42.0-Test-Fatal                                   0.017
+[R.] perl5.42.0-Test-Needs                                   0.002010
+[R.] perl5.42.0-Test-RequiresInternet                        0.05
+[R.] perl5.42.0-TimeDate                                     2.33
+[R.] perl5.42.0-Try-Tiny                                     0.31
+[R.] perl5.42.0-URI                                          5.21
+[R.] perl5.42.0-WWW-RobotRules                               6.02
+[R.] perl5.42.0-XML-LibXML                                   2.0210
+[R.] perl5.42.0-XML-NamespaceSupport                         1.12
+[R.] perl5.42.0-XML-SAX                                      1.02
+[R.] perl5.42.0-XML-SAX-Base                                 1.09
+[R.] perl5.42.0-libnet                                       3.15
+[R.] perl5.42.0-libwww-perl                                  6.72
+[R.] popt                                                    1.19
+[R.] pre-switch-checks                                       <none>
+[R-] procps                                                  4.0.4
+[R.] protobuf-c                                              1.5.2-lib
+[R.] publicsuffix-list                                       0-unstable-2025-12-28
+[R.] python3                                                 3.13.11
+[R.] qrencode                                                4.1.1
+[R-] rasdaemon                                               0.8.4
+[R.] raspberrypi-wireless-firmware                           0-unstable-2025-04-08-zstd
+[R.] readline                                                8.3p3
+[R.] relaxedsandbox.nix                                      <none>
+[R-] resize                                                  <none>
+[R-] rsync                                                   3.4.1
+[R.] rt5677-firmware                                         4.16-10-zstd
+[R.] rtl8192su-firmware                                      0-unstable-2016-10-05-zstd
+[R.] rtl8761b-firmware-rtk1395-zstd                          <none>
+[R.] ruby                                                    3.3.10
+[R.] runuser-l.pam                                           <none>
+[R.] runuser.pam                                             <none>
+[R.] ryantm-authorized_keys                                  <none>
+[R.] s2n-tls                                                 1.5.27
+[R.] sandbox.nix                                             <none>
+[R.] security-wrapper-fusermount-aarch64-unknown-linux-musl  <none>
+[R.] security-wrapper-fusermount3-aarch64-unknown-linux-musl <none>
+[R.] security-wrapper-mount-aarch64-unknown-linux-musl       <none>
+[R.] security-wrapper-newgidmap-aarch64-unknown-linux-musl   <none>
+[R.] security-wrapper-newgrp-aarch64-unknown-linux-musl      <none>
+[R.] security-wrapper-newuidmap-aarch64-unknown-linux-musl   <none>
+[R.] security-wrapper-sg-aarch64-unknown-linux-musl          <none>
+[R.] security-wrapper-smartctl-aarch64-unknown-linux-musl    <none>
+[R.] security-wrapper-su-aarch64-unknown-linux-musl          <none>
+[R.] security-wrapper-sudo-aarch64-unknown-linux-musl        <none>
+[R.] security-wrapper-sudoedit-aarch64-unknown-linux-musl    <none>
+[R.] security-wrapper-umount-aarch64-unknown-linux-musl      <none>
+[R.] security-wrapper-unix_chkpwd-aarch64-unknown-linux-musl <none>
+[R.] set-environment                                         <none>
+[R.] setup-etc.pl                                            <none>
+[R-] shadow                                                  4.18.0, 4.18.0-su
+[R.] shutdown-ramfs-contents.json                            <none>
+[R.] simple-dark-gray-bootloader                             2018-08-28
+[R.] smartmontools                                           7.5
+[R.] sof-firmware                                            2025.05.1-zstd
+[R.] sops-install-secrets                                    0.0.1
+[R.] source                                                  <none>
+[R.] sqlite                                                  3.51.2
+[R.] ssh-root-provision.conf                                 <none>
+[R.] sshd.conf-final                                         <none>
+[R.] sshd.pam                                                <none>
+[R-] strace                                                  6.18
+[R.] su.pam                                                  <none>
+[R-] sudo                                                    1.9.17p2
+[R.] sudo.pam                                                <none>
+[R.] sudoers                                                 <none>
+[R.] switch-inhibitors                                       <none>
+[R.] switch-to-configuration                                 0.1.0
+[R.] sysstat                                                 12.7.7
+[R.] system-generators                                       <none>
+[R.] system-path                                             <none>
+[R.] system-sendmail                                         1.0
+[R.] system-shutdown                                         <none>
+[R.] system-units                                            <none>
+[R-] systemd                                                 258.3, <none>
+[R.] systemd-minimal                                         258.3
+[R.] systemd-minimal-libs                                    258.3
+[R.] systemd-user.pam                                        <none>
+[R.] tcb                                                     1.2
+[R.] telegraf                                                1.37.1
+[R-] time                                                    1.9
+[R.] tmpfiles.d                                              <none>
+[R-] tmux                                                    3.6a
+[R.] tpm2-tss                                                4.1.3
+[R.] tzdata                                                  2025c
+[R.] udev-path                                               <none>
+[R.] udev-rules                                              <none>
+[R.] unbound                                                 1.24.2-lib
+[R.] unit                                                    01-disable-usb0.network, 10-uplink.network
+[R.] unit--.slice                                            <none>
+[R.] unit-NetworkManager-wait-online.service-disabled        <none>
+[R.] unit-autovt-.service                                    <none>
+[R.] unit-container-getty-.service                           <none>
+[R.] unit-dbus-broker.service                                <none>
+[R.] unit-dbus.service                                       <none>
+[R.] unit-dbus.socket                                        <none>
+[R.] unit-enable-ksm.service                                 <none>
+[R.] unit-free-space.service                                 <none>
+[R.] unit-free-space.timer                                   <none>
+[R.] unit-fs.target                                          <none>
+[R.] unit-fstrim.timer                                       <none>
+[R.] unit-generate-shutdown-ramfs.service                    <none>
+[R.] unit-getty-.service                                     <none>
+[R.] unit-getty.target                                       <none>
+[R.] unit-hercules-ci-agent-restart-files.path               <none>
+[R.] unit-hercules-ci-agent-restarter.service                <none>
+[R.] unit-hercules-ci-agent.service                          <none>
+[R.] unit-keys.target                                        <none>
+[R.] unit-kmod-static-nodes.service                          <none>
+[R.] unit-lastlog2-import.service                            <none>
+[R.] unit-linger-users.service                               <none>
+[R.] unit-local-fs.target                                    <none>
+[R.] unit-logrotate-checkconf.service                        <none>
+[R.] unit-logrotate.service                                  <none>
+[R.] unit-logrotate.timer                                    <none>
+[R.] unit-multi-user.target                                  <none>
+[R.] unit-network-local-commands.service-disabled            <none>
+[R.] unit-nftables.service                                   <none>
+[R.] unit-nix-daemon.service                                 <none>
+[R.] unit-nix-daemon.socket                                  <none>
+[R.] unit-nix-gc.service                                     <none>
+[R.] unit-nix-optimise.service                               <none>
+[R.] unit-nixos-activation.service                           <none>
+[R.] unit-nixos-fake-graphical-session.target                <none>
+[R.] unit-nscd.service                                       <none>
+[R.] unit-post-resume.service                                <none>
+[R.] unit-post-resume.target                                 <none>
+[R.] unit-pre-sleep.service                                  <none>
+[R.] unit-prepare-kexec.service                              <none>
+[R.] unit-rasdaemon.service                                  <none>
+[R.] unit-reload-systemd-vconsole-setup.service              <none>
+[R.] unit-remote-fs.target                                   <none>
+[R.] unit-run-initramfs.mount                                <none>
+[R.] unit-run-wrappers.mount                                 <none>
+[R.] unit-save-hwclock.service                               <none>
+[R.] unit-script-enable-ksm-start                            <none>
+[R.] unit-script-free-space-start                            <none>
+[R.] unit-script-hercules-ci-agent-restarter-start           <none>
+[R.] unit-script-linger-users-start                          <none>
+[R.] unit-script-nix-gc-start                                <none>
+[R.] unit-script-nixos-activation-start                      <none>
+[R.] unit-script-post-resume-start                           <none>
+[R.] unit-script-pre-sleep-start                             <none>
+[R.] unit-script-prepare-kexec-start                         <none>
+[R.] unit-script-sshd-keygen-start                           <none>
+[R.] unit-script-suid-sgid-wrappers-start                    <none>
+[R.] unit-script-sysctl-after-boot-start                     <none>
+[R.] unit-script-update-host-start                           <none>
+[R.] unit-script-zfs-import-zroot-start                      <none>
+[R.] unit-script-zfs-scrub-start                             <none>
+[R.] unit-script-zfs-sync-zroot-start                        <none>
+[R.] unit-serial-getty-.service                              <none>
+[R.] unit-sshd-.service                                      <none>
+[R.] unit-sshd-keygen.service                                <none>
+[R.] unit-sshd.service                                       <none>
+[R.] unit-suid-sgid-wrappers.service                         <none>
+[R.] unit-sysctl-after-boot.service                          <none>
+[R.] unit-sysctl-after-boot.timer                            <none>
+[R.] unit-sysinit-reactivation.target                        <none>
+[R.] unit-system.slice                                       <none>
+[R.] unit-systemd-backlight-.service                         <none>
+[R.] unit-systemd-fsck-.service                              <none>
+[R.] unit-systemd-importd.service                            <none>
+[R.] unit-systemd-journal-flush.service                      <none>
+[R.] unit-systemd-journald-.service                          <none>
+[R.] unit-systemd-journald-audit.socket                      <none>
+[R.] unit-systemd-journald.service                           <none>
+[R.] unit-systemd-logind.service                             <none>
+[R.] unit-systemd-makefs-.service                            <none>
+[R.] unit-systemd-mkswap-.service                            <none>
+[R.] unit-systemd-modules-load.service                       <none>
+[R.] unit-systemd-networkd-wait-online-.service              <none>
+[R.] unit-systemd-networkd.service                           <none>
+[R.] unit-systemd-networkd.socket                            <none>
+[R.] unit-systemd-nspawn-.service                            <none>
+[R.] unit-systemd-oomd.service                               <none>
+[R.] unit-systemd-pstore.service                             <none>
+[R.] unit-systemd-random-seed.service                        <none>
+[R.] unit-systemd-remount-fs.service                         <none>
+[R.] unit-systemd-resolved.service                           <none>
+[R.] unit-systemd-sysctl.service                             <none>
+[R.] unit-systemd-timedated.service                          <none>
+[R.] unit-systemd-timesyncd.service                          <none>
+[R.] unit-systemd-tmpfiles-clean.timer                       <none>
+[R.] unit-systemd-tmpfiles-resetup.service                   <none>
+[R.] unit-systemd-tmpfiles-setup.service                     <none>
+[R.] unit-systemd-udev-settle.service                        <none>
+[R.] unit-systemd-udevd.service                              <none>
+[R.] unit-systemd-update-utmp.service                        <none>
+[R.] unit-systemd-user-sessions.service                      <none>
+[R.] unit-systemd-zram-setup-.service                        <none>
+[R.] unit-telegraf.service                                   <none>
+[R.] unit-update-host.service                                <none>
+[R.] unit-update-host.timer                                  <none>
+[R.] unit-user-.service                                      <none>
+[R.] unit-user-runtime-dir-.service                          <none>
+[R.] unit-user.slice                                         <none>
+[R.] unit-zfs-import-zroot.service                           <none>
+[R.] unit-zfs-import.target                                  <none>
+[R.] unit-zfs-mount.service                                  <none>
+[R.] unit-zfs-scrub.service                                  <none>
+[R.] unit-zfs-scrub.timer                                    <none>
+[R.] unit-zfs-share.service                                  <none>
+[R.] unit-zfs-snapshot-daily.service                         <none>
+[R.] unit-zfs-snapshot-daily.timer                           <none>
+[R.] unit-zfs-snapshot-frequent.service                      <none>
+[R.] unit-zfs-snapshot-frequent.timer                        <none>
+[R.] unit-zfs-snapshot-hourly.service                        <none>
+[R.] unit-zfs-snapshot-hourly.timer                          <none>
+[R.] unit-zfs-snapshot-monthly.service                       <none>
+[R.] unit-zfs-snapshot-monthly.timer                         <none>
+[R.] unit-zfs-snapshot-weekly.service                        <none>
+[R.] unit-zfs-snapshot-weekly.timer                          <none>
+[R.] unit-zfs-sync-zroot.service                             <none>
+[R.] unit-zfs-zed.service                                    <none>
+[R.] unit-zfs.target                                         <none>
+[R.] unit-zpool-trim.service                                 <none>
+[R.] unit-zpool-trim.timer                                   <none>
+[R.] update-users-groups.pl                                  <none>
+[R.] user-generators                                         <none>
+[R.] user-units                                              <none>
+[R.] useradd                                                 <none>
+[R.] useradd.pam                                             <none>
+[R.] userdel.pam                                             <none>
+[R.] usermod.pam                                             <none>
+[R.] users-groups.json                                       <none>
+[R.] utf8proc                                                2.11.3
+[R-] util-linux                                              2.41.3-bin, 2.41.3-lastlog, 2.41.3-lib, 2.41.3-login, 2.41.3-mount, 2.41.3-swap
+[R.] util-linux-minimal                                      2.41.3-bin, 2.41.3-lib, 2.41.3-login, 2.41.3-mount, 2.41.3-swap
+[R.] vconsole.conf                                           <none>
+[R-] vim                                                     9.1.2035, 9.1.2035-xxd
+[R.] vlock.pam                                               <none>
+[R-] which                                                   2.23
+[R.] wireless-regdb                                          2025.10.07-zstd
+[R.] xauth                                                   1.1.5
+[R.] xgcc                                                    15.2.0-libgcc
+[R.] xxHash                                                  0.8.3
+[R-] xz                                                      5.8.2, 5.8.2-bin
+[R.] yajl                                                    2.1.0-unstable-2024-02-01
+[R.] zd1211-firmware                                         1.5-zstd
+[R.] zfs-kernel                                              2.4.0-6.12.67
+[R-] zfs-user                                                2.4.0
+[R-] zfstools                                                0.3.6
+[R.] zimbatm-authorized_keys                                 <none>
+[R.] zlib                                                    1.3.1
+[R.] zlib-ng                                                 2.3.2
+[R.] zowoq-authorized_keys                                   <none>
+[R.] zpool-health                                            <none>
+[R.] zpool-sync-shutdown                                     <none>
+[R.] zram-generator                                          1.2.1
+[R.] zram-generator.conf                                     <none>
+[R-] zstd                                                    1.5.7, 1.5.7-bin
+error: invalid column type Null at index: 0, name: sum
+```
