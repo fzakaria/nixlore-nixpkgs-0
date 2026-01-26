@@ -1,15 +1,16 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_ruby_&_rubyPackages_3=5F4_=E2=86=92_4=5F0?=
-Date: Mon, 26 Jan 2026 08:14:30 +0000
-Message-ID: <481938.reopened.1769415270@nixpkgs.nixlore.dev>
-In-Reply-To: <481938@nixpkgs.nixlore.dev>
-References: <481938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] anki: fix importing file crash
+Date: Mon, 26 Jan 2026 09:12:23 +0000
+Message-ID: <481574.c3798566542@nixpkgs.nixlore.dev>
+In-Reply-To: <481574@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481938
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574#issuecomment-3798566542
+X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@JuneStepp @euank @oxij
+Just a kind reminder that this PR is important because without the fix the core functionality remains unusable. I’d appreciate your review when possible.
