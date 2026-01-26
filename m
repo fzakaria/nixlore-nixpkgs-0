@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] turbovnc: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:11 +0000
-Message-ID: <483842.patch.8cc83e4cfff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] winbox3: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:12 +0000
+Message-ID: <483842.patch.05fdd11b7da9@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/8cc83e4cfff44ea785331726c6c039568e4f7362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/05fdd11b7da91faa9c85beab1bfd9bc9d3368aa1
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,409 +14,191 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/tu/turbovnc/package.nix  | 186 ++++++++++++++++++++++++++
- pkgs/tools/admin/turbovnc/default.nix | 185 -------------------------
- pkgs/top-level/all-packages.nix       |   5 -
- 3 files changed, 186 insertions(+), 190 deletions(-)
- create mode 100644 pkgs/by-name/tu/turbovnc/package.nix
- delete mode 100644 pkgs/tools/admin/turbovnc/default.nix
+ pkgs/by-name/wi/winbox3/package.nix | 78 +++++++++++++++++++++++++++++
+ pkgs/tools/admin/winbox/default.nix | 77 ----------------------------
+ pkgs/top-level/all-packages.nix     |  3 --
+ 3 files changed, 78 insertions(+), 80 deletions(-)
+ create mode 100644 pkgs/by-name/wi/winbox3/package.nix
+ delete mode 100644 pkgs/tools/admin/winbox/default.nix
 
-diff --git a/pkgs/by-name/tu/turbovnc/package.nix b/pkgs/by-name/tu/turbovnc/package.nix
+diff --git a/pkgs/by-name/wi/winbox3/package.nix b/pkgs/by-name/wi/winbox3/package.nix
 new file mode 100644
-index 000000000000..5b9f6f5810f4
+index 000000000000..f9687ca6785c
 --- /dev/null
-+++ b/pkgs/by-name/tu/turbovnc/package.nix
-@@ -0,0 +1,186 @@
++++ b/pkgs/by-name/wi/winbox3/package.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nixosTests,
-+
-+  # Dependencies
-+  bzip2,
-+  cmake,
-+  dri-pkgconfig-stub,
-+  freetype,
-+  libGL,
-+  libgbm,
-+  libjpeg_turbo,
-+  libjpeg_turbo' ? libjpeg_turbo.override { enableJava = true; },
-+  makeWrapper,
-+  mesa-gl-headers, # for built-in 3D software rendering using swrast
-+  openjdk, # for the client with Java GUI
-+  openjdk_headless, # for the server
-+  openssh,
-+  openssl,
-+  pam,
-+  perl,
-+  pkg-config,
-+  python3,
-+  which,
-+  xkbcomp,
-+  xkeyboard_config,
-+  tab-window-manager,
-+  libxi,
-+  libxfont_2,
-+  libxext,
-+  libxdmcp,
-+  libxdamage,
-+  libx11,
-+  libsm,
-+  xtrans,
-+  xorgproto,
-+  xauth,
-+  pixman,
-+  libxshmfence,
-+  libxkbfile,
-+  libfontenc,
-+  xterm,
++  stdenvNoCC,
++  fetchurl,
++  copyDesktopItems,
++  makeDesktopItem,
++  makeBinaryWrapper,
++  wineWowPackages,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "turbovnc";
-+  version = "3.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "TurboVNC";
-+    repo = "turbovnc";
-+    rev = finalAttrs.version;
-+    hash = "sha256-J+J4QRf21QLScgtwwSZCXoy0+6bwZFeXm4k4zk0h5Rs=";
++let
++  wine = wineWowPackages.stable;
++  # The icon is also from the winbox AUR package (see above).
++  icon = fetchurl {
++    name = "winbox.png";
++    url = "https://aur.archlinux.org/cgit/aur.git/plain/winbox.png?h=winbox";
++    hash = "sha256-YD6u2N+1thRnEsXO6AHm138fRda9XEtUX5+EGTg004A=";
 +  };
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "winbox";
++  version = "3.43";
 +
-+  # Notes:
-+  # * SSH support does not require `openssh` on PATH, because turbovnc
-+  #   uses a built-in SSH client ("JSch fork"), as commented on e.g.:
-+  #   https://github.com/TurboVNC/turbovnc/releases/tag/3.2.1beta1
-+  #
-+  # TODO:
-+  # * Build outputs that are unclear:
-+  #   * `-- FONT_ENCODINGS_DIRECTORY = /var/empty/share/X11/fonts/encodings`
-+  #     Maybe relevant what the tigervnc and tightvnc derivations
-+  #     do with their `fontDirectories`?
-+  #   * `XORG_REGISTRY_PATH = /var/empty/lib64/xorg`
-+  #   * The thing about xorg `protocol.txt`
-+  # * Add `enableClient ? true` flag that disables the client GUI
-+  #   so that the server can be built without openjdk dependency.
-+  # * Perhaps allow to build the client on non-Linux platforms.
++  src = fetchurl (
++    if (wine.meta.mainProgram == "wine64") then
++      {
++        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox64.exe";
++        hash = "sha256-W0HPUf2B6NCCaH9rUiFZz0q6IubfjtxIZyHU4JUHtuk=";
++      }
++    else
++      {
++        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox.exe";
++        hash = "sha256-pAOOTgmjQoXI2o2MKTDuOOpb7q0rb/zWATDNyAMOLms=";
++      }
++  );
++
++  dontUnpack = true;
 +
 +  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    openjdk_headless
-+    pkg-config
-+    python3
++    makeBinaryWrapper
++    copyDesktopItems
 +  ];
 +
-+  buildInputs = [
-+    bzip2
-+    dri-pkgconfig-stub
-+    freetype
-+    libGL # for -DTVNC_SYSTEMX11=1
-+    libgbm
-+    libjpeg_turbo'
-+    openssl
-+    pam
-+    perl
-+    libfontenc # for -DTVNC_SYSTEMX11=1
-+    libsm
-+    libx11
-+    libxdamage # for -DTVNC_SYSTEMX11=1
-+    libxdmcp # for -DTVNC_SYSTEMX11=1
-+    libxext
-+    libxfont_2 # for -DTVNC_SYSTEMX11=1
-+    libxkbfile # for -DTVNC_SYSTEMX11=1
-+    libxshmfence
-+    libxi
-+    mesa-gl-headers # for -DTVNC_SYSTEMX11=1
-+    pixman # for -DTVNC_SYSTEMX11=1
-+    xorgproto
-+    xtrans # for -DTVNC_SYSTEMX11=1
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  postPatch = ''
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "Xfont2" X11_Xfont2_LIB' 'set(X11_Xfont2_LIB ${libxfont_2}/lib/libXfont2.so)  #'
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "fontenc" X11_Fontenc_LIB' 'set(X11_Fontenc_LIB ${libfontenc}/lib/libfontenc.so)  #'
-+    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "pixman-1" X11_Pixman_LIB' 'set(X11_Pixman_LIB ${pixman}/lib/libpixman-1.so)  #'
++    mkdir -p $out/{bin,libexec,share/pixmaps}
++
++    ln -s "${icon}" "$out/share/pixmaps/winbox.png"
++
++    makeWrapper ${lib.getExe wine} $out/bin/winbox \
++      --add-flags $src
++
++    runHook postInstall
 +  '';
 +
-+  cmakeFlags = [
-+    # For the 3D software rendering built into TurboVNC, pass the path
-+    # to the swrast dri driver in Mesa.
-+    # Can also be given at runtime to its `Xvnc` as:
-+    #   -dridir /nix/store/...-mesa-20.1.10-drivers/lib/dri/
-+    "-DXORG_DRI_DRIVER_PATH=${libGL.driverLink}/lib/dri"
-+    # The build system doesn't find these files automatically.
-+    "-DXKB_BASE_DIRECTORY=${xkeyboard_config}/share/X11/xkb"
-+    "-DXKB_BIN_DIRECTORY=${xkbcomp}/bin"
-+    # use system libs
-+    # TurboVNC >= 3.1.4 no longer needs overrides to use system libraries
-+    # instead of bundling them, see
-+    # https://github.com/TurboVNC/turbovnc/releases/tag/3.2.1beta1:
-+    # >  The TVNC_SYSTEMLIBS and TVNC_SYSTEMX11 CMake variables have been removed,
-+    # > and the build system now behaves as if those variables are always on.
-+    # > A new CMake variable (TVNC_ZLIBNG) can be used on x86 platforms
-+    # > to disable the in-tree SIMD-accelerated zlib-ng implementation
-+    # > and build against the system-supplied zlib implementation.
-+    #
-+    # We'd like to build against nixpkgs's `zlib-ng`, but if we pass
-+    # `-DTVNC_ZLIBNG=0`, the above logic seems to imply that it looks
-+    # for normal zlib as well, and the `./configure` output prints
-+    #     -- zlib-ng disabled (TVNC_ZLIBNG = 0)
-+    #     -- Found ZLIB: /nix/store/<...>/lib/libz.so (found version "1.3.1")
-+    # so that seems to use normal `zlib`, even though it's not declared
-+    # as a dependency here (probably it's part of `stdenv`).
-+    # So for now, we use TruboVNC's in-tree `zlib-ng`.
-+    #     "-DTVNC_ZLIBNG=0" # not given currently as explained above
++  desktopItems = [
++    (makeDesktopItem {
++      name = "winbox";
++      desktopName = "Winbox";
++      comment = "GUI administration for Mikrotik RouterOS";
++      exec = "winbox";
++      icon = "winbox";
++      categories = [ "Utility" ];
++    })
 +  ];
-+
-+  postInstall = ''
-+    # turbovnc dlopen()s libssl.so depending on the requested encryption.
-+    wrapProgram $out/bin/Xvnc \
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]}
-+
-+    # `twm` is the default window manager that `vncserver` tries to start,
-+    # and it has minimal dependencies (no non-Xorg).
-+    # (This default is written by `vncserver` to `~/.vnc/xstartup.turbovnc`,
-+    # see https://github.com/TurboVNC/turbovnc/blob/ffdb57d9/unix/vncserver.in#L201.)
-+    # It checks for it using `which twm`.
-+    # vncserver needs also needs `xauth` and we add in `xterm` for convenience
-+    wrapProgram $out/bin/vncserver \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          which
-+          tab-window-manager
-+          xauth
-+          xterm
-+        ]
-+      }
-+
-+    # Patch /usr/bin/perl
-+    patchShebangs $out/bin/vncserver
-+
-+    # The viewer is in Java and requires `JAVA_HOME` (which is a single
-+    # path, cannot be multiple separated paths).
-+    # For SSH support, `ssh` is required on `PATH`.
-+    wrapProgram $out/bin/vncviewer \
-+      --set JAVA_HOME "${lib.makeLibraryPath [ openjdk ]}/openjdk" \
-+      --prefix PATH : ${lib.makeBinPath [ openssh ]}
-+  '';
-+
-+  passthru.tests.turbovnc-headless-server = nixosTests.turbovnc-headless-server;
 +
 +  meta = {
-+    homepage = "https://turbovnc.org/";
-+    license = lib.licenses.gpl2Plus;
-+    description = "High-speed version of VNC derived from TightVNC";
-+    maintainers = with lib.maintainers; [ nh2 ];
-+    platforms = with lib.platforms; linux;
-+    changelog = "https://github.com/TurboVNC/turbovnc/blob/${finalAttrs.version}/ChangeLog.md";
++    description = "Graphical configuration utility for RouterOS-based devices";
++    homepage = "https://mikrotik.com";
++    downloadPage = "https://mikrotik.com/download";
++    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    mainProgram = "winbox";
++    maintainers = with lib.maintainers; [ yrd ];
 +  };
 +})
-diff --git a/pkgs/tools/admin/turbovnc/default.nix b/pkgs/tools/admin/turbovnc/default.nix
+diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
 deleted file mode 100644
-index 6d6e7b297ccf..000000000000
---- a/pkgs/tools/admin/turbovnc/default.nix
+index 752522c436c8..000000000000
+--- a/pkgs/tools/admin/winbox/default.nix
 +++ /dev/null
-@@ -1,185 +0,0 @@
+@@ -1,77 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchFromGitHub,
--  nixosTests,
--
--  # Dependencies
--  bzip2,
--  cmake,
--  dri-pkgconfig-stub,
--  freetype,
--  libGL,
--  libgbm,
--  libjpeg_turbo,
--  makeWrapper,
--  mesa-gl-headers, # for built-in 3D software rendering using swrast
--  openjdk, # for the client with Java GUI
--  openjdk_headless, # for the server
--  openssh,
--  openssl,
--  pam,
--  perl,
--  pkg-config,
--  python3,
--  which,
--  xkbcomp,
--  xkeyboard_config,
--  tab-window-manager,
--  libxi,
--  libxfont_2,
--  libxext,
--  libxdmcp,
--  libxdamage,
--  libx11,
--  libsm,
--  xtrans,
--  xorgproto,
--  xauth,
--  pixman,
--  libxshmfence,
--  libxkbfile,
--  libfontenc,
--  xterm,
+-  stdenvNoCC,
+-  fetchurl,
+-  copyDesktopItems,
+-  makeDesktopItem,
+-  makeBinaryWrapper,
+-  wine,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "turbovnc";
--  version = "3.2.1";
--
--  src = fetchFromGitHub {
--    owner = "TurboVNC";
--    repo = "turbovnc";
--    rev = finalAttrs.version;
--    hash = "sha256-J+J4QRf21QLScgtwwSZCXoy0+6bwZFeXm4k4zk0h5Rs=";
+-let
+-  # The icon is also from the winbox AUR package (see above).
+-  icon = fetchurl {
+-    name = "winbox.png";
+-    url = "https://aur.archlinux.org/cgit/aur.git/plain/winbox.png?h=winbox";
+-    hash = "sha256-YD6u2N+1thRnEsXO6AHm138fRda9XEtUX5+EGTg004A=";
 -  };
+-in
+-stdenvNoCC.mkDerivation (finalAttrs: {
+-  pname = "winbox";
+-  version = "3.43";
 -
--  # Notes:
--  # * SSH support does not require `openssh` on PATH, because turbovnc
--  #   uses a built-in SSH client ("JSch fork"), as commented on e.g.:
--  #   https://github.com/TurboVNC/turbovnc/releases/tag/3.2.1beta1
--  #
--  # TODO:
--  # * Build outputs that are unclear:
--  #   * `-- FONT_ENCODINGS_DIRECTORY = /var/empty/share/X11/fonts/encodings`
--  #     Maybe relevant what the tigervnc and tightvnc derivations
--  #     do with their `fontDirectories`?
--  #   * `XORG_REGISTRY_PATH = /var/empty/lib64/xorg`
--  #   * The thing about xorg `protocol.txt`
--  # * Add `enableClient ? true` flag that disables the client GUI
--  #   so that the server can be built without openjdk dependency.
--  # * Perhaps allow to build the client on non-Linux platforms.
+-  src = fetchurl (
+-    if (wine.meta.mainProgram == "wine64") then
+-      {
+-        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox64.exe";
+-        hash = "sha256-W0HPUf2B6NCCaH9rUiFZz0q6IubfjtxIZyHU4JUHtuk=";
+-      }
+-    else
+-      {
+-        url = "https://download.mikrotik.com/routeros/winbox/${finalAttrs.version}/winbox.exe";
+-        hash = "sha256-pAOOTgmjQoXI2o2MKTDuOOpb7q0rb/zWATDNyAMOLms=";
+-      }
+-  );
+-
+-  dontUnpack = true;
 -
 -  nativeBuildInputs = [
--    cmake
--    makeWrapper
--    openjdk_headless
--    pkg-config
--    python3
+-    makeBinaryWrapper
+-    copyDesktopItems
 -  ];
 -
--  buildInputs = [
--    bzip2
--    dri-pkgconfig-stub
--    freetype
--    libGL # for -DTVNC_SYSTEMX11=1
--    libgbm
--    libjpeg_turbo
--    openssl
--    pam
--    perl
--    libfontenc # for -DTVNC_SYSTEMX11=1
--    libsm
--    libx11
--    libxdamage # for -DTVNC_SYSTEMX11=1
--    libxdmcp # for -DTVNC_SYSTEMX11=1
--    libxext
--    libxfont_2 # for -DTVNC_SYSTEMX11=1
--    libxkbfile # for -DTVNC_SYSTEMX11=1
--    libxshmfence
--    libxi
--    mesa-gl-headers # for -DTVNC_SYSTEMX11=1
--    pixman # for -DTVNC_SYSTEMX11=1
--    xorgproto
--    xtrans # for -DTVNC_SYSTEMX11=1
--  ];
+-  installPhase = ''
+-    runHook preInstall
 -
--  postPatch = ''
--    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "Xfont2" X11_Xfont2_LIB' 'set(X11_Xfont2_LIB ${libxfont_2}/lib/libXfont2.so)  #'
--    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "fontenc" X11_Fontenc_LIB' 'set(X11_Fontenc_LIB ${libfontenc}/lib/libfontenc.so)  #'
--    substituteInPlace unix/Xvnc/CMakeLists.txt --replace 'string(REGEX REPLACE "X11" "pixman-1" X11_Pixman_LIB' 'set(X11_Pixman_LIB ${pixman}/lib/libpixman-1.so)  #'
+-    mkdir -p $out/{bin,libexec,share/pixmaps}
+-
+-    ln -s "${icon}" "$out/share/pixmaps/winbox.png"
+-
+-    makeWrapper ${lib.getExe wine} $out/bin/winbox \
+-      --add-flags $src
+-
+-    runHook postInstall
 -  '';
 -
--  cmakeFlags = [
--    # For the 3D software rendering built into TurboVNC, pass the path
--    # to the swrast dri driver in Mesa.
--    # Can also be given at runtime to its `Xvnc` as:
--    #   -dridir /nix/store/...-mesa-20.1.10-drivers/lib/dri/
--    "-DXORG_DRI_DRIVER_PATH=${libGL.driverLink}/lib/dri"
--    # The build system doesn't find these files automatically.
--    "-DXKB_BASE_DIRECTORY=${xkeyboard_config}/share/X11/xkb"
--    "-DXKB_BIN_DIRECTORY=${xkbcomp}/bin"
--    # use system libs
--    # TurboVNC >= 3.1.4 no longer needs overrides to use system libraries
--    # instead of bundling them, see
--    # https://github.com/TurboVNC/turbovnc/releases/tag/3.2.1beta1:
--    # >  The TVNC_SYSTEMLIBS and TVNC_SYSTEMX11 CMake variables have been removed,
--    # > and the build system now behaves as if those variables are always on.
--    # > A new CMake variable (TVNC_ZLIBNG) can be used on x86 platforms
--    # > to disable the in-tree SIMD-accelerated zlib-ng implementation
--    # > and build against the system-supplied zlib implementation.
--    #
--    # We'd like to build against nixpkgs's `zlib-ng`, but if we pass
--    # `-DTVNC_ZLIBNG=0`, the above logic seems to imply that it looks
--    # for normal zlib as well, and the `./configure` output prints
--    #     -- zlib-ng disabled (TVNC_ZLIBNG = 0)
--    #     -- Found ZLIB: /nix/store/<...>/lib/libz.so (found version "1.3.1")
--    # so that seems to use normal `zlib`, even though it's not declared
--    # as a dependency here (probably it's part of `stdenv`).
--    # So for now, we use TruboVNC's in-tree `zlib-ng`.
--    #     "-DTVNC_ZLIBNG=0" # not given currently as explained above
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "winbox";
+-      desktopName = "Winbox";
+-      comment = "GUI administration for Mikrotik RouterOS";
+-      exec = "winbox";
+-      icon = "winbox";
+-      categories = [ "Utility" ];
+-    })
 -  ];
--
--  postInstall = ''
--    # turbovnc dlopen()s libssl.so depending on the requested encryption.
--    wrapProgram $out/bin/Xvnc \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ openssl ]}
--
--    # `twm` is the default window manager that `vncserver` tries to start,
--    # and it has minimal dependencies (no non-Xorg).
--    # (This default is written by `vncserver` to `~/.vnc/xstartup.turbovnc`,
--    # see https://github.com/TurboVNC/turbovnc/blob/ffdb57d9/unix/vncserver.in#L201.)
--    # It checks for it using `which twm`.
--    # vncserver needs also needs `xauth` and we add in `xterm` for convenience
--    wrapProgram $out/bin/vncserver \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          which
--          tab-window-manager
--          xauth
--          xterm
--        ]
--      }
--
--    # Patch /usr/bin/perl
--    patchShebangs $out/bin/vncserver
--
--    # The viewer is in Java and requires `JAVA_HOME` (which is a single
--    # path, cannot be multiple separated paths).
--    # For SSH support, `ssh` is required on `PATH`.
--    wrapProgram $out/bin/vncviewer \
--      --set JAVA_HOME "${lib.makeLibraryPath [ openjdk ]}/openjdk" \
--      --prefix PATH : ${lib.makeBinPath [ openssh ]}
--  '';
--
--  passthru.tests.turbovnc-headless-server = nixosTests.turbovnc-headless-server;
 -
 -  meta = {
--    homepage = "https://turbovnc.org/";
--    license = lib.licenses.gpl2Plus;
--    description = "High-speed version of VNC derived from TightVNC";
--    maintainers = with lib.maintainers; [ nh2 ];
--    platforms = with lib.platforms; linux;
--    changelog = "https://github.com/TurboVNC/turbovnc/blob/${finalAttrs.version}/ChangeLog.md";
+-    description = "Graphical configuration utility for RouterOS-based devices";
+-    homepage = "https://mikrotik.com";
+-    downloadPage = "https://mikrotik.com/download";
+-    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.unfree;
+-    mainProgram = "winbox";
+-    maintainers = with lib.maintainers; [ yrd ];
 -  };
 -})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b03b18c12676..2c1865e2018e 100644
+index 2c1865e2018e..954a9fa90031 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3739,11 +3739,6 @@ with pkgs;
+@@ -1066,9 +1066,6 @@ with pkgs;
+   waydroid-nftables = waydroid.override { withNftables = true; };
  
-   truecrack-cuda = truecrack.override { cudaSupport = true; };
- 
--  turbovnc = callPackage ../tools/admin/turbovnc {
--    # fontDirectories = [ font-adobe-75dpi font-misc-misc font-cursor-misc font-bh-lucidatypewriter-75dpi ];
--    libjpeg_turbo = libjpeg_turbo.override { enableJava = true; };
+   winbox = winbox3;
+-  winbox3 = callPackage ../tools/admin/winbox {
+-    wine = wineWowPackages.stable;
 -  };
--
-   unbound-with-systemd = unbound.override {
-     withSystemd = true;
-   };
+ 
+   yabridge = callPackage ../tools/audio/yabridge {
+     wine = wineWowPackages.yabridge;
