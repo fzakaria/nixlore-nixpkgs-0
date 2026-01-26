@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyroscope: 1.17.1 -> 1.18.0
-Date: Mon, 26 Jan 2026 22:49:48 +0000
-Message-ID: <482862.merged.1769467788@nixpkgs.nixlore.dev>
-In-Reply-To: <482862@nixpkgs.nixlore.dev>
-References: <482862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.040 -> 5.044
+Date: Mon, 26 Jan 2026 22:51:39 +0000
+Message-ID: <482634.c3802136747@nixpkgs.nixlore.dev>
+In-Reply-To: <482634@nixpkgs.nixlore.dev>
+References: <482634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482862
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482634#issuecomment-3802136747
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10a2d38b5451e5f85a22a32978b6d01010d4acbe.
+This includes a version of #483150 which is still being reviewed there, and should not be merged as-is.
