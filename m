@@ -1,21 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
-Date: Mon, 26 Jan 2026 09:00:49 +0000
-Message-ID: <483150.c3798520680@nixpkgs.nixlore.dev>
-In-Reply-To: <483150@nixpkgs.nixlore.dev>
-References: <483150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyairobotrest: 0.2.0 -> 0.3.0
+Date: Mon, 26 Jan 2026 09:11:44 +0000
+Message-ID: <483313.c3798563562@nixpkgs.nixlore.dev>
+In-Reply-To: <483313@nixpkgs.nixlore.dev>
+References: <483313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3798520680
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483313#issuecomment-3798563562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Circular reasoning are giving me headaches :) could you clarify a bit more please?
+## `nixpkgs-review` result
 
-You're saying that this PR should be the first to be merged, but it might fail because of missing `magic-vlsi` fix from #483019.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Then, in #483019, you're writing: `Nix review might fail because of the missing or-tools fix.`
+Command: `nixpkgs-review pr 483313`
+Commit: `805ef46f3b75a9d4723d87ff208547eedc59d4ab`
 
-IMO, if those patches are meant to be merged **TOGETHER**, **AT THE SAME TIME**, then only 1 PR must be opened, not 2.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.pyairobotrest
+- python313Packages.pyairobotrest.dist
+- python314Packages.pyairobotrest
+- python314Packages.pyairobotrest.dist
+- tests.home-assistant-component-tests.airobot
