@@ -1,13 +1,13 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] haskellPackages.reanimate: unbreak
-Date: Mon, 26 Jan 2026 12:55:31 +0000
-Message-ID: <475922.rc2727506760@nixpkgs.nixlore.dev>
-In-Reply-To: <475922.patch.9ddef6a59861@nixpkgs.nixlore.dev>
-References: <475922@nixpkgs.nixlore.dev> <475922.patch.9ddef6a59861@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 14:36:02 +0000
+Message-ID: <475922.rc2727855016@nixpkgs.nixlore.dev>
+In-Reply-To: <475922.rc2727506760@nixpkgs.nixlore.dev>
+References: <475922@nixpkgs.nixlore.dev> <475922.rc2727506760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475922#discussion_r2727506760
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475922#discussion_r2727855016
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  reanimate = overrideCabal (drv: {
 > +    # file in Hackage but not on github, need to remove here
 
-Why do you need to remove it? Because otherwise the patch doesn’t apply? Maybe better to modify the patch then?
+> better to modify the patch
+
+That specific file is [not on GitHub](https://github.com/NixOS/nixpkgs/pull/475922#discussion_r2665594590), but still in Hackage where Nix pulls the source code from, so I can't remove it in a patch converted from a GitHub PR. Unless you would prefer I manually add such a patch to `patches`, or git init `reanimate` from said tarball and patch from there?
