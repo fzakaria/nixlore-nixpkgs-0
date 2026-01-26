@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] unetbootin: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:13 +0000
-Message-ID: <483842.patch.27b5db0b8290@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] swftools: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:14 +0000
+Message-ID: <483842.patch.777f5590d305@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/27b5db0b82904009e76f709f6cea3510720ae973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/777f5590d305c71bf9008d31c12733a4e785c87b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,214 +14,187 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/un/unetbootin/package.nix   | 88 +++++++++++++++++++++++
- pkgs/tools/cd-dvd/unetbootin/default.nix | 91 ------------------------
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 88 insertions(+), 93 deletions(-)
- create mode 100644 pkgs/by-name/un/unetbootin/package.nix
- delete mode 100644 pkgs/tools/cd-dvd/unetbootin/default.nix
+ pkgs/by-name/sw/swftools/package.nix     | 50 ++++++++++++++++++++++++
+ pkgs/by-name/sw/swftools/swftools.patch  | 17 ++++++++
+ pkgs/tools/video/swftools/default.nix    | 50 ------------------------
+ pkgs/tools/video/swftools/swftools.patch | 17 --------
+ pkgs/top-level/all-packages.nix          |  4 --
+ 5 files changed, 67 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/sw/swftools/package.nix
+ create mode 100644 pkgs/by-name/sw/swftools/swftools.patch
+ delete mode 100644 pkgs/tools/video/swftools/default.nix
+ delete mode 100644 pkgs/tools/video/swftools/swftools.patch
 
-diff --git a/pkgs/by-name/un/unetbootin/package.nix b/pkgs/by-name/un/unetbootin/package.nix
+diff --git a/pkgs/by-name/sw/swftools/package.nix b/pkgs/by-name/sw/swftools/package.nix
 new file mode 100644
-index 000000000000..f0179e7ec99c
+index 000000000000..4f9b6a76d073
 --- /dev/null
-+++ b/pkgs/by-name/un/unetbootin/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/sw/swftools/package.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
-+  stdenv,
-+  coreutils,
-+  fetchFromGitHub,
-+  mtools,
-+  p7zip,
-+  qt5,
-+  syslinux,
-+  util-linux,
-+  which,
++  gccStdenv,
++  fetchurl,
++  freetype,
++  libjpeg,
++  zlib,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "unetbootin";
-+  version = "702";
++gccStdenv.mkDerivation rec {
++  pname = "swftools";
++  version = "0.9.2";
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-psX15XicPXAsd36BhuvK0G3GQS8hV/hazzO0HByCqV4=";
++  src = fetchurl {
++    url = "http://www.swftools.org/${pname}-${version}.tar.gz";
++    sha256 = "1w81dyi81019a6jmnm5z7fzarswng27lg1d4k4d5llxzqszr2s5z";
 +  };
 +
-+  setSourceRoot = ''
-+    sourceRoot=$(echo */src/unetbootin)
-+  '';
++  patches = [ ./swftools.patch ];
 +
 +  buildInputs = [
-+    qt5.qtbase
-+    qt5.qttools
-+    qt5.qmake
-+  ];
-+
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+  # Lots of nice hard-coded paths...
-+  postPatch = ''
-+    substituteInPlace unetbootin.cpp \
-+      --replace /bin/df             ${coreutils}/bin/df \
-+      --replace /sbin/blkid         ${util-linux}/sbin/blkid \
-+      --replace /sbin/fdisk         ${util-linux}/sbin/fdisk \
-+      --replace /sbin/sfdisk        ${util-linux}/sbin/sfdisk \
-+      --replace /usr/bin/syslinux   ${syslinux}/bin/syslinux \
-+      --replace /usr/bin/extlinux   ${syslinux}/sbin/extlinux \
-+      --replace /usr/share/syslinux ${syslinux}/share/syslinux
-+
-+    substituteInPlace main.cpp \
-+      --replace /usr/share/unetbootin $out/share/unetbootin
-+
-+    substituteInPlace unetbootin.desktop \
-+      --replace /usr/bin $out/bin
-+  '';
-+
-+  preConfigure = ''
-+    lupdate unetbootin.pro
-+    lrelease unetbootin.pro
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 -t $out/bin                unetbootin
-+    install -Dm644 -t $out/share/unetbootin   unetbootin_*.qm
-+    install -Dm644 -t $out/share/applications unetbootin.desktop
-+
-+    runHook postInstall
-+  '';
-+
-+  qtWrapperArgs = [
-+    "--prefix PATH : ${
-+      lib.makeBinPath [
-+        mtools
-+        p7zip
-+        which
-+      ]
-+    }"
-+    "--set QT_X11_NO_MITSHM 1"
++    freetype
++    libjpeg
++    zlib
 +  ];
 +
 +  meta = {
-+    description = "Tool to create bootable live USB drives from ISO images";
-+    homepage = "https://unetbootin.github.io/";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "unetbootin";
++    description = "Collection of SWF manipulation and creation utilities";
++    homepage = "http://www.swftools.org/about.html";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.koral ];
++    platforms = lib.platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2017-10976"
++      "CVE-2017-11096"
++      "CVE-2017-11097"
++      "CVE-2017-11098"
++      "CVE-2017-11099"
++      "CVE-2017-11100"
++      "CVE-2017-11101"
++      "CVE-2017-16711"
++      "CVE-2017-16793"
++      "CVE-2017-16794"
++      "CVE-2017-16796"
++      "CVE-2017-16797"
++      "CVE-2017-16868"
++      "CVE-2017-16890"
++    ];
 +  };
 +}
-diff --git a/pkgs/tools/cd-dvd/unetbootin/default.nix b/pkgs/tools/cd-dvd/unetbootin/default.nix
+diff --git a/pkgs/by-name/sw/swftools/swftools.patch b/pkgs/by-name/sw/swftools/swftools.patch
+new file mode 100644
+index 000000000000..c7eb89f9b3e0
+--- /dev/null
++++ b/pkgs/by-name/sw/swftools/swftools.patch
+@@ -0,0 +1,17 @@
++--- a/swfs/Makefile.in.orig
+++++ b/swfs/Makefile.in
++@@ -41,10 +41,10 @@ install:
++ 	$(INSTALL_DATA) ./PreLoaderTemplate.swf $(pkgdatadir)/swfs/PreLoaderTemplate.swf
++ 	$(INSTALL_DATA) ./tessel_loader.swf $(pkgdatadir)/swfs/tessel_loader.swf
++ 	$(INSTALL_DATA) ./swft_loader.swf $(pkgdatadir)/swfs/swft_loader.swf
++-	rm -f $(pkgdatadir)/swfs/default_viewer.swf -o -L $(pkgdatadir)/swfs/default_viewer.swf
++-	$(LN_S) $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf
++-	rm -f $(pkgdatadir)/swfs/default_loader.swf -o -L $(pkgdatadir)/swfs/default_loader.swf
++-	$(LN_S) $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf
+++	rm -f $(pkgdatadir)/swfs/default_viewer.swf # -o -L $(pkgdatadir)/swfs/default_viewer.swf
+++	$(LN_S) $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf
+++	rm -f $(pkgdatadir)/swfs/default_loader.swf # -o -L $(pkgdatadir)/swfs/default_loader.swf
+++	$(LN_S) $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf
++ 		
++ uninstall:
++ 	$(UNINSTALL_DATA) $(pkgdatadir)/swfs/simple_viewer.swf
+diff --git a/pkgs/tools/video/swftools/default.nix b/pkgs/tools/video/swftools/default.nix
 deleted file mode 100644
-index c51e3b8a9df0..000000000000
---- a/pkgs/tools/cd-dvd/unetbootin/default.nix
+index 60ab7234fa84..000000000000
+--- a/pkgs/tools/video/swftools/default.nix
 +++ /dev/null
-@@ -1,91 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  coreutils,
--  fetchFromGitHub,
--  mtools,
--  p7zip,
--  wrapQtAppsHook,
--  qtbase,
--  qttools,
--  qmake,
--  syslinux,
--  util-linux,
--  which,
+-  fetchurl,
+-  freetype,
+-  libjpeg,
+-  zlib,
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "unetbootin";
--  version = "702";
+-  pname = "swftools";
+-  version = "0.9.2";
 -
--  src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-psX15XicPXAsd36BhuvK0G3GQS8hV/hazzO0HByCqV4=";
+-  src = fetchurl {
+-    url = "http://www.swftools.org/${pname}-${version}.tar.gz";
+-    sha256 = "1w81dyi81019a6jmnm5z7fzarswng27lg1d4k4d5llxzqszr2s5z";
 -  };
 -
--  setSourceRoot = ''
--    sourceRoot=$(echo */src/unetbootin)
--  '';
+-  patches = [ ./swftools.patch ];
 -
 -  buildInputs = [
--    qtbase
--    qttools
--    qmake
--  ];
--
--  nativeBuildInputs = [ wrapQtAppsHook ];
--
--  # Lots of nice hard-coded paths...
--  postPatch = ''
--    substituteInPlace unetbootin.cpp \
--      --replace /bin/df             ${coreutils}/bin/df \
--      --replace /sbin/blkid         ${util-linux}/sbin/blkid \
--      --replace /sbin/fdisk         ${util-linux}/sbin/fdisk \
--      --replace /sbin/sfdisk        ${util-linux}/sbin/sfdisk \
--      --replace /usr/bin/syslinux   ${syslinux}/bin/syslinux \
--      --replace /usr/bin/extlinux   ${syslinux}/sbin/extlinux \
--      --replace /usr/share/syslinux ${syslinux}/share/syslinux
--
--    substituteInPlace main.cpp \
--      --replace /usr/share/unetbootin $out/share/unetbootin
--
--    substituteInPlace unetbootin.desktop \
--      --replace /usr/bin $out/bin
--  '';
--
--  preConfigure = ''
--    lupdate unetbootin.pro
--    lrelease unetbootin.pro
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 -t $out/bin                unetbootin
--    install -Dm644 -t $out/share/unetbootin   unetbootin_*.qm
--    install -Dm644 -t $out/share/applications unetbootin.desktop
--
--    runHook postInstall
--  '';
--
--  qtWrapperArgs = [
--    "--prefix PATH : ${
--      lib.makeBinPath [
--        mtools
--        p7zip
--        which
--      ]
--    }"
--    "--set QT_X11_NO_MITSHM 1"
+-    freetype
+-    libjpeg
+-    zlib
 -  ];
 -
 -  meta = {
--    description = "Tool to create bootable live USB drives from ISO images";
--    homepage = "https://unetbootin.github.io/";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    mainProgram = "unetbootin";
+-    description = "Collection of SWF manipulation and creation utilities";
+-    homepage = "http://www.swftools.org/about.html";
+-    license = lib.licenses.gpl2Only;
+-    maintainers = [ lib.maintainers.koral ];
+-    platforms = lib.platforms.unix;
+-    knownVulnerabilities = [
+-      "CVE-2017-10976"
+-      "CVE-2017-11096"
+-      "CVE-2017-11097"
+-      "CVE-2017-11098"
+-      "CVE-2017-11099"
+-      "CVE-2017-11100"
+-      "CVE-2017-11101"
+-      "CVE-2017-16711"
+-      "CVE-2017-16793"
+-      "CVE-2017-16794"
+-      "CVE-2017-16796"
+-      "CVE-2017-16797"
+-      "CVE-2017-16868"
+-      "CVE-2017-16890"
+-    ];
 -  };
 -}
+diff --git a/pkgs/tools/video/swftools/swftools.patch b/pkgs/tools/video/swftools/swftools.patch
+deleted file mode 100644
+index c7eb89f9b3e0..000000000000
+--- a/pkgs/tools/video/swftools/swftools.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+---- a/swfs/Makefile.in.orig
+-+++ b/swfs/Makefile.in
+-@@ -41,10 +41,10 @@ install:
+- 	$(INSTALL_DATA) ./PreLoaderTemplate.swf $(pkgdatadir)/swfs/PreLoaderTemplate.swf
+- 	$(INSTALL_DATA) ./tessel_loader.swf $(pkgdatadir)/swfs/tessel_loader.swf
+- 	$(INSTALL_DATA) ./swft_loader.swf $(pkgdatadir)/swfs/swft_loader.swf
+--	rm -f $(pkgdatadir)/swfs/default_viewer.swf -o -L $(pkgdatadir)/swfs/default_viewer.swf
+--	$(LN_S) $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf
+--	rm -f $(pkgdatadir)/swfs/default_loader.swf -o -L $(pkgdatadir)/swfs/default_loader.swf
+--	$(LN_S) $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf
+-+	rm -f $(pkgdatadir)/swfs/default_viewer.swf # -o -L $(pkgdatadir)/swfs/default_viewer.swf
+-+	$(LN_S) $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf
+-+	rm -f $(pkgdatadir)/swfs/default_loader.swf # -o -L $(pkgdatadir)/swfs/default_loader.swf
+-+	$(LN_S) $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf
+- 		
+- uninstall:
+- 	$(UNINSTALL_DATA) $(pkgdatadir)/swfs/simple_viewer.swf
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 954a9fa90031..3a5ab01cdb65 100644
+index 3a5ab01cdb65..703108f292c6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3675,8 +3675,6 @@ with pkgs;
-     withPython = true;
+@@ -6259,10 +6259,6 @@ with pkgs;
+     stdenv = if stdenv.hostPlatform.isDarwin then gccStdenv else stdenv;
    };
  
--  unetbootin = libsForQt5.callPackage ../tools/cd-dvd/unetbootin { };
+-  swftools = callPackage ../tools/video/swftools {
+-    stdenv = gccStdenv;
+-  };
 -
-   unrpa = with python3Packages; toPythonApplication unrpa;
- 
-   usort = with python3Packages; toPythonApplication usort;
+   teensyduino = arduino-core.override {
+     withGui = true;
+     withTeensyduino = true;
