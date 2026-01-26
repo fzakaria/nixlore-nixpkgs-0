@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2026-01-19 -> 0-unstable-2026-01-28
-Date: Mon, 26 Jan 2026 21:45:13 +0000
-Message-ID: <484165.patch.893d565f1d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <484165@nixpkgs.nixlore.dev>
-References: <484165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uptime-kuma: Add Felix Singer as maintainer
+Date: Mon, 26 Jan 2026 21:45:45 +0000
+Message-ID: <484166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484165/commits/893d565f1d0d1681cd1ca97c77376acb35d355d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484166
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index f21fe82b67ff..602bf7f817f1 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-01-19";
-+  version = "0-unstable-2026-01-28";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "f86e195017fb1595c2622bca3c95e88198194784";
--    hash = "sha256-Cd3vFpB66Bymv/Zjzd4XO3qJn5vaSnkWV1i5IxtaXXc=";
-+    rev = "21eb24f86d785b1c631161f03057b22c160182c0";
-+    hash = "sha256-gGjSbkhy6ykEin8Bci6xHNII2MdEzLcUPr/dU6IwlIw=";
-     fetchSubmodules = true;
-   };
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484166
+base-commit: 66c1d93131caf3a61218a2ec5f2d4c7396e74081
