@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.384 -> 0.0.394
-Date: Mon, 26 Jan 2026 22:51:08 +0000
-Message-ID: <483880.merged.1769467868@nixpkgs.nixlore.dev>
-In-Reply-To: <483880@nixpkgs.nixlore.dev>
-References: <483880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: 3.0.0.dev47-unstable-2026-01-12 -> 3.0.0.dev49
+Date: Mon, 26 Jan 2026 22:53:49 +0000
+Message-ID: <483605.c3802145914@nixpkgs.nixlore.dev>
+In-Reply-To: <483605@nixpkgs.nixlore.dev>
+References: <483605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483880
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483605#issuecomment-3802145914
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b315cdf1bbc45b0289b49e02aff720f46577344.
+This includes a version of #483150 which is still being reviewed there, as well as a version of #483019 which was already merged, and should not be merged as-is.
