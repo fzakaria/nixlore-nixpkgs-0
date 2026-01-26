@@ -1,17 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ducker: 0.5.6 -> 0.5.7
-Date: Mon, 26 Jan 2026 21:54:59 +0000
-Message-ID: <483825.r3708192068@nixpkgs.nixlore.dev>
-In-Reply-To: <483825@nixpkgs.nixlore.dev>
-References: <483825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netutils: 1.15.2 -> 1.16.0
+Date: Mon, 26 Jan 2026 21:55:06 +0000
+Message-ID: <483614.merged.1769464506@nixpkgs.nixlore.dev>
+In-Reply-To: <483614@nixpkgs.nixlore.dev>
+References: <483614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483825#pullrequestreview-3708192068
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483614
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+Merged into master as 892a4046a680000914ffeb3121ae9104bd5b3f93.
