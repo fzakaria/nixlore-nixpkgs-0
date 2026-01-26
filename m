@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.leap-nvim: 0-unstable-2025-12-08 -> 0-unstable-2026-01-25
-Date: Mon, 26 Jan 2026 15:50:09 +0000
-Message-ID: <484048.merged.1769442609@nixpkgs.nixlore.dev>
-In-Reply-To: <484048@nixpkgs.nixlore.dev>
-References: <484048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update OpenStack packages
+Date: Mon, 26 Jan 2026 15:57:53 +0000
+Message-ID: <483651.r3706735260@nixpkgs.nixlore.dev>
+In-Reply-To: <483651@nixpkgs.nixlore.dev>
+References: <483651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484048
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483651#pullrequestreview-3706735260
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91935c000c949c6bb87b6040fc6c69088f67d0f9.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
