@@ -1,50 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuplot: remove nulls from inputs
-Date: Mon, 26 Jan 2026 14:25:19 +0000
-Message-ID: <484035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuplot: remove nulls from inputs
+Date: Mon, 26 Jan 2026 14:25:20 +0000
+Message-ID: <484035.patch.8255b06ccb98@nixpkgs.nixlore.dev>
+In-Reply-To: <484035@nixpkgs.nixlore.dev>
+References: <484035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484035/commits/8255b06ccb98ecf036f89613c93343f429170393
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with:
-```
-nix-build --builders "" --expr 'with import ./. { }; gnuplot.override { withTeXLive = true; withLua = true; withCaca = true; aquaterm = true; withWxGTK = true; withQt = true; }'
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484035
-base-commit: d7eb1c60ad4361f21c3d71d7fd070003098c2810
+ pkgs/tools/graphics/gnuplot/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index b94567b12009..637d74873aed 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -17,16 +17,16 @@
+   lua,
+   withCaca ? false,
+   libcaca,
+-  libX11 ? null,
+-  libXt ? null,
+-  libXpm ? null,
+-  libXaw ? null,
++  libX11,
++  libXt,
++  libXpm,
++  libXaw,
+   aquaterm ? false,
+   withWxGTK ? false,
+   wxGTK32,
+-  fontconfig ? null,
+-  gnused ? null,
+-  coreutils ? null,
++  fontconfig,
++  gnused,
++  coreutils,
+   withQt ? false,
+   mkDerivation,
+   qttools,
+@@ -34,16 +34,15 @@
+   qtsvg,
+ }:
+ 
+-assert libX11 != null -> (fontconfig != null && gnused != null && coreutils != null);
+ let
+-  withX = libX11 != null && !aquaterm && !stdenv.hostPlatform.isDarwin;
++  withX = !aquaterm && !stdenv.hostPlatform.isDarwin;
+ in
+ (if withQt then mkDerivation else stdenv.mkDerivation) rec {
+   pname = "gnuplot";
+   version = "6.0.4";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/gnuplot/${pname}-${version}.tar.gz";
++    url = "mirror://sourceforge/gnuplot/gnuplot-${version}.tar.gz";
+     sha256 = "sha256-RY2UdpYl5z1fYjJQD0nLrcsrGDOA1D0iZqD5cBrrnFs=";
+   };
+ 
