@@ -1,57 +1,64 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] renovate: remove top-level override
-Date: Mon, 26 Jan 2026 03:30:41 +0000
-Message-ID: <483859.patch.0849763b7784@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] aegisub: remove overrides from all-package.nix
+Date: Mon, 26 Jan 2026 03:30:42 +0000
+Message-ID: <483859.patch.65bafefd5c14@nixpkgs.nixlore.dev>
 In-Reply-To: <483859@nixpkgs.nixlore.dev>
 References: <483859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859/commits/0849763b7784aba00ba7bf7bec79c49acc857b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859/commits/65bafefd5c14ba2206cf0fcf154e248fa2b576fe
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The config option was introduced in
+9361acfff13586840a41e16496c28dc27848671d, this should just be done via
+overlays today.
 ---
- pkgs/by-name/re/renovate/package.nix | 5 ++++-
- pkgs/top-level/all-packages.nix      | 4 ----
- 2 files changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/ae/aegisub/package.nix | 6 +++++-
+ pkgs/top-level/all-packages.nix     | 7 -------
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 5975d14d314f..aa6d3cdbc192 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   makeWrapper,
--  nodejs,
-+  nodejs_22,
-   pnpm_10,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-@@ -14,6 +14,9 @@
-   nix-update-script,
-   yq-go,
+diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+index 5571e8051691..2f6110a33b19 100644
+--- a/pkgs/by-name/ae/aegisub/package.nix
++++ b/pkgs/by-name/ae/aegisub/package.nix
+@@ -39,6 +39,10 @@
+   useBundledLuaJIT ? false,
  }:
+ 
 +let
-+  nodejs = nodejs_22;
++  luajit' = luajit.override { enable52Compat = true; };
 +in
++
  stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
-   version = "42.83.1";
+   pname = "aegisub";
+   version = "3.4.2";
+@@ -82,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals portaudioSupport [ portaudio ]
+   ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
+   ++ lib.optionals spellcheckSupport [ hunspell ]
+-  ++ lib.optionals (!useBundledLuaJIT) [ luajit ];
++  ++ lib.optionals (!useBundledLuaJIT) [ luajit' ];
+ 
+   mesonFlags = [
+     (lib.mesonEnable "alsa" alsaSupport)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f126d97613f4..1630324bfd23 100644
+index 1630324bfd23..39c828445c6d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7788,10 +7788,6 @@ with pkgs;
-   librdf_redland = callPackage ../development/libraries/librdf/redland.nix { };
-   redland = librdf_redland; # added 2018-04-25
+@@ -956,13 +956,6 @@ with pkgs;
  
--  renovate = callPackage ../by-name/re/renovate/package.nix {
--    nodejs = nodejs_22;
--  };
+   opnplug = adlplug.override { type = "OPN"; };
+ 
+-  aegisub = callPackage ../by-name/ae/aegisub/package.nix (
+-    {
+-      luajit = luajit.override { enable52Compat = true; };
+-    }
+-    // (config.aegisub or { })
+-  );
 -
-   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
-     useQt6 = true;
+   acme-client = callPackage ../tools/networking/acme-client {
+     stdenv = gccStdenv;
    };
