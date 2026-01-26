@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srsran: 23.11 -> 25_10
-Date: Mon, 26 Jan 2026 10:54:02 +0000
-Message-ID: <483942.patch.c57c2b8c73a5@nixpkgs.nixlore.dev>
-In-Reply-To: <483942@nixpkgs.nixlore.dev>
-References: <483942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.76.0 -> 1.0.0
+Date: Mon, 26 Jan 2026 10:54:09 +0000
+Message-ID: <483917.c3798978217@nixpkgs.nixlore.dev>
+In-Reply-To: <483917@nixpkgs.nixlore.dev>
+References: <483917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483942/commits/c57c2b8c73a504f5b6f8db2829a9d3ab83ebb25c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483917#issuecomment-3798978217
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/srsran/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sr/srsran/package.nix b/pkgs/by-name/sr/srsran/package.nix
-index 7d2193c219f2..73f568c25815 100644
---- a/pkgs/by-name/sr/srsran/package.nix
-+++ b/pkgs/by-name/sr/srsran/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "srsran";
--  version = "23.11";
-+  version = "25_10";
- 
-   src = fetchFromGitHub {
-     owner = "srsran";
-     repo = "srsran";
-     rev = "release_${builtins.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-3cQMZ75I4cyHpik2d/eBuzw7M4OgbKqroCddycw4uW8=";
-+    sha256 = "sha256-DwQ4u17m8D5RqX3OIYSyeE5+51sLah1qchRcwlX5i0A=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483917`
+Commit: `208341bdf2b744326317ed660633b61e970c42ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist
+- python314Packages.pyswitchbot
+- python314Packages.pyswitchbot.dist
+- tests.home-assistant-component-tests.mopeka
+- tests.home-assistant-component-tests.shelly
+- tests.home-assistant-component-tests.switchbot
