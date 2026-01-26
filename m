@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 6.18 -> 6.18.7
-Date: Mon, 26 Jan 2026 13:46:08 +0000
-Message-ID: <483627.merged.1769435168@nixpkgs.nixlore.dev>
-In-Reply-To: <483627@nixpkgs.nixlore.dev>
-References: <483627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: use stdenv.mkDerivation instead of qt5.mkDerivation
+Date: Mon, 26 Jan 2026 13:46:56 +0000
+Message-ID: <483875.r3706106783@nixpkgs.nixlore.dev>
+In-Reply-To: <483875@nixpkgs.nixlore.dev>
+References: <483875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483627
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483875#pullrequestreview-3706106783
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b6ca655581a8389e2d5e9ff612245cdddd3a0b52.
+We should not add the wrapper twice
