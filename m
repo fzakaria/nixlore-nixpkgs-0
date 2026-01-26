@@ -1,17 +1,15 @@
-From: "inarlett" <inarlett@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python313Packages.torch:MES failed to respond to msg=REMOVE_QUEUE
-Date: Mon, 26 Jan 2026 00:39:05 +0000
-Message-ID: <476250.c3797483481@nixpkgs.nixlore.dev>
-In-Reply-To: <476250@nixpkgs.nixlore.dev>
-References: <476250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bino3d: 2.5 -> 2.6, fix build, move to by-name
+Date: Mon, 26 Jan 2026 00:45:32 +0000
+Message-ID: <476484.merged.1769388332@nixpkgs.nixlore.dev>
+In-Reply-To: <476484@nixpkgs.nixlore.dev>
+References: <476484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476250#issuecomment-3797483481
-X-GitHub-Login: inarlett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476484
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no problem, since updated nixpkgs to 26.05, it works
-
-https://github.com/user-attachments/assets/52677156-d546-4cb9-a898-cd8e5526ed23
+Merged into master as ba18cdfd960c4bbc8a4195052e0227d0133be9a2.
