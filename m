@@ -1,38 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
-Date: Mon, 26 Jan 2026 21:07:20 +0000
-Message-ID: <484147.c3801758514@nixpkgs.nixlore.dev>
-In-Reply-To: <484147@nixpkgs.nixlore.dev>
-References: <484147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual: 7.3.0 -> 7.4.0
+Date: Mon, 26 Jan 2026 21:08:11 +0000
+Message-ID: <484144.r3708004393@nixpkgs.nixlore.dev>
+In-Reply-To: <484144@nixpkgs.nixlore.dev>
+References: <484144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147#issuecomment-3801758514
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484144#pullrequestreview-3708004393
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484147`
-Commit: `001f6c68061d8e143bd693dc6a34e01404b3e231`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.bokeh-sampledata
-- python313Packages.bokeh-sampledata.dist
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.intake
-- python313Packages.intake.dist
-- python314Packages.bokeh-sampledata
-- python314Packages.bokeh-sampledata.dist
-- python314Packages.hvplot
-- python314Packages.hvplot.dist
-- python314Packages.intake
-- python314Packages.intake.dist
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
