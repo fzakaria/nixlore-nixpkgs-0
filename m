@@ -1,47 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.bokeh-sampledata: fetch from GitHub
-Date: Mon, 26 Jan 2026 20:56:36 +0000
-Message-ID: <484147.patch.bed6b21f30aa@nixpkgs.nixlore.dev>
-In-Reply-To: <484147@nixpkgs.nixlore.dev>
-References: <484147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fresh-editor: 0.1.88 -> 0.1.90
+Date: Mon, 26 Jan 2026 20:59:40 +0000
+Message-ID: <484148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147/commits/bed6b21f30aa5ea7d00a12a96acb5fd7fc1f4404
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484148
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bokeh-sampledata/default.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/bokeh-sampledata/default.nix b/pkgs/development/python-modules/bokeh-sampledata/default.nix
-index aed05725d247..af783a160c94 100644
---- a/pkgs/development/python-modules/bokeh-sampledata/default.nix
-+++ b/pkgs/development/python-modules/bokeh-sampledata/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
- 
-   # build-system
-   setuptools,
-@@ -16,10 +16,11 @@ buildPythonPackage rec {
-   version = "2025.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    pname = "bokeh_sampledata";
--    inherit version;
--    hash = "sha256-a4dK9bh45w8WEzaVrAfhXeOGQvqfrf33I/fUIzOWevQ=";
-+  src = fetchFromGitHub {
-+    owner = "bokeh";
-+    repo = "bokeh_sampledata";
-+    tag = version;
-+    hash = "sha256-gAiiNm9t+4z0aFO6pr8FfYGF04pO7u6Wjsbou+I2blk=";
-   };
- 
-   postPatch = ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484148
+base-commit: 044bd9e5090b342dd71bd09b4878f80bee2bde86
