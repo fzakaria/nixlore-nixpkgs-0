@@ -1,15 +1,27 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pwvucontrol: gtk4 theming possibly broken along with LEDs
-Date: Mon, 26 Jan 2026 17:45:21 +0000
-Message-ID: <479501.c3800851348@nixpkgs.nixlore.dev>
-In-Reply-To: <479501@nixpkgs.nixlore.dev>
-References: <479501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Mon, 26 Jan 2026 17:45:27 +0000
+Message-ID: <479132.rc2728616434@nixpkgs.nixlore.dev>
+In-Reply-To: <479132.rc2727924944@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev> <479132.rc2727924944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479501#issuecomment-3800851348
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2728616434
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, humorously enough, I removed all of my GTK/dconf settings entirely, and under wayland/sway at least, pwvucontrol is still in dark mode.  So I'm not sure any of the above is having an effect on GTK4 stuff at least.  piper DID at least flip from dark to light mode when I removed all the above GTK HM settings, but that's GTK3 based.
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  gtk3,
+> +  libsoup_3,
+> +  librsvg,
+> +  libappindicator-gtk3,
+> +  glib-networking,
+> +  openssl,
+> +  webkitgtk_4_1,
+> +  gst_all_1,
+
+I will test the PR with nixpkgs-review later when I have some time
