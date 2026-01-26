@@ -1,21 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itsycal: 0.15.8 -> 0.15.10
-Date: Mon, 26 Jan 2026 16:32:57 +0000
-Message-ID: <482647.c3800521470@nixpkgs.nixlore.dev>
-In-Reply-To: <482647@nixpkgs.nixlore.dev>
-References: <482647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/i2pd: refactor with freeformed submodule (RFC42) (copied)
+Date: Mon, 26 Jan 2026 16:41:23 +0000
+Message-ID: <482771.c3800560923@nixpkgs.nixlore.dev>
+In-Reply-To: <482771@nixpkgs.nixlore.dev>
+References: <482771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482647#issuecomment-3800521470
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482771#issuecomment-3800560923
+X-GitHub-Login: N4CH723HR3R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just checkout this pr and had same error as: https://github.com/NixOS/nixpkgs/issues/377645
+> > Some PSs becoming obsolete by this:
+> 
+> So what's the status of this PR? v.s #225601 ?
 
-https://github.com/user-attachments/assets/74b99107-4e0f-451b-8206-7fce984145d0
-
-I don't think this is fixable; as far as I know, we cannot just "move it" to the Applications folder in the nixpkgs context?
-
-I think we might have to drop it?
+currently this one is obsolete
