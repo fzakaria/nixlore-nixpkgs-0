@@ -1,47 +1,28 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-gui: 4.13.1 -> 4.14.0
-Date: Mon, 26 Jan 2026 19:37:38 +0000
-Message-ID: <484122.c3801381138@nixpkgs.nixlore.dev>
-In-Reply-To: <484122@nixpkgs.nixlore.dev>
-References: <484122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solarus: 2.0.2 -> 2.0.3
+Date: Mon, 26 Jan 2026 19:44:23 +0000
+Message-ID: <484124.c3801409850@nixpkgs.nixlore.dev>
+In-Reply-To: <484124@nixpkgs.nixlore.dev>
+References: <484124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484122#issuecomment-3801381138
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484124#issuecomment-3801409850
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@marcin-serwin wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 484122`
-Commit: [`c8c9d5a713de8bb676ba90eaab079b7d51799d0d`](https://github.com/NixOS/nixpkgs/commit/c8c9d5a713de8bb676ba90eaab079b7d51799d0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8c9d5a713de8bb676ba90eaab079b7d51799d0d..pull/484122/head))
-Merge: [`f688ccc41759e0c57664c4575d6b4c191bf4a2f4`](https://github.com/NixOS/nixpkgs/commit/f688ccc41759e0c57664c4575d6b4c191bf4a2f4)
-
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21371175560
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- protonvpn-gui
-- protonvpn-gui.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- protonvpn-gui
-- protonvpn-gui.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
