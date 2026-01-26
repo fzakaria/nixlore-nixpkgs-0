@@ -1,15 +1,15 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove by-name overrides (part 4)
-Date: Mon, 26 Jan 2026 05:56:15 +0000
-Message-ID: <483859.c3798000250@nixpkgs.nixlore.dev>
-In-Reply-To: <483859@nixpkgs.nixlore.dev>
-References: <483859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.53.0 -> 0.53.0.1
+Date: Mon, 26 Jan 2026 05:59:37 +0000
+Message-ID: <483832.merged.1769407177@nixpkgs.nixlore.dev>
+In-Reply-To: <483832@nixpkgs.nixlore.dev>
+References: <483832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859#issuecomment-3798000250
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483832
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure I undersrand. What is the point of this?
+Merged into master as 0ff696585c4854081387b630042cd3460e6f73db.
