@@ -1,15 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mc: add out & man outputs
-Date: Mon, 26 Jan 2026 09:35:16 +0000
-Message-ID: <482243.merged.1769420116@nixpkgs.nixlore.dev>
-In-Reply-To: <482243@nixpkgs.nixlore.dev>
-References: <482243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdmtx: add dev & man output
+Date: Mon, 26 Jan 2026 09:36:58 +0000
+Message-ID: <482256.c3798660994@nixpkgs.nixlore.dev>
+In-Reply-To: <482256@nixpkgs.nixlore.dev>
+References: <482256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482256#issuecomment-3798660994
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8657ef605d23cc440eeca1a2616d5b7868241fdf.
+The direct dependencies of `libdmtx` build with this patch:
+
+```sh
+nix build -Lf. python3.pkgs.pylibdmtx visp dmtx-utils
+```
+
+So I'm merging.
