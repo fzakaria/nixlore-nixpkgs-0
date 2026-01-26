@@ -1,31 +1,52 @@
-From: "azey" <me@azey.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams/k3s: add azey7f
-Date: Mon, 26 Jan 2026 23:34:01 +0000
-Message-ID: <484213.patch.67fdcddcf77d@nixpkgs.nixlore.dev>
-In-Reply-To: <484213@nixpkgs.nixlore.dev>
-References: <484213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylance: 1.0.3 -> 1.0.4
+Date: Mon, 26 Jan 2026 23:35:54 +0000
+Message-ID: <484214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484213/commits/67fdcddcf77dcfd258a8d82740484f527d1a5299
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484214
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fed747e28316eafeb7d57fa6b6a7ae719cc4fe08)
----
- maintainers/github-teams.json | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index c4e523ab5815..1e7db0c50a7c 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -486,6 +486,7 @@
-       "wrmilling": 6162814
-     },
-     "members": {
-+      "azey7f": 41077433,
-       "frederictobiasc": 26125115,
-       "heywoodlh": 18178614,
-       "rorosen": 76747196
+## Things done
+
+Diff: https://github.com/lancedb/lance/compare/v1.0.3...v1.0.4
+Changelog: https://github.com/lancedb/lance/releases/tag/v1.0.4
+
+cc @natsukium
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484214
+base-commit: 3922461091a3f6ef581593aa9d7a00b8176da395
