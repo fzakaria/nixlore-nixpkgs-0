@@ -1,15 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.21.1 -> 0.24.0
-Date: Mon, 26 Jan 2026 13:45:43 +0000
-Message-ID: <483973.r3706115538@nixpkgs.nixlore.dev>
-In-Reply-To: <483973@nixpkgs.nixlore.dev>
-References: <483973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pyvicare: 2.55.1 -> 2.56.0
+Date: Mon, 26 Jan 2026 13:46:03 +0000
+Message-ID: <483937.merged.1769435163@nixpkgs.nixlore.dev>
+In-Reply-To: <483937@nixpkgs.nixlore.dev>
+References: <483937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483973#pullrequestreview-3706115538
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483937
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, nice that we get to drop the patches.
+Merged into master as 360ae83918da015306349becf0703b3f948e80c6.
