@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] filezilla: 3.69.3 -> 3.69.5 ; libfilezilla: 0.51.1 -> 0.52.0 ; both: add iedame as maintainer
-Date: Mon, 26 Jan 2026 02:46:00 +0000
-Message-ID: <475426.merged.1769395560@nixpkgs.nixlore.dev>
-In-Reply-To: <475426@nixpkgs.nixlore.dev>
-References: <475426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.33.3 -> 1.34.0
+Date: Mon, 26 Jan 2026 05:57:21 +0000
+Message-ID: <475276.c3798002085@nixpkgs.nixlore.dev>
+In-Reply-To: <475276@nixpkgs.nixlore.dev>
+References: <475276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475426
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475276#issuecomment-3798002085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65a6a1eab96f320299f1852cca8fe22417dc52e4.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-475276-to-release-25.11 origin/release-25.11
+cd .worktree/backport-475276-to-release-25.11
+git switch --create backport-475276-to-release-25.11
+git cherry-pick -x 362671bc642f185e8c964dcd2c34686071d2acb9
+```
