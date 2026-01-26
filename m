@@ -1,48 +1,50 @@
-From: "nemonical" <nemonical@users.noreply.github.com>
+From: "nemonical" <admin@nemonical.art>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freenet: 1503 -> 1504
-Date: Mon, 26 Jan 2026 12:52:49 +0000
-Message-ID: <483999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freenet: 1503 -> 1504
+Date: Mon, 26 Jan 2026 12:52:50 +0000
+Message-ID: <483999.patch.49ca79d452c5@nixpkgs.nixlore.dev>
+In-Reply-To: <483999@nixpkgs.nixlore.dev>
+References: <483999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483999/commits/49ca79d452c57fe18f4b03b04fecc17b4369c31e
 X-GitHub-Login: nemonical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated package `freenet` to version 1504 ([Release notes](https://github.com/hyphanet/fred/releases/tag/build01504))
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483999
-base-commit: 3c4babbf4603f8c129fc1c5082949a6446a88edc
+ pkgs/by-name/fr/freenet/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freenet/package.nix b/pkgs/by-name/fr/freenet/package.nix
+index 394a76eab253..0fd742f85905 100644
+--- a/pkgs/by-name/fr/freenet/package.nix
++++ b/pkgs/by-name/fr/freenet/package.nix
+@@ -26,8 +26,8 @@ let
+     name = "freenet-seednodes";
+     owner = "hyphanet";
+     repo = "seedrefs";
+-    rev = "8e8b3574b63e649e03f67d23d3dfa461b7a0ba4a";
+-    hash = "sha256-OCXBfhgheOH8XZjUhvJpNQ1I73rCwUfgyl/xkZt3JeM=";
++    rev = "b34dbc4d021c58c4a108214a71a9e1ab986c4e14";
++    hash = "sha256-c04gKNPZtiIdmKmPJ71iXIEXzOoBMw32I2rAsN1+a8Q=";
+     postFetch = ''
+       cat $out/* > $out/seednodes.fref
+     '';
+@@ -36,13 +36,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "freenet";
+-  version = "01503";
++  version = "01504";
+ 
+   src = fetchFromGitHub {
+-    owner = "freenet";
++    owner = "hyphanet";
+     repo = "fred";
+     tag = "build${version}";
+-    hash = "sha256-SjHQssCwPjSoaxsLmaov4bRoz+6XSlHfiOoxWxlRn60=";
++    hash = "sha256-a+yRsJ4+gi2UiVeWLsbTgFbzekCSnOJO++9fLVWX0C0=";
+   };
+ 
+   nativeBuildInputs = [
