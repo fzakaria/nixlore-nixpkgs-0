@@ -1,27 +1,27 @@
 From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] minimal-bootstrap: Hook up with stdenv
-Date: Mon, 26 Jan 2026 19:46:27 +0000
-Message-ID: <479322.rc2728998314@nixpkgs.nixlore.dev>
-In-Reply-To: <479322.rc2704095198@nixpkgs.nixlore.dev>
-References: <479322@nixpkgs.nixlore.dev> <479322.rc2704095198@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 19:46:35 +0000
+Message-ID: <479322.rc2728998732@nixpkgs.nixlore.dev>
+In-Reply-To: <479322.rc2704103288@nixpkgs.nixlore.dev>
+References: <479322@nixpkgs.nixlore.dev> <479322.rc2704103288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#discussion_r2728998314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479322#discussion_r2728998732
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/static.nix
-> @@ -0,0 +1,93 @@
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/xz/static.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +      --enable-wrapper
+> +      gnutar
+> +      gzip
+> +    ];
 > +
-> +    # Build
-> +    make -j $NIX_BUILD_CORES
-> +
-> +    # Install
-> +    make -j $NIX_BUILD_CORES install
-> +    sed -i 's|/bin/sh|${bash}/bin/bash|' $out/bin/*
+> +    passthru.tests.get-version =
+> +      result:
+> +      bash.runCommand "${pname}-get-version-${version}" { } ''
+> +        ${result}/bin/xz --version
 
 Thanks, done!
