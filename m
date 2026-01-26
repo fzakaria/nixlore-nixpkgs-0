@@ -1,38 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liburcu: 0.15.5 -> 0.15.6
-Date: Mon, 26 Jan 2026 21:56:53 +0000
-Message-ID: <484173.patch.01750dcfd383@nixpkgs.nixlore.dev>
-In-Reply-To: <484173@nixpkgs.nixlore.dev>
-References: <484173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
+Date: Mon, 26 Jan 2026 21:57:31 +0000
+Message-ID: <484147.c3801949990@nixpkgs.nixlore.dev>
+In-Reply-To: <484147@nixpkgs.nixlore.dev>
+References: <484147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484173/commits/01750dcfd383f6def7c8a9e9c052c5c0b595db76
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147#issuecomment-3801949990
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://raw.githubusercontent.com/urcu/userspace-rcu/v0.15.6/ChangeLog
----
- pkgs/by-name/li/liburcu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liburcu/package.nix b/pkgs/by-name/li/liburcu/package.nix
-index e7dae0dec76d..c0c5ab482429 100644
---- a/pkgs/by-name/li/liburcu/package.nix
-+++ b/pkgs/by-name/li/liburcu/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.15.5";
-+  version = "0.15.6";
-   pname = "liburcu";
- 
-   src = fetchurl {
-     url = "https://lttng.org/files/urcu/userspace-rcu-${version}.tar.bz2";
--    hash = "sha256-sveHqKg1EsMlmecc2rzFExRklHuCAUiWvRFBOy14LeE=";
-+    hash = "sha256-hQsZIJbrEevyxw6Pl7x9p0ee5B2hvr60TjmGkIusQU8=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484147`
+Commit: `bed6b21f30aa5ea7d00a12a96acb5fd7fc1f4404`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.bokeh-sampledata
+- python313Packages.bokeh-sampledata.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python314Packages.bokeh-sampledata
+- python314Packages.bokeh-sampledata.dist
+- python314Packages.hvplot
+- python314Packages.hvplot.dist
+- python314Packages.intake
+- python314Packages.intake.dist
