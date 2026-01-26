@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpart: split doc & man outputs
-Date: Mon, 26 Jan 2026 09:41:50 +0000
-Message-ID: <483005.merged.1769420510@nixpkgs.nixlore.dev>
-In-Reply-To: <483005@nixpkgs.nixlore.dev>
-References: <483005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickable: 8.6.0 -> 8.7.0
+Date: Mon, 26 Jan 2026 09:44:09 +0000
+Message-ID: <482861.r3705284808@nixpkgs.nixlore.dev>
+In-Reply-To: <482861@nixpkgs.nixlore.dev>
+References: <482861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483005
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482861#pullrequestreview-3705284808
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44195f89754b43489522c38cd5752fa5928b4ae.
+Approved.
+
+aarch64-linux seems fine now :)
+
+Good chance that we could provide a fake `docker` binary for the tests instead of pulling in the real one, but eh…
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
