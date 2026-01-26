@@ -1,31 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.aioguardian: 2025.02.0 -> 2026.01.0
-Date: Mon, 26 Jan 2026 11:50:38 +0000
-Message-ID: <483955.c3799180019@nixpkgs.nixlore.dev>
-In-Reply-To: <483955@nixpkgs.nixlore.dev>
-References: <483955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: fix pname misuse in urls
+Date: Mon, 26 Jan 2026 11:50:39 +0000
+Message-ID: <483962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483955#issuecomment-3799180019
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483962
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ref: https://github.com/NixOS/nixpkgs/issues/277994
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+pname misuse in urls was easy to automatically fix
 
-Command: `nixpkgs-review pr 483955`
-Commit: `120c4e23f496fc1ebb3f1bc1d3669bd10da74e46`
+script:
+```fish
+for i in (rg 'url = .*\$\{pname\}' */*/package.nix | cat)
+    set file (string split -m 1 : $i -f 1)
+    set line (string split -m 1 : $i -f 2)
+    set pname (rg -F 'pname =' $file | cut -d '"' -f 2)
+    if test (count $pname) -eq 1
+        sd -F $line (echo $line | sd -F '${pname}' "$pname") $file
+    end
+    if rg --quiet 'pname[^ ][^=]' $file
+        git restore $file
+    end
+end
+
+set torestore; for i in (git show HEAD | rg -F '+++ b/' | cut -d / -f 2-)
+    set pname (string split / $i -f 4)
+    if ! nix eval .#$pname
+        set torestore $torestore $i
+    end
+end
+
+git restore $torestore
+
+nix fmt
+```
+
+## Things done
+
+- [x] checked that urls don't change (see @gepbird&ZeroWidthSpace;s review below)
+- [x] changes do not require release notes
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aioguardian
-- python313Packages.aioguardian.dist
-- python314Packages.aioguardian
-- python314Packages.aioguardian.dist
-- tests.home-assistant-component-tests.guardian
+GitHub: https://github.com/NixOS/nixpkgs/pull/483962
+base-commit: d8719a07c58f352a535d61b18bacb158d17d963f
