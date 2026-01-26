@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.238 -> 0.0.239
-Date: Mon, 26 Jan 2026 18:48:00 +0000
-Message-ID: <483337.merged.1769453280@nixpkgs.nixlore.dev>
-In-Reply-To: <483337@nixpkgs.nixlore.dev>
-References: <483337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] by-name-overlay: enable `structuredAttrs`, `strictDeps` and `parallelBuilding` for some directories
+Date: Mon, 26 Jan 2026 18:51:12 +0000
+Message-ID: <483445.c3801170528@nixpkgs.nixlore.dev>
+In-Reply-To: <483445@nixpkgs.nixlore.dev>
+References: <483445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483337
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483445#issuecomment-3801170528
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ebe3b4a30cfc6b9e97b3ad033f46bebb7ba375a.
+nixpkgs-vet seems like the right tool to use for this kind of thing. e.g. https://github.com/NixOS/nixpkgs-vet/issues/172 or a rule like "once a derivation has strictDeps set, don't allow it to be unset".
