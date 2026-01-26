@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pik: 0.28.0 -> 0.28.1
-Date: Mon, 26 Jan 2026 14:32:47 +0000
-Message-ID: <483364.merged.1769437967@nixpkgs.nixlore.dev>
-In-Reply-To: <483364@nixpkgs.nixlore.dev>
-References: <483364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] signal-desktop{,-bin}: 7.85.0 -> 7.86.0
+Date: Mon, 26 Jan 2026 14:45:46 +0000
+Message-ID: <483210.r3706372334@nixpkgs.nixlore.dev>
+In-Reply-To: <483210@nixpkgs.nixlore.dev>
+References: <483210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483364
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483210#pullrequestreview-3706372334
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec50b1b1e8316ce8493f397f36f1184f44ff1cf0.
+Approved.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
