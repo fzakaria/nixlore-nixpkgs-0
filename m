@@ -1,46 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
-Date: Mon, 26 Jan 2026 20:56:34 +0000
-Message-ID: <484147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
+Date: Mon, 26 Jan 2026 20:56:35 +0000
+Message-ID: <484147.patch.001f6c68061d@nixpkgs.nixlore.dev>
+In-Reply-To: <484147@nixpkgs.nixlore.dev>
+References: <484147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147/commits/001f6c68061d8e143bd693dc6a34e01404b3e231
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484147
-base-commit: 0f00ca7a9a80bbe5433f0c4392629eab932817f4
+ .../python-modules/bokeh-sampledata/default.nix           | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bokeh-sampledata/default.nix b/pkgs/development/python-modules/bokeh-sampledata/default.nix
+index 200fa20c4588..aed05725d247 100644
+--- a/pkgs/development/python-modules/bokeh-sampledata/default.nix
++++ b/pkgs/development/python-modules/bokeh-sampledata/default.nix
+@@ -5,7 +5,6 @@
+ 
+   # build-system
+   setuptools,
+-  setuptools-git-versioning,
+ 
+   # dependencies
+   icalendar,
+@@ -23,9 +22,14 @@ buildPythonPackage rec {
+     hash = "sha256-a4dK9bh45w8WEzaVrAfhXeOGQvqfrf33I/fUIzOWevQ=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "setuptools-git-versioning"' "" \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++  '';
++
+   build-system = [
+     setuptools
+-    setuptools-git-versioning
+   ];
+ 
+   dependencies = [
