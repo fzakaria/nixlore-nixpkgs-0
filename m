@@ -1,45 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] migrate-to-uv: 0.8.0 -> 0.10.0
-Date: Mon, 26 Jan 2026 04:03:07 +0000
-Message-ID: <483865.patch.c721b8755a6e@nixpkgs.nixlore.dev>
-In-Reply-To: <483865@nixpkgs.nixlore.dev>
-References: <483865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] impacket: enable OpenSSL legacy provider in wrappers
+Date: Mon, 26 Jan 2026 04:05:55 +0000
+Message-ID: <483866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483865/commits/c721b8755a6e4435bcac5b811d0dfef858c35bda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483866
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/migrate-to-uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #255563
 
-diff --git a/pkgs/by-name/mi/migrate-to-uv/package.nix b/pkgs/by-name/mi/migrate-to-uv/package.nix
-index fb3d2f905ab2..080a544869cf 100644
---- a/pkgs/by-name/mi/migrate-to-uv/package.nix
-+++ b/pkgs/by-name/mi/migrate-to-uv/package.nix
-@@ -11,19 +11,19 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "migrate-to-uv";
--  version = "0.8.0";
-+  version = "0.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mkniewallner";
-     repo = "migrate-to-uv";
-     tag = version;
--    hash = "sha256-l8YJVOWNtvN13fEZp6L0fwmUu12jV7xxQBp3Glr+Df4=";
-+    hash = "sha256-oGkxKuaRaZf6pQEBooogg8al7GFhb9b3wyd7nKqjh6o=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src pname version;
--    hash = "sha256-35BBfNz3h/KpchCcUnoHN46znkQ7UuhhliWdgCYPw20=";
-+    hash = "sha256-IO6MK2N012T3JIKqGylDCf4GlU/m1R6Ex0PlSoJixRQ=";
-   };
- 
-   build-system = [
+  ## Things done
+
+  - Built on platform:
+    - [x] x86_64-linux
+    - [ ] aarch64-linux
+    - [ ] x86_64-darwin
+    - [ ] aarch64-darwin
+  - Tested, as applicable:
+    - [ ] [NixOS tests] in [nixos/tests].
+    - [ ] [Package tests] at `passthru.tests`.
+    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Nixpkgs Release Notes
+    - [ ] Package update: when the change is major or breaking.
+  - NixOS Release Notes
+    - [ ] Module addition: when adding a new NixOS module.
+    - [ ] Module update: when the change is significant.
+  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+  If you want to add a “Checks done” section (optional), you can append:
+
+  ## Checks done
+  - `nix build .#python3Packages.impacket`
+  - `./result/bin/dacledit.py --help`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483866
+base-commit: 671c85b695de6e429739a8ec9d1c5cf7edfe0be4
