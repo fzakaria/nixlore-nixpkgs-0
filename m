@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geminicommit: 0.6.1 -> 0.7.0 and fix comments
-Date: Mon, 26 Jan 2026 23:50:43 +0000
-Message-ID: <483657.r3708544760@nixpkgs.nixlore.dev>
-In-Reply-To: <483657@nixpkgs.nixlore.dev>
-References: <483657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] electron*: meld electron-bin*.meta.platforms into .meta.platforms
+Date: Mon, 26 Jan 2026 23:51:32 +0000
+Message-ID: <483813.merged.1769471492@nixpkgs.nixlore.dev>
+In-Reply-To: <483813@nixpkgs.nixlore.dev>
+References: <483813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483657#pullrequestreview-3708544760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483813
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into release-25.11 as b4117c8655015b1301d525f0b7e48efa8f46e590.
