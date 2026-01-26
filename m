@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carapace: fix build with proxyVendor
-Date: Sun, 25 Jan 2026 23:46:38 +0000
-Message-ID: <482927.r3704327718@nixpkgs.nixlore.dev>
-In-Reply-To: <482927@nixpkgs.nixlore.dev>
-References: <482927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/chrony: add makestep and dispatcherScript option, use pool option for pool server
+Date: Mon, 26 Jan 2026 00:15:17 +0000
+Message-ID: <482959.c3797446054@nixpkgs.nixlore.dev>
+In-Reply-To: <482959@nixpkgs.nixlore.dev>
+References: <482959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482927#pullrequestreview-3704327718
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482959#issuecomment-3797446054
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6314
