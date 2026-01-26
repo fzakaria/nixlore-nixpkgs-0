@@ -1,15 +1,15 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev26 -> 1.8.dev28
-Date: Mon, 26 Jan 2026 07:11:15 +0000
-Message-ID: <483611.c3798174225@nixpkgs.nixlore.dev>
-In-Reply-To: <483611@nixpkgs.nixlore.dev>
-References: <483611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.oracle_oci: 7.30.0 -> 7.31.0
+Date: Mon, 26 Jan 2026 07:12:34 +0000
+Message-ID: <483891.merged.1769411554@nixpkgs.nixlore.dev>
+In-Reply-To: <483891@nixpkgs.nixlore.dev>
+References: <483891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483611#issuecomment-3798174225
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483891
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`portmod` still broken because of `python313Packages.redbaron`
+Merged into master as e0b44687f03b173913ee5784650333891effb574.
