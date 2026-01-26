@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Retropex" <Retropex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpm: split dev, info & man outputs
-Date: Mon, 26 Jan 2026 10:29:18 +0000
-Message-ID: <482686.merged.1769423358@nixpkgs.nixlore.dev>
-In-Reply-To: <482686@nixpkgs.nixlore.dev>
-References: <482686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-knots-bip110: init at 29.2.knots20251110+bip110-v0.1rc3
+Date: Mon, 26 Jan 2026 11:24:26 +0000
+Message-ID: <482673.closed.1769426666@nixpkgs.nixlore.dev>
+In-Reply-To: <482673@nixpkgs.nixlore.dev>
+References: <482673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482686
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482673
+X-GitHub-Login: Retropex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04e0a2cc3b4c72ec9d349a92a2a8fec3d5a41cbf.
+Closed without merging.
