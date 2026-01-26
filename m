@@ -1,15 +1,15 @@
-From: "CactiChameleon9" <CactiChameleon9@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micro: 2.0.14 -> 2.0.15
-Date: Mon, 26 Jan 2026 20:27:22 +0000
-Message-ID: <482254.c3801607552@nixpkgs.nixlore.dev>
-In-Reply-To: <482254@nixpkgs.nixlore.dev>
-References: <482254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libargon2: add dev output
+Date: Mon, 26 Jan 2026 20:30:10 +0000
+Message-ID: <482253.merged.1769459410@nixpkgs.nixlore.dev>
+In-Reply-To: <482253@nixpkgs.nixlore.dev>
+References: <482253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482254#issuecomment-3801607552
-X-GitHub-Login: CactiChameleon9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482253
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot- I had missed the failed test :)
+Merged into staging as 4ee546b9c807d7d06df1f15ba16de081b645ffb9.
