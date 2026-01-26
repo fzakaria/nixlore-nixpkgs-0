@@ -1,23 +1,50 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blivet-gui: compiling libblkid-rs for tratisd failed
-Date: Mon, 26 Jan 2026 16:19:30 +0000
-Message-ID: <484063.c3800452931@nixpkgs.nixlore.dev>
-In-Reply-To: <484063@nixpkgs.nixlore.dev>
-References: <484063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godot_4_6: init at 4.6-stable
+Date: Mon, 26 Jan 2026 16:20:07 +0000
+Message-ID: <484065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484063#issuecomment-3800452931
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484065
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is not with `blivet-gui`, but rather one of its dependencies, `stratisd`.
+I'll backport this and make a separate PR to update the default version in master to 4.6.
 
-Looks like `stratisd` is failing to build because, after a Rust version bump, the linter is now no longer passing.
+Closes: #484092
 
-The issue was fixed upstream: https://github.com/stratis-storage/stratisd/pull/3942
+## Things done
 
-However, there is no tag yet. nixpkgs needs to vendor that patch or use an older Rust toolchain to build stratisd.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-@NickCao
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484065
+base-commit: 4ad4dcf78bbda5bb5ecd5c4af7a8be159e92f62b
