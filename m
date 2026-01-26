@@ -1,19 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add electron feature flag WebRTCPipeWireCapturer
-Date: Mon, 26 Jan 2026 16:50:01 +0000
-Message-ID: <484005.r3706974769@nixpkgs.nixlore.dev>
-In-Reply-To: <484005@nixpkgs.nixlore.dev>
-References: <484005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.5.7 -> 1.5.8
+Date: Mon, 26 Jan 2026 16:52:27 +0000
+Message-ID: <483846.c3800613893@nixpkgs.nixlore.dev>
+In-Reply-To: <483846@nixpkgs.nixlore.dev>
+References: <483846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484005#pullrequestreview-3706974769
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483846#issuecomment-3800613893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@liff wants to merge this PR.
 
-LGTM according to https://github.com/IsmaelMartinez/teams-for-linux/blob/main/docs-site/docs/configuration.md#custom-feature-flags-enable-features--disable-features
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: liff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: liff is a maintainer of all touched packages.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
