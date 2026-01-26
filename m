@@ -1,42 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.aioesphomeapi: 43.13.0 -> 43.14.0
-Date: Mon, 26 Jan 2026 10:39:07 +0000
-Message-ID: <483940.patch.a7db7a471ca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python313Packages.bleak-esphome: 3.4.0 -> 3.4.1
+Date: Mon, 26 Jan 2026 10:39:08 +0000
+Message-ID: <483940.patch.4b9fc46d7881@nixpkgs.nixlore.dev>
 In-Reply-To: <483940@nixpkgs.nixlore.dev>
 References: <483940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483940/commits/a7db7a471ca1171a8a8374b57c0e53e028b962c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483940/commits/4b9fc46d788193287305d4b8e3b414f52283a56e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esphome/aioesphomeapi/compare/v43.13.0...v43.14.0
-
-Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v43.14.0
+Changelog: https://github.com/bluetooth-devices/bleak-esphome/blob/v3.4.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bleak-esphome/default.nix        | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 9b74a4e7590d..5cc1eb03a29e 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
+index 7c3f3e36e7bc..8f1919dd0832 100644
+--- a/pkgs/development/python-modules/bleak-esphome/default.nix
++++ b/pkgs/development/python-modules/bleak-esphome/default.nix
+@@ -7,7 +7,6 @@
+   buildPythonPackage,
+   cython,
+   fetchFromGitHub,
+-  fetchpatch,
+   habluetooth,
+   lru-dict,
+   poetry-core,
+@@ -20,24 +19,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aioesphomeapi";
--  version = "43.13.0";
-+  version = "43.14.0";
+ buildPythonPackage rec {
+   pname = "bleak-esphome";
+-  version = "3.4.0";
++  version = "3.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ffpXmZcDd0L1wY+S3pzkenlart9jSRSeeJdwd2GGu2w=";
-+    hash = "sha256-SuJNGRaXWq7KDMshq46oKSVD+1eVUqOhy9D/R3OLeys=";
+     owner = "bluetooth-devices";
+     repo = "bleak-esphome";
+     tag = "v${version}";
+-    hash = "sha256-BFF4SqJxrQ+aaFtrNqS9fNqTV2Q+pOu5FFdYKeHkKj8=";
++    hash = "sha256-unVo56W/zS8qgU3AC9nxosfO5jlx8zgYoTZZehkcBiQ=";
    };
  
-   build-system = [
+-  patches = [
+-    (fetchpatch {
+-      name = "bleak-2.0.0-compat.patch";
+-      url = "https://github.com/Bluetooth-Devices/bleak-esphome/commit/a186eca427d1c0924ce29cbb46cde876e0c6e246.patch";
+-      hash = "sha256-QPyN/k/xG03rZqYbexzN1GJaAqOe5FqfrDJ2fjiIkJs=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "setuptools>=75.8.2" setuptools
