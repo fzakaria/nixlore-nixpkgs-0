@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 22.7.0 -> 22.8.0
-Date: Mon, 26 Jan 2026 20:14:04 +0000
-Message-ID: <483870.merged.1769458444@nixpkgs.nixlore.dev>
-In-Reply-To: <483870@nixpkgs.nixlore.dev>
-References: <483870@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift on darwin
+Date: Mon, 26 Jan 2026 20:20:03 +0000
+Message-ID: <483584.c3801579720@nixpkgs.nixlore.dev>
+In-Reply-To: <483584@nixpkgs.nixlore.dev>
+References: <483584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483870
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3801579720
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cad31cf6d7b5c581bc07e2d363b88509810c389.
+Should we remove the `static_assert` in a patch in the meantime? This is kind of a nasty regression as it breaks `pre-commit` among other things.
+
+Also, do we know what changed? Is it a clang update, a swift update, a library update?
+
+In the future, should we add `dotnet-sdk` as a blocker for merging staging somehow? (unsure the exact set it needs to go into)
