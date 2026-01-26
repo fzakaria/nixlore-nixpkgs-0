@@ -1,53 +1,59 @@
 From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] livekit-cli: 1.5.1 -> 2.13.1
-Date: Mon, 26 Jan 2026 12:03:30 +0000
-Message-ID: <483965.patch.4a35e9842dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] livekit-cli: modernize
+Date: Mon, 26 Jan 2026 12:03:31 +0000
+Message-ID: <483965.patch.3f6652af686c@nixpkgs.nixlore.dev>
 In-Reply-To: <483965@nixpkgs.nixlore.dev>
 References: <483965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965/commits/4a35e9842dbd4c819175578e97543eadfcd606f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965/commits/3f6652af686c867dbc56c962d8fad0893716e755
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/livekit-cli/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/livekit-cli/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/livekit-cli/package.nix b/pkgs/by-name/li/livekit-cli/package.nix
-index bb1297cf3cc9..468d85ea5db8 100644
+index 468d85ea5db8..ae440132a8b2 100644
 --- a/pkgs/by-name/li/livekit-cli/package.nix
 +++ b/pkgs/by-name/li/livekit-cli/package.nix
-@@ -6,24 +6,24 @@
+@@ -2,16 +2,18 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
++  testers,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "livekit-cli";
--  version = "1.5.1";
-+  version = "2.13.1";
+   version = "2.13.1";
  
    src = fetchFromGitHub {
      owner = "livekit";
      repo = "livekit-cli";
--    rev = "v${version}";
--    hash = "sha256-J5tg3nm2pEemEZcIpObcxH+G4ByzvUtoSyy92CcWr6M=";
-+    tag = "v${version}";
-+    hash = "sha256-ZxMqZIkJzI/FeuCbBr9H+2bDNmPKjNEW8LFcuaO3Lfs=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ZxMqZIkJzI/FeuCbBr9H+2bDNmPKjNEW8LFcuaO3Lfs=";
    };
  
--  vendorHash = "sha256-ywHTIuiZaoY3p7hTsnImcCpuwMXHQZcnRsWerIlOU4o=";
-+  vendorHash = "sha256-CejPt5+dJEBEuBbliRkaHEXzZlOsddSXQaJ87CJxGyU=";
+@@ -19,6 +21,9 @@ buildGoModule rec {
  
--  subPackages = [ "cmd/livekit-cli" ];
-+  subPackages = [ "cmd/lk" ];
+   subPackages = [ "cmd/lk" ];
  
++  passthru.updateScript = nix-update-script { };
++  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++
    meta = {
      description = "Command line interface to LiveKit";
      homepage = "https://livekit.io/";
-     license = lib.licenses.asl20;
+@@ -26,4 +31,4 @@ buildGoModule rec {
      maintainers = with lib.maintainers; [ mgdelacroix ];
--    mainProgram = "livekit-cli";
-+    mainProgram = "lk";
+     mainProgram = "lk";
    };
- }
+-}
++})
