@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.sonarlint-nvim: 0-unstable-2025-12-08 -> 0-unstable-2026-01-19
-Date: Mon, 26 Jan 2026 22:18:45 +0000
-Message-ID: <484112.r3708273890@nixpkgs.nixlore.dev>
-In-Reply-To: <484112@nixpkgs.nixlore.dev>
-References: <484112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pika-backup: fix build
+Date: Mon, 26 Jan 2026 22:19:49 +0000
+Message-ID: <484174.merged.1769465989@nixpkgs.nixlore.dev>
+In-Reply-To: <484174@nixpkgs.nixlore.dev>
+References: <484174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484112#pullrequestreview-3708273890
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484174
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 1f9999b02917a057184ae690306526b0e1ab745b.
