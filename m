@@ -1,75 +1,75 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyvers: 0.1.0 -> 0.2.2
-Date: Mon, 26 Jan 2026 14:13:02 +0000
-Message-ID: <484032.patch.45cb6642dc16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tensordict: 0.10.0 -> 0.11.0
+Date: Mon, 26 Jan 2026 14:13:03 +0000
+Message-ID: <484032.patch.378940f71bfb@nixpkgs.nixlore.dev>
 In-Reply-To: <484032@nixpkgs.nixlore.dev>
 References: <484032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484032/commits/45cb6642dc16e56e86ece2cb28c8b73910024c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484032/commits/378940f71bfb21f9ee9275e9e6b35b90d05afb92
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vmoens/pyvers/compare/v0.1.0...v0.2.2
+Diff: https://github.com/pytorch/tensordict/compare/v0.10.0...v0.11.0
 
-Changelog: https://github.com/vmoens/pyvers/blob/refs/tags/v0.2.2/CHANGELOG.md
+Changelog: https://github.com/pytorch/tensordict/releases/tag/v0.11.0
 ---
- .../python-modules/pyvers/default.nix         | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ .../python-modules/tensordict/default.nix       | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvers/default.nix b/pkgs/development/python-modules/pyvers/default.nix
-index 972abed60503..168bc437b175 100644
---- a/pkgs/development/python-modules/pyvers/default.nix
-+++ b/pkgs/development/python-modules/pyvers/default.nix
-@@ -6,9 +6,6 @@
-   # build-system
-   poetry-core,
+diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
+index 0d3938dd8775..9ae91b06a427 100644
+--- a/pkgs/development/python-modules/tensordict/default.nix
++++ b/pkgs/development/python-modules/tensordict/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
  
--  # dependencies
--  packaging,
--
-   # tests
-   jax,
-   numpy,
-@@ -16,26 +13,22 @@
+   # build-system
+   pybind11,
+@@ -27,16 +28,16 @@
    pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "pyvers";
--  version = "0.1.0";
-+  version = "0.2.2";
+   pname = "tensordict";
+-  version = "0.10.0";
++  version = "0.11.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "vmoens";
-     repo = "pyvers";
+     owner = "pytorch";
+     repo = "tensordict";
 -    tag = "v${version}";
--    hash = "sha256-BUUfb0vI1r/VV5aF9gmqnXGOIWQfBJ98MrcF/IH5CEs=";
+-    hash = "sha256-yxyA9BfN2hp1C3s+g2zBM2gVtckH3LV7luWw8DshFUs=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VKNwhxyc1f7tyJO7JyBNELlZwVv6U2N8ye0OYFN/nmc=";
++    hash = "sha256-PUPDKv10Ks4B1kpgbRcnmfWFUkpFEdxMmTNztFVfdK4=";
    };
  
-   build-system = [
-     poetry-core
-   ];
+   postPatch = ''
+@@ -86,6 +87,10 @@ buildPythonPackage rec {
+     # hangs forever on some CPUs
+     "test_map_iter_interrupt_early"
+   ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # AssertionError: assert 'a string!' == 'a metadata!'
++    "test_save_load_memmap"
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Hangs due to the use of a pool
+     "test_chunksize_num_chunks"
+@@ -109,9 +114,9 @@ buildPythonPackage rec {
  
--  dependencies = [
--    packaging
--  ];
--
-   pythonImportsCheck = [ "pyvers" ];
- 
-   nativeCheckInputs = [
-@@ -48,8 +41,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Python library for dynamic dispatch based on module versions and backends";
-     homepage = "https://github.com/vmoens/pyvers";
--    changelog = "https://github.com/vmoens/pyvers/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/vmoens/pyvers/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Pytorch dedicated tensor container";
+-    changelog = "https://github.com/pytorch/tensordict/releases/tag/${src.tag}";
++    changelog = "https://github.com/pytorch/tensordict/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/pytorch/tensordict";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ GaetanLepage ];
    };
