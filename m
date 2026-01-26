@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhcl: 0.4.5 -> 0.4.6
-Date: Mon, 26 Jan 2026 22:11:46 +0000
-Message-ID: <483645.r3708248287@nixpkgs.nixlore.dev>
-In-Reply-To: <483645@nixpkgs.nixlore.dev>
-References: <483645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.0.34 -> 3.0.37
+Date: Mon, 26 Jan 2026 22:11:57 +0000
+Message-ID: <483796.merged.1769465517@nixpkgs.nixlore.dev>
+In-Reply-To: <483796@nixpkgs.nixlore.dev>
+References: <483796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483645#pullrequestreview-3708248287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483796
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 73b345ff415fe6a1770058fc4fa0667f5e288ee0.
