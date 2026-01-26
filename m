@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.maxlaverse_bitwarden: 0.16.0 -> 0.17.1
-Date: Mon, 26 Jan 2026 08:37:44 +0000
-Message-ID: <483902.merged.1769416664@nixpkgs.nixlore.dev>
-In-Reply-To: <483902@nixpkgs.nixlore.dev>
-References: <483902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mitogen: 0.3.37 -> 0.3.38
+Date: Mon, 26 Jan 2026 08:37:55 +0000
+Message-ID: <483904.r3705061929@nixpkgs.nixlore.dev>
+In-Reply-To: <483904@nixpkgs.nixlore.dev>
+References: <483904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483902
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483904#pullrequestreview-3705061929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73e8bf73a07fdb0eda73088f370574fa6dd9eabd.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
