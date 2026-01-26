@@ -1,93 +1,59 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl2: fix failing video test
-Date: Mon, 26 Jan 2026 01:58:04 +0000
-Message-ID: <483841.c3797605526@nixpkgs.nixlore.dev>
-In-Reply-To: <483841@nixpkgs.nixlore.dev>
-References: <483841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.datadog_trace: 0.97.0 -> 1.16.0
+Date: Mon, 26 Jan 2026 02:00:35 +0000
+Message-ID: <483818.c3797609541@nixpkgs.nixlore.dev>
+In-Reply-To: <483818@nixpkgs.nixlore.dev>
+References: <483818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483841#issuecomment-3797605526
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483818#issuecomment-3797609541
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#483818](https://github.com/NixOS/nixpkgs/pull/483818)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 483841`
-Commit: [`83d2bf57bfe2bdeed8e5f5f233108ccd815fcc5b`](https://github.com/NixOS/nixpkgs/commit/83d2bf57bfe2bdeed8e5f5f233108ccd815fcc5b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83d2bf57bfe2bdeed8e5f5f233108ccd815fcc5b..pull/483841/head))
-Merge: [`c565d0531ea159cf886140a86031524818bb720b`](https://github.com/NixOS/nixpkgs/commit/c565d0531ea159cf886140a86031524818bb720b)
+Command: `nixpkgs-review pr 483818`
+Commit: [`9f38df96e17064e97609225362a34263bd676691`](https://github.com/NixOS/nixpkgs/commit/9f38df96e17064e97609225362a34263bd676691) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f38df96e17064e97609225362a34263bd676691..pull/483818/head))
+Merge: [`e301415ea694f7c42c342426080fcb0618ba29c5`](https://github.com/NixOS/nixpkgs/commit/e301415ea694f7c42c342426080fcb0618ba29c5)
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21343516741
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21342373276
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 3 packages built:
 
-- cfclient
-- cfclient.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python313Packages.vulkan
-- python313Packages.vulkan.dist
-- python314Packages.pysdl2
-- python314Packages.pysdl2.dist
-- python314Packages.pytmx
-- python314Packages.pytmx.dist
-- python314Packages.vulkan
-- python314Packages.vulkan.dist
-- upscaler
+- php82Extensions.datadog_trace
+- php83Extensions.datadog_trace
+- phpExtensions.datadog_trace (php84Extensions.datadog_trace)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 3 packages built:
 
-- cfclient
-- cfclient.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python313Packages.vulkan
-- python313Packages.vulkan.dist
-- python314Packages.pysdl2
-- python314Packages.pysdl2.dist
-- python314Packages.pytmx
-- python314Packages.pytmx.dist
-- python314Packages.vulkan
-- python314Packages.vulkan.dist
-- upscaler
+- php82Extensions.datadog_trace
+- php83Extensions.datadog_trace
+- phpExtensions.datadog_trace (php84Extensions.datadog_trace)
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python314Packages.pysdl2
-- python314Packages.pysdl2.dist
-- python314Packages.pytmx
-- python314Packages.pytmx.dist
+- php82Extensions.datadog_trace
+- php83Extensions.datadog_trace
+- phpExtensions.datadog_trace (php84Extensions.datadog_trace)
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python314Packages.pysdl2
-- python314Packages.pysdl2.dist
-- python314Packages.pytmx
-- python314Packages.pytmx.dist
+- php82Extensions.datadog_trace
+- php83Extensions.datadog_trace
+- phpExtensions.datadog_trace (php84Extensions.datadog_trace)
