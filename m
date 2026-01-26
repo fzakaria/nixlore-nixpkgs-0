@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: remove references to the xorg namespace
-Date: Mon, 26 Jan 2026 14:44:37 +0000
-Message-ID: <479692.merged.1769438677@nixpkgs.nixlore.dev>
-In-Reply-To: <479692@nixpkgs.nixlore.dev>
-References: <479692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immer: 0.8.1 -> 0.9.1, add passthru.tests
+Date: Mon, 26 Jan 2026 14:59:18 +0000
+Message-ID: <479977.rc2727947715@nixpkgs.nixlore.dev>
+In-Reply-To: <479977.rc2724597597@nixpkgs.nixlore.dev>
+References: <479977@nixpkgs.nixlore.dev> <479977.rc2724597597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479692
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977#discussion_r2727947715
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a425ddc3158912fd0bc7bf650d5b752df0087566.
+> diff --git a/pkgs/by-name/im/immer/package.nix b/pkgs/by-name/im/immer/package.nix
+> @@ -1,44 +1,64 @@
+> [...]
+> +      repo = "immer";
+> +      tag = "v${finalAttrs.version}";
+> +      hash = "sha256-Qrr5mDbPF9cbLi9T2IVAKPN3CkTxffoivvqGNGLdkxE=";
+> +    };
+> +
+> +    nativeBuildInputs = [ cmake ];
+> +
+> +    cmakeFlags = [ (lib.cmakeBool "immer_BUILD_TESTS" finalAttrs.doCheck) ];
+
+Done
