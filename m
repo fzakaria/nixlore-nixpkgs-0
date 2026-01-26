@@ -1,30 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-survival: use finalAttrs, skip failing test on aarch64-linux
-Date: Mon, 26 Jan 2026 23:52:56 +0000
-Message-ID: <484221.c3802332416@nixpkgs.nixlore.dev>
-In-Reply-To: <484221@nixpkgs.nixlore.dev>
-References: <484221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.17 -> 2.6.18
+Date: Mon, 26 Jan 2026 23:53:01 +0000
+Message-ID: <484223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484221#issuecomment-3802332416
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #467450.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 484221`
-Commit: `0687884224d6fd402836a81940964ede7184f5d6`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.scikit-survival
-- python313Packages.scikit-survival.dist
-- python314Packages.scikit-survival
-- python314Packages.scikit-survival.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/484223
+base-commit: b4117c8655015b1301d525f0b7e48efa8f46e590
