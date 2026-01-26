@@ -1,30 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.x-transformers: disable failing test on python 3.14
-Date: Mon, 26 Jan 2026 00:05:29 +0000
-Message-ID: <483804.c3797432410@nixpkgs.nixlore.dev>
-In-Reply-To: <483804@nixpkgs.nixlore.dev>
-References: <483804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 3.1.0 -> 3.1.1
+Date: Mon, 26 Jan 2026 00:05:53 +0000
+Message-ID: <483777.c3797432828@nixpkgs.nixlore.dev>
+In-Reply-To: <483777@nixpkgs.nixlore.dev>
+References: <483777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483804#issuecomment-3797432410
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483777#issuecomment-3797432828
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@nadir-ishiguro wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nadir-ishiguro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nadir-ishiguro is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 483804`
-Commit: `e7e21246b31d493c1a571efe4139e908ea932b13`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.x-transformers
-- python313Packages.x-transformers.dist
-- python314Packages.x-transformers
-- python314Packages.x-transformers.dist
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
