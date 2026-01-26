@@ -1,17 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] electron*: meld electron-bin*.meta.platforms into .meta.platforms
-Date: Mon, 26 Jan 2026 16:48:13 +0000
-Message-ID: <483813.r3706966659@nixpkgs.nixlore.dev>
-In-Reply-To: <483813@nixpkgs.nixlore.dev>
-References: <483813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.txi2p-tahoe: disable on python 3.14
+Date: Mon, 26 Jan 2026 16:48:21 +0000
+Message-ID: <483830.c3800594831@nixpkgs.nixlore.dev>
+In-Reply-To: <483830@nixpkgs.nixlore.dev>
+References: <483830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483813#pullrequestreview-3706966659
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483830#issuecomment-3800594831
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is there an upstream issue we can link to?
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+There is now: https://github.com/tahoe-lafs/txi2p/issues/10
+
+I added this to the derivation.
