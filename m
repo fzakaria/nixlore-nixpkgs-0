@@ -1,48 +1,64 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] descent{1,2}-assets: set pname
-Date: Mon, 26 Jan 2026 22:56:34 +0000
-Message-ID: <484202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] descent{1,2}-assets: set pname
+Date: Mon, 26 Jan 2026 22:56:35 +0000
+Message-ID: <484202.patch.aa97fec80028@nixpkgs.nixlore.dev>
+In-Reply-To: <484202@nixpkgs.nixlore.dev>
+References: <484202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484202/commits/aa97fec8002897ded4809f9192fa5993dfd0c004
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#485742
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484202
-base-commit: 422cf29382c7d71d39a0627d96e27bded6379b04
+ pkgs/by-name/dx/dxx-rebirth/assets.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/dx/dxx-rebirth/assets.nix b/pkgs/by-name/dx/dxx-rebirth/assets.nix
+index 7bcae8aa148e..7a3600dbdb7d 100644
+--- a/pkgs/by-name/dx/dxx-rebirth/assets.nix
++++ b/pkgs/by-name/dx/dxx-rebirth/assets.nix
+@@ -8,15 +8,12 @@
+ let
+   generic =
+     ver: source:
+-    let
+-      pname = "descent${toString ver}";
+-    in
+-    stdenv.mkDerivation rec {
+-      name = "${pname}-assets-${version}";
++    stdenv.mkDerivation (finalAttrs: {
++      pname = "descent${toString ver}-assets";
+       version = "2.0.0.7";
+ 
+       src = requireFile rec {
+-        name = "setup_descent12_${version}.exe";
++        name = "setup_descent12_${finalAttrs.version}.exe";
+         sha256 = "1r1drbfda6czg21f9qqiiwgnkpszxgmcn5bafp5ljddh34swkn3f";
+         message = ''
+           While the Descent ${toString ver} game engine is free, the game assets are not.
+@@ -38,10 +35,10 @@ let
+       installPhase = ''
+         runHook preInstall
+ 
+-        mkdir -p $out/share/{games/${pname},doc/${pname}/examples}
++        mkdir -p $out/share/{games/${finalAttrs.pname},doc/${finalAttrs.pname}/examples}
+         pushd "app/${source}"
+-        mv dosbox*.conf $out/share/doc/${pname}/examples
+-        mv *.txt *.pdf  $out/share/doc/${pname}
++        mv dosbox*.conf $out/share/doc/${finalAttrs.pname}/examples
++        mv *.txt *.pdf  $out/share/doc/${finalAttrs.pname}
+         cp -r * $out/share/games/descent${toString ver}
+         popd
+ 
+@@ -55,7 +52,7 @@ let
+         maintainers = with lib.maintainers; [ peterhoeg ];
+         hydraPlatforms = [ ];
+       };
+-    };
++    });
+ 
+ in
+ {
