@@ -1,48 +1,36 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gccStdenv: include apple-sdk
-Date: Mon, 26 Jan 2026 02:40:42 +0000
-Message-ID: <483850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gccStdenv: include apple-sdk
+Date: Mon, 26 Jan 2026 02:40:43 +0000
+Message-ID: <483850.patch.b5598aa7da8e@nixpkgs.nixlore.dev>
+In-Reply-To: <483850@nixpkgs.nixlore.dev>
+References: <483850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483850/commits/b5598aa7da8e7307204b20e219615dc920413d23
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my aarch64-darwin, with and without `--argstr system "x86_64-darwin"`, this makes `nix-build -E "with import ./. {}; pkgs.hello.override { stdenv = pkgs.gccStdenv; }"` get through the configure step, though the build still fails during compilation.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Otherwise, builds using this stdenv on darwin fail during configure, with
+`config.log` showing `ld: library not found for -liconv`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483850
-base-commit: 65a6a1eab96f320299f1852cca8fe22417dc52e4
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30ece001b78b..c9d8c6fe2613 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4157,7 +4157,10 @@ with pkgs;
+         allowedRequisites = null;
+         # Remove libcxx/libcxxabi, and add clang for AS if on darwin (it uses
+         # clang's internal assembler).
+-        extraBuildInputs = lib.optional stdenv.hostPlatform.isDarwin clang.cc;
++        extraBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++          clang.cc
++          apple-sdk
++        ];
+       };
+ 
+   gcc13Stdenv = overrideCC gccStdenv buildPackages.gcc13;
