@@ -1,27 +1,24 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/qui: init service
-Date: Mon, 26 Jan 2026 12:02:16 +0000
-Message-ID: <483956.c3799223607@nixpkgs.nixlore.dev>
-In-Reply-To: <483956@nixpkgs.nixlore.dev>
-References: <483956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] chhoto-url: 6.5.4 -> 6.5.5
+Date: Mon, 26 Jan 2026 12:02:38 +0000
+Message-ID: <483964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483956#issuecomment-3799223607
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #483945.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 483956 --package nixosTests.qui`
-Commit: `eddbe6c34fd1bee1e9ddd7ff154f12e07f8c394d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.qui
+GitHub: https://github.com/NixOS/nixpkgs/pull/483964
+base-commit: 89ac72ebd2a612dc8a3021ceeae3a12ef641f4d0
