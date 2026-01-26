@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.dirigera: 1.2.5 -> 1.2.6
-Date: Mon, 26 Jan 2026 11:45:18 +0000
-Message-ID: <483959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.dirigera: 1.2.5 -> 1.2.6
+Date: Mon, 26 Jan 2026 11:45:19 +0000
+Message-ID: <483959.patch.9b1eb197e8ff@nixpkgs.nixlore.dev>
+In-Reply-To: <483959@nixpkgs.nixlore.dev>
+References: <483959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483959/commits/9b1eb197e8ff98d4c03ba711272ca9a029a40c7c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Leggin/dirigera/compare/v1.2.5...v1.2.6
 
 Changelog: https://github.com/Leggin/dirigera/releases/tag/v1.2.6
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483959
-base-commit: 9bb3f3920c644c92b0a47254f8a0be8f12089f67
+ pkgs/development/python-modules/dirigera/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dirigera/default.nix b/pkgs/development/python-modules/dirigera/default.nix
+index dc6af39b87a1..193d17c69ea1 100644
+--- a/pkgs/development/python-modules/dirigera/default.nix
++++ b/pkgs/development/python-modules/dirigera/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dirigera";
+-  version = "1.2.5";
++  version = "1.2.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Leggin";
+     repo = "dirigera";
+-    tag = version;
+-    hash = "sha256-xFiAhlNbl20MPFNkl8J4vx+KgvINYS3P5EAQxc620/k=";
++    tag = "v${version}";
++    hash = "sha256-5pfzmaIkIEtxDtkhG1lOLSTjWahEDgQKLJKbAG5rBjE=";
+   };
+ 
+   build-system = [ setuptools ];
