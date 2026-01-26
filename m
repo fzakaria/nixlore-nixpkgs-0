@@ -1,15 +1,17 @@
-From: "0xferrous" <0xferrous@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] railway-wallet: 5.22.4 -> 5.24.4
-Date: Mon, 26 Jan 2026 05:54:53 +0000
-Message-ID: <473621.closed.1769406893@nixpkgs.nixlore.dev>
-In-Reply-To: <473621@nixpkgs.nixlore.dev>
-References: <473621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscalesd: 0.4.0 -> 0.5.0
+Date: Mon, 26 Jan 2026 08:55:07 +0000
+Message-ID: <473984.r3705114889@nixpkgs.nixlore.dev>
+In-Reply-To: <473984@nixpkgs.nixlore.dev>
+References: <473984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473621
-X-GitHub-Login: 0xferrous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473984#pullrequestreview-3705114889
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
