@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "seh" <seh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: 1.9.4-unstable-2025-11-14 -> 1.9.4-unstable-2026-01-22
-Date: Mon, 26 Jan 2026 22:29:15 +0000
-Message-ID: <484033.merged.1769466555@nixpkgs.nixlore.dev>
-In-Reply-To: <484033@nixpkgs.nixlore.dev>
-References: <484033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
+Date: Mon, 26 Jan 2026 22:29:42 +0000
+Message-ID: <483749.c3802060526@nixpkgs.nixlore.dev>
+In-Reply-To: <483749@nixpkgs.nixlore.dev>
+References: <483749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484033
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749#issuecomment-3802060526
+X-GitHub-Login: seh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 772223a0a4d16d0160928d25a32d83e18b6f0962.
+That looks better, modulo the complaint about the commit message format.
+
+_[Time passes ....]_
+
+I spoke too soon. There's that DNS-related complaint again.
