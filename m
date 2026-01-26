@@ -1,15 +1,24 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {fish,nushell}Plugins: move to new package set location
-Date: Mon, 26 Jan 2026 03:04:46 +0000
-Message-ID: <482543.closed.1769396686@nixpkgs.nixlore.dev>
-In-Reply-To: <482543@nixpkgs.nixlore.dev>
-References: <482543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.35.1 -> 1.35.2
+Date: Mon, 26 Jan 2026 05:56:44 +0000
+Message-ID: <482171.c3798001035@nixpkgs.nixlore.dev>
+In-Reply-To: <482171@nixpkgs.nixlore.dev>
+References: <482171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482543
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482171#issuecomment-3798001035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-482171-to-release-25.11 origin/release-25.11
+cd .worktree/backport-482171-to-release-25.11
+git switch --create backport-482171-to-release-25.11
+git cherry-pick -x eeac7f90c9d31fb2b104fc848e44c7aa35aaef61
+```
