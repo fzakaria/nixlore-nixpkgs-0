@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rapidocr-onnruntime: disable checks on aarch64-linux
-Date: Mon, 26 Jan 2026 20:56:57 +0000
-Message-ID: <484052.merged.1769461017@nixpkgs.nixlore.dev>
-In-Reply-To: <484052@nixpkgs.nixlore.dev>
-References: <484052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hns: add maintainer dwt
+Date: Mon, 26 Jan 2026 21:04:56 +0000
+Message-ID: <483631.c3801749452@nixpkgs.nixlore.dev>
+In-Reply-To: <483631@nixpkgs.nixlore.dev>
+References: <483631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484052
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483631#issuecomment-3801749452
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 044bd9e5090b342dd71bd09b4878f80bee2bde86.
+@afh Sorry, this should be all better now.
