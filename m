@@ -1,48 +1,76 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "Saad Nadeem" <saad29nadeem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] maintainers: bridgesense -> saadndm
-Date: Mon, 26 Jan 2026 00:31:47 +0000
-Message-ID: <483819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: bridgesense -> saadndm
+Date: Mon, 26 Jan 2026 00:31:48 +0000
+Message-ID: <483819.patch.7849005faf14@nixpkgs.nixlore.dev>
+In-Reply-To: <483819@nixpkgs.nixlore.dev>
+References: <483819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483819/commits/7849005faf146b3aeceaed85c9f8bd1440e22971
 X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I forgot to add backport release tag earlier (cherry picked from commit e39a870f7099a1a6b0169e514dd79aaa9a557afd).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e39a870f7099a1a6b0169e514dd79aaa9a557afd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483819
-base-commit: 37c639b1ed3069a50c7da8deaf551552276936c2
+ maintainers/maintainer-list.nix                      | 12 ++++++------
+ .../vim/plugins/non-generated/fff-nvim/default.nix   |  1 +
+ pkgs/by-name/im/impala/package.nix                   |  2 +-
+ 3 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5fc07563ab2c..c99755e347f0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3896,12 +3896,6 @@
+     githubId = 15181236;
+     keys = [ { fingerprint = "AE1E 3B80 7727 C974 B972  AB3C C324 01C3 BF52 1179"; } ];
+   };
+-  bridgesense = {
+-    name = "Saad Nadeem";
+-    email = "saad29nadeem@gmail.com";
+-    github = "BridgeSenseDev";
+-    githubId = 88615188;
+-  };
+   britter = {
+     name = "Benedikt Ritter";
+     email = "beneritter@gmail.com";
+@@ -23149,6 +23143,12 @@
+     github = "s1341";
+     githubId = 5682183;
+   };
++  saadndm = {
++    name = "Saad Nadeem";
++    email = "saad29nadeem@gmail.com";
++    github = "saadndm";
++    githubId = 88615188;
++  };
+   sagikazarmark = {
+     name = "Mark Sagi-Kazar";
+     email = "mark.sagikazar@gmail.com";
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+index 4c92849f07f6..f8542728d5ea 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
+@@ -69,6 +69,7 @@ vimUtils.buildVimPlugin {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       GaetanLepage
++      saadndm
+     ];
+   };
+ }
+diff --git a/pkgs/by-name/im/impala/package.nix b/pkgs/by-name/im/impala/package.nix
+index f0a18fc5299c..68796e26cc18 100644
+--- a/pkgs/by-name/im/impala/package.nix
++++ b/pkgs/by-name/im/impala/package.nix
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       nydragon
+-      bridgesense
++      saadndm
+     ];
+     mainProgram = "impala";
+   };
