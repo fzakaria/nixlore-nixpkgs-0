@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] gamemode: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:30 +0000
-Message-ID: <483842.patch.fd9de9d55f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] pokefinder: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:31 +0000
+Message-ID: <483842.patch.bc59787bc1c9@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/fd9de9d55f78d14746b22c3b430fe38e78a4980d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/bc59787bc1c93ee97061d024f0498ccc5371fd7b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,311 +14,257 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ga/gamemode/package.nix          | 117 ++++++++++++++++++
- .../ga/gamemode/preload-nix-workaround.patch  |  12 ++
- pkgs/tools/games/gamemode/default.nix         | 117 ------------------
- .../gamemode/preload-nix-workaround.patch     |  12 --
- pkgs/top-level/all-packages.nix               |   4 -
- 5 files changed, 129 insertions(+), 133 deletions(-)
- create mode 100644 pkgs/by-name/ga/gamemode/package.nix
- create mode 100644 pkgs/by-name/ga/gamemode/preload-nix-workaround.patch
- delete mode 100644 pkgs/tools/games/gamemode/default.nix
- delete mode 100644 pkgs/tools/games/gamemode/preload-nix-workaround.patch
+ pkgs/by-name/po/pokefinder/package.nix        | 89 ++++++++++++++++++
+ .../po/pokefinder/set-desktop-file-name.patch | 12 +++
+ pkgs/tools/games/pokefinder/default.nix       | 93 -------------------
+ .../pokefinder/set-desktop-file-name.patch    | 12 ---
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 101 insertions(+), 107 deletions(-)
+ create mode 100644 pkgs/by-name/po/pokefinder/package.nix
+ create mode 100644 pkgs/by-name/po/pokefinder/set-desktop-file-name.patch
+ delete mode 100644 pkgs/tools/games/pokefinder/default.nix
+ delete mode 100644 pkgs/tools/games/pokefinder/set-desktop-file-name.patch
 
-diff --git a/pkgs/by-name/ga/gamemode/package.nix b/pkgs/by-name/ga/gamemode/package.nix
+diff --git a/pkgs/by-name/po/pokefinder/package.nix b/pkgs/by-name/po/pokefinder/package.nix
 new file mode 100644
-index 000000000000..ed512d32f76a
+index 000000000000..8755f55770f4
 --- /dev/null
-+++ b/pkgs/by-name/ga/gamemode/package.nix
-@@ -0,0 +1,117 @@
++++ b/pkgs/by-name/po/pokefinder/package.nix
+@@ -0,0 +1,89 @@
 +{
 +  lib,
 +  stdenv,
++  copyDesktopItems,
++  makeDesktopItem,
 +  fetchFromGitHub,
-+  pkgsi686Linux,
-+  makeWrapper,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  dbus,
-+  inih,
-+  systemd,
-+  appstream,
-+  findutils,
-+  gawk,
-+  procps,
-+  nix-update-script,
++  cmake,
++  python3,
++  qt6,
++  imagemagick,
++  gitUpdater,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gamemode";
-+  version = "1.8.2";
++stdenv.mkDerivation rec {
++  pname = "pokefinder";
++  version = "4.2.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "FeralInteractive";
-+    repo = "gamemode";
-+    tag = finalAttrs.version;
-+    hash = "sha256-V0rewbSVOGFqJqXyCz4jXpuDM0EfjdkpGPl+WdDwI5I=";
++    owner = "Admiral-Fish";
++    repo = "PokeFinder";
++    rev = "v${version}";
++    sha256 = "wjHqox0Vxc73/UTcE7LSo/cG9o4eOqkcjTIW99BxsAc=";
++    fetchSubmodules = true;
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+    "man"
-+  ];
-+
 +  patches = [
-+    # Add @libraryPath@ template variable to fix loading the PRELOAD library
-+    ./preload-nix-workaround.patch
++    ./set-desktop-file-name.patch
 +  ];
 +
 +  postPatch = ''
-+    substituteInPlace data/gamemoderun \
-+      --subst-var-by libraryPath ${
-+        lib.makeLibraryPath (
-+          [
-+            (placeholder "lib")
-+          ]
-+          ++ lib.optionals (stdenv.hostPlatform.system == "x86_64-linux") [
-+            # Support wrapping 32bit applications on a 64bit linux system
-+            pkgsi686Linux.gamemode.lib
-+          ]
-+        )
-+      }
++    patchShebangs Source/Core/Resources/
++  '';
++
++  installPhase = ''
++    runHook preInstall
++  ''
++  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
++    mkdir -p $out/Applications
++    cp -R Source/PokeFinder.app $out/Applications
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    install -D Source/PokeFinder $out/bin/PokeFinder
++    mkdir -p $out/share/pixmaps
++    convert "$src/Source/Form/Images/pokefinder.ico[-1]" $out/share/pixmaps/pokefinder.png
++  ''
++  + ''
++    runHook postInstall
 +  '';
 +
 +  nativeBuildInputs = [
-+    makeWrapper
-+    meson
-+    ninja
-+    pkg-config
++    cmake
++    qt6.wrapQtAppsHook
++    python3
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    copyDesktopItems
++    imagemagick
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "pokefinder";
++      exec = "PokeFinder";
++      icon = "pokefinder";
++      comment = "Cross platform Pokémon RNG tool";
++      desktopName = "PokéFinder";
++      categories = [ "Utility" ];
++    })
 +  ];
 +
 +  buildInputs = [
-+    dbus
-+    inih
-+    systemd
-+  ];
++    qt6.qtbase
++    qt6.qttools
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
 +
-+  mesonFlags = [
-+    "-Dwith-pam-limits-dir=etc/security/limits.d"
-+    "-Dwith-systemd-user-unit-dir=lib/systemd/user"
-+    "-Dwith-systemd-group-dir=lib/sysusers.d"
-+
-+    # The meson builder installs internal executables to $lib/lib by
-+    # default, but they should be installed to "$out". It's also more
-+    # appropriate to install these executables under a libexec
-+    # directory instead of lib.
-+    "--libexecdir=libexec"
-+  ];
-+
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    appstream
-+  ];
-+
-+  postFixup = ''
-+    # Add $lib/lib to gamemoded & gamemode-simulate-game's rpath since
-+    # they use dlopen to load libgamemode. Can't use makeWrapper since
-+    # it would break the security wrapper in the NixOS module.
-+    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game"; do
-+      patchelf --set-rpath "$lib/lib:$(patchelf --print-rpath "$bin")" "$bin"
-+    done
-+
-+    wrapProgram "$out/bin/gamemodelist" \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          findutils
-+          gawk
-+          procps
-+        ]
-+      }
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
 +
 +  meta = {
-+    description = "Optimise Linux system performance on demand";
-+    homepage = "https://feralinteractive.github.io/gamemode";
-+    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ kira-bruneau ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "gamemoderun"; # Requires NixOS module to run
++    homepage = "https://github.com/Admiral-Fish/PokeFinder";
++    description = "Cross platform Pokémon RNG tool";
++    mainProgram = "PokeFinder";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ leo60228 ];
 +  };
-+})
-diff --git a/pkgs/by-name/ga/gamemode/preload-nix-workaround.patch b/pkgs/by-name/ga/gamemode/preload-nix-workaround.patch
++}
+diff --git a/pkgs/by-name/po/pokefinder/set-desktop-file-name.patch b/pkgs/by-name/po/pokefinder/set-desktop-file-name.patch
 new file mode 100644
-index 000000000000..06989ff984ab
+index 000000000000..e22046f6fd0a
 --- /dev/null
-+++ b/pkgs/by-name/ga/gamemode/preload-nix-workaround.patch
++++ b/pkgs/by-name/po/pokefinder/set-desktop-file-name.patch
 @@ -0,0 +1,12 @@
-+diff --git a/data/gamemoderun b/data/gamemoderun
-+index 573b3e4..6f2799e 100755
-+--- a/data/gamemoderun
-++++ b/data/gamemoderun
-+@@ -5,5 +5,6 @@ GAMEMODEAUTO_NAME="libgamemodeauto.so.0"
++diff --git a/Source/main.cpp b/Source/main.cpp
++index 3e58a381..2e7e4a86 100644
++--- a/Source/main.cpp
+++++ b/Source/main.cpp
++@@ -69,6 +69,7 @@ int main(int argc, char *argv[])
++ {
++     QApplication a(argc, argv);
++     a.setApplicationName("PokeFinder");
+++    a.setDesktopFileName("pokefinder");
++     a.setOrganizationName("PokeFinder Team");
 + 
-+ # ld will find the right path to load the library, including for 32-bit apps.
-+ LD_PRELOAD="${GAMEMODEAUTO_NAME}${LD_PRELOAD:+:$LD_PRELOAD}"
-++LD_LIBRARY_PATH="@libraryPath@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-+ 
-+-exec env LD_PRELOAD="${LD_PRELOAD}" $GAMEMODERUNEXEC "$@"
-++exec env LD_PRELOAD="${LD_PRELOAD}" LD_LIBRARY_PATH="${LD_LIBRARY_PATH}" $GAMEMODERUNEXEC "$@"
-diff --git a/pkgs/tools/games/gamemode/default.nix b/pkgs/tools/games/gamemode/default.nix
++     Q_INIT_RESOURCE(resources);
+diff --git a/pkgs/tools/games/pokefinder/default.nix b/pkgs/tools/games/pokefinder/default.nix
 deleted file mode 100644
-index 45122bf701b0..000000000000
---- a/pkgs/tools/games/gamemode/default.nix
+index f291d461e23e..000000000000
+--- a/pkgs/tools/games/pokefinder/default.nix
 +++ /dev/null
-@@ -1,117 +0,0 @@
+@@ -1,93 +0,0 @@
 -{
 -  lib,
 -  stdenv,
+-  copyDesktopItems,
+-  makeDesktopItem,
 -  fetchFromGitHub,
--  libgamemode32,
--  makeWrapper,
--  meson,
--  ninja,
--  pkg-config,
--  dbus,
--  inih,
--  systemd,
--  appstream,
--  findutils,
--  gawk,
--  procps,
--  nix-update-script,
+-  fetchpatch,
+-  cmake,
+-  python3,
+-  qtbase,
+-  qttools,
+-  qtwayland,
+-  imagemagick,
+-  wrapQtAppsHook,
+-  gitUpdater,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "gamemode";
--  version = "1.8.2";
+-stdenv.mkDerivation rec {
+-  pname = "pokefinder";
+-  version = "4.2.1";
 -
 -  src = fetchFromGitHub {
--    owner = "FeralInteractive";
--    repo = "gamemode";
--    tag = finalAttrs.version;
--    hash = "sha256-V0rewbSVOGFqJqXyCz4jXpuDM0EfjdkpGPl+WdDwI5I=";
+-    owner = "Admiral-Fish";
+-    repo = "PokeFinder";
+-    rev = "v${version}";
+-    sha256 = "wjHqox0Vxc73/UTcE7LSo/cG9o4eOqkcjTIW99BxsAc=";
+-    fetchSubmodules = true;
 -  };
 -
--  outputs = [
--    "out"
--    "dev"
--    "lib"
--    "man"
--  ];
--
 -  patches = [
--    # Add @libraryPath@ template variable to fix loading the PRELOAD library
--    ./preload-nix-workaround.patch
+-    ./set-desktop-file-name.patch
 -  ];
 -
 -  postPatch = ''
--    substituteInPlace data/gamemoderun \
--      --subst-var-by libraryPath ${
--        lib.makeLibraryPath (
--          [
--            (placeholder "lib")
--          ]
--          ++ lib.optionals (stdenv.hostPlatform.system == "x86_64-linux") [
--            # Support wrapping 32bit applications on a 64bit linux system
--            libgamemode32
--          ]
--        )
--      }
+-    patchShebangs Source/Core/Resources/
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-  ''
+-  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+-    mkdir -p $out/Applications
+-    cp -R Source/PokeFinder.app $out/Applications
+-  ''
+-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    install -D Source/PokeFinder $out/bin/PokeFinder
+-    mkdir -p $out/share/pixmaps
+-    convert "$src/Source/Form/Images/pokefinder.ico[-1]" $out/share/pixmaps/pokefinder.png
+-  ''
+-  + ''
+-    runHook postInstall
 -  '';
 -
 -  nativeBuildInputs = [
--    makeWrapper
--    meson
--    ninja
--    pkg-config
+-    cmake
+-    wrapQtAppsHook
+-    python3
+-  ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-    copyDesktopItems
+-    imagemagick
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "pokefinder";
+-      exec = "PokeFinder";
+-      icon = "pokefinder";
+-      comment = "Cross platform Pokémon RNG tool";
+-      desktopName = "PokéFinder";
+-      categories = [ "Utility" ];
+-    })
 -  ];
 -
 -  buildInputs = [
--    dbus
--    inih
--    systemd
--  ];
+-    qtbase
+-    qttools
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
 -
--  mesonFlags = [
--    "-Dwith-pam-limits-dir=etc/security/limits.d"
--    "-Dwith-systemd-user-unit-dir=lib/systemd/user"
--    "-Dwith-systemd-group-dir=lib/sysusers.d"
--
--    # The meson builder installs internal executables to $lib/lib by
--    # default, but they should be installed to "$out". It's also more
--    # appropriate to install these executables under a libexec
--    # directory instead of lib.
--    "--libexecdir=libexec"
--  ];
--
--  doCheck = true;
--  nativeCheckInputs = [
--    appstream
--  ];
--
--  postFixup = ''
--    # Add $lib/lib to gamemoded & gamemode-simulate-game's rpath since
--    # they use dlopen to load libgamemode. Can't use makeWrapper since
--    # it would break the security wrapper in the NixOS module.
--    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game"; do
--      patchelf --set-rpath "$lib/lib:$(patchelf --print-rpath "$bin")" "$bin"
--    done
--
--    wrapProgram "$out/bin/gamemodelist" \
--      --prefix PATH : ${
--        lib.makeBinPath [
--          findutils
--          gawk
--          procps
--        ]
--      }
--  '';
--
--  passthru.updateScript = nix-update-script { };
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
 -
 -  meta = {
--    description = "Optimise Linux system performance on demand";
--    homepage = "https://feralinteractive.github.io/gamemode";
--    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.version}/CHANGELOG.md";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ kira-bruneau ];
--    platforms = lib.platforms.linux;
--    mainProgram = "gamemoderun"; # Requires NixOS module to run
+-    homepage = "https://github.com/Admiral-Fish/PokeFinder";
+-    description = "Cross platform Pokémon RNG tool";
+-    mainProgram = "PokeFinder";
+-    license = lib.licenses.gpl3Only;
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ leo60228 ];
 -  };
--})
-diff --git a/pkgs/tools/games/gamemode/preload-nix-workaround.patch b/pkgs/tools/games/gamemode/preload-nix-workaround.patch
+-}
+diff --git a/pkgs/tools/games/pokefinder/set-desktop-file-name.patch b/pkgs/tools/games/pokefinder/set-desktop-file-name.patch
 deleted file mode 100644
-index 06989ff984ab..000000000000
---- a/pkgs/tools/games/gamemode/preload-nix-workaround.patch
+index e22046f6fd0a..000000000000
+--- a/pkgs/tools/games/pokefinder/set-desktop-file-name.patch
 +++ /dev/null
 @@ -1,12 +0,0 @@
--diff --git a/data/gamemoderun b/data/gamemoderun
--index 573b3e4..6f2799e 100755
----- a/data/gamemoderun
--+++ b/data/gamemoderun
--@@ -5,5 +5,6 @@ GAMEMODEAUTO_NAME="libgamemodeauto.so.0"
+-diff --git a/Source/main.cpp b/Source/main.cpp
+-index 3e58a381..2e7e4a86 100644
+---- a/Source/main.cpp
+-+++ b/Source/main.cpp
+-@@ -69,6 +69,7 @@ int main(int argc, char *argv[])
+- {
+-     QApplication a(argc, argv);
+-     a.setApplicationName("PokeFinder");
+-+    a.setDesktopFileName("pokefinder");
+-     a.setOrganizationName("PokeFinder Team");
 - 
-- # ld will find the right path to load the library, including for 32-bit apps.
-- LD_PRELOAD="${GAMEMODEAUTO_NAME}${LD_PRELOAD:+:$LD_PRELOAD}"
--+LD_LIBRARY_PATH="@libraryPath@${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-- 
---exec env LD_PRELOAD="${LD_PRELOAD}" $GAMEMODERUNEXEC "$@"
--+exec env LD_PRELOAD="${LD_PRELOAD}" LD_LIBRARY_PATH="${LD_LIBRARY_PATH}" $GAMEMODERUNEXEC "$@"
+-     Q_INIT_RESOURCE(resources);
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd37e2aebe15..ca13df5fe111 100644
+index ca13df5fe111..39a2b6c7aa9f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -991,10 +991,6 @@ with pkgs;
+@@ -10943,8 +10943,6 @@ with pkgs;
  
-   dehinter = with python3Packages; toPythonApplication dehinter;
+   plover = recurseIntoAttrs (libsForQt5.callPackage ../applications/misc/plover { });
  
--  gamemode = callPackage ../tools/games/gamemode {
--    libgamemode32 = pkgsi686Linux.gamemode.lib;
--  };
+-  pokefinder = qt6Packages.callPackage ../tools/games/pokefinder { };
 -
-   gamescope-wsi = callPackage ../by-name/ga/gamescope/package.nix {
-     enableExecutable = false;
-     enableWsi = true;
+   pothos = libsForQt5.callPackage ../applications/radio/pothos { };
+ 
+   # perhaps there are better apps for this task? It's how I had configured my previous system.
