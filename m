@@ -1,15 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: linux_6_18.modules: vxlan.ko NT_GNU_BUILD_ID
-Date: Mon, 26 Jan 2026 10:01:15 +0000
-Message-ID: <483932.c3798762107@nixpkgs.nixlore.dev>
-In-Reply-To: <483932@nixpkgs.nixlore.dev>
-References: <483932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] impacket: enable OpenSSL legacy provider in wrappers
+Date: Mon, 26 Jan 2026 10:03:48 +0000
+Message-ID: <483866.r3705357692@nixpkgs.nixlore.dev>
+In-Reply-To: <483866@nixpkgs.nixlore.dev>
+References: <483866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483932#issuecomment-3798762107
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483866#pullrequestreview-3705357692
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it really seems _only_ the `NT_GNU_BUILD_ID` is different, similar to #436703. Reproduced this on an aarch64 rpi5, though unsure if that's relevant.
+Approved.
+
+LGTM!
+The Change seems sane and was also done to evil-winrm in https://github.com/NixOS/nixpkgs/pull/452021
+The copyparty build failure seems unrelated
+
+Reviewed-by: Letgamer <Letgamer@users.noreply.github.com>
