@@ -1,19 +1,38 @@
-From: "jack10011101" <jack10011101@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blivet-gui: compiling libblkid-rs for tratisd failed
-Date: Mon, 26 Jan 2026 21:04:43 +0000
-Message-ID: <484063.c3801748667@nixpkgs.nixlore.dev>
-In-Reply-To: <484063@nixpkgs.nixlore.dev>
-References: <484063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
+Date: Mon, 26 Jan 2026 21:07:20 +0000
+Message-ID: <484147.c3801758514@nixpkgs.nixlore.dev>
+In-Reply-To: <484147@nixpkgs.nixlore.dev>
+References: <484147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484063#issuecomment-3801748667
-X-GitHub-Login: jack10011101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147#issuecomment-3801758514
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  all programs which use this library will automatically start using the new version.
+## `nixpkgs-review` result
 
-I did not know that. I was thinking that all nix packages MUST use specific version for all dependencies. There was no labels like "latest"...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thank you for your kind response ❤️
+Command: `nixpkgs-review pr 484147`
+Commit: `001f6c68061d8e143bd693dc6a34e01404b3e231`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.bokeh-sampledata
+- python313Packages.bokeh-sampledata.dist
+- python313Packages.hvplot
+- python313Packages.hvplot.dist
+- python313Packages.intake
+- python313Packages.intake.dist
+- python314Packages.bokeh-sampledata
+- python314Packages.bokeh-sampledata.dist
+- python314Packages.hvplot
+- python314Packages.hvplot.dist
+- python314Packages.intake
+- python314Packages.intake.dist
