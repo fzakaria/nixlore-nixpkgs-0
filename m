@@ -1,23 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{datatable,typesentry}: drop
+Subject: =?utf-8?q?[PATCH_0/2]_shrinkray:_25.9.1-unstable-2025-09-11_=E2=86=92_26.?= =?utf-8?q?1.1.0?=
 Date: Mon, 26 Jan 2026 00:48:42 +0000
-Message-ID: <483826@nixpkgs.nixlore.dev>
+Message-ID: <483827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483826
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483827
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both unmaintained, both leaves. (`datatable` used to depend on `typesentry` but that was removed in Nov. 2023)
+Upgrade Shrinkray to the current release.
 
-Tracking: #475732
+- https://github.com/DRMacIver/shrinkray/releases/tag/v26.1.1.0
+- https://github.com/DRMacIver/shrinkray/compare/21dac48cdb7f3a375a4ac5e5c782b7d4d3711d36...v26.1.1.0
 
 ## Things done
 
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -26,7 +27,7 @@ Tracking: #475732
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -46,5 +47,5 @@ Tracking: #475732
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483826
-base-commit: d2ffd02e0af29d73d5f24838b9c4d8e6168e0794
+GitHub: https://github.com/NixOS/nixpkgs/pull/483827
+base-commit: 16f9cd995c243faab86916a45805c5548054c09b
