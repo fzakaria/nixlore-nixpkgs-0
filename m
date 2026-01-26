@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/32] ugarit: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:21 +0000
-Message-ID: <483842.patch.8367bedf663c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/32] ugarit-manifest-maker: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:22 +0000
+Message-ID: <483842.patch.9177a976e7c1@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/8367bedf663c98406511608800fc2f57220a50ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/9177a976e7c1ccd05edf590c7e224e10b3fa6233
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ug/ugarit/eggs.nix               | 491 ++++++++++++++++++
- pkgs/by-name/ug/ugarit/package.nix            |  47 ++
- .../posix-extras-add-sysmacros-include.patch  |  12 +
- pkgs/tools/backup/ugarit/default.nix          |  48 --
- pkgs/tools/backup/ugarit/eggs.nix             | 491 ------------------
- .../posix-extras-add-sysmacros-include.patch  |  12 -
+ .../by-name/ug/ugarit-manifest-maker/eggs.nix | 430 ++++++++++++++++++
+ .../ug/ugarit-manifest-maker/package.nix      |  37 ++
+ .../backup/ugarit-manifest-maker/default.nix  |  39 --
+ .../backup/ugarit-manifest-maker/eggs.nix     | 430 ------------------
  pkgs/top-level/all-packages.nix               |   4 -
- 7 files changed, 550 insertions(+), 555 deletions(-)
- create mode 100644 pkgs/by-name/ug/ugarit/eggs.nix
- create mode 100644 pkgs/by-name/ug/ugarit/package.nix
- create mode 100644 pkgs/by-name/ug/ugarit/posix-extras-add-sysmacros-include.patch
- delete mode 100644 pkgs/tools/backup/ugarit/default.nix
- delete mode 100644 pkgs/tools/backup/ugarit/eggs.nix
- delete mode 100644 pkgs/tools/backup/ugarit/posix-extras-add-sysmacros-include.patch
+ 5 files changed, 467 insertions(+), 473 deletions(-)
+ create mode 100644 pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
+ create mode 100644 pkgs/by-name/ug/ugarit-manifest-maker/package.nix
+ delete mode 100644 pkgs/tools/backup/ugarit-manifest-maker/default.nix
+ delete mode 100644 pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
 
-diff --git a/pkgs/by-name/ug/ugarit/eggs.nix b/pkgs/by-name/ug/ugarit/eggs.nix
+diff --git a/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix b/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
 new file mode 100644
-index 000000000000..cc8af0585382
+index 000000000000..eaf2b9617cce
 --- /dev/null
-+++ b/pkgs/by-name/ug/ugarit/eggs.nix
-@@ -0,0 +1,491 @@
++++ b/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
+@@ -0,0 +1,430 @@
 +{ eggDerivation, fetchegg }:
 +rec {
-+  aes = eggDerivation {
-+    name = "aes-1.5";
-+
-+    src = fetchegg {
-+      name = "aes";
-+      version = "1.5";
-+      sha256 = "0gjlvz5nk0fnaclljpyfk21rkf0nidjj6wcv3jbnpmfafgjny5fi";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
 +  blob-utils = eggDerivation {
 +    name = "blob-utils-1.0.3";
 +
@@ -87,6 +69,20 @@ index 000000000000..cc8af0585382
 +      name = "crypto-tools";
 +      version = "1.3";
 +      sha256 = "0442wly63zis19vh8xc9nhxgp9sabaccxylpzmchd5f1d48iag65";
++    };
++
++    buildInputs = [
++
++    ];
++  };
++
++  fnmatch = eggDerivation {
++    name = "fnmatch-1.0.1";
++
++    src = fetchegg {
++      name = "fnmatch";
++      version = "1.0.1";
++      sha256 = "1m3jmyhkyqmjr7v628g6w5n3cqihcfnryrxn91k4597q7vjhikqr";
 +    };
 +
 +    buildInputs = [
@@ -187,6 +183,20 @@ index 000000000000..cc8af0585382
 +    ];
 +  };
 +
++  numbers = eggDerivation {
++    name = "numbers-4.4";
++
++    src = fetchegg {
++      name = "numbers";
++      version = "4.4";
++      sha256 = "0bg5zs6jcr9arj4a7r2xqxf2n17bx93640jaivgchbdj1gixranm";
++    };
++
++    buildInputs = [
++
++    ];
++  };
++
 +  parley = eggDerivation {
 +    name = "parley-0.9.2";
 +
@@ -229,11 +239,6 @@ index 000000000000..cc8af0585382
 +    buildInputs = [
 +
 +    ];
-+
-+    patches = [
-+      # missing include <sys/sysmacros.h> since Jan 2025, cause unknown
-+      ./posix-extras-add-sysmacros-include.patch
-+    ];
 +  };
 +
 +  record-variants = eggDerivation {
@@ -275,20 +280,6 @@ index 000000000000..cc8af0585382
 +
 +    buildInputs = [
 +
-+    ];
-+  };
-+
-+  sha2 = eggDerivation {
-+    name = "sha2-3.1.0";
-+
-+    src = fetchegg {
-+      name = "sha2";
-+      version = "3.1.0";
-+      sha256 = "01ch290f2kcv1yv8spjdaqwipl80vvgpqc4divsj3vxckvgkawq2";
-+    };
-+
-+    buildInputs = [
-+      message-digest
 +    ];
 +  };
 +
@@ -436,6 +427,25 @@ index 000000000000..cc8af0585382
 +    ];
 +  };
 +
++  ugarit-manifest-maker = eggDerivation {
++    name = "ugarit-manifest-maker-0.1";
++
++    src = fetchegg {
++      name = "ugarit-manifest-maker";
++      version = "0.1";
++      sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
++    };
++
++    buildInputs = [
++      matchable
++      srfi-37
++      fnmatch
++      miscmacros
++      ugarit
++      numbers
++    ];
++  };
++
 +  variable-item = eggDerivation {
 +    name = "variable-item-1.3.1";
 +
@@ -450,92 +460,16 @@ index 000000000000..cc8af0585382
 +      check-errors
 +    ];
 +  };
-+
-+  bind = eggDerivation {
-+    name = "bind-1.5.2";
-+
-+    src = fetchegg {
-+      name = "bind";
-+      version = "1.5.2";
-+      sha256 = "1x768k7dlfmkvgaf2idiaaqqgnqdnif5yb7ib6a6zndacbwz9jps";
-+    };
-+
-+    buildInputs = [
-+      silex
-+      matchable
-+      coops
-+      regex
-+      make
-+    ];
-+  };
-+
-+  coops = eggDerivation {
-+    name = "coops-1.93";
-+
-+    src = fetchegg {
-+      name = "coops";
-+      version = "1.93";
-+      sha256 = "0mrkk7pmn9r691svzm4113mn0xsk36zi3f15m86n29a6c7897php";
-+    };
-+
-+    buildInputs = [
-+      matchable
-+      record-variants
-+    ];
-+  };
-+
-+  make = eggDerivation {
-+    name = "make-1.8";
-+
-+    src = fetchegg {
-+      name = "make";
-+      version = "1.8";
-+      sha256 = "1w6xsjyapi2x8dv21dpidkyw1kjfsbasddn554xx561pi3i0yv9h";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  silex = eggDerivation {
-+    name = "silex-1.4";
-+
-+    src = fetchegg {
-+      name = "silex";
-+      version = "1.4";
-+      sha256 = "17x7f07aa3qnay3bhjr7knjivhycs54j97jyv3gjs1h8qnp63g00";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  z3 = eggDerivation {
-+    name = "z3-1.44";
-+
-+    src = fetchegg {
-+      name = "z3";
-+      version = "1.44";
-+      sha256 = "16ayp4zkgm332q4bmjj22acqg197aqp6d8ifyyjj205iv6k0f3x4";
-+    };
-+
-+    buildInputs = [
-+      bind
-+    ];
-+  };
 +}
-diff --git a/pkgs/by-name/ug/ugarit/package.nix b/pkgs/by-name/ug/ugarit/package.nix
+diff --git a/pkgs/by-name/ug/ugarit-manifest-maker/package.nix b/pkgs/by-name/ug/ugarit-manifest-maker/package.nix
 new file mode 100644
-index 000000000000..12504c80de8e
+index 000000000000..2811980c095f
 --- /dev/null
-+++ b/pkgs/by-name/ug/ugarit/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/ug/ugarit-manifest-maker/package.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  chickenPackages_4,
-+  z3,
 +}:
 +
 +let
@@ -543,71 +477,44 @@ index 000000000000..12504c80de8e
 +in
 +
 +chickenPackages_4.eggDerivation rec {
-+  pname = "ugarit";
-+  version = "2.0";
++  pname = "ugarit-manifest-maker";
++  version = "0.1";
 +  name = "${pname}-${version}";
 +
 +  src = chickenPackages_4.fetchegg {
 +    inherit version;
 +    name = pname;
-+    sha256 = "1l5zkr6b8l5dw9p5mimbva0ncqw1sbvp3d4cywm1hqx2m03a0f1n";
++    sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
 +  };
 +
 +  buildInputs = with eggs; [
-+    aes
-+    crypto-tools
 +    matchable
-+    message-digest
-+    miscmacros
-+    parley
-+    pathname-expand
-+    posix-extras
-+    regex
-+    sha2
-+    sql-de-lite
 +    srfi-37
-+    ssql
-+    stty
-+    tiger-hash
-+    z3
++    fnmatch
++    miscmacros
++    ugarit
++    numbers
 +  ];
 +
 +  meta = {
-+    homepage = "https://www.kitten-technologies.co.uk/project/ugarit/";
-+    description = "Backup/archival system based around content-addressible storage";
++    homepage = "https://www.kitten-technologies.co.uk/project/ugarit-manifest-maker/";
++    description = "Tool for generating import manifests for Ugarit";
++    mainProgram = "ugarit-manifest-maker";
 +    license = lib.licenses.bsd3;
 +    platforms = lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/by-name/ug/ugarit/posix-extras-add-sysmacros-include.patch b/pkgs/by-name/ug/ugarit/posix-extras-add-sysmacros-include.patch
-new file mode 100644
-index 000000000000..7a1ec8429049
---- /dev/null
-+++ b/pkgs/by-name/ug/ugarit/posix-extras-add-sysmacros-include.patch
-@@ -0,0 +1,12 @@
-+--- a/posix-extras.scm	1970-01-01 01:00:01.000000000 +0100
-++++ b/posix-extras.scm	1970-01-01 01:00:01.000000000 +0100
-+@@ -110,6 +110,9 @@ static void *C_not_implemented_ptr(void)
-+ #endif
-+
-++#if defined (__unix__) 
-++#include <sys/sysmacros.h>
-++#endif
-+ #if defined (__unix__) || defined (C_XXXBSD)
-+ #include <sys/types.h>
-+ #define C_mknod(fn, m, d) C_fix(mknod(C_data_pointer(fn), C_unfix(m), C_unfix(d)))
-+ #define C_mknod64(fn, m, maj, min) C_fix(mknod(C_data_pointer(fn), C_unfix(m), makedev(C_num_to_int(maj), C_num_to_int(min))))
-diff --git a/pkgs/tools/backup/ugarit/default.nix b/pkgs/tools/backup/ugarit/default.nix
+diff --git a/pkgs/tools/backup/ugarit-manifest-maker/default.nix b/pkgs/tools/backup/ugarit-manifest-maker/default.nix
 deleted file mode 100644
-index 02ea3966d1b9..000000000000
---- a/pkgs/tools/backup/ugarit/default.nix
+index 963a400795d4..000000000000
+--- a/pkgs/tools/backup/ugarit-manifest-maker/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
+-  pkgs,
 -  lib,
 -  eggDerivation,
 -  fetchegg,
--  z3,
 -}:
 -
 -let
@@ -615,64 +522,41 @@ index 02ea3966d1b9..000000000000
 -in
 -
 -eggDerivation rec {
--  pname = "ugarit";
--  version = "2.0";
+-  pname = "ugarit-manifest-maker";
+-  version = "0.1";
 -  name = "${pname}-${version}";
 -
 -  src = fetchegg {
 -    inherit version;
 -    name = pname;
--    sha256 = "1l5zkr6b8l5dw9p5mimbva0ncqw1sbvp3d4cywm1hqx2m03a0f1n";
+-    sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
 -  };
 -
 -  buildInputs = with eggs; [
--    aes
--    crypto-tools
 -    matchable
--    message-digest
--    miscmacros
--    parley
--    pathname-expand
--    posix-extras
--    regex
--    sha2
--    sql-de-lite
 -    srfi-37
--    ssql
--    stty
--    tiger-hash
--    z3
+-    fnmatch
+-    miscmacros
+-    ugarit
+-    numbers
 -  ];
 -
 -  meta = {
--    homepage = "https://www.kitten-technologies.co.uk/project/ugarit/";
--    description = "Backup/archival system based around content-addressible storage";
+-    homepage = "https://www.kitten-technologies.co.uk/project/ugarit-manifest-maker/";
+-    description = "Tool for generating import manifests for Ugarit";
+-    mainProgram = "ugarit-manifest-maker";
 -    license = lib.licenses.bsd3;
 -    platforms = lib.platforms.unix;
 -  };
 -}
-diff --git a/pkgs/tools/backup/ugarit/eggs.nix b/pkgs/tools/backup/ugarit/eggs.nix
+diff --git a/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix b/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
 deleted file mode 100644
-index cc8af0585382..000000000000
---- a/pkgs/tools/backup/ugarit/eggs.nix
+index eaf2b9617cce..000000000000
+--- a/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
 +++ /dev/null
-@@ -1,491 +0,0 @@
+@@ -1,430 +0,0 @@
 -{ eggDerivation, fetchegg }:
 -rec {
--  aes = eggDerivation {
--    name = "aes-1.5";
--
--    src = fetchegg {
--      name = "aes";
--      version = "1.5";
--      sha256 = "0gjlvz5nk0fnaclljpyfk21rkf0nidjj6wcv3jbnpmfafgjny5fi";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
 -  blob-utils = eggDerivation {
 -    name = "blob-utils-1.0.3";
 -
@@ -709,6 +593,20 @@ index cc8af0585382..000000000000
 -      name = "crypto-tools";
 -      version = "1.3";
 -      sha256 = "0442wly63zis19vh8xc9nhxgp9sabaccxylpzmchd5f1d48iag65";
+-    };
+-
+-    buildInputs = [
+-
+-    ];
+-  };
+-
+-  fnmatch = eggDerivation {
+-    name = "fnmatch-1.0.1";
+-
+-    src = fetchegg {
+-      name = "fnmatch";
+-      version = "1.0.1";
+-      sha256 = "1m3jmyhkyqmjr7v628g6w5n3cqihcfnryrxn91k4597q7vjhikqr";
 -    };
 -
 -    buildInputs = [
@@ -809,6 +707,20 @@ index cc8af0585382..000000000000
 -    ];
 -  };
 -
+-  numbers = eggDerivation {
+-    name = "numbers-4.4";
+-
+-    src = fetchegg {
+-      name = "numbers";
+-      version = "4.4";
+-      sha256 = "0bg5zs6jcr9arj4a7r2xqxf2n17bx93640jaivgchbdj1gixranm";
+-    };
+-
+-    buildInputs = [
+-
+-    ];
+-  };
+-
 -  parley = eggDerivation {
 -    name = "parley-0.9.2";
 -
@@ -851,11 +763,6 @@ index cc8af0585382..000000000000
 -    buildInputs = [
 -
 -    ];
--
--    patches = [
--      # missing include <sys/sysmacros.h> since Jan 2025, cause unknown
--      ./posix-extras-add-sysmacros-include.patch
--    ];
 -  };
 -
 -  record-variants = eggDerivation {
@@ -897,20 +804,6 @@ index cc8af0585382..000000000000
 -
 -    buildInputs = [
 -
--    ];
--  };
--
--  sha2 = eggDerivation {
--    name = "sha2-3.1.0";
--
--    src = fetchegg {
--      name = "sha2";
--      version = "3.1.0";
--      sha256 = "01ch290f2kcv1yv8spjdaqwipl80vvgpqc4divsj3vxckvgkawq2";
--    };
--
--    buildInputs = [
--      message-digest
 -    ];
 -  };
 -
@@ -1058,6 +951,25 @@ index cc8af0585382..000000000000
 -    ];
 -  };
 -
+-  ugarit-manifest-maker = eggDerivation {
+-    name = "ugarit-manifest-maker-0.1";
+-
+-    src = fetchegg {
+-      name = "ugarit-manifest-maker";
+-      version = "0.1";
+-      sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
+-    };
+-
+-    buildInputs = [
+-      matchable
+-      srfi-37
+-      fnmatch
+-      miscmacros
+-      ugarit
+-      numbers
+-    ];
+-  };
+-
 -  variable-item = eggDerivation {
 -    name = "variable-item-1.3.1";
 -
@@ -1072,112 +984,19 @@ index cc8af0585382..000000000000
 -      check-errors
 -    ];
 -  };
--
--  bind = eggDerivation {
--    name = "bind-1.5.2";
--
--    src = fetchegg {
--      name = "bind";
--      version = "1.5.2";
--      sha256 = "1x768k7dlfmkvgaf2idiaaqqgnqdnif5yb7ib6a6zndacbwz9jps";
--    };
--
--    buildInputs = [
--      silex
--      matchable
--      coops
--      regex
--      make
--    ];
--  };
--
--  coops = eggDerivation {
--    name = "coops-1.93";
--
--    src = fetchegg {
--      name = "coops";
--      version = "1.93";
--      sha256 = "0mrkk7pmn9r691svzm4113mn0xsk36zi3f15m86n29a6c7897php";
--    };
--
--    buildInputs = [
--      matchable
--      record-variants
--    ];
--  };
--
--  make = eggDerivation {
--    name = "make-1.8";
--
--    src = fetchegg {
--      name = "make";
--      version = "1.8";
--      sha256 = "1w6xsjyapi2x8dv21dpidkyw1kjfsbasddn554xx561pi3i0yv9h";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  silex = eggDerivation {
--    name = "silex-1.4";
--
--    src = fetchegg {
--      name = "silex";
--      version = "1.4";
--      sha256 = "17x7f07aa3qnay3bhjr7knjivhycs54j97jyv3gjs1h8qnp63g00";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  z3 = eggDerivation {
--    name = "z3-1.44";
--
--    src = fetchegg {
--      name = "z3";
--      version = "1.44";
--      sha256 = "16ayp4zkgm332q4bmjj22acqg197aqp6d8ifyyjj205iv6k0f3x4";
--    };
--
--    buildInputs = [
--      bind
--    ];
--  };
 -}
-diff --git a/pkgs/tools/backup/ugarit/posix-extras-add-sysmacros-include.patch b/pkgs/tools/backup/ugarit/posix-extras-add-sysmacros-include.patch
-deleted file mode 100644
-index 7a1ec8429049..000000000000
---- a/pkgs/tools/backup/ugarit/posix-extras-add-sysmacros-include.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
----- a/posix-extras.scm	1970-01-01 01:00:01.000000000 +0100
--+++ b/posix-extras.scm	1970-01-01 01:00:01.000000000 +0100
--@@ -110,6 +110,9 @@ static void *C_not_implemented_ptr(void)
-- #endif
--
--+#if defined (__unix__) 
--+#include <sys/sysmacros.h>
--+#endif
-- #if defined (__unix__) || defined (C_XXXBSD)
-- #include <sys/types.h>
-- #define C_mknod(fn, m, d) C_fix(mknod(C_data_pointer(fn), C_unfix(m), C_unfix(d)))
-- #define C_mknod64(fn, m, maj, min) C_fix(mknod(C_data_pointer(fn), C_unfix(m), makedev(C_num_to_int(maj), C_num_to_int(min))))
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 622920e422e3..dea5296cd5fd 100644
+index dea5296cd5fd..f22f19b1feea 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -3749,10 +3749,6 @@ with pkgs;
      withRedis = true;
    };
  
--  ugarit = callPackage ../tools/backup/ugarit {
+-  ugarit-manifest-maker = callPackage ../tools/backup/ugarit-manifest-maker {
 -    inherit (chickenPackages_4) eggDerivation fetchegg;
 -  };
 -
-   ugarit-manifest-maker = callPackage ../tools/backup/ugarit-manifest-maker {
-     inherit (chickenPackages_4) eggDerivation fetchegg;
-   };
+   unzipNLS = lowPrio (unzip.override { enableNLS = true; });
+ 
+   inherit (callPackages ../servers/varnish { })
