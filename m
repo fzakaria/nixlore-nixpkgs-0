@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 2.229.0 -> 2.233.0
-Date: Mon, 26 Jan 2026 01:28:11 +0000
-Message-ID: <483758.c3797559903@nixpkgs.nixlore.dev>
-In-Reply-To: <483758@nixpkgs.nixlore.dev>
-References: <483758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/github-script/bot: only look at commit subject when deciding if a package is new/updated; refine regex
+Date: Mon, 26 Jan 2026 01:28:53 +0000
+Message-ID: <483759.rc2726119875@nixpkgs.nixlore.dev>
+In-Reply-To: <483759.rc2726111863@nixpkgs.nixlore.dev>
+References: <483759@nixpkgs.nixlore.dev> <483759.rc2726111863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483758#issuecomment-3797559903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483759#discussion_r2726119875
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+> @@ -347,8 +349,9 @@ module.exports = async ({ github, context, core, dry }) => {
+>        // Label package update PRs: "packagename: X.Y.Z -> A.B.C"
+>        // Matches versions like: 1.2.3, 0-unstable-2024-01-15, 1.3rc1, alpha, unstable
+>        // Exclude NixOS module commits like "nixos/ncps: types.str -> types.path"
+> -      const updatePackagePattern = /(?<!nixos\/\S+): [\w.-]+ (->|→) [\w.-]+/
+> -      const commitsIndicateUpdate = commitMessages.some((msg) =>
+> +      const updatePackagePattern =
+> +        /^(?<!nixos\/)\S+: [\w.-]*\d[\w.-]* (->|→) [\w.-]*\d[\w.-]*$/
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Totally. The motivation for this change was that it triggered on #474456, because of the "plfit: python -> withPython" commit. Since every valid version has a digit in it, checking for a digit fixes this particular issue.
