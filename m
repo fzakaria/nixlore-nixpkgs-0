@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 37 EOL
-Date: Mon, 26 Jan 2026 15:44:58 +0000
-Message-ID: <483957.c3800283720@nixpkgs.nixlore.dev>
-In-Reply-To: <483957@nixpkgs.nixlore.dev>
-References: <483957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2026-01-17 -> 0.4.0-unstable-2026-01-22
+Date: Mon, 26 Jan 2026 15:46:32 +0000
+Message-ID: <483901.merged.1769442392@nixpkgs.nixlore.dev>
+In-Reply-To: <483901@nixpkgs.nixlore.dev>
+References: <483901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483957#issuecomment-3800283720
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483901
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Just a heads up, because https://github.com/nixOS/nixpkgs/pull/473943 was merged, electron is currently not cached, so don't rebase on top of the latest revision when migrating packages.~~
-
-It's cached now
+Merged into master as e627b467cb4e2ef35d512e1999144e0cfdb1bb21.
