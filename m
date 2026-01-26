@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "azey" <me@azey.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] teams/k3s: add azey7f
-Date: Mon, 26 Jan 2026 23:34:00 +0000
-Message-ID: <484213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/k3s: add azey7f
+Date: Mon, 26 Jan 2026 23:34:01 +0000
+Message-ID: <484213.patch.67fdcddcf77d@nixpkgs.nixlore.dev>
+In-Reply-To: <484213@nixpkgs.nixlore.dev>
+References: <484213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484213/commits/67fdcddcf77dcfd258a8d82740484f527d1a5299
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #469981.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fed747e28316eafeb7d57fa6b6a7ae719cc4fe08)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484213
-base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
+ maintainers/github-teams.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index c4e523ab5815..1e7db0c50a7c 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -486,6 +486,7 @@
+       "wrmilling": 6162814
+     },
+     "members": {
++      "azey7f": 41077433,
+       "frederictobiasc": 26125115,
+       "heywoodlh": 18178614,
+       "rorosen": 76747196
