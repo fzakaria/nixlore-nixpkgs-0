@@ -1,17 +1,21 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
-Date: Mon, 26 Jan 2026 19:17:28 +0000
-Message-ID: <483708.rc2728910800@nixpkgs.nixlore.dev>
-In-Reply-To: <483708.rc2728711001@nixpkgs.nixlore.dev>
-References: <483708@nixpkgs.nixlore.dev> <483708.rc2728711001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.8.0 -> 3.9.0
+Date: Mon, 26 Jan 2026 19:37:22 +0000
+Message-ID: <484042.r3707664052@nixpkgs.nixlore.dev>
+In-Reply-To: <484042@nixpkgs.nixlore.dev>
+References: <484042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#discussion_r2728910800
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484042#pullrequestreview-3707664052
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+Approved.
 
-added.  However unfortunately we will probably have to migrate to binary version soon...
+Looks good to me, thanks.
+
+By the way, pmbootstrap gets automatic updates in nixpkgs by r-ryantm, which maintainers can merge themselves without approval of a nixpkgs committer: https://nixpkgs-update-logs.nix-community.org/~supervisor/queue.html
+
+Reviewed-by: ungeskriptet <ungeskriptet@users.noreply.github.com>
