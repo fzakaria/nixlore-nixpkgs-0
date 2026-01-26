@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karing: 1.2.11.1406 -> 1.2.12.1505
-Date: Mon, 26 Jan 2026 21:58:10 +0000
-Message-ID: <483525.merged.1769464690@nixpkgs.nixlore.dev>
-In-Reply-To: <483525@nixpkgs.nixlore.dev>
-References: <483525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.4.5 -> 0.4.6
+Date: Mon, 26 Jan 2026 21:58:33 +0000
+Message-ID: <483539.merged.1769464713@nixpkgs.nixlore.dev>
+In-Reply-To: <483539@nixpkgs.nixlore.dev>
+References: <483539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483539
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9574f6a6e5f358f14ce78233e7d754ad321722da.
+Merged into master as d0de63da9820911aa71a6a61e36aab5e9af1fd38.
