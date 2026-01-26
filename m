@@ -1,24 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.35.1 -> 1.35.2
-Date: Mon, 26 Jan 2026 05:56:44 +0000
-Message-ID: <482171.c3798001035@nixpkgs.nixlore.dev>
-In-Reply-To: <482171@nixpkgs.nixlore.dev>
-References: <482171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruby: ruby_3_3 -> ruby_3_4
+Date: Mon, 26 Jan 2026 07:50:55 +0000
+Message-ID: <482222.c3798282031@nixpkgs.nixlore.dev>
+In-Reply-To: <482222@nixpkgs.nixlore.dev>
+References: <482222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482171#issuecomment-3798001035
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482222#issuecomment-3798282031
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-482171-to-release-25.11 origin/release-25.11
-cd .worktree/backport-482171-to-release-25.11
-git switch --create backport-482171-to-release-25.11
-git cherry-pick -x eeac7f90c9d31fb2b104fc848e44c7aa35aaef61
-```
+Maybe after 26.05 release, we can come back to this.
+https://fedoraproject.org/wiki/Releases/44/ChangeSet#Ruby_4.0
