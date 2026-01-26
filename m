@@ -1,17 +1,15 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: 0.53.1 -> 0.55.1
-Date: Mon, 26 Jan 2026 13:41:10 +0000
-Message-ID: <483724.r3706097729@nixpkgs.nixlore.dev>
-In-Reply-To: <483724@nixpkgs.nixlore.dev>
-References: <483724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aioguardian: 2025.02.0 -> 2026.01.0
+Date: Mon, 26 Jan 2026 13:41:20 +0000
+Message-ID: <483955.merged.1769434880@nixpkgs.nixlore.dev>
+In-Reply-To: <483955@nixpkgs.nixlore.dev>
+References: <483955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483724#pullrequestreview-3706097729
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483955
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: octodi <octodi@users.noreply.github.com>
+Merged into master as 07c9a93e93eeb46fcd0c3b71eb902f7e5d810626.
