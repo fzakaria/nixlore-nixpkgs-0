@@ -1,15 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.92.0 -> 1.93.0
-Date: Mon, 26 Jan 2026 17:13:29 +0000
-Message-ID: <483643.c3800715648@nixpkgs.nixlore.dev>
-In-Reply-To: <483643@nixpkgs.nixlore.dev>
-References: <483643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitrotpm-tools: add mariusknaust as a maintainer
+Date: Mon, 26 Jan 2026 17:13:50 +0000
+Message-ID: <484004.merged.1769447630@nixpkgs.nixlore.dev>
+In-Reply-To: <484004@nixpkgs.nixlore.dev>
+References: <484004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483643#issuecomment-3800715648
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484004
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR: https://github.com/rust-lang/rust/pull/151700
+Merged into master as f103211f5e3781f68e8b37b84976d4bab74074ea.
