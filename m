@@ -1,33 +1,24 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbytes: build shared libs
-Date: Mon, 26 Jan 2026 23:32:37 +0000
-Message-ID: <484212.patch.7f7a5d664de4@nixpkgs.nixlore.dev>
-In-Reply-To: <484212@nixpkgs.nixlore.dev>
-References: <484212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams/k3s: add azey7f
+Date: Mon, 26 Jan 2026 23:34:00 +0000
+Message-ID: <484213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484212/commits/7f7a5d664de4ffb76e8d7524fd3537168e858d9d
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nb/nbytes/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #469981.
 
-diff --git a/pkgs/by-name/nb/nbytes/package.nix b/pkgs/by-name/nb/nbytes/package.nix
-index 5cb94ca957e8..6ab3d850ce3c 100644
---- a/pkgs/by-name/nb/nbytes/package.nix
-+++ b/pkgs/by-name/nb/nbytes/package.nix
-@@ -44,6 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-     gtest
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+  ];
-+
-   passthru = {
-     updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484213
+base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
