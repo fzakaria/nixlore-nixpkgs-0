@@ -1,66 +1,27 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.dataframe: pin to 0.3.3.6
-Date: Mon, 26 Jan 2026 15:43:59 +0000
-Message-ID: <479504.c3800278981@nixpkgs.nixlore.dev>
-In-Reply-To: <479504@nixpkgs.nixlore.dev>
-References: <479504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
+Date: Mon, 26 Jan 2026 17:43:42 +0000
+Message-ID: <479132.rc2728608928@nixpkgs.nixlore.dev>
+In-Reply-To: <479132.rc2727924944@nixpkgs.nixlore.dev>
+References: <479132@nixpkgs.nixlore.dev> <479132.rc2727924944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479504#issuecomment-3800278981
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#discussion_r2728608928
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  gtk3,
+> +  libsoup_3,
+> +  librsvg,
+> +  libappindicator-gtk3,
+> +  glib-networking,
+> +  openssl,
+> +  webkitgtk_4_1,
+> +  gst_all_1,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 479504`
-Commit: `246e9764a64088f1d5dc914d82572ec094048ff0`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- haskellPackages.linux-ptrace
-- haskellPackages.linux-ptrace.doc
-
-  :white_check_mark: 9 packages built:
-
-- haskell.package-list
-- haskellPackages.dataframe
-- haskellPackages.dataframe-hasktorch
-- haskellPackages.dataframe-hasktorch.doc
-- haskellPackages.dataframe-persistent
-- haskellPackages.dataframe-persistent.doc
-- haskellPackages.dataframe.doc
-- haskellPackages.ihaskell-dataframe
-- haskellPackages.ihaskell-dataframe.doc
-
----
-
-Error logs: `x86_64-linux`
-
-haskellPackages.linux-ptrace
-<pre>setupCompileFlags: -package-db=/build/tmp.ZPZFAQH11p/setup-package.conf.d -threaded
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.ZPZFAQH11p/Main.o )
-[2 of 2] Linking Setup
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
-Running phase: configurePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
-configureFlags: --verbose --prefix=/nix/store/c1w17qhlb32139iwaqhcr1glff43qh0l-linux-ptrace-0.1.2 --libdir=$prefix/lib/$compiler/lib --libsubdir=$abi/$libname --docdir=/nix/store/d2vjs8jvil3c0ip1cm3hjfc2hk9pkb8z-linux-ptrace-0.1.2-doc/share/doc/linux-ptrace-0.1.2 --with-gcc=gcc --package-db=/build/tmp.ZPZFAQH11p/package.conf.d --ghc-option=-j8 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/z2903hglhpxv4hyczli0ncdf09wmma92-ncurses-6.6/lib --extra-lib-dirs=/nix/store/s644cyhhkg9zjgk924ap5wwr96jn71d3-libffi-3.5.2/lib --extra-lib-dirs=/nix/store/wf2yfa70lv7n5mg839h7i84ci73v9n37-elfutils-0.194/lib --extra-lib-dirs=/nix/store/c5p8phmycgqjfrwzf0cpc740b6gvdac5-gmp-with-cxx-6.3.0/lib --extra-lib-dirs=/nix/store/h0x0p1ikp9svk1ri7xxacaczqawyz4sm-numactl-2.0.18/lib
-Using Parsec parser
-Warning: linux-ptrace.cabal:13:34: version operators used. To use version
-operators the package needs to specify at least &#x27;cabal-version: &gt;= 1.8&#x27;.
-Warning: linux-ptrace.cabal:0:0: A package using &#x27;cabal-version: &gt;=1.6&#x27; must
-use section syntax. See the Cabal user guide for details.
-Configuring linux-ptrace-0.1.2...
-Error: [Cabal-8010]
-Encountered missing or private dependencies:
-    base &gt;=4 &amp;&amp; &lt;4.5, bytestring &gt;=0.9 &amp;&amp; &lt;0.10
-CallStack (from HasCallStack):
-  dieWithException, called at libraries/Cabal/Cabal/src/Distribution/Simple/Configure.hs:1457:11 in Cabal-3.12.1.0-1719:Distribution.Simple.Configure
-</pre>
+Okay, I remove gst_all_1 now.
