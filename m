@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "minegameYTB" <minegameYTB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-profiles: enable strictDeps
-Date: Sun, 25 Jan 2026 22:57:01 +0000
-Message-ID: <481459.r3704303235@nixpkgs.nixlore.dev>
-In-Reply-To: <481459@nixpkgs.nixlore.dev>
-References: <481459@nixpkgs.nixlore.dev>
+Subject: Re: spice-vdagent: Fails to start on QEMU/KVM guest (GNOME)
+Date: Mon, 26 Jan 2026 00:44:24 +0000
+Message-ID: <481078.c3797490948@nixpkgs.nixlore.dev>
+In-Reply-To: <481078@nixpkgs.nixlore.dev>
+References: <481078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481459#pullrequestreview-3704303235
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481078#issuecomment-3797490948
+X-GitHub-Login: minegameYTB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Same on 25.11
