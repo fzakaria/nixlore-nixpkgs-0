@@ -1,17 +1,17 @@
-From: "fishn05" <fishn05@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rstudio
-Date: Sun, 25 Jan 2026 14:21:57 +0000
-Message-ID: <475882.c3796734646@nixpkgs.nixlore.dev>
-In-Reply-To: <475882@nixpkgs.nixlore.dev>
-References: <475882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fission: 1.21.0 -> 1.22.0
+Date: Mon, 26 Jan 2026 08:51:52 +0000
+Message-ID: <475865.r3705104704@nixpkgs.nixlore.dev>
+In-Reply-To: <475865@nixpkgs.nixlore.dev>
+References: <475865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/475882#issuecomment-3796734646
-X-GitHub-Login: fishn05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475865#pullrequestreview-3705104704
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I may have forgotten to update my system, how silly... 
+Approved.
 
-Thank you for your work, and your time :)
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
