@@ -1,27 +1,21 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowemu: 1.2.0 -> 1.3.0
-Date: Mon, 26 Jan 2026 14:13:53 +0000
-Message-ID: <483839.c3799821283@nixpkgs.nixlore.dev>
-In-Reply-To: <483839@nixpkgs.nixlore.dev>
-References: <483839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codechecker: fix clang-tidy path resolution
+Date: Mon, 26 Jan 2026 14:14:49 +0000
+Message-ID: <484025.c3799825305@nixpkgs.nixlore.dev>
+In-Reply-To: <484025@nixpkgs.nixlore.dev>
+References: <484025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483839#issuecomment-3799821283
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484025#issuecomment-3799825305
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Now I see, that even if the path is correctly set to `clang-tidy` the wrapper script fails with
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483839`
-Commit: `5e8509954584a69f29520df8dc2615fcf89ee51b`
-
----
-### `x86_64-linux`
-
-:white_check_mark: 1 package built:
-
-- snowemu
+```
+[ERROR 2026-01-26 15:11] -
+/nix/store/95a688lk14i0y5y70fwh9qhjd84490yd-clang-tools-21.1.7/bin/clang-tidy: line 27: basename: command not found
+/nix/store/95a688lk14i0y5y70fwh9qhjd84490yd-clang-tools-21.1.7/bin/clang-tidy: line 27: /nix/store/mygpiwrw6b4nxab8vb0rmh9xnzmp4w91-clang-21.1.7/bin/: Is a directory
+```
