@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xsdata: 25.7 -> 26.1
-Date: Mon, 26 Jan 2026 16:27:30 +0000
-Message-ID: <481988.merged.1769444850@nixpkgs.nixlore.dev>
-In-Reply-To: <481988@nixpkgs.nixlore.dev>
-References: <481988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] anki: fix importing file crash
+Date: Mon, 26 Jan 2026 17:12:14 +0000
+Message-ID: <481574.rc2728493401@nixpkgs.nixlore.dev>
+In-Reply-To: <481574.patch.195698b45cfd@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev> <481574.patch.195698b45cfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481988
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574#discussion_r2728493401
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c408835c9a2c6b0b03ea770b4200702cd4f4d6c7.
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+> @@ -150,6 +154,8 @@ python3Packages.buildPythonApplication rec {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
+>  
+> +  dontWrapGApps = true;
+
+nitpick: would be nice to have this in the same place as `dontWrapQtApps`.
