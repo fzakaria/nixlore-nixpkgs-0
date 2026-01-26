@@ -1,27 +1,15 @@
 From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] immer: 0.8.1 -> 0.9.1, add passthru.tests
-Date: Mon, 26 Jan 2026 14:59:26 +0000
-Message-ID: <479977.rc2727948233@nixpkgs.nixlore.dev>
-In-Reply-To: <479977.rc2724599314@nixpkgs.nixlore.dev>
-References: <479977@nixpkgs.nixlore.dev> <479977.rc2724599314@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 15:00:33 +0000
+Message-ID: <479977.c3800036334@nixpkgs.nixlore.dev>
+In-Reply-To: <479977@nixpkgs.nixlore.dev>
+References: <479977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977#discussion_r2727948233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479977#issuecomment-3800036334
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immer/package.nix b/pkgs/by-name/im/immer/package.nix
-> @@ -1,44 +1,64 @@
-> [...]
-> +    dontUseCmakeBuildDir = true;
-> +
-> +    doCheck = false;
-> +
-> +    strictDeps = true;
-> +
-> +    passthru = {
-> +      tests.test = immer.overrideAttrs (attrs: {
-
-Done
+Great suggestions! Thanks!
