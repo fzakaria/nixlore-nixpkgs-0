@@ -1,16 +1,15 @@
-From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruby: ruby_3_3 -> ruby_3_4
-Date: Mon, 26 Jan 2026 07:50:55 +0000
-Message-ID: <482222.c3798282031@nixpkgs.nixlore.dev>
-In-Reply-To: <482222@nixpkgs.nixlore.dev>
-References: <482222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnetfilter_acct: add dev output
+Date: Mon, 26 Jan 2026 08:50:37 +0000
+Message-ID: <482264.merged.1769417437@nixpkgs.nixlore.dev>
+In-Reply-To: <482264@nixpkgs.nixlore.dev>
+References: <482264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482222#issuecomment-3798282031
-X-GitHub-Login: Boosted-Bonobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482264
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe after 26.05 release, we can come back to this.
-https://fedoraproject.org/wiki/Releases/44/ChangeSet#Ruby_4.0
+Merged into master as a0728560a824519b157f3e7ac642550a917b0f8b.
