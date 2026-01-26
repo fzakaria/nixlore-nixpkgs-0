@@ -1,15 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.87.5 -> 2.89.11
-Date: Mon, 26 Jan 2026 15:53:20 +0000
-Message-ID: <474237.merged.1769442800@nixpkgs.nixlore.dev>
-In-Reply-To: <474237@nixpkgs.nixlore.dev>
-References: <474237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM.plasticscm-client-core: improve eval failure
+Date: Mon, 26 Jan 2026 21:26:24 +0000
+Message-ID: <474447.c3801835618@nixpkgs.nixlore.dev>
+In-Reply-To: <474447@nixpkgs.nixlore.dev>
+References: <474447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474237
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474447#issuecomment-3801835618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1d1fb088c089c63dd76babd023f2d00e093c2ce.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6316
