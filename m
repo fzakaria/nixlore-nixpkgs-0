@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.6.17 -> 2.6.18
-Date: Mon, 26 Jan 2026 23:53:02 +0000
-Message-ID: <484223.patch.b7ee848cef43@nixpkgs.nixlore.dev>
-In-Reply-To: <484223@nixpkgs.nixlore.dev>
-References: <484223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-survival: use finalAttrs, skip failing test on aarch64-linux
+Date: Mon, 26 Jan 2026 23:54:11 +0000
+Message-ID: <484221.r3708550907@nixpkgs.nixlore.dev>
+In-Reply-To: <484221@nixpkgs.nixlore.dev>
+References: <484221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484223/commits/b7ee848cef43441044c38da58027f7da252e0daa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484221#pullrequestreview-3708550907
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 230ac8e947c00ec3c7fe6ce1f968fe559f76abc4)
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 2eed30995304..d904fc790829 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.6.17";
-+  version = "2.6.18";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-veOuhTo+RSKZnj+gEpd/Nf5+MipbpYcWtbZFoYYO4DI=";
-+    hash = "sha256-hIFr+lJrM3FaCKQhUBzD8kzKaF1ZouCp+QLa558b35s=";
-   };
- 
--  npmDepsHash = "sha256-iqSGqEz2YYNrNcB+B/8+KK/Ld2TzEFE+nFt3Oi6YP9w=";
-+  npmDepsHash = "sha256-brru6gsHwu2wS1Qe2AjjMW9QOVYd2HBUzUvSl1EJ87M=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
