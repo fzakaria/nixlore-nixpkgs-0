@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
-Date: Mon, 26 Jan 2026 20:50:14 +0000
-Message-ID: <482695.rc2729204119@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 21:07:57 +0000
+Message-ID: <482695.rc2729258394@nixpkgs.nixlore.dev>
 In-Reply-To: <482695.rc2722960401@nixpkgs.nixlore.dev>
 References: <482695@nixpkgs.nixlore.dev> <482695.rc2722960401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2729204119
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2729258394
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # we need a newer version of luaposix than what's in nixpkgs
 
-the version is pinned in the maintainers/scripts/luarocks-packages.csv file because updating was breaking the build at the time. If cassandra can update luaposix without breaking dependent software, we can remove that pinning.
+sure, any tips on finding dependent software I should test?
