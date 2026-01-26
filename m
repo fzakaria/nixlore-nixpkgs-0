@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[backport_release-25.11]_llvmPackages=5Fgit:_22?= =?utf-8?q?.0.0-unstable-2026-01-11_->_23.0.0-unstable-2026-=E2=80=A6?=
-Date: Mon, 26 Jan 2026 13:17:14 +0000
-Message-ID: <483877.merged.1769433434@nixpkgs.nixlore.dev>
-In-Reply-To: <483877@nixpkgs.nixlore.dev>
-References: <483877@nixpkgs.nixlore.dev>
+Subject: Re: krita: crash when exporting: Error std::bad_alloc sending event 3 to object file
+Date: Mon, 26 Jan 2026 13:17:53 +0000
+Message-ID: <483990.c3799566107@nixpkgs.nixlore.dev>
+In-Reply-To: <483990@nixpkgs.nixlore.dev>
+References: <483990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483877
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483990#issuecomment-3799566107
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as bb9d92d29732104befc85ac0abb11e6eb5a17520.
+Is your system actually running out of memory?
+
+Did you change any krita settings? If yes, please test with default settings
+
+What happen if you try to export a file that has smaller canvas?
