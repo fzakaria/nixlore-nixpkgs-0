@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-tpm: 1.0.0 -> 1.0.1
-Date: Mon, 26 Jan 2026 09:58:20 +0000
-Message-ID: <483510.merged.1769421500@nixpkgs.nixlore.dev>
-In-Reply-To: <483510@nixpkgs.nixlore.dev>
-References: <483510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
+Date: Mon, 26 Jan 2026 10:00:14 +0000
+Message-ID: <483150.c3798757875@nixpkgs.nixlore.dev>
+In-Reply-To: <483150@nixpkgs.nixlore.dev>
+References: <483150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483510
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3798757875
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 830140477d621027b0d4f3a37efa81478cf6c2ea.
+> That's exactly what I was doing by rebasing or-tools-fix on top of magic-vlsi-fix.
+
+Then, please close this PR or the other one, but keep everything under one single PR.
