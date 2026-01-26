@@ -1,15 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter341: init at 3.41.0-0.1.pre
-Date: Sun, 25 Jan 2026 23:54:34 +0000
-Message-ID: <480864.c3797421957@nixpkgs.nixlore.dev>
-In-Reply-To: <480864@nixpkgs.nixlore.dev>
-References: <480864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update Rocq documentation
+Date: Mon, 26 Jan 2026 02:12:52 +0000
+Message-ID: <480647.rc2726168470@nixpkgs.nixlore.dev>
+In-Reply-To: <480647.patch.9ad70fb60d06@nixpkgs.nixlore.dev>
+References: <480647@nixpkgs.nixlore.dev> <480647.patch.9ad70fb60d06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480864#issuecomment-3797421957
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480647#discussion_r2726168470
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy, can merge this?
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -2933,26 +2933,27 @@
+>    "sec-chicken-override-scope": [
+>      "index.html#sec-chicken-override-scope"
+>    ],
+> -  "sec-language-coq": [
+> -    "index.html#sec-language-coq"
+> +  "sec-language-rocq": [
+> +    "index.html#sec-language-rocq"
+>    ],
+
+Please retain the old identifiers as redirects to the new ones.
+```suggestion
+  "sec-language-rocq": [
+    "index.html#sec-language-rocq",
+    "index.html#sec-language-coq"
+  ],
+```
+
+and so on.
