@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yajl: add bin & dev outputs
-Date: Mon, 26 Jan 2026 13:28:51 +0000
-Message-ID: <482332.r3706037328@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 13:30:28 +0000
+Message-ID: <482332.c3799618412@nixpkgs.nixlore.dev>
 In-Reply-To: <482332@nixpkgs.nixlore.dev>
 References: <482332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482332#pullrequestreview-3706037328
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482332#issuecomment-3799618412
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`mudlet` fails similarly on Hydra too:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://cache.nixos.org/log/0437brxizxk3f7n8s3lvi4gyymhahv4v-mudlet-4.19.1.drv
+
+Seems like a classic GCC 15 error. cc @alicerum @pstn @cpu @felixalbrigtsen .
