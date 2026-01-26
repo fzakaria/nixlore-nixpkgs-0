@@ -1,17 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Mon, 26 Jan 2026 13:38:54 +0000
-Message-ID: <483019.r3706085482@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cuda-bindings: init at 12.8.0
+Date: Mon, 26 Jan 2026 13:43:05 +0000
+Message-ID: <482638.rc2727662949@nixpkgs.nixlore.dev>
+In-Reply-To: <482638.rc2723168939@nixpkgs.nixlore.dev>
+References: <482638@nixpkgs.nixlore.dev> <482638.rc2723168939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#pullrequestreview-3706085482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482638#discussion_r2727662949
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cuda-bindings/default.nix b/pkgs/development/python-modules/cuda-bindings/default.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +
+> +  # passthru
+> +  cuda-bindings,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "cuda-bindings";
+> +  version = "12.8.0";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Unfortunately, `cudaPackages.cudaMajorMinorPatchVersion` is currently `12.8.1` whereas `cuda-bindings` doesn't have a 12.8.1 release.
+I'm afraid we'll have to "hardcode" the version for this package independently of the current `cudaPackages` version.
