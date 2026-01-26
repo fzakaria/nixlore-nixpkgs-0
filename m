@@ -1,80 +1,17 @@
-From: "Kevin Brubeck Unhammer" <unhammer@fsfe.org>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lttoolbox: 3.7.6 -> 3.8.2
-Date: Mon, 26 Jan 2026 21:36:37 +0000
-Message-ID: <484161.patch.9aeef7005b59@nixpkgs.nixlore.dev>
-In-Reply-To: <484161@nixpkgs.nixlore.dev>
-References: <484161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: disable hanging tests on Darwin
+Date: Mon, 26 Jan 2026 21:37:11 +0000
+Message-ID: <484125.r3708127593@nixpkgs.nixlore.dev>
+In-Reply-To: <484125@nixpkgs.nixlore.dev>
+References: <484125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484161/commits/9aeef7005b59660d1011289c837e862d38f938b5
-X-GitHub-Login: unhammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484125#pullrequestreview-3708127593
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/lttoolbox/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lt/lttoolbox/package.nix b/pkgs/by-name/lt/lttoolbox/package.nix
-index dd4e74203b78..1694d12e316a 100644
---- a/pkgs/by-name/lt/lttoolbox/package.nix
-+++ b/pkgs/by-name/lt/lttoolbox/package.nix
-@@ -2,10 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
--  autoreconfHook,
--  autoconf,
--  automake,
-+  cmake,
-   pkg-config,
-   utf8cpp,
-   libtool,
-@@ -16,19 +13,17 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lttoolbox";
--  version = "3.7.6";
-+  version = "3.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "apertium";
-     repo = "lttoolbox";
-     tag = "v${version}";
--    hash = "sha256-T92TEhrWwPYW8e49rc0jfM0C3dmNYtuexhO/l5s+tQ0=";
-+    hash = "sha256-g9mWHd9MzVKg/6zF7Fh7owFM3uX9vOQzX0IkrEzr5LY=";
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook
--    autoconf
--    automake
-+    cmake
-     pkg-config
-     utf8cpp
-     libtool
-@@ -40,12 +35,19 @@ stdenv.mkDerivation rec {
-   buildFlags = [
-     "CPPFLAGS=-I${utf8cpp}/include/utf8cpp"
-   ];
-+  cmakeFlags = [
-+  ];
-+
-+  # Workaround based on
-+  # https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-1423195220
-+  # for https://github.com/apertium/lttoolbox/issues/207
-+  preInstall = ''
-+    sed -i.tmp 's,[$$]{\(exec_\)*prefix}//nix/store,/nix/store,' ./lttoolbox.pc
-+    rm ./lttoolbox.pc.tmp
-+  '';
- 
-   nativeCheckInputs = [ python3 ];
-   doCheck = true;
--  checkPhase = ''
--    python3 tests/run_tests.py
--  '';
- 
-   meta = {
-     description = "Finite state compiler, processor and helper tools used by apertium";
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
