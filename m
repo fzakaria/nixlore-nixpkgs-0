@@ -1,45 +1,25 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] bcachefs-tools: 1.35.1 -> 1.35.2
-Date: Mon, 26 Jan 2026 06:04:21 +0000
-Message-ID: <483883.patch.717be1ee978d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] bcachefs-tools: 1.33.2 -> 1.35.2
+Date: Mon, 26 Jan 2026 06:05:54 +0000
+Message-ID: <483883.r3704726559@nixpkgs.nixlore.dev>
 In-Reply-To: <483883@nixpkgs.nixlore.dev>
 References: <483883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483883/commits/717be1ee978dcc80a05b70f495e7f66c3772aac0
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483883#pullrequestreview-3704726559
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eeac7f90c9d31fb2b104fc848e44c7aa35aaef61)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Pull request overview
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 9ff5b574e67e..8fcf78acd5c9 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,18 +28,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.35.1";
-+  version = "1.35.2";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1p2zbzQLza8w+hu+5OjPr+Lh6q6Kh9HdVxFkuCl2x8o=";
-+    hash = "sha256-YreeoI9ct3Gt0za3bW4cFP8mA3mrgpVnHVUzfX1m5CI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-OlXkshfEXtY6fDBqhEJQhWhPjwQ5ofDIZ9IuchchKxk=";
-+    hash = "sha256-1TxACD4xXZ3BfVdoQUCzWe5Ovv0tKw6ALBw0+tRLOaQ=";
-   };
- 
-   postPatch = ''
+Updates `bcachefs-tools` to match newer backported kernel support by bumping the packaged upstream release.
+
+**Changes:**
+- Bump `bcachefs-tools` from `1.33.2` to `1.35.2`.
+- Update the `fetchFromGitHub` source hash and `fetchCargoVendor` (`cargoDeps`) hash accordingly.
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
