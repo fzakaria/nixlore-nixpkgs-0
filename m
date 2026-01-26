@@ -1,37 +1,31 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jai: 0.2.024 -> 0.2.025
+Subject: [PATCH 0/2] garnet: 1.0.89 -> 1.0.99, adopt
 Date: Mon, 26 Jan 2026 18:54:01 +0000
-Message-ID: <484114@nixpkgs.nixlore.dev>
+Message-ID: <484115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484114
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484115
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like #474718, this PR updates the Jai package to beta version 0.2.025, released six days ago.
-```sh
-nix-store --add-fixed sha256 jai-beta-2-025.zip
-gh repo clone NixOS/nixpkgs
-cd nixpkgs
-gh pr checkout 484114
-export NIXPKGS_ALLOW_UNFREE=1
-nix-build -A jai
-result/bin/jai -version
-```
+Diff: https://github.com/microsoft/garnet/compare/v1.0.89...v1.0.99
+
+Garnet requires sdk `10.0` to build now.
+
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -52,5 +46,5 @@ result/bin/jai -version
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484114
-base-commit: 68aef776b7ac90c5438347fbccb5690bd1de9c34
+GitHub: https://github.com/NixOS/nixpkgs/pull/484115
+base-commit: 2288b3e5f9f3600d9f0152ab6b4debe6455d054c
