@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpm: split dev, info & man outputs
-Date: Mon, 26 Jan 2026 09:54:58 +0000
-Message-ID: <482686.c3798732660@nixpkgs.nixlore.dev>
-In-Reply-To: <482686@nixpkgs.nixlore.dev>
-References: <482686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickable: 8.6.0 -> 8.7.0
+Date: Mon, 26 Jan 2026 09:56:26 +0000
+Message-ID: <482861.merged.1769421386@nixpkgs.nixlore.dev>
+In-Reply-To: <482861@nixpkgs.nixlore.dev>
+References: <482861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482686#issuecomment-3798732660
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482861
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflicts in last force push.
+Merged into master as 2b569c0af252b50afc859d76a4b07d32380758dc.
