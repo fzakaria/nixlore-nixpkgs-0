@@ -1,24 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itsycal: 0.15.8 -> 0.15.10
-Date: Mon, 26 Jan 2026 16:58:48 +0000
-Message-ID: <482647.c3800645353@nixpkgs.nixlore.dev>
-In-Reply-To: <482647@nixpkgs.nixlore.dev>
-References: <482647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] recurseIntoAttrsWith: init
+Date: Mon, 26 Jan 2026 17:33:03 +0000
+Message-ID: <482817.rc2728564710@nixpkgs.nixlore.dev>
+In-Reply-To: <482817.rc2723214839@nixpkgs.nixlore.dev>
+References: <482817@nixpkgs.nixlore.dev> <482817.rc2723214839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482647#issuecomment-3800645353
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482817#discussion_r2728564710
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we might have to drop it?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10305,9 +10305,11 @@ with pkgs;
+> [...]
+>  
+> -  # emacsPackages is exposed on search.nixos.org.
+> -  # Also see pkgs/top-level/packages-config.nix
+> -  emacsPackages = dontRecurseIntoAttrs emacs.pkgs;
+> +  # We want emacsPackages to be visible in search but not be build on hydra
+> +  emacsPackages = recurseIntoAttrsWith {
+> +    hydra = false;
+> +    eval = false;
 
-The package works perfectly fine on my machine.
-
-https://github.com/user-attachments/assets/fe4b6520-f3ca-4752-9882-d3c4fed5fe78
-
-https://github.com/user-attachments/assets/c4ff8343-262b-4aef-a4eb-ab4bc6c77aba
-
-I'm using `nix-darwin` which puts apps into `/Applications/Nix Apps`: https://github.com/nix-darwin/nix-darwin/blob/0fc4e7ac670a0ed874abacf73c4b072a6a58064b/modules/system/applications.nix#L85
-It's worked that way since at least 24.11 so I can only assume you're either not using nix-darwin or your install is massively out of date.
+I just kept them the way they were before, and did not yet do any changes to how they would be evaled.
