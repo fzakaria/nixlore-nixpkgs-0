@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arexon" <arexon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 14:08:53 +0000
-Message-ID: <483842.rc2727753491@nixpkgs.nixlore.dev>
-In-Reply-To: <483842.patch.ca7253dfc920@nixpkgs.nixlore.dev>
-References: <483842@nixpkgs.nixlore.dev> <483842.patch.ca7253dfc920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regolith: 1.6.2 -> 1.7.0
+Date: Mon, 26 Jan 2026 14:09:05 +0000
+Message-ID: <483853.r3706209502@nixpkgs.nixlore.dev>
+In-Reply-To: <483853@nixpkgs.nixlore.dev>
+References: <483853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842#discussion_r2727753491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483853#pullrequestreview-3706209502
+X-GitHub-Login: arexon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yabridgectl/package.nix b/pkgs/by-name/ya/yabridgectl/package.nix
-> @@ -3,7 +3,8 @@
->    rustPlatform,
->    yabridge,
->    makeWrapper,
-> -  wine,
-> +  wineWowPackages,
-> +  wine' ? wineWowPackages.yabridge,
+Approved.
 
-```suggestion
-```
+Reviewed-by: arexon <arexon@users.noreply.github.com>
