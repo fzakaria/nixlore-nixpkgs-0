@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage_1: 1.3.0 -> 1.3.1, garage_2: 2.1.0 -> 2.2.0
-Date: Mon, 26 Jan 2026 17:23:11 +0000
-Message-ID: <483438.c3800758694@nixpkgs.nixlore.dev>
-In-Reply-To: <483438@nixpkgs.nixlore.dev>
-References: <483438@nixpkgs.nixlore.dev>
+Subject: Re: yarnConfigHook: Couldn't find the binary git
+Date: Mon, 26 Jan 2026 17:29:16 +0000
+Message-ID: <483500.c3800784553@nixpkgs.nixlore.dev>
+In-Reply-To: <483500@nixpkgs.nixlore.dev>
+References: <483500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483438#issuecomment-3800758694
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483500#issuecomment-3800784553
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484086
+Then `git ls-remote` will fail due to lack of network connection in the sandbox.
