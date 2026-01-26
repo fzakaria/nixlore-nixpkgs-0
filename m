@@ -1,28 +1,40 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 03:10:54 +0000
-Message-ID: <483842.rc2726233048@nixpkgs.nixlore.dev>
-In-Reply-To: <483842.rc2726229914@nixpkgs.nixlore.dev>
-References: <483842@nixpkgs.nixlore.dev> <483842.rc2726229914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apachetomcatscanner: Remove urllib3 DEFAULT_CIPHERS to support urllib3 2.x & Fix mainProgram executable
+Date: Mon, 26 Jan 2026 03:12:51 +0000
+Message-ID: <483857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842#discussion_r2726233048
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483857
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kio-fuse/package.nix b/pkgs/by-name/ki/kio-fuse/package.nix
-> @@ -1,14 +1,12 @@
-> [...]
->    cmake,
-> -  extra-cmake-modules,
-> -  kio,
->    fuse3,
->  }:
->  
-> -mkDerivation rec {
-> +libsForQt5.mkDerivation rec {
+Remove urllib3.util.ssl_.DEFAULT_CIPHERS so the CLI no longer crashes with urllib3 2.x.
 
-probably, however that would cause a rebuild
-i don't really intend to refactor the packages in these PRs
+## Things done
+  - Built on platform:
+      - [x] x86_64-linux
+      - [ ] aarch64-linux
+      - [ ] x86_64-darwin
+      - [ ] aarch64-darwin
+  - Tested, as applicable:
+      - [ ] [NixOS tests] in [nixos/tests].
+      - [ ] [Package tests] at passthru.tests.
+      - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Ran nixpkgs-review on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in ./result/bin/.
+  - Nixpkgs Release Notes
+      - [ ] Package update: when the change is major or breaking.
+  - NixOS Release Notes
+      - [ ] Module addition: when adding a new NixOS module.
+      - [ ] Module update: when the change is significant.
+  - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+## Checks done
+  - `nix build .#apachetomcatscanner`
+  - `./result/bin/apachetomcatscanner --help`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483857
+base-commit: 19ecd583c2b44d2d11d14afed4fb66dab00aefa4
