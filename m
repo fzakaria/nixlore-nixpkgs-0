@@ -1,39 +1,48 @@
-From: "Marin" <supermarin@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] age-plugin-tpm: remove swtpm from nativeCheckInputs
-Date: Mon, 26 Jan 2026 17:06:10 +0000
-Message-ID: <484077.patch.edcc11f7388e@nixpkgs.nixlore.dev>
-In-Reply-To: <484077@nixpkgs.nixlore.dev>
-References: <484077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash: Fix cross build
+Date: Mon, 26 Jan 2026 17:07:20 +0000
+Message-ID: <484078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484077/commits/edcc11f7388e7a8237fdc9d8d647942960f3fb84
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484078
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swtpm shouldn't be needed after age-plugin-tpm v1.0.0.
----
- pkgs/by-name/ag/age-plugin-tpm/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+This fixes musl/llvm cross builds for me, maybe we should be doing this on all cross builds?
 
-diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
-index 061ad37c157e..faf37ca1f2c3 100644
---- a/pkgs/by-name/ag/age-plugin-tpm/package.nix
-+++ b/pkgs/by-name/ag/age-plugin-tpm/package.nix
-@@ -4,7 +4,6 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nixosTests,
--  swtpm,
-   openssl,
-   age,
- }:
-@@ -26,7 +25,6 @@ buildGoModule rec {
- 
-   nativeCheckInputs = [
-     age
--    swtpm
-   ];
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484078
+base-commit: 48912956231393e02c17556bc4e2d2a2710a39ae
