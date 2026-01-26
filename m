@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ly: cleanup
-Date: Mon, 26 Jan 2026 14:17:31 +0000
-Message-ID: <483770.r3706246858@nixpkgs.nixlore.dev>
-In-Reply-To: <483770@nixpkgs.nixlore.dev>
-References: <483770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lsp:_1.24.0_=E2=86=92_1.25.0?=
+Date: Mon, 26 Jan 2026 14:18:26 +0000
+Message-ID: <483855.merged.1769437106@nixpkgs.nixlore.dev>
+In-Reply-To: <483855@nixpkgs.nixlore.dev>
+References: <483855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483770#pullrequestreview-3706246858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483855
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as ee4feda723900ed0ed7ce874ff75483ac9e11d89.
