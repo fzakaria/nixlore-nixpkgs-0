@@ -1,27 +1,17 @@
-From: "notalltim" <notalltim@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.defaultTypeMerge: Fix for functors with no `wrapped` attr
-Date: Mon, 26 Jan 2026 02:43:00 +0000
-Message-ID: <476219.rc2726202002@nixpkgs.nixlore.dev>
-In-Reply-To: <476219.rc2672582038@nixpkgs.nixlore.dev>
-References: <476219@nixpkgs.nixlore.dev> <476219.rc2672582038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codegrab: 1.0.7 -> 1.1.0
+Date: Mon, 26 Jan 2026 08:50:51 +0000
+Message-ID: <476448.r3705101633@nixpkgs.nixlore.dev>
+In-Reply-To: <476448@nixpkgs.nixlore.dev>
+References: <476448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476219#discussion_r2726202002
-X-GitHub-Login: notalltim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476448#pullrequestreview-3705101633
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -152,12 +152,15 @@ let
-> [...]
->          mergedPayload = f.binOp f.payload f'.payload;
->  
-> +        hasAttrNonNull = attr: set: set ? ${attr} && set.${attr} != null;
-> +
->          hasPayload =
-> -          assert (f'.payload != null) == (f.payload != null);
-> -          f.payload != null;
-> +          assert (hasAttrNonNull "payload" f') == (hasAttrNonNull "payload" f);
+Approved.
 
-Reverted change to `hasPayload`
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
