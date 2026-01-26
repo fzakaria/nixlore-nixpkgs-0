@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-lib: 1.2.15.1 -> 1.2.15.3
-Date: Mon, 26 Jan 2026 13:29:37 +0000
-Message-ID: <484017.patch.31bd4e9dea21@nixpkgs.nixlore.dev>
-In-Reply-To: <484017@nixpkgs.nixlore.dev>
-References: <484017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: remove unmaintained package
+Date: Mon, 26 Jan 2026 13:30:08 +0000
+Message-ID: <483958.c3799617151@nixpkgs.nixlore.dev>
+In-Reply-To: <483958@nixpkgs.nixlore.dev>
+References: <483958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484017/commits/31bd4e9dea21cb794688c7983e5ac0e19388f540
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483958#issuecomment-3799617151
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alsa-lib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I use this package sometimes, and no doubt, many others do still.
 
-diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
-index 4f442dd759e9..c4cd313415f8 100644
---- a/pkgs/by-name/al/alsa-lib/package.nix
-+++ b/pkgs/by-name/al/alsa-lib/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "alsa-lib";
--  version = "1.2.15.1";
-+  version = "1.2.15.3";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/alsa-lib-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-f5g8qJykIIcsoW6Kn4+X+2PbbBxuJYW5Fzegi7A/Vmw=";
-+    hash = "sha256-ewedYU1YLK3nq42yNk5lJx0Id6N9+HV6xKwMiXC+hh4=";
-   };
- 
-   patches = [
+It has been dropped before in fear of bitrotting:
+https://github.com/NixOS/nixpkgs/pull/448386#issuecomment-3367762498
+Someone took over after it, but they stopped maintaining it after https://github.com/NixOS/nixpkgs/pull/460343
+
+I'll step up to maintain this for now, and I'll see how difficult it is.
