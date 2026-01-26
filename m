@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 37 EOL
-Date: Mon, 26 Jan 2026 13:20:32 +0000
-Message-ID: <483957.c3799576935@nixpkgs.nixlore.dev>
-In-Reply-To: <483957@nixpkgs.nixlore.dev>
-References: <483957@nixpkgs.nixlore.dev>
+Subject: Re: krita: crash when exporting: Error std::bad_alloc sending event 3 to object file
+Date: Mon, 26 Jan 2026 13:20:41 +0000
+Message-ID: <483990.c3799577504@nixpkgs.nixlore.dev>
+In-Reply-To: <483990@nixpkgs.nixlore.dev>
+References: <483990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483957#issuecomment-3799576935
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483990#issuecomment-3799577504
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll just mark electron_37(-bin) as insecure on stable, it won't be removed.
-However, we'll try to backport as many migrations away from electron_37 as possible, so that no packages become insecure from still depending on electron_37.
+All those "NOT COOL" error might indicate that there something wrong in your config and resource folder (`~/.config/krita`, `~/.local/share/krita`, etc)
