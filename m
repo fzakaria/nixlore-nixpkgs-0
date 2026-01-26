@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: 0.39.0 -> 0.40.1
-Date: Mon, 26 Jan 2026 09:10:59 +0000
-Message-ID: <471107.merged.1769418659@nixpkgs.nixlore.dev>
-In-Reply-To: <471107@nixpkgs.nixlore.dev>
-References: <471107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn: add missing nvrtc runtime dependency
+Date: Mon, 26 Jan 2026 23:21:31 +0000
+Message-ID: <471394.c3802228228@nixpkgs.nixlore.dev>
+In-Reply-To: <471394@nixpkgs.nixlore.dev>
+References: <471394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471107
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471394#issuecomment-3802228228
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcaf864a1414576e025e825c7a4b6908399395a5.
+Thank you for including the link to the error message describing the missing library!
+
+I looked through the docs all the way back to 8.5 and it seems like it's always needed it (at least for that code path you hit), so it's good to add this without being conditioned on some version.
