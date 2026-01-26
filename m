@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] throne: 1.0.8-unstable-2025-10-29 -> 1.0.13
-Date: Mon, 26 Jan 2026 18:40:02 +0000
-Message-ID: <475843.merged.1769452802@nixpkgs.nixlore.dev>
-In-Reply-To: <475843@nixpkgs.nixlore.dev>
-References: <475843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redis: add support for more auth options
+Date: Mon, 26 Jan 2026 18:46:38 +0000
+Message-ID: <475735.c3801151003@nixpkgs.nixlore.dev>
+In-Reply-To: <475735@nixpkgs.nixlore.dev>
+References: <475735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475843
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475735#issuecomment-3801151003
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d943983efb1dfdeba7c02d1f54344158d4e677.
+Thanks @SuperSandro2000. Please let me know if you already have some ideas. I am open to your suggestions.
