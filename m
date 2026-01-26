@@ -1,25 +1,53 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: fix hash
-Date: Mon, 26 Jan 2026 22:42:16 +0000
-Message-ID: <484172.r3708367754@nixpkgs.nixlore.dev>
-In-Reply-To: <484172@nixpkgs.nixlore.dev>
-References: <484172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exo: 1.0.65 -> 1.0.67
+Date: Mon, 26 Jan 2026 22:42:45 +0000
+Message-ID: <484190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484172#pullrequestreview-3708367754
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484190
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-❯ nix-prefetch-github NoRiskClient noriskclient-launcher --rev v0.6.17
-{
-    "owner": "NoRiskClient",
-    "repo": "noriskclient-launcher",
-    "rev": "ac21fa0de9b6fa65bb6354645e3627af8c3e7cd5",
-    "hash": "sha256-SihBoCh8QRU0UkgMyjm9fmiq+9GuUAhpvHC6UOjSkxA="
-}
+Diff: https://github.com/exo-explore/exo/compare/v1.0.65...v1.0.67
+Changelogs:
+- https://github.com/exo-explore/exo/releases/tag/v1.0.66
+- https://github.com/exo-explore/exo/releases/tag/v1.0.67
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484190
+base-commit: 6bce88322db2f949bd84ed1fef398446acdfba74
