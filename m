@@ -1,86 +1,57 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: Fix modules meta.maintainers issues
-Date: Mon, 26 Jan 2026 21:22:22 +0000
-Message-ID: <484155@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_nixos/modules:_Fix_=E2=80=9Cdanklinux=E2=80=9D_team?= =?utf-8?q?_members_reference?=
+Date: Mon, 26 Jan 2026 21:22:23 +0000
+Message-ID: <484155.patch.5bb6317349ab@nixpkgs.nixlore.dev>
+In-Reply-To: <484155@nixpkgs.nixlore.dev>
+References: <484155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484155/commits/5bb6317349abfe7569cc5a3831e63a5f6c054787
 X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rationale is simple: this should work:
-```
-nix-instantiate --strict --eval --json ./nixos --arg configuration '{}' --attr config.meta.maintainers
-```
-It does not.
-```
-error:
-       … while evaluating the attribute 'value'
-         at /.../nixos-unstable/lib/modules.nix:1118:7:
-         1117|     // {
-         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |       ^
-         1119|       inherit (res.defsFinal') highestPrio;
+These evaluation errors were introduced in #470576:
 
-       … while calling the 'addErrorContext' builtin
-         at /.../nixos-unstable/lib/modules.nix:1118:15:
-         1117|     // {
-         1118|       value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |               ^
-         1119|       inherit (res.defsFinal') highestPrio;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: attribute 'maintainers' missing
-       at /.../nixos-unstable/nixos/modules/services/display-managers/dms-greeter.nix:297:42:
-          296|
-          297|   meta.maintainers = lib.teams.danklinux.maintainers;
-             |                                          ^
-          298| }
-```
-~~The first commit adds a check to prevent this from happening again.~~ This became non-trivial, so this is pushed aside for a future PR.
-
-The commits are fixing the issues encountered. The danklinux entries are self-evident, so no need to ping @LuckShiba about it I guess.
-
-As for @M0ustach3, I took the liberty of using the casing from your GitHub username for your fixed maintainers-list entry, since `handle == github` is preferred. If that's not desirable, please tell me what to use instead.
-
-* * *
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-> **NOTE**: Left everything other than the last item unchecked because this is purely eval-time, with apparently no current tests.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+ - e60e3f9ded96318fdf6a1c079541b1013536e7f4
+ - 0de2873a44048f045695efb58ec198c74f7d1bf6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484155
-base-commit: 9833ce188fdb61ddc3047fe150896c03b6354891
+ nixos/modules/programs/dsearch.nix                      | 2 +-
+ nixos/modules/programs/wayland/dms-shell.nix            | 2 +-
+ nixos/modules/services/display-managers/dms-greeter.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/programs/dsearch.nix b/nixos/modules/programs/dsearch.nix
+index a719631312be..f1597189fa38 100644
+--- a/nixos/modules/programs/dsearch.nix
++++ b/nixos/modules/programs/dsearch.nix
+@@ -49,5 +49,5 @@ in
+     systemd.user.services.dsearch.wantedBy = mkIf cfg.systemd.enable [ cfg.systemd.target ];
+   };
+ 
+-  meta.maintainers = lib.teams.danklinux.maintainers;
++  meta.maintainers = lib.teams.danklinux.members;
+ }
+diff --git a/nixos/modules/programs/wayland/dms-shell.nix b/nixos/modules/programs/wayland/dms-shell.nix
+index 233590bcf3ec..53f84c1a41b1 100644
+--- a/nixos/modules/programs/wayland/dms-shell.nix
++++ b/nixos/modules/programs/wayland/dms-shell.nix
+@@ -226,5 +226,5 @@ in
+     hardware.graphics.enable = lib.mkDefault true;
+   };
+ 
+-  meta.maintainers = lib.teams.danklinux.maintainers;
++  meta.maintainers = lib.teams.danklinux.members;
+ }
+diff --git a/nixos/modules/services/display-managers/dms-greeter.nix b/nixos/modules/services/display-managers/dms-greeter.nix
+index 246a02ea414f..94b79bd19a5f 100644
+--- a/nixos/modules/services/display-managers/dms-greeter.nix
++++ b/nixos/modules/services/display-managers/dms-greeter.nix
+@@ -294,5 +294,5 @@ in
+     services.libinput.enable = mkDefault true;
+   };
+ 
+-  meta.maintainers = lib.teams.danklinux.maintainers;
++  meta.maintainers = lib.teams.danklinux.members;
+ }
