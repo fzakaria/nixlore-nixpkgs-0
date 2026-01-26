@@ -1,33 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.76.0 -> 1.0.0
-Date: Mon, 26 Jan 2026 10:54:09 +0000
-Message-ID: <483917.c3798978217@nixpkgs.nixlore.dev>
-In-Reply-To: <483917@nixpkgs.nixlore.dev>
-References: <483917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-01-17 -> 0-unstable-2026-01-25
+Date: Mon, 26 Jan 2026 10:54:12 +0000
+Message-ID: <483775.merged.1769424852@nixpkgs.nixlore.dev>
+In-Reply-To: <483775@nixpkgs.nixlore.dev>
+References: <483775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483917#issuecomment-3798978217
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483917`
-Commit: `208341bdf2b744326317ed660633b61e970c42ea`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- python313Packages.pyswitchbot
-- python313Packages.pyswitchbot.dist
-- python314Packages.pyswitchbot
-- python314Packages.pyswitchbot.dist
-- tests.home-assistant-component-tests.mopeka
-- tests.home-assistant-component-tests.shelly
-- tests.home-assistant-component-tests.switchbot
+Merged into master as 331e50cb4226c83afaa736429ee797ca3a26de1e.
