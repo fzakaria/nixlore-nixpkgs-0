@@ -1,41 +1,19 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gemini-cli: fix build on darwin
-Date: Mon, 26 Jan 2026 13:26:27 +0000
-Message-ID: <484014.patch.4e3cda28d167@nixpkgs.nixlore.dev>
-In-Reply-To: <484014@nixpkgs.nixlore.dev>
-References: <484014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: upgrade electron 37 to 39
+Date: Mon, 26 Jan 2026 13:26:48 +0000
+Message-ID: <483994.c3799602549@nixpkgs.nixlore.dev>
+In-Reply-To: <483994@nixpkgs.nixlore.dev>
+References: <483994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014/commits/4e3cda28d16720a59e6bb2f3a06ba407010ff208
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483994#issuecomment-3799602549
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gemini-cli/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Tested locally successfully, only getting a warning which already existed beforehand, `enable-features switch already set without WebRTCPipeWireCapturer. Screen sharing on Wayland may not work correctly. Please add WebRTCPipeWireCapturer to your enable-features list.`
 
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 589b16e92622..c41366b22c02 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -27,6 +27,8 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsHash = "sha256-4peAAxCws5IjWaiNwkRBiaL+n1fE+zsK0qbk1owueeY=";
- 
-+  dontPatchElf = stdenv.isDarwin;
-+
-   nativeBuildInputs = [
-     jq
-     pkg-config
-@@ -80,6 +82,9 @@ buildNpmPackage (finalAttrs: {
- 
-     # Remove python files to prevent python from getting into the closure
-     find node_modules -name "*.py" -delete
-+    # keytar/build has gyp-mac-tool with a Python shebang that gets patched,
-+    # creating a python3 reference in the closure
-+    rm -rf node_modules/keytar/build
- 
-     cp -r node_modules $out/share/gemini-cli/
- 
+Opened a separate PR #484005.
+
+I think that this PR and update can be merged nonetheless, as the issue existed already with the previous version and all related functions have been working already. To put it another way, fixing the separate issue mentioned above seems to be just log cosmetics.
