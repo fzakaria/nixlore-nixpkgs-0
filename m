@@ -1,27 +1,27 @@
-From: "cassandracomar" <cassandracomar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pinnacle: init at 0.2.4
-Date: Mon, 26 Jan 2026 20:49:30 +0000
-Message-ID: <482695.rc2729201790@nixpkgs.nixlore.dev>
-In-Reply-To: <482695.rc2729173707@nixpkgs.nixlore.dev>
-References: <482695@nixpkgs.nixlore.dev> <482695.rc2729173707@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 20:50:14 +0000
+Message-ID: <482695.rc2729204119@nixpkgs.nixlore.dev>
+In-Reply-To: <482695.rc2722960401@nixpkgs.nixlore.dev>
+References: <482695@nixpkgs.nixlore.dev> <482695.rc2722960401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2729201790
-X-GitHub-Login: cassandracomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482695#discussion_r2729204119
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinnacle/pinnacle-lua-config.nix b/pkgs/by-name/pi/pinnacle/pinnacle-lua-config.nix
-> @@ -0,0 +1,14 @@
+> diff --git a/pkgs/by-name/pi/pinnacle/package.nix b/pkgs/by-name/pi/pinnacle/package.nix
+> @@ -0,0 +1,186 @@
 > [...]
-> +  (removeAttrs args [ "lua-client-api" ])
-> +  // {
-> +    propagatedBuildInputs = [
-> +      lua5_4
-> +      lua-client-api
-> +    ];
-> +  }
-> +)
+> +    description = "A WIP Smithay-based Wayland compositor, inspired by AwesomeWM and configured in Lua or Rust";
+> +    homepage = "https://pinnacle-comp.github.io/pinnacle/";
+> +    license = lib.licenses.gpl3;
+> +    mainProgram = "pinnacle";
+> +    platforms = lib.platforms.linux;
+> +  };
+> +
+> +  # we need a newer version of luaposix than what's in nixpkgs
 
-we weren't exposing the pinnacle-client-api package as it's not published anywhere -- it lives in tree with the pinnacle server. furthermore, it needs protobuf files out of the server's source tree. I'm not sure how I would add it to `pkgs/development/lua-modules/generated-packages.nix` under those circumstances? the purpose of this function is to support config scripts that package themselves with a rocks file, presumably so they can attach other dependencies beyond the base set. this function is just a helper to accomplish that. the default mode of usage is to call the server binary with `pinnacle client`, which supplies an adequate lua environment if no further lua dependencies are required.
+the version is pinned in the maintainers/scripts/luarocks-packages.csv file because updating was breaking the build at the time. If cassandra can update luaposix without breaking dependent software, we can remove that pinning.
