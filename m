@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diorman" <diorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: 0-unstable-2026-01-16 -> 0-unstable-2026-01-23
-Date: Mon, 26 Jan 2026 09:30:19 +0000
-Message-ID: <483918.patch.8b979261c44a@nixpkgs.nixlore.dev>
-In-Reply-To: <483918@nixpkgs.nixlore.dev>
-References: <483918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
+Date: Mon, 26 Jan 2026 09:31:22 +0000
+Message-ID: <483749.c3798641134@nixpkgs.nixlore.dev>
+In-Reply-To: <483749@nixpkgs.nixlore.dev>
+References: <483749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483918/commits/8b979261c44a66e06a921f327df69eca57e183c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749#issuecomment-3798641134
+X-GitHub-Login: diorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-index f55fe76711ce..6929b93500c2 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2026-01-16";
-+  version = "0-unstable-2026-01-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "5965c585abcaf6b5205a1347de82471e22aaabe3";
--    hash = "sha256-Mks6xJre1gaxBqWfAzVTNp6Ooy5VDc86HAoj3wlHYRw=";
-+    rev = "3a1184d1e1c7ed15752e9fe4a0594e68b4a41e11";
-+    hash = "sha256-AfqhZJT+AF814udA7K1Kja1fLSh07cHpRl+Mu8wphv0=";
-   };
- 
-   extraBuildInputs = lib.optionals withHw [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483749`
+Commit: [`ba347c158139646b4c704bde467a7fefae661c52`](https://github.com/NixOS/nixpkgs/commit/ba347c158139646b4c704bde467a7fefae661c52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ba347c158139646b4c704bde467a7fefae661c52..pull/483749/head))
+Merge: [`c734a2887b5dec94f9c3ceac52b07a702d79c722`](https://github.com/NixOS/nixpkgs/commit/c734a2887b5dec94f9c3ceac52b07a702d79c722)
+
+Logs: https://github.com/diorman/nixpkgs-review-gha/actions/runs/21352546299
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- models-dev
+- opencode
+
+---
+
+Error logs: `x86_64-darwin`
+
+models-dev
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/sis64ai0av4siygbac9s5740w0vxjipf-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
+  https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-darwin-x64-baseline.zip
+error: Invalid DNS result order.</pre>
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
