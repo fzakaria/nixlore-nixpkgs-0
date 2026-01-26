@@ -1,59 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.influxdb3-python: migrate to finalAttrs
-Date: Mon, 26 Jan 2026 12:11:03 +0000
-Message-ID: <483969.patch.addeabfe6cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <483969@nixpkgs.nixlore.dev>
-References: <483969@nixpkgs.nixlore.dev>
+Subject: Moodle: moodle: remote code execution via insufficient restore input validation
+Date: Mon, 26 Jan 2026 12:11:36 +0000
+Message-ID: <483970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483969/commits/addeabfe6cd2eb707e8f9a5798b63c8b9396c6ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483970
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/influxdb3-python/default.nix        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- [CVE-2025-67847](https://nvd.nist.gov/vuln/detail/CVE-2025-67847)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0088)
+- affected package maintainers: cc @freezeboy, @kmein
 
-diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
-index 8c1fb6f74922..ef943239a06f 100644
---- a/pkgs/development/python-modules/influxdb3-python/default.nix
-+++ b/pkgs/development/python-modules/influxdb3-python/default.nix
-@@ -12,7 +12,7 @@
-   urllib3,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "influxdb3-python";
-   version = "0.17.0";
-   pyproject = true;
-@@ -20,14 +20,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "InfluxCommunity";
-     repo = "influxdb3-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-DqCA0sk5xOQTFoJR+b/r+PN9bJaWSkgsFUK1o1qaAoU=";
-   };
- 
-   postPatch = ''
-     # Upstream falls back to a default version if not in a GitHub Actions
-     substituteInPlace setup.py \
--      --replace-fail "version=get_version()," "version = '${version}',"
-+      --replace-fail "version=get_version()," "version = '${finalAttrs.version}',"
-   '';
- 
-   build-system = [ setuptools ];
-@@ -62,8 +62,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module that provides a simple and convenient way to interact with InfluxDB 3.0";
-     homepage = "https://github.com/InfluxCommunity/influxdb3-python";
--    changelog = "https://github.com/InfluxCommunity/influxdb3-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/InfluxCommunity/influxdb3-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Description
+
+A flaw was found in Moodle. An attacker with access to the restore interface could trigger server-side execution of arbitrary code. This is due to insufficient validation of restore input, which leads to unintended interpretation by core restore routines. Successful exploitation could result in a full compromise of the Moodle application.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `moodle` (5.0@nixos-25.05, 5.0.2@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://moodle.org/mod/forum/discuss.php?d=471297#p1892199
+Upstream patch: https://github.com/moodle/moodle/commit/1e7ff52667b88025ac919dbd84ee6a81dcc3166b
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/483970
