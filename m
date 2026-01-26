@@ -1,27 +1,17 @@
 From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update Rocq documentation
-Date: Mon, 26 Jan 2026 07:06:32 +0000
-Message-ID: <480647.rc2726535919@nixpkgs.nixlore.dev>
-In-Reply-To: <480647.rc2725881143@nixpkgs.nixlore.dev>
-References: <480647@nixpkgs.nixlore.dev> <480647.rc2725881143@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jan 2026 07:07:36 +0000
+Message-ID: <480647.c3798164722@nixpkgs.nixlore.dev>
+In-Reply-To: <480647@nixpkgs.nixlore.dev>
+References: <480647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480647#discussion_r2726535919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480647#issuecomment-3798164722
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rocq.section.md b/doc/languages-frameworks/rocq.section.md
-> @@ -41,108 +44,85 @@ The recommended way of defining a derivation for a Coq library, is to use the `c
-> [...]
-> -* `domain` (optional, defaults to `"github.com"`), domains including the strings `"github"` or `"gitlab"` in their names are automatically supported, otherwise, one must change the `fetcher` argument to support them (cf `pkgs/development/coq-modules/heq/default.nix` for an example),
-> +* `owner` (optional, defaults to `"rocq-community"`).
-> +* `domain` (optional, defaults to `"github.com"`), domains including the strings `"github"` or `"gitlab"` in their names are automatically supported, otherwise, one must change the `fetcher` argument to support them (cf `pkgs/development/rocq-modules/bignums/default.nix` for an example),
->  * `releaseRev` (optional, defaults to `(v: v)`), provides a default mapping from release names to revision hashes/branch names/tags,
->  * `releaseArtifact` (optional, defaults to `(v: null)`), provides a default mapping from release names to artifact names (only works for github artifact for now),
->  * `displayVersion` (optional), provides a way to alter the computation of `name` from `pname`, by explaining how to display version numbers,
-> -* `namePrefix` (optional, defaults to `[ "coq" ]`), provides a way to alter the computation of `name` from `pname`, by explaining which dependencies must occur in `name`,
-> +* `namePrefix` (optional, defaults to `[ "rocq-core" ]`), provides a way to alter the computation of `name` from `pname`, by explaining which dependencies must occur in `name`,
+> Should there be a more detailed explanation of the role of `coqPackages_9_X`?
 
-It could indeed be updated in a separate PR
+Could be, either here or in a further PR. Feel free to offer something.
