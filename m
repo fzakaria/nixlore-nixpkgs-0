@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-config: enable strictDeps
+Subject: Re: [PATCH 0/1] lzip: enable strictDeps
 Date: Mon, 26 Jan 2026 12:59:55 +0000
-Message-ID: <483771.merged.1769432395@nixpkgs.nixlore.dev>
-In-Reply-To: <483771@nixpkgs.nixlore.dev>
-References: <483771@nixpkgs.nixlore.dev>
+Message-ID: <483833.merged.1769432395@nixpkgs.nixlore.dev>
+In-Reply-To: <483833@nixpkgs.nixlore.dev>
+References: <483833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483833
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4b1e504696cf12473118fc698c448cfed62089ab.
+Merged into staging as a35fc772c61b09821777f8228731c74030d4911f.
