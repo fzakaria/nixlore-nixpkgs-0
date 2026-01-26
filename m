@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "CactiChameleon9" <CactiChameleon9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libargon2: add dev output
-Date: Mon, 26 Jan 2026 20:24:43 +0000
-Message-ID: <482253.c3801597709@nixpkgs.nixlore.dev>
-In-Reply-To: <482253@nixpkgs.nixlore.dev>
-References: <482253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: 2.0.14 -> 2.0.15
+Date: Mon, 26 Jan 2026 20:27:22 +0000
+Message-ID: <482254.c3801607552@nixpkgs.nixlore.dev>
+In-Reply-To: <482254@nixpkgs.nixlore.dev>
+References: <482254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482253#issuecomment-3801597709
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482254#issuecomment-3801607552
+X-GitHub-Login: CactiChameleon9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package builds when PR is merged to `master` and the `.dev` output builds and looks fine - both on `x86_64-darwin` and Linux.
+Thanks a lot- I had missed the failed test :)
