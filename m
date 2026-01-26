@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: fix build on Darwin
-Date: Sun, 25 Jan 2026 20:51:49 +0000
-Message-ID: <472722.closed.1769374309@nixpkgs.nixlore.dev>
-In-Reply-To: <472722@nixpkgs.nixlore.dev>
-References: <472722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-meta: 1.19.17 -> 1.19.19
+Date: Mon, 26 Jan 2026 09:00:16 +0000
+Message-ID: <472974.r3705131266@nixpkgs.nixlore.dev>
+In-Reply-To: <472974@nixpkgs.nixlore.dev>
+References: <472974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472722
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472974#pullrequestreview-3705131266
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
