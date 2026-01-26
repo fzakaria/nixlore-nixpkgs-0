@@ -1,15 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkbrr: 1.19.0 -> 1.20.0
-Date: Mon, 26 Jan 2026 14:26:03 +0000
-Message-ID: <484024.merged.1769437563@nixpkgs.nixlore.dev>
-In-Reply-To: <484024@nixpkgs.nixlore.dev>
-References: <484024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codechecker: fix clang-tidy path resolution
+Date: Mon, 26 Jan 2026 14:27:15 +0000
+Message-ID: <484025.c3799882450@nixpkgs.nixlore.dev>
+In-Reply-To: <484025@nixpkgs.nixlore.dev>
+References: <484025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484024
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484025#issuecomment-3799882450
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe8239a4b562a4dc4a0ae301896c4f38b25e95da.
+I need to clarify my previous assessment: the symlink resolution issue only occurs when `clang-tools` is installed separately from `codechecker`. This happens when:
+- Building `codechecker` with `withClangTools = false`
+- Then providing `clang-tidy` separately (e.g., in a dev shell with `clang-tools` installed)
+
+When `clang-tools` added to PATH with `codechecker` via `withClangTools = true`, CodeChecker correctly detects and uses `clang-tidy` without issue. So, I'm closing this PR.
