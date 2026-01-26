@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brainflow: 5.20.0 -> 5.20.1
-Date: Mon, 26 Jan 2026 02:08:02 +0000
-Message-ID: <483844.patch.7cf79f586f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <483844@nixpkgs.nixlore.dev>
-References: <483844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ly: cleanup
+Date: Mon, 26 Jan 2026 02:10:25 +0000
+Message-ID: <483770.rc2726165753@nixpkgs.nixlore.dev>
+In-Reply-To: <483770.rc2726054469@nixpkgs.nixlore.dev>
+References: <483770@nixpkgs.nixlore.dev> <483770.rc2726054469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483844/commits/7cf79f586f8c4a518428687527e606669e036776
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483770#discussion_r2726165753
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brainflow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
+> @@ -35,22 +40,32 @@ stdenv.mkDerivation (finalAttrs: {
+>    postPatch = ''
+>      ln -s ${
+>        callPackage ./deps.nix {
+> -        zig = zig_0_15;
+> +        zig = zig;
 
-diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
-index 85e799bb6d0a..811748e10e8f 100644
---- a/pkgs/by-name/br/brainflow/package.nix
-+++ b/pkgs/by-name/br/brainflow/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "brainflow";
--  version = "5.20.0";
-+  version = "5.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "brainflow-dev";
-     repo = "brainflow";
-     tag = finalAttrs.version;
--    hash = "sha256-qxITJjO6Rf9cx4XWRguOlohud8gnMSQDb/qgwv3wA+8=";
-+    hash = "sha256-eQgjEFYEuJXLNB+qeWLeN3ZRmq1lR5qpcFcPgHn8Az8=";
-   };
- 
-   patches = [ ];
+Thanks!
