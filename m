@@ -1,19 +1,30 @@
-From: "s0ssh" <s0ssh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: copy icons to `share/icons` dir
-Date: Mon, 26 Jan 2026 16:41:07 +0000
-Message-ID: <483912.r3706931966@nixpkgs.nixlore.dev>
-In-Reply-To: <483912@nixpkgs.nixlore.dev>
-References: <483912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroic{,-unwrapped}: adopt, bump to electron_39
+Date: Mon, 26 Jan 2026 16:42:31 +0000
+Message-ID: <484034.rc2728369179@nixpkgs.nixlore.dev>
+In-Reply-To: <484034.patch.576fc015bd67@nixpkgs.nixlore.dev>
+References: <484034@nixpkgs.nixlore.dev> <484034.patch.576fc015bd67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483912#pullrequestreview-3706931966
-X-GitHub-Login: s0ssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484034#discussion_r2728369179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
+> @@ -37,16 +40,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    inherit (finalAttrs)
+> +      pname
+> +      version
+> +      src
+> +      patches
+> +      ;
+> +    inherit pnpm;
+> +    fetcherVersion = 2;
 
-LGTM!
-
-Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
+```suggestion
+    fetcherVersion = 3;
+```
+might as well go to 3
