@@ -1,38 +1,44 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: crash when exporting: Error std::bad_alloc sending event 3 to object file
-Date: Mon, 26 Jan 2026 13:23:56 +0000
-Message-ID: <483990.c3799589864@nixpkgs.nixlore.dev>
-In-Reply-To: <483990@nixpkgs.nixlore.dev>
-References: <483990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 2.14.3 -> 2.14.4
+Date: Mon, 26 Jan 2026 13:26:18 +0000
+Message-ID: <483950.c3799600467@nixpkgs.nixlore.dev>
+In-Reply-To: <483950@nixpkgs.nixlore.dev>
+References: <483950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483990#issuecomment-3799589864
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483950#issuecomment-3799600467
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your quick answer.
+## `nixpkgs-review` result
 
-> Is your system actually running out of memory?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-No, I have plenty of memory: 15Go free out of 32Go + 32Go of (untouched) swap.
+Command: `nixpkgs-review pr 483950`
+Commit: `17682316c15d276dcd304f8f2cb426a36bac2e87`
 
-> Did you change any krita settings? If yes, please test with default settings
+---
+### `x86_64-linux`
 
-Not that I know. I even tried to `rm .config/krita*` without luck.
+  :white_check_mark: 6 packages built:
 
-> What happen if you try to export a file that has smaller canvas?
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
 
-Same crash.
+---
+### `aarch64-linux`
 
-Actually, I can't even open a file. Basically anything that should show me a file dialog crashes… So I'm wondering if the issue could come from some bad GTK wrapper…
+  :white_check_mark: 6 packages built:
 
-> All those "NOT COOL" error might indicate that there something wrong in your config and resource folder (~/.config/krita, ~/.local/share/krita, etc)
-
-I tried to run:
-```
-$ rm .config/krita* 
-$ rm .local/share/krita* -rf   
-```
-Still no luck.
+- mcp-nixos
+- mcp-nixos.dist
+- oterm
+- oterm.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
