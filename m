@@ -1,17 +1,28 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: crash when exporting: Error std::bad_alloc sending event 3 to object file
-Date: Mon, 26 Jan 2026 12:56:25 +0000
-Message-ID: <483990.c3799477412@nixpkgs.nixlore.dev>
-In-Reply-To: <483990@nixpkgs.nixlore.dev>
-References: <483990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 6.15.0 -> 6.16.0
+Date: Mon, 26 Jan 2026 12:56:43 +0000
+Message-ID: <483710.c3799478484@nixpkgs.nixlore.dev>
+In-Reply-To: <483710@nixpkgs.nixlore.dev>
+References: <483710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483990#issuecomment-3799477412
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483710#issuecomment-3799478484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I originally thought that this bug was Nix-specific due to the drkongqi error, but in fact drkongqi is just KDE's bug report, so I guess there is 2 bugs here: drkongqi is not called (@NixOS/qt-kde may know why?) to report the bug + the crash itself. See https://bugs.kde.org/show_bug.cgi?id=515105 for the upstream bug I filled in Krita.
+@pineapplehunter wants to merge this PR.
 
-Note also that I can't save or open any file, it crashes similarly… So I still guess it is nixos-specific, since it seems like it crashes any time a file-opener is opened.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: pineapplehunter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pineapplehunter is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
