@@ -1,33 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.52.0 -> 1.53.0
-Date: Mon, 26 Jan 2026 12:43:15 +0000
-Message-ID: <483974.c3799426770@nixpkgs.nixlore.dev>
-In-Reply-To: <483974@nixpkgs.nixlore.dev>
-References: <483974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams-for-linux: upgrade electron 37 to 39
+Date: Mon, 26 Jan 2026 12:43:57 +0000
+Message-ID: <483994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483974#issuecomment-3799426770
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483994
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- teams-for-linux: upgrade electron (dependency) from version 37 (EOL) to 39
+- tracking #483957
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 483974`
-Commit: `0fb2fb5a9699197a496cef1db5bcd6346ff24eef`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- authentik
-- prowler
-- prowler.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
-- python314Packages.msgraph-sdk
-- python314Packages.msgraph-sdk.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/483994
+base-commit: 4b727f1a3f067f3c4e2ff45f8c0766569edd3663
