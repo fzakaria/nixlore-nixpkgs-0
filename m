@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rtl-sdr-*: add dev output
-Date: Mon, 19 Jan 2026 16:46:35 +0000
-Message-ID: <437733.merged.1768841195@nixpkgs.nixlore.dev>
-In-Reply-To: <437733@nixpkgs.nixlore.dev>
-References: <437733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-binance: disable failing tests
+Date: Mon, 26 Jan 2026 15:21:26 +0000
+Message-ID: <437578.r3706549084@nixpkgs.nixlore.dev>
+In-Reply-To: <437578@nixpkgs.nixlore.dev>
+References: <437578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437578#pullrequestreview-3706549084
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98cc984cb2b7e8de47c468cc5375f95c5a0c0b98.
+Approved.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
