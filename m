@@ -1,48 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.asyncio-dgram: 2.2.0 -> 3.0.0
-Date: Mon, 26 Jan 2026 12:05:00 +0000
-Message-ID: <483967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.asyncio-dgram: 2.2.0 -> 3.0.0
+Date: Mon, 26 Jan 2026 12:05:01 +0000
+Message-ID: <483967.patch.76d004cde0a8@nixpkgs.nixlore.dev>
+In-Reply-To: <483967@nixpkgs.nixlore.dev>
+References: <483967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483967/commits/76d004cde0a8831693ce1f5bbe1cede464bdc8be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jsbronder/asyncio-dgram/blob/v3.0.0/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483967
-base-commit: c2070b5fd619353a393aa936e2f6ffd4d174f432
+ pkgs/development/python-modules/asyncio-dgram/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncio-dgram/default.nix b/pkgs/development/python-modules/asyncio-dgram/default.nix
+index 0d8f652baf71..f65912291e09 100644
+--- a/pkgs/development/python-modules/asyncio-dgram/default.nix
++++ b/pkgs/development/python-modules/asyncio-dgram/default.nix
+@@ -3,24 +3,24 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   pytest-asyncio,
+   pytestCheckHook,
+-  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asyncio-dgram";
+-  version = "2.2.0";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jsbronder";
+     repo = "asyncio-dgram";
+     tag = "v${version}";
+-    hash = "sha256-9aO3xFmoR74uZSzxBPRVvz0QSW15TAdWEszLBX8AUR4=";
++    hash = "sha256-08XQHx+ArduVdkK5ZYq2lL2OWF9CvdSWcNLfc7ey2wI=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
