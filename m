@@ -1,31 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.airos: 0.6.2 -> 0.6.3
-Date: Mon, 26 Jan 2026 10:48:49 +0000
-Message-ID: <483916.c3798958509@nixpkgs.nixlore.dev>
-In-Reply-To: <483916@nixpkgs.nixlore.dev>
-References: <483916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-01-17 -> 0-unstable-2026-01-25
+Date: Mon, 26 Jan 2026 10:49:10 +0000
+Message-ID: <483775.c3798959789@nixpkgs.nixlore.dev>
+In-Reply-To: <483775@nixpkgs.nixlore.dev>
+References: <483775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483916#issuecomment-3798958509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483775#issuecomment-3798959789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@mBornand wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mBornand is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 483916`
-Commit: `9458107b2dda5a7f16e6627596a69e964114aaff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.airos
-- python313Packages.airos.dist
-- python314Packages.airos
-- python314Packages.airos.dist
-- tests.home-assistant-component-tests.airos
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
