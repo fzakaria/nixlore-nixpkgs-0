@@ -1,20 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jfsutils: split man, dev & lib outputs
-Date: Mon, 26 Jan 2026 14:54:51 +0000
-Message-ID: <483024.c3800010055@nixpkgs.nixlore.dev>
-In-Reply-To: <483024@nixpkgs.nixlore.dev>
-References: <483024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
+Date: Mon, 26 Jan 2026 15:30:36 +0000
+Message-ID: <483019.c3800208432@nixpkgs.nixlore.dev>
+In-Reply-To: <483019@nixpkgs.nixlore.dev>
+References: <483019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483024#issuecomment-3800010055
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019#issuecomment-3800208432
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I believe the order to make it all work should be: or-tools: #483150 magic-vlsi: #483019 librelane: #483605 After that I could reevaluate my other pulls, verilator, klayout, abc and the magic update.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483024`
-Commit: `abd697c8309eed6592555cb709a32833acc3da0f`
+If this is the right order, why should be merge this one first?
