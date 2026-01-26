@@ -1,27 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/websurfx: init module
-Date: Sun, 25 Jan 2026 22:53:46 +0000
-Message-ID: <471684.rc2725995960@nixpkgs.nixlore.dev>
-In-Reply-To: <471684.rc2698677679@nixpkgs.nixlore.dev>
-References: <471684@nixpkgs.nixlore.dev> <471684.rc2698677679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron*: meld electron-bin*.meta.platforms into .meta.platforms
+Date: Mon, 26 Jan 2026 00:07:53 +0000
+Message-ID: <471643.merged.1769386073@nixpkgs.nixlore.dev>
+In-Reply-To: <471643@nixpkgs.nixlore.dev>
+References: <471643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#discussion_r2725995960
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471643
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/websurfx.nix b/nixos/modules/services/web-apps/websurfx.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +              redis_url = "redis://127.0.0.1:${toString cfg.redis.port}";
-> +            }
-> +            // cfg.settings
-> +          )
-> +        }' > ".config/websurfx/config.lua"
-> +      '';
-> +      script = lib.getExe cfg.package;
-> +      serviceConfig = {
-
-Oh, I didn't kw this. Thank you for the explanation! I've included your suggestion now.
+Merged into master as f2f32f1fcb386405b556dfd03e3dcd902c636642.
