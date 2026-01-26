@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nomadnet: 0.9.7 -> 0.9.8
-Date: Mon, 26 Jan 2026 14:00:13 +0000
-Message-ID: <484027.patch.f404191e1efe@nixpkgs.nixlore.dev>
-In-Reply-To: <484027@nixpkgs.nixlore.dev>
-References: <484027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: remove by-name overrides (part 4)
+Date: Mon, 26 Jan 2026 14:01:45 +0000
+Message-ID: <483859.c3799768711@nixpkgs.nixlore.dev>
+In-Reply-To: <483859@nixpkgs.nixlore.dev>
+References: <483859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484027/commits/f404191e1efeec33a5836d6125043e96e92ad026
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859#issuecomment-3799768711
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm not sure I undersrand. What is the point of this?
 
-diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
-index e2dfe466eb77..39635d031e02 100644
---- a/pkgs/development/python-modules/nomadnet/default.nix
-+++ b/pkgs/development/python-modules/nomadnet/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nomadnet";
--  version = "0.9.7";
-+  version = "0.9.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "markqvist";
-     repo = "NomadNet";
-     tag = finalAttrs.version;
--    hash = "sha256-IDEbyvTX5PLPqDQ8gj5UwNkGCn+5wJx2xkYJ8BIWmWI=";
-+    hash = "sha256-az/AzYGt42PBP8w1Lzo2+/cgmXue/rHY/ohysc34SPI=";
-   };
- 
-   build-system = [ setuptools ];
+Currently, packages defined in `pkgs/by-name` can be overridden, with the same name, in `pkgs/top-level/all-packages.nix`. So `pkgs/by-name/fo/foo` can have an all-packages.nix entry like:
+```
+  foo = callPackage ../by-name/fo/foo {
+    bar = bar_2_0;
+  };
+```
+
+This is problematic: both because it makes the package definition a bit harder to read (because it's not all in one place), and (more importantly IMO) it massively complicates checking the by-name directory in continuous integration. This is making it much much harder to, e.g., add a `pkgs/development/python-modules/by-name` directory, which would allow the merge bot to be used for those packages (which would be a huge win for maintainers (less waiting!) and committers (less work!)).
+
+So we are moving to disallow overriding packages defined in by-name with the same name. This PR is a step towards removing the existing overrides.
