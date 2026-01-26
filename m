@@ -1,48 +1,44 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "N4CH72HR3R" <n4ch7@n3831.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] matrix-continuwuity: 0.5.1 -> 0.5.3
-Date: Mon, 26 Jan 2026 17:21:09 +0000
-Message-ID: <484085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-continuwuity: 0.5.1 -> 0.5.3
+Date: Mon, 26 Jan 2026 17:21:10 +0000
+Message-ID: <484085.patch.c4e97a0c43c7@nixpkgs.nixlore.dev>
+In-Reply-To: <484085@nixpkgs.nixlore.dev>
+References: <484085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484085/commits/c4e97a0c43c712e64b126c5e24cc73704453f3b6
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates continuwuity 25.11 to 0.5.3 and updates the module to match continuwuity in unstable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 7de54ec5c659c983e89be0314b9ecdf10be4d121)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484085
-base-commit: 6fd695fd57e2a97ea702d678c57720c0f2ddb256
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 6cfd44a79041..dbd25700263e 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -77,17 +77,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "0.5.1";
++  version = "0.5.3";
+ 
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-g2KidOlYvJgGsiX2qq9pmJjLmzVgbJHv8VaulYIiKKo=";
++    hash = "sha256-9gDVhBuWBiXkzOxx0DyJFRV32QFwkKKpORb4I4xtdKw=";
+   };
+ 
+-  cargoHash = "sha256-nOawYriRWw6O890J6V/InKlijCO6CqwvIuOOTjorJns=";
++  cargoHash = "sha256-seJ9zaFMfSm/77n33SJ60/Ux1ovWUbkyi5M8x3kuBhU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
