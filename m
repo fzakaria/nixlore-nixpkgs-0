@@ -1,15 +1,37 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: make reviews sticky; ci/github-script/check-target-branch: do not "Request changes", add exemptions
-Date: Mon, 26 Jan 2026 23:21:07 +0000
-Message-ID: <483828.merged.1769469667@nixpkgs.nixlore.dev>
-In-Reply-To: <483828@nixpkgs.nixlore.dev>
-References: <483828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rimage: init at 0.12.3
+Date: Mon, 26 Jan 2026 23:21:19 +0000
+Message-ID: <483922.rc2729646223@nixpkgs.nixlore.dev>
+In-Reply-To: <483922.patch.fb18cba307cf@nixpkgs.nixlore.dev>
+References: <483922@nixpkgs.nixlore.dev> <483922.patch.fb18cba307cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483922#discussion_r2729646223
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c693894f8abed26fec0bc63038ecc8dfd6630f6f.
+> diff --git a/pkgs/by-name/ri/rimage/package.nix b/pkgs/by-name/ri/rimage/package.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  pkgs,
+> +  rustPlatform,
+> +}:
+
+```suggestion
+{
+  cmake,
+  fetchFromGitHub,
+  lib,
+  nasm,
+  perl,
+  qemu,
+  rustPlatform,
+  stdenv,
+}:
+```
+
+I don't think think `pkgs` is supposed to be used in that way.
