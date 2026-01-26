@@ -1,50 +1,40 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] garnet: 1.0.89 -> 1.0.99, adopt
-Date: Mon, 26 Jan 2026 18:54:01 +0000
-Message-ID: <484115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jai: 0.2.024 -> 0.2.025
+Date: Mon, 26 Jan 2026 18:54:02 +0000
+Message-ID: <484114.patch.55336c5b7302@nixpkgs.nixlore.dev>
+In-Reply-To: <484114@nixpkgs.nixlore.dev>
+References: <484114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484115
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484114/commits/55336c5b7302136607366a73641ea5f2f97b0d3a
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/garnet/compare/v1.0.89...v1.0.99
-
-Garnet requires sdk `10.0` to build now.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484115
-base-commit: 2288b3e5f9f3600d9f0152ab6b4debe6455d054c
+ pkgs/by-name/ja/jai/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jai/package.nix b/pkgs/by-name/ja/jai/package.nix
+index db39b29bf0f7..d21c2d9cefb0 100644
+--- a/pkgs/by-name/ja/jai/package.nix
++++ b/pkgs/by-name/ja/jai/package.nix
+@@ -9,7 +9,7 @@
+ let
+   pname = "jai";
+   minor = "2";
+-  patch = "024";
++  patch = "025";
+   version = "0.${minor}.${patch}";
+   zipName = "jai-beta-${minor}-${patch}.zip";
+   jai = stdenv.mkDerivation {
+@@ -20,7 +20,7 @@ let
+           nix-store --add-fixed sha256 ${zipName}
+       '';
+       name = zipName;
+-      sha256 = "sha256-vZonIbSxG5B/lk2YAj9lz+F3stNQn6tokhleFWnY7AI=";
++      sha256 = "sha256-pr43599kdVne9USVvb9p35SYQk2zkT03pO66UGl9IuQ=";
+     };
+     nativeBuildInputs = [ unzip ];
+     buildCommand = "unzip $src -d $out";
