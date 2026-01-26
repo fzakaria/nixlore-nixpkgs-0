@@ -1,75 +1,54 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] darktable: remove top-level override
-Date: Mon, 26 Jan 2026 03:30:39 +0000
-Message-ID: <483859.patch.4cf29404142f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] odin: remove top-level override
+Date: Mon, 26 Jan 2026 03:30:40 +0000
+Message-ID: <483859.patch.7a9d2219bb3e@nixpkgs.nixlore.dev>
 In-Reply-To: <483859@nixpkgs.nixlore.dev>
 References: <483859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859/commits/4cf29404142fece676ee9b25c9da394ff823702c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483859/commits/7a9d2219bb3ef2d5c98b9727201b447a088115e4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/darktable/package.nix | 10 ++++++----
- pkgs/top-level/all-packages.nix       |  5 -----
- 2 files changed, 6 insertions(+), 9 deletions(-)
+ pkgs/by-name/od/odin/package.nix | 3 ++-
+ pkgs/top-level/all-packages.nix  | 4 ----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
-index ec270b04428b..ce87ec77391a 100644
---- a/pkgs/by-name/da/darktable/package.nix
-+++ b/pkgs/by-name/da/darktable/package.nix
-@@ -53,7 +53,7 @@
-   libtiff,
-   libwebp,
-   libxml2,
--  lua,
-+  lua5_4,
-   util-linux,
-   openexr,
-   openjpeg,
-@@ -78,7 +78,9 @@
-   versionCheckHook,
-   gitUpdater,
+diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+index 92885da46bb2..062bf82a0b5c 100644
+--- a/pkgs/by-name/od/odin/package.nix
++++ b/pkgs/by-name/od/odin/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  llvmPackages,
++  llvmPackages_18,
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   which,
+@@ -8,6 +8,7 @@
  }:
--
-+let
-+  pugixml-shared = pugixml.override { shared = true; };
-+in
- stdenv.mkDerivation rec {
-   version = "5.4.0";
-   pname = "darktable";
-@@ -138,13 +140,13 @@ stdenv.mkDerivation rec {
-     libtiff
-     libwebp
-     libxml2
--    lua
-+    lua5_4
-     openexr
-     openjpeg
-     osm-gps-map
-     pcre2
-     portmidi
--    pugixml
-+    pugixml-shared
-     sqlite
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
+ 
+ let
++  llvmPackages = llvmPackages_18;
+   inherit (llvmPackages) stdenv;
+ in
+ stdenv.mkDerivation (finalAttrs: {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01921036db84..d7c4f6d95475 100644
+index d7c4f6d95475..f126d97613f4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10059,11 +10059,6 @@ with pkgs;
-     haskell.lib.compose.justStaticExecutables haskellPackages.darcs
-   );
+@@ -9457,10 +9457,6 @@ with pkgs;
  
--  darktable = callPackage ../by-name/da/darktable/package.nix {
--    lua = lua5_4;
--    pugixml = pugixml.override { shared = true; };
+   open-vm-tools-headless = open-vm-tools.override { withX = false; };
+ 
+-  odin = callPackage ../by-name/od/odin/package.nix {
+-    llvmPackages = llvmPackages_18;
 -  };
 -
-   datadog-agent = callPackage ../tools/networking/dd-agent/datadog-agent.nix {
-     pythonPackages = datadog-integrations-core { };
-   };
+   pam =
+     if stdenv.hostPlatform.isLinux then
+       linux-pam
