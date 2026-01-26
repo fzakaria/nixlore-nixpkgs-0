@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Mag1cByt3s" <Mag1cByt3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rapidocr-onnruntime: disable checks on aarch64-linux
-Date: Mon, 26 Jan 2026 20:52:04 +0000
-Message-ID: <484052.r3707944882@nixpkgs.nixlore.dev>
-In-Reply-To: <484052@nixpkgs.nixlore.dev>
-References: <484052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apachetomcatscanner: Remove urllib3 DEFAULT_CIPHERS to support urllib3 2.x & Fix mainProgram executable
+Date: Mon, 26 Jan 2026 20:52:16 +0000
+Message-ID: <483857.rc2729210302@nixpkgs.nixlore.dev>
+In-Reply-To: <483857.rc2727745145@nixpkgs.nixlore.dev>
+References: <483857@nixpkgs.nixlore.dev> <483857.rc2727745145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484052#pullrequestreview-3707944882
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483857#discussion_r2729210302
+X-GitHub-Login: Mag1cByt3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ap/apachetomcatscanner/package.nix b/pkgs/by-name/ap/apachetomcatscanner/package.nix
+> @@ -16,10 +16,17 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> +
+> +    for f in apachetomcatscanner/utils/network.py apachetomcatscanner/utils/scan.py; do
+> +      if [ -f "$f" ] && grep -Fq 'requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS' "$f"; then
+> +        substituteInPlace "$f" \
+> +          --replace-fail 'requests.packages.urllib3.util.ssl_.DEFAULT_CIPHERS += ":HIGH:!DH:!aNULL"' \
+> +          "$replacement"
+> +      fi
+> +    done
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Good idea. Just pushed a patch.
