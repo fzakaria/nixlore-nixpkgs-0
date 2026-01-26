@@ -1,34 +1,15 @@
-From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
+From: "TheDSCPL" <TheDSCPL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/adguardhome: Fix protection_disabled_until value
-Date: Mon, 26 Jan 2026 09:39:59 +0000
-Message-ID: <483921.patch.35b0754ae7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <483921@nixpkgs.nixlore.dev>
-References: <483921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
+Date: Mon, 26 Jan 2026 09:41:25 +0000
+Message-ID: <483708.c3798677182@nixpkgs.nixlore.dev>
+In-Reply-To: <483708@nixpkgs.nixlore.dev>
+References: <483708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483921/commits/35b0754ae7c9095d0e16220a2d82597bbfd69b3d
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#issuecomment-3798677182
+X-GitHub-Login: TheDSCPL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/adguardhome.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-index d05f2de93fcc..5d6c4459aa8e 100644
---- a/nixos/modules/services/networking/adguardhome.nix
-+++ b/nixos/modules/services/networking/adguardhome.nix
-@@ -191,8 +191,9 @@ in
-                 # Note: --check-config has the side effect of modifying the file at rest!
-                 ${lib.getExe cfg.package} -c "$STATE_DIRECTORY/AdGuardHome.yaml" --check-config
- 
--                # Writing directly to AdGuardHome.yaml results in empty file
--                ${lib.getExe pkgs.yaml-merge} "$STATE_DIRECTORY/AdGuardHome.yaml" "${configFile}" > "$STATE_DIRECTORY/AdGuardHome.yaml.tmp"
-+                # sed operation needed to fix protection_disabled_until value changed by yaml-merge
-+                ${lib.getExe pkgs.yaml-merge} "$STATE_DIRECTORY/AdGuardHome.yaml" "${configFile}" \
-+                | sed -E "s/(protection_disabled_until: [0-9]{4}-[0-9]{2}-[0-9]{2}) /\1T/" > "$STATE_DIRECTORY/AdGuardHome.yaml.tmp"
-                 mv "$STATE_DIRECTORY/AdGuardHome.yaml.tmp" "$STATE_DIRECTORY/AdGuardHome.yaml"
-               else
-                 ${installFresh}
+:man_facepalming: Thank you :man_facepalming:
