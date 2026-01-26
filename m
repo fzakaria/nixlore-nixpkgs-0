@@ -1,50 +1,52 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_dejavu=5FfontsEnv:_use_pname_and_version_instead_of?= =?utf-8?q?_name_also_move_to_b=E2=80=A6?=
-Date: Mon, 26 Jan 2026 18:37:16 +0000
-Message-ID: <484111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dejavu_fontsEnv: use pname and version instead of name also move to by-name
+Date: Mon, 26 Jan 2026 18:37:17 +0000
+Message-ID: <484111.patch.6a1b6d337441@nixpkgs.nixlore.dev>
+In-Reply-To: <484111@nixpkgs.nixlore.dev>
+References: <484111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484111/commits/6a1b6d33744196761c092bcf6b5be091b2c49e75
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…y-name
-
-#485742
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484111
-base-commit: fa7b2dcda7c6658c1a2ab4f152b7cf7bbdcd131e
+ pkgs/by-name/de/dejavu_fontsEnv/package.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix             | 6 ------
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/de/dejavu_fontsEnv/package.nix
+
+diff --git a/pkgs/by-name/de/dejavu_fontsEnv/package.nix b/pkgs/by-name/de/dejavu_fontsEnv/package.nix
+new file mode 100644
+index 000000000000..2e215d31f691
+--- /dev/null
++++ b/pkgs/by-name/de/dejavu_fontsEnv/package.nix
+@@ -0,0 +1,9 @@
++{
++  buildEnv,
++  dejavu_fonts,
++}:
++
++buildEnv {
++  inherit (dejavu_fonts) pname version;
++  paths = [ dejavu_fonts.out ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 01921036db84..de402854e07a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9721,12 +9721,6 @@ with pkgs;
+ 
+   dejavu_fonts = lowPrio (callPackage ../data/fonts/dejavu-fonts { });
+ 
+-  # solve collision for nix-env before https://github.com/NixOS/nix/pull/815
+-  dejavu_fontsEnv = buildEnv {
+-    name = dejavu_fonts.name;
+-    paths = [ dejavu_fonts.out ];
+-  };
+-
+   docbook_sgml_dtd_31 = callPackage ../data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix { };
+ 
+   docbook_sgml_dtd_41 = callPackage ../data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix { };
