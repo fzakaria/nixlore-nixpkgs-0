@@ -1,40 +1,50 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rocksdict: disable testing on Darwin due to segfault
-Date: Mon, 26 Jan 2026 22:52:23 +0000
-Message-ID: <484194.c3802139015@nixpkgs.nixlore.dev>
-In-Reply-To: <484194@nixpkgs.nixlore.dev>
-References: <484194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [25.11] noriskclient-launcher-unwrapped: 0.6.16 -> 0.6.17
+Date: Mon, 26 Jan 2026 22:52:29 +0000
+Message-ID: <484197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484194#issuecomment-3802139015
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484197
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backports: #483317 and #484172.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This should probably be kept open for a few days to see if they re-release the tag again in upstream, which hopefully doesn't happen.
 
-Command: `nixpkgs-review pr 484194`
-Commit: `428820b5038b6c7d8418c3b59c1335ab6d653396`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- mcp-nixos
-- mcp-nixos.dist
-- oterm
-- oterm.dist
-- python313Packages.fastmcp
-- python313Packages.fastmcp.dist
-- python313Packages.py-key-value-aio
-- python313Packages.py-key-value-aio.dist
-- python313Packages.pydocket
-- python313Packages.pydocket.dist
-- python313Packages.rocksdict
-- python313Packages.rocksdict.dist
-- python314Packages.rocksdict
-- python314Packages.rocksdict.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/484197
+base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
