@@ -1,43 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librsync: split dev, lib & man outputs
-Date: Mon, 26 Jan 2026 19:22:30 +0000
-Message-ID: <482318.c3801320706@nixpkgs.nixlore.dev>
-In-Reply-To: <482318@nixpkgs.nixlore.dev>
-References: <482318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yajl: add bin & dev outputs
+Date: Mon, 26 Jan 2026 19:28:40 +0000
+Message-ID: <482332.c3801342812@nixpkgs.nixlore.dev>
+In-Reply-To: <482332@nixpkgs.nixlore.dev>
+References: <482332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482318#issuecomment-3801320706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482332#issuecomment-3801342812
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I noticed you have been adding several multi-outputs. I am curious, is it helpful in the context of cross? or are you trying to minimize some closures ?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 482318`
-Commit: `60003853bc72e351fda866e012f7529b98216c91`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 17 packages built:
-
-- btar
-- burp
-- dar
-- dar.dev
-- duplicity
-- duplicity.dist
-- duply
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-- librsync
-- librsync.bin
-- librsync.dev
-- librsync.man
-- rdiff-backup
-- rdiff-backup.dist
+Correct - I'm trying to minimize closures of as much as possible packages, which should be helpful also for users who want to cross compile minimal bootable images. This sprint is based upon https://github.com/NixOS/nixpkgs/pull/171666 by @Izorkin.
