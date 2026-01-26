@@ -1,48 +1,25 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hmcl: add wayland support (via gtk3)
-Date: Mon, 26 Jan 2026 08:28:36 +0000
-Message-ID: <483903.patch.6b64768821c9@nixpkgs.nixlore.dev>
-In-Reply-To: <483903@nixpkgs.nixlore.dev>
-References: <483903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] auto-patchelf: add --structured-logs feature, add test
+Date: Mon, 26 Jan 2026 08:28:57 +0000
+Message-ID: <483740.r3704989384@nixpkgs.nixlore.dev>
+In-Reply-To: <483740@nixpkgs.nixlore.dev>
+References: <483740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483903/commits/6b64768821c9d53bd7185cc7fcac0e151a717853
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483740#pullrequestreview-3704989384
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hm/hmcl/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/hm/hmcl/package.nix b/pkgs/by-name/hm/hmcl/package.nix
-index 12b4f490c425..7517d06373bb 100644
---- a/pkgs/by-name/hm/hmcl/package.nix
-+++ b/pkgs/by-name/hm/hmcl/package.nix
-@@ -35,8 +35,8 @@
-   libpulseaudio,
-   gobject-introspection,
-   callPackage,
-+  gtk3,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hmcl";
-   version = "3.9.2";
-@@ -147,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpulseaudio
-     wayland
-     alsa-lib
-+    gtk3
-   ];
- 
-   installPhase = ''
-@@ -175,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     makeShellWrapper ${hmclJdk}/bin/java $out/bin/hmcl \
-       --add-flags "-jar $out/lib/hmcl/hmcl-terracotta-patch.jar" \
-+      --add-flags "-Djdk.gtk.version=3" \
-       --set LD_LIBRARY_PATH ${lib.makeLibraryPath finalAttrs.runtimeDeps} \
-       --prefix PATH : "${
-         lib.makeBinPath (minecraftJdks ++ lib.optional stdenv.hostPlatform.isLinux xorg.xrandr)
+Hi,
+
+Thanks for the PR, it is clean, simple and tested.
+
+I am not sure how picky I need to be around changes in this hapazard script, but I described two changes that make sense to me to keep code organized and all the features consistent together.
+
+Please tell me if these make no sense at all, or if you do not have anytime to implement them.
+
+Also, what is the purpose of that change ? Do you have a motivating example ? I assume the point is some kind of automated tool that would discover missing deps and add them on-demand ?
