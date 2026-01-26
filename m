@@ -1,51 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] above: 2.8 -> 2.8.1
-Date: Mon, 26 Jan 2026 11:28:28 +0000
-Message-ID: <483948.patch.25c48b6dd605@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] above: migrate to finalAttrs
+Date: Mon, 26 Jan 2026 11:28:29 +0000
+Message-ID: <483948.patch.179e984963cb@nixpkgs.nixlore.dev>
 In-Reply-To: <483948@nixpkgs.nixlore.dev>
 References: <483948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483948/commits/25c48b6dd605a6fd020563f02f0962d85318e4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483948/commits/179e984963cbd927e214c5f10e8a5730f7cd5c05
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/casterbyte/Above/releases/tag/v2.8.1
 ---
- pkgs/by-name/ab/above/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/ab/above/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ab/above/package.nix b/pkgs/by-name/ab/above/package.nix
-index 8f3365d4068f..b9c0a6ceca69 100644
+index b9c0a6ceca69..2a09ad9fcc7c 100644
 --- a/pkgs/by-name/ab/above/package.nix
 +++ b/pkgs/by-name/ab/above/package.nix
-@@ -6,14 +6,14 @@
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
    pname = "above";
--  version = "2.8";
-+  version = "2.8.1";
+   version = "2.8.1";
    pyproject = true;
- 
+@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
      owner = "casterbyte";
      repo = "Above";
-     tag = "v${version}";
--    hash = "sha256-kG+eaTT72jmeC9R9IKwfd/+9oLAzHLJoKfFJhJDJzDM=";
-+    hash = "sha256-wyXWGfthzJeHZoJe4OKe9k2BIwLae/aOUtiJpT4SfHw=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-wyXWGfthzJeHZoJe4OKe9k2BIwLae/aOUtiJpT4SfHw=";
    };
  
-   build-system = with python3.pkgs; [ setuptools ];
-@@ -23,10 +23,6 @@ python3.pkgs.buildPythonApplication rec {
-     scapy
-   ];
- 
--  postFixup = ''
--    mv $out/bin/above.py $out/bin/$pname
--  '';
--
-   # Project has no tests
-   doCheck = false;
- 
+@@ -29,9 +29,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Invisible network protocol sniffer";
+     homepage = "https://github.com/casterbyte/Above";
+-    changelog = "https://github.com/casterbyte/Above/releases/tag/${src.tag}";
++    changelog = "https://github.com/casterbyte/Above/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "above";
+   };
+-}
++})
