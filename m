@@ -1,47 +1,34 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itsycal: adopt
-Date: Mon, 26 Jan 2026 17:53:03 +0000
-Message-ID: <484094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itsycal: adopt by eclairevoyant
+Date: Mon, 26 Jan 2026 17:53:04 +0000
+Message-ID: <484094.patch.7e51b2c13b34@nixpkgs.nixlore.dev>
+In-Reply-To: <484094@nixpkgs.nixlore.dev>
+References: <484094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484094/commits/7e51b2c13b34b57da20127bc528297d9d4654043
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484094
-base-commit: 16f4143e72305eeb5067112e16b024584494a671
+ pkgs/by-name/it/itsycal/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
+index 2f6941f9d4d5..f5e0c161ab44 100644
+--- a/pkgs/by-name/it/itsycal/package.nix
++++ b/pkgs/by-name/it/itsycal/package.nix
+@@ -31,7 +31,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Tiny menu bar calendar";
+     homepage = "https://www.mowglii.com/itsycal/";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ FlameFlag ];
++    maintainers = with lib.maintainers; [
++      eclairevoyant
++      FlameFlag
++    ];
+     platforms = lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
