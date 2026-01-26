@@ -1,27 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drasl: init at 3.4.2
-Date: Mon, 26 Jan 2026 10:26:29 +0000
-Message-ID: <480696.rc2727079099@nixpkgs.nixlore.dev>
-In-Reply-To: <480696.rc2721942914@nixpkgs.nixlore.dev>
-References: <480696@nixpkgs.nixlore.dev> <480696.rc2721942914@nixpkgs.nixlore.dev>
+Subject: Re: Gradle fails to disable repositories which can expose builds to malicious artifacts
+Date: Mon, 26 Jan 2026 11:24:45 +0000
+Message-ID: <480999.c3799087779@nixpkgs.nixlore.dev>
+In-Reply-To: <480999@nixpkgs.nixlore.dev>
+References: <480999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480696#discussion_r2727079099
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480999#issuecomment-3799087779
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drasl.nix b/nixos/modules/services/web-apps/drasl.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +          ];
-> +          UMask = "0077";
-> +        }
-> +        // lib.optionalAttrs (secretFiles != [ ]) {
-> +          LoadCredential = map (x: "${getIndex x}:${x.ClientSecretFile}") secretFiles;
-> +        };
-> +      }
-> +      // lib.optionalAttrs cfg.enableDebug { environment.DRASL_DEBUG = "1"; };
-
-Thanks, fixed.
+This is fixed with #481402 and #483137 and their backports merged.
