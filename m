@@ -1,68 +1,48 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.datadog_trace: 0.97.0 -> 1.16.0
-Date: Mon, 26 Jan 2026 00:31:46 +0000
-Message-ID: <483818.patch.9f38df96e170@nixpkgs.nixlore.dev>
-In-Reply-To: <483818@nixpkgs.nixlore.dev>
-References: <483818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers: bridgesense -> saadndm
+Date: Mon, 26 Jan 2026 00:31:47 +0000
+Message-ID: <483819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483818/commits/9f38df96e17064e97609225362a34263bd676691
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483819
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../php-packages/datadog_trace/default.nix        | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Sorry, I forgot to add backport release tag earlier (cherry picked from commit e39a870f7099a1a6b0169e514dd79aaa9a557afd).
 
-diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-index a08d01603e36..72cff19d2bec 100644
---- a/pkgs/development/php-packages/datadog_trace/default.nix
-+++ b/pkgs/development/php-packages/datadog_trace/default.nix
-@@ -9,28 +9,34 @@
-   curl,
-   pcre2,
-   libiconv,
--  php,
- }:
- 
- buildPecl rec {
-   pname = "ddtrace";
--  version = "0.97.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "dd-trace-php";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-Kx2HaWvRT+mFIs0LAAptx6nm9DQ83QEuyHNcEPEr7A4=";
-+    hash = "sha256-o9g0PT/EbBlB9h2FGyYJsKoNUcJIhGR0hv3owztcvcw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
--    hash = "sha256-cwhE6M8r8QnrIiNgEekI25GcKTByySrZsigPd9/Fq7o=";
-+    hash = "sha256-vcM+iLpJiIxMqw/Xgq4E3hbY77+H1T1UkdJpUOO6dmo=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = "-O2";
- 
-+  # Fix double slashes in Makefile paths to prevent impure path errors during
-+  # linking. The Makefile has /$(builddir)/components-rs/... but builddir is
-+  # already absolute (/build/source), creating //build/source/... paths.
-+  postConfigure = ''
-+    substituteInPlace Makefile --replace-fail '/$(builddir)/components-rs' '$(builddir)/components-rs'
-+  '';
-+
-   nativeBuildInputs = [
-     cargo
-     rustc
-@@ -55,6 +61,5 @@ buildPecl rec {
-       bsd3
-     ];
-     teams = [ lib.teams.php ];
--    broken = lib.versionAtLeast php.version "8.4";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483819
+base-commit: 37c639b1ed3069a50c7da8deaf551552276936c2
