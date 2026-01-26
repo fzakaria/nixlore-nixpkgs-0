@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d{1,2}x-rebirth-full: set pname and version instead of name
-Date: Mon, 26 Jan 2026 16:13:32 +0000
-Message-ID: <483927.r3706806343@nixpkgs.nixlore.dev>
-In-Reply-To: <483927@nixpkgs.nixlore.dev>
-References: <483927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossfire-gridarta: use pname instead of name
+Date: Mon, 26 Jan 2026 16:13:49 +0000
+Message-ID: <483928.r3706807828@nixpkgs.nixlore.dev>
+In-Reply-To: <483928@nixpkgs.nixlore.dev>
+References: <483928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483927#pullrequestreview-3706806343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483928#pullrequestreview-3706807828
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
