@@ -1,95 +1,102 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.logurich: init at 0.7.1
-Date: Mon, 26 Jan 2026 08:35:23 +0000
-Message-ID: <483905.patch.939077b9d793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.cyvest: init at 5.1.4
+Date: Mon, 26 Jan 2026 08:35:24 +0000
+Message-ID: <483905.patch.a094778ff149@nixpkgs.nixlore.dev>
 In-Reply-To: <483905@nixpkgs.nixlore.dev>
 References: <483905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483905/commits/939077b9d793a34d7e067f538362b1ed122ca52b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483905/commits/a094778ff149a96f3ec6c97b5cab3c5e3e84cec7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logger that combine loguru and rich
+Cybersecurity Investigation Model
 
-https://github.com/PakitoSec/logurich
+https://github.com/PakitoSec/cyvest
 ---
- .../python-modules/logurich/default.nix       | 53 +++++++++++++++++++
+ .../python-modules/cyvest/default.nix         | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/logurich/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cyvest/default.nix
 
-diff --git a/pkgs/development/python-modules/logurich/default.nix b/pkgs/development/python-modules/logurich/default.nix
+diff --git a/pkgs/development/python-modules/cyvest/default.nix b/pkgs/development/python-modules/cyvest/default.nix
 new file mode 100644
-index 000000000000..98f7b34876a0
+index 000000000000..c5915560d69f
 --- /dev/null
-+++ b/pkgs/development/python-modules/logurich/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/cyvest/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  click,
 +  fetchFromGitHub,
-+  loguru,
++  logurich,
++  pydantic,
++  pytest-cov-stub,
 +  pytestCheckHook,
++  pyvis,
 +  rich,
++  typing-extensions,
 +  uv-build,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "logurich";
-+  version = "0.7.1";
++  pname = "cyvest";
++  version = "5.1.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "PakitoSec";
-+    repo = "logurich";
++    repo = "cyvest";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+Ez1tS/kDguq8mQImiu2/h64YsBCTVv4b4sT/tJaD7E=";
++    hash = "sha256-OvAnhasc4iZtfi8olQ4rLaokcaC/b5rYdPPMn2pVYTA=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.20,<0.10.0" "uv_build"
-+  '';
++  pythonRelaxDeps = [ "pydantic" ];
 +
 +  build-system = [ uv-build ];
 +
 +  dependencies = [
-+    loguru
++    click
++    logurich
++    pydantic
 +    rich
++    typing-extensions
 +  ];
 +
 +  optional-dependencies = {
-+    click = [
-+      click
++    visualization = [
++      pyvis
 +    ];
 +  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
 +
-+  pythonImportsCheck = [ "logurich" ];
++  pythonImportsCheck = [ "cyvest" ];
 +
 +  meta = {
-+    description = "Logger that combine loguru and rich";
-+    homepage = "https://github.com/PakitoSec/logurich";
-+    changelog = "https://github.com/PakitoSec/logurich/releases/tag/v${finalAttrs.src.tag}";
++    description = "Cybersecurity Investigation Model";
++    homepage = "https://github.com/PakitoSec/cyvest";
++    changelog = "https://github.com/PakitoSec/cyvest/releases/tag/v${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da84d3a7976f..db9486622984 100644
+index db9486622984..b68e56a84045 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9122,6 +9122,8 @@ self: super: with self; {
+@@ -3456,6 +3456,8 @@ self: super: with self; {
  
-   logster = callPackage ../development/python-modules/logster { };
+   cytoolz = callPackage ../development/python-modules/cytoolz { };
  
-+  logurich = callPackage ../development/python-modules/logurich { };
++  cyvest = callPackage ../development/python-modules/cyvest { };
 +
-   loguru = callPackage ../development/python-modules/loguru { };
+   dacite = callPackage ../development/python-modules/dacite { };
  
-   loguru-logging-intercept = callPackage ../development/python-modules/loguru-logging-intercept { };
+   daemonize = callPackage ../development/python-modules/daemonize { };
