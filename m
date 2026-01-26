@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cinnamon: 6.6.5 -> 6.6.6
-Date: Mon, 26 Jan 2026 13:27:53 +0000
-Message-ID: <484016.patch.989648fccc7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] muffin: 6.6.2 -> 6.6.3
+Date: Mon, 26 Jan 2026 13:27:54 +0000
+Message-ID: <484016.patch.92041210e744@nixpkgs.nixlore.dev>
 In-Reply-To: <484016@nixpkgs.nixlore.dev>
 References: <484016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484016/commits/989648fccc7d0250a7aa9536752b5b4892b30a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484016/commits/92041210e7447221577bd168e9f583023439a3b0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.6.5...6.6.6
+https://github.com/linuxmint/muffin/compare/6.6.2...6.6.3
 ---
- pkgs/by-name/ci/cinnamon/package.nix | 4 ++--
+ pkgs/by-name/mu/muffin/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
-index 4c0c1d06d1dc..d2ba38f50427 100644
---- a/pkgs/by-name/ci/cinnamon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon/package.nix
-@@ -74,13 +74,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cinnamon";
--  version = "6.6.5";
-+  version = "6.6.6";
+diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
+index 95c04f48d5c5..f249d6ad4d31 100644
+--- a/pkgs/by-name/mu/muffin/package.nix
++++ b/pkgs/by-name/mu/muffin/package.nix
+@@ -43,7 +43,7 @@
  
-   src = fetchFromGitHub {
+ stdenv.mkDerivation rec {
+   pname = "muffin";
+-  version = "6.6.2";
++  version = "6.6.3";
+ 
+   outputs = [
+     "out"
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
-     repo = "cinnamon";
-     tag = version;
--    hash = "sha256-i+eUSEz6Zgfm8HISSuxQ04lz86Rrp99NWaWAplJCLCs=";
-+    hash = "sha256-yOgDajTZFC566uhf9pvenAIMdDTU1JOF+ahtgPp6kTY=";
+     repo = "muffin";
+     rev = version;
+-    hash = "sha256-UqN1KFGhjjn0NquOAqYILEn2MPqimTyWbi6dJEALYy8=";
++    hash = "sha256-PNL6PAZinds+kqCUCesJkTS+93juhm35sPE7RFUdxeU=";
    };
  
    patches = [
