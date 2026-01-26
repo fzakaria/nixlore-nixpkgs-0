@@ -1,27 +1,19 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aristotle: init at 2.1.0
-Date: Sun, 25 Jan 2026 23:23:15 +0000
-Message-ID: <479492.rc2726014411@nixpkgs.nixlore.dev>
-In-Reply-To: <479492.rc2704652683@nixpkgs.nixlore.dev>
-References: <479492@nixpkgs.nixlore.dev> <479492.rc2704652683@nixpkgs.nixlore.dev>
+Subject: Re: Missing Documentation: Flutter
+Date: Mon, 26 Jan 2026 07:17:08 +0000
+Message-ID: <479244.c3798190856@nixpkgs.nixlore.dev>
+In-Reply-To: <479244@nixpkgs.nixlore.dev>
+References: <479244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479492#discussion_r2726014411
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479244#issuecomment-3798190856
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aristotlelib/default.nix b/pkgs/development/python-modules/aristotlelib/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "aristotlelib";
-> +  version = "0.6.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+The wiki is maintained by the community, and we do not have the resources to keep it in check.
 
-I actually don't think so. At least they don't advertise the repository anywhere and the license itself is unfree
+Please refer to the Dart and Flutter sections in the Nixpkgs manual. If you feel that something important is missing, open an issue or PR.
+
+In this case, I believe `pkg-config` should be in your `nativeBuildInputs`.
