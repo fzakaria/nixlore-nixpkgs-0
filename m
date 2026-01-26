@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossfire-gridarta: use pname instead of name
-Date: Mon, 26 Jan 2026 16:18:55 +0000
-Message-ID: <483928.merged.1769444335@nixpkgs.nixlore.dev>
-In-Reply-To: <483928@nixpkgs.nixlore.dev>
-References: <483928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pygame-{original,ce}: skip failing tests
+Date: Mon, 26 Jan 2026 16:18:56 +0000
+Message-ID: <483604.c3800450308@nixpkgs.nixlore.dev>
+In-Reply-To: <483604@nixpkgs.nixlore.dev>
+References: <483604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483604#issuecomment-3800450308
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad4dcf78bbda5bb5ecd5c4af7a8be159e92f62b.
+Fix for this was merged by me into python-uptades too @mweinelt
