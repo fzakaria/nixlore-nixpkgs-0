@@ -1,31 +1,55 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] ci/github-script/check-target-branch: simplify rebuildsAllTests variable
-Date: Mon, 26 Jan 2026 00:50:34 +0000
-Message-ID: <483828.patch.50590d21d520@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ci/github-script/check-target-branch: loosen staging threshold for home-assistant
+Date: Mon, 26 Jan 2026 00:50:35 +0000
+Message-ID: <483828.patch.cd6bc04a06a7@nixpkgs.nixlore.dev>
 In-Reply-To: <483828@nixpkgs.nixlore.dev>
 References: <483828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828/commits/50590d21d52048982e60ecd7980030d76d6c57a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828/commits/cd6bc04a06a70c80fd95416682ddccd0240cf0bc
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ci/github-script/check-target-branch.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ci/github-script/check-target-branch.js | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/ci/github-script/check-target-branch.js b/ci/github-script/check-target-branch.js
-index f17953b7ce8c..8c28921b52ce 100644
+index 8c28921b52ce..9f79388d9b04 100644
 --- a/ci/github-script/check-target-branch.js
 +++ b/ci/github-script/check-target-branch.js
-@@ -89,7 +89,7 @@ async function checkTargetBranch({ github, context, core, dry }) {
-     ...Object.values(changed.rebuildCountByKernel),
+@@ -90,11 +90,21 @@ async function checkTargetBranch({ github, context, core, dry }) {
    )
    const rebuildsAllTests =
--    changed.attrdiff.changed.includes('nixosTests.simple') ?? false
-+    changed.attrdiff.changed.includes('nixosTests.simple')
+     changed.attrdiff.changed.includes('nixosTests.simple')
++
++  // https://github.com/NixOS/nixpkgs/pull/483194#issuecomment-3793393218
++  const isExemptHomeAssistantUpdate =
++    maxRebuildCount <= 1500 && head === 'wip-home-assistant'
++
    core.info(
-     `checkTargetBranch: PR causes ${maxRebuildCount} rebuilds and ${rebuildsAllTests ? 'does' : 'does not'} rebuild all NixOS tests.`,
+-    `checkTargetBranch: PR causes ${maxRebuildCount} rebuilds and ${rebuildsAllTests ? 'does' : 'does not'} rebuild all NixOS tests.`,
++    [
++      `checkTargetBranch: this PR:`,
++      `  * causes ${maxRebuildCount} rebuilds`,
++      `  * ${rebuildsAllTests ? 'rebuilds' : 'does not rebuild'} all NixOS tests`,
++      `  * ${isExemptHomeAssistantUpdate ? 'is' : 'is not'} an exempt home-assistant update`,
++    ].join('\n'),
    )
+ 
+-  if (maxRebuildCount >= 1000) {
++  if (maxRebuildCount >= 1000 && !isExemptHomeAssistantUpdate) {
+     const desiredBranch =
+       base === 'master' ? 'staging' : `staging-${split(base).version}`
+     const body = [
+@@ -142,7 +152,7 @@ async function checkTargetBranch({ github, context, core, dry }) {
+     })
+ 
+     throw new Error('This PR is against the wrong branch.')
+-  } else if (maxRebuildCount >= 500) {
++  } else if (maxRebuildCount >= 500 && !isExemptHomeAssistantUpdate) {
+     const stagingBranch =
+       base === 'master' ? 'staging' : `staging-${split(base).version}`
+     const body = [
