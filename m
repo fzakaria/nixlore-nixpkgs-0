@@ -1,38 +1,38 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Policy for closing abandoned PRs
-Date: Mon, 26 Jan 2026 17:01:46 +0000
-Message-ID: <484075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4_6: init at 4.6-stable
+Date: Mon, 26 Jan 2026 17:02:38 +0000
+Message-ID: <484065.c3800663057@nixpkgs.nixlore.dev>
+In-Reply-To: <484065@nixpkgs.nixlore.dev>
+References: <484065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484075
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484065#issuecomment-3800663057
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat related: https://github.com/NixOS/nixpkgs/issues/427163
+## `nixpkgs-review` result
 
-In my opinion, open pull requests that have unaddressed suggestions and were not updated by the author for a long time should be closed to make the discovery of PRs that are ready to review easier. Any maintainer can already close PRs and this is often exercised in case of duplicates or superseded PRs but closing due to inactivity seems to be rare. To encourage this I would propose adding something along the following criteria in the docs to make the expectations in this regard clear:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> If PR
-> - is not a draft
-> - was marked as stale by the bot
-> - has suggestion for changes that were unaddressed by the author
-> 
-> then it may be closed.
-
-The last point is subjective so I do not propose to add any automation at this point, the addition in docs is so that maintainers can point to some authoritative document when closing such PRs. Since reopening is very easy (just click the button) I would avoid any procedures with prior warnings, just note in a closing message that they are free to reopen.
-
-Examples of PRs that I think should be closed according to the above criteria:
-
-- https://github.com/NixOS/nixpkgs/pull/153356
-- https://github.com/NixOS/nixpkgs/pull/348944
-- https://github.com/NixOS/nixpkgs/pull/412192
-- https://github.com/NixOS/nixpkgs/pull/412487
-- https://github.com/NixOS/nixpkgs/pull/413215
-- https://github.com/NixOS/nixpkgs/pull/420574
-- https://github.com/NixOS/nixpkgs/pull/426678
-- https://github.com/NixOS/nixpkgs/pull/426684
+Command: `nixpkgs-review pr 484065`
+Commit: `77fcbd9095911102dfe27223b116f11f4f1c8e46`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/484075
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- godotPackages_4_6.export-template
+- godotPackages_4_6.export-template-mono
+- godotPackages_4_6.export-template-mono.debug
+- godotPackages_4_6.export-template.debug
+- godot_4_6-export-templates-bin (godotPackages_4_6.export-templates-bin)
+- godotPackages_4_6.export-templates-mono-bin
+- godot_4_6 (godotPackages_4_6.godot)
+- godot_4_6-mono (godotPackages_4_6.godot-mono)
+- godot_4_6-mono.debug (godotPackages_4_6.godot-mono.debug)
+- godot_4_6-mono.man (godotPackages_4_6.godot-mono.man)
+- godot_4_6.debug (godotPackages_4_6.godot.debug)
+- godot_4_6.man (godotPackages_4_6.godot.man)
