@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: fix build failure with -D_FORTIFY_SOURCE
-Date: Mon, 26 Jan 2026 15:40:06 +0000
-Message-ID: <483019.merged.1769442006@nixpkgs.nixlore.dev>
-In-Reply-To: <483019@nixpkgs.nixlore.dev>
-References: <483019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/i2pd: refactor with freeformed submodule (RFC42) (copied)
+Date: Mon, 26 Jan 2026 15:52:06 +0000
+Message-ID: <482771.c3800318719@nixpkgs.nixlore.dev>
+In-Reply-To: <482771@nixpkgs.nixlore.dev>
+References: <482771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483019
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482771#issuecomment-3800318719
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f20a2db627a7e3647033cf8768856ee83d405918.
+> Some PSs becoming obsolete by this:
+
+So what's the status of this PR? v.s https://github.com/NixOS/nixpkgs/pull/225601 ?
