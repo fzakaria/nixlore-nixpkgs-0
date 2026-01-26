@@ -1,68 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] winetricks: 20250102 -> 20260125
-Date: Mon, 26 Jan 2026 23:30:49 +0000
-Message-ID: <484159.c3802261681@nixpkgs.nixlore.dev>
-In-Reply-To: <484159@nixpkgs.nixlore.dev>
-References: <484159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] cudaPackages.cudnn: add missing nvrtc runtime dependency
+Date: Mon, 26 Jan 2026 23:31:31 +0000
+Message-ID: <484211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484159#issuecomment-3802261681
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Bot-based backport to `release-25.11`, triggered by a label in #471394.
 
-I had a look at the existing winetricks package code, and I have a few suggestions to improve it.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-1. Using `wrapProgram` in `postInstall`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-We can simplify the runtime dependency handling by using `wrapProgram` to allow us to keep the original winetricks script intact (in bin/.winetricks-wrapped), and inject all required runtime dependencies into the PATH at runtime in the bin/winetricks wrapper script:
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-```nix
-
-postInstall =
-  let
-    runtimeDependencies = [
-      bash
-      cabextract
-      coreutils
-      curl
-      gawk
-      gnugrep
-      gnused
-      gnutar
-      gzip
-      p7zip
-      perl
-      unzip
-      which
-      zenity
-    ];
-  in
-  ''
-    wrapProgram $out/bin/winetricks \
-      --prefix PATH : "${lib.makeBinPath runtimeDependencies}"
-  '';
-```
-
-Using `wrapProgram`, we could also disable the auto-update check performed by winetricks.
-Updates are handled through nixpkgs, and the auto-update can slow down winetricks startup with a network check:
-
-```nix
-wrapProgram $out/bin/winetricks \
-  --prefix PATH : "${lib.makeBinPath runtimeDependencies}" \
-  --set WINETRICKS_LATEST_VERSION_CHECK "disabled"
-```
-
-2. Testing the final script
-
-We could also consider testing the installed script using `versionCheckHook`, which runs the final script using `--version` and checks that winetricks returns the version number to stdout:
-
-```nix
-doInstallCheck = true; a
-nativeInstallCheckInputs = [ versionCheckHook ];
-```
-
-What do you think?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484211
+base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
