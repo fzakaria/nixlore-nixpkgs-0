@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] mergerfs{,-tools}: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:28 +0000
-Message-ID: <483842.patch.2f68dc472fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] mkspiffs: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:29 +0000
+Message-ID: <483842.patch.6af66cd010b5@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/2f68dc472fd1c5a35fd29d19f2988ad3f3778a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/6af66cd010b526af615890677a2491513da004c3
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,291 +14,215 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/me/mergerfs-tools/package.nix  | 43 ++++++++++++
- pkgs/by-name/me/mergerfs/package.nix        | 76 +++++++++++++++++++++
- pkgs/tools/filesystems/mergerfs/default.nix | 76 ---------------------
- pkgs/tools/filesystems/mergerfs/tools.nix   | 43 ------------
- pkgs/top-level/all-packages.nix             |  4 --
- 5 files changed, 119 insertions(+), 123 deletions(-)
- create mode 100644 pkgs/by-name/me/mergerfs-tools/package.nix
- create mode 100644 pkgs/by-name/me/mergerfs/package.nix
- delete mode 100644 pkgs/tools/filesystems/mergerfs/default.nix
- delete mode 100644 pkgs/tools/filesystems/mergerfs/tools.nix
+ pkgs/by-name/mk/mkspiffs/package.nix        | 58 +++++++++++++++++++++
+ pkgs/by-name/mk/mkspiffs/presets.nix        | 23 ++++++++
+ pkgs/tools/filesystems/mkspiffs/default.nix | 58 ---------------------
+ pkgs/tools/filesystems/mkspiffs/presets.nix | 23 --------
+ pkgs/top-level/all-packages.nix             |  4 +-
+ 5 files changed, 82 insertions(+), 84 deletions(-)
+ create mode 100644 pkgs/by-name/mk/mkspiffs/package.nix
+ create mode 100644 pkgs/by-name/mk/mkspiffs/presets.nix
+ delete mode 100644 pkgs/tools/filesystems/mkspiffs/default.nix
+ delete mode 100644 pkgs/tools/filesystems/mkspiffs/presets.nix
 
-diff --git a/pkgs/by-name/me/mergerfs-tools/package.nix b/pkgs/by-name/me/mergerfs-tools/package.nix
+diff --git a/pkgs/by-name/mk/mkspiffs/package.nix b/pkgs/by-name/mk/mkspiffs/package.nix
 new file mode 100644
-index 000000000000..0edb96509d45
+index 000000000000..225385887076
 --- /dev/null
-+++ b/pkgs/by-name/me/mergerfs-tools/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/mk/mkspiffs/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  coreutils,
-+  makeWrapper,
-+  rsync,
-+  python3,
++  pkgsBuildHost,
++  versionCheckHook,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "mergerfs-tools";
-+  version = "20230912";
++# Changing the variables CPPFLAGS and BUILD_CONFIG_NAME can be done by
++# overriding the same-named attributes. See ./presets.nix for examples.
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mkspiffs";
++  version = "0.2.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "trapexit";
-+    repo = pname;
-+    rev = "80d6c9511da554009415d67e7c0ead1256c1fc41";
-+    hash = "sha256-9sn2ziIjes2squSGbjjXVch2zDFjQruWB4282p4jWcY=";
++    owner = "igrr";
++    repo = "mkspiffs";
++    tag = finalAttrs.version;
++    fetchSubmodules = true;
++    hash = "sha256-oa6Lmo2yb66IjtEKkZyJBgM/p7rdvmrKfgNd2rAM/Lk=";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ python3 ];
-+
-+  makeFlags = [
-+    "INSTALL=${coreutils}/bin/install"
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/mergerfs.balance --prefix PATH : ${lib.makeBinPath [ rsync ]}
-+    wrapProgram $out/bin/mergerfs.dup --prefix PATH : ${lib.makeBinPath [ rsync ]}
-+    wrapProgram $out/bin/mergerfs.mktrash --prefix PATH : ${lib.makeBinPath [ python3.pkgs.xattr ]}
++  # 1) Fix build for Darwin
++  # 2) Fix cross
++  # 3) Do not run test as part of the buildPhase - the checkPhase will run it as `make test`
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "-arch i386 -arch x86_64" "" \
++      --replace-fail "strip" "${pkgsBuildHost.binutils.targetPrefix}strip" \
++      --replace-fail "dist: test" ""
 +  '';
 +
++  strictDeps = true;
++
++  buildFlags = [ "dist" ];
++
++  makeFlags = [
++    "VERSION=${finalAttrs.version}"
++    "SPIFFS_VERSION=unknown"
++  ];
++
++  installPhase = ''
++    install -Dm755 -t $out/bin mkspiffs
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
 +  meta = {
-+    description = "Optional tools to help manage data in a mergerfs pool";
-+    homepage = "https://github.com/trapexit/mergerfs-tools";
-+    license = lib.licenses.isc;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ makefu ];
++    description = "Tool to build and unpack SPIFFS images";
++    license = lib.licenses.mit;
++    homepage = "https://github.com/igrr/mkspiffs";
++    maintainers = [ lib.maintainers.haslersn ];
++    platforms = lib.platforms.all;
++    mainProgram = "mkspiffs";
 +  };
-+}
-diff --git a/pkgs/by-name/me/mergerfs/package.nix b/pkgs/by-name/me/mergerfs/package.nix
++})
+diff --git a/pkgs/by-name/mk/mkspiffs/presets.nix b/pkgs/by-name/mk/mkspiffs/presets.nix
 new file mode 100644
-index 000000000000..fa15973aec95
+index 000000000000..4bd747c06298
 --- /dev/null
-+++ b/pkgs/by-name/me/mergerfs/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  automake,
-+  autoconf,
-+  pkg-config,
-+  gettext,
-+  libtool,
-+  pandoc,
-+  which,
-+  attr,
-+  libiconv,
-+}:
++++ b/pkgs/by-name/mk/mkspiffs/presets.nix
+@@ -0,0 +1,23 @@
++{ lib, mkspiffs }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "mergerfs";
-+  version = "2.41.1";
++# We provide the same presets as the upstream
 +
-+  src = fetchFromGitHub {
-+    owner = "trapexit";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-pXge+/5Ti4+e0aSbWLg6roIcg+3foAvSHP/Obd0EiE4=";
-+  };
++lib.mapAttrs
++  (
++    name:
++    { CPPFLAGS }:
++    mkspiffs.overrideAttrs {
++      inherit CPPFLAGS;
++      BUILD_CONFIG_NAME = "-${name}";
++    }
++  )
++  {
++    arduino-esp8266.CPPFLAGS = [
++      "-DSPIFFS_USE_MAGIC_LENGTH=0"
++      "-DSPIFFS_ALIGNED_OBJECT_INDEX_TABLES=1"
++    ];
 +
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=unused-result"
-+    "-Wno-error=maybe-uninitialized"
++    arduino-esp32.CPPFLAGS = [ "-DSPIFFS_OBJ_META_LEN=4" ];
 +
-+    # NOTE: _FORTIFY_SOURCE requires compiling with optimization (-O)
-+    "-O"
-+  ];
-+
-+  nativeBuildInputs = [
-+    automake
-+    autoconf
-+    pkg-config
-+    gettext
-+    libtool
-+    pandoc
-+    which
-+  ];
-+
-+  buildInputs = [
-+    attr
-+    libiconv
-+  ];
-+
-+  preConfigure = ''
-+    echo "${version}" > VERSION
-+  '';
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+    "XATTR_AVAILABLE=1"
-+    "PREFIX=/"
-+    "SBINDIR=/bin"
-+    "CHMOD=true"
-+    "CHOWN=true"
-+  ];
-+  enableParallelBuilding = true;
-+
-+  postFixup = ''
-+    ln -srf $out/bin/mergerfs $out/bin/mount.fuse.mergerfs
-+    ln -srf $out/bin/mergerfs $out/bin/mount.mergerfs
-+  '';
-+
-+  meta = {
-+    description = "FUSE based union filesystem";
-+    homepage = "https://github.com/trapexit/mergerfs";
-+    license = lib.licenses.isc;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ makefu ];
-+  };
-+}
-diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
++    esp-idf.CPPFLAGS = [ "-DSPIFFS_OBJ_META_LEN=4" ];
++  }
+diff --git a/pkgs/tools/filesystems/mkspiffs/default.nix b/pkgs/tools/filesystems/mkspiffs/default.nix
 deleted file mode 100644
-index fa15973aec95..000000000000
---- a/pkgs/tools/filesystems/mergerfs/default.nix
+index 225385887076..000000000000
+--- a/pkgs/tools/filesystems/mkspiffs/default.nix
 +++ /dev/null
-@@ -1,76 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  automake,
--  autoconf,
--  pkg-config,
--  gettext,
--  libtool,
--  pandoc,
--  which,
--  attr,
--  libiconv,
+-  pkgsBuildHost,
+-  versionCheckHook,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "mergerfs";
--  version = "2.41.1";
+-# Changing the variables CPPFLAGS and BUILD_CONFIG_NAME can be done by
+-# overriding the same-named attributes. See ./presets.nix for examples.
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "mkspiffs";
+-  version = "0.2.3";
 -
 -  src = fetchFromGitHub {
--    owner = "trapexit";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-pXge+/5Ti4+e0aSbWLg6roIcg+3foAvSHP/Obd0EiE4=";
+-    owner = "igrr";
+-    repo = "mkspiffs";
+-    tag = finalAttrs.version;
+-    fetchSubmodules = true;
+-    hash = "sha256-oa6Lmo2yb66IjtEKkZyJBgM/p7rdvmrKfgNd2rAM/Lk=";
 -  };
 -
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-Wno-error=unused-result"
--    "-Wno-error=maybe-uninitialized"
--
--    # NOTE: _FORTIFY_SOURCE requires compiling with optimization (-O)
--    "-O"
--  ];
--
--  nativeBuildInputs = [
--    automake
--    autoconf
--    pkg-config
--    gettext
--    libtool
--    pandoc
--    which
--  ];
--
--  buildInputs = [
--    attr
--    libiconv
--  ];
--
--  preConfigure = ''
--    echo "${version}" > VERSION
+-  # 1) Fix build for Darwin
+-  # 2) Fix cross
+-  # 3) Do not run test as part of the buildPhase - the checkPhase will run it as `make test`
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace-fail "-arch i386 -arch x86_64" "" \
+-      --replace-fail "strip" "${pkgsBuildHost.binutils.targetPrefix}strip" \
+-      --replace-fail "dist: test" ""
 -  '';
+-
+-  strictDeps = true;
+-
+-  buildFlags = [ "dist" ];
 -
 -  makeFlags = [
--    "DESTDIR=${placeholder "out"}"
--    "XATTR_AVAILABLE=1"
--    "PREFIX=/"
--    "SBINDIR=/bin"
--    "CHMOD=true"
--    "CHOWN=true"
+-    "VERSION=${finalAttrs.version}"
+-    "SPIFFS_VERSION=unknown"
 -  ];
--  enableParallelBuilding = true;
 -
--  postFixup = ''
--    ln -srf $out/bin/mergerfs $out/bin/mount.fuse.mergerfs
--    ln -srf $out/bin/mergerfs $out/bin/mount.mergerfs
+-  installPhase = ''
+-    install -Dm755 -t $out/bin mkspiffs
 -  '';
 -
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
+-
 -  meta = {
--    description = "FUSE based union filesystem";
--    homepage = "https://github.com/trapexit/mergerfs";
--    license = lib.licenses.isc;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ makefu ];
+-    description = "Tool to build and unpack SPIFFS images";
+-    license = lib.licenses.mit;
+-    homepage = "https://github.com/igrr/mkspiffs";
+-    maintainers = [ lib.maintainers.haslersn ];
+-    platforms = lib.platforms.all;
+-    mainProgram = "mkspiffs";
 -  };
--}
-diff --git a/pkgs/tools/filesystems/mergerfs/tools.nix b/pkgs/tools/filesystems/mergerfs/tools.nix
+-})
+diff --git a/pkgs/tools/filesystems/mkspiffs/presets.nix b/pkgs/tools/filesystems/mkspiffs/presets.nix
 deleted file mode 100644
-index 0edb96509d45..000000000000
---- a/pkgs/tools/filesystems/mergerfs/tools.nix
+index 4bd747c06298..000000000000
+--- a/pkgs/tools/filesystems/mkspiffs/presets.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  coreutils,
--  makeWrapper,
--  rsync,
--  python3,
--}:
+@@ -1,23 +0,0 @@
+-{ lib, mkspiffs }:
 -
--stdenv.mkDerivation rec {
--  pname = "mergerfs-tools";
--  version = "20230912";
+-# We provide the same presets as the upstream
 -
--  src = fetchFromGitHub {
--    owner = "trapexit";
--    repo = pname;
--    rev = "80d6c9511da554009415d67e7c0ead1256c1fc41";
--    hash = "sha256-9sn2ziIjes2squSGbjjXVch2zDFjQruWB4282p4jWcY=";
--  };
+-lib.mapAttrs
+-  (
+-    name:
+-    { CPPFLAGS }:
+-    mkspiffs.overrideAttrs {
+-      inherit CPPFLAGS;
+-      BUILD_CONFIG_NAME = "-${name}";
+-    }
+-  )
+-  {
+-    arduino-esp8266.CPPFLAGS = [
+-      "-DSPIFFS_USE_MAGIC_LENGTH=0"
+-      "-DSPIFFS_ALIGNED_OBJECT_INDEX_TABLES=1"
+-    ];
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ python3 ];
+-    arduino-esp32.CPPFLAGS = [ "-DSPIFFS_OBJ_META_LEN=4" ];
 -
--  makeFlags = [
--    "INSTALL=${coreutils}/bin/install"
--    "PREFIX=${placeholder "out"}"
--  ];
--
--  postInstall = ''
--    wrapProgram $out/bin/mergerfs.balance --prefix PATH : ${lib.makeBinPath [ rsync ]}
--    wrapProgram $out/bin/mergerfs.dup --prefix PATH : ${lib.makeBinPath [ rsync ]}
--    wrapProgram $out/bin/mergerfs.mktrash --prefix PATH : ${lib.makeBinPath [ python3.pkgs.xattr ]}
--  '';
--
--  meta = {
--    description = "Optional tools to help manage data in a mergerfs pool";
--    homepage = "https://github.com/trapexit/mergerfs-tools";
--    license = lib.licenses.isc;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ makefu ];
--  };
--}
+-    esp-idf.CPPFLAGS = [ "-DSPIFFS_OBJ_META_LEN=4" ];
+-  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e255c086aadf..1f5ae14ff430 100644
+index 1f5ae14ff430..cd37e2aebe15 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7201,10 +7201,6 @@ with pkgs;
-   mbedtls_2 = callPackage ../development/libraries/mbedtls/2.nix { };
-   mbedtls = callPackage ../development/libraries/mbedtls/3.nix { };
+@@ -1892,9 +1892,7 @@ with pkgs;
+           throw "mesonEmulatorHook may only be added to nativeBuildInputs when the target binaries can't be executed; however you are attempting to use it in a situation where ${stdenv.hostPlatform.config} can execute ${stdenv.targetPlatform.config}. Consider only adding mesonEmulatorHook according to a conditional based canExecute in your package expression."
+       );
  
--  mergerfs = callPackage ../tools/filesystems/mergerfs { };
+-  mkspiffs = callPackage ../tools/filesystems/mkspiffs { };
 -
--  mergerfs-tools = callPackage ../tools/filesystems/mergerfs/tools.nix { };
--
-   simple-dftd3 = callPackage ../development/libraries/science/chemistry/simple-dftd3 { };
+-  mkspiffs-presets = recurseIntoAttrs (callPackages ../tools/filesystems/mkspiffs/presets.nix { });
++  mkspiffs-presets = recurseIntoAttrs (callPackages ../by-name/mk/mkspiffs/presets.nix { });
  
-   tblite = callPackage ../development/libraries/science/chemistry/tblite { };
+   mobilizon = callPackage ../servers/mobilizon {
+     beamPackages = beam.packages.erlang_27.extend (self: super: { elixir = self.elixir_1_18; });
