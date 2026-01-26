@@ -1,17 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
-Date: Mon, 26 Jan 2026 21:37:33 +0000
-Message-ID: <483150.c3801876896@nixpkgs.nixlore.dev>
-In-Reply-To: <483150@nixpkgs.nixlore.dev>
-References: <483150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyscf: 2.11.0 -> 2.12.0
+Date: Mon, 26 Jan 2026 21:37:34 +0000
+Message-ID: <483316.merged.1769463454@nixpkgs.nixlore.dev>
+In-Reply-To: <483316@nixpkgs.nixlore.dev>
+References: <483316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3801876896
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483316
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are no Python 3.14 files for 9.14 (the version in Nix): https://pypi.org/project/ortools/9.14.6206/#files
-
-We aren’t using those binary wheels, we’re building from source. What’s the actual issue?
+Merged into master as f9e208b475e33de0126c6086fde2602edea6ffc1.
