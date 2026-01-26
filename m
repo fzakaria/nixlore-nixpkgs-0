@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-config-inspect: 0-unstable-2025-08-28 -> 0-unstable-2026-01-20
-Date: Mon, 26 Jan 2026 21:15:32 +0000
-Message-ID: <484150.c3801791278@nixpkgs.nixlore.dev>
-In-Reply-To: <484150@nixpkgs.nixlore.dev>
-References: <484150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bokeh-sampledata: don't use setuptools-git-versioning
+Date: Mon, 26 Jan 2026 21:15:53 +0000
+Message-ID: <484147.rc2729282283@nixpkgs.nixlore.dev>
+In-Reply-To: <484147.rc2729262639@nixpkgs.nixlore.dev>
+References: <484147@nixpkgs.nixlore.dev> <484147.rc2729262639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484150#issuecomment-3801791278
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484147#discussion_r2729282283
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drakon64 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/bokeh-sampledata/default.nix b/pkgs/development/python-modules/bokeh-sampledata/default.nix
+> @@ -23,9 +22,14 @@ buildPythonPackage rec {
+>      hash = "sha256-a4dK9bh45w8WEzaVrAfhXeOGQvqfrf33I/fUIzOWevQ=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail ', "setuptools-git-versioning"' "" \
+> +      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+> +  '';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: drakon64 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: drakon64 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+OK I'm down. Let's switch to `fetchFromGitHub` while at it?
