@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] downkyicore: init at 1.0.23
-Date: Mon, 26 Jan 2026 01:22:07 +0000
-Message-ID: <483252.rc2726111734@nixpkgs.nixlore.dev>
-In-Reply-To: <483252.patch.358f36a564f5@nixpkgs.nixlore.dev>
-References: <483252@nixpkgs.nixlore.dev> <483252.patch.358f36a564f5@nixpkgs.nixlore.dev>
+Subject: Re: mactop: 2.0.5 fails to build
+Date: Mon, 26 Jan 2026 02:11:27 +0000
+Message-ID: <483467.c3797625874@nixpkgs.nixlore.dev>
+In-Reply-To: <483467@nixpkgs.nixlore.dev>
+References: <483467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483252#discussion_r2726111734
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483467#issuecomment-3797625874
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/downkyicore/package.nix b/pkgs/by-name/do/downkyicore/package.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +    app="$out/Applications/DownKyi.app"
-> +    mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-> +
-> +    install -Dm644 ${./Info.plist} "$app/Contents/Info.plist"
-> +    substituteInPlace "$app/Contents/Info.plist" \
-> +      --replace-fail "@version@" "${finalAttrs.version}"
-> +
-> +    install -Dm755 ${builtins.toFile "DownKyi" ''
+> Yes. This issue is about https://search.nixos.org/packages?channel=unstable&show=mactop&query=mactop. Sorry if the description is confusing. How may I improve it?
 
-do not use to File
+Never mind, I realized that they recently changed the upstream source.
