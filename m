@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchPnpmDeps: fetcherVersion 3 hash is not consistent on github actions runners
-Date: Mon, 26 Jan 2026 13:39:06 +0000
-Message-ID: <484013.c3799663622@nixpkgs.nixlore.dev>
-In-Reply-To: <484013@nixpkgs.nixlore.dev>
-References: <484013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: disable for Python 3.14
+Date: Mon, 26 Jan 2026 13:40:07 +0000
+Message-ID: <483907.merged.1769434807@nixpkgs.nixlore.dev>
+In-Reply-To: <483907@nixpkgs.nixlore.dev>
+References: <483907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484013#issuecomment-3799663622
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483907
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report! I'll try to reproduce it later when I'll have more time.
-
-To debug GHA, I found the `owenthereal/action-upterm@v1` action useful that opens an SSH session on the runner's machine where you can execute commands. Can you check how does the `book-metadata-api.pnpmDeps` artifact look like on the runner, how does it differ from the one that you build on your machine? Maybe getting the system metadata there could be also helpful.
+Merged into master as c789e25dc2a49a5d4a983d69f789a7903c16daaf.
