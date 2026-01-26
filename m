@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/32] ugarit-manifest-maker: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 01:47:22 +0000
-Message-ID: <483842.patch.9177a976e7c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/32] liquidsoap: move to pkgs/by-name
+Date: Mon, 26 Jan 2026 01:47:23 +0000
+Message-ID: <483842.patch.dba8bc3acded@nixpkgs.nixlore.dev>
 In-Reply-To: <483842@nixpkgs.nixlore.dev>
 References: <483842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/9177a976e7c1ccd05edf590c7e224e10b3fa6233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842/commits/dba8bc3acdedb914ce7cf1893785e79b7954f398
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,989 +14,371 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- .../by-name/ug/ugarit-manifest-maker/eggs.nix | 430 ++++++++++++++++++
- .../ug/ugarit-manifest-maker/package.nix      |  37 ++
- .../backup/ugarit-manifest-maker/default.nix  |  39 --
- .../backup/ugarit-manifest-maker/eggs.nix     | 430 ------------------
- pkgs/top-level/all-packages.nix               |   4 -
- 5 files changed, 467 insertions(+), 473 deletions(-)
- create mode 100644 pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
- create mode 100644 pkgs/by-name/ug/ugarit-manifest-maker/package.nix
- delete mode 100644 pkgs/tools/backup/ugarit-manifest-maker/default.nix
- delete mode 100644 pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
+ pkgs/by-name/li/liquidsoap/package.nix | 168 +++++++++++++++++++++++++
+ pkgs/tools/audio/liquidsoap/full.nix   | 165 ------------------------
+ pkgs/top-level/all-packages.nix        |   5 -
+ 3 files changed, 168 insertions(+), 170 deletions(-)
+ create mode 100644 pkgs/by-name/li/liquidsoap/package.nix
+ delete mode 100644 pkgs/tools/audio/liquidsoap/full.nix
 
-diff --git a/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix b/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
+diff --git a/pkgs/by-name/li/liquidsoap/package.nix b/pkgs/by-name/li/liquidsoap/package.nix
 new file mode 100644
-index 000000000000..eaf2b9617cce
+index 000000000000..5eec38b5de54
 --- /dev/null
-+++ b/pkgs/by-name/ug/ugarit-manifest-maker/eggs.nix
-@@ -0,0 +1,430 @@
-+{ eggDerivation, fetchegg }:
-+rec {
-+  blob-utils = eggDerivation {
-+    name = "blob-utils-1.0.3";
-+
-+    src = fetchegg {
-+      name = "blob-utils";
-+      version = "1.0.3";
-+      sha256 = "17vdn02fnxnjx5ixgqimln93lqvzyq4y9w02fw7xnbdcjzqm0xml";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      string-utils
-+    ];
-+  };
-+
-+  check-errors = eggDerivation {
-+    name = "check-errors-1.13.0";
-+
-+    src = fetchegg {
-+      name = "check-errors";
-+      version = "1.13.0";
-+      sha256 = "12a0sn82n98jybh72zb39fdddmr5k4785xglxb16750fhy8rmjwi";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+    ];
-+  };
-+
-+  crypto-tools = eggDerivation {
-+    name = "crypto-tools-1.3";
-+
-+    src = fetchegg {
-+      name = "crypto-tools";
-+      version = "1.3";
-+      sha256 = "0442wly63zis19vh8xc9nhxgp9sabaccxylpzmchd5f1d48iag65";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  fnmatch = eggDerivation {
-+    name = "fnmatch-1.0.1";
-+
-+    src = fetchegg {
-+      name = "fnmatch";
-+      version = "1.0.1";
-+      sha256 = "1m3jmyhkyqmjr7v628g6w5n3cqihcfnryrxn91k4597q7vjhikqr";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  foreigners = eggDerivation {
-+    name = "foreigners-1.4.1";
-+
-+    src = fetchegg {
-+      name = "foreigners";
-+      version = "1.4.1";
-+      sha256 = "07nvyadhkd52q0kkvch1a5d7ivpmrhmyg295s4mxb1nw4wz46gfz";
-+    };
-+
-+    buildInputs = [
-+      matchable
-+    ];
-+  };
-+
-+  lookup-table = eggDerivation {
-+    name = "lookup-table-1.13.5";
-+
-+    src = fetchegg {
-+      name = "lookup-table";
-+      version = "1.13.5";
-+      sha256 = "1nzly6rhynawlvzlyilk8z8cxz57cf9n5iv20glkhh28pz2izmrb";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      check-errors
-+      miscmacros
-+      record-variants
-+      synch
-+    ];
-+  };
-+
-+  lru-cache = eggDerivation {
-+    name = "lru-cache-0.5.3";
-+
-+    src = fetchegg {
-+      name = "lru-cache";
-+      version = "0.5.3";
-+      sha256 = "0z6g3106c4j21v968hfzy9nnbfq2d83y0nyd20aifpq4g55c0d40";
-+    };
-+
-+    buildInputs = [
-+      record-variants
-+    ];
-+  };
-+
-+  matchable = eggDerivation {
-+    name = "matchable-3.3";
-+
-+    src = fetchegg {
-+      name = "matchable";
-+      version = "3.3";
-+      sha256 = "07y3lpzgm4djiwi9y2adc796f9kwkmdr28fkfkw65syahdax8990";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  message-digest = eggDerivation {
-+    name = "message-digest-3.1.0";
-+
-+    src = fetchegg {
-+      name = "message-digest";
-+      version = "3.1.0";
-+      sha256 = "1w6bax19dwgih78vcimiws0rja7qsd8hmbm6qqg2hf9cw3vab21s";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      miscmacros
-+      check-errors
-+      variable-item
-+      blob-utils
-+      string-utils
-+    ];
-+  };
-+
-+  miscmacros = eggDerivation {
-+    name = "miscmacros-2.96";
-+
-+    src = fetchegg {
-+      name = "miscmacros";
-+      version = "2.96";
-+      sha256 = "1ajdgjrni10i2hmhcp4rawnxajjxry3kmq1krdmah4sf0kjrgajc";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  numbers = eggDerivation {
-+    name = "numbers-4.4";
-+
-+    src = fetchegg {
-+      name = "numbers";
-+      version = "4.4";
-+      sha256 = "0bg5zs6jcr9arj4a7r2xqxf2n17bx93640jaivgchbdj1gixranm";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  parley = eggDerivation {
-+    name = "parley-0.9.2";
-+
-+    src = fetchegg {
-+      name = "parley";
-+      version = "0.9.2";
-+      sha256 = "1vsbx4dk1240gzq02slzmavd1jrq04qj7ssnvg15h8xh81xwhbbz";
-+    };
-+
-+    buildInputs = [
-+      stty
-+      srfi-71
-+      miscmacros
-+    ];
-+  };
-+
-+  pathname-expand = eggDerivation {
-+    name = "pathname-expand-0.1";
-+
-+    src = fetchegg {
-+      name = "pathname-expand";
-+      version = "0.1";
-+      sha256 = "14llya7l04z49xpi3iylk8aglrw968vy304ymavhhqlyzmzwkx3g";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  posix-extras = eggDerivation {
-+    name = "posix-extras-0.1.6";
-+
-+    src = fetchegg {
-+      name = "posix-extras";
-+      version = "0.1.6";
-+      sha256 = "0gnmhn2l0161ham7f8i0lx1ay94ap8l8l7ga4nw9qs86lk024abi";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  record-variants = eggDerivation {
-+    name = "record-variants-0.5.1";
-+
-+    src = fetchegg {
-+      name = "record-variants";
-+      version = "0.5.1";
-+      sha256 = "15wgysxkm8m4hx9nhhw9akchzipdnqc7yj3qd3zn0z7sxg4sld1h";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  regex = eggDerivation {
-+    name = "regex-1.0";
-+
-+    src = fetchegg {
-+      name = "regex";
-+      version = "1.0";
-+      sha256 = "1z9bh7xvab6h5cdlsz8jk02pv5py1i6ryqarbcs3wdgkkjgmmkif";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  setup-helper = eggDerivation {
-+    name = "setup-helper-1.5.5";
-+
-+    src = fetchegg {
-+      name = "setup-helper";
-+      version = "1.5.5";
-+      sha256 = "1lpplp8f2wyc486dd98gs4wl1kkhh1cs6vdqkxrdk7f92ikmwbx3";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  sql-de-lite = eggDerivation {
-+    name = "sql-de-lite-0.6.6";
-+
-+    src = fetchegg {
-+      name = "sql-de-lite";
-+      version = "0.6.6";
-+      sha256 = "1mh3hpsibq2gxcpjaycqa4ckznj268xpfzsa6pn0i6iac6my3qra";
-+    };
-+
-+    buildInputs = [
-+      lru-cache
-+      foreigners
-+    ];
-+  };
-+
-+  srfi-37 = eggDerivation {
-+    name = "srfi-37-1.3.1";
-+
-+    src = fetchegg {
-+      name = "srfi-37";
-+      version = "1.3.1";
-+      sha256 = "1a2zdkdzrv15fw9dfdy8067fsgh4kr8ppffm8mc3cmlczrrd58cb";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  srfi-71 = eggDerivation {
-+    name = "srfi-71-1.1";
-+
-+    src = fetchegg {
-+      name = "srfi-71";
-+      version = "1.1";
-+      sha256 = "01mlaxw2lfczykmx69xki2s0f4ywlg794rl4kz07plvzn0s3fbqq";
-+    };
-+
-+    buildInputs = [
-+
-+    ];
-+  };
-+
-+  ssql = eggDerivation {
-+    name = "ssql-0.2.4";
-+
-+    src = fetchegg {
-+      name = "ssql";
-+      version = "0.2.4";
-+      sha256 = "0qhnghhx1wrvav4s7l780mspwlh8s6kzq4bl0cslwp1km90fx9bk";
-+    };
-+
-+    buildInputs = [
-+      matchable
-+    ];
-+  };
-+
-+  string-utils = eggDerivation {
-+    name = "string-utils-1.2.4";
-+
-+    src = fetchegg {
-+      name = "string-utils";
-+      version = "1.2.4";
-+      sha256 = "07alvghg0dahilrm4jg44bndl0x69sv1zbna9l20cbdvi35i0jp1";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      miscmacros
-+      lookup-table
-+      check-errors
-+    ];
-+  };
-+
-+  stty = eggDerivation {
-+    name = "stty-0.2.6";
-+
-+    src = fetchegg {
-+      name = "stty";
-+      version = "0.2.6";
-+      sha256 = "09jmjpdsd3yg6d0f0imcihmn49i28x09lgl60i2dllffs25k22s4";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      foreigners
-+    ];
-+  };
-+
-+  synch = eggDerivation {
-+    name = "synch-2.1.2";
-+
-+    src = fetchegg {
-+      name = "synch";
-+      version = "2.1.2";
-+      sha256 = "1m9mnbq0m5jsxmd1a3rqpwpxj0l1b7vn1fknvxycc047pmlcyl00";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      check-errors
-+    ];
-+  };
-+
-+  tiger-hash = eggDerivation {
-+    name = "tiger-hash-3.1.0";
-+
-+    src = fetchegg {
-+      name = "tiger-hash";
-+      version = "3.1.0";
-+      sha256 = "0j9dsbjp9cw0y4w4srg0qwgh53jw2v3mx4y4h040ds0fkxlzzknx";
-+    };
-+
-+    buildInputs = [
-+      message-digest
-+    ];
-+  };
-+
-+  ugarit = eggDerivation {
-+    name = "ugarit-2.0";
-+
-+    src = fetchegg {
-+      name = "ugarit";
-+      version = "2.0";
-+      sha256 = "1l5zkr6b8l5dw9p5mimbva0ncqw1sbvp3d4cywm1hqx2m03a0f1n";
-+    };
-+
-+    buildInputs = [
-+      miscmacros
-+      sql-de-lite
-+      crypto-tools
-+      srfi-37
-+      stty
-+      matchable
-+      regex
-+      tiger-hash
-+      message-digest
-+      posix-extras
-+      parley
-+      ssql
-+      pathname-expand
-+    ];
-+  };
-+
-+  ugarit-manifest-maker = eggDerivation {
-+    name = "ugarit-manifest-maker-0.1";
-+
-+    src = fetchegg {
-+      name = "ugarit-manifest-maker";
-+      version = "0.1";
-+      sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
-+    };
-+
-+    buildInputs = [
-+      matchable
-+      srfi-37
-+      fnmatch
-+      miscmacros
-+      ugarit
-+      numbers
-+    ];
-+  };
-+
-+  variable-item = eggDerivation {
-+    name = "variable-item-1.3.1";
-+
-+    src = fetchegg {
-+      name = "variable-item";
-+      version = "1.3.1";
-+      sha256 = "19b3mhb8kr892sz9yyzq79l0vv28dgilw9cf415kj6aq16yp4d5n";
-+    };
-+
-+    buildInputs = [
-+      setup-helper
-+      check-errors
-+    ];
-+  };
-+}
-diff --git a/pkgs/by-name/ug/ugarit-manifest-maker/package.nix b/pkgs/by-name/ug/ugarit-manifest-maker/package.nix
-new file mode 100644
-index 000000000000..2811980c095f
---- /dev/null
-+++ b/pkgs/by-name/ug/ugarit-manifest-maker/package.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/li/liquidsoap/package.nix
+@@ -0,0 +1,168 @@
 +{
 +  lib,
-+  chickenPackages_4,
++  stdenv,
++  makeWrapper,
++  fetchFromGitHub,
++  which,
++  pkg-config,
++  libjpeg,
++  ocaml-ng,
++  awscli2,
++  bubblewrap,
++  curl,
++  dune,
++  ffmpeg_6-full,
++  yt-dlp,
++  runtimePackages ? [
++    awscli2
++    bubblewrap
++    curl
++    ffmpeg_6-full
++    yt-dlp
++  ],
 +}:
-+
 +let
-+  eggs = import ./eggs.nix { inherit (chickenPackages_4) eggDerivation fetchegg; };
++  ocamlPackages = ocaml-ng.ocamlPackages_4_14;
 +in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liquidsoap";
++  version = "2.4.2";
 +
-+chickenPackages_4.eggDerivation rec {
-+  pname = "ugarit-manifest-maker";
-+  version = "0.1";
-+  name = "${pname}-${version}";
-+
-+  src = chickenPackages_4.fetchegg {
-+    inherit version;
-+    name = pname;
-+    sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
++  src = fetchFromGitHub {
++    owner = "savonet";
++    repo = "liquidsoap";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ViJlG+AUncL37mltlFFXVho98Up11qZI3wwSnrd9C8g=";
 +  };
 +
-+  buildInputs = with eggs; [
-+    matchable
-+    srfi-37
-+    fnmatch
-+    miscmacros
-+    ugarit
-+    numbers
++  postPatch = ''
++    substituteInPlace src/lang/base/dune \
++      --replace-warn "(run git rev-parse --short HEAD)" "(run echo -n nixpkgs)"
++    # Compatibility with camlimages 5.0.5
++    substituteInPlace src/core/optionals/camlimages/dune \
++      --replace-warn camlimages.all_formats camlimages.core
++  '';
++
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    dune build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    dune install --prefix "$out"
++
++    runHook postInstall
++  '';
++
++  fixupPhase = ''
++    runHook preFixup
++
++    wrapProgram $out/bin/liquidsoap \
++      --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa \
++      --prefix PATH : ${lib.makeBinPath runtimePackages}
++
++    runHook postFixup
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++    which
++    ocamlPackages.ocaml
++    dune
++    ocamlPackages.findlib
++    ocamlPackages.menhir
++  ];
++
++  buildInputs = [
++    libjpeg
++
++    # Mandatory dependencies
++    ocamlPackages.dtools
++    ocamlPackages.duppy
++    ocamlPackages.mm
++    ocamlPackages.ocurl
++    ocamlPackages.re
++    ocamlPackages.cry
++    ocamlPackages.camomile
++    ocamlPackages.uri
++    ocamlPackages.fileutils
++    ocamlPackages.magic-mime
++    ocamlPackages.menhir # liquidsoap-lang
++    ocamlPackages.menhirLib
++    ocamlPackages.mem_usage
++    ocamlPackages.metadata
++    ocamlPackages.dune-build-info
++    ocamlPackages.re
++    ocamlPackages.sedlex # liquidsoap-lang
++    ocamlPackages.ppx_hash # liquidsoap-lang
++    ocamlPackages.ppx_string
++    ocamlPackages.xml-light # liquidsoap-lang
++
++    # Recommended dependencies
++    ocamlPackages.ffmpeg
++
++    # Optional dependencies
++    ocamlPackages.alsa
++    ocamlPackages.ao
++    ocamlPackages.bjack
++    ocamlPackages.camlimages
++    ocamlPackages.dssi
++    ocamlPackages.faad
++    ocamlPackages.fdkaac
++    ocamlPackages.flac
++    ocamlPackages.frei0r
++    ocamlPackages.gd
++    ocamlPackages.graphics
++    ocamlPackages.imagelib
++    ocamlPackages.inotify
++    ocamlPackages.ladspa
++    ocamlPackages.lame
++    ocamlPackages.lastfm
++    ocamlPackages.lilv
++    ocamlPackages.lo
++    ocamlPackages.mad
++    ocamlPackages.ogg
++    ocamlPackages.opus
++    ocamlPackages.portaudio
++    ocamlPackages.posix-time2
++    ocamlPackages.pulseaudio
++    ocamlPackages.samplerate
++    ocamlPackages.shine
++    ocamlPackages.soundtouch
++    ocamlPackages.speex
++    ocamlPackages.ocaml_sqlite3
++    ocamlPackages.srt
++    ocamlPackages.ssl
++    ocamlPackages.taglib
++    ocamlPackages.theora
++    ocamlPackages.tsdl
++    ocamlPackages.tsdl-image
++    ocamlPackages.tsdl-ttf
++    ocamlPackages.vorbis
++    ocamlPackages.xmlplaylist
++    ocamlPackages.yaml
 +  ];
 +
 +  meta = {
-+    homepage = "https://www.kitten-technologies.co.uk/project/ugarit-manifest-maker/";
-+    description = "Tool for generating import manifests for Ugarit";
-+    mainProgram = "ugarit-manifest-maker";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
++    description = "Swiss-army knife for multimedia streaming";
++    mainProgram = "liquidsoap";
++    homepage = "https://www.liquidsoap.info/";
++    changelog = "https://raw.githubusercontent.com/savonet/liquidsoap/main/CHANGES.md";
++    maintainers = with lib.maintainers; [
++      dandellion
++      juaningan
++    ];
++    license = lib.licenses.gpl2Plus;
++    platforms = ocamlPackages.ocaml.meta.platforms or [ ];
 +  };
-+}
-diff --git a/pkgs/tools/backup/ugarit-manifest-maker/default.nix b/pkgs/tools/backup/ugarit-manifest-maker/default.nix
++})
+diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
 deleted file mode 100644
-index 963a400795d4..000000000000
---- a/pkgs/tools/backup/ugarit-manifest-maker/default.nix
+index 52578b24191e..000000000000
+--- a/pkgs/tools/audio/liquidsoap/full.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,165 +0,0 @@
 -{
--  pkgs,
 -  lib,
--  eggDerivation,
--  fetchegg,
+-  stdenv,
+-  makeWrapper,
+-  fetchFromGitHub,
+-  which,
+-  pkg-config,
+-  libjpeg,
+-  ocamlPackages,
+-  awscli2,
+-  bubblewrap,
+-  curl,
+-  dune,
+-  ffmpeg,
+-  yt-dlp,
+-  runtimePackages ? [
+-    awscli2
+-    bubblewrap
+-    curl
+-    ffmpeg
+-    yt-dlp
+-  ],
 -}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "liquidsoap";
+-  version = "2.4.2";
 -
--let
--  eggs = import ./eggs.nix { inherit eggDerivation fetchegg; };
--in
--
--eggDerivation rec {
--  pname = "ugarit-manifest-maker";
--  version = "0.1";
--  name = "${pname}-${version}";
--
--  src = fetchegg {
--    inherit version;
--    name = pname;
--    sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
+-  src = fetchFromGitHub {
+-    owner = "savonet";
+-    repo = "liquidsoap";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ViJlG+AUncL37mltlFFXVho98Up11qZI3wwSnrd9C8g=";
 -  };
 -
--  buildInputs = with eggs; [
--    matchable
--    srfi-37
--    fnmatch
--    miscmacros
--    ugarit
--    numbers
+-  postPatch = ''
+-    substituteInPlace src/lang/base/dune \
+-      --replace-warn "(run git rev-parse --short HEAD)" "(run echo -n nixpkgs)"
+-    # Compatibility with camlimages 5.0.5
+-    substituteInPlace src/core/optionals/camlimages/dune \
+-      --replace-warn camlimages.all_formats camlimages.core
+-  '';
+-
+-  dontConfigure = true;
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    dune build
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    dune install --prefix "$out"
+-
+-    runHook postInstall
+-  '';
+-
+-  fixupPhase = ''
+-    runHook preFixup
+-
+-    wrapProgram $out/bin/liquidsoap \
+-      --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa \
+-      --prefix PATH : ${lib.makeBinPath runtimePackages}
+-
+-    runHook postFixup
+-  '';
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    pkg-config
+-    which
+-    ocamlPackages.ocaml
+-    dune
+-    ocamlPackages.findlib
+-    ocamlPackages.menhir
+-  ];
+-
+-  buildInputs = [
+-    libjpeg
+-
+-    # Mandatory dependencies
+-    ocamlPackages.dtools
+-    ocamlPackages.duppy
+-    ocamlPackages.mm
+-    ocamlPackages.ocurl
+-    ocamlPackages.re
+-    ocamlPackages.cry
+-    ocamlPackages.camomile
+-    ocamlPackages.uri
+-    ocamlPackages.fileutils
+-    ocamlPackages.magic-mime
+-    ocamlPackages.menhir # liquidsoap-lang
+-    ocamlPackages.menhirLib
+-    ocamlPackages.mem_usage
+-    ocamlPackages.metadata
+-    ocamlPackages.dune-build-info
+-    ocamlPackages.re
+-    ocamlPackages.sedlex # liquidsoap-lang
+-    ocamlPackages.ppx_hash # liquidsoap-lang
+-    ocamlPackages.ppx_string
+-    ocamlPackages.xml-light # liquidsoap-lang
+-
+-    # Recommended dependencies
+-    ocamlPackages.ffmpeg
+-
+-    # Optional dependencies
+-    ocamlPackages.alsa
+-    ocamlPackages.ao
+-    ocamlPackages.bjack
+-    ocamlPackages.camlimages
+-    ocamlPackages.dssi
+-    ocamlPackages.faad
+-    ocamlPackages.fdkaac
+-    ocamlPackages.flac
+-    ocamlPackages.frei0r
+-    ocamlPackages.gd
+-    ocamlPackages.graphics
+-    ocamlPackages.imagelib
+-    ocamlPackages.inotify
+-    ocamlPackages.ladspa
+-    ocamlPackages.lame
+-    ocamlPackages.lastfm
+-    ocamlPackages.lilv
+-    ocamlPackages.lo
+-    ocamlPackages.mad
+-    ocamlPackages.ogg
+-    ocamlPackages.opus
+-    ocamlPackages.portaudio
+-    ocamlPackages.posix-time2
+-    ocamlPackages.pulseaudio
+-    ocamlPackages.samplerate
+-    ocamlPackages.shine
+-    ocamlPackages.soundtouch
+-    ocamlPackages.speex
+-    ocamlPackages.ocaml_sqlite3
+-    ocamlPackages.srt
+-    ocamlPackages.ssl
+-    ocamlPackages.taglib
+-    ocamlPackages.theora
+-    ocamlPackages.tsdl
+-    ocamlPackages.tsdl-image
+-    ocamlPackages.tsdl-ttf
+-    ocamlPackages.vorbis
+-    ocamlPackages.xmlplaylist
+-    ocamlPackages.yaml
 -  ];
 -
 -  meta = {
--    homepage = "https://www.kitten-technologies.co.uk/project/ugarit-manifest-maker/";
--    description = "Tool for generating import manifests for Ugarit";
--    mainProgram = "ugarit-manifest-maker";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix b/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
-deleted file mode 100644
-index eaf2b9617cce..000000000000
---- a/pkgs/tools/backup/ugarit-manifest-maker/eggs.nix
-+++ /dev/null
-@@ -1,430 +0,0 @@
--{ eggDerivation, fetchegg }:
--rec {
--  blob-utils = eggDerivation {
--    name = "blob-utils-1.0.3";
--
--    src = fetchegg {
--      name = "blob-utils";
--      version = "1.0.3";
--      sha256 = "17vdn02fnxnjx5ixgqimln93lqvzyq4y9w02fw7xnbdcjzqm0xml";
--    };
--
--    buildInputs = [
--      setup-helper
--      string-utils
+-    description = "Swiss-army knife for multimedia streaming";
+-    mainProgram = "liquidsoap";
+-    homepage = "https://www.liquidsoap.info/";
+-    changelog = "https://raw.githubusercontent.com/savonet/liquidsoap/main/CHANGES.md";
+-    maintainers = with lib.maintainers; [
+-      dandellion
+-      juaningan
 -    ];
+-    license = lib.licenses.gpl2Plus;
+-    platforms = ocamlPackages.ocaml.meta.platforms or [ ];
 -  };
--
--  check-errors = eggDerivation {
--    name = "check-errors-1.13.0";
--
--    src = fetchegg {
--      name = "check-errors";
--      version = "1.13.0";
--      sha256 = "12a0sn82n98jybh72zb39fdddmr5k4785xglxb16750fhy8rmjwi";
--    };
--
--    buildInputs = [
--      setup-helper
--    ];
--  };
--
--  crypto-tools = eggDerivation {
--    name = "crypto-tools-1.3";
--
--    src = fetchegg {
--      name = "crypto-tools";
--      version = "1.3";
--      sha256 = "0442wly63zis19vh8xc9nhxgp9sabaccxylpzmchd5f1d48iag65";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  fnmatch = eggDerivation {
--    name = "fnmatch-1.0.1";
--
--    src = fetchegg {
--      name = "fnmatch";
--      version = "1.0.1";
--      sha256 = "1m3jmyhkyqmjr7v628g6w5n3cqihcfnryrxn91k4597q7vjhikqr";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  foreigners = eggDerivation {
--    name = "foreigners-1.4.1";
--
--    src = fetchegg {
--      name = "foreigners";
--      version = "1.4.1";
--      sha256 = "07nvyadhkd52q0kkvch1a5d7ivpmrhmyg295s4mxb1nw4wz46gfz";
--    };
--
--    buildInputs = [
--      matchable
--    ];
--  };
--
--  lookup-table = eggDerivation {
--    name = "lookup-table-1.13.5";
--
--    src = fetchegg {
--      name = "lookup-table";
--      version = "1.13.5";
--      sha256 = "1nzly6rhynawlvzlyilk8z8cxz57cf9n5iv20glkhh28pz2izmrb";
--    };
--
--    buildInputs = [
--      setup-helper
--      check-errors
--      miscmacros
--      record-variants
--      synch
--    ];
--  };
--
--  lru-cache = eggDerivation {
--    name = "lru-cache-0.5.3";
--
--    src = fetchegg {
--      name = "lru-cache";
--      version = "0.5.3";
--      sha256 = "0z6g3106c4j21v968hfzy9nnbfq2d83y0nyd20aifpq4g55c0d40";
--    };
--
--    buildInputs = [
--      record-variants
--    ];
--  };
--
--  matchable = eggDerivation {
--    name = "matchable-3.3";
--
--    src = fetchegg {
--      name = "matchable";
--      version = "3.3";
--      sha256 = "07y3lpzgm4djiwi9y2adc796f9kwkmdr28fkfkw65syahdax8990";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  message-digest = eggDerivation {
--    name = "message-digest-3.1.0";
--
--    src = fetchegg {
--      name = "message-digest";
--      version = "3.1.0";
--      sha256 = "1w6bax19dwgih78vcimiws0rja7qsd8hmbm6qqg2hf9cw3vab21s";
--    };
--
--    buildInputs = [
--      setup-helper
--      miscmacros
--      check-errors
--      variable-item
--      blob-utils
--      string-utils
--    ];
--  };
--
--  miscmacros = eggDerivation {
--    name = "miscmacros-2.96";
--
--    src = fetchegg {
--      name = "miscmacros";
--      version = "2.96";
--      sha256 = "1ajdgjrni10i2hmhcp4rawnxajjxry3kmq1krdmah4sf0kjrgajc";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  numbers = eggDerivation {
--    name = "numbers-4.4";
--
--    src = fetchegg {
--      name = "numbers";
--      version = "4.4";
--      sha256 = "0bg5zs6jcr9arj4a7r2xqxf2n17bx93640jaivgchbdj1gixranm";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  parley = eggDerivation {
--    name = "parley-0.9.2";
--
--    src = fetchegg {
--      name = "parley";
--      version = "0.9.2";
--      sha256 = "1vsbx4dk1240gzq02slzmavd1jrq04qj7ssnvg15h8xh81xwhbbz";
--    };
--
--    buildInputs = [
--      stty
--      srfi-71
--      miscmacros
--    ];
--  };
--
--  pathname-expand = eggDerivation {
--    name = "pathname-expand-0.1";
--
--    src = fetchegg {
--      name = "pathname-expand";
--      version = "0.1";
--      sha256 = "14llya7l04z49xpi3iylk8aglrw968vy304ymavhhqlyzmzwkx3g";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  posix-extras = eggDerivation {
--    name = "posix-extras-0.1.6";
--
--    src = fetchegg {
--      name = "posix-extras";
--      version = "0.1.6";
--      sha256 = "0gnmhn2l0161ham7f8i0lx1ay94ap8l8l7ga4nw9qs86lk024abi";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  record-variants = eggDerivation {
--    name = "record-variants-0.5.1";
--
--    src = fetchegg {
--      name = "record-variants";
--      version = "0.5.1";
--      sha256 = "15wgysxkm8m4hx9nhhw9akchzipdnqc7yj3qd3zn0z7sxg4sld1h";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  regex = eggDerivation {
--    name = "regex-1.0";
--
--    src = fetchegg {
--      name = "regex";
--      version = "1.0";
--      sha256 = "1z9bh7xvab6h5cdlsz8jk02pv5py1i6ryqarbcs3wdgkkjgmmkif";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  setup-helper = eggDerivation {
--    name = "setup-helper-1.5.5";
--
--    src = fetchegg {
--      name = "setup-helper";
--      version = "1.5.5";
--      sha256 = "1lpplp8f2wyc486dd98gs4wl1kkhh1cs6vdqkxrdk7f92ikmwbx3";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  sql-de-lite = eggDerivation {
--    name = "sql-de-lite-0.6.6";
--
--    src = fetchegg {
--      name = "sql-de-lite";
--      version = "0.6.6";
--      sha256 = "1mh3hpsibq2gxcpjaycqa4ckznj268xpfzsa6pn0i6iac6my3qra";
--    };
--
--    buildInputs = [
--      lru-cache
--      foreigners
--    ];
--  };
--
--  srfi-37 = eggDerivation {
--    name = "srfi-37-1.3.1";
--
--    src = fetchegg {
--      name = "srfi-37";
--      version = "1.3.1";
--      sha256 = "1a2zdkdzrv15fw9dfdy8067fsgh4kr8ppffm8mc3cmlczrrd58cb";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  srfi-71 = eggDerivation {
--    name = "srfi-71-1.1";
--
--    src = fetchegg {
--      name = "srfi-71";
--      version = "1.1";
--      sha256 = "01mlaxw2lfczykmx69xki2s0f4ywlg794rl4kz07plvzn0s3fbqq";
--    };
--
--    buildInputs = [
--
--    ];
--  };
--
--  ssql = eggDerivation {
--    name = "ssql-0.2.4";
--
--    src = fetchegg {
--      name = "ssql";
--      version = "0.2.4";
--      sha256 = "0qhnghhx1wrvav4s7l780mspwlh8s6kzq4bl0cslwp1km90fx9bk";
--    };
--
--    buildInputs = [
--      matchable
--    ];
--  };
--
--  string-utils = eggDerivation {
--    name = "string-utils-1.2.4";
--
--    src = fetchegg {
--      name = "string-utils";
--      version = "1.2.4";
--      sha256 = "07alvghg0dahilrm4jg44bndl0x69sv1zbna9l20cbdvi35i0jp1";
--    };
--
--    buildInputs = [
--      setup-helper
--      miscmacros
--      lookup-table
--      check-errors
--    ];
--  };
--
--  stty = eggDerivation {
--    name = "stty-0.2.6";
--
--    src = fetchegg {
--      name = "stty";
--      version = "0.2.6";
--      sha256 = "09jmjpdsd3yg6d0f0imcihmn49i28x09lgl60i2dllffs25k22s4";
--    };
--
--    buildInputs = [
--      setup-helper
--      foreigners
--    ];
--  };
--
--  synch = eggDerivation {
--    name = "synch-2.1.2";
--
--    src = fetchegg {
--      name = "synch";
--      version = "2.1.2";
--      sha256 = "1m9mnbq0m5jsxmd1a3rqpwpxj0l1b7vn1fknvxycc047pmlcyl00";
--    };
--
--    buildInputs = [
--      setup-helper
--      check-errors
--    ];
--  };
--
--  tiger-hash = eggDerivation {
--    name = "tiger-hash-3.1.0";
--
--    src = fetchegg {
--      name = "tiger-hash";
--      version = "3.1.0";
--      sha256 = "0j9dsbjp9cw0y4w4srg0qwgh53jw2v3mx4y4h040ds0fkxlzzknx";
--    };
--
--    buildInputs = [
--      message-digest
--    ];
--  };
--
--  ugarit = eggDerivation {
--    name = "ugarit-2.0";
--
--    src = fetchegg {
--      name = "ugarit";
--      version = "2.0";
--      sha256 = "1l5zkr6b8l5dw9p5mimbva0ncqw1sbvp3d4cywm1hqx2m03a0f1n";
--    };
--
--    buildInputs = [
--      miscmacros
--      sql-de-lite
--      crypto-tools
--      srfi-37
--      stty
--      matchable
--      regex
--      tiger-hash
--      message-digest
--      posix-extras
--      parley
--      ssql
--      pathname-expand
--    ];
--  };
--
--  ugarit-manifest-maker = eggDerivation {
--    name = "ugarit-manifest-maker-0.1";
--
--    src = fetchegg {
--      name = "ugarit-manifest-maker";
--      version = "0.1";
--      sha256 = "1jv8lhn4s5a3qphqd3zfwl1py0m5cmqj1h55ys0935m5f422547q";
--    };
--
--    buildInputs = [
--      matchable
--      srfi-37
--      fnmatch
--      miscmacros
--      ugarit
--      numbers
--    ];
--  };
--
--  variable-item = eggDerivation {
--    name = "variable-item-1.3.1";
--
--    src = fetchegg {
--      name = "variable-item";
--      version = "1.3.1";
--      sha256 = "19b3mhb8kr892sz9yyzq79l0vv28dgilw9cf415kj6aq16yp4d5n";
--    };
--
--    buildInputs = [
--      setup-helper
--      check-errors
--    ];
--  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dea5296cd5fd..f22f19b1feea 100644
+index f22f19b1feea..3787e8e17938 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3749,10 +3749,6 @@ with pkgs;
-     withRedis = true;
-   };
+@@ -2841,11 +2841,6 @@ with pkgs;
  
--  ugarit-manifest-maker = callPackage ../tools/backup/ugarit-manifest-maker {
--    inherit (chickenPackages_4) eggDerivation fetchegg;
+   limine-full = limine.override { enableAll = true; };
+ 
+-  liquidsoap = callPackage ../tools/audio/liquidsoap/full.nix {
+-    ffmpeg = ffmpeg_6-full;
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
 -  };
 -
-   unzipNLS = lowPrio (unzip.override { enableNLS = true; });
+   loganalyzer = libsForQt5.callPackage ../development/tools/loganalyzer { };
  
-   inherit (callPackages ../servers/varnish { })
+   logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
