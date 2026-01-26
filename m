@@ -1,83 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python314Packages.multiregex: init at 2.0.3
-Date: Mon, 26 Jan 2026 11:58:26 +0000
-Message-ID: <483963.patch.e23f40419543@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python314Packages.scancode-toolkit: 32.4.1 -> 32.5.0
+Date: Mon, 26 Jan 2026 11:58:27 +0000
+Message-ID: <483963.patch.f552317227fe@nixpkgs.nixlore.dev>
 In-Reply-To: <483963@nixpkgs.nixlore.dev>
 References: <483963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483963/commits/e23f40419543777e647d26796ff73a3c26abd642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483963/commits/f552317227feb0e1aa0f9e8e61c54b7ba35bf24e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quickly match many regexes against a string
-
-https://github.com/quantco/multiregex
+Changelog: https://github.com/nexB/scancode-toolkit/blob/v32.5.0/CHANGELOG.rst
 ---
- .../python-modules/multiregex/default.nix     | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/multiregex/default.nix
+ .../python-modules/scancode-toolkit/default.nix     | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multiregex/default.nix b/pkgs/development/python-modules/multiregex/default.nix
-new file mode 100644
-index 000000000000..caa7739cc86c
---- /dev/null
-+++ b/pkgs/development/python-modules/multiregex/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pyahocorasick,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "multiregex";
-+  version = "2.0.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "quantco";
-+    repo = "multiregex";
-+    tag = version;
-+    hash = "sha256-S10FJwtFNK4CarE2YAcUM38hRYTDL0Vp4B8NqGvJs5M=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [ pyahocorasick ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "multiregex" ];
-+
-+  meta = {
-+    description = "Quickly match many regexes against a string";
-+    homepage = "https://github.com/quantco/multiregex";
-+    changelog = "https://github.com/quantco/multiregex/blob/${src.tag}/CHANGELOG.rst";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 200a96eb4b2d..ac68f2364703 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10154,6 +10154,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+index bfde86cd69ab..ffd1f0fcdf90 100644
+--- a/pkgs/development/python-modules/scancode-toolkit/default.nix
++++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
+@@ -30,6 +30,7 @@
+   license-expression,
+   lxml,
+   markupsafe,
++  multiregex,
+   packageurl-python,
+   packaging,
+   parameter-expansion-patched,
+@@ -60,12 +61,13 @@
  
-   multiprocess = callPackage ../development/python-modules/multiprocess { };
+ buildPythonPackage rec {
+   pname = "scancode-toolkit";
+-  version = "32.4.1";
++  version = "32.5.0";
+   pyproject = true;
  
-+  multiregex = callPackage ../development/python-modules/multiregex { };
-+
-   multiscale-spatial-image = callPackage ../development/python-modules/multiscale-spatial-image { };
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-qZUILeB1lGv0V9Uq81/aOI9pJTtayfZH/O5kwNnpf28=";
++    pname = "scancode_toolkit";
++    inherit version;
++    hash = "sha256-WXAZCk0aRmKb1UU1ud95mZFHAMC9U+gDRd9w7TZTVSA=";
+   };
  
-   multiset = callPackage ../development/python-modules/multiset { };
+   dontConfigure = true;
+@@ -101,6 +103,7 @@ buildPythonPackage rec {
+     license-expression
+     lxml
+     markupsafe
++    multiregex
+     packageurl-python
+     packaging
+     parameter-expansion-patched
+@@ -126,9 +129,7 @@ buildPythonPackage rec {
+     xmltodict
+   ];
+ 
+-  nativeBuildInputs = [
+-    writableTmpDirAsHomeHook
+-  ];
++  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
