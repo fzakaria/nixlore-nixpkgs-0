@@ -1,49 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.furo: 2025.07.19 -> 2025.12.19
-Date: Mon, 26 Jan 2026 21:27:48 +0000
-Message-ID: <484157.patch.87473d4a9b44@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.furo: allow use of nodejs to be overridden
+Date: Mon, 26 Jan 2026 21:27:49 +0000
+Message-ID: <484157.patch.064df41a1b26@nixpkgs.nixlore.dev>
 In-Reply-To: <484157@nixpkgs.nixlore.dev>
 References: <484157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484157/commits/87473d4a9b446aebaebc7bfef9231faca659ce53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484157/commits/064df41a1b26f724fe8d3bd68a77bf3f2e62563f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/furo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/furo/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
-index f676a9b0b979..811e68e67f6d 100644
+index 811e68e67f6d..1ad0b5b936e4 100644
 --- a/pkgs/development/python-modules/furo/default.nix
 +++ b/pkgs/development/python-modules/furo/default.nix
-@@ -18,7 +18,7 @@
+@@ -14,6 +14,7 @@
+   sphinx,
+   sphinx-basic-ng,
+   unzip,
++  useWebNative ? (lib.meta.availableOn stdenv.buildPlatform nodejs),
+ }:
  
  let
-   pname = "furo";
--  version = "2025.07.19";
-+  version = "2025.12.19";
-   # version on pypi doesn't have month & day padded with 0
-   pypiVersion =
-     let
-@@ -38,7 +38,7 @@ let
-     owner = "pradyunsg";
-     repo = "furo";
-     tag = version;
--    hash = "sha256-pIF5zrh5YbkuSkrateEB/tDULSNbeVn2Qx+Fm3nOYGE=";
-+    hash = "sha256-s9CQXmHI3PoXbB24e8rUd9ip02UZTjPHP4Ar6hV3mUc=";
+@@ -76,7 +77,7 @@ let
+     '';
    };
  
-   web-bin =
-@@ -49,7 +49,7 @@ let
-         format = "wheel";
-         dist = "py3";
-         python = "py3";
--        hash = "sha256-veqGmCLf0rSU6oTAlzk3410Vda8Ii2chopx/eHityeM=";
-+        hash = "sha256-uw6tUwn5UAEwZlomvuh2k8Qc5Nvf+GTb+2sNrkZz0k8=";
-       };
-     in
-     runCommand "${pname}-web-bin"
+-  web = if (lib.meta.availableOn stdenv.buildPlatform nodejs) then web-native else web-bin;
++  web = if useWebNative then web-native else web-bin;
+ in
+ 
+ buildPythonPackage rec {
