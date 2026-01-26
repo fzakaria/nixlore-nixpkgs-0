@@ -1,51 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.30 -> 0.3.0
-Date: Mon, 26 Jan 2026 23:40:10 +0000
-Message-ID: <484192.c3802292309@nixpkgs.nixlore.dev>
-In-Reply-To: <484192@nixpkgs.nixlore.dev>
-References: <484192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] teams-for-linux: add electron feature flag WebRTCPipeWireCapturer
+Date: Mon, 26 Jan 2026 23:40:24 +0000
+Message-ID: <484218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484192#issuecomment-3802292309
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#484192](https://github.com/NixOS/nixpkgs/pull/484192)
+Bot-based backport to `release-25.11`, triggered by a label in #484005.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 484192`
-Commit: [`fb0994a36685d0ad12327749fb5fd46cddd4781d`](https://github.com/NixOS/nixpkgs/commit/fb0994a36685d0ad12327749fb5fd46cddd4781d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb0994a36685d0ad12327749fb5fd46cddd4781d..pull/484192/head))
-Merge: [`65fc837d32aee870b9e9123e5850e8767c78eca2`](https://github.com/NixOS/nixpkgs/commit/65fc837d32aee870b9e9123e5850e8767c78eca2)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/21377219956
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prek
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prek
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prek
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prek
+GitHub: https://github.com/NixOS/nixpkgs/pull/484218
+base-commit: ddf24caf1393a8c658231846e3f98a87423ca4e6
