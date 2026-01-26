@@ -1,49 +1,53 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.13.1; modernize
-Date: Mon, 26 Jan 2026 12:03:29 +0000
-Message-ID: <483965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] livekit-cli: 1.5.1 -> 2.13.1
+Date: Mon, 26 Jan 2026 12:03:30 +0000
+Message-ID: <483965.patch.4a35e9842dbd@nixpkgs.nixlore.dev>
+In-Reply-To: <483965@nixpkgs.nixlore.dev>
+References: <483965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965/commits/4a35e9842dbd4c819175578e97543eadfcd606f3
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps livekit-cli, cleans up the package and adds me, @faukah to the maintainers.
-supersedes #395364
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483965
-base-commit: 3646ccec2ca085323f3a1b44b82d4cc5928c0124
+ pkgs/by-name/li/livekit-cli/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/livekit-cli/package.nix b/pkgs/by-name/li/livekit-cli/package.nix
+index bb1297cf3cc9..468d85ea5db8 100644
+--- a/pkgs/by-name/li/livekit-cli/package.nix
++++ b/pkgs/by-name/li/livekit-cli/package.nix
+@@ -6,24 +6,24 @@
+ 
+ buildGoModule rec {
+   pname = "livekit-cli";
+-  version = "1.5.1";
++  version = "2.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "livekit";
+     repo = "livekit-cli";
+-    rev = "v${version}";
+-    hash = "sha256-J5tg3nm2pEemEZcIpObcxH+G4ByzvUtoSyy92CcWr6M=";
++    tag = "v${version}";
++    hash = "sha256-ZxMqZIkJzI/FeuCbBr9H+2bDNmPKjNEW8LFcuaO3Lfs=";
+   };
+ 
+-  vendorHash = "sha256-ywHTIuiZaoY3p7hTsnImcCpuwMXHQZcnRsWerIlOU4o=";
++  vendorHash = "sha256-CejPt5+dJEBEuBbliRkaHEXzZlOsddSXQaJ87CJxGyU=";
+ 
+-  subPackages = [ "cmd/livekit-cli" ];
++  subPackages = [ "cmd/lk" ];
+ 
+   meta = {
+     description = "Command line interface to LiveKit";
+     homepage = "https://livekit.io/";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ mgdelacroix ];
+-    mainProgram = "livekit-cli";
++    mainProgram = "lk";
+   };
+ }
