@@ -1,39 +1,48 @@
-From: "faukah" <fau@faukah.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick: 7.1.2-12 -> 7.1.2-13
-Date: Mon, 26 Jan 2026 17:19:30 +0000
-Message-ID: <484084.patch.fba67bbc1074@nixpkgs.nixlore.dev>
-In-Reply-To: <484084@nixpkgs.nixlore.dev>
-References: <484084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] matrix-continuwuity: 0.5.1 -> 0.5.3
+Date: Mon, 26 Jan 2026 17:21:09 +0000
+Message-ID: <484085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484084/commits/fba67bbc10740487c2f8fdc661da24295475f336
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484085
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfb11ceaa4d07f3b7ce3c8798bd2a8603a424c4d)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updates continuwuity 25.11 to 0.5.3 and updates the module to match continuwuity in unstable.
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 0f4e87c9056f..33dd080943a1 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -85,13 +85,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-12";
-+  version = "7.1.2-13";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-0X8Zpr4frknRbWzAu1nprok2ceScTHV8d4+ktnBpQF0=";
-+    hash = "sha256-meADRjoV1c48laD35TuWAwuE95L90agROuuKBd++Kn8=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484085
+base-commit: 6fd695fd57e2a97ea702d678c57720c0f2ddb256
