@@ -1,15 +1,17 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroic{,-unwrapped}: adopt, bump to electron_39
-Date: Mon, 26 Jan 2026 21:22:43 +0000
-Message-ID: <484034.c3801821997@nixpkgs.nixlore.dev>
-In-Reply-To: <484034@nixpkgs.nixlore.dev>
-References: <484034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymc: 5.27.0 -> 5.27.1
+Date: Mon, 26 Jan 2026 21:22:44 +0000
+Message-ID: <484043.r3708062731@nixpkgs.nixlore.dev>
+In-Reply-To: <484043@nixpkgs.nixlore.dev>
+References: <484043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484034#issuecomment-3801821997
-X-GitHub-Login: Golbinex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484043#pullrequestreview-3708062731
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am interested in maintaining Heroic Launcher as well (maintainer handle is `baksa`). It is my preferred game launcher and I'm surprised it was almost removed twice because of lack of maintainers.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
