@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] age-plugin-tpm: use finalAttrs
-Date: Mon, 26 Jan 2026 19:57:44 +0000
-Message-ID: <484132.c3801472459@nixpkgs.nixlore.dev>
-In-Reply-To: <484132@nixpkgs.nixlore.dev>
-References: <484132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonvpn-gui: 4.13.1 -> 4.14.0
+Date: Mon, 26 Jan 2026 19:58:53 +0000
+Message-ID: <484122.merged.1769457533@nixpkgs.nixlore.dev>
+In-Reply-To: <484122@nixpkgs.nixlore.dev>
+References: <484122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484132#issuecomment-3801472459
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484122
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-// @stigtsp
+Merged into master as 03e775aa7761554249cb6f48201023e436069eed.
