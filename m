@@ -1,79 +1,71 @@
-From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainer-list: Fix M0ustach3 maintainer entry
-Date: Mon, 26 Jan 2026 21:22:24 +0000
-Message-ID: <484155.patch.43eca5c08d72@nixpkgs.nixlore.dev>
-In-Reply-To: <484155@nixpkgs.nixlore.dev>
-References: <484155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironicclient: 5.14.0 -> 5.15.0
+Date: Mon, 26 Jan 2026 21:22:49 +0000
+Message-ID: <484101.c3801822395@nixpkgs.nixlore.dev>
+In-Reply-To: <484101@nixpkgs.nixlore.dev>
+References: <484101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484155/commits/43eca5c08d72437a4caf90fdc89dc509f6621981
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484101#issuecomment-3801822395
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two different PRs, two different issues.
+## `nixpkgs-review` result
 
-The first PR, chronologically-merged-in, #426687 introduced a new
-module, and while reviewers “reviewed” the `meta.maintainers` entry,
-they did not notice the maintainer was not in the maintainers list file.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
- - https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2311053832
+Command: `nixpkgs-review pr 484101`
+Commit: [`b599a90ae52a385807262cb6ace8ec29979a520c`](https://github.com/NixOS/nixpkgs/commit/b599a90ae52a385807262cb6ace8ec29979a520c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b599a90ae52a385807262cb6ace8ec29979a520c..pull/484101/head))
+Merge: [`4e5b6c8f2bf2d99a707bc01263b9d8e175250cfc`](https://github.com/NixOS/nixpkgs/commit/4e5b6c8f2bf2d99a707bc01263b9d8e175250cfc)
 
-Then, in #437310, merged a few days later, another new module was added
-with M0ustach3 as a maintainer. At the very least, an attempt was made
-in de66c73a1938d53625e552ab8e1cdfa62ae4fb1f to add the maintainer to the
-list, but an unfortunate typo (or two?) in the maintainers list entry
-means the two intended usage of the new entry still don't work.
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21371839573
 
-The issue here is not from the contributors. The reviewers and
-committers could have done better, but it's not even truly their fault.
-The issue is the meta information in NixOS modules was never checked. In
-any way AFAICT. Otherwise this would have been caught immediately, and
-not four months later.
-
-Anyway, the intent clearly is that the entry should matche the GitHub
-username.
 ---
- maintainers/maintainer-list.nix              | 2 +-
- nixos/modules/services/misc/memos.nix        | 2 +-
- nixos/modules/services/security/crowdsec.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a12f4cc9b4f1..5f12252b83c5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15729,7 +15729,7 @@
-     github = "M0streng0";
-     githubId = 85799811;
-   };
--  m0ustache3 = {
-+  M0ustach3 = {
-     name = "M0ustach3";
-     github = "M0ustach3";
-     githubId = 37956764;
-diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
-index 5847e90c9c06..5e74931c579f 100644
---- a/nixos/modules/services/misc/memos.nix
-+++ b/nixos/modules/services/misc/memos.nix
-@@ -195,5 +195,5 @@ in
-     };
-   };
- 
--  meta.maintainers = [ lib.maintainers.m0ustach3 ];
-+  meta.maintainers = [ lib.maintainers.M0ustach3 ];
- }
-diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-index 9a1e255441c7..5fe3b495bc50 100644
---- a/nixos/modules/services/security/crowdsec.nix
-+++ b/nixos/modules/services/security/crowdsec.nix
-@@ -984,7 +984,7 @@ in
- 
-   meta = {
-     maintainers = with lib.maintainers; [
--      m0ustach3
-+      M0ustach3
-       tornax
-       jk
-     ];
+  :white_check_mark: 6 packages built:
+
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- ironicclient (python313Packages.python-ironicclient)
+- ironicclient.dist (python313Packages.python-ironicclient.dist)
+- openstackclient-full
+- openstackclient-full.dist
+- python314Packages.python-ironicclient
+- python314Packages.python-ironicclient.dist
