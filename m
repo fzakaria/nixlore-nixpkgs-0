@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.33.1 -> 1.34.0
-Date: Mon, 26 Jan 2026 16:03:08 +0000
-Message-ID: <484055.r3706759081@nixpkgs.nixlore.dev>
-In-Reply-To: <484055@nixpkgs.nixlore.dev>
-References: <484055@nixpkgs.nixlore.dev>
+Subject: Re: Electron 37 EOL
+Date: Mon, 26 Jan 2026 16:05:14 +0000
+Message-ID: <483957.c3800382656@nixpkgs.nixlore.dev>
+In-Reply-To: <483957@nixpkgs.nixlore.dev>
+References: <483957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484055#pullrequestreview-3706759081
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483957#issuecomment-3800382656
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+It's a github thing, you just have to change your wording. (I edited your PR description, and it went away)
