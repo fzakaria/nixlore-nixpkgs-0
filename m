@@ -1,15 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode-desktop: init at 1.1.41
-Date: Mon, 26 Jan 2026 12:03:31 +0000
-Message-ID: <479132.r3705731857@nixpkgs.nixlore.dev>
-In-Reply-To: <479132@nixpkgs.nixlore.dev>
-References: <479132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.dataframe: pin to 0.3.3.6
+Date: Mon, 26 Jan 2026 14:19:29 +0000
+Message-ID: <479504.rc2727793478@nixpkgs.nixlore.dev>
+In-Reply-To: <479504.rc2725502873@nixpkgs.nixlore.dev>
+References: <479504@nixpkgs.nixlore.dev> <479504.rc2725502873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479132#pullrequestreview-3705731857
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479504#discussion_r2727793478
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -788,6 +777,9 @@ with haskellLib;
+>    hoodle-core = dontHaddock super.hoodle-core;
+>    hsc3-db = dontHaddock super.hsc3-db;
+>  
+> +  # 2026-01-23: uses a version of base belonging to GHC 7
+> +  linux-ptrace = markBroken super.linux-ptrace;
+> +
+
+How? In CI, or do I need to send separate PR?
