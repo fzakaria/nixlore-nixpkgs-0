@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-23
-Date: Mon, 26 Jan 2026 13:18:37 +0000
-Message-ID: <483291.c3799569071@nixpkgs.nixlore.dev>
-In-Reply-To: <483291@nixpkgs.nixlore.dev>
-References: <483291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrpp: patch to fix nix specific crash on startup
+Date: Mon, 26 Jan 2026 13:21:21 +0000
+Message-ID: <483506.c3799580025@nixpkgs.nixlore.dev>
+In-Reply-To: <483506@nixpkgs.nixlore.dev>
+References: <483506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483291#issuecomment-3799569071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483506#issuecomment-3799580025
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484011
+I will confirm the fix this evening (CET) but I trust y'all it works :)
