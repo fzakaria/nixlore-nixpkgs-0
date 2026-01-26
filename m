@@ -1,54 +1,46 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-dawn: init at v20260624.223603
-Date: Mon, 26 Jan 2026 02:59:16 +0000
-Message-ID: <483788.c3797705552@nixpkgs.nixlore.dev>
-In-Reply-To: <483788@nixpkgs.nixlore.dev>
-References: <483788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.lsp:_1.24.0_=E2=86=92_1.25.0?=
+Date: Mon, 26 Jan 2026 03:01:01 +0000
+Message-ID: <483855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483788#issuecomment-3797705552
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483855
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## srcbot: Full Evaluation Results for PR #483788
+## Things done
 
-(base: `9553a83c`, head: `853a6db3`)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command
-```bash
-target/release/srcbot verify \
-  --full-eval \
-  --prs 483788 \
-  --nixpkgs /home/jrestivo/dev/nixpkgs \
-  --remote-builder jrestivo@100.104.74.94 \
-  --remote-system aarch64-linux \
-  --remote-build-jobs 2 \
-  --build-jobs 2 \
-  --eval-workers 1 \
-  --false-positive \
-  --verify-full-drvs \
-  --save-location /srv/srcbot \
-  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
-  --remote-gc-threshold 180G \
-  --remote-gc-keep-days 1 \
-  --dry-run
-```
-**Status**: 4/4 packages passed, 0 failed across 2 architectures
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### x86_64-linux
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-2 packages passed
-| Package | Steps Built |
-|---------|-------------|
-| google-dawn | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.google-dawn.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.google-dawn.package.log) |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.nixpkgs-manual.package.log) |
-
-### aarch64-linux
-
-2 packages passed
-| Package | Steps Built |
-|---------|-------------|
-| google-dawn | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.google-dawn.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.google-dawn.package.log) |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.nixpkgs-manual.package.log) |
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483855
+base-commit: 65a6a1eab96f320299f1852cca8fe22417dc52e4
