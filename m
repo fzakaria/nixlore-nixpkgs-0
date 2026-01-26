@@ -1,27 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 03:07:49 +0000
-Message-ID: <483842.rc2726229914@nixpkgs.nixlore.dev>
-In-Reply-To: <483842.patch.5a0b3ee95a79@nixpkgs.nixlore.dev>
-References: <483842@nixpkgs.nixlore.dev> <483842.patch.5a0b3ee95a79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.9.3 -> 2.13.1
+Date: Mon, 26 Jan 2026 03:09:18 +0000
+Message-ID: <483847.r3704524276@nixpkgs.nixlore.dev>
+In-Reply-To: <483847@nixpkgs.nixlore.dev>
+References: <483847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842#discussion_r2726229914
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483847#pullrequestreview-3704524276
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kio-fuse/package.nix b/pkgs/by-name/ki/kio-fuse/package.nix
-> @@ -1,14 +1,12 @@
-> [...]
->    cmake,
-> -  extra-cmake-modules,
-> -  kio,
->    fuse3,
->  }:
->  
-> -mkDerivation rec {
-> +libsForQt5.mkDerivation rec {
+Approved.
 
-we should be using stdenv.mkDerivation here
+works fine
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
