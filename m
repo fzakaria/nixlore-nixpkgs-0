@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bespokesynth: remove unused pcre dependency
-Date: Mon, 26 Jan 2026 16:36:46 +0000
-Message-ID: <483529.merged.1769445406@nixpkgs.nixlore.dev>
-In-Reply-To: <483529@nixpkgs.nixlore.dev>
-References: <483529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage_1: 1.3.0 -> 1.3.1, garage_2: 2.1.0 -> 2.2.0
+Date: Mon, 26 Jan 2026 16:47:23 +0000
+Message-ID: <483438.r3706963079@nixpkgs.nixlore.dev>
+In-Reply-To: <483438@nixpkgs.nixlore.dev>
+References: <483438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483438#pullrequestreview-3706963079
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a72d8663485a681895e17886de2baf4cfe4b143.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
