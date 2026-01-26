@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: make reviews sticky; ci/github-script/check-target-branch: do not "Request changes", add exemptions
-Date: Mon, 26 Jan 2026 22:45:45 +0000
-Message-ID: <483828.r3708377500@nixpkgs.nixlore.dev>
-In-Reply-To: <483828@nixpkgs.nixlore.dev>
-References: <483828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.3.0 -> 6.4.0
+Date: Mon, 26 Jan 2026 22:46:38 +0000
+Message-ID: <484040.merged.1769467598@nixpkgs.nixlore.dev>
+In-Reply-To: <484040@nixpkgs.nixlore.dev>
+References: <484040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483828#pullrequestreview-3708377500
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484040
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Let's send it and see how it works in practice.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as d33ceebcc90d804fc359270c2cd17c118a52ddea.
