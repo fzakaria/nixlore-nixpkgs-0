@@ -1,27 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] various: move to pkgs/by-name
-Date: Mon, 26 Jan 2026 03:21:30 +0000
-Message-ID: <483842.rc2726245977@nixpkgs.nixlore.dev>
-In-Reply-To: <483842.rc2726229914@nixpkgs.nixlore.dev>
-References: <483842@nixpkgs.nixlore.dev> <483842.rc2726229914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slipshow: 0.7.0 -> 0.8.1
+Date: Mon, 26 Jan 2026 03:23:08 +0000
+Message-ID: <483834.c3797747949@nixpkgs.nixlore.dev>
+In-Reply-To: <483834@nixpkgs.nixlore.dev>
+References: <483834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483842#discussion_r2726245977
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483834#issuecomment-3797747949
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kio-fuse/package.nix b/pkgs/by-name/ki/kio-fuse/package.nix
-> @@ -1,14 +1,12 @@
-> [...]
->    cmake,
-> -  extra-cmake-modules,
-> -  kio,
->    fuse3,
->  }:
->  
-> -mkDerivation rec {
-> +libsForQt5.mkDerivation rec {
+@ethancedwards8 wants to merge this PR.
 
-actually `qt5.makeDerivation` is so stupid that you can do it without rebuild
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
