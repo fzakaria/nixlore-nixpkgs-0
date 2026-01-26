@@ -1,19 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stack: adjust overrides to stack 3.9.1
-Date: Mon, 26 Jan 2026 11:29:46 +0000
-Message-ID: <483395.r3705634624@nixpkgs.nixlore.dev>
-In-Reply-To: <483395@nixpkgs.nixlore.dev>
-References: <483395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
+Date: Mon, 26 Jan 2026 11:43:01 +0000
+Message-ID: <483150.c3799151943@nixpkgs.nixlore.dev>
+In-Reply-To: <483150@nixpkgs.nixlore.dev>
+References: <483150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483395#pullrequestreview-3705634624
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3799151943
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+It's fine for me, I don't have a strong opinion.
