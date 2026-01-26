@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jack10011101" <jack10011101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.474 -> 0.0.475
-Date: Mon, 26 Jan 2026 20:12:32 +0000
-Message-ID: <484135.patch.f8bc68a6d754@nixpkgs.nixlore.dev>
-In-Reply-To: <484135@nixpkgs.nixlore.dev>
-References: <484135@nixpkgs.nixlore.dev>
+Subject: Re: blivet-gui: compiling libblkid-rs for tratisd failed
+Date: Mon, 26 Jan 2026 20:17:38 +0000
+Message-ID: <484063.c3801571079@nixpkgs.nixlore.dev>
+In-Reply-To: <484063@nixpkgs.nixlore.dev>
+References: <484063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484135/commits/f8bc68a6d754b48b06dd8053bca24a5a31f5ab4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484063#issuecomment-3801571079
+X-GitHub-Login: jack10011101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just for curiosity, I will be happy if you can answer ❤️ 
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 6bc671ac7b86..c73bcc270134 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.474";
-+  version = "0.0.475";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-OzHS3L0mJp6+zRHeK+kidJQDSbmy2VjyFdHU1iJZpsM=";
-+    hash = "sha256-2Vr36G4KEGDM1fTifZhMOr33B513bVFsOvWGU5usCVU=";
-   };
- 
-   vendorHash = "sha256-jeH5/x4hIh2Q5bi6o7c0tcQLmyrMp0NJ641fZDPCHkw=";
+I check the source code file:
+
+https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/bl/blivet-gui/package.nix#L72
+
+It did not get update since 7 months. I had installed blivet-gui with same command 1-2 months ago. It had worked.
+
+Now I am on the same Fedora, same device.
+
+As far as I understand the blivet-gui nix-package does not have a new version since I last installed. So why it does not work? It seems the dependency has been updated...? But all nix packages are immutable. That means they use specific versions of other immutable dependencies. Am I wrong?
