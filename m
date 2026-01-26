@@ -1,79 +1,62 @@
-From: "NikoPit" <NikoPit@users.noreply.github.com>
+From: "diorman" <diorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: v2rayn: Corefile not found
-Date: Mon, 26 Jan 2026 07:48:54 +0000
-Message-ID: <483895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
+Date: Mon, 26 Jan 2026 07:49:50 +0000
+Message-ID: <483749.c3798279268@nixpkgs.nixlore.dev>
+In-Reply-To: <483749@nixpkgs.nixlore.dev>
+References: <483749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483895
-X-GitHub-Login: NikoPit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749#issuecomment-3798279268
+X-GitHub-Login: diorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 483749`
+Commit: [`ca61a123629b3b0366728ca4ffa4e9dad6d9e7c6`](https://github.com/NixOS/nixpkgs/commit/ca61a123629b3b0366728ca4ffa4e9dad6d9e7c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca61a123629b3b0366728ca4ffa4e9dad6d9e7c6..pull/483749/head))
+Merge: [`c2f0d228d26353cd82764685a44ebd7187880a63`](https://github.com/NixOS/nixpkgs/commit/c2f0d228d26353cd82764685a44ebd7187880a63)
 
-The program will say `The Core file (file name: xray) was not found under the folder (/home/elysia/.local/share/v2rayN/bin/xray), please download and put it in the folder, download address: https://github.com/XTLS/Xray-core/releases` when im trying to connect to a proxy even if i installed xray already
+Logs: https://github.com/diorman/nixpkgs-review-gha/actions/runs/21349944232
 
-### Steps to reproduce
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-1. Install v2rayn
-2. Try to connect to a proxy
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-### Expected behaviour
+---
+### `x86_64-darwin` (sandbox = relaxed)
 
-The program should recognize xray when i installed it
+  :x: 2 packages failed to build:
 
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.7, NixOS, 26.05 (Yarara), 26.05.20260123.c5296fd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.3`
- - channels(root): `"nixos-25.05"`
- - nixpkgs: `/nix/store/8hx8jwa24q6rkzhca9iqy5ckk9rbphi1-source`
-
-### Notify maintainers
-
-Their is no maintainer so im just gonna ping everyone that commited to the package
-@romeoahmed 
-@kyehn 
+- models-dev
+- opencode
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-darwin`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+models-dev
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/sis64ai0av4siygbac9s5740w0vxjipf-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
+  https://github.com/oven-sh/bun/releases/download/bun-v1.3.6/bun-darwin-x64-baseline.zip
+error: Invalid DNS result order.</pre>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/483895
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
