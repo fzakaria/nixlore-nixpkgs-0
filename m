@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hns: add maintainer dwt
-Date: Mon, 26 Jan 2026 21:04:56 +0000
-Message-ID: <483631.c3801749452@nixpkgs.nixlore.dev>
-In-Reply-To: <483631@nixpkgs.nixlore.dev>
-References: <483631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
+Date: Mon, 26 Jan 2026 21:15:36 +0000
+Message-ID: <483708.r3708035049@nixpkgs.nixlore.dev>
+In-Reply-To: <483708@nixpkgs.nixlore.dev>
+References: <483708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483631#issuecomment-3801749452
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#pullrequestreview-3708035049
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh Sorry, this should be all better now.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
