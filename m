@@ -1,33 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klibcShrunk: switch to `pname` / `version`
-Date: Mon, 26 Jan 2026 06:57:00 +0000
-Message-ID: <483889.patch.e7531b75fbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <483889@nixpkgs.nixlore.dev>
-References: <483889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _0x: switch to fetchCrate
+Date: Mon, 26 Jan 2026 06:57:01 +0000
+Message-ID: <483890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483889/commits/e7531b75fbf04586f378e6850483fd9ee1e71fda
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483890
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/klibc/shrunk.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/linux/klibc/shrunk.nix b/pkgs/os-specific/linux/klibc/shrunk.nix
-index 2cff3bcd87ea..9f85cc7290c2 100644
---- a/pkgs/os-specific/linux/klibc/shrunk.nix
-+++ b/pkgs/os-specific/linux/klibc/shrunk.nix
-@@ -4,8 +4,8 @@ stdenv.mkDerivation {
-   # !!! For now, the name has to be exactly as long as the original
-   # name due to the sed hackery below.  Once patchelf 0.4 is in the
-   # tree, we can do this properly.
--  #name = "${klibc.name}-shrunk";
--  name = klibc.name;
-+  #pname = "${klibc.pname}-shrunk";
-+  inherit (klibc) pname version;
-   buildCommand = ''
-     mkdir -p $out/lib
-     cp -prd ${klibc.out}/lib/klibc/bin $out/
+Towards #327064 
+Split from #483445
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/483890
+base-commit: 88c3da92a408a03e8d1367ce08276bf44b180f08
