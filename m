@@ -1,48 +1,81 @@
-From: "xiangpingjiang" <xiangpingjiang@users.noreply.github.com>
+From: "xiangpingjiang" <xiangpingjiang1998@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metacubexd : 1.192.0 -> 1.235.3
-Date: Mon, 26 Jan 2026 07:23:59 +0000
-Message-ID: <483894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metacubexd : 1.192.0 -> 1.235.3
+Date: Mon, 26 Jan 2026 07:24:00 +0000
+Message-ID: <483894.patch.c9b595bcb6df@nixpkgs.nixlore.dev>
+In-Reply-To: <483894@nixpkgs.nixlore.dev>
+References: <483894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483894/commits/c9b595bcb6df91e827a68888959614cb40699375
 X-GitHub-Login: xiangpingjiang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Fixes #483892
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/483894
-base-commit: 9833ce188fdb61ddc3047fe150896c03b6354891
+ pkgs/by-name/me/metacubexd/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/me/metacubexd/package.nix b/pkgs/by-name/me/metacubexd/package.nix
+index 920baf9a1429..74ff8930e2ca 100644
+--- a/pkgs/by-name/me/metacubexd/package.nix
++++ b/pkgs/by-name/me/metacubexd/package.nix
+@@ -3,39 +3,42 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   stdenv,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "metacubexd";
+-  version = "1.192.0";
++  version = "1.235.3";
+ 
+   src = fetchFromGitHub {
+     owner = "MetaCubeX";
+     repo = "metacubexd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-OZLwKckwiw0FPJYOLgj9bXEm6xq9SmDrDZNQhM0r7dc=";
++    hash = "sha256-3CtXD8fG/JEK13VcovjckrtPLTQUltut1AOk2nufdCc=";
+   };
+ 
+   nativeBuildInputs = [
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_10
+     nodejs
+   ];
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
++    pnpm = pnpm_10;
+     fetcherVersion = 1;
+-    hash = "sha256-v+wuYGK0WEgrPNBLuLnoO/uDEk6AqJTlNJZHTpEb4mc=";
++    hash = "sha256-cT0HGAc/eu7LMZp4/MNRgodo+nkhLoN5yOWfcrtsr5I=";
+   };
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+-    pnpm build
++    export NUXT_TELEMETRY_DISABLED=1
++    export NUXT_APP_BASE_URL='./'
++
++    pnpm generate
+ 
+     runHook postBuild
+   '';
+@@ -43,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    cp -r ./dist $out
++    cp -r ./.output/public $out
+ 
+     runHook postInstall
+   '';
