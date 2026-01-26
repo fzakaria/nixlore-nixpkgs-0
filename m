@@ -1,23 +1,15 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nzbget: configuration not respected
-Date: Mon, 26 Jan 2026 06:33:28 +0000
-Message-ID: <465880.c3798084831@nixpkgs.nixlore.dev>
-In-Reply-To: <465880@nixpkgs.nixlore.dev>
-References: <465880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts_query_ls: 3.12.0 -> 3.15.1
+Date: Mon, 26 Jan 2026 14:37:24 +0000
+Message-ID: <466020.merged.1769438244@nixpkgs.nixlore.dev>
+In-Reply-To: <466020@nixpkgs.nixlore.dev>
+References: <466020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465880#issuecomment-3798084831
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466020
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I've just been symlinking the nzbget config through agenix (mostly because I was too lazy to migrate it to nix when I originally made the switch), and this should still work just fine:
-
-```nix
-age.secrets.nzbget = {
-  rekeyFile = secrets.nzbget;
-  owner = config.services.nzbget.user;
-  path = "/var/lib/nzbget/nzbget.conf";
-};
-```
+Merged into master as 497b72035557ea99c249cb32468267d5f2745b19.
