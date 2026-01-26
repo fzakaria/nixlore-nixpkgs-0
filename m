@@ -1,50 +1,35 @@
-From: "jrrom" <jrrom@users.noreply.github.com>
+From: "jrrom" <77691121+jrrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maintainers: add jrrom
-Date: Mon, 26 Jan 2026 15:33:53 +0000
-Message-ID: <484053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jrrom
+Date: Mon, 26 Jan 2026 15:33:54 +0000
+Message-ID: <484053.patch.e08fa073ec69@nixpkgs.nixlore.dev>
+In-Reply-To: <484053@nixpkgs.nixlore.dev>
+References: <484053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484053/commits/e08fa073ec69d3f64d31f4919c5304eca2f18d35
 X-GitHub-Login: jrrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds jrrom as a new maintainer to the maintainer list. I also added myself as a new maintainer to a package that is about to lose its only maintainer (see https://github.com/NixOS/nixpkgs/pull/482468). I hope that it is not an issue.
-
-Thank you
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484053
-base-commit: d4497552a403ad456439fe2383311b5d05ed8c86
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6b51addbd890..1b2fcb922bec 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13008,6 +13008,12 @@
+     githubId = 3267697;
+     name = "Joshua Potter";
+   };
++  jrrom = {
++    email = "maintainer@jrrom.com";
++    github = "jrrom";
++    githubId = 77691121;
++    name = "Jerome Baeyens";
++  };
+   js6pak = {
+     name = "js6pak";
+     email = "me@6pak.dev";
