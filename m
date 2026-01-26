@@ -1,53 +1,24 @@
-From: "Nick Gerace" <nickagerace@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove nickgerace (incl. "reindeer")
-Date: Mon, 26 Jan 2026 14:27:29 +0000
-Message-ID: <484037.patch.4392ab3c2fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <484037@nixpkgs.nixlore.dev>
-References: <484037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.6.1 -> 12.6.2
+Date: Mon, 26 Jan 2026 14:27:58 +0000
+Message-ID: <484038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484037/commits/4392ab3c2fa274d4ffc288c116eae1323c21aa75
-X-GitHub-Login: nickgerace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Remove nickgerace as maintainer of the "reindeer" Rust CLI package
-  (for use with buck2)
-- Remove nickgerace from the maintainers list as there are no other
-  packages being maintained by nickgerace
+Bot-based backport to `release-25.11`, triggered by a label in #483878.
 
-Signed-off-by: Nick Gerace <nickagerace@gmail.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- maintainers/maintainer-list.nix      | 5 -----
- pkgs/by-name/re/reindeer/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 6 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 006ca49d55c8..3132ba29a39e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18729,11 +18729,6 @@
-     github = "NickCao";
-     githubId = 15247171;
-   };
--  nickgerace = {
--    name = "Nick Gerace";
--    github = "nickgerace";
--    githubId = 39320683;
--  };
-   nickhu = {
-     email = "me@nickhu.co.uk";
-     github = "NickHu";
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 9651f5b863ed..227d8dc57305 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -31,6 +31,6 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "reindeer";
-     homepage = "https://github.com/facebookincubator/reindeer";
-     license = with lib.licenses; [ mit ];
--    maintainers = with lib.maintainers; [ nickgerace ];
-+    maintainers = [ ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/484038
+base-commit: d56387edbeb98081b9c07b66b41b22c050f39e3a
