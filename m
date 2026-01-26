@@ -1,21 +1,56 @@
-From: "xsteadfastx" <xsteadfastx@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.pycdio
-Date: Mon, 26 Jan 2026 08:49:31 +0000
-Message-ID: <482857.c3798483481@nixpkgs.nixlore.dev>
-In-Reply-To: <482857@nixpkgs.nixlore.dev>
-References: <482857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exo: 1.0.63 -> 1.0.65
+Date: Mon, 26 Jan 2026 09:19:49 +0000
+Message-ID: <482834.c3798598769@nixpkgs.nixlore.dev>
+In-Reply-To: <482834@nixpkgs.nixlore.dev>
+References: <482834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482857#issuecomment-3798483481
-X-GitHub-Login: xsteadfastx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482834#issuecomment-3798598769
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have checked the tests dir and it has the files but in lowercase. so i tried this:
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/6b888ceb-ccb0-4673-ab89-ceb847413b83
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-now it fails on a complete different file:
+Command: `nixpkgs-review pr 482834`
+Commit: `91da77298296883ba064731b7a331fa89d52de9b`
 
-https://github.com/user-attachments/assets/3a386a2c-e68a-4099-bc12-e4408634e66b
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
