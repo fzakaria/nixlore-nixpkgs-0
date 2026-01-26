@@ -1,48 +1,67 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.btf: init
-Date: Mon, 26 Jan 2026 15:50:22 +0000
-Message-ID: <484057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.btf: init
+Date: Mon, 26 Jan 2026 15:50:23 +0000
+Message-ID: <484057.patch.e12987f4182d@nixpkgs.nixlore.dev>
+In-Reply-To: <484057@nixpkgs.nixlore.dev>
+References: <484057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484057/commits/e12987f4182d9c634e26782c95ece27c91cedc5e
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add a new `linuxPackages.btf` package that includes the given kernel's btf-generated `vmlinux.h`. Some packages, such as systemd, require a kernel's data structures and functions generated from btf for full functionality.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484057
-base-commit: 91935c000c949c6bb87b6040fc6c69088f67d0f9
+ pkgs/os-specific/linux/btf/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix       |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/btf/default.nix
+
+diff --git a/pkgs/os-specific/linux/btf/default.nix b/pkgs/os-specific/linux/btf/default.nix
+new file mode 100644
+index 000000000000..331498314994
+--- /dev/null
++++ b/pkgs/os-specific/linux/btf/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  stdenv,
++  kernel,
++  bpftools,
++}:
++
++stdenv.mkDerivation {
++  pname = "btf";
++  inherit (kernel) version;
++
++  nativeBuildInputs = [ bpftools ];
++
++  dontUnpack = true;
++
++  buildPhase = ''
++    objcopy --dump-section .BTF=btf ${lib.getDev kernel}/vmlinux /dev/null
++    mkdir -p $out/include
++    bpftool btf dump file btf format c > $out/include/vmlinux.h
++  '';
++
++  meta = {
++    description = "Kernel headers generated from embedded BTF";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ artemist ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 43335fb607bd..a876d3b67a55 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -371,6 +371,8 @@ in
+         # unreleased changes to the module build process.
+         bcachefs = callPackage pkgs.bcachefs-tools.kernelModule { };
+ 
++        btf = callPackage ../os-specific/linux/btf { };
++
+         ch9344 = callPackage ../os-specific/linux/ch9344 { };
+ 
+         chipsec = callPackage ../by-name/ch/chipsec/package.nix {
