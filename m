@@ -1,17 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/redmine: symlink /run/redmine dirs in preStart
-Date: Mon, 26 Jan 2026 19:32:30 +0000
-Message-ID: <483102.c3801359865@nixpkgs.nixlore.dev>
-In-Reply-To: <483102@nixpkgs.nixlore.dev>
-References: <483102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkShell: use extendMkDerivation
+Date: Mon, 26 Jan 2026 20:14:22 +0000
+Message-ID: <483532.rc2729096582@nixpkgs.nixlore.dev>
+In-Reply-To: <483532.patch.fe2315d7285c@nixpkgs.nixlore.dev>
+References: <483532@nixpkgs.nixlore.dev> <483532.patch.fe2315d7285c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483102#issuecomment-3801359865
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483532#discussion_r2729096582
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Glancing at the test, it looks like a very simple smoke test that ought to work on any arch. If the service can't start in this test, I don't think it can start on a real system either.
+> diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
 
-Well, I don't know what's wrong. The aarch64 tests never worked as far as I remember. Still, I don't see a reason why it shouldn't work. The aarch64 tests didn't work for another package, because the tests pulled in the x86 binaries on aarch64. Maybe it's the same problem here?
+Before this change, users are able to specify `phases`, `buildPhase`, and `preferLocalBuild`. We should not shadow them unintentionally.
