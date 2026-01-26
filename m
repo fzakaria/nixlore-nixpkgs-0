@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydsdl: 1.22.2 -> 1.25.0
-Date: Mon, 26 Jan 2026 02:56:33 +0000
-Message-ID: <483854.patch.5c8a4f416e46@nixpkgs.nixlore.dev>
-In-Reply-To: <483854@nixpkgs.nixlore.dev>
-References: <483854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-dawn: init at v20260624.223603
+Date: Mon, 26 Jan 2026 02:59:16 +0000
+Message-ID: <483788.c3797705552@nixpkgs.nixlore.dev>
+In-Reply-To: <483788@nixpkgs.nixlore.dev>
+References: <483788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483854/commits/5c8a4f416e4681bb85785afc3cdbc76503719033
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483788#issuecomment-3797705552
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydsdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## srcbot: Full Evaluation Results for PR #483788
 
-diff --git a/pkgs/development/python-modules/pydsdl/default.nix b/pkgs/development/python-modules/pydsdl/default.nix
-index 097f1bd10f9a..a099877074aa 100644
---- a/pkgs/development/python-modules/pydsdl/default.nix
-+++ b/pkgs/development/python-modules/pydsdl/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pydsdl";
--  version = "1.22.2";
-+  version = "1.25.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OpenCyphal";
-     repo = "pydsdl";
-     tag = version;
--    hash = "sha256-JQE7e735arclu7avLu0Nf/ecULd0wuPmxyO3DtDsxLs=";
-+    hash = "sha256-GD842PaOvy6UIgDBujsUmybmBczW2VwUeWOaN7LmFUE=";
-   };
- 
-   build-system = [ setuptools ];
+(base: `9553a83c`, head: `853a6db3`)
+
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 483788 \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 180G \
+  --remote-gc-keep-days 1 \
+  --dry-run
+```
+**Status**: 4/4 packages passed, 0 failed across 2 architectures
+
+### x86_64-linux
+
+2 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| google-dawn | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.google-dawn.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.google-dawn.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/x86_64-linux.nixpkgs-manual.package.log) |
+
+### aarch64-linux
+
+2 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| google-dawn | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.google-dawn.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.google-dawn.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/483788_5/aarch64-linux.nixpkgs-manual.package.log) |
