@@ -1,15 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shrinkray: 25.9.1-unstable-2025-09-11 -> 26.1.1.0
-Date: Mon, 26 Jan 2026 12:28:28 +0000
-Message-ID: <474344.closed.1769430508@nixpkgs.nixlore.dev>
-In-Reply-To: <474344@nixpkgs.nixlore.dev>
-References: <474344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: don't pass local flake evaluation flags to remote builders
+Date: Mon, 26 Jan 2026 12:37:22 +0000
+Message-ID: <474413.r3705857467@nixpkgs.nixlore.dev>
+In-Reply-To: <474413@nixpkgs.nixlore.dev>
+References: <474413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474344
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474413#pullrequestreview-3705857467
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
