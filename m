@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fflogs: 8.17.115 -> 8.19.39
-Date: Mon, 26 Jan 2026 14:25:49 +0000
-Message-ID: <484036.patch.e7d80521ca6e@nixpkgs.nixlore.dev>
-In-Reply-To: <484036@nixpkgs.nixlore.dev>
-References: <484036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: 1.19.0 -> 1.20.0
+Date: Mon, 26 Jan 2026 14:26:03 +0000
+Message-ID: <484024.merged.1769437563@nixpkgs.nixlore.dev>
+In-Reply-To: <484024@nixpkgs.nixlore.dev>
+References: <484024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484036/commits/e7d80521ca6e9060eb3e0515980f09d6304415c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484024
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/fflogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
-index 028dee55152b..f920110891d1 100644
---- a/pkgs/by-name/ff/fflogs/package.nix
-+++ b/pkgs/by-name/ff/fflogs/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "fflogs";
--  version = "8.17.115";
-+  version = "8.19.39";
-   src = fetchurl {
-     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
--    hash = "sha256-i16jMTbthl+XvL/I6tOqBKBdKyb6wOLYIQeWveR4Oyg=";
-+    hash = "sha256-Po2UKrum4/OIDpnr4jtsm9RODC4ekjE3kzciKtV7Y8k=";
-   };
-   extracted = appimageTools.extractType2 { inherit pname version src; };
- in
+Merged into master as fe8239a4b562a4dc4a0ae301896c4f38b25e95da.
