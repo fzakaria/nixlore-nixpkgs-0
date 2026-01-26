@@ -1,31 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyfritzhome: 0.6.18 -> 0.6.19
-Date: Mon, 26 Jan 2026 13:22:41 +0000
-Message-ID: <484001.c3799585053@nixpkgs.nixlore.dev>
-In-Reply-To: <484001@nixpkgs.nixlore.dev>
-References: <484001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-01-23
+Date: Mon, 26 Jan 2026 13:23:02 +0000
+Message-ID: <484011.r3706016491@nixpkgs.nixlore.dev>
+In-Reply-To: <484011@nixpkgs.nixlore.dev>
+References: <484011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484001#issuecomment-3799585053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484011#pullrequestreview-3706016491
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484001`
-Commit: `59fc48f90540295628bf298e7913a65787d71706`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pyfritzhome
-- python313Packages.pyfritzhome.dist
-- python314Packages.pyfritzhome
-- python314Packages.pyfritzhome.dist
-- tests.home-assistant-component-tests.fritzbox
+The PR's base branch is set to `release-25.11`, and this PR causes 740 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+If it does not cause a mass rebuild, this message can be ignored.
