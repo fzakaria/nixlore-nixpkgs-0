@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natejank" <natejank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] joplin-desktop: 3.4.12 -> 3.5.12, unpin electron
-Date: Mon, 26 Jan 2026 16:26:33 +0000
-Message-ID: <480462.c3800488941@nixpkgs.nixlore.dev>
-In-Reply-To: <480462@nixpkgs.nixlore.dev>
-References: <480462@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
+Date: Mon, 26 Jan 2026 18:58:19 +0000
+Message-ID: <480355.c3801209429@nixpkgs.nixlore.dev>
+In-Reply-To: <480355@nixpkgs.nixlore.dev>
+References: <480355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480462#issuecomment-3800488941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3801209429
+X-GitHub-Login: natejank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484066
+I updated the wiki to reflect the findings of this thread. Thanks
+
+https://wiki.nixos.org/wiki/Wpa_supplicant#Restrictions_on_Certificate_Location
