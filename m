@@ -1,46 +1,45 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flare-signal: 0.18.0 -> 0.18.1
-Date: Mon, 26 Jan 2026 04:41:59 +0000
-Message-ID: <483873.patch.070d54f50153@nixpkgs.nixlore.dev>
-In-Reply-To: <483873@nixpkgs.nixlore.dev>
-References: <483873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.4.5 -> 0.4.6
+Date: Mon, 26 Jan 2026 04:44:18 +0000
+Message-ID: <483737.c3797881748@nixpkgs.nixlore.dev>
+In-Reply-To: <483737@nixpkgs.nixlore.dev>
+References: <483737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483873/commits/070d54f501535d2abd21d83d9b22d616c91346d1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483737#issuecomment-3797881748
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f552edf82c101f2c5345a4852f71df56790a73f)
----
- pkgs/by-name/fl/flare-signal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flare-signal/package.nix b/pkgs/by-name/fl/flare-signal/package.nix
-index 15196ea3391c..d0af3557304e 100644
---- a/pkgs/by-name/fl/flare-signal/package.nix
-+++ b/pkgs/by-name/fl/flare-signal/package.nix
-@@ -23,19 +23,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare";
--  version = "0.18.0";
-+  version = "0.18.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.com";
-     owner = "schmiddi-on-mobile";
-     repo = "flare";
-     tag = finalAttrs.version;
--    hash = "sha256-YXUXUaFAsqeFtnvAxkSeBGAq8Oll/dMJlb3A0yKus94=";
-+    hash = "sha256-BJAmIdkJhyfZRQLUZp34c5reuBleXWpmFJhNMFYTEXw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-3n1UyrlfGlJxe6TE5rex0XXA/P7ItycuZWIrKH14t3A=";
-+    hash = "sha256-MD7YPO3q2WlFgAacvPHtj6UTnFogbC6T62mNic5955w=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483737`
+Commit: [`d1c77170b97e774f3669a1517e23d93298f8547b`](https://github.com/NixOS/nixpkgs/commit/d1c77170b97e774f3669a1517e23d93298f8547b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1c77170b97e774f3669a1517e23d93298f8547b..pull/483737/head))
+Merge: [`774cbe7a85afb3eb732660a84113fb8adf83d9d0`](https://github.com/NixOS/nixpkgs/commit/774cbe7a85afb3eb732660a84113fb8adf83d9d0)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/21346497253
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
