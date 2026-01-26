@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.0.3 -> 0.0.4
-Date: Mon, 26 Jan 2026 13:06:35 +0000
-Message-ID: <483422.c3799517612@nixpkgs.nixlore.dev>
-In-Reply-To: <483422@nixpkgs.nixlore.dev>
-References: <483422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: fix cygwin build
+Date: Mon, 26 Jan 2026 13:08:34 +0000
+Message-ID: <483426.c3799527919@nixpkgs.nixlore.dev>
+In-Reply-To: <483426@nixpkgs.nixlore.dev>
+References: <483426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483422#issuecomment-3799517612
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483426#issuecomment-3799527919
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483422 --package nixosTests.servo`
-Commit: `c8c6402c90e97af1e87a43e3efac924a336b88df`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.servo
+There's probably a better way to do this, but it's not coming to me.  @OPNA2608 @Ericson2314 what do you think about putting this in as-is just to unbreak the package.  If I can fix the aws packages it might be moot anyway.
