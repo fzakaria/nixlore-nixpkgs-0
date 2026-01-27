@@ -1,16 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: add enableHardening option
-Date: Tue, 27 Jan 2026 18:07:39 +0000
-Message-ID: <484382.c3806703870@nixpkgs.nixlore.dev>
-In-Reply-To: <484382@nixpkgs.nixlore.dev>
-References: <484382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: 1.4.4.9 -> 1.4.5.0
+Date: Tue, 27 Jan 2026 18:09:08 +0000
+Message-ID: <484458.c3806713376@nixpkgs.nixlore.dev>
+In-Reply-To: <484458@nixpkgs.nixlore.dev>
+References: <484458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484382#issuecomment-3806703870
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484458#issuecomment-3806713376
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this maybe be off by default based on the stateVersion?
-(stateVersion <= "25.11" -> off, else on?)
+Just changing the version number does not work. You need to regenerate the hashes. (set the hash to an empty string and try to build the package)
