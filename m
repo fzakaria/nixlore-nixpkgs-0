@@ -1,27 +1,17 @@
-From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauthy: 0.34.1 > 0.34.2
-Date: Tue, 27 Jan 2026 14:19:18 +0000
-Message-ID: <484394.c3805484663@nixpkgs.nixlore.dev>
-In-Reply-To: <484394@nixpkgs.nixlore.dev>
-References: <484394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.13 -> 0.0.14
+Date: Tue, 27 Jan 2026 14:23:00 +0000
+Message-ID: <484323.r3711496510@nixpkgs.nixlore.dev>
+In-Reply-To: <484323@nixpkgs.nixlore.dev>
+References: <484323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484394#issuecomment-3805484663
-X-GitHub-Login: angelodlfrtr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484323#pullrequestreview-3711496510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484394`
-Commit: `a8e573c2e62af552f68af5c7bfaf32a694d23124`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rauthy
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
