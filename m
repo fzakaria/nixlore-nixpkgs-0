@@ -1,69 +1,63 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] alice-lg: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 19:20:53 +0000
-Message-ID: <484479.patch.fff81a529d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] alp: migrate to finalAttrs
+Date: Tue, 27 Jan 2026 19:20:54 +0000
+Message-ID: <484479.patch.1e7fc0d8b1b7@nixpkgs.nixlore.dev>
 In-Reply-To: <484479@nixpkgs.nixlore.dev>
 References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/fff81a529d0d0b6597c489e127e1f8d25c225de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/1e7fc0d8b1b7e83e8c55aef320650e26f3c957dd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alice-lg/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/al/alp/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/al/alice-lg/package.nix b/pkgs/by-name/al/alice-lg/package.nix
-index 18f94a435d8e..cd9cee4c946e 100644
---- a/pkgs/by-name/al/alice-lg/package.nix
-+++ b/pkgs/by-name/al/alice-lg/package.nix
-@@ -11,14 +11,14 @@
-   fixup-yarn-lock,
+diff --git a/pkgs/by-name/al/alp/package.nix b/pkgs/by-name/al/alp/package.nix
+index ecf122ef7e00..12d9abb43802 100644
+--- a/pkgs/by-name/al/alp/package.nix
++++ b/pkgs/by-name/al/alp/package.nix
+@@ -6,19 +6,19 @@
+   alp,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "alice-lg";
-   version = "6.2.0";
+   pname = "alp";
+   version = "1.1.18";
  
    src = fetchFromGitHub {
-     owner = "alice-lg";
-     repo = "alice-lg";
+     owner = "gernotfeichter";
+     repo = "alp";
 -    tag = version;
 +    tag = finalAttrs.version;
-     hash = "sha256-DlmUurpu/bs/91fLsSQ3xJ8I8NWJweynMgV6Svkf0Uo=";
+     hash = "sha256-tE8qKNXLKvFcnDULVkJJ/EJyEsvATCk/3YFkZCmpHSo=";
    };
+   vendorHash = "sha256-AHPVhtm6La7HWuxJfpxTsS5wFTUZUJoVyebLGYhNKTg=";
  
-@@ -26,11 +26,11 @@ buildGoModule rec {
+-  sourceRoot = "${src.name}/linux";
++  sourceRoot = "${finalAttrs.src.name}/linux";
  
-   passthru.ui = stdenv.mkDerivation {
-     pname = "alice-lg-ui";
--    src = "${src}/ui";
--    inherit version;
-+    src = "${finalAttrs.src}/ui";
-+    inherit (finalAttrs) version;
- 
-     yarnOfflineCache = fetchYarnDeps {
--      yarnLock = src + "/ui/yarn.lock";
-+      yarnLock = finalAttrs.src + "/ui/yarn.lock";
-       hash = "sha256-PwByNIegKYTOT8Yg3nDMDFZiLRVkbX07z99YaDiBsIY=";
-     };
- 
-@@ -75,7 +75,7 @@ buildGoModule rec {
-   };
- 
-   preBuild = ''
--    cp -R ${passthru.ui}/ ui/build/
-+    cp -R ${finalAttrs.passthru.ui}/ ui/build/
+   # Executing Go commands directly in checkPhase and buildPhase below,
+   # because the default testsuite runs all go tests, some of which require docker.
+@@ -40,9 +40,9 @@ buildGoModule rec {
    '';
  
-   subPackages = [ "cmd/alice-lg" ];
-@@ -94,4 +94,4 @@ buildGoModule rec {
-     maintainers = with lib.maintainers; [ stv0g ];
-     mainProgram = "alice-lg";
+   passthru.tests = {
+-    test-version = runCommand "${pname}-test" { } ''
++    test-version = runCommand "alp-test" { } ''
+       ${alp}/bin/alp version > $out
+-      cat $out | grep '${version}'
++      cat $out | grep '${finalAttrs.version}'
+     '';
+   };
+ 
+@@ -53,4 +53,4 @@ buildGoModule rec {
+     mainProgram = "alp";
+     maintainers = with lib.maintainers; [ gernotfeichter ];
    };
 -}
 +})
