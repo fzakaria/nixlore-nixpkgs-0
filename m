@@ -1,86 +1,48 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.6 -> 1.3.7
-Date: Tue, 27 Jan 2026 14:42:31 +0000
-Message-ID: <484365.c3805617353@nixpkgs.nixlore.dev>
-In-Reply-To: <484365@nixpkgs.nixlore.dev>
-References: <484365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: 0.0.27-unstable-2026-01-20 -> 0.0.27-unstable-2026-01-24
+Date: Tue, 27 Jan 2026 14:49:36 +0000
+Message-ID: <484329.c3805653098@nixpkgs.nixlore.dev>
+In-Reply-To: <484329@nixpkgs.nixlore.dev>
+References: <484329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484365#issuecomment-3805617353
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484329#issuecomment-3805653098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 484365`
-Commit: [`3d747c5d4106ce400d266f6a59aeb0dc1411304c`](https://github.com/NixOS/nixpkgs/commit/3d747c5d4106ce400d266f6a59aeb0dc1411304c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d747c5d4106ce400d266f6a59aeb0dc1411304c..pull/484365/head))
-Merge: [`46c6fac9a9a528d0a0a49ec87e43144c24fffb79`](https://github.com/NixOS/nixpkgs/commit/46c6fac9a9a528d0a0a49ec87e43144c24fffb79)
-
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21396243639
+Command: `nixpkgs-review pr 484329`
+Commit: `872880321801ade938b4aeffb5f3e1b1d1f7ff82`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 1 package built:
 
-- bun
-- duplicati
-- equibop
-- gitlab-duo
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- surrealist
-- windmill
+- vimPlugins.avante-nvim
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- equibop
-
-  :white_check_mark: 10 packages built:
-
-- bun
-- duplicati
-- gitlab-duo
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
-- surrealist
-- windmill
+- vimPlugins.avante-nvim
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- duplicati
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
+- vimPlugins.avante-nvim
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- duplicati
-
-  :white_check_mark: 6 packages built:
-
-- bun
-- gleam
-- helix-gpt
-- home-assistant-custom-lovelace-modules.navbar-card
-- models-dev
-- opencode
+- vimPlugins.avante-nvim
