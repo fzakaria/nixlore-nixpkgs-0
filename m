@@ -1,17 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] heroic{,-unwrapped}: 2.18.1 -> 2.19.1, adopt
-Date: Tue, 27 Jan 2026 14:31:01 +0000
-Message-ID: <484137.c3805550420@nixpkgs.nixlore.dev>
-In-Reply-To: <484137@nixpkgs.nixlore.dev>
-References: <484137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-key-value-aio: drop pytest-xdist due to test crashes
+Date: Tue, 27 Jan 2026 14:35:51 +0000
+Message-ID: <484275.rc2732326364@nixpkgs.nixlore.dev>
+In-Reply-To: <484275@nixpkgs.nixlore.dev>
+References: <484275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484137#issuecomment-3805550420
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275#discussion_r2732326364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the changes:
-https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/compare/v2.19.0...v2.19.1
-I see nothing of note to us. I'll update regardless.
+> diff --git a/quash b/quash
+> @@ -0,0 +1,7 @@
+> +[1m[38;5;2m@[0m  [1m[38;5;13mlr[38;5;8mynnnuo[39m [38;5;3mseclark@nextquestion.net[39m [38;5;14m2026-01-26 19:40:09[39m [38;5;12m3[38;5;8m4f448bb[39m[0m
+
+I guess this can be removed ;)
