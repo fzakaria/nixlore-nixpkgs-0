@@ -1,21 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: use Rust where possible
-Date: Tue, 27 Jan 2026 16:05:49 +0000
-Message-ID: <484324.c3806062484@nixpkgs.nixlore.dev>
-In-Reply-To: <484324@nixpkgs.nixlore.dev>
-References: <484324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireless: add enableHardening option
+Date: Tue, 27 Jan 2026 16:06:49 +0000
+Message-ID: <484382.rc2732755182@nixpkgs.nixlore.dev>
+In-Reply-To: <484382.patch.4006a9b21c61@nixpkgs.nixlore.dev>
+References: <484382@nixpkgs.nixlore.dev> <484382.patch.4006a9b21c61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484324#issuecomment-3806062484
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484382#discussion_r2732755182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the Linux kernel makes a similar check:
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -588,6 +589,22 @@ in
+> [...]
+> +          These include limiting access to the filesystem, devices and network
+> +          capabilities.
+> +
+> +          ::: {.note}
+> +          Disabling this will increase the potential attack surface if the
+> +          wpa_supplicant daemon becomes compromised, but it may be necessary
+> +          for more complex enterprise networks (for example requiring
+> +          access to mutable files, smart cards o TPM devices).
 
-https://github.com/NixOS/nixpkgs/blob/f8159fb110823aec35833f82605eacdd41aacb71/pkgs/os-specific/linux/kernel/generic.nix#L113
-
-where `lib.meta.availableOn` is:
-
-https://github.com/NixOS/nixpkgs/blob/f8159fb110823aec35833f82605eacdd41aacb71/lib/meta.nix#L302-L305
+```suggestion
+          access to mutable files, smart cards or TPM devices).
+```
