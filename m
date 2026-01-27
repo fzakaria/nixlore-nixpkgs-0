@@ -1,47 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pretix.plugins.worldlinedirect: init at 1.1.0
-Date: Tue, 27 Jan 2026 22:07:46 +0000
-Message-ID: <484534.patch.95848824899e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pretix.plugins.payone: init at 1.4.1
+Date: Tue, 27 Jan 2026 22:07:47 +0000
+Message-ID: <484534.patch.023a7c34cce5@nixpkgs.nixlore.dev>
 In-Reply-To: <484534@nixpkgs.nixlore.dev>
 References: <484534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/95848824899ea5c2520b0755784a1611df348e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/023a7c34cce5be07f8b5973f162e91d850d5cad2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/worldlinedirect/package.nix       | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
+ .../pr/pretix/plugins/payone/package.nix      | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/payone/package.nix
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/payone/package.nix b/pkgs/by-name/pr/pretix/plugins/payone/package.nix
 new file mode 100644
-index 000000000000..d2de73989ff0
+index 000000000000..02f4c23a4fd6
 --- /dev/null
-+++ b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/pr/pretix/plugins/payone/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  pretix-plugin-build,
 +  setuptools,
-+  onlinepayments-sdk-python3,
++  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pretix-worldlinedirect";
-+  version = "1.1.0";
++buildPythonPackage (finalAttrs: {
++  pname = "pretix-payone";
++  version = "1.4.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pretix";
-+    repo = "pretix-worldlinedirect";
-+    rev = "v${version}";
-+    hash = "sha256-ofDGbRYTA2GTnVexn0dE6Iftq6+MkigOXWVR4kPUJzY=";
++    repo = "pretix-payone";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-8DXORej+OJ65l/KGcanavHU4rabK9qTSnRPbdCidkgQ=";
 +  };
 +
 +  build-system = [
@@ -49,19 +49,18 @@ index 000000000000..d2de73989ff0
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    onlinepayments-sdk-python3
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pretix_payonegopay"
-+    "pretix_worldlinedirect"
++    "pretix_payone"
 +  ];
 +
 +  meta = {
-+    description = "A pretix plugin to accept payments through Worldline Direct";
-+    homepage = "https://github.com/pretix/pretix-worldlinedirect";
++    description = "Pretix payment plugin for PAYONE";
++    homepage = "https://github.com/pretix/pretix-payone";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ hexa ];
 +  };
-+}
++})
