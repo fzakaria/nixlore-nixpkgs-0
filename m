@@ -1,22 +1,48 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ibbem" <ibbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uutf: set pname instead of name
-Date: Tue, 27 Jan 2026 22:30:50 +0000
-Message-ID: <484532.r3713744766@nixpkgs.nixlore.dev>
-In-Reply-To: <484532@nixpkgs.nixlore.dev>
-References: <484532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pass-git-helper,python3Packages.{hystack-ai,molecule}: Use /tmp as a temporary home directory
+Date: Tue, 27 Jan 2026 22:30:51 +0000
+Message-ID: <484555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484532#pullrequestreview-3713744766
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484555
+X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 115 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 885dfe39606cb048546c4b91421d6765ca9d2d36 909e21632149d6f1d3a361af7c21acb130460693
-  git push --force-with-lease
-  ```
+I noticed a weird `~/.nix-profile/\$TMPDIR` directory and, using `realpath ~/.nix-profile/\$TMPDIR`, I identified `pass-git-helper` as the culprit. In particular, the value of `env.HOME` is not interpreted by bash as probably intended by the package author. Note that the tests of `pass-git-helper` fail if `$HOME` is unset. To fix this bug, I grepped for `env.HOME` to see how other packages provide a home directory for tests. During this search I noticed that `haystack-ai` suffers from a similar problem, although this is just a guess because it's currently marked as broken.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (only pass-git-helper, not haystack-ai)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484555
+base-commit: db8966ef57eb028c36b1bd3ce8feaecb56d394ac
