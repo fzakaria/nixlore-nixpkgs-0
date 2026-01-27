@@ -1,25 +1,42 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.gitlab.runner: add garbage collection to daemon
+Subject: [PATCH 1/1] mise: 2026.1.5 -> 2026.1.8
 Date: Tue, 27 Jan 2026 12:12:27 +0000
-Message-ID: <484371.r3710840006@nixpkgs.nixlore.dev>
-In-Reply-To: <484371@nixpkgs.nixlore.dev>
-References: <484371@nixpkgs.nixlore.dev>
+Message-ID: <484372.patch.3014d353e363@nixpkgs.nixlore.dev>
+In-Reply-To: <484372@nixpkgs.nixlore.dev>
+References: <484372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484371#pullrequestreview-3710840006
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484372/commits/3014d353e363821d9922f85b0025919d7313f595
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
-
-This pull request adds garbage collection configuration to the NixOS test for GitLab runners using Podman. The change demonstrates how to configure automatic garbage collection in the Nix daemon container to manage disk space more effectively.
-
-**Changes:**
-- Refactored `nixImageBase` from a static value to a function accepting Nix configuration parameters
-- Added garbage collection settings (`min-free`, `max-free`, `keep-derivations`, `keep-outputs`) to the Nix daemon image
-
 ---
+ pkgs/by-name/mi/mise/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index 2d61fb07669d..1256a9cad649 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -22,16 +22,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mise";
+-  version = "2026.1.5";
++  version = "2026.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "mise";
+     rev = "v${version}";
+-    hash = "sha256-rOeTm4Qc8+cqce5jx4LciVMiQ7Jvu4883t0KdqgeTy4=";
++    hash = "sha256-D2WTKMjxUCunp5GDA0TG1P9lilLoytk1KWJiI+ht3XM=";
+   };
+ 
+-  cargoHash = "sha256-/QcnUD8/WsZnbQY+Ecc33KT4tOj0Ua+BOBFybBK/O4Y=";
++  cargoHash = "sha256-2Fv+kRWtDAgAvqehgdqWfznKY4UhUdEj2NRN9MD2vy4=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
