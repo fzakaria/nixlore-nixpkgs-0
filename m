@@ -1,48 +1,58 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.vg: set pname and version instead of name
-Date: Tue, 27 Jan 2026 22:07:30 +0000
-Message-ID: <484533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.vg: set pname and version instead of name
+Date: Tue, 27 Jan 2026 22:07:31 +0000
+Message-ID: <484533.patch.af85242e1bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <484533@nixpkgs.nixlore.dev>
+References: <484533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484533/commits/af85242e1bd93ca8af27bf755c0a6e07f867cf12
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#485742
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484533
-base-commit: 30cfcc777a3c77f0ff48c3c6cabfdf3a9c32bc80
+ pkgs/development/ocaml-modules/vg/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/vg/default.nix b/pkgs/development/ocaml-modules/vg/default.nix
+index 8f7dce667f8e..508e4055200f 100644
+--- a/pkgs/development/ocaml-modules/vg/default.nix
++++ b/pkgs/development/ocaml-modules/vg/default.nix
+@@ -17,17 +17,14 @@
+ 
+ let
+   inherit (lib) optionals versionOlder;
+-
++in
++stdenv.mkDerivation (finalAttrs: {
++  name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
+   pname = "vg";
+   version = "0.9.5";
+-  webpage = "https://erratique.ch/software/${pname}";
+-in
+-stdenv.mkDerivation {
+-
+-  name = "ocaml${ocaml.version}-${pname}-${version}";
+ 
+   src = fetchurl {
+-    url = "${webpage}/releases/${pname}-${version}.tbz";
++    url = "https://erratique.ch/software/vg/releases/vg-${finalAttrs.version}.tbz";
+     hash = "sha256-qcTtvIfSUwzpUZDspL+54UTNvWY6u3BTvfGWF6c0Jvw=";
+   };
+ 
+@@ -71,11 +68,11 @@ stdenv.mkDerivation {
+       Renderers for PDF, SVG and the HTML canvas are distributed with the
+       module. An API allows to implement new renderers.
+     '';
+-    homepage = webpage;
++    homepage = "https://erratique.ch/software/vg";
+     license = lib.licenses.isc;
+     maintainers = [ lib.maintainers.jirkamarsik ];
+     mainProgram = "vecho";
+     inherit (ocaml.meta) platforms;
+     broken = versionOlder ocaml.version "4.14";
+   };
+-}
++})
