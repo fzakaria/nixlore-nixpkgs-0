@@ -1,46 +1,45 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] treewide: expand pythonPath bash array for structuredAttrs for buildPythonPath
-Date: Tue, 27 Jan 2026 11:09:08 +0000
-Message-ID: <484355@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] blender: expand pythonPath bash array for structuredAttrs
+Date: Tue, 27 Jan 2026 11:09:09 +0000
+Message-ID: <484355.patch.0763400de94c@nixpkgs.nixlore.dev>
+In-Reply-To: <484355@nixpkgs.nixlore.dev>
+References: <484355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355/commits/0763400de94c57d51dbac3effc14096a45636531
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to https://github.com/NixOS/nixpkgs/pull/483072 and https://github.com/NixOS/nixpkgs/pull/471986
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484355
-base-commit: 918178a9c9760091e6f71a31151bf15602898305
+ pkgs/by-name/bl/blender/package.nix | 2 +-
+ pkgs/by-name/bl/blender/wrapper.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+index 33630f2a2b26..4c53c3a5afd0 100644
+--- a/pkgs/by-name/bl/blender/package.nix
++++ b/pkgs/by-name/bl/blender/package.nix
+@@ -345,7 +345,7 @@ stdenv'.mkDerivation (finalAttrs: {
+       mv $out/Blender.app $out/Applications
+     ''
+     + ''
+-      buildPythonPath "$pythonPath"
++      buildPythonPath "''${pythonPath[*]}"
+       wrapProgram $blenderExecutable \
+         --prefix PATH : $program_PATH \
+         --prefix PYTHONPATH : "$program_PYTHONPATH" \
+diff --git a/pkgs/by-name/bl/blender/wrapper.nix b/pkgs/by-name/bl/blender/wrapper.nix
+index 5606de21aeb8..5a7ede86a46e 100644
+--- a/pkgs/by-name/bl/blender/wrapper.nix
++++ b/pkgs/by-name/bl/blender/wrapper.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r $src/share/doc $out/share
+     cp -r $src/share/icons $out/share
+ 
+-    buildPythonPath "$pythonPath"
++    buildPythonPath "''${pythonPath[*]}"
+ 
+     makeWrapper ${blender}/bin/blender $out/bin/${finalAttrs.finalPackage.pname} \
+       --prefix PATH : $program_PATH \
