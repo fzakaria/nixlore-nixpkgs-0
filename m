@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Mon, 26 Jan 2026 15:54:19 +0000
-Message-ID: <458083.rc2728178708@nixpkgs.nixlore.dev>
-In-Reply-To: <458083.patch.f184341c7712@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev> <458083.patch.f184341c7712@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 06:10:48 +0000
+Message-ID: <458083.rc2730416197@nixpkgs.nixlore.dev>
+In-Reply-To: <458083.rc2728178708@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev> <458083.rc2728178708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2728178708
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2730416197
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      -Dpackaging=jar \
 > +      -Dversion=4.36 \
 
-So what has changed exactly since the last time we tried to tackle this? Now we simply don't update `swt` or try to use a latter `swt` such as version 4.38?
+this pr doesn't touch swt; we might try to update swt in a new pr
