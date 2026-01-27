@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] dioxus-cli: use --suffix for wasm-bindgen-cli PATH
-Date: Tue, 27 Jan 2026 19:29:50 +0000
-Message-ID: <484482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] various: migrate go modules to finalAttrs #1
+Date: Tue, 27 Jan 2026 19:29:51 +0000
+Message-ID: <484479.c3807108517@nixpkgs.nixlore.dev>
+In-Reply-To: <484479@nixpkgs.nixlore.dev>
+References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479#issuecomment-3807108517
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482160.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Command: `nixpkgs-review pr 484479`
+Commit: [`95217879b693dfdcad0d7c04b6ac716f07985ca5`](https://github.com/NixOS/nixpkgs/commit/95217879b693dfdcad0d7c04b6ac716f07985ca5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95217879b693dfdcad0d7c04b6ac716f07985ca5..pull/484479/head))
+Merge: [`ea9393bfa098ba8cbb88b21c6d1e0915423e654a`](https://github.com/NixOS/nixpkgs/commit/ea9393bfa098ba8cbb88b21c6d1e0915423e654a)
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21410869003
+
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484482
-base-commit: b5eae8a0d57b4eeb18d710381b02ae0b620e5c34
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
