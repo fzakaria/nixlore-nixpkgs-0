@@ -1,8 +1,8 @@
 From: "inaciomaio" <inaciomaio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraria-server: 1.4.4.9 -> 1.4.5.0
-Date: Tue, 27 Jan 2026 17:53:13 +0000
-Message-ID: <484458.closed.1769536393@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 17:53:36 +0000
+Message-ID: <484458.reopened.1769536416@nixpkgs.nixlore.dev>
 In-Reply-To: <484458@nixpkgs.nixlore.dev>
 References: <484458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
