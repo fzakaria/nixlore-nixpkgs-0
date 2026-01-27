@@ -1,31 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] system-config-printer: expand pythonPath bash array for structuredAttrs
-Date: Tue, 27 Jan 2026 11:09:24 +0000
-Message-ID: <484355.patch.2708884db88d@nixpkgs.nixlore.dev>
-In-Reply-To: <484355@nixpkgs.nixlore.dev>
-References: <484355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] checkov: 3.2.497 -> 3.2.499
+Date: Tue, 27 Jan 2026 11:09:25 +0000
+Message-ID: <484356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355/commits/2708884db88df34c9a1df1eca0bac1933e610155
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/system-config-printer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/3.2.497...3.2.499
 
-diff --git a/pkgs/tools/misc/system-config-printer/default.nix b/pkgs/tools/misc/system-config-printer/default.nix
-index 55c9deff20d3..ef000562d406 100644
---- a/pkgs/tools/misc/system-config-printer/default.nix
-+++ b/pkgs/tools/misc/system-config-printer/default.nix
-@@ -125,7 +125,7 @@ stdenv.mkDerivation rec {
-   doInstallCheck = true;
- 
-   postInstall = ''
--    buildPythonPath "$out $pythonPath"
-+    buildPythonPath "$out ''${pythonPath[*]}"
-     gappsWrapperArgs+=(
-       --prefix PATH : "$program_PATH"
-       --set CUPS_DATADIR "${libcupsfilters}/share/cups"
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.499
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484356
+base-commit: baea0b2ddc677455bc086a1b9a0088f38fe43cf0
