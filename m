@@ -1,22 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3.pkgs.{numpy: 2.3.5 -> 2.4.1, scipy: 1.16.3 -> 1.17.0}
-Date: Tue, 27 Jan 2026 00:34:44 +0000
-Message-ID: <477443.c3802465317@nixpkgs.nixlore.dev>
-In-Reply-To: <477443@nixpkgs.nixlore.dev>
-References: <477443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapNonDeterministicGcc: override the param `cc` of `ccWrapper` instead of override drv attr `env.cc`
+Date: Tue, 27 Jan 2026 08:16:56 +0000
+Message-ID: <477124.c3803759398@nixpkgs.nixlore.dev>
+In-Reply-To: <477124@nixpkgs.nixlore.dev>
+References: <477124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477443#issuecomment-3802465317
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477124#issuecomment-3803759398
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also xarray and likely dask.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://hydra.lossy.network/build/4558531
-https://hydra.lossy.network/build/4581121
-
-And also keras
-
-https://hydra.lossy.network/build/4581970
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6323
