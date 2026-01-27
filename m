@@ -1,52 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.throttler: 1.2.2. -> 1.2.3 (python 3.14)
-Date: Tue, 27 Jan 2026 02:59:38 +0000
-Message-ID: <484099.c3802800749@nixpkgs.nixlore.dev>
-In-Reply-To: <484099@nixpkgs.nixlore.dev>
-References: <484099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: Un-parallelize misc, fixing check, and add modules meta check
+Date: Tue, 27 Jan 2026 02:59:43 +0000
+Message-ID: <484265.c3802800979@nixpkgs.nixlore.dev>
+In-Reply-To: <484265@nixpkgs.nixlore.dev>
+References: <484265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484099#issuecomment-3802800749
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484265#issuecomment-3802800979
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Good news, turns out going for the simpler solution (the revert) is simpler and [it successfully failed](https://github.com/NixOS/nixpkgs/actions/runs/21382619257/job/61552458278).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484099`
-Commit: `7dfa359c85b3a98df0a0a083a30842755b669cd8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- snakemake (python313Packages.snakemake)
-- python313Packages.snakemake-executor-plugin-cluster-generic
-- python313Packages.snakemake-executor-plugin-cluster-generic.dist
-- python313Packages.snakemake-interface-executor-plugins
-- python313Packages.snakemake-interface-executor-plugins.dist
-- python313Packages.snakemake-interface-storage-plugins
-- python313Packages.snakemake-interface-storage-plugins.dist
-- python313Packages.snakemake-storage-plugin-fs
-- python313Packages.snakemake-storage-plugin-fs.dist
-- python313Packages.snakemake-storage-plugin-s3
-- python313Packages.snakemake-storage-plugin-s3.dist
-- python313Packages.snakemake-storage-plugin-xrootd
-- python313Packages.snakemake-storage-plugin-xrootd.dist
-- snakemake.dist (python313Packages.snakemake.dist)
-- python313Packages.throttler
-- python313Packages.throttler.dist
-- python314Packages.snakemake-executor-plugin-cluster-generic
-- python314Packages.snakemake-executor-plugin-cluster-generic.dist
-- python314Packages.snakemake-interface-executor-plugins
-- python314Packages.snakemake-interface-executor-plugins.dist
-- python314Packages.snakemake-interface-storage-plugins
-- python314Packages.snakemake-interface-storage-plugins.dist
-- python314Packages.snakemake-storage-plugin-fs
-- python314Packages.snakemake-storage-plugin-fs.dist
-- python314Packages.throttler
-- python314Packages.throttler.dist
+Good news, it [looks like it's still failing](https://github.com/NixOS/nixpkgs/actions/runs/21382786337/job/61553006347?pr=484265) because I apparently messed-up in #484259 and left a change uncommited :upside_down_face:. And this is why CI matters.
