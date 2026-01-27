@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python3-application: 3.0.9 -> 3.0.10
-Date: Tue, 27 Jan 2026 18:41:06 +0000
-Message-ID: <484466.patch.e5d281d2debf@nixpkgs.nixlore.dev>
-In-Reply-To: <484466@nixpkgs.nixlore.dev>
-References: <484466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama-cpu: 0.15.1 -> 0.15.2
+Date: Tue, 27 Jan 2026 18:41:20 +0000
+Message-ID: <484403.c3806863278@nixpkgs.nixlore.dev>
+In-Reply-To: <484403@nixpkgs.nixlore.dev>
+References: <484403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484466/commits/e5d281d2debf9592495eb633ee44215fae7ecedf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484403#issuecomment-3806863278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python3-application/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python3-application/default.nix b/pkgs/development/python-modules/python3-application/default.nix
-index 212a90f2bede..4131d859d98e 100644
---- a/pkgs/development/python-modules/python3-application/default.nix
-+++ b/pkgs/development/python-modules/python3-application/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "python3-application";
--  version = "3.0.9";
-+  version = "3.0.10";
-   pyproject = true;
- 
-   disabled = !isPy3k;
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "AGProjects";
-     repo = "python3-application";
-     rev = "release-${version}";
--    hash = "sha256-79Uu9zaBIuuc+1O5Y7Vp4Qg2/aOrwvmdi5G/4AvL+T4=";
-+    hash = "sha256-ZVy5zfZPOYt6gxIGayeCMpcCG9GXCECDHM1S8SmODMY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484403`
+Commit: `689d320173248b2b1a0f6717c0ccf9d4c785fa87`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-rocm
+- ollama-vulkan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- alpaca
+- chatd
+- ollama (ollama-cpu)
+- ollama-cuda
+- ollama-vulkan
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- chatd
+- ollama (ollama-cpu)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- chatd
+- ollama (ollama-cpu)
