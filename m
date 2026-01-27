@@ -1,33 +1,50 @@
-From: "Anish Pallati" <i@anish.land>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: use --suffix for wasm-bindgen-cli PATH
-Date: Tue, 27 Jan 2026 19:29:51 +0000
-Message-ID: <484482.patch.ff3b44142a88@nixpkgs.nixlore.dev>
-In-Reply-To: <484482@nixpkgs.nixlore.dev>
-References: <484482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: use upstream patch to fix the nvcc compiler bug
+Date: Tue, 27 Jan 2026 19:30:44 +0000
+Message-ID: <484483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484482/commits/ff3b44142a88d36b029e2f375b14455933243dfb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484483
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Ltrlg <ltrlg.wp@gmail.com>
-(cherry picked from commit d8801066df319897d9c9fdc20b11a14af7a6b9be)
----
- pkgs/by-name/di/dioxus-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index 4e6c1d5ac365..8bb791570628 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -68,7 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     wrapProgram $out/bin/dx \
--      --prefix PATH : ${lib.makeBinPath [ wasm-bindgen-cli_0_2_108 ]}
-+      --suffix PATH : ${lib.makeBinPath [ wasm-bindgen-cli_0_2_108 ]}
-   '';
- 
-   meta = {
+Let's use the upstream patch instead of conda's.
+
+https://github.com/protocolbuffers/protobuf/pull/25436
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484483
+base-commit: 0fff02338077e793247a4c9f22648112a69f0677
