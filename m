@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.92.0 -> 1.93.0
-Date: Tue, 27 Jan 2026 20:15:32 +0000
-Message-ID: <483643.merged.1769544932@nixpkgs.nixlore.dev>
-In-Reply-To: <483643@nixpkgs.nixlore.dev>
-References: <483643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.17.115 -> 8.19.39
+Date: Tue, 27 Jan 2026 20:26:09 +0000
+Message-ID: <484036.merged.1769545569@nixpkgs.nixlore.dev>
+In-Reply-To: <484036@nixpkgs.nixlore.dev>
+References: <484036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483643
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b31875599c1f58bdf34a8fba6a68252e462593d7.
+Merged into master as 1fe4270cf7272bf5da39ff35ee4cc0f48e139acc.
