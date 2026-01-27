@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.1.20
-Date: Tue, 27 Jan 2026 07:28:20 +0000
-Message-ID: <482651.c3803554217@nixpkgs.nixlore.dev>
-In-Reply-To: <482651@nixpkgs.nixlore.dev>
-References: <482651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-lsp: init at 261.13587.0
+Date: Tue, 27 Jan 2026 07:44:12 +0000
+Message-ID: <482845.c3803619922@nixpkgs.nixlore.dev>
+In-Reply-To: <482845@nixpkgs.nixlore.dev>
+References: <482845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482651#issuecomment-3803554217
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482845#issuecomment-3803619922
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also needs a bump to 2.0.20 :)
+I would like @amaanq to review this one.
