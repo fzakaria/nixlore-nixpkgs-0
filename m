@@ -1,36 +1,48 @@
-From: "Ture Bentzin" <ture.bentzin@alumni.fh-aachen.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala-next: 3.7.3 -> 3.8.1
-Date: Tue, 27 Jan 2026 17:17:12 +0000
-Message-ID: <484448.patch.9d9986638e9b@nixpkgs.nixlore.dev>
-In-Reply-To: <484448@nixpkgs.nixlore.dev>
-References: <484448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Firefox: 147.0.1 -> 147.0.2
+Date: Tue, 27 Jan 2026 17:18:36 +0000
+Message-ID: <484449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484448/commits/9d9986638e9b8313726b92453174b1a4371f5ed6
-X-GitHub-Login: TureBentzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484449
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/scala/scala3/releases/tag/3.8.1
----
- pkgs/by-name/sc/scala-next/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://www.firefox.com/en-US/firefox/147.0.2/releasenotes/
 
-diff --git a/pkgs/by-name/sc/scala-next/package.nix b/pkgs/by-name/sc/scala-next/package.nix
-index fcbad76bd645..82ac76e12e8c 100644
---- a/pkgs/by-name/sc/scala-next/package.nix
-+++ b/pkgs/by-name/sc/scala-next/package.nix
-@@ -1,10 +1,10 @@
- { scala, fetchurl }:
- 
- scala.bare.overrideAttrs (oldAttrs: {
--  version = "3.7.3";
-+  version = "3.8.1";
-   pname = "scala-next";
-   src = fetchurl {
-     inherit (oldAttrs.src) url;
--    hash = "sha256-KmIgDOX4TtioGvcDJ0+sGxq+fFqlKM/hZNBb0Q+7Z8A=";
-+    hash = "sha256-6RdU/L3zUQE7uiC7T1q8TptJCoMnKxk84CLXQ9Q0Ao8=";
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484449
+base-commit: 88097c3e7404a3ac3969c7dff8ef0c5b5dda9362
