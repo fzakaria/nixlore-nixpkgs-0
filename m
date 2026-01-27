@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-01-21
-Date: Tue, 27 Jan 2026 15:23:09 +0000
-Message-ID: <482364.c3805833007@nixpkgs.nixlore.dev>
-In-Reply-To: <482364@nixpkgs.nixlore.dev>
-References: <482364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] managarr: 0.6.3 -> 0.7.0
+Date: Tue, 27 Jan 2026 16:14:24 +0000
+Message-ID: <482515.merged.1769530464@nixpkgs.nixlore.dev>
+In-Reply-To: <482515@nixpkgs.nixlore.dev>
+References: <482515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482364#issuecomment-3805833007
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482515
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/952.html
+Merged into master as 9dbd9c8553b5a3ffff791df15228781235cf6fb8.
