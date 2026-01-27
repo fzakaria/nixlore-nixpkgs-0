@@ -1,47 +1,70 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xen: patch with XSAs 477 and 479
-Date: Tue, 27 Jan 2026 12:06:41 +0000
-Message-ID: <484370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xen: patch with XSA-477
+Date: Tue, 27 Jan 2026 12:06:42 +0000
+Message-ID: <484370.patch.856fb3c740b7@nixpkgs.nixlore.dev>
+In-Reply-To: <484370@nixpkgs.nixlore.dev>
+References: <484370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484370/commits/856fb3c740b70264459e5967f7ab2c964e421aef
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[XSA-477](https://xenbits.xenproject.org/xsa/advisory-477.html): [CVE-2025-58150](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-58150)
+            Xen Security Advisory CVE-2025-58150 / XSA-477
 
-[XSA-479](https://xenbits.xenproject.org/xsa/advisory-479.html): [CVE-2026-23553](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-23553)
+           x86: buffer overrun with shadow paging + tracing
 
-## Things done
+Shadow mode tracing code uses a set of per-CPU variables to avoid
+cumbersome parameter passing.  Some of these variables are written to
+with guest controlled data, of guest controllable size.  That size can
+be larger than the variable, and bounding of the writes was missing.
 
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+The exact effects depend on what's adjacent to the variables in
+question.  The most likely effects are bogus trace data, but none of
+privilege escalation, information leaks, or Denial of Service (DoS) can
+be excluded without detailed analysis of the particular build of Xen.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Only x86 systems are vulnerable.  Arm systems are not vulnerable.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Only HVM guests running in shadow paging mode and with tracing enabled
+can leverage the vulnerability.
 
+Running HVM guests in HAP mode only will avoid the vulnerability.
+
+Not enabling tracing will also avoid the vulnerability.  Tracing is
+enabled by the "tbuf_size=" command line option, or by running tools
+like xentrace or xenbaked in Dom0.  Note that on a running system
+stopping xentrace / xenbaked would disable tracing.  For xentrace,
+however, this additionally requires that it wasn't started with the -x
+option.  Stopping previously enabled tracing can of course only prevent
+future damage; prior damage may have occurred and may manifest only
+later.
+
+This issue was discovered by Jan Beulich of SUSE.
+
+https://xenbits.xenproject.org/xsa/advisory-477.html
+
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484370
-base-commit: 2d027a414e9853abba03ec0bbf2385f6c301e7e0
+ pkgs/by-name/xe/xen/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 03c634a84b7a..3bf74621e08a 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -186,6 +186,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
+ 
++    # XSA #477
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa477.patch";
++      hash = "sha256-c9i61GvHPiLwMGvd+5IKgUwyu/NPub+mtnxUPHW/HhI=";
++    })
++
+     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
+     (fetchpatch {
+       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
