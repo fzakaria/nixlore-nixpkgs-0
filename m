@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.38.1 -> 0.40.0
-Date: Tue, 27 Jan 2026 17:12:19 +0000
-Message-ID: <482182.c3806432413@nixpkgs.nixlore.dev>
-In-Reply-To: <482182@nixpkgs.nixlore.dev>
-References: <482182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: librewolf-unwrapped-147.0-1
+Date: Tue, 27 Jan 2026 17:37:37 +0000
+Message-ID: <482250.c3806555166@nixpkgs.nixlore.dev>
+In-Reply-To: <482250@nixpkgs.nixlore.dev>
+References: <482250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482182#issuecomment-3806432413
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3806555166
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow, that one sat in the queue for days O.o
+I could build it on my machine and lld used less than 10 GB of memory.
