@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Tue, 27 Jan 2026 11:49:52 +0000
-Message-ID: <479368.rc2731634850@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 12:03:24 +0000
+Message-ID: <479368.rc2731689101@nixpkgs.nixlore.dev>
 In-Reply-To: <479368.rc2731216038@nixpkgs.nixlore.dev>
 References: <479368@nixpkgs.nixlore.dev> <479368.rc2731216038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731634850
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731689101
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 > +#!/usr/bin/env nix-shell
 > +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
 
-I think the main problem is the script is impure. I am not too sure about the policy of impurity in nixpkgs, but I would assume it's a dead against no.
+Thanks, I tried it and it works now, I wonder why it failed for me last time.
