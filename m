@@ -1,17 +1,15 @@
-From: "Noah765" <Noah765@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rinf_cli: 8.8.1 -> 8.9.0
-Date: Tue, 27 Jan 2026 19:34:50 +0000
-Message-ID: <484478.r3713093614@nixpkgs.nixlore.dev>
-In-Reply-To: <484478@nixpkgs.nixlore.dev>
-References: <484478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.efl: fix build with gcc 15
+Date: Tue, 27 Jan 2026 19:35:23 +0000
+Message-ID: <484167.merged.1769542523@nixpkgs.nixlore.dev>
+In-Reply-To: <484167@nixpkgs.nixlore.dev>
+References: <484167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484478#pullrequestreview-3713093614
-X-GitHub-Login: Noah765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Noah765 <Noah765@users.noreply.github.com>
+Merged into master as 3a80d6ba7a3aa58295a386d1d17ff8012c29ffce.
