@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.appium-python-client: 5.2.4 -> 5.2.5
-Date: Tue, 27 Jan 2026 21:49:53 +0000
-Message-ID: <484476.r3713619342@nixpkgs.nixlore.dev>
-In-Reply-To: <484476@nixpkgs.nixlore.dev>
-References: <484476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook-desktop: 26.1.13 -> 26.1.27
+Date: Tue, 27 Jan 2026 21:50:31 +0000
+Message-ID: <484517.r3713622166@nixpkgs.nixlore.dev>
+In-Reply-To: <484517@nixpkgs.nixlore.dev>
+References: <484517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484476#pullrequestreview-3713619342
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484517#pullrequestreview-3713622166
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: Parth <Parth@users.noreply.github.com>
