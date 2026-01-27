@@ -1,17 +1,17 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner: 1.1.0 -> 2.1.0
-Date: Tue, 27 Jan 2026 16:45:02 +0000
-Message-ID: <484414.c3806275568@nixpkgs.nixlore.dev>
-In-Reply-To: <484414@nixpkgs.nixlore.dev>
-References: <484414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.9872 -> 11.0.16.9890
+Date: Tue, 27 Jan 2026 16:46:01 +0000
+Message-ID: <484153.r3712301354@nixpkgs.nixlore.dev>
+In-Reply-To: <484153@nixpkgs.nixlore.dev>
+References: <484153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484414#issuecomment-3806275568
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484153#pullrequestreview-3712301354
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this breaks a lot of things, e.g., `ocamlPackages.index`.
+Approved.
 
-It does cause a large rebuild. `nixpkgs-review` is showing a few errors from `ocamlformat`, butt when I build it locally it works. Should I just continue to include `cmdliner_1_1` for those packages?
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
