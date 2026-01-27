@@ -1,27 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: add enableHardening option
-Date: Tue, 27 Jan 2026 16:27:22 +0000
-Message-ID: <484382.rc2732842831@nixpkgs.nixlore.dev>
-In-Reply-To: <484382.rc2732755182@nixpkgs.nixlore.dev>
-References: <484382@nixpkgs.nixlore.dev> <484382.rc2732755182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
+Date: Tue, 27 Jan 2026 16:30:17 +0000
+Message-ID: <484433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484382#discussion_r2732842831
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -588,6 +589,22 @@ in
-> [...]
-> +          These include limiting access to the filesystem, devices and network
-> +          capabilities.
-> +
-> +          ::: {.note}
-> +          Disabling this will increase the potential attack surface if the
-> +          wpa_supplicant daemon becomes compromised, but it may be necessary
-> +          for more complex enterprise networks (for example requiring
-> +          access to mutable files, smart cards o TPM devices).
+Bot-based backport to `release-25.11`, triggered by a label in #483254.
 
-Fixed.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484433
+base-commit: 7726cdf07fde7a32697c460dcf6b8c68876f6743
