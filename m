@@ -1,61 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.lark: 1.2.2 -> 1.3.1
-Date: Tue, 27 Jan 2026 11:04:49 +0000
-Message-ID: <484354.patch.dac948104137@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.pycep-parser: 0.5.1 -> 0.7.0
+Date: Tue, 27 Jan 2026 11:04:50 +0000
+Message-ID: <484354.patch.b40e900df0b0@nixpkgs.nixlore.dev>
 In-Reply-To: <484354@nixpkgs.nixlore.dev>
 References: <484354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484354/commits/dac948104137299d20666332d6fa40e6e99a2f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484354/commits/b40e900df0b0affeb0bfd6ada0419e72285486b8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lark-parser/lark/releases/tag/1.3.1
+Changelog: https://github.com/gruebel/pycep/blob/0.7.0/CHANGELOG.md
 ---
- .../development/python-modules/lark/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../python-modules/pycep-parser/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lark/default.nix b/pkgs/development/python-modules/lark/default.nix
-index ae628d9e4a74..c34677b000ca 100644
---- a/pkgs/development/python-modules/lark/default.nix
-+++ b/pkgs/development/python-modules/lark/default.nix
-@@ -4,24 +4,33 @@
+diff --git a/pkgs/development/python-modules/pycep-parser/default.nix b/pkgs/development/python-modules/pycep-parser/default.nix
+index 4aa0f240cca0..2fe35cfac009 100644
+--- a/pkgs/development/python-modules/pycep-parser/default.nix
++++ b/pkgs/development/python-modules/pycep-parser/default.nix
+@@ -4,27 +4,27 @@
+   buildPythonPackage,
    fetchFromGitHub,
+   lark,
+-  poetry-core,
+   pytestCheckHook,
    regex,
-   setuptools,
-+  setuptools-scm,
+   typing-extensions,
++  uv-build,
  }:
  
  buildPythonPackage rec {
-   pname = "lark";
--  version = "1.2.2";
-+  version = "1.3.1";
+   pname = "pycep-parser";
+-  version = "0.5.1";
++  version = "0.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lark-parser";
-     repo = "lark";
+     owner = "gruebel";
+     repo = "pycep";
      tag = version;
--    hash = "sha256-02NX/2bHTYSVTDLLudJmEU2DcQNn0Ke+5ayilKLlwqA=";
-+    hash = "sha256-JDtLSbVjypaHqamkknHDSql1GTMf1LA4TgJXqTn4Q20=";
+-    hash = "sha256-yCcJUN+gDeuifFoYyFsS5Ak/AYxLo0Q8edmhFYfi/eA=";
++    hash = "sha256-pEFgpLfGcJhUWfs/nG1r7GfIS045cfNh7MVQokluXmM=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools-scm>=9.2.2" "setuptools-scm"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ uv-build ];
  
-   # Optional import, but fixes some re known bugs & allows advanced regex features
--  propagatedBuildInputs = [ regex ];
-+  dependencies = [ regex ];
- 
-   pythonImportsCheck = [
-     "lark"
+-  propagatedBuildInputs = [
++  dependencies = [
+     lark
+     regex
+     typing-extensions
