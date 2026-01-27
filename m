@@ -1,19 +1,24 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-plz: 0.3.151 -> 0.3.153
-Date: Tue, 27 Jan 2026 08:57:08 +0000
-Message-ID: <484207.r3709934505@nixpkgs.nixlore.dev>
-In-Reply-To: <484207@nixpkgs.nixlore.dev>
-References: <484207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] brainflow: 5.20.0 -> 5.20.1
+Date: Tue, 27 Jan 2026 08:58:30 +0000
+Message-ID: <484319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484207#pullrequestreview-3709934505
-X-GitHub-Login: chrjabs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #483844.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484319
+base-commit: dc70a905f9788ac2ebfbe3ccf37113ed5b74cbcc
