@@ -1,48 +1,54 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "Coca" <me@coca.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.thumbfast-vanilla-osc: init at 0-unstable-2025-02-04
-Date: Tue, 27 Jan 2026 13:03:50 +0000
-Message-ID: <484379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.thumbfast-vanilla-osc: init at 0-unstable-2025-02-04
+Date: Tue, 27 Jan 2026 13:03:51 +0000
+Message-ID: <484379.patch.8c5b78a04e7e@nixpkgs.nixlore.dev>
+In-Reply-To: <484379@nixpkgs.nixlore.dev>
+References: <484379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484379/commits/8c5b78a04e7e5b56b0d560907aab0f08ae852ac6
 X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Currently users of `mpvScripts.thumbfast` have to pull in this script from a separate branch in thumbfast if they want to use the vanilla UI. License is not specified in the branch, but its only minor modifications of the [LGPL licensed](https://github.com/mpv-player/mpv/blob/master/Copyright#L5-L7) [osc.lua](https://github.com/mpv-player/mpv/blob/master/player/lua/osc.lua).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484379
-base-commit: 000f30904f095b5b107f5248102400b8844067d7
+ .../mp/mpv/scripts/thumbfast-vanilla-osc.nix  | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpv/scripts/thumbfast-vanilla-osc.nix
+
+diff --git a/pkgs/by-name/mp/mpv/scripts/thumbfast-vanilla-osc.nix b/pkgs/by-name/mp/mpv/scripts/thumbfast-vanilla-osc.nix
+new file mode 100644
+index 000000000000..3754fc9920d6
+--- /dev/null
++++ b/pkgs/by-name/mp/mpv/scripts/thumbfast-vanilla-osc.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  buildLua,
++}:
++
++buildLua {
++  pname = "thumbfast-vanilla-osc";
++  version = "0-unstable-2025-02-04";
++
++  src = fetchFromGitHub {
++    owner = "po5";
++    repo = "thumbfast";
++    rev = "9d78edc167553ccea6290832982d0bc15838b4ac";
++    hash = "sha256-AG3w5B8lBcSXV4cbvX3nQ9hri/895xDbTsdaqF+RL64=";
++  };
++  passthru.updateScript = unstableGitUpdater { branch = "vanilla-osc"; };
++
++  scriptPath = "player/lua/osc.lua";
++
++  meta = {
++    description = "Modified version of the vanilla UI with thumbfast support";
++    homepage = "https://github.com/po5/thumbfast";
++    # License not stated explicitly, but is a derivative of https://github.com/mpv-player/mpv/blob/master/player/lua/osc.lua
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ coca ];
++  };
++}
