@@ -1,61 +1,53 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_gnome-control-center:_49.3_=E2=86=92_49.4?=
-Date: Tue, 27 Jan 2026 08:53:19 +0000
-Message-ID: <484316.patch.fb39dd05d6c9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_folks:_0.15.9_=E2=86=92_0.15.12?=
+Date: Tue, 27 Jan 2026 08:53:20 +0000
+Message-ID: <484316.patch.2e4265618bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <484316@nixpkgs.nixlore.dev>
 References: <484316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484316/commits/fb39dd05d6c973e9f9a4c7ef50c7b00379e76920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484316/commits/2e4265618bd6af7c1665b998e009bc9a4ed1b21a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/49.3...49.4
+https://gitlab.gnome.org/GNOME/folks/-/compare/0.15.9...0.15.12
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/fo/folks/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index c2f654a61659..2d84429ee513 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -3,7 +3,6 @@
-   lib,
-   stdenv,
-   replaceVars,
--  fetchpatch,
-   accountsservice,
-   adwaita-icon-theme,
-   blueprint-compiler,
-@@ -77,11 +76,11 @@
+diff --git a/pkgs/by-name/fo/folks/package.nix b/pkgs/by-name/fo/folks/package.nix
+index 92b656c51b47..25e649f26753 100644
+--- a/pkgs/by-name/fo/folks/package.nix
++++ b/pkgs/by-name/fo/folks/package.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "49.3";
-+  version = "49.4";
+   pname = "folks";
+-  version = "0.15.9";
++  version = "0.15.12";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-z5PTcWT6LhC+bwjxXrkXsfHqf53Zusfen/3YEvqNnPw=";
-+    hash = "sha256-Exl15f3dII86MPdmocZn+Ms/FbaJqGjShaZBojQgSwI=";
+     url = "mirror://gnome/sources/folks/${lib.versions.majorMinor finalAttrs.version}/folks-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-IxGzc1XDUfM/Fj/cOUh0oioKBoLDGUk9bYpuQgcRQV8=";
++    hash = "sha256-IfROK9q7Huf45Bu5ltEKx9rzXHjEmBd9sMAPWAogqRQ=";
    };
  
-   patches = [
-@@ -90,15 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit glibc tzdata shadow;
-       inherit cups networkmanagerapplet;
-     })
--
--    # Fix crash when switching to hands-free mode on a bluetooth headset
--    (fetchpatch {
--      name = "fix-bluetooth-handsfree-crash.patch";
--      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/merge_requests/31.patch";
--      hash = "sha256-jFbItlXT05nnp825R/HvsWDFxAMzL4z36CsxhQ2sEIY=";
--      stripLen = 1;
--      extraPrefix = "subprojects/gvc/";
--    })
+   nativeBuildInputs = [
+@@ -90,11 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dtests=${lib.boolToString (finalAttrs.finalPackage.doCheck && stdenv.hostPlatform.isLinux)}"
    ];
  
-   nativeBuildInputs = [
+-  # backends/eds/lib/libfolks-eds.so.26.0.0.p/edsf-persona-store.c:10697:4:
+-  # error: call to undeclared function 'folks_persona_store_set_is_user_set_default';
+-  # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+-
+   # Checks last re-enabled in https://github.com/NixOS/nixpkgs/pull/279843, but timeouts in tests still
+   # occur inconsistently
+   doCheck = false;
