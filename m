@@ -1,15 +1,19 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmu: 1.2.1 -> 1.3.0
-Date: Tue, 27 Jan 2026 09:46:08 +0000
-Message-ID: <483624.merged.1769507168@nixpkgs.nixlore.dev>
-In-Reply-To: <483624@nixpkgs.nixlore.dev>
-References: <483624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXvMC: 1.0.14 -> 1.0.15
+Date: Tue, 27 Jan 2026 09:46:33 +0000
+Message-ID: <484009.r3710162216@nixpkgs.nixlore.dev>
+In-Reply-To: <484009@nixpkgs.nixlore.dev>
+References: <484009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484009#pullrequestreview-3710162216
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54478f4a1b7c2e92b25d4debe53e19e857205349.
+Approved.
+
+Fixes for the meson build system
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
