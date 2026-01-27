@@ -1,48 +1,69 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.py-key-value-aio: drop pytest-xdist due to test crashes
-Date: Tue, 27 Jan 2026 03:31:23 +0000
-Message-ID: <484275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.py-key-value-aio: drop pytest-xdist
+Date: Tue, 27 Jan 2026 03:31:24 +0000
+Message-ID: <484275.patch.ab99ecdf5395@nixpkgs.nixlore.dev>
+In-Reply-To: <484275@nixpkgs.nixlore.dev>
+References: <484275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275/commits/ab99ecdf5395e0117d94c0fa07c7df166f0c5344
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-async tests crash randomly, see https://github.com/strawgate/py-key-value/issues/266
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+see https://github.com/strawgate/py-key-value/issues/266
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484275
-base-commit: d90dc4a9811d932ffebca6c9ce78d686b3a99bae
+ .../py-key-value-aio/default.nix               | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
+index fbfc67f3e665..ca7f2530637e 100644
+--- a/pkgs/development/python-modules/py-key-value-aio/default.nix
++++ b/pkgs/development/python-modules/py-key-value-aio/default.nix
+@@ -58,7 +58,6 @@
+   inline-snapshot,
+   py-key-value-shared-test,
+   pytest-asyncio,
+-  pytest-xdist,
+   pytestCheckHook,
+ }:
+ 
+@@ -81,6 +80,18 @@ buildPythonPackage (finalAttrs: {
+       --replace-fail \
+         "uv_build>=0.8.2,<0.9.0" \
+         "uv_build"
++  ''
++  # Tests fail when using pytest-xdist ('Worker crashes')
++  # https://github.com/strawgate/py-key-value/issues/266
++  + ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        '"-n=auto",' \
++        ""
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        '"--dist=loadfile",' \
++        ""
+   '';
+ 
+   build-system = [
+@@ -160,7 +171,6 @@ buildPythonPackage (finalAttrs: {
+     inline-snapshot
+     py-key-value-shared-test
+     pytest-asyncio
+-    pytest-xdist
+     pytestCheckHook
+   ]
+   ++ finalAttrs.passthru.optional-dependencies.disk
+@@ -183,6 +193,10 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # keyring.errors.PasswordSetError: Can't store password on keychain: (-61, 'Unknown Error')
+     "tests/stores/keyring/test_keyring.py"
++
++    # Worker crashes
++    # https://github.com/strawgate/py-key-value/issues/266
++    "tests/stores/rocksdb/test_rocksdb.py"
+   ];
+ 
+   meta = {
