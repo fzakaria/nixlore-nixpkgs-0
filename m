@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshtasticd: 2.7.16.a597230 -> 2.7.18.fb3bf78
-Date: Tue, 27 Jan 2026 07:25:59 +0000
-Message-ID: <484181.merged.1769498759@nixpkgs.nixlore.dev>
-In-Reply-To: <484181@nixpkgs.nixlore.dev>
-References: <484181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] mysql84: 8.4.7 -> 8.4.8, mysql80: 8.0.44 -> 8.0.45
+Date: Tue, 27 Jan 2026 07:28:07 +0000
+Message-ID: <484303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484181
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5767c3710d60604b163908375970cd5e6bd89fcf.
+Bot-based backport to `release-25.11`, triggered by a label in #482423.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484303
+base-commit: a11bc7993d91cf8d46baf4a58aed0090c1eb59bc
