@@ -1,31 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.aiovodafone: 3.0.0 -> 3.1.1
-Date: Tue, 27 Jan 2026 11:38:08 +0000
-Message-ID: <484344.c3804684515@nixpkgs.nixlore.dev>
-In-Reply-To: <484344@nixpkgs.nixlore.dev>
-References: <484344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.11.5 -> 0.11.6
+Date: Tue, 27 Jan 2026 11:38:20 +0000
+Message-ID: <484182.r3710673544@nixpkgs.nixlore.dev>
+In-Reply-To: <484182@nixpkgs.nixlore.dev>
+References: <484182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484344#issuecomment-3804684515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484182#pullrequestreview-3710673544
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+rocks.nvim failure is a flaky test that will be fixed with the next release.
 
-Command: `nixpkgs-review pr 484344`
-Commit: `e90562a354c3b60c4cbdb5470259c75bb506b8bf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.aiovodafone
-- python313Packages.aiovodafone.dist
-- python314Packages.aiovodafone
-- python314Packages.aiovodafone.dist
-- tests.home-assistant-component-tests.vodafone_station
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
