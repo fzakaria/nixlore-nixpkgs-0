@@ -1,27 +1,51 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] installFonts: init hook (also migrate fonts as proof of concept)
-Date: Tue, 27 Jan 2026 20:38:35 +0000
-Message-ID: <484477.rc2733739971@nixpkgs.nixlore.dev>
-In-Reply-To: <484477.patch.ed2072a5206e@nixpkgs.nixlore.dev>
-References: <484477@nixpkgs.nixlore.dev> <484477.patch.ed2072a5206e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dioxus-cli: use --suffix for wasm-bindgen-cli PATH
+Date: Tue, 27 Jan 2026 20:38:39 +0000
+Message-ID: <484482.c3807424071@nixpkgs.nixlore.dev>
+In-Reply-To: <484482@nixpkgs.nixlore.dev>
+References: <484482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484477#discussion_r2733739971
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484482#issuecomment-3807424071
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
-> @@ -0,0 +1,51 @@
-> [...]
-> +        installFont 'bdf' "$out/share/fonts/misc"
-> +        installFont 'otb' "$out/share/fonts/misc"
-> +        installFont 'psf' "$out/share/consolefonts"
-> +
-> +        if [ -n "${webfont-}" ]; then
-> +            installFont 'woff' "$webfont/share/fonts/woff"
-> +            installFont 'woff2' "$webfont/share/fonts/woff2"
-> +        fi
+## `nixpkgs-review` result
 
-nit: indentation
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484482`
+Commit: [`ff3b44142a88d36b029e2f375b14455933243dfb`](https://github.com/NixOS/nixpkgs/commit/ff3b44142a88d36b029e2f375b14455933243dfb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff3b44142a88d36b029e2f375b14455933243dfb..pull/484482/head))
+Merge: [`1e2fcc62da956575dcb4c84eb4b462dfa15e92a5`](https://github.com/NixOS/nixpkgs/commit/1e2fcc62da956575dcb4c84eb4b462dfa15e92a5)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21411294460
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dioxus-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dioxus-cli
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dioxus-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- dioxus-cli
