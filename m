@@ -1,50 +1,67 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus: add libcap_ng for libaudit support
-Date: Tue, 27 Jan 2026 19:56:01 +0000
-Message-ID: <484488.patch.8b12135314e8@nixpkgs.nixlore.dev>
-In-Reply-To: <484488@nixpkgs.nixlore.dev>
-References: <484488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-25.11] keycloak.plugins: add new plugins from extensions page
+Date: Tue, 27 Jan 2026 19:57:08 +0000
+Message-ID: <484481.c3807240592@nixpkgs.nixlore.dev>
+In-Reply-To: <484481@nixpkgs.nixlore.dev>
+References: <484481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484488/commits/8b12135314e873438725e2a9eb0c6b0b018d0d86
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484481#issuecomment-3807240592
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dbus meson.build requires both libaudit and libcap-ng when libaudit
-support is enabled:
+## `nixpkgs-review` result
 
-    have_libaudit = libaudit_ok and cap_ng_ok
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-While the audit package itself depends on libcap_ng, that dependency
-doesn't make libcap_ng available in dbus's build environment. Adding it
-explicitly fixes the build failure:
+Command: `nixpkgs-review pr 484481 -p keycloak.plugins.keycloak-orgs -p keycloak.plugins.keycloak-2fa-sms-authenticator -p keycloak.plugins.keycloak-enforce-mfa-authenticator -p keycloak.plugins.keycloak-config-cli -p keycloak.plugins.keycloak-secrets-vault-provider`
+Commit: [`023f9aa8914217270d55091123a59bfe5e3982fe`](https://github.com/NixOS/nixpkgs/commit/023f9aa8914217270d55091123a59bfe5e3982fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/023f9aa8914217270d55091123a59bfe5e3982fe..pull/484481/head))
+Merge: [`4fa40a1e75993e22de3a9ffb4142ae3814dcd53b`](https://github.com/NixOS/nixpkgs/commit/4fa40a1e75993e22de3a9ffb4142ae3814dcd53b)
 
-    Library cap-ng found: NO
-    meson.build:556:8: ERROR: Problem encountered: libaudit support
-    requested but not found
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21411477704
+
 ---
- pkgs/by-name/db/dbus/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 4efedb9106fe..4c840ff27f6a 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -7,6 +7,7 @@
-   enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
-   systemdMinimal,
-   audit,
-+  libcap_ng,
-   libapparmor,
-   dbus,
-   docbook_xml_dtd_44,
-@@ -81,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     audit
-     libapparmor
-+    libcap_ng
-   ];
-   # ToDo: optional selinux?
- 
+  :white_check_mark: 5 packages built:
+
+- keycloak.plugins.keycloak-2fa-sms-authenticator
+- keycloak.plugins.keycloak-config-cli
+- keycloak.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.plugins.keycloak-orgs
+- keycloak.plugins.keycloak-secrets-vault-provider
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- keycloak.plugins.keycloak-2fa-sms-authenticator
+- keycloak.plugins.keycloak-config-cli
+- keycloak.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.plugins.keycloak-orgs
+- keycloak.plugins.keycloak-secrets-vault-provider
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- keycloak.plugins.keycloak-2fa-sms-authenticator
+- keycloak.plugins.keycloak-config-cli
+- keycloak.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.plugins.keycloak-orgs
+- keycloak.plugins.keycloak-secrets-vault-provider
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 5 packages built:
+
+- keycloak.plugins.keycloak-2fa-sms-authenticator
+- keycloak.plugins.keycloak-config-cli
+- keycloak.plugins.keycloak-enforce-mfa-authenticator
+- keycloak.plugins.keycloak-orgs
+- keycloak.plugins.keycloak-secrets-vault-provider
