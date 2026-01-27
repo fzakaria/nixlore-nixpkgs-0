@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charis-sil: 6.200 -> 7.000, modernize and rename to charis
-Date: Tue, 27 Jan 2026 19:48:21 +0000
-Message-ID: <467431.c3807195766@nixpkgs.nixlore.dev>
-In-Reply-To: <467431@nixpkgs.nixlore.dev>
-References: <467431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyre-fonts: 2.005 -> 2.501; modernize
+Date: Tue, 27 Jan 2026 19:48:22 +0000
+Message-ID: <467432.c3807195817@nixpkgs.nixlore.dev>
+In-Reply-To: <467432@nixpkgs.nixlore.dev>
+References: <467432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467431#issuecomment-3807195766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467432#issuecomment-3807195817
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
