@@ -1,99 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.onlinepayments-sdk-python3: init at 4.23.0
-Date: Tue, 27 Jan 2026 22:07:45 +0000
-Message-ID: <484534.patch.096e3c01ff10@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pretix.plugins.worldlinedirect: init at 1.1.0
+Date: Tue, 27 Jan 2026 22:07:46 +0000
+Message-ID: <484534.patch.95848824899e@nixpkgs.nixlore.dev>
 In-Reply-To: <484534@nixpkgs.nixlore.dev>
 References: <484534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/096e3c01ff10b55aef8844890d6e2ead276c6827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/95848824899ea5c2520b0755784a1611df348e85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency for pretix-worldlinedirect plugin.
 ---
- .../onlinepayments-sdk-python3/default.nix    | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/onlinepayments-sdk-python3/default.nix
+ .../plugins/worldlinedirect/package.nix       | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
 
-diff --git a/pkgs/development/python-modules/onlinepayments-sdk-python3/default.nix b/pkgs/development/python-modules/onlinepayments-sdk-python3/default.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
 new file mode 100644
-index 000000000000..b49d51be5f1d
+index 000000000000..d2de73989ff0
 --- /dev/null
-+++ b/pkgs/development/python-modules/onlinepayments-sdk-python3/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/pr/pretix/plugins/worldlinedirect/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pretix-plugin-build,
 +  setuptools,
-+  requests,
-+  requests-toolbelt,
-+  mockito,
-+  pytestCheckHook,
++  onlinepayments-sdk-python3,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "onlinepayments-sdk-python3";
-+  version = "4.23.0";
++buildPythonPackage rec {
++  pname = "pretix-worldlinedirect";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "wl-online-payments-direct";
-+    repo = "sdk-python3";
-+    rev = finalAttrs.version;
-+    hash = "sha256-IX9kiM5ZtX4uzW+D+Bbt8535CqMtdTtv0mpDo5Swstg=";
++    owner = "pretix";
++    repo = "pretix-worldlinedirect";
++    rev = "v${version}";
++    hash = "sha256-ofDGbRYTA2GTnVexn0dE6Iftq6+MkigOXWVR4kPUJzY=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    pretix-plugin-build
++    setuptools
++  ];
 +
 +  dependencies = [
-+    requests
-+    requests-toolbelt
-+  ];
-+
-+  nativeCheckInputs = [
-+    mockito
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # requires api key
-+    "tests/integration"
-+  ];
-+
-+  disabledTests = [
-+    # missing fixtures
-+    "testConnection_request"
-+    "testConnection_response"
++    onlinepayments-sdk-python3
 +  ];
 +
 +  pythonImportsCheck = [
-+    "onlinepayments"
++    "pretix_payonegopay"
++    "pretix_worldlinedirect"
 +  ];
 +
 +  meta = {
-+    description = "SDK to communicate with the Online Payments platform using the Online Payments Server API";
-+    homepage = "https://github.com/wl-online-payments-direct/sdk-python3";
-+    license = lib.licenses.mit;
++    description = "A pretix plugin to accept payments through Worldline Direct";
++    homepage = "https://github.com/pretix/pretix-worldlinedirect";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ hexa ];
 +  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74cebea2c223..517dd065950c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11247,6 +11247,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/online-judge-verify-helper
-       { };
- 
-+  onlinepayments-sdk-python3 =
-+    callPackage ../development/python-modules/onlinepayments-sdk-python3
-+      { };
-+
-   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
- 
-   onnx = callPackage ../development/python-modules/onnx {
++}
