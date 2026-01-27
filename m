@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.17 -> 2.6.18
-Date: Tue, 27 Jan 2026 00:59:34 +0000
-Message-ID: <484234.c3802527542@nixpkgs.nixlore.dev>
-In-Reply-To: <484234@nixpkgs.nixlore.dev>
-References: <484234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
+Date: Tue, 27 Jan 2026 01:00:26 +0000
+Message-ID: <484232.c3802529470@nixpkgs.nixlore.dev>
+In-Reply-To: <484232@nixpkgs.nixlore.dev>
+References: <484232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484234#issuecomment-3802527542
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232#issuecomment-3802529470
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HarisDotParis wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: HarisDotParis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HarisDotParis is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 484232`
+Commit: [`2e2b33262e2ef6f6ca6b4333a4804e59dae3c786`](https://github.com/NixOS/nixpkgs/commit/2e2b33262e2ef6f6ca6b4333a4804e59dae3c786) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e2b33262e2ef6f6ca6b4333a4804e59dae3c786..pull/484232/head))
+Merge: [`b11214f0b938a4343755cc207c5814ea0541a1ed`](https://github.com/NixOS/nixpkgs/commit/b11214f0b938a4343755cc207c5814ea0541a1ed)
+
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/21379513175
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgdog
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pgdog
