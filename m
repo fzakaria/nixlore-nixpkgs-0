@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport 25.11] redmine: correctly pin ruby
-Date: Tue, 27 Jan 2026 17:34:45 +0000
-Message-ID: <484445.merged.1769535285@nixpkgs.nixlore.dev>
-In-Reply-To: <484445@nixpkgs.nixlore.dev>
-References: <484445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnquery: 12.19.0 -> 12.19.2
+Date: Tue, 27 Jan 2026 17:38:24 +0000
+Message-ID: <484366.r3712577511@nixpkgs.nixlore.dev>
+In-Reply-To: <484366@nixpkgs.nixlore.dev>
+References: <484366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484445
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484366#pullrequestreview-3712577511
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b8caafae9481827eac0d71d926cc75ec3a749bf2.
+Approved.
+
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
