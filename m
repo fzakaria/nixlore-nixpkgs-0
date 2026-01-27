@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.torch: cudnn runtime compilation fails - libnvrtc not in runpath
-Date: Mon, 26 Jan 2026 23:31:02 +0000
-Message-ID: <461334.closed.1769470262@nixpkgs.nixlore.dev>
-In-Reply-To: <461334@nixpkgs.nixlore.dev>
-References: <461334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: streamline password salt & smtp password config
+Date: Tue, 27 Jan 2026 19:16:58 +0000
+Message-ID: <461261.merged.1769541418@nixpkgs.nixlore.dev>
+In-Reply-To: <461261@nixpkgs.nixlore.dev>
+References: <461261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461334
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 09795bc5895336c9e9ae51e2dd4460eb816ed6d6.
