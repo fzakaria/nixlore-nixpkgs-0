@@ -1,15 +1,24 @@
-From: "inaciomaio" <inaciomaio@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraria-server: 1.4.4.9 -> 1.4.5.0
-Date: Tue, 27 Jan 2026 19:04:05 +0000
-Message-ID: <484458.c3806976619@nixpkgs.nixlore.dev>
-In-Reply-To: <484458@nixpkgs.nixlore.dev>
-References: <484458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-key-value-aio: drop pytest-xdist due to test crashes
+Date: Tue, 27 Jan 2026 19:05:29 +0000
+Message-ID: <484275.c3806985863@nixpkgs.nixlore.dev>
+In-Reply-To: <484275@nixpkgs.nixlore.dev>
+References: <484275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484458#issuecomment-3806976619
-X-GitHub-Login: inaciomaio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275#issuecomment-3806985863
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on x86_64-linux, server starts and shows version 1.4.5.0, seems to be working fine
+> I still get crashing workers...
+> 
+> ```
+> py-key-value-aio-aarch64-darwin> ........................................................................ [ 45%]
+> py-key-value-aio-aarch64-darwin> ............................s..................[gw0] node down: Not properly terminated
+> py-key-value-aio-aarch64-darwin> F
+> py-key-value-aio-aarch64-darwin> replacing crashed worker gw0
+> ```
+
+$badword. I'll go see what's runnng around 45-47%. Worse comes to worse, I could disable doCheck for Darwin (or drop `pytest-xdist` but that will require a bit postPatch fixup as well.)
