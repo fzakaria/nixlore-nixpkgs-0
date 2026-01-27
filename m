@@ -1,50 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gi-docgen:_2025.5_=E2=86=92_2026.1?=
-Date: Tue, 27 Jan 2026 08:59:25 +0000
-Message-ID: <484320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gi-docgen:_2025.5_=E2=86=92_2026.1?=
+Date: Tue, 27 Jan 2026 08:59:26 +0000
+Message-ID: <484320.patch.8dd16a581670@nixpkgs.nixlore.dev>
+In-Reply-To: <484320@nixpkgs.nixlore.dev>
+References: <484320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484320/commits/8dd16a581670963323547acc88ff789f9c9b65de
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gi-docgen/-/compare/2025.5...2026.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Reviewed upstream diff
-- [x] Built `glib.devdoc`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484320
-base-commit: e5e5104aa7bbc22462286a2e4fc7f1ba561132b5
+ pkgs/by-name/gi/gi-docgen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gi-docgen/package.nix b/pkgs/by-name/gi/gi-docgen/package.nix
+index 7053bcd87800..cee43f9685ab 100644
+--- a/pkgs/by-name/gi/gi-docgen/package.nix
++++ b/pkgs/by-name/gi/gi-docgen/package.nix
+@@ -9,13 +9,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gi-docgen";
+-  version = "2025.5";
++  version = "2026.1";
+ 
+   pyproject = false;
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gi-docgen/${lib.versions.major version}/gi-docgen-${version}.tar.xz";
+-    hash = "sha256-JXmjP/h7Yi0Q0QLJG30OzlBjQLcONNu2UiFj4WyQrKM=";
++    hash = "sha256-wxbWwEaZl2toI5Eqrh+ypqP/olU7Qivoj7VuuIGs9Hk=";
+   };
+ 
+   depsBuildBuild = [
