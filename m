@@ -1,31 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pykoplenti: 1.4.0 -> 1.5.0
+Subject: [PATCH 07/16] jumpnbump: expand pythonPath bash array for structuredAttrs
 Date: Tue, 27 Jan 2026 11:09:15 +0000
-Message-ID: <484349.c3804549628@nixpkgs.nixlore.dev>
-In-Reply-To: <484349@nixpkgs.nixlore.dev>
-References: <484349@nixpkgs.nixlore.dev>
+Message-ID: <484355.patch.1c579fbe6fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <484355@nixpkgs.nixlore.dev>
+References: <484355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484349#issuecomment-3804549628
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355/commits/1c579fbe6fd8dd459c5e4b21a6290459c05c9870
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484349`
-Commit: `570b1f281073c377e69af0b97d75aa59249837e1`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ju/jumpnbump/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pykoplenti
-- python313Packages.pykoplenti.dist
-- python314Packages.pykoplenti
-- python314Packages.pykoplenti.dist
-- tests.home-assistant-component-tests.kostal_plenticore
+diff --git a/pkgs/by-name/ju/jumpnbump/package.nix b/pkgs/by-name/ju/jumpnbump/package.nix
+index c025e519b78e..ff09b9cf43cb 100644
+--- a/pkgs/by-name/ju/jumpnbump/package.nix
++++ b/pkgs/by-name/ju/jumpnbump/package.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation {
+     pillow
+   ];
+   preFixup = ''
+-    buildPythonPath "$out $pythonPath"
++    buildPythonPath "$out ''${pythonPath[*]}"
+   '';
+   postFixup = ''
+     wrapPythonPrograms
