@@ -1,27 +1,31 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tixati: init at 3.42
-Date: Tue, 27 Jan 2026 06:48:58 +0000
-Message-ID: <483026.rc2730510373@nixpkgs.nixlore.dev>
-In-Reply-To: <483026.patch.b40906ccaa6b@nixpkgs.nixlore.dev>
-References: <483026@nixpkgs.nixlore.dev> <483026.patch.b40906ccaa6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.1.20
+Date: Tue, 27 Jan 2026 07:06:12 +0000
+Message-ID: <482651.rc2730556555@nixpkgs.nixlore.dev>
+In-Reply-To: <482651.patch.710be23bf524@nixpkgs.nixlore.dev>
+References: <482651@nixpkgs.nixlore.dev> <482651.patch.710be23bf524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483026#discussion_r2730510373
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482651#discussion_r2730556555
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tixati/package.nix b/pkgs/by-name/ti/tixati/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/by-name/cl/claude-code-bin/package.nix b/pkgs/by-name/cl/claude-code-bin/package.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +      --replace-fail "Exec=tixati" "Exec=$out/bin/tixati"
+> +      # Only patch interpreter (not RPATH) to avoid corrupting Bun's embedded bytecode.
+> +      lib.optionalString stdenv.hostPlatform.isLinux ''
+> +        patchelf --set-interpreter ${glibc}/lib/ld-linux-${
+> +          if stdenv.hostPlatform.isx86_64 then "x86-64.so.2" else "aarch64.so.1"
+> +        } $out/bin/claude
+> +      ''
+> +    }
 > +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Simple and Easy to Use Bittorrent Client";
-> +    homepage = "https://www.tixati.com/";
 
-a `downloadPage` entry can be added pointing to https://tixati.com/linux
+I think we can just use autoPatchelfHook instead.
+
+```suggestion
+
+```
