@@ -1,33 +1,28 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ladybugdb, python3Packages.real-ladybug: init at 0.14.1
-Date: Tue, 27 Jan 2026 18:01:17 +0000
-Message-ID: <484447.c3806666684@nixpkgs.nixlore.dev>
-In-Reply-To: <484447@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: add missing gettext dependency
+Date: Tue, 27 Jan 2026 18:02:30 +0000
+Message-ID: <484456.c3806672325@nixpkgs.nixlore.dev>
+In-Reply-To: <484456@nixpkgs.nixlore.dev>
+References: <484456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447#issuecomment-3806666684
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484456#issuecomment-3806672325
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Could you post text of those error messages instead of images?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I could. But the screenshots were mostly to show the warnings and it's successful suppression.
 
-Command: `nixpkgs-review pr 484447`
-Commit: `7a28a0404a34977454c75265a56c10b76f6994b2`
+> What are the consequences of it using .po files?
 
----
-### `x86_64-linux`
+AFAIK there might exist performance penalty.
+- Text-based .po files requires parsing on every time it starts
+- .po files remain in memory as parsed text structures
+- .mo files can be memory-mapped and accessed more efficiently
+- possibly necessary for proper i18n support (but I don't know the specifics)
 
-  :white_check_mark: 7 packages built:
-
-- ladybugdb
-- ladybugdb.dev
-- ladybugdb.lib
-- python313Packages.real-ladybug
-- python313Packages.real-ladybug.dist
-- python314Packages.real-ladybug
-- python314Packages.real-ladybug.dist
+I picked this issue from looking into Godot logs.
+It is displayed in `yellow`, even if it wasn't that important, suppressing it is good.
