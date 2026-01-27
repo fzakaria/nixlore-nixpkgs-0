@@ -1,66 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pretix.plugins.payone: init at 1.4.1
-Date: Tue, 27 Jan 2026 22:07:47 +0000
-Message-ID: <484534.patch.023a7c34cce5@nixpkgs.nixlore.dev>
-In-Reply-To: <484534@nixpkgs.nixlore.dev>
-References: <484534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.uucp: modernize
+Date: Tue, 27 Jan 2026 22:07:49 +0000
+Message-ID: <484536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/023a7c34cce5be07f8b5973f162e91d850d5cad2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484536
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pr/pretix/plugins/payone/package.nix      | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretix/plugins/payone/package.nix
+change to finalAttrs, replace throw with meta.broken, use pname and version instead of name
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/payone/package.nix b/pkgs/by-name/pr/pretix/plugins/payone/package.nix
-new file mode 100644
-index 000000000000..02f4c23a4fd6
---- /dev/null
-+++ b/pkgs/by-name/pr/pretix/plugins/payone/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pretix-plugin-build,
-+  setuptools,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pretix-payone";
-+  version = "1.4.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pretix";
-+    repo = "pretix-payone";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-8DXORej+OJ65l/KGcanavHU4rabK9qTSnRPbdCidkgQ=";
-+  };
-+
-+  build-system = [
-+    pretix-plugin-build
-+    setuptools
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pretix_payone"
-+  ];
-+
-+  meta = {
-+    description = "Pretix payment plugin for PAYONE";
-+    homepage = "https://github.com/pretix/pretix-payone";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+})
+#485742
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484536
+base-commit: 2ac076a2d71102d07be269d06abb755073c3a8b0
