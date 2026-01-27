@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
-Date: Tue, 27 Jan 2026 17:29:50 +0000
-Message-ID: <484450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
+Date: Tue, 27 Jan 2026 17:29:51 +0000
+Message-ID: <484368.c3806515904@nixpkgs.nixlore.dev>
+In-Reply-To: <484368@nixpkgs.nixlore.dev>
+References: <484368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484368#issuecomment-3806515904
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484368.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/484450
-base-commit: b2083679ec9c026f87a8a8a5d888d62f7744e289
+Successfully created backport PR for `release-25.11`:
+- #484450
