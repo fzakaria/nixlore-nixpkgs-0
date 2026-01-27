@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: 0.70.2 -> 0.72.0
-Date: Tue, 27 Jan 2026 14:05:42 +0000
-Message-ID: <479231.merged.1769522742@nixpkgs.nixlore.dev>
-In-Reply-To: <479231@nixpkgs.nixlore.dev>
-References: <479231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 27 Jan 2026 14:45:41 +0000
+Message-ID: <479368.rc2732375535@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.rc2731216038@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.rc2731216038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479231
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2732375535
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6377646d205acccf4db841fe6ac1d83a1ad477a3.
+> diff --git a/pkgs/by-name/hy/hytale-launcher/update.sh b/pkgs/by-name/hy/hytale-launcher/update.sh
+> @@ -0,0 +1,45 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
+
+> I can't follow why `--pure` should not be used here. Why is it better to not use `--pure`?
+
+It should, I have gotten mixed up. To be fair I have had been busy in the past few days...
