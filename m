@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: Rename to abseil-cpp_202508
-Date: Tue, 27 Jan 2026 00:11:26 +0000
-Message-ID: <484216.c3802397076@nixpkgs.nixlore.dev>
-In-Reply-To: <484216@nixpkgs.nixlore.dev>
-References: <484216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: Add optional abseil-cpp support
+Date: Tue, 27 Jan 2026 00:11:27 +0000
+Message-ID: <484228.c3802397111@nixpkgs.nixlore.dev>
+In-Reply-To: <484228@nixpkgs.nixlore.dev>
+References: <484228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484216#issuecomment-3802397076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484228#issuecomment-3802397111
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
