@@ -1,27 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pdfding: init
-Date: Tue, 27 Jan 2026 10:45:28 +0000
-Message-ID: <481927.rc2731394809@nixpkgs.nixlore.dev>
-In-Reply-To: <481927.rc2713007951@nixpkgs.nixlore.dev>
-References: <481927@nixpkgs.nixlore.dev> <481927.rc2713007951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
+Date: Tue, 27 Jan 2026 11:40:14 +0000
+Message-ID: <481677.c3804692859@nixpkgs.nixlore.dev>
+In-Reply-To: <481677@nixpkgs.nixlore.dev>
+References: <481677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481927#discussion_r2731394809
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#issuecomment-3804692859
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pdfding.nix b/nixos/modules/services/web-apps/pdfding.nix
-> @@ -0,0 +1,459 @@
-> [...]
-> +    users.groups.${cfg.group} = { };
-> +
-> +    services.pdfding.envFiles = [ envFile ];
-> +
-> +    systemd.services.pdfding = {
-> +      description = "PdfDing Web Service";
-> +      after = [ "network.target" ];
-> +      bindsTo = lib.optionals (usePostgres && cfg.database.createLocally) [ "postgresql.target" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Let me know Sandro if this is a blocker.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2749
