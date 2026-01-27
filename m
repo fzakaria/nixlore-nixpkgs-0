@@ -1,57 +1,81 @@
 From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] workflows/eval: Ensure NixOS modules meta is valid
-Date: Tue, 27 Jan 2026 15:57:39 +0000
-Message-ID: <484416.patch.dc44107448b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] maintainer-list: Fix M0ustach3 maintainer entry
+Date: Tue, 27 Jan 2026 15:57:40 +0000
+Message-ID: <484416.patch.647e08cfb442@nixpkgs.nixlore.dev>
 In-Reply-To: <484416@nixpkgs.nixlore.dev>
 References: <484416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484416/commits/dc44107448b5c8d65fb46509bebc1da183203c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484416/commits/647e08cfb4427d738b0fa54aab2299cce14ce6c7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As observed in #484155, it was possible for broken meta information to
-slip its way into the NixOS modules system. It looks like that data was
-never checked. At this point I wonder if it ever was *used* in a
-programmatic manner, given how long it took for it to get noticed.
+Two different PRs, two different issues.
 
-This simple check causes the results to be evaluated in a format that
-isn't "Nix-brained". Not using `--json` *could* allow `<LAMBDA>` to be
-in the output, which is AFAICT undesirable.
+The first PR, chronologically-merged-in, #426687 introduced a new
+module, and while reviewers “reviewed” the `meta.maintainers` entry,
+they did not notice the maintainer was not in the maintainers list file.
 
-```
- $ nix-instantiate --strict --eval --expr '{ x = a: a; }'
-{ x = <LAMBDA>; }
+ - https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2311053832
 
- $ nix-instantiate --strict --eval --expr --json '{ x = a: a; }'
-error:
-       … while evaluating attribute 'x'
-         at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
+Then, in #437310, merged a few days later, another new module was added
+with M0ustach3 as a maintainer. At the very least, an attempt was made
+in de66c73a1938d53625e552ab8e1cdfa62ae4fb1f to add the maintainer to the
+list, but an unfortunate typo (or two?) in the maintainers list entry
+means the two intended usage of the new entry still don't work.
 
-       error: cannot convert a function to JSON
-       at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
-```
+The issue here is not from the contributors. The reviewers and
+committers could have done better, but it's not even truly their fault.
+The issue is the meta information in NixOS modules was never checked. In
+any way AFAICT. Otherwise this would have been caught immediately, and
+not four months later.
 
-(cherry picked from commit f58b11edad28c69a000837ef701583b85b7149fc)
+Anyway, the intent clearly is that the entry should matche the GitHub
+username.
+
+(cherry picked from commit 43eca5c08d72437a4caf90fdc89dc509f6621981)
 ---
- .github/workflows/eval.yml | 4 ++++
- 1 file changed, 4 insertions(+)
+ maintainers/maintainer-list.nix              | 2 +-
+ nixos/modules/services/misc/memos.nix        | 2 +-
+ nixos/modules/services/security/crowdsec.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 6a0b8eaec39c..6928e9ae7d32 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -459,3 +459,7 @@ jobs:
-       - name: Query nixpkgs with aliases enabled to check for basic syntax errors
-         run: |
-           time nix-env -I ./nixpkgs/untrusted -f ./nixpkgs/untrusted -qa '*' --option restrict-eval true --option allow-import-from-derivation false >/dev/null
-+
-+      - name: Ensure NixOS modules meta is valid
-+        run: |
-+          time nix-instantiate -I ./nixpkgs/untrusted --strict --eval --json ./nixpkgs/untrusted/nixos --arg configuration '{}' --attr config.meta --option restrict-eval true --option allow-import-from-derivation false
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e4a83afdc213..736a5d659b1b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15683,7 +15683,7 @@
+     github = "M0streng0";
+     githubId = 85799811;
+   };
+-  m0ustache3 = {
++  M0ustach3 = {
+     name = "M0ustach3";
+     github = "M0ustach3";
+     githubId = 37956764;
+diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
+index 5847e90c9c06..5e74931c579f 100644
+--- a/nixos/modules/services/misc/memos.nix
++++ b/nixos/modules/services/misc/memos.nix
+@@ -195,5 +195,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = [ lib.maintainers.m0ustach3 ];
++  meta.maintainers = [ lib.maintainers.M0ustach3 ];
+ }
+diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+index 9a1e255441c7..5fe3b495bc50 100644
+--- a/nixos/modules/services/security/crowdsec.nix
++++ b/nixos/modules/services/security/crowdsec.nix
+@@ -984,7 +984,7 @@ in
+ 
+   meta = {
+     maintainers = with lib.maintainers; [
+-      m0ustach3
++      M0ustach3
+       tornax
+       jk
+     ];
