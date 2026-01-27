@@ -1,17 +1,15 @@
-From: "M0ustach3" <M0ustach3@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Fix modules meta.maintainers issues
-Date: Tue, 27 Jan 2026 05:35:54 +0000
-Message-ID: <484155.c3803211730@nixpkgs.nixlore.dev>
-In-Reply-To: <484155@nixpkgs.nixlore.dev>
-References: <484155@nixpkgs.nixlore.dev>
+Subject: Re: meilisearch: missing build information
+Date: Tue, 27 Jan 2026 05:42:07 +0000
+Message-ID: <484141.c3803230474@nixpkgs.nixlore.dev>
+In-Reply-To: <484141@nixpkgs.nixlore.dev>
+References: <484141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484155#issuecomment-3803211730
-X-GitHub-Login: M0ustach3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484141#issuecomment-3803230474
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks for the update on my name, I tried updating the typo on multiple occasions but no PR made it through unfortunately. I hope this will fix my username soon ! Thanks again.
-
-Cheers,
+Also `VERGEN_GIT_BRANCH`. Point-of-use is here: https://github.com/meilisearch/meilisearch/blob/2fae081e650eca6f1ad8a940aebd4863bf867944/crates/build-info/src/lib.rs#L14-L18
