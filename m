@@ -1,48 +1,59 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/postgresql: replace activation scripts by systemd services
-Date: Tue, 27 Jan 2026 10:37:48 +0000
-Message-ID: <484333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/postgresql: replace activation scripts by systemd services
+Date: Tue, 27 Jan 2026 10:37:49 +0000
+Message-ID: <484333.patch.1926fb1b9b11@nixpkgs.nixlore.dev>
+In-Reply-To: <484333@nixpkgs.nixlore.dev>
+References: <484333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484333/commits/1926fb1b9b110762934fd3903ccc8e92e1beca67
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 See https://github.com/NixOS/nixpkgs/issues/475305
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484333
-base-commit: 2fa9acad70a07ae3074489dea20dc88d0a338d67
+ .../postgresql/postgresql-tls-client-cert.nix | 22 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/postgresql/postgresql-tls-client-cert.nix b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
+index 6cb86d1ff8fc..acb531780f76 100644
+--- a/nixos/tests/postgresql/postgresql-tls-client-cert.nix
++++ b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
+@@ -40,8 +40,15 @@ let
+       nodes.server =
+         { ... }:
+         {
+-          system.activationScripts = {
+-            keyPlacement.text = ''
++          systemd.services.create-keys = {
++            wantedBy = [ "postgresql.target" ];
++
++            serviceConfig = {
++              Type = "oneshot";
++              RemainAfterExit = true;
++            };
++
++            script = ''
+               mkdir -p '${serverKeyPath}'
+               cp '${serverKey}' '${serverKeyPath}/server.key'
+               chown postgres:postgres '${serverKeyPath}/server.key'
+@@ -85,8 +92,15 @@ let
+       nodes.client =
+         { ... }:
+         {
+-          system.activationScripts = {
+-            keyPlacement.text = ''
++          systemd.services.create-keys = {
++            wantedBy = [ "multi-user.target" ];
++
++            serviceConfig = {
++              Type = "oneshot";
++              RemainAfterExit = true;
++            };
++
++            script = ''
+               mkdir -p '${clientKeyPath}'
+               cp '${clientKey}' '${clientKeyPath}/client.key'
+               chown root:root '${clientKeyPath}/client.key'
