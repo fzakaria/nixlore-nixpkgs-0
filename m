@@ -1,51 +1,108 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jitsi-meet-electron: 2025.2.0 -> 2026.5.0
-Date: Tue, 27 Jan 2026 22:38:02 +0000
-Message-ID: <484560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi-meet-electron: 2025.2.0 -> 2026.5.0
+Date: Tue, 27 Jan 2026 22:38:03 +0000
+Message-ID: <484560.patch.e4c536d0c797@nixpkgs.nixlore.dev>
+In-Reply-To: <484560@nixpkgs.nixlore.dev>
+References: <484560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484560/commits/e4c536d0c7977e81e81c2a1619e19f2861c22152
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/452076
-
-We are now correctly using `electron.headers` as the headers to compile native modules against.
-Upstream updated to a version of `electron-rebuild` that depends on `node-abi` so we can no longer keep the electron version unpinned.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484560
-base-commit: a52cd4a6abb542ebbf048cf5a28734273da5ef88
+ .../ji/jitsi-meet-electron/package.nix        | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ji/jitsi-meet-electron/package.nix b/pkgs/by-name/ji/jitsi-meet-electron/package.nix
+index dde44cd63630..6ffde69d8acb 100644
+--- a/pkgs/by-name/ji/jitsi-meet-electron/package.nix
++++ b/pkgs/by-name/ji/jitsi-meet-electron/package.nix
+@@ -1,28 +1,36 @@
+ {
+   lib,
+   stdenv,
++
+   buildNpmPackage,
+   fetchFromGitHub,
+-  copyDesktopItems,
+   makeDesktopItem,
++
++  copyDesktopItems,
+   makeWrapper,
++  xcbuild,
++
+   libpng,
+   libx11,
+   libxi,
+   libxtst,
+   zlib,
+-  electron,
++
++  electron_41,
+ }:
+ 
++let
++  electron = electron_41;
++in
+ buildNpmPackage rec {
+   pname = "jitsi-meet-electron";
+-  version = "2025.2.0";
++  version = "2026.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jitsi";
+     repo = "jitsi-meet-electron";
+     rev = "v${version}";
+-    hash = "sha256-Pk62BpfXblRph3ktxy8eF9umRmPRZbZGjRWduy+3z+s=";
++    hash = "sha256-yeYDft2d2RHNXYrmnHlBzsZ43bvBgwwsqxQr/Q+/AuQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,6 +38,9 @@ buildNpmPackage rec {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    xcbuild
+   ];
+ 
+   # robotjs node-gyp dependencies
+@@ -41,14 +52,12 @@ buildNpmPackage rec {
+     zlib
+   ];
+ 
+-  npmDepsHash = "sha256-TckV91RJo06OKb8nIvxBCxu28qyHtA/ACDshOlaCQxA=";
++  npmDepsHash = "sha256-5y7q6SnA9s85+HFOhqif1N8XRO7ekGJ4nfVbWZ/diuI=";
+ 
+   makeCacheWritable = true;
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+-    # disable code signing on Darwin
+-    CSC_IDENTITY_AUTO_DISCOVERY = "false";
+     NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+   };
+ 
+@@ -66,6 +75,8 @@ buildNpmPackage rec {
+     cp -r ${electron.dist} electron-dist
+     chmod -R u+w electron-dist
+ 
++    export npm_config_nodedir=${electron.headers}
++
+     # npmRebuild is needed because robotjs won't be built on darwin otherwise
+     # asarUnpack makes sure to unwrap binaries so that nix can see the RPATH
+     npm exec electron-builder -- \
+@@ -73,7 +84,8 @@ buildNpmPackage rec {
+         -c.npmRebuild=true \
+         -c.asarUnpack="**/*.node" \
+         -c.electronDist=electron-dist \
+-        -c.electronVersion=${electron.version}
++        -c.electronVersion=${electron.version} \
++        -c.mac.identity=null
+   '';
+ 
+   installPhase = ''
