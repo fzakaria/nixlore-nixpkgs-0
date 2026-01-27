@@ -1,33 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.pkief.material-icon-theme: 5.30.0 -> 5.31.0
-Date: Tue, 27 Jan 2026 19:10:15 +0000
-Message-ID: <484475.patch.67d6e2d32e11@nixpkgs.nixlore.dev>
-In-Reply-To: <484475@nixpkgs.nixlore.dev>
-References: <484475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: build webui from source
+Date: Tue, 27 Jan 2026 19:11:30 +0000
+Message-ID: <484467.c3807015052@nixpkgs.nixlore.dev>
+In-Reply-To: <484467@nixpkgs.nixlore.dev>
+References: <484467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484475/commits/67d6e2d32e11a1c228a5b095a5b363f4e1fe1d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484467#issuecomment-3807015052
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/pkief.material-icon-theme/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-index 93a7f273c438..05a9d2ef0145 100644
---- a/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/pkief.material-icon-theme/default.nix
-@@ -6,8 +6,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "material-icon-theme";
-     publisher = "PKief";
--    version = "5.30.0";
--    hash = "sha256-KddqajZBKz6RL4TcO12fLRdCWkd7NONPf2vs4vao3Ng=";
-+    version = "5.31.0";
-+    hash = "sha256-B2+yaKX/nhBLdeFDffwt4CmeWo+Jr4oMxcWBEaAhRtg=";
-   };
-   meta = {
-     description = "Material Design Icons for Visual Studio Code";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484467`
+Commit: `56b70351dd1c5fad39c782f3cc86727ba7f23588`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- llama-cpp
+- llama-cpp-rocm
+- llama-cpp-vulkan
+- ramalama
+- ramalama.dist
+- tabby
