@@ -1,51 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.cpe-search: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 10:53:42 +0000
-Message-ID: <484343.patch.b4a328118e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python314Packages.cpe-search: 0.1.9 -> 0.2.4
+Date: Tue, 27 Jan 2026 10:53:43 +0000
+Message-ID: <484343.patch.a377849c20ad@nixpkgs.nixlore.dev>
 In-Reply-To: <484343@nixpkgs.nixlore.dev>
 References: <484343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484343/commits/b4a328118e752e10291d7c94522b8a868c8f18cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484343/commits/a377849c20adca9a377d50ac5de2f736a59a3ccb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ra1nb0rn/cpe_search/compare/v0.1.9...v0.2.4
+
+Changelog: https://github.com/ra1nb0rn/cpe_search/blob/v0.2.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/cpe-search/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cpe-search/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cpe-search/default.nix b/pkgs/development/python-modules/cpe-search/default.nix
-index 68e4de6a14f8..df10e7699d35 100644
+index df10e7699d35..030cd7613c0d 100644
 --- a/pkgs/development/python-modules/cpe-search/default.nix
 +++ b/pkgs/development/python-modules/cpe-search/default.nix
-@@ -11,7 +11,7 @@
-   ujson,
- }:
+@@ -13,14 +13,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "cpe-search";
-   version = "0.1.9";
+-  version = "0.1.9";
++  version = "0.2.4";
    pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "ra1nb0rn";
      repo = "cpe_search";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Joo95w5fql9dkBe+tz6MfOWEp1dbJEv6gBdv4HgGq/w=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Joo95w5fql9dkBe+tz6MfOWEp1dbJEv6gBdv4HgGq/w=";
++    hash = "sha256-wnUKLJUUj3idQLv3FSpcUZksa0FvwMxKDId6/hjpEZw=";
    };
  
-@@ -55,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Search for Common Platform Enumeration (CPE) strings using software names and titles";
-     homepage = "https://github.com/ra1nb0rn/cpe_search";
--    changelog = "https://github.com/ra1nb0rn/cpe_search/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/ra1nb0rn/cpe_search/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ hatchling ];
