@@ -1,39 +1,27 @@
-From: "Luvrok" <morturion.life@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.yatline: update on 2026-01-27
-Date: Tue, 27 Jan 2026 12:04:40 +0000
-Message-ID: <484369.patch.8e4ea52b642d@nixpkgs.nixlore.dev>
-In-Reply-To: <484369@nixpkgs.nixlore.dev>
-References: <484369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixtamal: init at 0.1.1-beta
+Date: Tue, 27 Jan 2026 12:05:44 +0000
+Message-ID: <484301.rc2731698462@nixpkgs.nixlore.dev>
+In-Reply-To: <484301.patch.1765226658fc@nixpkgs.nixlore.dev>
+References: <484301@nixpkgs.nixlore.dev> <484301.patch.1765226658fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484369/commits/8e4ea52b642d790d533914370917404b90c8e373
-X-GitHub-Login: Luvrok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484301#discussion_r2731698462
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yazi/plugins/yatline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = nixtamal;
+> +    command = "${nixtamal.meta.mainProgram} --version";
+> +  };
+> +
+> +  meta = {
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-index 381954efcaab..c89fd10e2518 100644
---- a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "yatline.yazi";
--  version = "25.5.31-unstable-2026-01-21";
-+  version = "25.12.29-unstable-2026-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "imsi32";
-     repo = "yatline.yazi";
--    rev = "3227a30b21f69b68df513754b5a00d6e75cece57";
--    hash = "sha256-yhptHABQ0alVab2i367D5grJyG7SrfHH8H4JuGeYFyk=";
-+    rev = "c5d4b487d6277dd68ea9d3c6537641bf4ae9cf8e";
-+    hash = "sha256-HjTRAfUHs6vlEWKruQWeA2wT/Mcd+WEHM90egFTYcWQ=";
-   };
- 
-   meta = {
+we would want a maintainer here
