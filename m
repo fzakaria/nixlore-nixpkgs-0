@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: 0.23.0 -> 0.25.2
-Date: Tue, 27 Jan 2026 09:52:17 +0000
-Message-ID: <484014.c3804198588@nixpkgs.nixlore.dev>
-In-Reply-To: <484014@nixpkgs.nixlore.dev>
-References: <484014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.x-transformers: disable failing test on python 3.14
+Date: Tue, 27 Jan 2026 10:05:41 +0000
+Message-ID: <483804.r3710250416@nixpkgs.nixlore.dev>
+In-Reply-To: <483804@nixpkgs.nixlore.dev>
+References: <483804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014#issuecomment-3804198588
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483804#pullrequestreview-3710250416
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look later today
+Approved.
+
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>
