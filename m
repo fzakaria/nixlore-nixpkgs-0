@@ -1,50 +1,80 @@
-From: "qkaiser" <qkaiser@users.noreply.github.com>
+From: "Quentin Kaiser" <quentin.kaiser@onekey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sasquatch: 4.5.1-5 -> 4.5.1-6
-Date: Tue, 27 Jan 2026 13:48:27 +0000
-Message-ID: <484387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sasquatch: 4.5.1-5 -> 4.5.1-6
+Date: Tue, 27 Jan 2026 13:48:28 +0000
+Message-ID: <484387.patch.272af01b8e82@nixpkgs.nixlore.dev>
+In-Reply-To: <484387@nixpkgs.nixlore.dev>
+References: <484387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484387/commits/272af01b8e8206f4c6e8000dad185bffc79f0112
 X-GitHub-Login: qkaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade sasquatch to 4.5.1-6 that was released [today](https://github.com/onekey-sec/sasquatch/releases/tag/sasquatch-v4.5.1-6).
+C23 prototypes patch has been upstreamed and is no longer needed.
 
-Note: C23 prototypes patch has been [upstreamed](https://github.com/onekey-sec/sasquatch/pull/32) and is no longer needed, hence the deletion.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See https://github.com/onekey-sec/sasquatch/pull/32
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484387
-base-commit: ff8aa693ba368484135f76db7e119f79419e8065
+ .../sa/sasquatch/gcc15-fix-prototypes.patch   | 22 -------------------
+ pkgs/by-name/sa/sasquatch/package.nix         | 11 +++-------
+ 2 files changed, 3 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/sa/sasquatch/gcc15-fix-prototypes.patch
+
+diff --git a/pkgs/by-name/sa/sasquatch/gcc15-fix-prototypes.patch b/pkgs/by-name/sa/sasquatch/gcc15-fix-prototypes.patch
+deleted file mode 100644
+index 062bb357fce5..000000000000
+--- a/pkgs/by-name/sa/sasquatch/gcc15-fix-prototypes.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/squashfs-tools/unsquashfs.c b/squashfs-tools/unsquashfs.c
+-index ed5096b32d..adb6a91c7e 100644
+---- a/squashfs-tools/unsquashfs.c
+-+++ b/squashfs-tools/unsquashfs.c
+-@@ -146,7 +146,7 @@
+- 
+- #define MAX_LINE 16384
+- 
+--void sigwinch_handler()
+-+void sigwinch_handler(int _signal)
+- {
+- 	struct winsize winsize;
+- 
+-@@ -160,7 +160,7 @@
+- }
+- 
+- 
+--void sigalrm_handler()
+-+void sigalrm_handler(int _signal)
+- {
+- 	rotate = (rotate + 1) % 4;
+- }
+diff --git a/pkgs/by-name/sa/sasquatch/package.nix b/pkgs/by-name/sa/sasquatch/package.nix
+index fac1e79e72e3..070c400e96b9 100644
+--- a/pkgs/by-name/sa/sasquatch/package.nix
++++ b/pkgs/by-name/sa/sasquatch/package.nix
+@@ -14,21 +14,16 @@
+ let
+   drv = stdenv.mkDerivation (finalAttrs: {
+     pname = "sasquatch";
+-    version = "4.5.1-5";
++    version = "4.5.1-6";
+ 
+     src = fetchFromGitHub {
+       owner = "onekey-sec";
+       repo = "sasquatch";
+       rev = "sasquatch-v${finalAttrs.version}";
+-      hash = "sha256-4Mltt0yFt4oh9hsrHL8/ch5n7nZYiXIJ1UgLktPvlKQ=";
++      hash = "sha256-qwbrpm7df35fHLbCJvGkmYY7cb6twt9dGBK+yXlQviU=";
+     };
+ 
+-    patches = [
+-      # Fix build for GCC 15/C23 by adding parameters to unsquashfs signal
+-      # handlers instead of relying on an empty parameter list.
+-      ./gcc15-fix-prototypes.patch
+-    ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin.patch;
++    patches = lib.optional stdenv.hostPlatform.isDarwin ./darwin.patch;
+ 
+     strictDeps = true;
+     nativeBuildInputs = [ which ];
