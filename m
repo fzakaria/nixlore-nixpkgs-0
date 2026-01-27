@@ -1,15 +1,17 @@
-From: "davidkern" <davidkern@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
-Date: Tue, 27 Jan 2026 02:12:00 +0000
-Message-ID: <476455.c3802693659@nixpkgs.nixlore.dev>
-In-Reply-To: <476455@nixpkgs.nixlore.dev>
-References: <476455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaldi: fix build
+Date: Tue, 27 Jan 2026 09:40:59 +0000
+Message-ID: <476225.c3804141770@nixpkgs.nixlore.dev>
+In-Reply-To: <476225@nixpkgs.nixlore.dev>
+References: <476225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3802693659
-X-GitHub-Login: davidkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476225#issuecomment-3804141770
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @aware70  Would you prefer me to keep `supercell-wx` pinned to `tracy_0_11` in this PR, or unpin it and let it use latest if it compiles ok?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6325
