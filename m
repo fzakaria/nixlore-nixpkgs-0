@@ -1,52 +1,48 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "cr0n" <cr0n@cypherpunks.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncstorage-rs: fix mariadb compatibility
-Date: Tue, 27 Jan 2026 17:59:06 +0000
-Message-ID: <484460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncstorage-rs: fix mariadb compatibility
+Date: Tue, 27 Jan 2026 17:59:07 +0000
+Message-ID: <484460.patch.1ab65b5a536d@nixpkgs.nixlore.dev>
+In-Reply-To: <484460@nixpkgs.nixlore.dev>
+References: <484460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484460/commits/1ab65b5a536d0f77a10f9d76280b1a242ffe06bd
 X-GitHub-Login: n0rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fixes issues with the package when using MariaDB as MySQL replacement.
-
-* Updates syncstorage-rs to https://github.com/mozilla-services/syncstorage-rs/commit/11659d98f9c69948a0aab353437ce2036c388711
-* Includes https://github.com/mozilla-services/syncstorage-rs/pull/1856
-* Fixes HTTP 500 errors from https://github.com/mozilla-services/syncstorage-rs/issues/1804
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484460
-base-commit: 1ee98906775c8456b4fffd34ec9ae65cd83df1e3
+ pkgs/by-name/sy/syncstorage-rs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
+index 43e6eaa62bf2..39b2b53ab03c 100644
+--- a/pkgs/by-name/sy/syncstorage-rs/package.nix
++++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
+@@ -23,13 +23,13 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "syncstorage-rs";
+-  version = "0.21.1";
++  version = "0.21.1-unstable-2026-01-26";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla-services";
+     repo = "syncstorage-rs";
+-    tag = version;
+-    hash = "sha256-WkUU6013sdLMh3hq9CE/D5+ftpdisihVD6W+FvjwbP4=";
++    rev = "11659d98f9c69948a0aab353437ce2036c388711";
++    hash = "sha256-G37QvxTNh/C3gmKG0UYHI6QBr0F+KLGRNI/Sx33uOsc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
+       --prefix PATH : ${lib.makeBinPath [ pyFxADeps ]}
+   '';
+ 
+-  cargoHash = "sha256-V6shIxNpw+WHqypNgE02Sr7DO8l3H9tb72a1u2UHDfo=";
++  cargoHash = "sha256-9Dcf5mDyK/XjsKTlCPXTHoBkIq+FFPDg1zfK24Y9nHQ=";
+ 
+   # almost all tests need a DB to test against
+   doCheck = false;
