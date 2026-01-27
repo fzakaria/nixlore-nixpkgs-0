@@ -1,17 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.22.1 -> 0.31.0
-Date: Tue, 27 Jan 2026 14:39:24 +0000
-Message-ID: <478168.r3711605688@nixpkgs.nixlore.dev>
-In-Reply-To: <478168@nixpkgs.nixlore.dev>
-References: <478168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Tue, 27 Jan 2026 15:01:54 +0000
+Message-ID: <478539.rc2732448981@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.rc2729275562@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.rc2729275562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478168#pullrequestreview-3711605688
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2732448981
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/stdenv/generic/meta-types.nix b/pkgs/stdenv/generic/meta-types.nix
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+I'll consider it, though we don't need to care about optimising this code because it only runs when there's a failure -> eval stops anyways :)
