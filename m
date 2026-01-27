@@ -1,56 +1,28 @@
-From: "Amaan Qureshi" <git@amaanq.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ad: 0.3.1 -> 0.4.0
-Date: Tue, 27 Jan 2026 05:46:11 +0000
-Message-ID: <484284.patch.d29ae1620557@nixpkgs.nixlore.dev>
-In-Reply-To: <484284@nixpkgs.nixlore.dev>
-References: <484284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.0.221 -> 0.1.1
+Date: Tue, 27 Jan 2026 05:47:31 +0000
+Message-ID: <484186.c3803243512@nixpkgs.nixlore.dev>
+In-Reply-To: <484186@nixpkgs.nixlore.dev>
+References: <484186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484284/commits/d29ae1620557ba5bb56f22f1c5c1916feebddba3
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484186#issuecomment-3803243512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit bumps ad to 0.4.0. It also skips the `editor_scenarios`
-integration tests as they require Unix socket access which is
-unavailable in the sandbox.
+@kachick wants to merge this PR.
 
-Fixes #482856
----
- pkgs/by-name/ad/ad/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/ad/ad/package.nix b/pkgs/by-name/ad/ad/package.nix
-index be2c814d1683..515a5fbeed06 100644
---- a/pkgs/by-name/ad/ad/package.nix
-+++ b/pkgs/by-name/ad/ad/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ad";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "sminez";
-     repo = "ad";
-     tag = finalAttrs.version;
--    sha256 = "0rd4krklpnvaimzblqx2ckab6lk4apkmvnqr618gnx8i5f4nyl6m";
-+    hash = "sha256-t9zhNAmUkjjVabaBlP/dGMHY11lxC3qqg0N0HK4nz2I=";
-   };
- 
--  cargoHash = "sha256:12g3fcym8184py66fgwahpb9q05dm9r9rbhh4l50yd62gkmifc93";
-+  cargoHash = "sha256-T1y7Xnyhet3a/Obb4RJ+iJE4wWpmQf0fnhxfTzM6dm0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # both assume `/usr/bin/sh` exists
-     "--skip=buffer::tests::try_expand_known_works::file_that_exists_abs_path"
-     "--skip=buffer::tests::try_expand_known_works::file_that_exists_abs_path_with_addr"
-+    # integration tests require filesystem and Unix socket access
-+    "--skip=editor_scenarios::"
-   ];
- 
-   postInstall = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
