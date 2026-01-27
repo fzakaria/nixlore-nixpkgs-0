@@ -1,42 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentence-transformers: 5.2.1 -> 5.2.2
-Date: Tue, 27 Jan 2026 14:27:59 +0000
-Message-ID: <484397.patch.a8ebafad845c@nixpkgs.nixlore.dev>
-In-Reply-To: <484397@nixpkgs.nixlore.dev>
-References: <484397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.6 -> 1.3.7
+Date: Tue, 27 Jan 2026 14:28:55 +0000
+Message-ID: <484365.r3711536092@nixpkgs.nixlore.dev>
+In-Reply-To: <484365@nixpkgs.nixlore.dev>
+References: <484365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484397/commits/a8ebafad845c699e382c6ee859268d931956441f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484365#pullrequestreview-3711536092
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/sentence-transformers/compare/v5.2.1...v5.2.2
+Approved.
 
-Changelog: https://github.com/huggingface/sentence-transformers/releases/tag/v5.2.2
----
- .../python-modules/sentence-transformers/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+built and tested on`x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index aa0747843f40..3fb9e90e1617 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -34,14 +34,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sentence-transformers";
--  version = "5.2.1";
-+  version = "5.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "sentence-transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MMiZBnFwfgLxmiyIQoEA9Kw+J24uUeypbAcenvR7rjw=";
-+    hash = "sha256-+ZJb56yo58nJtQz6LIyqsQA4yAFuDGeRRlkj0+iwUJ4=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
