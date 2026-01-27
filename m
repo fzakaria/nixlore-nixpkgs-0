@@ -1,27 +1,30 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Tue, 27 Jan 2026 15:36:29 +0000
-Message-ID: <478109.rc2732607222@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.rc2701261319@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.rc2701261319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Tue, 27 Jan 2026 15:51:41 +0000
+Message-ID: <478539.rc2732685277@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.rc2729519006@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.rc2729519006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2732607222
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2732685277
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/test-containers-bittorrent.nix b/nixos/tests/test-containers-bittorrent.nix
-> @@ -0,0 +1,210 @@
-> [...]
-> +# We use aria2 as the initial seeder because transmission
-> +# fails in the sandbox because of systemd hardening settings:
-> +
-> +# $ journalctl --unit transmission.service
-> +# (n-daemon)[417]: transmission.service: Failed to create destination mount point node '/run/transmission/run/host/.os-release-stage/', ignoring: Read-only file system
-> +# (n-daemon)[417]: transmission.service: Failed to mount /run/systemd/propagate/.os-release-stage to /run/transmission/run/host/.os-release-stage/: No such file or directory
-> +# (n-daemon)[417]: transmission.service: Failed to set up mount namespacing: /run/host/.os-release-stage/: No such file or directory
-> +# (n-daemon)[417]: transmission.service: Failed at step NAMESPACE spawning /nix/store/zfksw9bllp95pl45d1nxmpd2lks42bkj-transmission-4.0.6/bin/transmission-daemon: No such file or directory
+> diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
 
-Do I understand you right in that you would prefer a test that uses the upstream `services.transmission` module (with the option turned off if necessary) to a test that uses aria2?
+This could work:
+
+```nix
+concatLists (
+  map (problem:
+    optional (problem.condition attrs)
+      (lib.nameValuePair problem.kindName problem.value)
+  ) automaticProblems
+)
+```
+
+Unsure if it's worth since it's still multiple traversals and probably about the same amount of allocations
+
+Although I might be missing something, since you're recommending this a couple of times :)
