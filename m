@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sttr: 0.2.28 -> 0.2.30
-Date: Mon, 26 Jan 2026 09:08:14 +0000
-Message-ID: <472653.merged.1769418494@nixpkgs.nixlore.dev>
-In-Reply-To: <472653@nixpkgs.nixlore.dev>
-References: <472653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libopus: 1.5.2 -> 1.6.1
+Date: Tue, 27 Jan 2026 08:18:10 +0000
+Message-ID: <472877.r3709728284@nixpkgs.nixlore.dev>
+In-Reply-To: <472877@nixpkgs.nixlore.dev>
+References: <472877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472653
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472877#pullrequestreview-3709728284
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1206801d21b80d1a787774aa91759c5f8f4ebbed.
+Changes requested.
+
+Currently breaks dependencies of ffmpeg so not merging till that's fixed.
