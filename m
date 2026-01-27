@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttoolbox: 3.7.6 -> 3.8.2
-Date: Tue, 27 Jan 2026 08:18:57 +0000
-Message-ID: <484161.c3803770332@nixpkgs.nixlore.dev>
-In-Reply-To: <484161@nixpkgs.nixlore.dev>
-References: <484161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: fix meta.mainProgram
+Date: Tue, 27 Jan 2026 08:29:03 +0000
+Message-ID: <484235.r3709788919@nixpkgs.nixlore.dev>
+In-Reply-To: <484235@nixpkgs.nixlore.dev>
+References: <484235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484161#issuecomment-3803770332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484235#pullrequestreview-3709788919
+X-GitHub-Login: JasperSurmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6324
+Reviewed-by: JasperSurmont <JasperSurmont@users.noreply.github.com>
