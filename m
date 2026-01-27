@@ -1,12 +1,12 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-allauth: 65.13.1 -> 65.14.0
-Date: Tue, 27 Jan 2026 23:26:32 +0000
-Message-ID: <482032.r3713938606@nixpkgs.nixlore.dev>
-In-Reply-To: <482032@nixpkgs.nixlore.dev>
-References: <482032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cohttp: 6.2.0 -> 6.2.1
+Date: Tue, 27 Jan 2026 23:28:24 +0000
+Message-ID: <481562.r3713942350@nixpkgs.nixlore.dev>
+In-Reply-To: <481562@nixpkgs.nixlore.dev>
+References: <481562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482032#pullrequestreview-3713938606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481562#pullrequestreview-3713942350
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
