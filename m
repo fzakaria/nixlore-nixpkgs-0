@@ -1,27 +1,27 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Tue, 27 Jan 2026 04:46:19 +0000
-Message-ID: <483493.rc2730230663@nixpkgs.nixlore.dev>
-In-Reply-To: <483493.rc2730196804@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev> <483493.rc2730196804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logfire: init at 4.6.0
+Date: Tue, 27 Jan 2026 04:58:22 +0000
+Message-ID: <483105.rc2730253769@nixpkgs.nixlore.dev>
+In-Reply-To: <483105.rc2723330872@nixpkgs.nixlore.dev>
+References: <483105@nixpkgs.nixlore.dev> <483105.rc2723330872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#discussion_r2730230663
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483105#discussion_r2730253769
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/barlow/package.nix b/pkgs/by-name/ba/barlow/package.nix
-> @@ -1,31 +1,21 @@
+> diff --git a/pkgs/development/python-modules/logfire/default.nix b/pkgs/development/python-modules/logfire/default.nix
+> @@ -0,0 +1,202 @@
 > [...]
->    };
->  
-> -  installPhase = ''
-> -    runHook preInstall
-> -
-> -    install -Dm644 fonts/otf/*.otf -t $out/share/fonts/opentype
-> -    install -Dm644 fonts/ttf/*.ttf fonts/gx/*.ttf -t $out/share/fonts/truetype
-> -    install -Dm644 fonts/eot/*.eot -t $out/share/fonts/eot
+> +  sqlmodel,
+> +  structlog,
+> +  testcontainers,
+> +}:
+> +
+> +let
+> +  logfire-api = callPackage ./logfire-api.nix { };
+> +in
 
-see pr description, it's basically a dead format
+I had done that initially, and now that I read the package description again, it makes sense to expose it.
