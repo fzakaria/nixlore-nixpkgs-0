@@ -1,15 +1,17 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook: 26.1.13 -> 26.1.27
-Date: Tue, 27 Jan 2026 21:49:46 +0000
-Message-ID: <484516.c3807708025@nixpkgs.nixlore.dev>
-In-Reply-To: <484516@nixpkgs.nixlore.dev>
-References: <484516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.appium-python-client: 5.2.4 -> 5.2.5
+Date: Tue, 27 Jan 2026 21:49:53 +0000
+Message-ID: <484476.r3713619342@nixpkgs.nixlore.dev>
+In-Reply-To: <484476@nixpkgs.nixlore.dev>
+References: <484476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484516#issuecomment-3807708025
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484476#pullrequestreview-3713619342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
