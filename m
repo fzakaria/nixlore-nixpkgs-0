@@ -1,22 +1,16 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.17 -> 2.1.19
-Date: Tue, 27 Jan 2026 02:56:14 +0000
-Message-ID: <483708.rc2730036983@nixpkgs.nixlore.dev>
-In-Reply-To: <483708.rc2729855696@nixpkgs.nixlore.dev>
-References: <483708@nixpkgs.nixlore.dev> <483708.rc2729855696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: upgrade electron 37 to 39
+Date: Tue, 27 Jan 2026 03:14:52 +0000
+Message-ID: <483994.c3802843323@nixpkgs.nixlore.dev>
+In-Reply-To: <483994@nixpkgs.nixlore.dev>
+References: <483994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483708#discussion_r2730036983
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483994#issuecomment-3802843323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-> @@ -45,6 +40,7 @@ buildNpmPackage (finalAttrs: {
->    postInstall = ''
->      wrapProgram $out/bin/claude \
->        --set DISABLE_AUTOUPDATER 1 \
-> +      --set DISABLE_INSTALLATION_CHECKS 1
-
-https://github.com/NixOS/nixpkgs/pull/484268
+Successfully created backport PR for `release-25.11`:
+- #484271
