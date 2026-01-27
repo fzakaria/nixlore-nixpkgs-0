@@ -1,59 +1,15 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/postgresql: replace activation scripts by systemd services
-Date: Tue, 27 Jan 2026 10:37:49 +0000
-Message-ID: <484333.patch.1926fb1b9b11@nixpkgs.nixlore.dev>
-In-Reply-To: <484333@nixpkgs.nixlore.dev>
-References: <484333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] firefox-beta-unwrapped: 148.0b3 -> 148.0b6
+Date: Tue, 27 Jan 2026 10:38:11 +0000
+Message-ID: <484318.merged.1769510291@nixpkgs.nixlore.dev>
+In-Reply-To: <484318@nixpkgs.nixlore.dev>
+References: <484318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484333/commits/1926fb1b9b110762934fd3903ccc8e92e1beca67
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484318
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/475305
----
- .../postgresql/postgresql-tls-client-cert.nix | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/tests/postgresql/postgresql-tls-client-cert.nix b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-index 6cb86d1ff8fc..acb531780f76 100644
---- a/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-+++ b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-@@ -40,8 +40,15 @@ let
-       nodes.server =
-         { ... }:
-         {
--          system.activationScripts = {
--            keyPlacement.text = ''
-+          systemd.services.create-keys = {
-+            wantedBy = [ "postgresql.target" ];
-+
-+            serviceConfig = {
-+              Type = "oneshot";
-+              RemainAfterExit = true;
-+            };
-+
-+            script = ''
-               mkdir -p '${serverKeyPath}'
-               cp '${serverKey}' '${serverKeyPath}/server.key'
-               chown postgres:postgres '${serverKeyPath}/server.key'
-@@ -85,8 +92,15 @@ let
-       nodes.client =
-         { ... }:
-         {
--          system.activationScripts = {
--            keyPlacement.text = ''
-+          systemd.services.create-keys = {
-+            wantedBy = [ "multi-user.target" ];
-+
-+            serviceConfig = {
-+              Type = "oneshot";
-+              RemainAfterExit = true;
-+            };
-+
-+            script = ''
-               mkdir -p '${clientKeyPath}'
-               cp '${clientKey}' '${clientKeyPath}/client.key'
-               chown root:root '${clientKeyPath}/client.key'
+Merged into release-25.11 as 6408e2dae68812514985a485fe925a1f839ba09c.
