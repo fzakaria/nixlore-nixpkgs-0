@@ -1,69 +1,119 @@
-From: "mana-byte" <manaikilaut@gmail.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tldr: 3.3.0 -> 3.4.3
-Date: Tue, 27 Jan 2026 21:25:48 +0000
-Message-ID: <484512.patch.12590cdc65a8@nixpkgs.nixlore.dev>
-In-Reply-To: <484512@nixpkgs.nixlore.dev>
-References: <484512@nixpkgs.nixlore.dev>
+Subject: speech-tools: Does not compile with gcc 15
+Date: Tue, 27 Jan 2026 21:26:40 +0000
+Message-ID: <484513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484512/commits/12590cdc65a81a25fc03f622a6f17d7c215900b0
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484513
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tl/tldr/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tl/tldr/package.nix b/pkgs/by-name/tl/tldr/package.nix
-index d3ca9c8cd38b..2d03455de2bf 100644
---- a/pkgs/by-name/tl/tldr/package.nix
-+++ b/pkgs/by-name/tl/tldr/package.nix
-@@ -6,26 +6,24 @@
-   python3Packages,
- }:
- 
--python3Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tldr";
--  version = "3.3.0";
-+  version = "3.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tldr-pages";
-     repo = "tldr-python-client";
--    tag = version;
--    hash = "sha256-lc0Jen8vW4BNg784td1AZa2GTYvXC1d83FnAe5RZqpY=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-YdVmgV7N67XswcGlUN1hhXpRXGMHhY34VBxfr7i/MBs=";
-   };
- 
-   build-system = with python3Packages; [
--    setuptools
--    wheel
-+    hatchling
-   ];
- 
-   dependencies = with python3Packages; [
-     termcolor
--    colorama
-     shtab
-   ];
- 
-@@ -56,7 +54,7 @@ python3Packages.buildPythonApplication rec {
-       through a man page for the correct flags.
-     '';
-     homepage = "https://tldr.sh";
--    changelog = "https://github.com/tldr-pages/tldr-python-client/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/tldr-pages/tldr-python-client/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       taeer
-@@ -65,4 +63,4 @@ python3Packages.buildPythonApplication rec {
-     ];
-     mainProgram = "tldr";
-   };
--}
-+})
+- Unstable (26.05)
+
+### Describe the bug
+
+When I tried to use `speech-tools` in packaging `festival`, then `speech-tools` would not compile.
+```
+error: Cannot build '/nix/store/hlb05mkjvr40d6slalnn813yg1bhnir0-speech_tools-2.5.0.drv'.
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/ykmp5ji0a8bxdhs5ynzzwnm0034rp6z3-speech_tools-2.5.0
+       Last 25 log lines:
+       >   835 |         match = strncmp;
+       >       |               ^
+       > In file included from editline.h:70:
+       > /nix/store/dj43clc5ff7jjnfmhbaj6q4q0h8kpfpm-glibc-2.40-66-dev/include/string.h:159:12: note: 'strncmp' declared here
+       >   159 | extern int strncmp (const char *__s1, const char *__s2, size_t __n)
+       >       |            ^~~~~~~
+       > editline.c:839:15: error: assignment to 'int (*)(void)' from incompatible pointer type 'int (*)(char *, char *, int)' [-Wincompatible-pointer-types]
+       >   839 |         match = substrcmp;
+       >       |               ^
+       > editline.c:801:12: note: 'substrcmp' declared here
+       >   801 | STATIC int substrcmp(char *text, char *pat, int len)
+       >       |            ^~~~~~~~~
+       > editline.c:845:14: error: too many arguments to function 'match'; expected 0, have 3
+       >   845 |         if ((*match)((char *)H.Lines[H.Pos], pat, len) == 0)
+       >       |             ~^~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~
+       > editline.c: In function 'add_history':
+       > editline.c:1385:1: warning: old-style function definition [-Wold-style-definition]
+       >  1385 | add_history(p)
+       >       | ^~~~~~~~~~~
+       > editline.c: In function 'TTYflush':
+       > editline.c:241:19: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+       >   241 |             (void)write(1, Screen, ScreenCount);
+       >       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > make[1]: *** [../config/rules/c.mak:63: editline.o] Error 1
+       > make: *** [config/rules/targets.mak:57: siod] Error 2
+```
+
+# Other Bug Reports
+There is also a bug report in debian.
+https://alioth-lists.debian.net/pipermail/pkg-a11y-devel/Week-of-Mon-20250217/005449.html
+https://lists.gnu.org/archive/html/bug-readline/2025-05/msg00001.html
+
+
+
+### Steps to reproduce
+
+```
+nix-shell -I nixpkgs=channel:nixos-unstable -p speech-tools  
+```
+
+### Expected behaviour
+
+I should have entered a shell with speech-tools available
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+[hlb05mkjvr40d6slalnn813yg1bhnir0-speech_tools-2.5.0.drv.txt](https://github.com/user-attachments/files/24894824/hlb05mkjvr40d6slalnn813yg1bhnir0-speech_tools-2.5.0.drv.txt)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.6, NixOS, 26.05 (Yarara), 26.05.20260121.88d3861`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/m6ji2a8jp7w4ck7vvrjh4grs4p3n7r26-source`
+```
+
+### Notify maintainers
+
+@7c6f434c
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/484513
