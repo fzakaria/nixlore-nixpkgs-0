@@ -1,33 +1,41 @@
-From: "Michael Adler" <michael.adler@siemens.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: use regex to determine release tags
-Date: Tue, 27 Jan 2026 13:52:42 +0000
-Message-ID: <484389.patch.06ffe2b1833a@nixpkgs.nixlore.dev>
-In-Reply-To: <484389@nixpkgs.nixlore.dev>
-References: <484389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: make gvproxy a darwin-only strict requirement
+Date: Tue, 27 Jan 2026 13:53:12 +0000
+Message-ID: <484386.c3805340226@nixpkgs.nixlore.dev>
+In-Reply-To: <484386@nixpkgs.nixlore.dev>
+References: <484386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484389/commits/06ffe2b1833a4f18cebd8cd9505389958a7a46f2
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484386#issuecomment-3805340226
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prevents false updates such as
-https://github.com/NixOS/nixpkgs/pull/484332.
----
- pkgs/by-name/op/opensc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
-index 1fe90a5082a3..1e98f718bd06 100644
---- a/pkgs/by-name/op/opensc/package.nix
-+++ b/pkgs/by-name/op/opensc/package.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-     "completiondir=$(out)/etc"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^([0-9\.]+)$" ]; };
- 
-   meta = {
-     description = "Set of libraries and utilities to access smart cards";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484386`
+Commit: `2b06eb171623f8d5707c9675250bc7aae3dce330`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-builder.dist (python313Packages.ansible-builder.dist)
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- out-of-tree
+- podman
+- podman-desktop
+- podman.man
+- python314Packages.ansible-builder
+- python314Packages.ansible-builder.dist
+- ramalama
+- ramalama.dist
+- sh4d0wup
