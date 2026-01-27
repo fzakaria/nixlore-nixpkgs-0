@@ -1,22 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Tue, 27 Jan 2026 14:45:41 +0000
-Message-ID: <479368.rc2732375535@nixpkgs.nixlore.dev>
-In-Reply-To: <479368.rc2731216038@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev> <479368.rc2731216038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snell: add updateScript
+Date: Tue, 27 Jan 2026 15:52:15 +0000
+Message-ID: <479289.rc2732688013@nixpkgs.nixlore.dev>
+In-Reply-To: <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
+References: <479289@nixpkgs.nixlore.dev> <479289.patch.548e5bd535ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2732375535
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479289#discussion_r2732688013
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hytale-launcher/update.sh b/pkgs/by-name/hy/hytale-launcher/update.sh
-> @@ -0,0 +1,45 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
+> diff --git a/pkgs/by-name/sn/snell/package.nix b/pkgs/by-name/sn/snell/package.nix
 
-> I can't follow why `--pure` should not be used here. Why is it better to not use `--pure`?
-
-It should, I have gotten mixed up. To be fair I have had been busy in the past few days...
+Can we somehow save a use of selectSystem with something like https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/qq/qq/sources.nix?
