@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
-Date: Tue, 27 Jan 2026 11:40:14 +0000
-Message-ID: <481677.c3804692859@nixpkgs.nixlore.dev>
-In-Reply-To: <481677@nixpkgs.nixlore.dev>
-References: <481677@nixpkgs.nixlore.dev>
+Subject: Re: Mailpit Vulnerable to Server-Side Request Forgery (SSRF) via HTML Check API
+Date: Tue, 27 Jan 2026 12:08:13 +0000
+Message-ID: <481871.c3804852969@nixpkgs.nixlore.dev>
+In-Reply-To: <481871@nixpkgs.nixlore.dev>
+References: <481871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#issuecomment-3804692859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481871#issuecomment-3804852969
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2749
+Both prs were merged https://github.com/NixOS/nixpkgs/pull/481445 https://github.com/NixOS/nixpkgs/pull/482384
