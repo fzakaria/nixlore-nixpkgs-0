@@ -1,84 +1,71 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] apx: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 19:20:57 +0000
-Message-ID: <484479.patch.aa0f706f63fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] argocd-autopilot: migrate to finalAttrs
+Date: Tue, 27 Jan 2026 19:20:58 +0000
+Message-ID: <484479.patch.69e585c6778c@nixpkgs.nixlore.dev>
 In-Reply-To: <484479@nixpkgs.nixlore.dev>
 References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/aa0f706f63fae23bdcac3e244ea6a96785279b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/69e585c6778cdaa2c5ae4687632d3c833064b281
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apx/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/ar/argocd-autopilot/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
-index 1c0d2a083888..96fd4b3a557b 100644
---- a/pkgs/by-name/ap/apx/package.nix
-+++ b/pkgs/by-name/ap/apx/package.nix
-@@ -12,7 +12,7 @@
-   writeShellScript,
+diff --git a/pkgs/by-name/ar/argocd-autopilot/package.nix b/pkgs/by-name/ar/argocd-autopilot/package.nix
+index 586b05e119db..ce557583d388 100644
+--- a/pkgs/by-name/ar/argocd-autopilot/package.nix
++++ b/pkgs/by-name/ar/argocd-autopilot/package.nix
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "apx";
-   version = "2.4.5";
-   versionConfig = "1.0.0";
-@@ -20,7 +20,7 @@ buildGoModule rec {
+   pname = "argocd-autopilot";
+   version = "0.4.20";
+ 
    src = fetchFromGitHub {
-     owner = "Vanilla-OS";
-     repo = "apx";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-0Rfj7hrH26R9GHOPPVdCaeb1bfAw9KnPpJYXyiei90U=";
+     owner = "argoproj-labs";
+     repo = "argocd-autopilot";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-JLh41ZWiDcDrUtd8d+Ak5TFca4L6VHzUguS55P9lmj0=";
    };
  
-@@ -28,7 +28,7 @@ buildGoModule rec {
-   configsSrc = fetchFromGitHub {
-     owner = "Vanilla-OS";
-     repo = "vanilla-apx-configs";
--    tag = "v${versionConfig}";
-+    tag = "v${finalAttrs.versionConfig}";
-     hash = "sha256-cCXmHkRjcWcpMtgPVtQF5Q76jr1Qt2RHSLtWLQdq+aE=";
-   };
- 
-@@ -47,7 +47,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X 'main.Version=v${version}'"
-+    "-X 'main.Version=v${finalAttrs.version}'"
-   ];
- 
-   postPatch = ''
-@@ -64,8 +64,8 @@ buildGoModule rec {
- 
-     # Install official Vanilla configs (same as install script)
-     install -d $out/share/apx
--    cp -r ${configsSrc}/stacks $out/share/apx/
--    cp -r ${configsSrc}/package-managers $out/share/apx/
-+    cp -r ${finalAttrs.configsSrc}/stacks $out/share/apx/
-+    cp -r ${finalAttrs.configsSrc}/package-managers $out/share/apx/
- 
-     # Man pages, documentation, license
-     installManPage man/man1/*
-@@ -113,7 +113,7 @@ buildGoModule rec {
-         environment.systemPackages = with pkgs; [ apx ];
-     '';
-     homepage = "https://github.com/Vanilla-OS/apx";
--    changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${version}";
-+    changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       dit7ya
-@@ -122,4 +122,4 @@ buildGoModule rec {
+@@ -26,19 +26,19 @@ buildGoModule rec {
+     [
+       "-s"
+       "-w"
+-      "-X ${package_url}.binaryName=${pname}"
+-      "-X ${package_url}.version=${src.rev}"
++      "-X ${package_url}.binaryName=argocd-autopilot"
++      "-X ${package_url}.version=${finalAttrs.src.rev}"
+       "-X ${package_url}.buildDate=unknown"
+-      "-X ${package_url}.gitCommit=${src.rev}"
+-      "-X ${package_url}.installationManifestsURL=github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=${src.rev}"
+-      "-X ${package_url}.installationManifestsNamespacedURL=github.com/argoproj-labs/argocd-autopilot/manifests/insecure?ref=${src.rev}"
++      "-X ${package_url}.gitCommit=${finalAttrs.src.rev}"
++      "-X ${package_url}.installationManifestsURL=github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=${finalAttrs.src.rev}"
++      "-X ${package_url}.installationManifestsNamespacedURL=github.com/argoproj-labs/argocd-autopilot/manifests/insecure?ref=${finalAttrs.src.rev}"
      ];
-     mainProgram = "apx";
+ 
+   subPackages = [ "cmd" ];
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''
+-    $out/bin/argocd-autopilot version | grep ${src.rev} > /dev/null
++    $out/bin/argocd-autopilot version | grep ${finalAttrs.src.rev} > /dev/null
+   '';
+ 
+   installPhase = ''
+@@ -60,4 +60,4 @@ buildGoModule rec {
+       sagikazarmark
+     ];
    };
 -}
 +})
