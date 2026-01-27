@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhk-agent: 9.0.0 -> 9.0.1
-Date: Tue, 27 Jan 2026 21:33:16 +0000
-Message-ID: <484313.r3713564162@nixpkgs.nixlore.dev>
-In-Reply-To: <484313@nixpkgs.nixlore.dev>
-References: <484313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cirrus-cli: 0.160.0 -> 0.161.5
+Date: Tue, 27 Jan 2026 21:33:24 +0000
+Message-ID: <484331.merged.1769549604@nixpkgs.nixlore.dev>
+In-Reply-To: <484331@nixpkgs.nixlore.dev>
+References: <484331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484313#pullrequestreview-3713564162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as a5bab96041f74b1cac4524b33408b6f4c1642a4e.
