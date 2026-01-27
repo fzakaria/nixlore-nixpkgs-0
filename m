@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNonDeterministicGcc: override the param `cc` of `ccWrapper` instead of override drv attr `env.cc`
-Date: Tue, 27 Jan 2026 08:16:56 +0000
-Message-ID: <477124.c3803759398@nixpkgs.nixlore.dev>
-In-Reply-To: <477124@nixpkgs.nixlore.dev>
-References: <477124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solaar: 1.1.16 -> 1.1.19
+Date: Tue, 27 Jan 2026 14:44:37 +0000
+Message-ID: <477215.r3711637716@nixpkgs.nixlore.dev>
+In-Reply-To: <477215@nixpkgs.nixlore.dev>
+References: <477215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477124#issuecomment-3803759398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477215#pullrequestreview-3711637716
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6323
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
