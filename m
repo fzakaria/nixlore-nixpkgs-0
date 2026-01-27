@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turbo-unwrapped: 2.7.3 -> 2.7.6, adopt
-Date: Tue, 27 Jan 2026 17:33:53 +0000
-Message-ID: <480028.c3806535501@nixpkgs.nixlore.dev>
-In-Reply-To: <480028@nixpkgs.nixlore.dev>
-References: <480028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextflow: 24.08.0-edge -> 25.10.2
+Date: Tue, 27 Jan 2026 17:58:30 +0000
+Message-ID: <479574.c3806652562@nixpkgs.nixlore.dev>
+In-Reply-To: <479574@nixpkgs.nixlore.dev>
+References: <479574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480028#issuecomment-3806535501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3806652562
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484451
+No rush at all, take your time! Let me know if you need any changes or have questions!
