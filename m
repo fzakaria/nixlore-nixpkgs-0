@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] netgen: fix UB in Archive::operator&
-Date: Tue, 27 Jan 2026 01:04:41 +0000
-Message-ID: <484225.merged.1769475881@nixpkgs.nixlore.dev>
-In-Reply-To: <484225@nixpkgs.nixlore.dev>
-References: <484225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.17 -> 2.6.18
+Date: Tue, 27 Jan 2026 01:07:52 +0000
+Message-ID: <484234.c3802548400@nixpkgs.nixlore.dev>
+In-Reply-To: <484234@nixpkgs.nixlore.dev>
+References: <484234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484234#issuecomment-3802548400
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a7ea1fba4fdaf9c255c5cd7058aaaff8d5d83169.
+@NixOS/nixpkgs-merge-bot merge
