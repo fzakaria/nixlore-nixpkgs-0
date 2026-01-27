@@ -1,19 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcc: 9.3.3 -> 9.4.3
-Date: Mon, 26 Jan 2026 16:21:50 +0000
-Message-ID: <468567.r3706841934@nixpkgs.nixlore.dev>
-In-Reply-To: <468567@nixpkgs.nixlore.dev>
-References: <468567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.huggingface-hub: 0.35.3 -> 1.3.3; python3Packages.transformers: 4.57.6 -> 5.0.0; python3Packages.lerobot: 0.4.2 -> 0.4.3
+Date: Tue, 27 Jan 2026 01:56:25 +0000
+Message-ID: <468769.merged.1769478985@nixpkgs.nixlore.dev>
+In-Reply-To: <468769@nixpkgs.nixlore.dev>
+References: <468769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468567#pullrequestreview-3706841934
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468769
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works fine for me.
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Merged into python-updates as 3bf8244a75548eef95811e94970206110c88e2b1.
