@@ -1,12 +1,12 @@
 From: "liquidnya" <liquidnya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Tue, 27 Jan 2026 10:05:16 +0000
-Message-ID: <479368.rc2731216038@nixpkgs.nixlore.dev>
-In-Reply-To: <479368.patch.451a4234db8f@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev> <479368.patch.451a4234db8f@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 10:08:25 +0000
+Message-ID: <479368.rc2731227937@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.rc2731216038@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.rc2731216038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731216038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731227937
 X-GitHub-Login: liquidnya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,6 +17,8 @@ Content-Transfer-Encoding: 8bit
 > +#!/usr/bin/env nix-shell
 > +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
 
-```suggestion
-#!nix-shell --pure -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
+Adding `--pure` is possible with the current script.
+I run it with
+```bash
+nix-shell maintainers/scripts/update.nix --argstr package hytale-launcher
 ```
