@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: add uefi support
-Date: Tue, 27 Jan 2026 02:04:45 +0000
-Message-ID: <477645.c3802677280@nixpkgs.nixlore.dev>
-In-Reply-To: <477645@nixpkgs.nixlore.dev>
-References: <477645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
+Date: Tue, 27 Jan 2026 09:42:12 +0000
+Message-ID: <477665.c3804148780@nixpkgs.nixlore.dev>
+In-Reply-To: <477665@nixpkgs.nixlore.dev>
+References: <477665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477645#issuecomment-3802677280
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-3804148780
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Maybe @rossComputerGuy has tried building this before, and knows some things.)
+We could move it to aliases.nix. We already do this for packages like llvmPackages_git that shouldn't be used within Nixpkgs.
