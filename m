@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.30 -> 0.3.0
-Date: Tue, 27 Jan 2026 08:05:47 +0000
-Message-ID: <484192.c3803700595@nixpkgs.nixlore.dev>
-In-Reply-To: <484192@nixpkgs.nixlore.dev>
-References: <484192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] brainflow: 5.19.0 -> 5.20.0
+Date: Tue, 27 Jan 2026 08:05:49 +0000
+Message-ID: <484309.r3709673529@nixpkgs.nixlore.dev>
+In-Reply-To: <484309@nixpkgs.nixlore.dev>
+References: <484309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484192#issuecomment-3803700595
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484309#pullrequestreview-3709673529
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knl wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: knl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: knl is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
