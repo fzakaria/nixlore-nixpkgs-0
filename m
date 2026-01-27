@@ -1,54 +1,31 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/38] cargo-geiger: use finalAttrs
-Date: Tue, 27 Jan 2026 15:20:00 +0000
-Message-ID: <484408.patch.e596131e5dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/38] nixos/run0: add a shebang to the run0 sudo-alias script
+Date: Tue, 27 Jan 2026 15:20:01 +0000
+Message-ID: <484408.patch.85d1295e040b@nixpkgs.nixlore.dev>
 In-Reply-To: <484408@nixpkgs.nixlore.dev>
 References: <484408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/e596131e5dda131add84a9a21646768efef0ba55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/85d1295e040b5ab420e51f7efda4352a7106facb
 X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-geiger/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/security/run0.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cargo-geiger/package.nix b/pkgs/by-name/ca/cargo-geiger/package.nix
-index 9d942c350d4a..adb07a71445a 100644
---- a/pkgs/by-name/ca/cargo-geiger/package.nix
-+++ b/pkgs/by-name/ca/cargo-geiger/package.nix
-@@ -13,14 +13,14 @@
-   cargo-geiger,
- }:
+diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+index 430c03706063..22296a76c95e 100644
+--- a/nixos/modules/security/run0.nix
++++ b/nixos/modules/security/run0.nix
+@@ -8,7 +8,7 @@
+ let
+   cfg = config.security.run0;
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-geiger";
-   version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "geiger-rs";
-     repo = "cargo-geiger";
--    tag = "cargo-geiger-${version}";
-+    tag = "cargo-geiger-${finalAttrs.version}";
-     hash = "sha256-dZ71WbTKsR6g5UhWuJNfNAAqNNxbTgwL5fsgkm50BaM=";
-   };
- 
-@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage rec {
-       code is appropriate.
-     '';
-     homepage = "https://github.com/geiger-rs/cargo-geiger";
--    changelog = "https://github.com/geiger-rs/cargo-geiger/blob/cargo-geiger-${version}/CHANGELOG.md";
-+    changelog = "https://github.com/geiger-rs/cargo-geiger/blob/cargo-geiger-${finalAttrs.version}/CHANGELOG.md";
-     mainProgram = "cargo-geiger";
-     license = with lib.licenses; [
-       asl20 # or
-@@ -96,4 +96,4 @@ rustPlatform.buildRustPackage rec {
-       matthiasbeyer
-     ];
-   };
--}
-+})
+-  sudoAlias = pkgs.writeScriptBin "sudo" ''
++  sudoAlias = pkgs.writeShellScriptBin "sudo" ''
+     if [[ "$1" == -* ]]; then
+       echo "This script is a sudo-alias to systemd's run0 and does not support any sudo parameters."
+       exit 1
