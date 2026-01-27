@@ -1,43 +1,31 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] turbo-unwrapped: 2.7.3 -> 2.7.6
-Date: Tue, 27 Jan 2026 17:33:53 +0000
-Message-ID: <484451.patch.c03e01c92b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] turbo-unwrapped: add hythera as maintainer
+Date: Tue, 27 Jan 2026 17:33:54 +0000
+Message-ID: <484451.patch.002af7be1790@nixpkgs.nixlore.dev>
 In-Reply-To: <484451@nixpkgs.nixlore.dev>
 References: <484451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484451/commits/c03e01c92b42a7b25975c0b6111ac1f1fe04785f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484451/commits/002af7be1790797b05d535d19afb5a50fb0d50c8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a909ce82786a1b573325d0f9652b01d0af5c0a2)
+(cherry picked from commit 979ae0b9c2290d49790580b8fe20409293b07452)
 ---
- pkgs/by-name/tu/turbo-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tu/turbo-unwrapped/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-index 140702ae9e3e..e0c20f492566 100644
+index e0c20f492566..4570c70fb5fa 100644
 --- a/pkgs/by-name/tu/turbo-unwrapped/package.nix
 +++ b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turbo-unwrapped";
--  version = "2.7.3";
-+  version = "2.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "vercel";
-     repo = "turborepo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DLe3gCMSSB8464DAKnzDk6iJVVL2yL02+1sUOGbdGxI=";
-+    hash = "sha256-skpTDC27F2S+rKB+24+I1OxgDX6AmdI9QwnUAr0Ps4o=";
+@@ -83,6 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       dlip
+       getchoo
++      hythera
+     ];
+     mainProgram = "turbo";
    };
- 
--  cargoHash = "sha256-1M0EGZIiYkQcEByKZFRVEfWDp9Yb/kHr/VijRFNronk=";
-+  cargoHash = "sha256-47ATXzlArTT+QsQvCQ7AfnFOXxTbPfXqmMS3zIimkEc=";
- 
-   nativeBuildInputs = [
-     capnproto
