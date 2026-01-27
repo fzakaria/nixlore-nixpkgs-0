@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: make hash platform-specific
-Date: Tue, 27 Jan 2026 16:41:48 +0000
-Message-ID: <484421.c3806253608@nixpkgs.nixlore.dev>
-In-Reply-To: <484421@nixpkgs.nixlore.dev>
-References: <484421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] theharvester: 4.9.2 -> 4.10.0
+Date: Tue, 27 Jan 2026 16:42:30 +0000
+Message-ID: <484435.c3806257944@nixpkgs.nixlore.dev>
+In-Reply-To: <484435@nixpkgs.nixlore.dev>
+References: <484435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484421#issuecomment-3806253608
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484435#issuecomment-3806257944
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 484421`
-Commit: `e769bf5086ac9a050ef51c80287a0db94a0e36d3`
+Command: `nixpkgs-review pr 484435`
+Commit: `300e9467fdee2779d1e1dc0aba6bf9a39bec0e59`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- equibop
+- theharvester
+- theharvester.dist
