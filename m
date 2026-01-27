@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyoverkiz: 1.19.4 -> 1.20.0
-Date: Tue, 27 Jan 2026 23:11:47 +0000
-Message-ID: <484524.r3713890463@nixpkgs.nixlore.dev>
-In-Reply-To: <484524@nixpkgs.nixlore.dev>
-References: <484524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-scan: 6.0.0 -> 6.1.0
+Date: Tue, 27 Jan 2026 23:14:05 +0000
+Message-ID: <484519.merged.1769555645@nixpkgs.nixlore.dev>
+In-Reply-To: <484519@nixpkgs.nixlore.dev>
+References: <484519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484524#pullrequestreview-3713890463
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 68078889451a254b0cc0cfda3055e630e458dd9d.
