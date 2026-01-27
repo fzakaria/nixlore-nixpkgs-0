@@ -1,31 +1,33 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] nixos/run0: add a shebang to the run0 sudo-alias script
-Date: Tue, 27 Jan 2026 15:20:01 +0000
-Message-ID: <484408.patch.85d1295e040b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/38]_reason:_3.17.2_=E2=86=92_3.17.3?=
+Date: Tue, 27 Jan 2026 15:20:02 +0000
+Message-ID: <484408.patch.9556dd980bf1@nixpkgs.nixlore.dev>
 In-Reply-To: <484408@nixpkgs.nixlore.dev>
 References: <484408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/85d1295e040b5ab420e51f7efda4352a7106facb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/9556dd980bf12a7a62b7a776fa179d99f6125851
 X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/run0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/reason/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-index 430c03706063..22296a76c95e 100644
---- a/nixos/modules/security/run0.nix
-+++ b/nixos/modules/security/run0.nix
-@@ -8,7 +8,7 @@
- let
-   cfg = config.security.run0;
- 
--  sudoAlias = pkgs.writeScriptBin "sudo" ''
-+  sudoAlias = pkgs.writeShellScriptBin "sudo" ''
-     if [[ "$1" == -* ]]; then
-       echo "This script is a sudo-alias to systemd's run0 and does not support any sudo parameters."
-       exit 1
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index 3956c4506780..20b884d3f455 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -18,8 +18,8 @@ let
+   param =
+     if lib.versionAtLeast ppxlib.version "0.36" then
+       {
+-        version = "3.17.2";
+-        hash = "sha256-f0CHAW6MOToT1Xt3N2d7wdvxaXj9Q8GTVNTXmnlMjEc=";
++        version = "3.17.3";
++        hash = "sha256-AcRZG4ITrYxxtunx0YDqvSANRBk27if+n5lka3X5hlw=";
+       }
+     else
+       {
