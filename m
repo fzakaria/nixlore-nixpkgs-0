@@ -1,54 +1,36 @@
-From: "jderrac" <jderrac@users.noreply.github.com>
+From: "Jeremy Derrac" <jeremy@derrac.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cups-brother-hll2310d: init at 4.0.0-1
-Date: Tue, 27 Jan 2026 10:52:47 +0000
-Message-ID: <484341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jderrac
+Date: Tue, 27 Jan 2026 10:52:48 +0000
+Message-ID: <484341.patch.9562a66400a3@nixpkgs.nixlore.dev>
+In-Reply-To: <484341@nixpkgs.nixlore.dev>
+References: <484341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484341/commits/9562a66400a3e47feea3212ff421eec2bb646ca1
 X-GitHub-Login: jderrac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to use the official driver for my printer (Brother HL-L2310D) and decided to reuse the existing approach for hll2350dw [package.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/cu/cups-brother-hll2350dw/package.nix)
-
-- I've pulled the deb source from the latest brother install script
-- Changed the hll2350dw references to hll2310d
-- Tested printing on my system with it
-
-This is copy-pasta from another package updated to fit my printer. Maybe it should be generalized as the approach could fit multiple cups-brother-... drivers (hll2350dw, mfcl2750dw, ...)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484341
-base-commit: 403aa8bec6942333d5d3b07107688ee647f08b9e
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a57e00aa135e..4e34c9462f36 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12443,6 +12443,13 @@
+     githubId = 2377;
+     name = "Jonathan del Strother";
+   };
++  jderrac = {
++    email = "jeremy@derrac.fr";
++    github = "jderrac";
++    githubId = 1788613;
++    name = "Jérémy Derrac";
++    keys = [ { fingerprint = "7B18 DA58 169F AEB8 6826  D1D6 BED4 91C6 40AB 31DD"; } ];
++  };
+   jdev082 = {
+     email = "jdev0894@gmail.com";
+     github = "jdev082";
