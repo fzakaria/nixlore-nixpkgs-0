@@ -1,36 +1,54 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] gnunet: 0.25.2 -> 0.26.2
-Date: Tue, 27 Jan 2026 22:22:12 +0000
-Message-ID: <484551.patch.65653c9e900f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] libgnunetchat: 0.6.0 -> 0.6.1
+Date: Tue, 27 Jan 2026 22:22:13 +0000
+Message-ID: <484551.patch.fd2ba8bddb8c@nixpkgs.nixlore.dev>
 In-Reply-To: <484551@nixpkgs.nixlore.dev>
 References: <484551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484551/commits/65653c9e900f33aa4649484c7d27c43001b11d6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484551/commits/fd2ba8bddb8cd487b0303a561ce5250045a287ed
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnunet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libgnunetchat/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnunet/package.nix b/pkgs/by-name/gn/gnunet/package.nix
-index b9e3204ca23a..b447e54faf7b 100644
---- a/pkgs/by-name/gn/gnunet/package.nix
-+++ b/pkgs/by-name/gn/gnunet/package.nix
-@@ -39,11 +39,11 @@
+diff --git a/pkgs/by-name/li/libgnunetchat/package.nix b/pkgs/by-name/li/libgnunetchat/package.nix
+index b95abd3d415a..87d51bb9ac44 100644
+--- a/pkgs/by-name/li/libgnunetchat/package.nix
++++ b/pkgs/by-name/li/libgnunetchat/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  fetchpatch,
+   meson,
+   ninja,
+   pkg-config,
+@@ -16,14 +17,21 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnunet";
--  version = "0.25.2";
-+  version = "0.26.2";
+   pname = "libgnunetchat";
+-  version = "0.6.0";
++  version = "0.6.1";
  
-   src = fetchurl {
-     url = "mirror://gnu/gnunet/gnunet-${finalAttrs.version}.tar.gz";
--    hash = "sha256-6rdvw105OrFfrbY0T4Q1JcFlYZQAc1qm3eCWb2omwuY=";
-+    hash = "sha256-d7fjcM2EA39XktgSU2vFoQNUCeajSqBo0Iyegb6Ak4k=";
+   src = fetchgit {
+     url = "https://git.gnunet.org/libgnunetchat.git";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pRO8i7tHynCqm97RLMBOiWKCl2CAYBE6RXfyIljIiQ0=";
++    hash = "sha256-FKFoIuGGPcYVRBrsqn1rnodRVCLAjLKlgZOs9v4H+8w=";
    };
  
-   enableParallelBuilding = true;
++  patches = [
++    (fetchpatch {
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/libgnunetchat/libgnunetchat-0.6.1-gnunet-0.26.2.patch?rev=6";
++      hash = "sha256-Q0FvZUXSnYwK+LsN9MoW7v+gPYmD7w4E+bXNDluhxfI=";
++    })
++  ];
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
