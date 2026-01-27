@@ -1,19 +1,17 @@
-From: "c4patino" <c4patino@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: 15.71.4 -> 15.74.3
-Date: Tue, 27 Jan 2026 23:01:21 +0000
-Message-ID: <484390.r3713844384@nixpkgs.nixlore.dev>
-In-Reply-To: <484390@nixpkgs.nixlore.dev>
-References: <484390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rnote: 0.13.1 -> 0.14.0
+Date: Tue, 27 Jan 2026 23:04:41 +0000
+Message-ID: <484502.c3807992016@nixpkgs.nixlore.dev>
+In-Reply-To: <484502@nixpkgs.nixlore.dev>
+References: <484502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484390#pullrequestreview-3713844384
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484502#issuecomment-3807992016
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Did you ask upstream to cut a release?
 
-lgtm
-
-Reviewed-by: c4patino <c4patino@users.noreply.github.com>
+I just opened an issue about it :)
