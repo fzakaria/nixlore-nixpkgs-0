@@ -1,38 +1,33 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages: enable ncurses when compiling for same triple rather than same platform
-Date: Tue, 27 Jan 2026 23:13:57 +0000
-Message-ID: <484571.patch.461141205e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages: prepend triple to `targetPrefix` only when the target is a different triple
+Date: Tue, 27 Jan 2026 23:13:58 +0000
+Message-ID: <484571.patch.c83edba0a54b@nixpkgs.nixlore.dev>
 In-Reply-To: <484571@nixpkgs.nixlore.dev>
 References: <484571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571/commits/461141205e9005e2da8b70d9b803d40f9d64822d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571/commits/c83edba0a54b880af3bce98f69d74d55392b9ff2
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/common-hadrian.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index e21e4033b908..364eac1a492a 100644
+index 364eac1a492a..0fe3796c00b7 100644
 --- a/pkgs/development/compilers/ghc/common-hadrian.nix
 +++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -72,10 +72,13 @@
-       stdenv.targetPlatform.isWindows
-       || stdenv.targetPlatform.isGhcjs
-       # Before <https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13932>,
--      # we couldn't force hadrian to build terminfo for cross.
-+      # we couldn't force hadrian to build terminfo for different triples.
-       || (
-         lib.versionOlder version "9.15.20250808"
--        && (stdenv.buildPlatform != stdenv.hostPlatform || stdenv.hostPlatform != stdenv.targetPlatform)
-+        && (
-+          stdenv.buildPlatform.config != stdenv.hostPlatform.config
-+          || stdenv.hostPlatform.config != stdenv.targetPlatform.config
-+        )
-       )
-     ),
+@@ -356,7 +356,9 @@ let
+   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
  
+   # TODO(@Ericson2314) Make unconditional
+-  targetPrefix = lib.optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-";
++  targetPrefix = lib.optionalString (
++    targetPlatform.config != hostPlatform.config
++  ) "${targetPlatform.config}-";
+ 
+   # TODO(@sternenseemann): there's no stage0:exe:haddock target by default,
+   # so haddock isn't available for GHC cross-compilers. Can we fix that?
