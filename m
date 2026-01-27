@@ -1,15 +1,82 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.alibabacloud-credentials: 1.0.4 -> 1.0.7
-Date: Tue, 27 Jan 2026 11:35:59 +0000
-Message-ID: <484345.merged.1769513759@nixpkgs.nixlore.dev>
-In-Reply-To: <484345@nixpkgs.nixlore.dev>
-References: <484345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.model-bakery: 1.23.0 -> 1.23.2
+Date: Tue, 27 Jan 2026 11:37:08 +0000
+Message-ID: <484339.c3804677266@nixpkgs.nixlore.dev>
+In-Reply-To: <484339@nixpkgs.nixlore.dev>
+References: <484339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484339#issuecomment-3804677266
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b680623dd7248891c62c0834569bc5984407fd13.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484339`
+Commit: `d1691b3815e75487cba1da598a367765aca97697`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- netbox_4_2
+- netbox_4_3
+
+  :white_check_mark: 51 packages built:
+
+- froide-govplan
+- froide-govplan.dist
+- netbox (netbox_4_4)
+- python313Packages.django-mptt
+- python313Packages.django-mptt.dist
+- python313Packages.model-bakery
+- python313Packages.model-bakery.dist
+- python313Packages.netbox-attachments
+- python313Packages.netbox-attachments.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-contract
+- python313Packages.netbox-contract.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-floorplan-plugin
+- python313Packages.netbox-floorplan-plugin.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-napalm-plugin
+- python313Packages.netbox-napalm-plugin.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.netbox-topology-views
+- python313Packages.netbox-topology-views.dist
+- python313Packages.strawberry-django
+- python313Packages.strawberry-django.dist
+- python314Packages.django-mptt
+- python314Packages.django-mptt.dist
+- python314Packages.model-bakery
+- python314Packages.model-bakery.dist
+- python314Packages.netbox-bgp
+- python314Packages.netbox-bgp.dist
+- python314Packages.netbox-documents
+- python314Packages.netbox-documents.dist
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-interface-synchronization.dist
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-plugin-prometheus-sd.dist
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-qrcode.dist
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-reorder-rack.dist
+- python314Packages.netbox-routing
+- python314Packages.netbox-routing.dist
