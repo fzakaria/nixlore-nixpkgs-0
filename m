@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 147.0-1 -> 147.0.1-3
-Date: Tue, 27 Jan 2026 16:22:01 +0000
-Message-ID: <480923.c3806144709@nixpkgs.nixlore.dev>
-In-Reply-To: <480923@nixpkgs.nixlore.dev>
-References: <480923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attr: add inline patch comments
+Date: Tue, 27 Jan 2026 20:36:36 +0000
+Message-ID: <480677.r3713350123@nixpkgs.nixlore.dev>
+In-Reply-To: <480677@nixpkgs.nixlore.dev>
+References: <480677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480923#issuecomment-3806144709
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480677#pullrequestreview-3713350123
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to help merge stuff that can keep this package here.
+Approved.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
