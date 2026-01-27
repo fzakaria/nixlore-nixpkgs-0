@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook: 26.1.13 -> 26.1.27
-Date: Tue, 27 Jan 2026 21:32:39 +0000
-Message-ID: <484516.patch.7134fac5c9da@nixpkgs.nixlore.dev>
-In-Reply-To: <484516@nixpkgs.nixlore.dev>
-References: <484516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 9.0.0 -> 9.0.1
+Date: Tue, 27 Jan 2026 21:33:16 +0000
+Message-ID: <484313.r3713564162@nixpkgs.nixlore.dev>
+In-Reply-To: <484313@nixpkgs.nixlore.dev>
+References: <484313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484516/commits/7134fac5c9da8611dcbacbfa5cc075400291d5e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484313#pullrequestreview-3713564162
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-index a67682ed5f74..8f6067cf516f 100644
---- a/pkgs/by-name/lo/lockbook/package.nix
-+++ b/pkgs/by-name/lo/lockbook/package.nix
-@@ -12,16 +12,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook";
--  version = "26.1.13";
-+  version = "26.1.27";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-1+56xdfrRpjhb536vC8kwZ+fyGpQ38wPH7clkApIOUs=";
-+    hash = "sha256-Y6l0BX/pW+YWxzW75C0ssBW6rieQx2G1FiYQ868ZnQs=";
-   };
- 
--  cargoHash = "sha256-JCWBG8jt8IxMaUfZaC+YnDfYSmpH/Jm1sqvEcHI8aA0=";
-+  cargoHash = "sha256-ebq/OOO8ItHx7ayWaeZoqjE1qquVFxuNiL6lMMKy5iI=";
- 
-   doCheck = false; # there are no cli tests
-   cargoBuildFlags = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
