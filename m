@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: librewolf-unwrapped-147.0-1
-Date: Tue, 27 Jan 2026 21:01:37 +0000
-Message-ID: <482250.c3807517719@nixpkgs.nixlore.dev>
-In-Reply-To: <482250@nixpkgs.nixlore.dev>
-References: <482250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.triton-bin: 3.5.1 -> 3.6.0; python3Packages.torch-bin: 2.9.1 -> 2.10.0
+Date: Tue, 27 Jan 2026 22:50:34 +0000
+Message-ID: <482451.c3807920365@nixpkgs.nixlore.dev>
+In-Reply-To: <482451@nixpkgs.nixlore.dev>
+References: <482451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3807517719
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482451#issuecomment-3807920365
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/error-betterbird-removed-insufficient-maintainers/55515/22
+@NickCao this one should be ready too now.
