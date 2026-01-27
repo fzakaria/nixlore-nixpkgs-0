@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: 4.5.1-stable -> 4.6-stable
-Date: Tue, 27 Jan 2026 12:48:49 +0000
-Message-ID: <484226.c3805049356@nixpkgs.nixlore.dev>
-In-Reply-To: <484226@nixpkgs.nixlore.dev>
-References: <484226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
+Date: Tue, 27 Jan 2026 12:49:18 +0000
+Message-ID: <484361.rc2731859096@nixpkgs.nixlore.dev>
+In-Reply-To: <484361.rc2731708367@nixpkgs.nixlore.dev>
+References: <484361@nixpkgs.nixlore.dev> <484361.rc2731708367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484226#issuecomment-3805049356
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#discussion_r2731859096
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+
+Actually it is not, this review comment was for the `# Based on wine 10.20` comment
