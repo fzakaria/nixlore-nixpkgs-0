@@ -1,15 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: assetripper: opening files not possible
-Date: Tue, 27 Jan 2026 08:33:11 +0000
-Message-ID: <484171.c3803836797@nixpkgs.nixlore.dev>
-In-Reply-To: <484171@nixpkgs.nixlore.dev>
-References: <484171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfsprogs: remove `broken = stdenv.hostPlatform.isMusl`
+Date: Tue, 27 Jan 2026 08:40:08 +0000
+Message-ID: <484287.r3709837305@nixpkgs.nixlore.dev>
+In-Reply-To: <484287@nixpkgs.nixlore.dev>
+References: <484287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484171#issuecomment-3803836797
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484287#pullrequestreview-3709837305
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably, I haven't tested, but I don't see how this could work on unstable.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
