@@ -1,28 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.0.221 -> 0.1.1
-Date: Tue, 27 Jan 2026 06:17:44 +0000
-Message-ID: <484285.c3803318602@nixpkgs.nixlore.dev>
-In-Reply-To: <484285@nixpkgs.nixlore.dev>
-References: <484285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.94.0 -> 1.94.1
+Date: Tue, 27 Jan 2026 06:19:58 +0000
+Message-ID: <484250.r3709310772@nixpkgs.nixlore.dev>
+In-Reply-To: <484250@nixpkgs.nixlore.dev>
+References: <484250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484285#issuecomment-3803318602
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484250#pullrequestreview-3709310772
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 484250`
+Commit: `9c812976d836ff0da542edf8e72b507dfd3e0383`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale
+
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>
