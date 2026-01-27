@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-01-12 -> 0-unstable-2026-01-23
-Date: Tue, 27 Jan 2026 17:55:49 +0000
-Message-ID: <484183.c3806641373@nixpkgs.nixlore.dev>
-In-Reply-To: <484183@nixpkgs.nixlore.dev>
-References: <484183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: 0.11.1 -> 0.11.2
+Date: Tue, 27 Jan 2026 17:55:50 +0000
+Message-ID: <484437.c3806641440@nixpkgs.nixlore.dev>
+In-Reply-To: <484437@nixpkgs.nixlore.dev>
+References: <484437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484183#issuecomment-3806641373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484437#issuecomment-3806641440
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+@jnsgruk wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: otavio is a maintainer of all touched packages.
+- :white_check_mark: jnsgruk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jnsgruk is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
