@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] heroic{,-unwrapped}: 2.18.1 -> 2.19.1, adopt
-Date: Tue, 27 Jan 2026 14:24:55 +0000
-Message-ID: <484137.c3805515645@nixpkgs.nixlore.dev>
-In-Reply-To: <484137@nixpkgs.nixlore.dev>
-References: <484137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.11.5 -> 0.11.6
+Date: Tue, 27 Jan 2026 14:26:31 +0000
+Message-ID: <484182.merged.1769523991@nixpkgs.nixlore.dev>
+In-Reply-To: <484182@nixpkgs.nixlore.dev>
+References: <484182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484137#issuecomment-3805515645
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484182
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hotfix was released: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.19.1
+Merged into master as 0d6617aa42d76d110f8077c0d9b59373dafa17d8.
