@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: 3.4.38.2 -> 3.4.40.2
-Date: Tue, 27 Jan 2026 20:43:44 +0000
-Message-ID: <483573.c3807441944@nixpkgs.nixlore.dev>
-In-Reply-To: <483573@nixpkgs.nixlore.dev>
-References: <483573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rott{,-shareware}: drop
+Date: Tue, 27 Jan 2026 21:34:28 +0000
+Message-ID: <483616.r3713568935@nixpkgs.nixlore.dev>
+In-Reply-To: <483616@nixpkgs.nixlore.dev>
+References: <483616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483573#issuecomment-3807441944
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483616#pullrequestreview-3713568935
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484500
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
