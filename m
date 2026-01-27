@@ -1,21 +1,15 @@
-From: "liquidnya" <liquidnya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
-Date: Tue, 27 Jan 2026 13:20:12 +0000
-Message-ID: <479368.rc2731979726@nixpkgs.nixlore.dev>
-In-Reply-To: <479368.rc2731216038@nixpkgs.nixlore.dev>
-References: <479368@nixpkgs.nixlore.dev> <479368.rc2731216038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.70.2 -> 0.72.0
+Date: Tue, 27 Jan 2026 14:05:42 +0000
+Message-ID: <479231.merged.1769522742@nixpkgs.nixlore.dev>
+In-Reply-To: <479231@nixpkgs.nixlore.dev>
+References: <479231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731979726
-X-GitHub-Login: liquidnya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hytale-launcher/update.sh b/pkgs/by-name/hy/hytale-launcher/update.sh
-> @@ -0,0 +1,45 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
-
-I can't follow why `--pure` should not be used here.
-Why is it better to not use `--pure`?
+Merged into master as 6377646d205acccf4db841fe6ac1d83a1ad477a3.
