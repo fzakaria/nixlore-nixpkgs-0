@@ -1,17 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner: 1.1.0 -> 2.1.0
-Date: Tue, 27 Jan 2026 23:45:18 +0000
-Message-ID: <484414.c3808146017@nixpkgs.nixlore.dev>
-In-Reply-To: <484414@nixpkgs.nixlore.dev>
-References: <484414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps-ng: fix build on non-Linux
+Date: Tue, 27 Jan 2026 23:47:52 +0000
+Message-ID: <484432.c3808152620@nixpkgs.nixlore.dev>
+In-Reply-To: <484432@nixpkgs.nixlore.dev>
+References: <484432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484414#issuecomment-3808146017
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484432#issuecomment-3808152620
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just realized that using `versionOlder` this way was not what I had intended. If anyone has a bright idea of how to make this version constraint more idiomatic, please let me know.
-
-I'm thinking using `versionAtLeast ocaml.version "5.4.0"`, but then I will still need to find all of the packages which need to be locked at `cmdliner_1_3`. Going to take a break and come back.
+Built on aarch64-linux when picked to master along with the bump to 4.0.5, a few exes work.
