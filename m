@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitex: 0.15.4 -> 0.16.0
-Date: Tue, 27 Jan 2026 00:40:24 +0000
-Message-ID: <484241.patch.8fb15fbe0d59@nixpkgs.nixlore.dev>
-In-Reply-To: <484241@nixpkgs.nixlore.dev>
-References: <484241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] candy-icons: Fix broken symlink that crashes nix-index
+Date: Tue, 27 Jan 2026 00:42:54 +0000
+Message-ID: <484242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484241/commits/8fb15fbe0d599a297bc65f3eea302d415df6e86e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484242
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This symlink was pointing to the nonexistent filename `video-webm.svg\n` with a trailing newline. Fix it to point to `video-webm.svg`.
 
-diff --git a/pkgs/by-name/ki/kitex/package.nix b/pkgs/by-name/ki/kitex/package.nix
-index fbe573bbb8e5..8b238db72df8 100644
---- a/pkgs/by-name/ki/kitex/package.nix
-+++ b/pkgs/by-name/ki/kitex/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kitex";
--  version = "0.15.4";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudwego";
-     repo = "kitex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JZsRT752RV3GGl6us4z0bC58kbkaZIkZHAgZL7gFnIY=";
-+    hash = "sha256-jNrFW7VsKzoKDk0ylF/YU2n3UbpfyVuhYV8dhmEmAA0=";
-   };
- 
--  vendorHash = "sha256-pMPt1NC3dAI7EvEOPoGXf/Gex1Vuso5y8jxQh2nBVOI=";
-+  vendorHash = "sha256-xsyfOuovG7LHcRMrtkT02DOp/L96M309QMiPLE24y9k=";
- 
-   subPackages = [ "tool/cmd/kitex" ];
- 
+- https://github.com/nix-community/nix-index/issues/294
+- https://github.com/EliverLara/candy-icons/pull/761
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484242
+base-commit: 80a18658b880a7a4351d32b2fc71261e2f23cf34
