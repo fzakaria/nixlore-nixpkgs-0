@@ -1,68 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saldo: 0.8.3 -> 0.8.4
-Date: Tue, 27 Jan 2026 22:07:42 +0000
-Message-ID: <484535.patch.d7f57d22b42f@nixpkgs.nixlore.dev>
-In-Reply-To: <484535@nixpkgs.nixlore.dev>
-References: <484535@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pretix.plugins.mollie: 2.5.0 -> 2.5.1
+Date: Tue, 27 Jan 2026 22:07:43 +0000
+Message-ID: <484534.patch.383258d0f306@nixpkgs.nixlore.dev>
+In-Reply-To: <484534@nixpkgs.nixlore.dev>
+References: <484534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484535/commits/d7f57d22b42f8d9b623e6d7597c51db7b49486ef
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484534/commits/383258d0f306826511fab2932205bf66662335f6
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/tabos/saldo/-/compare/0.8.3...0.8.4
-
-Changelog: https://gitlab.com/tabos/saldo/-/blob/0.8.4/NEWS
+https://github.com/pretix/pretix-mollie/compare/v2.5.0...v2.5.1
 ---
- pkgs/by-name/sa/saldo/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/pr/pretix/plugins/mollie/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/saldo/package.nix b/pkgs/by-name/sa/saldo/package.nix
-index d745890b300b..7a862b8c8725 100644
---- a/pkgs/by-name/sa/saldo/package.nix
-+++ b/pkgs/by-name/sa/saldo/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitLab,
-   python3,
--  appstream-glib,
-+  appstream,
-   blueprint-compiler,
-   desktop-file-utils,
-   glib,
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
+index 037a94a8fde5..8e19abf81e22 100644
+--- a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
+@@ -8,14 +8,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "saldo";
--  version = "0.8.3";
-+  version = "0.8.4";
-   pyproject = false;
+ buildPythonPackage rec {
+   pname = "pretix-mollie";
+-  version = "2.5.0";
++  version = "2.5.1";
+   pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "tabos";
-     repo = "saldo";
-     tag = version;
--    hash = "sha256-ItdEse9ab5spvxcWn1FTAl7ppfjohRr0CXI4ImiSe+g=";
-+    hash = "sha256-QOhHDbXq+QHq6XV/ejt5+Si1bXRZZxLjsRlWVw7Zsuk=";
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix-mollie";
+     tag = "v${version}";
+-    hash = "sha256-lQ1y6w7zP0sy67jf5+K6584DP10LAZqo1hLsHF3H2UA=";
++    hash = "sha256-SpSXHPPxwI36iz5b8naD60vTomc52U84LjeeV8OnJXo=";
    };
  
-   postPatch = ''
-@@ -35,7 +35,7 @@ python3.pkgs.buildPythonApplication rec {
-   '';
- 
-   nativeBuildInputs = [
--    appstream-glib # for appstream-util
-+    appstream # for appstreamcli
-     blueprint-compiler
-     desktop-file-utils # for desktop-file-validate
-     glib # for glib-compile-resources
-@@ -65,6 +65,7 @@ python3.pkgs.buildPythonApplication rec {
-   passthru.updateScript = gitUpdater { };
- 
-   meta = {
-+    changelog = "https://gitlab.com/tabos/saldo/-/blob/${src.tag}/NEWS";
-     description = "Banking application for small screens";
-     homepage = "https://www.tabos.org/projects/saldo/";
-     license = lib.licenses.gpl3Plus;
+   build-system = [
