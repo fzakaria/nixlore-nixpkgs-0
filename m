@@ -1,18 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uunf: set pname instead of name
-Date: Tue, 27 Jan 2026 22:13:45 +0000
-Message-ID: <484542.r3713697751@nixpkgs.nixlore.dev>
-In-Reply-To: <484542@nixpkgs.nixlore.dev>
-References: <484542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirikali: 1.8.4 -> 1.8.5
+Date: Tue, 27 Jan 2026 22:14:31 +0000
+Message-ID: <484503.r3713699815@nixpkgs.nixlore.dev>
+In-Reply-To: <484503@nixpkgs.nixlore.dev>
+References: <484503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484542#pullrequestreview-3713697751
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484503#pullrequestreview-3713699815
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 668 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Approved.
+
+Reviewed-by: linuxissuper <linuxissuper@users.noreply.github.com>
