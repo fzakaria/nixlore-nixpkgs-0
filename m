@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakefmt: 0.11.2 -> 0.11.3
-Date: Tue, 27 Jan 2026 20:17:42 +0000
-Message-ID: <484491.patch.e31080115968@nixpkgs.nixlore.dev>
-In-Reply-To: <484491@nixpkgs.nixlore.dev>
-References: <484491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: 1.6.1 -> 1.6.2
+Date: Tue, 27 Jan 2026 20:17:56 +0000
+Message-ID: <484486.c3807341198@nixpkgs.nixlore.dev>
+In-Reply-To: <484486@nixpkgs.nixlore.dev>
+References: <484486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484491/commits/e310801159688426aa3b500f0dbf93df2b9f5454
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484486#issuecomment-3807341198
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakefmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snakefmt/package.nix b/pkgs/by-name/sn/snakefmt/package.nix
-index ee7cf904e451..91b04f672fe8 100644
---- a/pkgs/by-name/sn/snakefmt/package.nix
-+++ b/pkgs/by-name/sn/snakefmt/package.nix
-@@ -8,14 +8,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "snakefmt";
--  version = "0.11.2";
-+  version = "0.11.3";
-   pyproject = true;
- 
-   disabled = python3.pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6a03WEAeApH3pFNgB1xXODhrWKGxYNOIJ7QGMNn3NeE=";
-+    hash = "sha256-PvuC9mwFl3EhJq1UDsFc7iTXl+RDiU/YbM9qqQdQbsA=";
-   };
- 
-   build-system = with python3.pkgs; [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484486`
+Commit: `ad5295bda0f4741e24711f7f24f74fd1e08d8eea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nvitop
+- nvitop.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nvitop
+- nvitop.dist
