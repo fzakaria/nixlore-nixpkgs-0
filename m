@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.30 -> 0.3.0
-Date: Tue, 27 Jan 2026 08:03:00 +0000
-Message-ID: <484192.c3803690032@nixpkgs.nixlore.dev>
-In-Reply-To: <484192@nixpkgs.nixlore.dev>
-References: <484192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsodium: 1.0.20-unstable-2025-12-31 -> 1.0.21-unstable-2026-01-22
+Date: Tue, 27 Jan 2026 08:03:13 +0000
+Message-ID: <484302.merged.1769500993@nixpkgs.nixlore.dev>
+In-Reply-To: <484302@nixpkgs.nixlore.dev>
+References: <484302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484192#issuecomment-3803690032
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484302
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as bb129521f3de97cdb873ed0c3b62687f1906f0cd.
