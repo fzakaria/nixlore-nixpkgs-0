@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/run0: add a shebang to the run0 sudo-alias script
-Date: Tue, 27 Jan 2026 08:43:41 +0000
-Message-ID: <483795.c3803881916@nixpkgs.nixlore.dev>
-In-Reply-To: <483795@nixpkgs.nixlore.dev>
-References: <483795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/qui: init service
+Date: Tue, 27 Jan 2026 08:46:34 +0000
+Message-ID: <483956.r3709875998@nixpkgs.nixlore.dev>
+In-Reply-To: <483956@nixpkgs.nixlore.dev>
+References: <483956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483795#issuecomment-3803881916
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483956#pullrequestreview-3709875998
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch!
+Approved.
+
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>
