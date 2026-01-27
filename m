@@ -1,48 +1,80 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gnuetzi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.gitlab.runner: add garbage collection to daemon
-Date: Tue, 27 Jan 2026 12:09:14 +0000
-Message-ID: <484371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.gitlab.runner: add garbage collection to daemon
+Date: Tue, 27 Jan 2026 12:09:15 +0000
+Message-ID: <484371.patch.ede03b9dcfc4@nixpkgs.nixlore.dev>
+In-Reply-To: <484371@nixpkgs.nixlore.dev>
+References: <484371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484371/commits/ede03b9dcfc464f11c969ec904fb704edbf2ea47
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add garbage collection example to `nixosTest.gitlab.runner`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484371
-base-commit: 2d027a414e9853abba03ec0bbf2385f6c301e7e0
+ .../gitlab/runner/podman-runner/default.nix   | 42 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/tests/gitlab/runner/podman-runner/default.nix b/nixos/tests/gitlab/runner/podman-runner/default.nix
+index 0bdccfaeed3a..885f0d191ae2 100644
+--- a/nixos/tests/gitlab/runner/podman-runner/default.nix
++++ b/nixos/tests/gitlab/runner/podman-runner/default.nix
+@@ -104,31 +104,41 @@ let
+         + "/docker.nix"
+       );
+ 
+-  nixImageBase = pkgs.callPackage nixImageBaseFn {
+-    name = "local/nix-base";
+-    tag = "latest";
++  nixImageBase =
++    nixConf:
++    pkgs.callPackage nixImageBaseFn {
++      name = "local/nix-base";
++      tag = "latest";
+ 
+-    bundleNixpkgs = false;
+-    maxLayers = 2;
++      bundleNixpkgs = false;
++      maxLayers = 2;
+ 
+-    # You can add here a user with uid,gid,uname,gname etc.
+-    # We are using root.
++      # You can add here a user with uid,gid,uname,gname etc.
++      # We are using root.
+ 
+-    extraPkgs = nixStorePkgs;
++      extraPkgs = nixStorePkgs;
+ 
+-    nixConf = {
+-      cores = "0";
+-      experimental-features = [
+-        "nix-command"
+-        "flakes"
+-      ];
++      nixConf = {
++        cores = "0";
++        experimental-features = [
++          "nix-command"
++          "flakes"
++        ];
++      }
++      // nixConf;
+     };
+-  };
+ 
+   # This is the daemon image which provides the store
+   # as volumes.
+   nixDaemonImage = pkgs.dockerTools.buildLayeredImage {
+-    fromImage = nixImageBase;
++    fromImage = nixImageBase {
++      min-free = "1G"; # Triggers garbage collection.
++      max-free = "10G"; # Stops garbage collection at 10G free space.
++
++      # Reduce disk usage by discarding old derivations/outputs
++      keep-derivations = false;
++      keep-outputs = false;
++    };
+     name = "local/nix-daemon";
+     tag = "latest";
+ 
