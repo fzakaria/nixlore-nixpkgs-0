@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: deadbeef
-Date: Mon, 26 Jan 2026 07:27:24 +0000
-Message-ID: <466710.closed.1769412444@nixpkgs.nixlore.dev>
-In-Reply-To: <466710@nixpkgs.nixlore.dev>
-References: <466710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-pgactivity: 1.7.1 -> 1.8.0
+Date: Tue, 27 Jan 2026 08:22:20 +0000
+Message-ID: <466751.closed.1769502140@nixpkgs.nixlore.dev>
+In-Reply-To: <466751@nixpkgs.nixlore.dev>
+References: <466751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466710
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466751
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Closed without merging.
