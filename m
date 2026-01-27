@@ -1,28 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep-scan: 6.0.0 -> 6.1.0
-Date: Tue, 27 Jan 2026 23:08:40 +0000
-Message-ID: <484519.c3808011376@nixpkgs.nixlore.dev>
-In-Reply-To: <484519@nixpkgs.nixlore.dev>
-References: <484519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net-snmp: fix darwin build
+Date: Tue, 27 Jan 2026 23:09:51 +0000
+Message-ID: <484297.rc2734196676@nixpkgs.nixlore.dev>
+In-Reply-To: <484297.patch.1858025ca34e@nixpkgs.nixlore.dev>
+References: <484297@nixpkgs.nixlore.dev> <484297.patch.1858025ca34e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484519#issuecomment-3808011376
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484297#discussion_r2734196676
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+> diff --git a/pkgs/by-name/ne/net-snmp/package.nix b/pkgs/by-name/ne/net-snmp/package.nix
+> @@ -48,6 +48,12 @@ stdenv.mkDerivation rec {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isLinux "--with-mnttab=/proc/mounts";
+>  
+> +  env.NIX_CFLAGS_COMPILE = toString (
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Please link to upstream PR fixing the issue: https://github.com/net-snmp/net-snmp/pull/1053 so that we know when we can clean it up later.
