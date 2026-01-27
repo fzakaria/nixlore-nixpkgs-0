@@ -1,48 +1,91 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] installFonts: init hook (also migrate fonts as proof of concept)
-Date: Tue, 27 Jan 2026 19:13:18 +0000
-Message-ID: <484477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] installFonts: init hook
+Date: Tue, 27 Jan 2026 19:13:19 +0000
+Message-ID: <484477.patch.ed2072a5206e@nixpkgs.nixlore.dev>
+In-Reply-To: <484477@nixpkgs.nixlore.dev>
+References: <484477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484477/commits/ed2072a5206ed1f08f1f4e8f170203fc5dd4e686
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will supercede #483493 if we decide that a builder is a bad idea. This was actually REALLY easy, yay! I thought this would be really confusing but it's not that bad :smile: It's also nice because now we have a nice helper for installing any additional formats in postInstall or whatever.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484477
-base-commit: 012914d40cb6cbd97374fff9dcf93b367dabeda4
+ .../setup-hooks/install-fonts.sh              | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/install-fonts.sh
+
+diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
+new file mode 100644
+index 000000000000..15edd18c9a36
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/install-fonts.sh
+@@ -0,0 +1,50 @@
++# shellcheck shell=bash
++
++# Setup hook that installs font files to their respective locations.
++#
++# Example usage in a derivation:
++#
++#   { …, installFonts, … }:
++#
++#   stdenvNoCC.mkDerivation {
++#     …
++#     outputs = [
++#       "out"
++#       "webfont" # If .woff or .woff2 output is desired
++#     ];
++#
++#     nativeBuildInputs = [ installFonts ];
++#     …
++#   }
++#
++# This hook also provides an `installFont` function that can be used to install
++# additional fonts of a particular extension into their respective folder.
++#
++postInstallHooks+=(installFonts)
++
++installFont() {
++  if (($# != 2)); then
++    nixErrorLog "expected 2 arguments!"
++    nixErrorLog "usage: installFont fontExt outDir"
++    exit 1
++  fi
++
++  find -iname "*.$1" -print0 | xargs -0 -r install -m644 -D -t "$2"
++}
++
++installFonts() {
++  if [ "${dontInstallFonts-}" == 1 ]; then return; fi
++
++  installFont 'ttf' "$out/share/fonts/truetype"
++  installFont 'ttc' "$out/share/fonts/truetype"
++  installFont 'otf' "$out/share/fonts/opentype"
++  installFont 'bdf' "$out/share/fonts/misc"
++  installFont 'otb' "$out/share/fonts/misc"
++  installFont 'psf' "$out/share/consolefonts"
++
++  if [ -n "${webfont-}" ]; then
++    installFont 'woff' "$webfont/share/fonts/woff"
++    installFont 'woff2' "$webfont/share/fonts/woff2"
++  fi
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b0bec92c53e1..3bd749fbdfcf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -710,6 +710,10 @@ with pkgs;
+ 
+   makeDesktopItem = callPackage ../build-support/make-desktopitem { };
+ 
++  installFonts = makeSetupHook {
++    name = "install-fonts-hook";
++  } ../build-support/setup-hooks/install-fonts.sh;
++
+   copyPkgconfigItems = makeSetupHook {
+     name = "copy-pkg-config-items-hook";
+   } ../build-support/setup-hooks/copy-pkgconfig-items.sh;
