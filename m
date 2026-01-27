@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfred,batctl,linuxPackages.batman_adv: 2025.4 -> 2025.5
-Date: Tue, 27 Jan 2026 20:27:07 +0000
-Message-ID: <481586.c3807378797@nixpkgs.nixlore.dev>
-In-Reply-To: <481586@nixpkgs.nixlore.dev>
-References: <481586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: withEmacsPlus, patches for darwin
+Date: Tue, 27 Jan 2026 22:10:52 +0000
+Message-ID: <481563.rc2734026188@nixpkgs.nixlore.dev>
+In-Reply-To: <481563.rc2728809684@nixpkgs.nixlore.dev>
+References: <481563@nixpkgs.nixlore.dev> <481563.rc2728809684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481586#issuecomment-3807378797
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563#discussion_r2734026188
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484494
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -73,6 +74,8 @@
+>    withCairo ? withX,
+>    withCsrc ? true,
+>    withDbus ? stdenv.hostPlatform.isLinux,
+> +  # https://github.com/d12frosted/homebrew-emacs-plus
+> +  withEmacsPlus ? false,
+
+sounds good to me. 👍 let's do it
+
+thank you
