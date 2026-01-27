@@ -1,48 +1,33 @@
-From: "ibbem" <ibbem@users.noreply.github.com>
+From: "ibbem" <ibbem@ibbem.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass-git-helper: fix license
-Date: Tue, 27 Jan 2026 22:40:23 +0000
-Message-ID: <484561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass-git-helper: fix license
+Date: Tue, 27 Jan 2026 22:40:24 +0000
+Message-ID: <484561.patch.f1a00d73fa90@nixpkgs.nixlore.dev>
+In-Reply-To: <484561@nixpkgs.nixlore.dev>
+References: <484561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484561/commits/f1a00d73fa90e851dcc0220447b3f51173a62d7a
 X-GitHub-Login: ibbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The license of `pass-git-helper` in the `meta` attribute doesn't match the actual license of the project. GitHub identifies the actual license as [LGPL-3](https://github.com/languitar/pass-git-helper/blob/v4.1.0/LICENSE.txt). The [README](https://github.com/languitar/pass-git-helper/tree/v4.1.0#license) additionally states that any later version can be choosen.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/languitar/pass-git-helper/blob/v4.1.0/LICENSE.txt
+https://github.com/languitar/pass-git-helper/tree/v4.1.0#license
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484561
-base-commit: 7073713ea0a5eb57fd5507a6c8060e51aee71a19
+ pkgs/by-name/pa/pass-git-helper/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pa/pass-git-helper/package.nix b/pkgs/by-name/pa/pass-git-helper/package.nix
+index 2bb5a120249a..6b892d5a9668 100644
+--- a/pkgs/by-name/pa/pass-git-helper/package.nix
++++ b/pkgs/by-name/pa/pass-git-helper/package.nix
+@@ -33,7 +33,7 @@ python3Packages.buildPythonApplication rec {
+   meta = {
+     homepage = "https://github.com/languitar/pass-git-helper";
+     description = "Git credential helper interfacing with pass, the standard unix password manager";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.lgpl3Plus;
+     maintainers = with lib.maintainers; [
+       hmenke
+     ];
