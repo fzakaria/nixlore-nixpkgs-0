@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: leave comment why ffmpeg was pinned
-Date: Tue, 27 Jan 2026 00:24:27 +0000
-Message-ID: <483790.rc2729774779@nixpkgs.nixlore.dev>
-In-Reply-To: <483790.rc2726005421@nixpkgs.nixlore.dev>
-References: <483790@nixpkgs.nixlore.dev> <483790.rc2726005421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.92.0 -> 1.93.0
+Date: Tue, 27 Jan 2026 00:43:17 +0000
+Message-ID: <483643.c3802488265@nixpkgs.nixlore.dev>
+In-Reply-To: <483643@nixpkgs.nixlore.dev>
+References: <483643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2729774779
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483643#issuecomment-3802488265
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -11,7 +11,7 @@
->    writeText,
->  
->    ## various stuff that can be plugged in
-> -  ffmpeg_7,
-
-yeah, i've got that, per my other comment in this PR, firefox doesn't use libva from ffmpeg, wrapper always injects full libva
+Built fd on aarch64-linux, aarch64-darwin, x86_64-darwin.
