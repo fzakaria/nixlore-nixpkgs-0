@@ -1,19 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner: 1.1.0 -> 2.1.0
-Date: Tue, 27 Jan 2026 17:02:22 +0000
-Message-ID: <484414.c3806378623@nixpkgs.nixlore.dev>
-In-Reply-To: <484414@nixpkgs.nixlore.dev>
-References: <484414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.0.1 -> 4.5.6
+Date: Tue, 27 Jan 2026 17:03:32 +0000
+Message-ID: <484388.c3806385969@nixpkgs.nixlore.dev>
+In-Reply-To: <484388@nixpkgs.nixlore.dev>
+References: <484388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484414#issuecomment-3806378623
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484388#issuecomment-3806385969
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is likely that, while `ocamlformat_0_28_1` still builds, the other 12 versions from `ocamlformat_0_19_0` to `ocamlformat_0_27_0` are all broken by this PR.
-
-Makes sense. I'll add 1.1.0 back in, and update the inputs of the relevant packages. 
-
-Edit: Though it makes me wonder why support 12 versions of a formatter?
+Looks like a downgrade
