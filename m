@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dep-scan: 6.0.0 -> 6.1.0
-Date: Tue, 27 Jan 2026 23:05:49 +0000
-Message-ID: <484519.c3807998428@nixpkgs.nixlore.dev>
-In-Reply-To: <484519@nixpkgs.nixlore.dev>
-References: <484519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: add missing gettext dependency
+Date: Tue, 27 Jan 2026 23:07:49 +0000
+Message-ID: <484456.c3808007469@nixpkgs.nixlore.dev>
+In-Reply-To: <484456@nixpkgs.nixlore.dev>
+References: <484456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484519#issuecomment-3807998428
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484456#issuecomment-3808007469
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@superherointj also, could you restore the issue template?  I'd like to check off the tests I've run.
