@@ -1,33 +1,67 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] tipidee: 0.0.6.0 -> 0.0.7.1
-Date: Tue, 27 Jan 2026 15:25:45 +0000
-Message-ID: <484409.patch.f52aea02dfa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] s6-rc: 0.5.6.0 -> 0.6.0.0
+Date: Tue, 27 Jan 2026 15:25:46 +0000
+Message-ID: <484409.patch.ab747bf907d1@nixpkgs.nixlore.dev>
 In-Reply-To: <484409@nixpkgs.nixlore.dev>
 References: <484409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484409/commits/f52aea02dfa7ce31c37dd3468ea58e6e98937889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484409/commits/ab747bf907d1ffa671c3b3ce08466ca29a7db14d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/tipidee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../skaware-packages/s6-rc/default.nix        | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
-index 2505aaf4b94d..9b822903866b 100644
---- a/pkgs/development/skaware-packages/tipidee/default.nix
-+++ b/pkgs/development/skaware-packages/tipidee/default.nix
-@@ -6,8 +6,8 @@
+diff --git a/pkgs/development/skaware-packages/s6-rc/default.nix b/pkgs/development/skaware-packages/s6-rc/default.nix
+index 658f1111b305..1feaf34e8a18 100644
+--- a/pkgs/development/skaware-packages/s6-rc/default.nix
++++ b/pkgs/development/skaware-packages/s6-rc/default.nix
+@@ -10,8 +10,8 @@
  
  skawarePackages.buildPackage {
-   pname = "tipidee";
--  version = "0.0.6.0";
--  sha256 = "sha256-4q3YvhCJAi43kCQbk6xKWj5Y2tZF9dkZ+MunRM1KFwI=";
-+  version = "0.0.7.1";
-+  sha256 = "sha256-ah5JwvCvWqRNuO3sK5KUxPXPaLg6eDGatJkE+KUv63M=";
+   pname = "s6-rc";
+-  version = "0.5.6.0";
+-  sha256 = "sha256-gSd/aAXo2ZmtKVv5FAqQmUO2h//Ptao8Tv2EsaV0WG4=";
++  version = "0.6.0.0";
++  sha256 = "sha256-RtSmKVnvFgl7hNz7DDsxpv9JqkdtSu7Jxbe94c5oSQE=";
  
-   description = "HTTP 1.1 webserver, serving static files and CGI/NPH";
+   manpages = skawarePackages.buildManPages {
+     pname = "s6-rc-man-pages";
+@@ -25,18 +25,17 @@ skawarePackages.buildPackage {
+   platforms = lib.platforms.unix;
  
+   outputs = [
+-    "bin"
+-    "lib"
++    # "bin" "lib"
++    "out"
+     "dev"
+     "doc"
+-    "out"
+   ];
+ 
+   configureFlags = [
+-    "--libdir=\${lib}/lib"
+-    "--libexecdir=\${lib}/libexec"
+-    "--dynlibdir=\${lib}/lib"
+-    "--bindir=\${bin}/bin"
++    "--libdir=\${out}/lib"
++    "--libexecdir=\${out}/libexec"
++    "--dynlibdir=\${out}/lib"
++    "--bindir=\${out}/bin"
+     "--includedir=\${dev}/include"
+     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs.dev}/include"
+@@ -72,7 +71,7 @@ skawarePackages.buildPackage {
+   postInstall = ''
+     # remove all s6 executables from build directory
+     rm $(find -name "s6-rc-*" -type f -mindepth 1 -maxdepth 1 -executable)
+-    rm s6-rc libs6rc.*
++    rm s6-rc libs6rc*
+ 
+     mv doc $doc/share/doc/s6-rc/html
+     mv examples $doc/share/doc/s6-rc/examples
