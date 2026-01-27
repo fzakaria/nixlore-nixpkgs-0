@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pyexploitdb: 0.3.10 -> 0.3.11
-Date: Tue, 27 Jan 2026 11:59:13 +0000
-Message-ID: <484346.merged.1769515153@nixpkgs.nixlore.dev>
-In-Reply-To: <484346@nixpkgs.nixlore.dev>
-References: <484346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: fix musl
+Date: Tue, 27 Jan 2026 12:00:11 +0000
+Message-ID: <484076.rc2731675937@nixpkgs.nixlore.dev>
+In-Reply-To: <484076.rc2728532439@nixpkgs.nixlore.dev>
+References: <484076@nixpkgs.nixlore.dev> <484076.rc2728532439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484076#discussion_r2731675937
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d027a414e9853abba03ec0bbf2385f6c301e7e0.
+> diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
+> @@ -25,6 +26,13 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-a6Ug4ZdeTFDckx7q6R6jfBmLihc3RIhfiJW4QyX51FY=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isMusl [
+> +    (fetchpatch {
+> +      url = "https://hina.lysator.liu.se/pub/gentoo-portage/sys-apps/iproute2/files/iproute2-6.18.0-musl.patch";
+
+Everything I'm doing is based on staging anyway, it's fine to wait for eventual inclusion in master
