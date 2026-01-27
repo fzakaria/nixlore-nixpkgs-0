@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] psc: init at 0.3.2
-Date: Tue, 27 Jan 2026 18:46:01 +0000
-Message-ID: <481141.c3806885535@nixpkgs.nixlore.dev>
-In-Reply-To: <481141@nixpkgs.nixlore.dev>
-References: <481141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vja: init at 4.10.1
+Date: Tue, 27 Jan 2026 21:08:45 +0000
+Message-ID: <481305.merged.1769548125@nixpkgs.nixlore.dev>
+In-Reply-To: <481305@nixpkgs.nixlore.dev>
+References: <481305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141#issuecomment-3806885535
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481305
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're still trying to figure out how we want to approach programs that want a vmlinux.h in Nixpkgs, but the end is in sight.  Let's see how https://github.com/NixOS/nixpkgs/pull/404864 turns out.
+Merged into master as 486d0b11397381ef122a76fbb4d99c6c74c8934b.
