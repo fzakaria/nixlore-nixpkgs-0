@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] interactsh: 1.2.4 -> 1.3.0
-Date: Tue, 27 Jan 2026 21:41:52 +0000
-Message-ID: <484522.patch.a3d0ffe66a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <484522@nixpkgs.nixlore.dev>
-References: <484522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aiven_aiven: 4.49.0 -> 4.50.0
+Date: Tue, 27 Jan 2026 21:42:10 +0000
+Message-ID: <484497.r3713594231@nixpkgs.nixlore.dev>
+In-Reply-To: <484497@nixpkgs.nixlore.dev>
+References: <484497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484522/commits/a3d0ffe66a8c385c3ad3391a3abeef791f982b64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484497#pullrequestreview-3713594231
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/interactsh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/in/interactsh/package.nix b/pkgs/by-name/in/interactsh/package.nix
-index 101e2ddf9398..bea8db7101cd 100644
---- a/pkgs/by-name/in/interactsh/package.nix
-+++ b/pkgs/by-name/in/interactsh/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "interactsh";
--  version = "1.2.4";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "interactsh";
-     tag = "v${version}";
--    hash = "sha256-28d+ghJ/A/dg6aeypqPF4EAhDp8k3yXLYylxnQR/J+M=";
-+    hash = "sha256-hbhVa+tXXJxSOeQqSFWcKKFv3tjcXhnCjqxLzg7/d+Q=";
-   };
- 
--  vendorHash = "sha256-1ZTvIGgFEXxW//d3bD4kYRYj5+n/NzJW2oSnbjyXLGA=";
-+  vendorHash = "sha256-g7dGmkxqj2UWap7TfNxocb93C7K0R76sAKD+n2kxDGo=";
- 
-   modRoot = ".";
-   subPackages = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
