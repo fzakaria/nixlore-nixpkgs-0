@@ -1,45 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.alibabacloud-credentials: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 10:54:01 +0000
-Message-ID: <484345.patch.0f66bfaab66c@nixpkgs.nixlore.dev>
-In-Reply-To: <484345@nixpkgs.nixlore.dev>
-References: <484345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.pyexploitdb: 0.3.10 -> 0.3.11
+Date: Tue, 27 Jan 2026 10:54:09 +0000
+Message-ID: <484346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484345/commits/0f66bfaab66c4264ce5e8ed055e26208219de6b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484346
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alibabacloud-credentials/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/Hackman238/pyExploitDb/blob/master/ChangeLog.md
 
-diff --git a/pkgs/development/python-modules/alibabacloud-credentials/default.nix b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
-index 11410f42a8f3..b02b012391f8 100644
---- a/pkgs/development/python-modules/alibabacloud-credentials/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-credentials/default.nix
-@@ -9,14 +9,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-credentials";
-   version = "1.0.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "alibabacloud_credentials";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-gEKCgLS8+VRh1B0UkKIjYLi2fRgpvx6zj3T6vMaT8bM=";
-   };
- 
-@@ -40,4 +40,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484346
+base-commit: 918178a9c9760091e6f71a31151bf15602898305
