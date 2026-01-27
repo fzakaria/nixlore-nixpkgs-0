@@ -1,17 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.1.88 -> 0.1.90
-Date: Tue, 27 Jan 2026 10:44:35 +0000
-Message-ID: <484148.c3804437942@nixpkgs.nixlore.dev>
-In-Reply-To: <484148@nixpkgs.nixlore.dev>
-References: <484148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.13 -> 0.0.14
+Date: Tue, 27 Jan 2026 10:45:30 +0000
+Message-ID: <484323.r3710451123@nixpkgs.nixlore.dev>
+In-Reply-To: <484323@nixpkgs.nixlore.dev>
+References: <484323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484148#issuecomment-3804437942
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484323#pullrequestreview-3710451123
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why no CI build ? Is it because of the discrepancy between the directory name and the pname ?
+Approved.
 
-Not sure about that, where do I see that there is no CI build?
+Reviewed-by: thunze <thunze@users.noreply.github.com>
