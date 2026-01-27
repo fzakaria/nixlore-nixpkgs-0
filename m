@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Albert Larsan" <albertlarsan@albertlarsan.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] alfred,batctl,linuxPackages.batman_adv: 2025.4 -> 2025.5
-Date: Tue, 27 Jan 2026 20:27:06 +0000
-Message-ID: <484494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alfred,batctl,linuxPackages.batman_adv: 2025.4 -> 2025.5
+Date: Tue, 27 Jan 2026 20:27:07 +0000
+Message-ID: <484494.patch.cf1a81853e82@nixpkgs.nixlore.dev>
+In-Reply-To: <484494@nixpkgs.nixlore.dev>
+References: <484494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484494/commits/cf1a81853e822f2ff9b62281f5f34d18d20c044c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481586.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://www.open-mesh.org/news/125
+(cherry picked from commit bdccb81de62f6246212060b8ad0985eee3f215a3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484494
-base-commit: a458f9dabc3ad4eaa7793a0cb0cb82e8e3484d3c
+ pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
+index 9b2d7f98cf68..34e10fe37192 100644
+--- a/pkgs/os-specific/linux/batman-adv/version.nix
++++ b/pkgs/os-specific/linux/batman-adv/version.nix
+@@ -1,14 +1,14 @@
+ {
+-  version = "2025.4";
++  version = "2025.5";
+ 
+   # To get these, run:
+   #
+   # ```
+-  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2025.4/$tool-2025.4.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
++  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2025.5/$tool-2025.5.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
+   # ```
+   sha256 = {
+-    alfred = "sha256-g3VHVHjtHNQTnJAAF1p9FAfujdkZoLfJ2/fRUJWIBIU=";
+-    batctl = "sha256-Vmqk/XQ1Xo1d0r0hwl6YzAaOd/0I4Z+AuOK17d58jmU=";
+-    batman-adv = "sha256-YkkKj4tYwC6Bkhbz6WMkmYRkXT5GAVagQ7c/xT4k+G0=";
++    alfred = "sha256-dcEsHDw5zbIkb2H8pdTZ9h4kD+KCcSn6t6A97vhV/+g=";
++    batctl = "sha256-HgvNSfku7aDXa8aDVirfNmAk4u5MGZ+kAgNva5PLsUc=";
++    batman-adv = "sha256-GtvoI5kelxjjB/N2bqlkBf4fKEwZvLmMZi16H6oyTDU=";
+   };
+ }
