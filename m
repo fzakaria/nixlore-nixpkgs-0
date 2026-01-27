@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pydexcom: 0.5.0 -> 0.5.1
-Date: Tue, 27 Jan 2026 11:49:37 +0000
-Message-ID: <484342.merged.1769514577@nixpkgs.nixlore.dev>
-In-Reply-To: <484342@nixpkgs.nixlore.dev>
-References: <484342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal: 6.1 -> 6.1.1
+Date: Tue, 27 Jan 2026 11:51:20 +0000
+Message-ID: <484082.merged.1769514680@nixpkgs.nixlore.dev>
+In-Reply-To: <484082@nixpkgs.nixlore.dev>
+References: <484082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484082
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c14e1c5968af7ce53e2539f42982545d72c0495.
+Merged into master as da9d76fedf4cc1803a24742ea2eb1ea3f46817df.
