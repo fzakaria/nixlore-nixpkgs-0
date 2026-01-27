@@ -1,48 +1,37 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] net-snmp: fix darwin build
-Date: Tue, 27 Jan 2026 06:57:07 +0000
-Message-ID: <484297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-snmp: fix darwin build
+Date: Tue, 27 Jan 2026 06:57:08 +0000
+Message-ID: <484297.patch.1858025ca34e@nixpkgs.nixlore.dev>
+In-Reply-To: <484297@nixpkgs.nixlore.dev>
+References: <484297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484297/commits/1858025ca34e16f5b4dc0baeb05eb9af555fa350
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #484253
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484297
-base-commit: b6eae46585d80738332f447cab4e1d81e0d801f4
+ pkgs/by-name/ne/net-snmp/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ne/net-snmp/package.nix b/pkgs/by-name/ne/net-snmp/package.nix
+index b48964047045..adc075842649 100644
+--- a/pkgs/by-name/ne/net-snmp/package.nix
++++ b/pkgs/by-name/ne/net-snmp/package.nix
+@@ -48,6 +48,13 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux "--with-mnttab=/proc/mounts";
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      # https://github.com/net-snmp/net-snmp/pull/1053
++      "-Wno-declaration-after-statement"
++    ]
++  );
++
+   postPatch = ''
+     substituteInPlace testing/fulltests/support/simple_TESTCONF.sh --replace-fail "/bin/netstat" "${net-tools}/bin/netstat"
+   '';
