@@ -1,51 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
-Date: Tue, 27 Jan 2026 01:00:26 +0000
-Message-ID: <484232.c3802529470@nixpkgs.nixlore.dev>
-In-Reply-To: <484232@nixpkgs.nixlore.dev>
-References: <484232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] teams-for-linux: update app & electron, add msteams handler
+Date: Tue, 27 Jan 2026 01:01:59 +0000
+Message-ID: <484231.c3802533150@nixpkgs.nixlore.dev>
+In-Reply-To: <484231@nixpkgs.nixlore.dev>
+References: <484231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232#issuecomment-3802529470
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484231#issuecomment-3802533150
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 484232`
-Commit: [`2e2b33262e2ef6f6ca6b4333a4804e59dae3c786`](https://github.com/NixOS/nixpkgs/commit/2e2b33262e2ef6f6ca6b4333a4804e59dae3c786) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e2b33262e2ef6f6ca6b4333a4804e59dae3c786..pull/484232/head))
-Merge: [`b11214f0b938a4343755cc207c5814ea0541a1ed`](https://github.com/NixOS/nixpkgs/commit/b11214f0b938a4343755cc207c5814ea0541a1ed)
-
-Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/21379513175
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgdog
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgdog
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgdog
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pgdog
+I will try to make this work with the automatic label-based PRs once and for all (hopefully). Mergebot seems to be slow right now which made me think something was broken.
