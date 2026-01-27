@@ -1,86 +1,84 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] apache-answer: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 19:20:56 +0000
-Message-ID: <484479.patch.075c941eef9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] apx: migrate to finalAttrs
+Date: Tue, 27 Jan 2026 19:20:57 +0000
+Message-ID: <484479.patch.aa0f706f63fa@nixpkgs.nixlore.dev>
 In-Reply-To: <484479@nixpkgs.nixlore.dev>
 References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/075c941eef9de83d45446a8edf959e532a210872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/aa0f706f63fae23bdcac3e244ea6a96785279b21
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-answer/package.nix | 25 +++++++++++------------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ pkgs/by-name/ap/apx/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-answer/package.nix b/pkgs/by-name/ap/apache-answer/package.nix
-index 5bfc98304ab7..079f8b4857b3 100644
---- a/pkgs/by-name/ap/apache-answer/package.nix
-+++ b/pkgs/by-name/ap/apache-answer/package.nix
-@@ -6,30 +6,29 @@
-   pnpmConfigHook,
-   pnpm,
-   nodejs,
--  fetchpatch,
-   stdenv,
+diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+index 1c0d2a083888..96fd4b3a557b 100644
+--- a/pkgs/by-name/ap/apx/package.nix
++++ b/pkgs/by-name/ap/apx/package.nix
+@@ -12,7 +12,7 @@
+   writeShellScript,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "apache-answer";
-   version = "1.7.1";
- 
+   pname = "apx";
+   version = "2.4.5";
+   versionConfig = "1.0.0";
+@@ -20,7 +20,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
-     owner = "apache";
-     repo = "answer";
+     owner = "Vanilla-OS";
+     repo = "apx";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-QTm/6srSn4oF78795ADpW10bZmyEmqTNezB6JSkS2I4=";
+     hash = "sha256-0Rfj7hrH26R9GHOPPVdCaeb1bfAw9KnPpJYXyiei90U=";
    };
  
-   webui = stdenv.mkDerivation {
--    pname = pname + "-webui";
--    inherit version src;
-+    pname = "apache-answer" + "-webui";
-+    inherit (finalAttrs) version src;
+@@ -28,7 +28,7 @@ buildGoModule rec {
+   configsSrc = fetchFromGitHub {
+     owner = "Vanilla-OS";
+     repo = "vanilla-apx-configs";
+-    tag = "v${versionConfig}";
++    tag = "v${finalAttrs.versionConfig}";
+     hash = "sha256-cCXmHkRjcWcpMtgPVtQF5Q76jr1Qt2RHSLtWLQdq+aE=";
+   };
  
--    sourceRoot = "${src.name}/ui";
-+    sourceRoot = "${finalAttrs.src.name}/ui";
- 
-     pnpmDeps = fetchPnpmDeps {
--      inherit src version pname;
--      sourceRoot = "${src.name}/ui";
-+      inherit (finalAttrs) src version pname;
-+      sourceRoot = "${finalAttrs.src.name}/ui";
-       fetcherVersion = 1;
-       hash = "sha256-6IeLOwsEqchCwe0GGj/4v9Q4/Hm16K+ve2X+8QHztQM=";
-     };
-@@ -63,12 +62,12 @@ buildGoModule rec {
-   doCheck = false; # TODO checks are currently broken upstream
- 
+@@ -47,7 +47,7 @@ buildGoModule rec {
    ldflags = [
--    "-X main.Version=${version}"
--    "-X main.Commit=${version}"
-+    "-X main.Version=${finalAttrs.version}"
-+    "-X main.Commit=${finalAttrs.version}"
+     "-s"
+     "-w"
+-    "-X 'main.Version=v${version}'"
++    "-X 'main.Version=v${finalAttrs.version}'"
    ];
  
-   preBuild = ''
--    cp -r ${webui}/* ui/build/
-+    cp -r ${finalAttrs.webui}/* ui/build/
-   '';
+   postPatch = ''
+@@ -64,8 +64,8 @@ buildGoModule rec {
  
-   meta = {
-@@ -79,7 +78,7 @@ buildGoModule rec {
+     # Install official Vanilla configs (same as install script)
+     install -d $out/share/apx
+-    cp -r ${configsSrc}/stacks $out/share/apx/
+-    cp -r ${configsSrc}/package-managers $out/share/apx/
++    cp -r ${finalAttrs.configsSrc}/stacks $out/share/apx/
++    cp -r ${finalAttrs.configsSrc}/package-managers $out/share/apx/
+ 
+     # Man pages, documentation, license
+     installManPage man/man1/*
+@@ -113,7 +113,7 @@ buildGoModule rec {
+         environment.systemPackages = with pkgs; [ apx ];
+     '';
+     homepage = "https://github.com/Vanilla-OS/apx";
+-    changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${version}";
++    changelog = "https://github.com/Vanilla-OS/apx/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       dit7ya
+@@ -122,4 +122,4 @@ buildGoModule rec {
      ];
-     platforms = lib.platforms.unix;
-     mainProgram = "answer";
--    changelog = "https://github.com/apache/answer/releases/tag/v${version}";
-+    changelog = "https://github.com/apache/answer/releases/tag/v${finalAttrs.version}";
-     description = "Q&A platform software for teams at any scales";
+     mainProgram = "apx";
    };
 -}
 +})
