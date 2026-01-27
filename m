@@ -1,70 +1,91 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] argocd-autopilot: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 19:20:58 +0000
-Message-ID: <484479.patch.69e585c6778c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] argocd: migrate to finalAttrs, switch to hash
+Date: Tue, 27 Jan 2026 19:20:59 +0000
+Message-ID: <484479.patch.b9192e868e5e@nixpkgs.nixlore.dev>
 In-Reply-To: <484479@nixpkgs.nixlore.dev>
 References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/69e585c6778cdaa2c5ae4687632d3c833064b281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/b9192e868e5ea6df925abcf52c6a86d37696ea5c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/argocd-autopilot/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/ar/argocd/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ar/argocd-autopilot/package.nix b/pkgs/by-name/ar/argocd-autopilot/package.nix
-index 586b05e119db..ce557583d388 100644
---- a/pkgs/by-name/ar/argocd-autopilot/package.nix
-+++ b/pkgs/by-name/ar/argocd-autopilot/package.nix
-@@ -4,14 +4,14 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+index bd4a5d5608fc..da86620b8d7b 100644
+--- a/pkgs/by-name/ar/argocd/package.nix
++++ b/pkgs/by-name/ar/argocd/package.nix
+@@ -11,25 +11,25 @@
+   nodejs,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "argocd-autopilot";
-   version = "0.4.20";
+   pname = "argocd";
+   version = "3.3.0";
  
    src = fetchFromGitHub {
-     owner = "argoproj-labs";
-     repo = "argocd-autopilot";
+     owner = "argoproj";
+     repo = "argo-cd";
 -    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-JLh41ZWiDcDrUtd8d+Ak5TFca4L6VHzUguS55P9lmj0=";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-FvN4JCG/5SxpnmdEH9X1sMX5dNlp/x0ALNysv+LWroU=";
    };
  
-@@ -26,19 +26,19 @@ buildGoModule rec {
+   ui = stdenv.mkDerivation {
+-    pname = "${pname}-ui";
+-    inherit version;
+-    src = src + "/ui";
++    pname = "argocd-ui";
++    inherit (finalAttrs) version;
++    src = finalAttrs.src + "/ui";
+ 
+     offlineCache = fetchYarnDeps {
+-      yarnLock = "${src}/ui/yarn.lock";
+-      hash = "sha256-kqBolkQiwZUBic0f+Ek5HwYsOmro1+FStkDLXAre79o=";
++      yarnLock = "${finalAttrs.src}/ui/yarn.lock";
++      hash = "sha256-ekhSPWzIgFhwSw0bIlBqu8LTYk3vuJ9VM8eHc3mnHGM=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -58,17 +58,17 @@ buildGoModule rec {
      [
        "-s"
        "-w"
--      "-X ${package_url}.binaryName=${pname}"
--      "-X ${package_url}.version=${src.rev}"
-+      "-X ${package_url}.binaryName=argocd-autopilot"
-+      "-X ${package_url}.version=${finalAttrs.src.rev}"
-       "-X ${package_url}.buildDate=unknown"
--      "-X ${package_url}.gitCommit=${src.rev}"
--      "-X ${package_url}.installationManifestsURL=github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=${src.rev}"
--      "-X ${package_url}.installationManifestsNamespacedURL=github.com/argoproj-labs/argocd-autopilot/manifests/insecure?ref=${src.rev}"
-+      "-X ${package_url}.gitCommit=${finalAttrs.src.rev}"
-+      "-X ${package_url}.installationManifestsURL=github.com/argoproj-labs/argocd-autopilot/manifests/base?ref=${finalAttrs.src.rev}"
-+      "-X ${package_url}.installationManifestsNamespacedURL=github.com/argoproj-labs/argocd-autopilot/manifests/insecure?ref=${finalAttrs.src.rev}"
+-      "-X ${packageUrl}.version=${version}"
++      "-X ${packageUrl}.version=${finalAttrs.version}"
+       "-X ${packageUrl}.buildDate=unknown"
+-      "-X ${packageUrl}.gitCommit=${src.rev}"
+-      "-X ${packageUrl}.gitTag=${src.rev}"
++      "-X ${packageUrl}.gitCommit=${finalAttrs.src.rev}"
++      "-X ${packageUrl}.gitTag=${finalAttrs.src.rev}"
+       "-X ${packageUrl}.gitTreeState=clean"
      ];
  
-   subPackages = [ "cmd" ];
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   preBuild = ''
+-    cp -r ${ui}/dist ./ui
++    cp -r ${finalAttrs.ui}/dist ./ui
+     stat ./ui/dist/app/index.html # Sanity check
+   '';
+ 
+@@ -88,7 +88,7 @@ buildGoModule rec {
  
    doInstallCheck = true;
    installCheckPhase = ''
--    $out/bin/argocd-autopilot version | grep ${src.rev} > /dev/null
-+    $out/bin/argocd-autopilot version | grep ${finalAttrs.src.rev} > /dev/null
+-    $out/bin/argocd version --client | grep ${src.rev} > /dev/null
++    $out/bin/argocd version --client | grep ${finalAttrs.src.rev} > /dev/null
    '';
  
-   installPhase = ''
-@@ -60,4 +60,4 @@ buildGoModule rec {
-       sagikazarmark
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -112,4 +112,4 @@ buildGoModule rec {
+       FKouhai
      ];
    };
 -}
