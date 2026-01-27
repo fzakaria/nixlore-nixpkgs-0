@@ -1,37 +1,28 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-01-06 -> 0-unstable-2026-01-27
-Date: Tue, 27 Jan 2026 03:18:23 +0000
-Message-ID: <484262.c3802850820@nixpkgs.nixlore.dev>
-In-Reply-To: <484262@nixpkgs.nixlore.dev>
-References: <484262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: upgrade electron 37 to 39
+Date: Tue, 27 Jan 2026 03:19:30 +0000
+Message-ID: <484271.c3802853273@nixpkgs.nixlore.dev>
+In-Reply-To: <484271@nixpkgs.nixlore.dev>
+References: <484271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484262#issuecomment-3802850820
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484271#issuecomment-3802853273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@HarisDotParis wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: HarisDotParis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: HarisDotParis is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 484262`
-Commit: [`46bd7097b7c3aa9539733d710b4d68ccf0f69fb6`](https://github.com/NixOS/nixpkgs/commit/46bd7097b7c3aa9539733d710b4d68ccf0f69fb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46bd7097b7c3aa9539733d710b4d68ccf0f69fb6..pull/484262/head))
-Merge: [`b6d26f9c862e454e6da1b877fd3dd02acd584e85`](https://github.com/NixOS/nixpkgs/commit/b6d26f9c862e454e6da1b877fd3dd02acd584e85)
-
-Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/21382436038
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- graphite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- graphite
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
