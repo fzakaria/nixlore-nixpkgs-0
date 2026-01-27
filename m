@@ -1,149 +1,48 @@
-From: "Hamid" <hamidr.dev@gmail.com>
+From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.real-ladybug: init at 0.14.1
-Date: Tue, 27 Jan 2026 17:16:08 +0000
-Message-ID: <484447.patch.b8ace9a5e365@nixpkgs.nixlore.dev>
-In-Reply-To: <484447@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala-next: 3.7.3 -> 3.8.1
+Date: Tue, 27 Jan 2026 17:17:11 +0000
+Message-ID: <484448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447/commits/b8ace9a5e3658d39c9cfdc718b537bc70afd54e4
-X-GitHub-Login: hamidr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484448
+X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/real-ladybug/default.nix   | 110 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 112 insertions(+)
- create mode 100644 pkgs/development/python-modules/real-ladybug/default.nix
+see https://github.com/scala/scala3/releases/tag/3.8.1
 
-diff --git a/pkgs/development/python-modules/real-ladybug/default.nix b/pkgs/development/python-modules/real-ladybug/default.nix
-new file mode 100644
-index 000000000000..cf9709ce7adb
---- /dev/null
-+++ b/pkgs/development/python-modules/real-ladybug/default.nix
-@@ -0,0 +1,110 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  cmake,
-+  ninja,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "real-ladybug";
-+  version = "0.14.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "LadybugDB";
-+    repo = "ladybug";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Tq7a7XOKoxe0/cdZehNAEX4ENHIjMFdBBARNzZiuMM8=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/tools/python_api";
-+
-+  postUnpack = ''
-+    chmod -R +w ${finalAttrs.src.name}
-+  '';
-+
-+  postPatch = ''
-+        substituteInPlace pyproject.toml \
-+          --replace-fail 'version = "0.0.1"' 'version = "${finalAttrs.version}"'
-+
-+        cat >> pyproject.toml << 'TOML'
-+
-+    [tool.setuptools.package-data]
-+    real_ladybug = ["*.so", "*.dylib", "*.pyd"]
-+    TOML
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  # cmake and ninja are needed for preBuild which compiles the C++ engine
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  preBuild = ''
-+    cmake -S ../.. -B ../../cmake-build -G Ninja \
-+      -DCMAKE_BUILD_TYPE=Release \
-+      -DBUILD_PYTHON=TRUE \
-+      -DBUILD_SHELL=FALSE
-+    cmake --build ../../cmake-build
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  enabledTestPaths = [
-+    "test/"
-+  ];
-+
-+  disabledTests = [
-+    # Subprocess tests spawn new processes where build_dir may not resolve
-+    "test_database_close"
-+    "test_database_context_manager"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests requiring dataset fixtures (conn_db_readonly/conn_db_readwrite)
-+    # which fail due to path resolution issues in init_demo within the sandbox
-+    "test/test_arrow.py"
-+    "test/test_async_connection.py"
-+    "test/test_connection.py"
-+    "test/test_datatype.py"
-+    "test/test_df.py"
-+    "test/test_exception.py"
-+    "test/test_get_header.py"
-+    "test/test_issue.py"
-+    "test/test_networkx.py"
-+    "test/test_parameter.py"
-+    "test/test_prepared_statement.py"
-+    "test/test_query_result.py"
-+    "test/test_timeout.py"
-+    "test/test_udf.py"
-+    # Tests requiring optional dependencies (pandas, polars, pyarrow, torch)
-+    "test/test_scan_pandas.py"
-+    "test/test_scan_pandas_pyarrow.py"
-+    "test/test_scan_polars.py"
-+    "test/test_scan_pyarrow.py"
-+    "test/test_torch_geometric.py"
-+    "test/test_torch_geometric_remote_backend.py"
-+    # Subprocess tests that spawn new Python processes with build_dir
-+    "test/test_query_result_close.py"
-+    "test/test_wal.py"
-+  ];
-+
-+  pythonImportsCheck = [ "real_ladybug" ];
-+
-+  meta = {
-+    description = "Python bindings for LadybugDB, an embeddable property graph database management system (fork of Kuzu)";
-+    homepage = "https://ladybugdb.com/";
-+    changelog = "https://github.com/LadybugDB/ladybug/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hamidr ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 159bf67230b3..60e73486a40b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16330,6 +16330,8 @@ self: super: with self; {
- 
-   readthedocs-sphinx-ext = callPackage ../development/python-modules/readthedocs-sphinx-ext { };
- 
-+  real-ladybug = callPackage ../development/python-modules/real-ladybug { };
-+
-   realtime = callPackage ../development/python-modules/realtime { };
- 
-   rebulk = callPackage ../development/python-modules/rebulk { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484448
+base-commit: 88097c3e7404a3ac3969c7dff8ef0c5b5dda9362
