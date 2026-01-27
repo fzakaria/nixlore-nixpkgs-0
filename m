@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/reviews: detect reviews belonging to commits.js
-Date: Tue, 27 Jan 2026 00:36:02 +0000
-Message-ID: <484237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/reviews: detect reviews belonging to commits.js
+Date: Tue, 27 Jan 2026 00:36:03 +0000
+Message-ID: <484237.patch.7a74549a8506@nixpkgs.nixlore.dev>
+In-Reply-To: <484237@nixpkgs.nixlore.dev>
+References: <484237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484237/commits/7a74549a8506b563f2b4bfd860dacf15b0e7a33e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 See comment, but TLDR this is for backwards-compatibility.
 
-(See #479628, where it failed to dismiss after I had fixed the cherry-pick, at least until I manually added the needed comment.)
+(See 479628, where it failed to dismiss after fixing.)
 
-We don't bother detecting `prepare.js` because it always errors when leaving reviews (and so should never be dismissed).
+We don't bother with `prepare.js` because it always errors
+(and so should never be dismissed).
 
-Because there are so few, I have simply added the needed comments to each of `check-target-branch.js`'s pre-existing reviews instead of trying to detect them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I have simply added the needed comments to each of `check-target-branch.js`'s
+pre-existing reviews, because there are so few.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484237
-base-commit: 2c5f28ae3c208ffa1425ec4bb76a81084fd33f63
+ ci/github-script/reviews.js | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/ci/github-script/reviews.js b/ci/github-script/reviews.js
+index 0dacaa814e62..7041fdae1f10 100644
+--- a/ci/github-script/reviews.js
++++ b/ci/github-script/reviews.js
+@@ -66,7 +66,13 @@ async function dismissReviews({ github, context, core, dry, reviewKey }) {
+     changesRequestedReviews.every(
+       (review) =>
+         commentResolvedRegex.test(review.body) ||
+-        (reviewKey && reviewKeyRegex.test(review.body)),
++        (reviewKey && reviewKeyRegex.test(review.body)) ||
++        // If we are called by check-commits and the review body is clearly
++        // from `commits.js`, then we can safely dismiss the review.
++        // This helps with pre-existing reviews (before the comments were added).
++        (reviewKey &&
++          reviewKey === 'check-commits' &&
++          review.body.includes('PR / Check / cherry-pick')),
+     )
+   ) {
+     reviewsToDismiss = changesRequestedReviews
