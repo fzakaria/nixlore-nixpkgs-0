@@ -1,39 +1,42 @@
-From: "Luvrok" <morturion.life@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/38] yaziPlugins.yatline: update on 2026-01-27
-Date: Tue, 27 Jan 2026 15:20:13 +0000
-Message-ID: <484408.patch.8e4ea52b642d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/38] mise: 2026.1.5 -> 2026.1.8
+Date: Tue, 27 Jan 2026 15:20:14 +0000
+Message-ID: <484408.patch.3014d353e363@nixpkgs.nixlore.dev>
 In-Reply-To: <484408@nixpkgs.nixlore.dev>
 References: <484408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/8e4ea52b642d790d533914370917404b90c8e373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/3014d353e363821d9922f85b0025919d7313f595
 X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yazi/plugins/yatline/default.nix | 6 +++---
+ pkgs/by-name/mi/mise/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-index 381954efcaab..c89fd10e2518 100644
---- a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "yatline.yazi";
--  version = "25.5.31-unstable-2026-01-21";
-+  version = "25.12.29-unstable-2026-01-27";
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index 2d61fb07669d..1256a9cad649 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -22,16 +22,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mise";
+-  version = "2026.1.5";
++  version = "2026.1.8";
  
    src = fetchFromGitHub {
-     owner = "imsi32";
-     repo = "yatline.yazi";
--    rev = "3227a30b21f69b68df513754b5a00d6e75cece57";
--    hash = "sha256-yhptHABQ0alVab2i367D5grJyG7SrfHH8H4JuGeYFyk=";
-+    rev = "c5d4b487d6277dd68ea9d3c6537641bf4ae9cf8e";
-+    hash = "sha256-HjTRAfUHs6vlEWKruQWeA2wT/Mcd+WEHM90egFTYcWQ=";
+     owner = "jdx";
+     repo = "mise";
+     rev = "v${version}";
+-    hash = "sha256-rOeTm4Qc8+cqce5jx4LciVMiQ7Jvu4883t0KdqgeTy4=";
++    hash = "sha256-D2WTKMjxUCunp5GDA0TG1P9lilLoytk1KWJiI+ht3XM=";
    };
  
-   meta = {
+-  cargoHash = "sha256-/QcnUD8/WsZnbQY+Ecc33KT4tOj0Ua+BOBFybBK/O4Y=";
++  cargoHash = "sha256-2Fv+kRWtDAgAvqehgdqWfznKY4UhUdEj2NRN9MD2vy4=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
