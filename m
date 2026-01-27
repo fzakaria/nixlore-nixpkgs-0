@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallust: 3.4.0 -> 3.5.2
-Date: Tue, 27 Jan 2026 01:40:09 +0000
-Message-ID: <484189.c3802623067@nixpkgs.nixlore.dev>
-In-Reply-To: <484189@nixpkgs.nixlore.dev>
-References: <484189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.94.0 -> 1.94.1
+Date: Tue, 27 Jan 2026 01:42:45 +0000
+Message-ID: <484250.r3708748692@nixpkgs.nixlore.dev>
+In-Reply-To: <484250@nixpkgs.nixlore.dev>
+References: <484250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484189#issuecomment-3802623067
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484250#pullrequestreview-3708748692
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Still a release candidate - waiting for the release.
