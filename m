@@ -1,60 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-snmp: fix darwin build
-Date: Tue, 27 Jan 2026 23:43:24 +0000
-Message-ID: <484297.c3808141514@nixpkgs.nixlore.dev>
-In-Reply-To: <484297@nixpkgs.nixlore.dev>
-References: <484297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner: 1.1.0 -> 2.1.0
+Date: Tue, 27 Jan 2026 23:45:18 +0000
+Message-ID: <484414.c3808146017@nixpkgs.nixlore.dev>
+In-Reply-To: <484414@nixpkgs.nixlore.dev>
+References: <484414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484297#issuecomment-3808141514
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484414#issuecomment-3808146017
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I just realized that using `versionOlder` this way was not what I had intended. If anyone has a bright idea of how to make this version constraint more idiomatic, please let me know.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484297 --package net-snmp`
-Commit: `709c2c699c1f08a741b6a35176b9d70d62bfe482`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- net-snmp
-- net-snmp.bin (net-snmp.bin.bin, net-snmp.bin.dev, net-snmp.bin.lib)
-- net-snmp.dev (net-snmp.dev.bin, net-snmp.dev.dev, net-snmp.dev.lib)
-- net-snmp.lib (net-snmp.lib.bin, net-snmp.lib.dev, net-snmp.lib.lib)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- net-snmp
-- net-snmp.bin (net-snmp.bin.bin, net-snmp.bin.dev, net-snmp.bin.lib)
-- net-snmp.dev (net-snmp.dev.bin, net-snmp.dev.dev, net-snmp.dev.lib)
-- net-snmp.lib (net-snmp.lib.bin, net-snmp.lib.dev, net-snmp.lib.lib)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- net-snmp
-- net-snmp.bin (net-snmp.bin.bin, net-snmp.bin.dev, net-snmp.bin.lib)
-- net-snmp.dev (net-snmp.dev.bin, net-snmp.dev.dev, net-snmp.dev.lib)
-- net-snmp.lib (net-snmp.lib.bin, net-snmp.lib.dev, net-snmp.lib.lib)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- net-snmp
-- net-snmp.bin (net-snmp.bin.bin, net-snmp.bin.dev, net-snmp.bin.lib)
-- net-snmp.dev (net-snmp.dev.bin, net-snmp.dev.dev, net-snmp.dev.lib)
-- net-snmp.lib (net-snmp.lib.bin, net-snmp.lib.dev, net-snmp.lib.lib)
+I'm thinking using `versionAtLeast ocaml.version "5.4.0"`, but then I will still need to find all of the packages which need to be locked at `cmdliner_1_3`. Going to take a break and come back.
