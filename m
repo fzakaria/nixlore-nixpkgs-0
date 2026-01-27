@@ -1,17 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] servo: 0.0.3 -> 0.0.4
-Date: Tue, 27 Jan 2026 01:43:08 +0000
-Message-ID: <484064.r3708749373@nixpkgs.nixlore.dev>
-In-Reply-To: <484064@nixpkgs.nixlore.dev>
-References: <484064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wallust: 3.4.0 -> 3.5.2
+Date: Tue, 27 Jan 2026 01:43:14 +0000
+Message-ID: <484189.c3802630036@nixpkgs.nixlore.dev>
+In-Reply-To: <484189@nixpkgs.nixlore.dev>
+References: <484189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484064#pullrequestreview-3708749373
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484189#issuecomment-3802630036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@iynaix wants to merge this PR.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: iynaix is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iynaix is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
