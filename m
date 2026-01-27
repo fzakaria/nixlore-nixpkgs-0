@@ -1,21 +1,50 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.mkTmuxPlugin: enable strictDeps
-Date: Tue, 27 Jan 2026 18:45:31 +0000
-Message-ID: <484230.c3806882116@nixpkgs.nixlore.dev>
-In-Reply-To: <484230@nixpkgs.nixlore.dev>
-References: <484230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llama-cpp: build webui from source
+Date: Tue, 27 Jan 2026 18:47:34 +0000
+Message-ID: <484467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484230#issuecomment-3806882116
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484467
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be surprised if different archs make a difference since I think most of these are shell scripts. But, I'm building on aarch64-linux and x86_64-linux to confirm.
+Upstream commits it as a static file to the repo. This impedes applying patches to the webui in the build here.
 
-I use a subset of these plugins, so over the weekend I'll start depending on this branch overlaid on top of master for them. Maybe that will help.
+npmDepsHash and patches are done this way to make it easier to use overrideAttrs (otherwise it is nigh-impossible to get it correct).
 
-Other that that--conceptually master is the most "unstable" branch of nixpkgs right? So maybe breakages here are more okay? I'm not sure, but it feels like a step in the right direction...
+## Things done
 
-Also, if some plugins are broken, I wonder if an overlay with overrideAttrs is easy to do to unset strictDeps?
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484467
+base-commit: a165ec5812397c678bf9c029bda5fabb9225d304
