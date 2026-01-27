@@ -1,17 +1,15 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
-Date: Tue, 27 Jan 2026 13:13:14 +0000
-Message-ID: <484361.rc2731950174@nixpkgs.nixlore.dev>
-In-Reply-To: <484361.rc2731711752@nixpkgs.nixlore.dev>
-References: <484361@nixpkgs.nixlore.dev> <484361.rc2731711752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/postgresql: replace activation scripts by systemd services
+Date: Tue, 27 Jan 2026 13:13:50 +0000
+Message-ID: <484333.merged.1769519630@nixpkgs.nixlore.dev>
+In-Reply-To: <484333@nixpkgs.nixlore.dev>
+References: <484333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#discussion_r2731950174
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484333
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
-
-You mean still apply the kombucha patches but to `wine64Packages.base` instead?
+Merged into master as b9e793d9a6441d0fdc728bcb5ae152d197a4b4c4.
