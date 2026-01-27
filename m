@@ -1,47 +1,85 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "Wu, Zhenyu" <wuzhenyu@ustc.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.clipman: init at 3.3.3
-Date: Tue, 27 Jan 2026 11:09:28 +0000
-Message-ID: <484357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.clipman: init at 3.3.3
+Date: Tue, 27 Jan 2026 11:09:29 +0000
+Message-ID: <484357.patch.a57b91623200@nixpkgs.nixlore.dev>
+In-Reply-To: <484357@nixpkgs.nixlore.dev>
+References: <484357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484357/commits/a57b916232001a60fb5141354edcbb94844922f3
 X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484357
-base-commit: 10249e64a9b381da1f7c0d80eef53493043a616c
+ .../python-modules/clipman/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/clipman/default.nix
+
+diff --git a/pkgs/development/python-modules/clipman/default.nix b/pkgs/development/python-modules/clipman/default.nix
+new file mode 100644
+index 000000000000..8f131f8f09fc
+--- /dev/null
++++ b/pkgs/development/python-modules/clipman/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  dbus-next,
++  setuptools,
++  setuptools-scm,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "clipman";
++  version = "3.3.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "NikitaBeloglazov";
++    repo = "clipman";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-m50yxbbMBLooVQD1QYQi6QekaiQlzTHXSJIMdU+/+Rw=";
++  };
++
++  buildInputs = [
++    dbus-next
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [
++    "clipman"
++  ];
++
++  # no tests
++  doCheck = false;
++
++  meta = {
++    homepage = "https://github.com/NikitaBeloglazov/clipman";
++    description = "Python3 module for working with clipboard";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ Freed-Wu ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 13735ac2daf2..0787dad86af6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2816,6 +2816,8 @@ self: super: with self; {
+ 
+   clip-anytorch = callPackage ../development/python-modules/clip-anytorch { };
+ 
++  clipman = callPackage ../development/python-modules/clipman { };
++
+   clize = callPackage ../development/python-modules/clize { };
+ 
+   clldutils = callPackage ../development/python-modules/clldutils { };
