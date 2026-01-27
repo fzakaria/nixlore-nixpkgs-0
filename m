@@ -1,22 +1,28 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "judemille" <judemille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
-Date: Tue, 27 Jan 2026 17:10:16 +0000
-Message-ID: <484368.rc2733022134@nixpkgs.nixlore.dev>
-In-Reply-To: <484368.rc2732825890@nixpkgs.nixlore.dev>
-References: <484368@nixpkgs.nixlore.dev> <484368.rc2732825890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: set config group for service user
+Date: Tue, 27 Jan 2026 17:11:03 +0000
+Message-ID: <484438.c3806427074@nixpkgs.nixlore.dev>
+In-Reply-To: <484438@nixpkgs.nixlore.dev>
+References: <484438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484368#discussion_r2733022134
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484438#issuecomment-3806427074
+X-GitHub-Login: judemille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-> @@ -78,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
->      python3
->      qt6Packages.wrapQtAppsHook
->      libtommath
-> +    simdjson
+## `nixpkgs-review` result
 
-Yep! Butterfingered it
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484438`
+Commit: `d462c4dd2cca89b9907e767d733e13db92306fa6`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
