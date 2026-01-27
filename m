@@ -1,36 +1,45 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uptime-kuma: Add Felix Singer as maintainer
-Date: Tue, 27 Jan 2026 06:04:34 +0000
-Message-ID: <484286.patch.a896321e0972@nixpkgs.nixlore.dev>
-In-Reply-To: <484286@nixpkgs.nixlore.dev>
-References: <484286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.0.221 -> 0.1.1
+Date: Tue, 27 Jan 2026 06:08:24 +0000
+Message-ID: <484285.r3709282411@nixpkgs.nixlore.dev>
+In-Reply-To: <484285@nixpkgs.nixlore.dev>
+References: <484285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484286/commits/a896321e0972787145d4742a673a1c0241f9b4eb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484285#pullrequestreview-3709282411
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-(cherry picked from commit 0f9a8712cb28ae2f7e6f7cf807f23bf09117f286)
----
- pkgs/by-name/up/uptime-kuma/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/up/uptime-kuma/package.nix b/pkgs/by-name/up/uptime-kuma/package.nix
-index 2625d8cb1cd2..6513ed4c3e11 100644
---- a/pkgs/by-name/up/uptime-kuma/package.nix
-+++ b/pkgs/by-name/up/uptime-kuma/package.nix
-@@ -52,7 +52,10 @@ buildNpmPackage rec {
-     homepage = "https://github.com/louislam/uptime-kuma";
-     changelog = "https://github.com/louislam/uptime-kuma/releases/tag/${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ julienmalka ];
-+    maintainers = with lib.maintainers; [
-+      julienmalka
-+      felixsinger
-+    ];
-     # FileNotFoundError: [Errno 2] No such file or directory: 'xcrun'
-     broken = stdenv.hostPlatform.isDarwin;
-   };
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484285`
+Commit: `df98d1e6c5564b0edb46854fd3f630add5689745`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
