@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlcplus: 5.0.0 -> 5.1.0
-Date: Tue, 27 Jan 2026 00:08:33 +0000
-Message-ID: <484227.patch.2e3daa9d4cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <484227@nixpkgs.nixlore.dev>
-References: <484227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtest: Add optional abseil-cpp support
+Date: Tue, 27 Jan 2026 00:09:33 +0000
+Message-ID: <484228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484227/commits/2e3daa9d4cd52f320776b7a7ac7afaaf86d4138b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484228
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qlcplus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+or-tools 9.15 will require gtest built with abseil-cpp, but abseil-cpp itself requires gtest built without abseil-cpp to avoid infinite recursion, so make it configurable (defaulting to false to reduce rebuilds).
 
-diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
-index decbd649ef74..839258d6312b 100644
---- a/pkgs/applications/misc/qlcplus/default.nix
-+++ b/pkgs/applications/misc/qlcplus/default.nix
-@@ -20,13 +20,13 @@
- 
- mkDerivation rec {
-   pname = "qlcplus";
--  version = "5.0.0";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mcallegari";
-     repo = "qlcplus";
-     rev = "QLC+_${version}";
--    hash = "sha256-gEwcTIJhY78Ts0lUn4MVciV7sPIBkqlxPMa9I1nTHO0=";
-+    hash = "sha256-UVGSmmtzNqeD+mU2nROoFqdHx79zgMPem4NHWerp3GQ=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484228
+base-commit: 948fb41b76904fb174209e5b953b8bd2fbc1b7c8
