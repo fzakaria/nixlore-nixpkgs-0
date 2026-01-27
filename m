@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-markdown-inline: 0.3.2 -> 0.5.2
-Date: Tue, 27 Jan 2026 17:00:14 +0000
-Message-ID: <471751.merged.1769533214@nixpkgs.nixlore.dev>
-In-Reply-To: <471751@nixpkgs.nixlore.dev>
-References: <471751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: init module
+Date: Tue, 27 Jan 2026 23:58:26 +0000
+Message-ID: <471684.c3808179734@nixpkgs.nixlore.dev>
+In-Reply-To: <471684@nixpkgs.nixlore.dev>
+References: <471684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471751
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#issuecomment-3808179734
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88097c3e7404a3ac3969c7dff8ef0c5b5dda9362.
+Can this be merged? I've resolved all the suggestions from the package maintainer.
