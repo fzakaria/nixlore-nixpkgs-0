@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncstorage-rs: fix mariadb compatibility
-Date: Tue, 27 Jan 2026 18:31:51 +0000
-Message-ID: <484460.r3712820627@nixpkgs.nixlore.dev>
-In-Reply-To: <484460@nixpkgs.nixlore.dev>
-References: <484460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.sigtool: set meta.mainProgram
+Date: Tue, 27 Jan 2026 18:32:07 +0000
+Message-ID: <484462.r3712821581@nixpkgs.nixlore.dev>
+In-Reply-To: <484462@nixpkgs.nixlore.dev>
+References: <484462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484460#pullrequestreview-3712820627
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484462#pullrequestreview-3712821581
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 62565 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
