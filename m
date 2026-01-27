@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 1.7.0 -> 1.7.1
-Date: Tue, 27 Jan 2026 00:17:31 +0000
-Message-ID: <484206.c3802418094@nixpkgs.nixlore.dev>
-In-Reply-To: <484206@nixpkgs.nixlore.dev>
-References: <484206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.17 -> 2.6.18
+Date: Tue, 27 Jan 2026 00:17:41 +0000
+Message-ID: <484223.c3802418561@nixpkgs.nixlore.dev>
+In-Reply-To: <484223@nixpkgs.nixlore.dev>
+References: <484223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484206#issuecomment-3802418094
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484223#issuecomment-3802418561
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I will try to do a manual backport in hope to simplify things.
