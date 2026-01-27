@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 0.49.0 -> 0.50.0
-Date: Tue, 27 Jan 2026 21:16:57 +0000
-Message-ID: <484510.patch.02b48586d040@nixpkgs.nixlore.dev>
-In-Reply-To: <484510@nixpkgs.nixlore.dev>
-References: <484510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
+Date: Tue, 27 Jan 2026 21:17:12 +0000
+Message-ID: <484507.r3713498828@nixpkgs.nixlore.dev>
+In-Reply-To: <484507@nixpkgs.nixlore.dev>
+References: <484507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484510/commits/02b48586d040bd66da7d293efd63efb9079d6257
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#pullrequestreview-3713498828
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index b0857f17b8d4..3c699febe550 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-r0KNzXZA02J9fYUI0oEoH188OemVzambC+GKlQaq5oU=";
-+    hash = "sha256-F8r+kJx2nBwekeU2d2xLo+pggAzVWy0V0CV8Z0ZfLs8=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-nL703jB01JI7LILJKl4FiaRHNyjxNluZpQmJCTTzVdY=";
-+  cargoHash = "sha256-vkqxRIbNEKJWNIIAMtny1XF6TSzV7KCpZPl+OCDEiPo=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+Update the CLI version.
