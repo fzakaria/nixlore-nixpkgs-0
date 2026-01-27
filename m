@@ -1,50 +1,55 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.13 -> 0.0.14
-Date: Tue, 27 Jan 2026 09:30:32 +0000
-Message-ID: <484323.patch.7e325bb8b51f@nixpkgs.nixlore.dev>
-In-Reply-To: <484323@nixpkgs.nixlore.dev>
-References: <484323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: 0.3 -> 0.4; refactor & add ngi team
+Date: Tue, 27 Jan 2026 09:36:36 +0000
+Message-ID: <484321.c3804123277@nixpkgs.nixlore.dev>
+In-Reply-To: <484321@nixpkgs.nixlore.dev>
+References: <484321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484323/commits/7e325bb8b51f4b415bab8849daa15db8b67d5bdc
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484321#issuecomment-3804123277
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.14
-Diff: https://github.com/astral-sh/ty/compare/0.0.13...0.0.14
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#484321](https://github.com/NixOS/nixpkgs/pull/484321)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 250c486dc1af..512c3b258d13 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.13";
-+  version = "0.0.14";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-2KPnFNutndxE5ap0E9BCL5w6vpnfow8GIY4/N9dgYy8=";
-+    hash = "sha256-8mpTz0X7rV+lNX/qyWywomkBVY0Gq9UrKF8pv5dNlcI=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-E/kR6AxzpIqKMM80+ute5Z6LUL5f39RYfj7BnGOg6V4=";
-+  cargoHash = "sha256-8W37Ul7hx99rSbzGsVKp5burq0D55I+dezidYfJ60a8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484321`
+Commit: [`0520c5d8d7f1d3081d4b0e5fe45d711d68de0b11`](https://github.com/NixOS/nixpkgs/commit/0520c5d8d7f1d3081d4b0e5fe45d711d68de0b11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0520c5d8d7f1d3081d4b0e5fe45d711d68de0b11..pull/484321/head))
+Merge: [`5972005cfdcc657d082844af19d6ab2203cea624`](https://github.com/NixOS/nixpkgs/commit/5972005cfdcc657d082844af19d6ab2203cea624)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21391456425
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.gendarme
+- ocamlPackages_latest.gendarme
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.gendarme
+- ocamlPackages_latest.gendarme
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.gendarme
+- ocamlPackages_latest.gendarme
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.gendarme
+- ocamlPackages_latest.gendarme
