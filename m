@@ -1,34 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_5_10: fix intermittent build failures
-Date: Tue, 27 Jan 2026 16:25:20 +0000
-Message-ID: <484429.patch.dc6a9fdec09e@nixpkgs.nixlore.dev>
-In-Reply-To: <484429@nixpkgs.nixlore.dev>
-References: <484429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.145.0 -> 1.146.0
+Date: Tue, 27 Jan 2026 16:25:59 +0000
+Message-ID: <484430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484429/commits/dc6a9fdec09e9a2174b97adf7de5ad800c434937
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484430
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Hopefully.)  No BTF is better than no kernel.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Release notes: https://github.com/element-hq/synapse/releases/tag/v1.146.0
+Full changelog: https://github.com/element-hq/synapse/compare/v1.145.0...v1.146.0
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index e38ec3202941..5962bb521893 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -72,7 +72,9 @@ let
-       # Reduced debug info conflict with BTF and have been enabled in
-       # aarch64 defconfig since 5.13
-       DEBUG_INFO_REDUCED = whenAtLeast "5.13" (option no);
--      DEBUG_INFO_BTF = option yes;
-+      # Intermittently breaks on 5.10 for unknown reasons.
-+      # https://lore.kernel.org/r/6dd6eef7-15cb-00a3-c216-d6eaaa5cbf54@est.tech
-+      DEBUG_INFO_BTF = whenAtLeast "5.11" (option yes);
-       # Allow loading modules with mismatched BTFs
-       # FIXME: figure out how to actually make BTFs reproducible instead
-       # See https://github.com/NixOS/nixpkgs/pull/181456 for details.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484430
+base-commit: 5f536d010c3ad69e9117a0a1d75ddc91889cce3c
