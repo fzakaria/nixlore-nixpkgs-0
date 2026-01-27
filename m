@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.21.1 -> 0.21.4
-Date: Tue, 27 Jan 2026 20:53:05 +0000
-Message-ID: <484496.c3807483832@nixpkgs.nixlore.dev>
-In-Reply-To: <484496@nixpkgs.nixlore.dev>
-References: <484496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] installFonts: init hook (also migrate fonts as proof of concept)
+Date: Tue, 27 Jan 2026 20:53:32 +0000
+Message-ID: <484477.rc2733788919@nixpkgs.nixlore.dev>
+In-Reply-To: <484477.rc2733739971@nixpkgs.nixlore.dev>
+References: <484477@nixpkgs.nixlore.dev> <484477.rc2733739971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484496#issuecomment-3807483832
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484477#discussion_r2733788919
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+> diff --git a/pkgs/build-support/setup-hooks/install-fonts.sh b/pkgs/build-support/setup-hooks/install-fonts.sh
+> @@ -0,0 +1,51 @@
+> [...]
+> +        installFont 'bdf' "$out/share/fonts/misc"
+> +        installFont 'otb' "$out/share/fonts/misc"
+> +        installFont 'psf' "$out/share/consolefonts"
+> +
+> +        if [ -n "${webfont-}" ]; then
+> +            installFont 'woff' "$webfont/share/fonts/woff"
+> +            installFont 'woff2' "$webfont/share/fonts/woff2"
+> +        fi
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+do you mean in the example comment, or where? at the line you left the note i don't see any issue. EDIT: OH, i see now, also i put install at 644 after all again, seems like people are inconsistent with it for fonts but 644 is much more common overall
