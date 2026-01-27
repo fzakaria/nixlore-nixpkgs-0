@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] claude-code: 2.1.19 -> 2.1.20
-Date: Tue, 27 Jan 2026 06:42:06 +0000
-Message-ID: <484293.patch.1fa5d44aa4fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.19 -> 2.1.20
+Date: Tue, 27 Jan 2026 06:42:07 +0000
+Message-ID: <484293.patch.288945c74e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <484293@nixpkgs.nixlore.dev>
 References: <484293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484293/commits/1fa5d44aa4fcab3e1b0aac52b910885d40b6016d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484293/commits/288945c74e4a999d41553941d5b2658cc9b766ce
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 ---
- pkgs/by-name/cl/claude-code/package-lock.json |  4 ++--
- pkgs/by-name/cl/claude-code/package.nix       | 10 +++++++---
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
+ pkgs/by-name/cl/claude-code/package.nix                       | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/claude-code/package-lock.json b/pkgs/by-name/cl/claude-code/package-lock.json
-index adb3cafb5d2a..c827c4f5e386 100644
---- a/pkgs/by-name/cl/claude-code/package-lock.json
-+++ b/pkgs/by-name/cl/claude-code/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@anthropic-ai/claude-code",
--  "version": "2.1.19",
-+  "version": "2.1.20",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@anthropic-ai/claude-code",
--      "version": "2.1.19",
-+      "version": "2.1.20",
-       "license": "SEE LICENSE IN README.md",
-       "bin": {
-         "claude": "cli.js"
-diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
-index cfd075b0e2a4..58159a040ebf 100644
---- a/pkgs/by-name/cl/claude-code/package.nix
-+++ b/pkgs/by-name/cl/claude-code/package.nix
-@@ -15,19 +15,23 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "claude-code";
--  version = "2.1.19";
-+  version = "2.1.20";
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-${finalAttrs.version}.tgz";
--    hash = "sha256-K2fJf1eRAyqmtAvKBzpAtMohQ4B1icwC9yf5zEf52C8=";
-+    hash = "sha256-V2BIqUUJnQpjIsCAAk932L8wp5T74s22q3KgFoxfdDg=";
+diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+index 6ab1011a5295..753ee1259192 100644
+--- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
+@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "claude-code";
+     publisher = "anthropic";
+-    version = "2.1.19";
+-    hash = "sha256-Qh7wUa+WK5FNsIcxJ2HxO1LHlRVdIcM7Y9ubtRONczc=";
++    version = "2.1.20";
++    hash = "sha256-8r2/bF5zkq4LkMKvI5YcBMaaMzgWAIezdIwTMQQBHsM=";
    };
  
--  npmDepsHash = "sha256-C8HVKSz1ZQmYNMoLUKk2XUpf5y+Np4nTacCGMVEqO8c=";
-+  npmDepsHash = "sha256-X8j7httM9qMpAPR11oDAWwDpkxZ2bc20y6ruMoStMsQ=";
+   postInstall = ''
+diff --git a/pkgs/by-name/cl/claude-code/package.nix b/pkgs/by-name/cl/claude-code/package.nix
+index 58159a040ebf..e85830737173 100644
+--- a/pkgs/by-name/cl/claude-code/package.nix
++++ b/pkgs/by-name/cl/claude-code/package.nix
+@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
  
-   strictDeps = true;
- 
-   postPatch = ''
-     cp ${./package-lock.json} package-lock.json
-+
-+    # https://github.com/anthropics/claude-code/issues/15195
-+    substituteInPlace cli.js \
-+          --replace-warn '#!/bin/sh' '#!/usr/bin/env sh'
+     # https://github.com/anthropics/claude-code/issues/15195
+     substituteInPlace cli.js \
+-          --replace-warn '#!/bin/sh' '#!/usr/bin/env sh'
++          --replace-fail '#!/bin/sh' '#!/usr/bin/env sh'
    '';
  
    dontNpmBuild = true;
