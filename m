@@ -1,29 +1,17 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.sigtool: set meta.mainProgram
-Date: Tue, 27 Jan 2026 18:24:21 +0000
-Message-ID: <484462.patch.02036e330e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <484462@nixpkgs.nixlore.dev>
-References: <484462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: add missing gettext dependency
+Date: Tue, 27 Jan 2026 18:27:44 +0000
+Message-ID: <484456.c3806803458@nixpkgs.nixlore.dev>
+In-Reply-To: <484456@nixpkgs.nixlore.dev>
+References: <484456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484462/commits/02036e330e1c686ebe36750c4ba72a69ab3f8ac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484456#issuecomment-3806803458
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/sigtool/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> I could. But the screenshots were mostly to show the warnings and it's successful suppression.
 
-diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
-index f9872578826f..226956ba1cdd 100644
---- a/pkgs/os-specific/darwin/sigtool/default.nix
-+++ b/pkgs/os-specific/darwin/sigtool/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/thefloweringash/sigtool";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-+    mainProgram = "sigtool";
-   };
- }
+Sure, I just want to make sure the text is in here so it's searchable.
