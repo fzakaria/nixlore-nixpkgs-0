@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Haris" <git@haris.paris>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] teams-for-linux: 2.6.19 -> 2.7.0
-Date: Tue, 27 Jan 2026 00:23:42 +0000
-Message-ID: <484231.patch.09ad94dfa43d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] teams-for-linux: upgrade electron 37 to 39
+Date: Tue, 27 Jan 2026 00:23:43 +0000
+Message-ID: <484231.patch.33a206fae71f@nixpkgs.nixlore.dev>
 In-Reply-To: <484231@nixpkgs.nixlore.dev>
 References: <484231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484231/commits/09ad94dfa43d048e7778bd284d3a95de0edc18c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484231/commits/33a206fae71f8bea44f6eb9e5070299b6dba6658
 X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a39f434e36fab2a64e826e8b4858d823ef1ea69b)
+(cherry picked from commit a0cb2cc267af61032c02e576229dc072591b0c44)
 ---
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/teams-for-linux/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 99b749895dee..256c14b5f1f7 100644
+index 256c14b5f1f7..74c151d17057 100644
 --- a/pkgs/by-name/te/teams-for-linux/package.nix
 +++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   alsa-utils,
+   copyDesktopItems,
+-  electron_37,
++  electron_39,
+   makeDesktopItem,
+   makeWrapper,
+   nix-update-script,
+@@ -46,7 +46,7 @@ buildNpmPackage rec {
+   buildPhase = ''
+     runHook preBuild
  
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.6.19";
-+  version = "2.7.0";
+-    cp -r ${electron_37.dist} electron-dist
++    cp -r ${electron_39.dist} electron-dist
+     chmod -R u+w electron-dist
+   ''
+   # Electron builder complains about symlink in electron-dist
+@@ -61,7 +61,7 @@ buildNpmPackage rec {
+         -c.npmRebuild=true \
+         -c.asarUnpack="**/*.node" \
+         -c.electronDist=electron-dist \
+-        -c.electronVersion=${electron_37.version} \
++        -c.electronVersion=${electron_39.version} \
+         -c.mac.identity=null
  
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-LWoMMfvIZ0+t1kzhv9uOLj7kTTFp3gzHOT1j+wYN1mM=";
-+    hash = "sha256-WGxbUekGJ8P5D0WrI6ZC1z5ZQneH+ruo6CDQWOmsKzM=";
-   };
+     runHook postBuild
+@@ -83,7 +83,7 @@ buildNpmPackage rec {
+     popd
  
--  npmDepsHash = "sha256-Bc/l8cKxN/wc4SVDJw0E32W2pErBuHIOopYfqSaLuyo=";
-+  npmDepsHash = "sha256-VBvQbAiZ7aOIQB6ab9zzIarPU8BVlIbZeKZdJ6vL+LQ=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+     # Linux needs 'aplay' for notification sounds
+-    makeWrapper '${lib.getExe electron_37}' "$out/bin/teams-for-linux" \
++    makeWrapper '${lib.getExe electron_39}' "$out/bin/teams-for-linux" \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           alsa-utils
