@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "liquidnya" <liquidnya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipu7: init
-Date: Tue, 27 Jan 2026 09:42:48 +0000
-Message-ID: <479283.c3804151561@nixpkgs.nixlore.dev>
-In-Reply-To: <479283@nixpkgs.nixlore.dev>
-References: <479283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hytale-launcher: init at 2026.03.03-a4f6003
+Date: Tue, 27 Jan 2026 10:05:16 +0000
+Message-ID: <479368.rc2731216038@nixpkgs.nixlore.dev>
+In-Reply-To: <479368.patch.451a4234db8f@nixpkgs.nixlore.dev>
+References: <479368@nixpkgs.nixlore.dev> <479368.patch.451a4234db8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479283#issuecomment-3804151561
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479368#discussion_r2731216038
+X-GitHub-Login: liquidnya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 no response to the upstream bug report. What do you think we should do here?
+> diff --git a/pkgs/by-name/hy/hytale-launcher/update.sh b/pkgs/by-name/hy/hytale-launcher/update.sh
+> @@ -0,0 +1,45 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
+
+```suggestion
+#!nix-shell --pure -I nixpkgs=./. -i bash -p bash curl cacert jq nix nix-prefetch common-updater-scripts
+```
