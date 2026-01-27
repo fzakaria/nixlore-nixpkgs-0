@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mkFont: init builder (also migrate fonts as proof-of-concept)
-Date: Tue, 27 Jan 2026 03:51:01 +0000
-Message-ID: <483493.c3802934766@nixpkgs.nixlore.dev>
-In-Reply-To: <483493@nixpkgs.nixlore.dev>
-References: <483493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkShell: use extendMkDerivation
+Date: Tue, 27 Jan 2026 04:12:49 +0000
+Message-ID: <483532.merged.1769487169@nixpkgs.nixlore.dev>
+In-Reply-To: <483532@nixpkgs.nixlore.dev>
+References: <483532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483493#issuecomment-3802934766
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483532
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed the builder commits :) marked as ready for review since this is basically done, just would love some feedback on the tex output idea/any final ideas, offhand I can only find a handful of type1, so perhaps not worth it
+Merged into master as 46c36ad1b93ec24c4a74f99099212846af414bad.
