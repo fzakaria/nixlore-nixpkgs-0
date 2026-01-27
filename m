@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-init: read required data from boot.json
-Date: Mon, 26 Jan 2026 17:00:43 +0000
-Message-ID: <473273.merged.1769446843@nixpkgs.nixlore.dev>
-In-Reply-To: <473273@nixpkgs.nixlore.dev>
-References: <473273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.playwright: 1.56.0 -> 1.57.0
+Date: Tue, 27 Jan 2026 06:20:29 +0000
+Message-ID: <473526.closed.1769494829@nixpkgs.nixlore.dev>
+In-Reply-To: <473526@nixpkgs.nixlore.dev>
+References: <473526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473273
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473526
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 38afce7c2d1279f0487ee2603162e9138028925e.
+Closed without merging.
