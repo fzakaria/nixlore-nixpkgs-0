@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aware70" <aware70@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: fix build
-Date: Tue, 27 Jan 2026 09:40:59 +0000
-Message-ID: <476225.c3804141770@nixpkgs.nixlore.dev>
-In-Reply-To: <476225@nixpkgs.nixlore.dev>
-References: <476225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
+Date: Tue, 27 Jan 2026 15:36:17 +0000
+Message-ID: <476455.c3805901111@nixpkgs.nixlore.dev>
+In-Reply-To: <476455@nixpkgs.nixlore.dev>
+References: <476455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476225#issuecomment-3804141770
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3805901111
+X-GitHub-Login: aware70
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Thanks @aware70  Would you prefer me to keep `supercell-wx` pinned to `tracy_0_11` in this PR, or unpin it and let it use latest if it compiles ok?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6325
+If latest compiles ok I would leave it unpinned.
