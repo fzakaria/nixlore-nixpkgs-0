@@ -1,15 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2raya: 2.2.7.4 -> 2.2.7.5
-Date: Tue, 27 Jan 2026 21:39:45 +0000
-Message-ID: <484363.merged.1769549985@nixpkgs.nixlore.dev>
-In-Reply-To: <484363@nixpkgs.nixlore.dev>
-References: <484363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
+Date: Tue, 27 Jan 2026 21:39:49 +0000
+Message-ID: <484507.c3807671720@nixpkgs.nixlore.dev>
+In-Reply-To: <484507@nixpkgs.nixlore.dev>
+References: <484507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484363
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#issuecomment-3807671720
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e6acf816884cbc946e98d2788346a363037ff88.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484507 --additional-package immich.tests`
+Commit: `cb20f0029488e32f328b6c1d3a2a1f483e0ba24a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-migration
+- immich.tests.immich-vectorchord-reindex
