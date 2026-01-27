@@ -1,23 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
-Date: Tue, 27 Jan 2026 16:28:53 +0000
-Message-ID: <463361.rc2732849099@nixpkgs.nixlore.dev>
-In-Reply-To: <463361.rc2546241634@nixpkgs.nixlore.dev>
-References: <463361@nixpkgs.nixlore.dev> <463361.rc2546241634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: Improve sourcing
+Date: Tue, 27 Jan 2026 20:56:34 +0000
+Message-ID: <463332.c3807497112@nixpkgs.nixlore.dev>
+In-Reply-To: <463332@nixpkgs.nixlore.dev>
+References: <463332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2732849099
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463332#issuecomment-3807497112
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
-> @@ -15,6 +15,8 @@ let
->  in
->  runCommand "llvm-binutils-${version}"
->    {
-> +    pname = "llvm-binutils";
-> +    inherit version;
+Now updated to resolve merge conflicts after https://github.com/NixOS/nixpkgs/pull/476646. I also added both the mercurial and the github downloads links as urls now in case one doesn't work, though still preferring the mercurial one.
 
-Could the commit message please explain that stdenv needs those attributes?  Apart from that LGTM.
+@lukegb Could you review/approve this again? Would like to get this merged soon :)
