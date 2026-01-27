@@ -1,46 +1,31 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [backport 25.11] redmine: correctly pin ruby
-Date: Tue, 27 Jan 2026 17:14:18 +0000
-Message-ID: <484445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redmine: correctly pin ruby
+Date: Tue, 27 Jan 2026 17:14:19 +0000
+Message-ID: <484445.patch.66be7612e891@nixpkgs.nixlore.dev>
+In-Reply-To: <484445@nixpkgs.nixlore.dev>
+References: <484445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484445/commits/66be7612e891bd32c18fdbbe0eb9d6359f4f0205
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484445
-base-commit: b2083679ec9c026f87a8a8a5d888d62f7744e289
+ pkgs/by-name/re/redmine/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/redmine/package.nix b/pkgs/by-name/re/redmine/package.nix
+index e9b687fde063..7f8108594585 100644
+--- a/pkgs/by-name/re/redmine/package.nix
++++ b/pkgs/by-name/re/redmine/package.nix
+@@ -13,7 +13,7 @@ let
+   rubyEnv = bundlerEnv {
+     name = "redmine-env-${version}";
+ 
+-    inherit ruby_3_3;
++    ruby = ruby_3_3;
+     gemdir = ./.;
+     groups = [
+       "development"
