@@ -1,44 +1,52 @@
-From: "Colin" <colin@uninsane.org>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.switchboard-with-plugs: enable strictDeps
-Date: Tue, 27 Jan 2026 03:06:48 +0000
-Message-ID: <484270.patch.6a5470f4a0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <484270@nixpkgs.nixlore.dev>
-References: <484270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.throttler: 1.2.2. -> 1.2.3 (python 3.14)
+Date: Tue, 27 Jan 2026 03:07:18 +0000
+Message-ID: <484099.c3802822161@nixpkgs.nixlore.dev>
+In-Reply-To: <484099@nixpkgs.nixlore.dev>
+References: <484099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484270/commits/6a5470f4a0b2cd62fa68a5d9f774166da3b6a388
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484099#issuecomment-3802822161
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/switchboard/wrapper.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-index b4f06ce9cfa3..4d3753946bcc 100644
---- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     glib
-+    lndir
-     wrapGAppsHook4
-   ];
- 
-@@ -47,11 +48,12 @@ stdenv.mkDerivation {
- 
-   preferLocalBuild = true;
-   allowSubstitutes = false;
-+  strictDeps = true;
- 
-   installPhase = ''
-     mkdir -p $out
-     for i in $(cat $pathsPath); do
--      ${lndir}/bin/lndir -silent $i $out
-+      lndir -silent $i $out
-     done
- 
-     dbus_file="share/dbus-1/services/io.elementary.settings.service"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484099`
+Commit: `7dfa359c85b3a98df0a0a083a30842755b669cd8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-executor-plugin-cluster-generic.dist
+- python313Packages.snakemake-interface-executor-plugins
+- python313Packages.snakemake-interface-executor-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python313Packages.snakemake.dist)
+- python313Packages.throttler
+- python313Packages.throttler.dist
+- python314Packages.snakemake-executor-plugin-cluster-generic
+- python314Packages.snakemake-executor-plugin-cluster-generic.dist
+- python314Packages.snakemake-interface-executor-plugins
+- python314Packages.snakemake-interface-executor-plugins.dist
+- python314Packages.snakemake-interface-storage-plugins
+- python314Packages.snakemake-interface-storage-plugins.dist
+- python314Packages.snakemake-storage-plugin-fs
+- python314Packages.snakemake-storage-plugin-fs.dist
+- python314Packages.throttler
+- python314Packages.throttler.dist
