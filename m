@@ -1,47 +1,52 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ladybird: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
-Date: Tue, 27 Jan 2026 12:04:19 +0000
-Message-ID: <484368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
+Date: Tue, 27 Jan 2026 12:04:20 +0000
+Message-ID: <484368.patch.8ca0cc9f4309@nixpkgs.nixlore.dev>
+In-Reply-To: <484368@nixpkgs.nixlore.dev>
+References: <484368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484368/commits/8ca0cc9f4309ba53a84e8287ec78ef8d01d0853b
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Important because the browser crashes when trying to visit a website on 0-unstable-2026-01-11, now fixed.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484368
-base-commit: 88097c3e7404a3ac3969c7dff8ef0c5b5dda9362
+ pkgs/by-name/la/ladybird/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index b176c8e7cd50..3522f8176624 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -31,17 +31,18 @@
+   libtommath,
+   sdl3,
+   icu78,
++  simdjson,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2026-01-11";
++  version = "0-unstable-2026-01-27";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdBrowser";
+     repo = "ladybird";
+-    rev = "7814b497850ce131dfbfff8bd48836c121c2b237";
+-    hash = "sha256-MMIk1FF9GB4pPNDdeSAGMjqqbVybn67EVtzcEOVbRIg=";
++    rev = "6b9797f480509b29afae4a88bc5931221ac7e7fe";
++    hash = "sha256-wqY7bG2Y5QNAeOMccvKbf8QFU7u6iRs2bGcDDe5K8cQ=";
+   };
+ 
+   postPatch = ''
+@@ -113,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+     }))
+     woff2
+     icu78
++    simdjson
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux [
+     libpulseaudio.dev
