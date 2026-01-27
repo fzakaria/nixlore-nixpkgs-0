@@ -1,17 +1,17 @@
-From: "ok-nick" <ok-nick@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.9 -> 0.26.26
-Date: Tue, 27 Jan 2026 14:45:30 +0000
-Message-ID: <481879.r3711642080@nixpkgs.nixlore.dev>
-In-Reply-To: <481879@nixpkgs.nixlore.dev>
-References: <481879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] cloudflare-warp: add darwin support, 2025.9.558 -> 2025.10.186.0
+Date: Tue, 27 Jan 2026 15:25:28 +0000
+Message-ID: <481599.c3805846084@nixpkgs.nixlore.dev>
+In-Reply-To: <481599@nixpkgs.nixlore.dev>
+References: <481599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481879#pullrequestreview-3711642080
-X-GitHub-Login: ok-nick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481599#issuecomment-3805846084
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ok-nick <ok-nick@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6329
