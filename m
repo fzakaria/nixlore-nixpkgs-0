@@ -1,27 +1,29 @@
-From: "xiangpingjiang" <xiangpingjiang@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliyunpan: init at 0.3.7
-Date: Tue, 27 Jan 2026 06:35:43 +0000
-Message-ID: <483949.c3803378219@nixpkgs.nixlore.dev>
-In-Reply-To: <483949@nixpkgs.nixlore.dev>
-References: <483949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-dawn: init at v20260624.223603
+Date: Tue, 27 Jan 2026 06:37:12 +0000
+Message-ID: <483788.rc2730478363@nixpkgs.nixlore.dev>
+In-Reply-To: <483788.patch.f514998a002b@nixpkgs.nixlore.dev>
+References: <483788@nixpkgs.nixlore.dev> <483788.patch.f514998a002b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483949#issuecomment-3803378219
-X-GitHub-Login: xiangpingjiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483788#discussion_r2730478363
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/google-dawn/package.nix b/pkgs/by-name/go/google-dawn/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  name = "google-dawn";
+> +  version = "v20260124.162112";
+> +  src = fetchFromGitHub {
+> +    owner = "google";
+> +    repo = "dawn";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-dOYx58EsoPQm77FzHwSfMB4gORNQ1mv84coyAc4n1dM";
+> +    fetchSubmodules = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483949`
-Commit: `dbd18ad9d8451eb57e3d4055bb0a090e927fe9e6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aliyunpan
+```suggestion
+    fetchSubmodules = true;
+```
