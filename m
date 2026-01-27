@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aiven_aiven: 4.49.0 -> 4.50.0
-Date: Tue, 27 Jan 2026 20:38:43 +0000
-Message-ID: <484497.patch.9d78295e9903@nixpkgs.nixlore.dev>
-In-Reply-To: <484497@nixpkgs.nixlore.dev>
-References: <484497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: use upstream patch to fix the nvcc compiler bug
+Date: Tue, 27 Jan 2026 20:39:14 +0000
+Message-ID: <484483.c3807426347@nixpkgs.nixlore.dev>
+In-Reply-To: <484483@nixpkgs.nixlore.dev>
+References: <484483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484497/commits/9d78295e9903263cfe1e7f05586fb69293bc153b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484483#issuecomment-3807426347
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3cbf48e3a7ac..b7aa17017ef5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -27,13 +27,13 @@
-     "vendorHash": null
-   },
-   "aiven_aiven": {
--    "hash": "sha256-KOEXMx0QRvvxtKH1zjjfZH29lyAiukIGvk7POVs5KQo=",
-+    "hash": "sha256-Aih7prC6CKv414bxiJnV3PFXZfH0MxsmS2g9c4eVWOk=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.49.0",
-+    "rev": "v4.50.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-ctEZoEULhdsWahsRBXVv1QfSvQ17I5PYUB6++pTFJE8="
-+    "vendorHash": "sha256-S2QbhaK7GlfUnggLE9wNNJCrNnk5ReD7kY8yeRKPi7Q="
-   },
-   "akamai_akamai": {
-     "hash": "sha256-WXIx2/1EiamjolyPy+d3Gwp4hOguJrmxKwgLZqzQqDg=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484483 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package onnxruntime`
+Commit: `38fce41935b9f59ce7f9e1497183c9d4bc032d7c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- onnxruntime
+- onnxruntime.debug (onnxruntime.debug.debug, onnxruntime.debug.dev, onnxruntime.debug.dist)
+- onnxruntime.dev (onnxruntime.dev.debug, onnxruntime.dev.dev, onnxruntime.dev.dist)
+- onnxruntime.dist (onnxruntime.dist.debug, onnxruntime.dist.dev, onnxruntime.dist.dist)
