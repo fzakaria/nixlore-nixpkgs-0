@@ -1,48 +1,31 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot: 4.5.1-stable -> 4.6-stable
-Date: Tue, 27 Jan 2026 00:05:18 +0000
-Message-ID: <484226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot: 4.5.1-stable -> 4.6-stable
+Date: Tue, 27 Jan 2026 00:05:19 +0000
+Message-ID: <484226.patch.a7b2af2f5955@nixpkgs.nixlore.dev>
+In-Reply-To: <484226@nixpkgs.nixlore.dev>
+References: <484226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484226/commits/a7b2af2f59550cde57df00f13fed8ffed89b0572
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This points `godot_4` and `godot` to `godot_4_6`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484226
-base-commit: 948fb41b76904fb174209e5b953b8bd2fbc1b7c8
+ pkgs/development/tools/godot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+index bb7c96f9df39..6e1277a8f2ec 100644
+--- a/pkgs/development/tools/godot/default.nix
++++ b/pkgs/development/tools/godot/default.nix
+@@ -61,7 +61,7 @@ rec {
+   godotPackages_4_4 = mkGodotPackages "4.4";
+   godotPackages_4_5 = mkGodotPackages "4.5";
+   godotPackages_4_6 = mkGodotPackages "4.6";
+-  godotPackages_4 = godotPackages_4_5;
++  godotPackages_4 = godotPackages_4_6;
+   godotPackages = godotPackages_4;
+ 
+   godot_4_3 = godotPackages_4_3.godot;
