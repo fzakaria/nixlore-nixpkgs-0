@@ -1,42 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] s6-networking: 2.7.1.0 -> 2.7.2.1
-Date: Tue, 27 Jan 2026 15:25:44 +0000
-Message-ID: <484409.patch.5ddfc707b67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] tipidee: 0.0.6.0 -> 0.0.7.1
+Date: Tue, 27 Jan 2026 15:25:45 +0000
+Message-ID: <484409.patch.f52aea02dfa7@nixpkgs.nixlore.dev>
 In-Reply-To: <484409@nixpkgs.nixlore.dev>
 References: <484409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484409/commits/5ddfc707b67e0422e20c77430f8941ecd6cc3116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484409/commits/f52aea02dfa7ce31c37dd3468ea58e6e98937889
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/skaware-packages/s6-networking/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/skaware-packages/tipidee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
-index 2c5493ec7b21..8fb82a08c427 100644
---- a/pkgs/development/skaware-packages/s6-networking/default.nix
-+++ b/pkgs/development/skaware-packages/s6-networking/default.nix
-@@ -25,8 +25,8 @@ assert sslSupportEnabled -> sslLibs ? ${sslSupport};
+diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
+index 2505aaf4b94d..9b822903866b 100644
+--- a/pkgs/development/skaware-packages/tipidee/default.nix
++++ b/pkgs/development/skaware-packages/tipidee/default.nix
+@@ -6,8 +6,8 @@
  
  skawarePackages.buildPackage {
-   pname = "s6-networking";
--  version = "2.7.1.0";
--  sha256 = "sha256-p7M0l+cpIaWdTB/GfOXMdL0GXgkQW/Gnnx/HPPmgZZI=";
-+  version = "2.7.2.1";
-+  sha256 = "sha256-Z5+GUthb40PawfB2SXzTbKjFZACUh4D4XcZONAVeLBs=";
+   pname = "tipidee";
+-  version = "0.0.6.0";
+-  sha256 = "sha256-4q3YvhCJAi43kCQbk6xKWj5Y2tZF9dkZ+MunRM1KFwI=";
++  version = "0.0.7.1";
++  sha256 = "sha256-ah5JwvCvWqRNuO3sK5KUxPXPaLg6eDGatJkE+KUv63M=";
  
-   manpages = skawarePackages.buildManPages {
-     pname = "s6-networking-man-pages";
-@@ -76,7 +76,7 @@ skawarePackages.buildPackage {
+   description = "HTTP 1.1 webserver, serving static files and CGI/NPH";
  
-   postInstall = ''
-     # remove all s6 executables from build directory
--    rm $(find -name "s6-*" -type f -mindepth 1 -maxdepth 1 -executable)
-+    rm $(find -name "s6-*" -type f -mindepth 1 -maxdepth 1 -executable) proxy-server
-     rm libs6net.* libstls.* libs6tls.* libsbearssl.*
- 
-     mv doc $doc/share/doc/s6-networking/html
