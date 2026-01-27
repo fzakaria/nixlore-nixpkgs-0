@@ -1,50 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cameradar: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 22:37:25 +0000
-Message-ID: <484559.patch.779d4ec9b397@nixpkgs.nixlore.dev>
-In-Reply-To: <484559@nixpkgs.nixlore.dev>
-References: <484559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jitsi-meet-electron: 2025.2.0 -> 2026.5.0
+Date: Tue, 27 Jan 2026 22:38:02 +0000
+Message-ID: <484560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484559/commits/779d4ec9b39782902b3842d90c08bc279b067a21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484560
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cameradar/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/452076
 
-diff --git a/pkgs/by-name/ca/cameradar/package.nix b/pkgs/by-name/ca/cameradar/package.nix
-index e1b94b374e19..f75fbd39f49c 100644
---- a/pkgs/by-name/ca/cameradar/package.nix
-+++ b/pkgs/by-name/ca/cameradar/package.nix
-@@ -6,14 +6,14 @@
-   pkg-config,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "cameradar";
-   version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Ullaakut";
-     repo = "cameradar";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-cWxclfu0ywmqKnBxsaWWz2sMFExC5Dcrf+rceAhIW2U=";
-   };
- 
-@@ -28,8 +28,8 @@ buildGoModule rec {
-   meta = {
-     description = "RTSP stream access tool";
-     homepage = "https://github.com/Ullaakut/cameradar";
--    changelog = "https://github.com/Ullaakut/cameradar/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Ullaakut/cameradar/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+We are now correctly using `electron.headers` as the headers to compile native modules against.
+Upstream updated to a version of `electron-rebuild` that depends on `node-abi` so we can no longer keep the electron version unpinned.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484560
+base-commit: a52cd4a6abb542ebbf048cf5a28734273da5ef88
