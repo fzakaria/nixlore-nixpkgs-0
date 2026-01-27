@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozc: make ibus dependency optional (opt-in)
-Date: Tue, 27 Jan 2026 16:22:51 +0000
-Message-ID: <483843.r3712171906@nixpkgs.nixlore.dev>
-In-Reply-To: <483843@nixpkgs.nixlore.dev>
-References: <483843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscreen: init at 1.1.0
+Date: Tue, 27 Jan 2026 16:24:37 +0000
+Message-ID: <483633.rc2732831368@nixpkgs.nixlore.dev>
+In-Reply-To: <483633.rc2732642198@nixpkgs.nixlore.dev>
+References: <483633@nixpkgs.nixlore.dev> <483633.rc2732642198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483843#pullrequestreview-3712171906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483633#discussion_r2732831368
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openscreen/package.nix b/pkgs/by-name/op/openscreen/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  makeDesktopItem,
+> +  electron_39,
+> +  nodejs_22,
+> +  nix-update-script,
+> +}:
+> +let
+> +  electron = electron_39;
+> +in
 
-LGTM, maybe we dedupe the icons
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Maybe no need to make it very easy to override but I can do it.
