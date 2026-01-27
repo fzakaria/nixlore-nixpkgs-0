@@ -1,10 +1,12 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/git: support system-wide gitattributes
-Date: Tue, 27 Jan 2026 18:56:06 +0000
-Message-ID: <484471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/git: support system-wide gitattributes
+Date: Tue, 27 Jan 2026 18:56:07 +0000
+Message-ID: <484471.patch.0ca83066d160@nixpkgs.nixlore.dev>
+In-Reply-To: <484471@nixpkgs.nixlore.dev>
+References: <484471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484471/commits/0ca83066d1604189d71b82cca4ff69347efa341e
 X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 This makes it possible to configure system-wide diff, merge, etc. strategies.
 
-Unfortunately, there's no equivalent for gitignore (without clobbering `core.excludesFile`) .
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Unfortunately, there's no equivalent for gitignore (without clobbering
+`core.excludesFile`) .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484471
-base-commit: 9941f20177fc2cada7efa3720ee2db515f84f352
+ nixos/modules/programs/git.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
+index 90857863f69e..b9a4bb772df6 100644
+--- a/nixos/modules/programs/git.nix
++++ b/nixos/modules/programs/git.nix
+@@ -84,6 +84,20 @@ in
+ 
+         enablePureSSHTransfer = lib.mkEnableOption "Enable pure SSH transfer in server side by adding git-lfs-transfer to environment.systemPackages";
+       };
++
++      attributes = lib.mkOption {
++        type = lib.types.lines;
++        default = "";
++        example = "*.pdf diff=pdf";
++        description = ''
++          Assign git attributes to files (one pattern per line):
++
++              PATTERN1 ATTR1 ATTR2 ...
++
++          Blank lines and lines beginning with # are ignored. See
++          {manpage}`gitattributes(5)` for more information.
++        '';
++      };
+     };
+   };
+ 
+@@ -93,6 +107,10 @@ in
+       environment.etc.gitconfig = lib.mkIf (cfg.config != [ ]) {
+         text = lib.concatMapStringsSep "\n" lib.generators.toGitINI cfg.config;
+       };
++
++      environment.etc.gitattributes = lib.mkIf (cfg.attributes != "") {
++        text = cfg.attributes + "\n";
++      };
+     })
+     (lib.mkIf (cfg.enable && cfg.lfs.enable) {
+       environment.systemPackages = lib.mkMerge [
