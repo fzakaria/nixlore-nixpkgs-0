@@ -1,29 +1,18 @@
 From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Tue, 27 Jan 2026 10:23:01 +0000
-Message-ID: <484169.rc2731290724@nixpkgs.nixlore.dev>
-In-Reply-To: <484169.patch.d22cd44de744@nixpkgs.nixlore.dev>
-References: <484169@nixpkgs.nixlore.dev> <484169.patch.d22cd44de744@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 10:26:12 +0000
+Message-ID: <484169.r3710318679@nixpkgs.nixlore.dev>
+In-Reply-To: <484169@nixpkgs.nixlore.dev>
+References: <484169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2731290724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#pullrequestreview-3710318679
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bentopdf/package.nix b/pkgs/by-name/be/bentopdf/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +  nixosTests,
-> +  simpleMode ? true,
-> +}:
-> +buildNpmPackage (finalAttrs: {
-> +  version = "1.11.2";
+I prefer the module on this PR compared to the previous one; I don't think it makes sense to force a host/port/wtv here, since this is just a static site, and the module you wrote still allows for that if needed.
 
-This is outdated, but further upgrades are blocked by https://github.com/NixOS/nixpkgs/issues/484067
-
-I'll be taking a look at that issue to see if I can find a fix, but I'm unfamiliar with how prefetch-npm-deps works, so it might take a while.
+However, I don't want to give an approval yet because I want to give a chance to @charludo to improve their PR instead, since they opened it first.
+@charludo if you want to close your PR in favor of this one, that's also a valid option, let us know if that's the case.
