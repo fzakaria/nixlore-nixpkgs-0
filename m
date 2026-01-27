@@ -1,49 +1,50 @@
-From: "Amaan Qureshi" <git@amaanq.com>
+From: "Kynson" <Kynson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entt: 3.14.0 -> 3.16.0
-Date: Tue, 27 Jan 2026 06:34:44 +0000
-Message-ID: <484290.patch.6ede697335a3@nixpkgs.nixlore.dev>
-In-Reply-To: <484290@nixpkgs.nixlore.dev>
-References: <484290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/coredns: Remove deprecated usage of PermissionsStartOnly
+Date: Tue, 27 Jan 2026 06:36:53 +0000
+Message-ID: <484291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484290/commits/6ede697335a3445e725d663844e274aba9e5df0b
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484291
+X-GitHub-Login: Kynson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commits bumps entt to 3.16.0, Additionally, upstream changed the
-install target to be opt-in via the `ENTT_INSTALL` flag, so we set that
-to `ON`.
+The `PermissionsStartOnly` directive for the system unit is removed from the coredns as it is deprecated. See #53852
 
-Fixes #479163
+Tested on NixOS `26.05` VM by enabling the service and reloading it. (More tests can be done if needed, this is my first time contributing, so I am not very familiar with this.)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/en/entt/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/en/entt/package.nix b/pkgs/by-name/en/entt/package.nix
-index 0db42a3a6d18..d41c37d20166 100644
---- a/pkgs/by-name/en/entt/package.nix
-+++ b/pkgs/by-name/en/entt/package.nix
-@@ -6,17 +6,19 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "entt";
--  version = "3.14.0";
-+  version = "3.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "skypjack";
-     repo = "entt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-IPAM7fr/tvSOMKWUbXbloNAnlp5t7J0ynSsTMZ2jKYs=";
-+    hash = "sha256-i4K7NigYPYAOsVLhtjQJFmm9LoWiTg39F8SIBRuv4Vg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [ "-DENTT_INSTALL=ON" ];
-+
-   meta = {
-     homepage = "https://github.com/skypjack/entt";
-     description = "Header-only, tiny and easy to use library for game programming and much more written in modern C++";
+GitHub: https://github.com/NixOS/nixpkgs/pull/484291
+base-commit: da45b58ed3c6b98ee03d3ef0e16f2ba5ef3a6597
