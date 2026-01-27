@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liboprf: fix aarch64-linux build
-Date: Tue, 27 Jan 2026 00:33:22 +0000
-Message-ID: <484236.c3802461752@nixpkgs.nixlore.dev>
-In-Reply-To: <484236@nixpkgs.nixlore.dev>
-References: <484236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.mkTmuxPlugin: enable strictDeps
+Date: Tue, 27 Jan 2026 00:33:25 +0000
+Message-ID: <484230.c3802461889@nixpkgs.nixlore.dev>
+In-Reply-To: <484230@nixpkgs.nixlore.dev>
+References: <484230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484236#issuecomment-3802461752
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484230#issuecomment-3802461889
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+That makes sense...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484236 --package liboprf`
-Commit: `c54890feeecb307819c0bbe63ec330a30cc62a20`
-
----
-### `loongarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- liboprf
+not sure what the next steps are? merge and see who complains? probably not the best idea...
