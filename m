@@ -1,33 +1,24 @@
-From: "ibbem" <ibbem@ibbem.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass-git-helper: fix license
-Date: Tue, 27 Jan 2026 22:40:24 +0000
-Message-ID: <484561.patch.f1a00d73fa90@nixpkgs.nixlore.dev>
-In-Reply-To: <484561@nixpkgs.nixlore.dev>
-References: <484561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: add iedame as co-maintainer
+Date: Tue, 27 Jan 2026 22:42:39 +0000
+Message-ID: <484562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484561/commits/f1a00d73fa90e851dcc0220447b3f51173a62d7a
-X-GitHub-Login: ibbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/languitar/pass-git-helper/blob/v4.1.0/LICENSE.txt
-https://github.com/languitar/pass-git-helper/tree/v4.1.0#license
----
- pkgs/by-name/pa/pass-git-helper/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484528.
 
-diff --git a/pkgs/by-name/pa/pass-git-helper/package.nix b/pkgs/by-name/pa/pass-git-helper/package.nix
-index 2bb5a120249a..6b892d5a9668 100644
---- a/pkgs/by-name/pa/pass-git-helper/package.nix
-+++ b/pkgs/by-name/pa/pass-git-helper/package.nix
-@@ -33,7 +33,7 @@ python3Packages.buildPythonApplication rec {
-   meta = {
-     homepage = "https://github.com/languitar/pass-git-helper";
-     description = "Git credential helper interfacing with pass, the standard unix password manager";
--    license = lib.licenses.gpl3Plus;
-+    license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [
-       hmenke
-     ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484562
+base-commit: a5b13520f36262082931fb0dd2e8c6ffeb6d048b
