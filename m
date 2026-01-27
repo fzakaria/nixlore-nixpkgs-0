@@ -1,31 +1,17 @@
-From: "encode42" <me@encode42.dev>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] modrinth-app,modrinth-app-unwrapped: add encode42 as maintainer
-Date: Tue, 27 Jan 2026 16:30:19 +0000
-Message-ID: <484433.patch.83c6ab78ac25@nixpkgs.nixlore.dev>
-In-Reply-To: <484433@nixpkgs.nixlore.dev>
-References: <484433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dbus: fix build on Darwin
+Date: Tue, 27 Jan 2026 16:32:11 +0000
+Message-ID: <484428.c3806196263@nixpkgs.nixlore.dev>
+In-Reply-To: <484428@nixpkgs.nixlore.dev>
+References: <484428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484433/commits/83c6ab78ac25055d9dca175c25006b25c210a55c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484428#issuecomment-3806196263
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed827a0d5b0a1f0461eefe3cdbc5ce994b6e0e7e)
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Defining the unit paths was causing dbus to pull in systemd even on platforms where it’s not supported (such as Darwin).
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index f81de2faec95..8c568942f67d 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -163,6 +163,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       getchoo
-       hythera
-+      encode42
-     ];
-     mainProgram = "ModrinthApp";
-     platforms = with lib; platforms.linux ++ platforms.darwin;
+Can you elaborate?
