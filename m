@@ -1,59 +1,42 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] nixos/tests/postgresql: replace activation scripts by systemd services
-Date: Tue, 27 Jan 2026 15:20:10 +0000
-Message-ID: <484408.patch.1926fb1b9b11@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] wafw00f: 2.3.2 -> 2.4.2
+Date: Tue, 27 Jan 2026 15:20:11 +0000
+Message-ID: <484408.patch.a6a2472d26af@nixpkgs.nixlore.dev>
 In-Reply-To: <484408@nixpkgs.nixlore.dev>
 References: <484408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/1926fb1b9b110762934fd3903ccc8e92e1beca67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484408/commits/a6a2472d26af8ff74664def475e65fa78ef72cc2
 X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/475305
----
- .../postgresql/postgresql-tls-client-cert.nix | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+Diff: https://github.com/EnableSecurity/wafw00f/compare/v2.3.2...v2.4.2
 
-diff --git a/nixos/tests/postgresql/postgresql-tls-client-cert.nix b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-index 6cb86d1ff8fc..acb531780f76 100644
---- a/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-+++ b/nixos/tests/postgresql/postgresql-tls-client-cert.nix
-@@ -40,8 +40,15 @@ let
-       nodes.server =
-         { ... }:
-         {
--          system.activationScripts = {
--            keyPlacement.text = ''
-+          systemd.services.create-keys = {
-+            wantedBy = [ "postgresql.target" ];
-+
-+            serviceConfig = {
-+              Type = "oneshot";
-+              RemainAfterExit = true;
-+            };
-+
-+            script = ''
-               mkdir -p '${serverKeyPath}'
-               cp '${serverKey}' '${serverKeyPath}/server.key'
-               chown postgres:postgres '${serverKeyPath}/server.key'
-@@ -85,8 +92,15 @@ let
-       nodes.client =
-         { ... }:
-         {
--          system.activationScripts = {
--            keyPlacement.text = ''
-+          systemd.services.create-keys = {
-+            wantedBy = [ "multi-user.target" ];
-+
-+            serviceConfig = {
-+              Type = "oneshot";
-+              RemainAfterExit = true;
-+            };
-+
-+            script = ''
-               mkdir -p '${clientKeyPath}'
-               cp '${clientKey}' '${clientKeyPath}/client.key'
-               chown root:root '${clientKeyPath}/client.key'
+Changelog: https://github.com/EnableSecurity/wafw00f/releases/tag/v2.4.2
+---
+ pkgs/by-name/wa/wafw00f/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wafw00f/package.nix b/pkgs/by-name/wa/wafw00f/package.nix
+index eff94bfd933b..0edd547380d7 100644
+--- a/pkgs/by-name/wa/wafw00f/package.nix
++++ b/pkgs/by-name/wa/wafw00f/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "wafw00f";
+-  version = "2.3.2";
++  version = "2.4.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "EnableSecurity";
+     repo = "wafw00f";
+     tag = "v${version}";
+-    hash = "sha256-nJNJAmSjEYKgqVYcNDIL8O6AQzK6DrIN8P4U0s/PWQM=";
++    hash = "sha256-vGTqgvAVO6fbgRN5V5HhlKFrI9Z2XZaAjI1L19RIi9U=";
+   };
+ 
+   build-system = with python3.pkgs; [ setuptools ];
