@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "inaciomaio" <inaciomaio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraria-server: 1.4.4.9 -> 1.4.5.0
-Date: Tue, 27 Jan 2026 18:14:36 +0000
-Message-ID: <484458.c3806742205@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 18:16:45 +0000
+Message-ID: <484458.c3806751542@nixpkgs.nixlore.dev>
 In-Reply-To: <484458@nixpkgs.nixlore.dev>
 References: <484458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484458#issuecomment-3806742205
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484458#issuecomment-3806751542
+X-GitHub-Login: inaciomaio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have force pushed the changes.
-If you can confirm it's working then we can probably merge it pretty soon.
+Ah my bad, I didn't realize I could leave it empty, sorry I'm still learning. Thank you.
