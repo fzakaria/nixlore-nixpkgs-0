@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: 1.27.3 -> 1.27.4
-Date: Tue, 27 Jan 2026 21:29:44 +0000
-Message-ID: <484364.r3713551557@nixpkgs.nixlore.dev>
-In-Reply-To: <484364@nixpkgs.nixlore.dev>
-References: <484364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisperx: 3.7.4 -> 3.7.5
+Date: Tue, 27 Jan 2026 21:30:14 +0000
+Message-ID: <484326.c3807633761@nixpkgs.nixlore.dev>
+In-Reply-To: <484326@nixpkgs.nixlore.dev>
+References: <484326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484364#pullrequestreview-3713551557
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484326#issuecomment-3807633761
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+This package is currently broken anyway, as nixpkgs has pyannote-core >= 4.0.0, but pyproject.toml specifies <4.0.0.
+See https://github.com/NixOS/nixpkgs/issues/460172
