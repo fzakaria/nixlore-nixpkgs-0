@@ -1,51 +1,35 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "Amaan Qureshi" <git@amaanq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] unigine-*: fix source hash
-Date: Tue, 27 Jan 2026 07:00:25 +0000
-Message-ID: <484298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unigine-superposition: fix source hash
+Date: Tue, 27 Jan 2026 07:00:26 +0000
+Message-ID: <484298.patch.8fc69fec3ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <484298@nixpkgs.nixlore.dev>
+References: <484298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484298/commits/8fc69fec3ab4146eb9d4cece2de61030f5863b6f
 X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream source files changed, causing a hash mismatch. This PR fixes the hashes for `unigine-superposition`, `unigine-valley,` and `unigine-heaven`. Additionally, I've modernized the hash format from base32 sha256 to SRI.
+The upstream source file changed, causing a hash mismatch. This also
+modernizes the hash format from base32 sha256 to SRI.
 
-- Fixes #469329
-- Fixes #478672
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes #469329
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484298
-base-commit: 536d637e6e513ebea7a4dcb40444ad70772a57b8
+ pkgs/applications/graphics/unigine-superposition/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/unigine-superposition/default.nix b/pkgs/applications/graphics/unigine-superposition/default.nix
+index c1bd6e8c12f7..00e4903f8a09 100644
+--- a/pkgs/applications/graphics/unigine-superposition/default.nix
++++ b/pkgs/applications/graphics/unigine-superposition/default.nix
+@@ -37,7 +37,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://assets.unigine.com/d/Unigine_Superposition-${version}.run";
+-      sha256 = "12hzlz792pf8pvxf13fww3qhahqzwzkxq9q3mq20hbhvaphbg7nd";
++      hash = "sha256-dJThxzv1nvIWFRPV1cudm/+9hHmSnUl2rFO2lV3lgPg=";
+     };
+ 
+     nativeBuildInputs = [
