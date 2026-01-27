@@ -1,45 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] blender: expand pythonPath bash array for structuredAttrs
-Date: Tue, 27 Jan 2026 11:09:09 +0000
-Message-ID: <484355.patch.0763400de94c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] budgie-media-player-applet: expand pythonPath bash array for structuredAttrs
+Date: Tue, 27 Jan 2026 11:09:10 +0000
+Message-ID: <484355.patch.44f4c1882b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <484355@nixpkgs.nixlore.dev>
 References: <484355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355/commits/0763400de94c57d51dbac3effc14096a45636531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484355/commits/44f4c1882b8a3837d54fdfefb3e033cf79ee493d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blender/package.nix | 2 +-
- pkgs/by-name/bl/blender/wrapper.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bu/budgie-media-player-applet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index 33630f2a2b26..4c53c3a5afd0 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -345,7 +345,7 @@ stdenv'.mkDerivation (finalAttrs: {
-       mv $out/Blender.app $out/Applications
-     ''
-     + ''
--      buildPythonPath "$pythonPath"
-+      buildPythonPath "''${pythonPath[*]}"
-       wrapProgram $blenderExecutable \
-         --prefix PATH : $program_PATH \
-         --prefix PYTHONPATH : "$program_PYTHONPATH" \
-diff --git a/pkgs/by-name/bl/blender/wrapper.nix b/pkgs/by-name/bl/blender/wrapper.nix
-index 5606de21aeb8..5a7ede86a46e 100644
---- a/pkgs/by-name/bl/blender/wrapper.nix
-+++ b/pkgs/by-name/bl/blender/wrapper.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r $src/share/doc $out/share
-     cp -r $src/share/icons $out/share
+diff --git a/pkgs/by-name/bu/budgie-media-player-applet/package.nix b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
+index 630103b5a5dc..7fde79947fef 100644
+--- a/pkgs/by-name/bu/budgie-media-player-applet/package.nix
++++ b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
--    buildPythonPath "$pythonPath"
-+    buildPythonPath "''${pythonPath[*]}"
+   postFixup = ''
+-    buildPythonPath "$out $pythonPath"
++    buildPythonPath "$out ''${pythonPath[*]}"
+     patchPythonScript "$out/lib/budgie-desktop/plugins/budgie-media-player-applet/applet.py"
+   '';
  
-     makeWrapper ${blender}/bin/blender $out/bin/${finalAttrs.finalPackage.pname} \
-       --prefix PATH : $program_PATH \
