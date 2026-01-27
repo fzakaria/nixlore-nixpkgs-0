@@ -1,29 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pymssql: 2.3.7 -> 2.3.11
-Date: Tue, 27 Jan 2026 13:27:56 +0000
-Message-ID: <468638.rc2732015825@nixpkgs.nixlore.dev>
-In-Reply-To: <468638.patch.eb053efcd749@nixpkgs.nixlore.dev>
-References: <468638@nixpkgs.nixlore.dev> <468638.patch.eb053efcd749@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jan 2026 16:29:08 +0000
+Message-ID: <468638.c3806180666@nixpkgs.nixlore.dev>
+In-Reply-To: <468638@nixpkgs.nixlore.dev>
+References: <468638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468638#discussion_r2732015825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468638#issuecomment-3806180666
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
-> @@ -13,20 +13,21 @@
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-Xm15x7HOxArr7EsJnG5EXMqsJFGeXnZ7SaTm9IwIflA=";
-> +  src = fetchFromGitHub {
-> +    owner = "pymssql";
-> +    repo = "pymssql";
-> +    rev = "v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468638`
+Commit: `eb053efcd749b78ff5c73a6e4527bbe68ae1c44e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymssql
+- python313Packages.pymssql.dist
+- python314Packages.pymssql
+- python314Packages.pymssql.dist
