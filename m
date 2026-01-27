@@ -1,95 +1,55 @@
-From: "Vincent Tourneur" <vincent@pimoid.fr>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acgtk: 2.1.0 -> 2.2.0
-Date: Tue, 27 Jan 2026 13:17:19 +0000
-Message-ID: <484383.patch.cee054ce648d@nixpkgs.nixlore.dev>
-In-Reply-To: <484383@nixpkgs.nixlore.dev>
-References: <484383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] heroic{,-unwrapped}: 2.18.1 -> 2.19.1, adopt
+Date: Tue, 27 Jan 2026 13:21:41 +0000
+Message-ID: <484137.c3805193712@nixpkgs.nixlore.dev>
+In-Reply-To: <484137@nixpkgs.nixlore.dev>
+References: <484137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484383/commits/cee054ce648dfd61064b8ee010d646aa5a3402d5
-X-GitHub-Login: vtourneur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484137#issuecomment-3805193712
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acgtk/package.nix | 31 +++++++++----------------------
- 1 file changed, 9 insertions(+), 22 deletions(-)
+## srcbot: Full Evaluation Results for PR #484137
 
-diff --git a/pkgs/by-name/ac/acgtk/package.nix b/pkgs/by-name/ac/acgtk/package.nix
-index ba2b29b42281..f2b10fb687cb 100644
---- a/pkgs/by-name/ac/acgtk/package.nix
-+++ b/pkgs/by-name/ac/acgtk/package.nix
-@@ -10,43 +10,30 @@
- stdenv.mkDerivation {
- 
-   pname = "acgtk";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.inria.fr";
-     owner = "acg";
-     repo = "dev/acgtk";
--    tag = "release-2.1.0";
--    hash = "sha256-XuPcubt1lvnQio+km6MhmDu41NXNVXKKpzGd/Y1XzLo=";
-+    tag = "release-2.2.0";
-+    hash = "sha256-cDP41a3CHh+KW2PAZ3WTRA2HTXKhb8mMCTNddv6M8Bg=";
-   };
- 
--  # Compatibility with fmt 0.10.0
--  patches = [
--    (fetchpatch {
--      url = "https://gitlab.inria.fr/ACG/dev/ACGtk/-/commit/613454b376d10974f539ab398a269be061c5bc9c.patch";
--      hash = "sha256-l/V8oEgntnFtrhpTQSk7PkpaX+dBq4izG/tloCQRbDY=";
--    })
--  ];
--
--  # Compatibility with logs 0.8.0
--  postPatch = ''
--    substituteInPlace src/utils/dune \
--      --replace-warn 'logs mtime' 'logs logs.fmt mtime'
--  '';
--
-   strictDeps = true;
- 
-   nativeBuildInputs = with ocamlPackages; [
-+    dune
-+    findlib
-     menhir
-     ocaml
--    findlib
--    dune
-   ];
- 
-   buildInputs = with ocamlPackages; [
-     ansiterminal
-     cairo2
-     cmdliner
-+    dune-site
-     fmt
-     logs
-     menhirLib
-@@ -59,12 +46,12 @@ stdenv.mkDerivation {
- 
-   buildPhase = ''
-     runHook preBuild
--    dune build --profile=release ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-+    dune build -p acgtk --profile=release ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-     runHook postBuild
-   '';
- 
-   installPhase = ''
--    dune install --prefix $out --libdir $OCAMLFIND_DESTDIR
-+    dune install -p acgtk --prefix $out --libdir $OCAMLFIND_DESTDIR
-   '';
- 
-   meta = {
-@@ -72,6 +59,6 @@ stdenv.mkDerivation {
-     description = "Toolkit for developing ACG signatures and lexicon";
-     license = lib.licenses.cecill20;
-     inherit (ocamlPackages.ocaml.meta) platforms;
--    maintainers = with lib.maintainers; [ jirkamarsik ];
-+    maintainers = with lib.maintainers; [ tournev ];
-   };
- }
+(base: `52ab78dd`, head: `4899cabb`)
+
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 484137 \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 180G \
+  --remote-gc-keep-days 1
+```
+**Status**: 6/6 packages passed, 0 failed across 2 architectures
+
+### x86_64-linux (local)
+
+4 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| gogdl | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.gogdl.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.gogdl.package.log) |
+| heroic | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.heroic.package.log) |
+| heroic-unwrapped | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.heroic-unwrapped.src.log), [pnpmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.heroic-unwrapped.pnpmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.heroic-unwrapped.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/x86_64-linux.nixpkgs-manual.package.log) |
+
+### aarch64-linux (remote: jrestivo@100.104.74.94)
+
+2 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| gogdl | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/aarch64-linux.gogdl.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/aarch64-linux.gogdl.package.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484137_1/aarch64-linux.nixpkgs-manual.package.log) |
