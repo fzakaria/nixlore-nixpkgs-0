@@ -1,36 +1,46 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: mark linux as broken
-Date: Tue, 27 Jan 2026 07:32:04 +0000
-Message-ID: <484305.patch.0c655bc019f0@nixpkgs.nixlore.dev>
-In-Reply-To: <484305@nixpkgs.nixlore.dev>
-References: <484305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbcl: 2.6.0 -> 2.6.1
+Date: Tue, 27 Jan 2026 07:38:17 +0000
+Message-ID: <484306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484305/commits/0c655bc019f01670431a98817ce3d4efc818b7ec
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484306
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's best to mark swift broken for linux until the fix is ready and
-merged. There is a current fix at
-https://github.com/NixOS/nixpkgs/pull/485380
+## Things done
 
-Please read more about the comment here:
-https://github.com/NixOS/nixpkgs/issues/461474.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/compilers/swift/compiler/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 8c1437f80a28..5e537167d0b7 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -803,6 +803,7 @@ stdenv.mkDerivation {
-     teams = [ lib.teams.swift ];
-     license = lib.licenses.asl20;
-     platforms = with lib.platforms; linux ++ darwin;
-+    broken = stdenv.hostPlatform.isLinux; # For more info please see: https://github.com/NixOS/nixpkgs/issues/461474.
-     # Swift doesn't support 32-bit Linux, unknown on other platforms.
-     badPlatforms = lib.platforms.i686;
-     timeout = 86400; # 24 hours.
+GitHub: https://github.com/NixOS/nixpkgs/pull/484306
+base-commit: c4f817e080b77bc9f4e10e02a27f4082cc5f4c02
