@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] servo: 0.0.3 -> 0.0.4
-Date: Tue, 27 Jan 2026 06:52:30 +0000
-Message-ID: <484064.r3709413302@nixpkgs.nixlore.dev>
-In-Reply-To: <484064@nixpkgs.nixlore.dev>
-References: <484064@nixpkgs.nixlore.dev>
+Subject: Re: util-linux: whereis cannot find NixOS manpages
+Date: Tue, 27 Jan 2026 06:54:14 +0000
+Message-ID: <484198.c3803436680@nixpkgs.nixlore.dev>
+In-Reply-To: <484198@nixpkgs.nixlore.dev>
+References: <484198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484064#pullrequestreview-3709413302
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484198#issuecomment-3803436680
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Oh wow, good catch.
