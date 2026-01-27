@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brainflow: 5.19.0 -> 5.20.0
-Date: Tue, 27 Jan 2026 08:15:17 +0000
-Message-ID: <484309.merged.1769501717@nixpkgs.nixlore.dev>
-In-Reply-To: <484309@nixpkgs.nixlore.dev>
-References: <484309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttoolbox: 3.7.6 -> 3.8.2
+Date: Tue, 27 Jan 2026 08:18:57 +0000
+Message-ID: <484161.c3803770332@nixpkgs.nixlore.dev>
+In-Reply-To: <484161@nixpkgs.nixlore.dev>
+References: <484161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484309
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484161#issuecomment-3803770332
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 5350dbce1e7b9f7847f5e720ab8ac9b387cd3352.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6324
