@@ -1,42 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: 0.23.0 -> 0.25.2
-Date: Tue, 27 Jan 2026 15:01:30 +0000
-Message-ID: <484014.c3805715195@nixpkgs.nixlore.dev>
-In-Reply-To: <484014@nixpkgs.nixlore.dev>
-References: <484014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.iterfzf: 1.8.0.62.0 -> 1.9.0.67.0
+Date: Tue, 27 Jan 2026 15:37:44 +0000
+Message-ID: <483947.r3711920668@nixpkgs.nixlore.dev>
+In-Reply-To: <483947@nixpkgs.nixlore.dev>
+References: <483947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014#issuecomment-3805715195
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483947#pullrequestreview-3711920668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo this diff fixes it
+Approved.
 
-```diff
-diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 589b16e926..72bbca938e 100644
---- a/pkgs/by-name/ge/gemini-cli/package.nix
-+++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -27,6 +27,8 @@
- 
-   npmDepsHash = "sha256-4peAAxCws5IjWaiNwkRBiaL+n1fE+zsK0qbk1owueeY=";
- 
-+  dontPatchElf = true;
-+
-   nativeBuildInputs = [
-     jq
-     pkg-config
-@@ -80,6 +82,9 @@
- 
-     # Remove python files to prevent python from getting into the closure
-     find node_modules -name "*.py" -delete
-+    # keytar/build has gyp-mac-tool with a Python shebang that gets patched,
-+    # creating a python3 reference in the closure
-+    rm -rf node_modules/keytar/build
- 
-     cp -r node_modules $out/share/gemini-cli/
- 
+Change looks good to me.
 
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
