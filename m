@@ -1,27 +1,81 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] maintainer-list: Fix M0ustach3 maintainer entry
-Date: Tue, 27 Jan 2026 16:19:59 +0000
-Message-ID: <484426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer-list: Fix M0ustach3 maintainer entry
+Date: Tue, 27 Jan 2026 16:20:00 +0000
+Message-ID: <484426.patch.30c16e29e7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <484426@nixpkgs.nixlore.dev>
+References: <484426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484426/commits/30c16e29e7bf1e504fdb1896986f0e872c331215
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+Two different PRs, two different issues.
 
-Backport of #484155 to release-25.11.
+The first PR, chronologically-merged-in, #426687 introduced a new
+module, and while reviewers “reviewed” the `meta.maintainers` entry,
+they did not notice the maintainer was not in the maintainers list file.
 
-Only the second commit (M0ustach3 maintainer entry fix) was applicable to this release branch. The first commit (danklinux team members reference fix) could not be cherry-picked because the affected modules (`dsearch.nix`, `dms-shell.nix`, `dms-greeter.nix`) do not exist on release-25.11.
+ - https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2311053832
 
-This fixes evaluation errors when accessing `meta.maintainers` in the `memos` and `crowdsec` NixOS modules, where the maintainer attribute name had typos that didn't match the maintainer-list entry.
+Then, in #437310, merged a few days later, another new module was added
+with M0ustach3 as a maintainer. At the very least, an attempt was made
+in de66c73a1938d53625e552ab8e1cdfa62ae4fb1f to add the maintainer to the
+list, but an unfortunate typo (or two?) in the maintainers list entry
+means the two intended usage of the new entry still don't work.
 
-## Original PR
+The issue here is not from the contributors. The reviewers and
+committers could have done better, but it's not even truly their fault.
+The issue is the meta information in NixOS modules was never checked. In
+any way AFAICT. Otherwise this would have been caught immediately, and
+not four months later.
 
-- #484155
+Anyway, the intent clearly is that the entry should matche the GitHub
+username.
 
+(cherry picked from commit 43eca5c08d72437a4caf90fdc89dc509f6621981)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484426
-base-commit: f0ff75b1658f0e32e2040bf3dc2651d1ee46eb8f
+ maintainers/maintainer-list.nix              | 2 +-
+ nixos/modules/services/misc/memos.nix        | 2 +-
+ nixos/modules/services/security/crowdsec.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e4a83afdc213..736a5d659b1b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15683,7 +15683,7 @@
+     github = "M0streng0";
+     githubId = 85799811;
+   };
+-  m0ustache3 = {
++  M0ustach3 = {
+     name = "M0ustach3";
+     github = "M0ustach3";
+     githubId = 37956764;
+diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
+index 5847e90c9c06..5e74931c579f 100644
+--- a/nixos/modules/services/misc/memos.nix
++++ b/nixos/modules/services/misc/memos.nix
+@@ -195,5 +195,5 @@ in
+     };
+   };
+ 
+-  meta.maintainers = [ lib.maintainers.m0ustach3 ];
++  meta.maintainers = [ lib.maintainers.M0ustach3 ];
+ }
+diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+index 9a1e255441c7..5fe3b495bc50 100644
+--- a/nixos/modules/services/security/crowdsec.nix
++++ b/nixos/modules/services/security/crowdsec.nix
+@@ -984,7 +984,7 @@ in
+ 
+   meta = {
+     maintainers = with lib.maintainers; [
+-      m0ustach3
++      M0ustach3
+       tornax
+       jk
+     ];
