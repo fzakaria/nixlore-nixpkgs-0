@@ -1,33 +1,22 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "uburuntu" <uburuntu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gromacs: 2025.4 -> 2026.0
-Date: Tue, 27 Jan 2026 21:00:21 +0000
-Message-ID: <484508.patch.cf25ceafb493@nixpkgs.nixlore.dev>
-In-Reply-To: <484508@nixpkgs.nixlore.dev>
-References: <484508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.throttler: 1.2.2. -> 1.2.3 (python 3.14)
+Date: Tue, 27 Jan 2026 21:00:59 +0000
+Message-ID: <484099.rc2733811253@nixpkgs.nixlore.dev>
+In-Reply-To: <484099.patch.4c82024661de@nixpkgs.nixlore.dev>
+References: <484099@nixpkgs.nixlore.dev> <484099.patch.4c82024661de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484508/commits/cf25ceafb4932ea56847c59b38e79f87ec99c726
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484099#discussion_r2733811253
+X-GitHub-Login: uburuntu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/throttler/default.nix b/pkgs/development/python-modules/throttler/default.nix
+> @@ -4,19 +4,20 @@
+>    fetchFromGitHub,
+>    pytestCheckHook,
+>    pytest-asyncio,
+> +  pythonAtLeast,
 
-diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-index d9acc8607a02..0a2b405a884e 100644
---- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-@@ -55,8 +55,8 @@ let
-       }
-     else
-       {
--        version = "2025.4";
--        hash = "sha256-yhdyC0omDrc2SSEen2qUDudUNFISmEQhPDrMsKknpcM=";
-+        version = "2026.0";
-+        hash = "sha256-Ipcm9DbMUVv9jEqnrzqXsYBy9xtevQsI2vZWVXHi2es=";
-       };
- 
- in
+seems not needed anymore
