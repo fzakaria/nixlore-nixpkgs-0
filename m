@@ -1,54 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pioasm: fix `gcc-15` build
-Date: Tue, 27 Jan 2026 21:58:19 +0000
-Message-ID: <484529.patch.8c81baf3f0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <484529@nixpkgs.nixlore.dev>
-References: <484529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 1.3.5 -> 2.0.0
+Date: Tue, 27 Jan 2026 21:59:56 +0000
+Message-ID: <484472.c3807743516@nixpkgs.nixlore.dev>
+In-Reply-To: <484472@nixpkgs.nixlore.dev>
+References: <484472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484529/commits/8c81baf3f0fb4adea142edb5cacc63893120901f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484472#issuecomment-3807743516
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master as https://hydra.nixos.org/build/320008755:
+> Where is debugpy?
 
-    /build/source/tools/pioasm/pio_types.h:290:5: error: 'uint8_t' does not name a type
-      290 |     uint8_t used_gpio_ranges = 0;
-          |     ^~~~~~~
----
- pkgs/by-name/pi/pioasm/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/by-name/pi/pioasm/package.nix b/pkgs/by-name/pi/pioasm/package.nix
-index b2f1fc751711..c37ca3dba5a9 100644
---- a/pkgs/by-name/pi/pioasm/package.nix
-+++ b/pkgs/by-name/pi/pioasm/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   ninja,
- }:
-@@ -16,6 +17,18 @@ stdenv.mkDerivation (finalAttrs: {
-     rev = finalAttrs.version;
-     hash = "sha256-epO7yw6/21/ess3vMCkXvXEqAn6/4613zmH/hbaBbUw=";
-   };
-+
-+  patches = [
-+    # Pull upstream fix for gcc-15:
-+    #   https://github.com/raspberrypi/pico-sdk/pull/2468
-+    (fetchpatch {
-+      name = "gcc-15.patch";
-+      url = "https://github.com/raspberrypi/pico-sdk/commit/66540fe88e86a9f324422b7451a3b5dff4c0449f.patch";
-+      hash = "sha256-KwTED7/IWorgRTw1XMU2ILJhf6DAioGuVIunlC1QdNE=";
-+      stripLen = 2;
-+    })
-+  ];
-+
-   sourceRoot = "${finalAttrs.src.name}/tools/pioasm";
- 
-   nativeBuildInputs = [
+I think [debugpy](https://github.com/mistralai/mistral-vibe/compare/v1.3.5...v2.0.0#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4edurl) is only for the development of the package. In the diff it is only mentioned in [.vscode/launch.json](https://github.com/mistralai/mistral-vibe/compare/v1.3.5...v2.0.0#diff-bd5430ee7c51dc892a67b3f2829d1f5b6d223f0fd48b82322cfd45baf9f5e945) and in the change logs.
