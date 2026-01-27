@@ -1,45 +1,53 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] _1fps: migrate to finalAttrs
-Date: Tue, 27 Jan 2026 19:20:48 +0000
-Message-ID: <484479.patch.4a7d2060b074@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] adreaper: migrate to finalAttrs
+Date: Tue, 27 Jan 2026 19:20:49 +0000
+Message-ID: <484479.patch.739f7dbcabb3@nixpkgs.nixlore.dev>
 In-Reply-To: <484479@nixpkgs.nixlore.dev>
 References: <484479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/4a7d2060b074f3790adbca604682849895673bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484479/commits/739f7dbcabb3f2785e26232bb9dbb3d4d587d0f2
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_1/_1fps/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ad/adreaper/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/_1/_1fps/package.nix b/pkgs/by-name/_1/_1fps/package.nix
-index bd2dda9dd807..2364310ad447 100644
---- a/pkgs/by-name/_1/_1fps/package.nix
-+++ b/pkgs/by-name/_1/_1fps/package.nix
-@@ -7,14 +7,14 @@
-   libx11,
-   stdenv,
+diff --git a/pkgs/by-name/ad/adreaper/package.nix b/pkgs/by-name/ad/adreaper/package.nix
+index 02900efa7390..796de3c530e4 100644
+--- a/pkgs/by-name/ad/adreaper/package.nix
++++ b/pkgs/by-name/ad/adreaper/package.nix
+@@ -5,14 +5,14 @@
+   fetchFromGitHub,
  }:
+ 
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "1fps";
-   version = "0.1.17";
+   pname = "adreaper";
+   version = "1.1";
  
    src = fetchFromGitHub {
-     owner = "1fpsvideo";
-     repo = "1fps";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-8dtcW/niwmhVXB2kZdR/RjNg2ArSClL1w4nGI5rP3+Y=";
+     owner = "AidenPearce369";
+     repo = "ADReaper";
+-    rev = "ADReaperv${version}";
++    rev = "ADReaperv${finalAttrs.version}";
+     sha256 = "sha256-+FCb5TV9MUcRyex2M4rn2RhcIsXQFbtm1T4r7MpcRQs=";
    };
  
-@@ -35,4 +35,4 @@ buildGoModule rec {
-     maintainers = with lib.maintainers; [ renesat ];
-     mainProgram = "1fps";
+@@ -25,11 +25,11 @@ buildGoModule rec {
+   meta = {
+     description = "Enumeration tool for Windows Active Directories";
+     homepage = "https://github.com/AidenPearce369/ADReaper";
+-    changelog = "https://github.com/AidenPearce369/ADReaper/releases/tag/ADReaperv${version}";
++    changelog = "https://github.com/AidenPearce369/ADReaper/releases/tag/ADReaperv${finalAttrs.version}";
+     # Upstream doesn't have a license yet
+     # https://github.com/AidenPearce369/ADReaper/issues/2
+     license = with lib.licenses; [ unfree ];
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "ADReaper";
    };
 -}
 +})
