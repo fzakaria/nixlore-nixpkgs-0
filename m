@@ -1,81 +1,62 @@
 From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainer-list: Fix M0ustach3 maintainer entry
-Date: Tue, 27 Jan 2026 15:57:40 +0000
-Message-ID: <484416.patch.647e08cfb442@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flake.nix: exclude armv7l-linux and powerpc64le-linux from checks, devShells and formatter
+Date: Tue, 27 Jan 2026 15:57:41 +0000
+Message-ID: <484416.patch.73500efd57b9@nixpkgs.nixlore.dev>
 In-Reply-To: <484416@nixpkgs.nixlore.dev>
 References: <484416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484416/commits/647e08cfb4427d738b0fa54aab2299cce14ce6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484416/commits/73500efd57b919a159c573ea10b36412bbfe9569
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two different PRs, two different issues.
+Otherwise, like with db1b484d986440256b32c898dd44985bf98401c0, the `nix
+flake check` checks fail.
 
-The first PR, chronologically-merged-in, #426687 introduced a new
-module, and while reviewers “reviewed” the `meta.maintainers` entry,
-they did not notice the maintainer was not in the maintainers list file.
+Same story as in ccb779782ccb471954971697fcdf1c2331cd906b for devShells.
+Though here `nix flake check` is how I noticed the issue.
 
- - https://github.com/NixOS/nixpkgs/pull/426687#discussion_r2311053832
-
-Then, in #437310, merged a few days later, another new module was added
-with M0ustach3 as a maintainer. At the very least, an attempt was made
-in de66c73a1938d53625e552ab8e1cdfa62ae4fb1f to add the maintainer to the
-list, but an unfortunate typo (or two?) in the maintainers list entry
-means the two intended usage of the new entry still don't work.
-
-The issue here is not from the contributors. The reviewers and
-committers could have done better, but it's not even truly their fault.
-The issue is the meta information in NixOS modules was never checked. In
-any way AFAICT. Otherwise this would have been caught immediately, and
-not four months later.
-
-Anyway, the intent clearly is that the entry should matche the GitHub
-username.
-
-(cherry picked from commit 43eca5c08d72437a4caf90fdc89dc509f6621981)
+(cherry picked from commit 61cc80c863a19713e07d7041878e573d3c5b72a7)
 ---
- maintainers/maintainer-list.nix              | 2 +-
- nixos/modules/services/misc/memos.nix        | 2 +-
- nixos/modules/services/security/crowdsec.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ flake.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e4a83afdc213..736a5d659b1b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15683,7 +15683,7 @@
-     github = "M0streng0";
-     githubId = 85799811;
-   };
--  m0ustache3 = {
-+  M0ustach3 = {
-     name = "M0ustach3";
-     github = "M0ustach3";
-     githubId = 37956764;
-diff --git a/nixos/modules/services/misc/memos.nix b/nixos/modules/services/misc/memos.nix
-index 5847e90c9c06..5e74931c579f 100644
---- a/nixos/modules/services/misc/memos.nix
-+++ b/nixos/modules/services/misc/memos.nix
-@@ -195,5 +195,5 @@ in
-     };
-   };
- 
--  meta.maintainers = [ lib.maintainers.m0ustach3 ];
-+  meta.maintainers = [ lib.maintainers.M0ustach3 ];
- }
-diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-index 9a1e255441c7..5fe3b495bc50 100644
---- a/nixos/modules/services/security/crowdsec.nix
-+++ b/nixos/modules/services/security/crowdsec.nix
-@@ -984,7 +984,7 @@ in
- 
-   meta = {
-     maintainers = with lib.maintainers; [
--      m0ustach3
-+      M0ustach3
-       tornax
-       jk
-     ];
+diff --git a/flake.nix b/flake.nix
+index 1bac7569d3ea..beced0fef048 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -116,6 +116,10 @@
+               && !self.legacyPackages.${system}.stdenv.targetPlatform.isPower64
+               # Exclude armv6l-linux because "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
+               && system != "armv6l-linux"
++              # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
++              && system != "armv7l-linux"
++              # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
++              && system != "powerpc64le-linux"
+               # Exclude riscv64-linux because "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
+               && system != "riscv64-linux"
+             )
+@@ -165,6 +169,10 @@
+             (
+               # Exclude armv6l-linux because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
+               system != "armv6l-linux"
++              # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
++              && system != "armv7l-linux"
++              # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
++              && system != "powerpc64le-linux"
+               # Exclude riscv64-linux because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
+               && system != "riscv64-linux"
+               # Exclude x86_64-freebsd because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
+@@ -182,6 +190,10 @@
+         system: _:
+         # Exclude armv6l-linux because "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
+         system != "armv6l-linux"
++        # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
++        && system != "armv7l-linux"
++        # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
++        && system != "powerpc64le-linux"
+         # Exclude riscv64-linux because "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
+         && system != "riscv64-linux"
+         # Exclude x86_64-freebsd because "Package ‘go-1.22.12-freebsd-amd64-bootstrap’ in /nix/store/0yw40qnrar3lvc5hax5n49abl57apjbn-source/pkgs/development/compilers/go/binary.nix:50 is not available on the requested hostPlatform"
