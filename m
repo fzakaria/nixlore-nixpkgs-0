@@ -1,22 +1,54 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking: list of package sets
-Date: Tue, 27 Jan 2026 17:09:26 +0000
-Message-ID: <484418.c3806418255@nixpkgs.nixlore.dev>
-In-Reply-To: <484418@nixpkgs.nixlore.dev>
-References: <484418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godot_4_6: fix TLS handshake fail preventing assetlib use
+Date: Tue, 27 Jan 2026 17:09:53 +0000
+Message-ID: <484444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484418#issuecomment-3806418255
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484444
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something's I noticed while looking over the list:
-- `home-assistant-component-tests` got moved into `tests` #435000
-- `ocamlPackages_latest` was recently added and is missing in the list #478532
-- `xorg` due to be dropped #479553
-- `nodePackages_latest` and `nodePackages` due to be dropped #229475
-- `gnome2` due to be dropped #39976
-- `python2Packages` and `python27Packages` due to be dropped #479927
-- `pantheon`, `mate`, `lomiri`, `lxqt`,  `lumina` and `xfce` these can probably be moved to top-level similar to `cinnamon` and most of `gnome`
+godot_4_6: fix TLS handshake fail preventing assetlib use
+
+Fixes #454608
+
+Upstream: https://github.com/NixOS/nixpkgs/issues/454608
+
+CC @corngood
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484444
+base-commit: 88097c3e7404a3ac3969c7dff8ef0c5b5dda9362
