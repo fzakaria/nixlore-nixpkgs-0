@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rocksdict: disable testing on Darwin due to segfault
-Date: Tue, 27 Jan 2026 00:42:57 +0000
-Message-ID: <484194.merged.1769474577@nixpkgs.nixlore.dev>
-In-Reply-To: <484194@nixpkgs.nixlore.dev>
-References: <484194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] teams-for-linux: 2.6.17 -> 2.6.18
+Date: Tue, 27 Jan 2026 00:43:01 +0000
+Message-ID: <484234.c3802487685@nixpkgs.nixlore.dev>
+In-Reply-To: <484234@nixpkgs.nixlore.dev>
+References: <484234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484194
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484234#issuecomment-3802487685
+X-GitHub-Login: HarisDotParis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96e254ac5ee7676a85e31e944bb0ae79f1e297b5.
+Try to solve maintainer approval not being sufficient in #484231.
