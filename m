@@ -1,17 +1,48 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: remove `env.RUSTY_V8_ARCHIVE`
-Date: Tue, 27 Jan 2026 08:06:55 +0000
-Message-ID: <482804.rc2730746024@nixpkgs.nixlore.dev>
-In-Reply-To: <482804.patch.fa2feb99f0fc@nixpkgs.nixlore.dev>
-References: <482804@nixpkgs.nixlore.dev> <482804.patch.fa2feb99f0fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code-bin: init at 2.1.20
+Date: Tue, 27 Jan 2026 08:10:14 +0000
+Message-ID: <482651.c3803720261@nixpkgs.nixlore.dev>
+In-Reply-To: <482651@nixpkgs.nixlore.dev>
+References: <482651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482804#discussion_r2730746024
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482651#issuecomment-3803720261
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+## `nixpkgs-review` result
 
-This line is obsolete and should be removed, as the fresh no longer depends on v8. sry for not reviewing it in time as i was on a business trip the past few days.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482651`
+Commit: `a4ca6dc1ba08ec28920f681a18999493195569e4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code-bin
