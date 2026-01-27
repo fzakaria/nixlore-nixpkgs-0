@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook-desktop: 26.1.13 -> 26.1.27
-Date: Tue, 27 Jan 2026 22:43:58 +0000
-Message-ID: <484538.c3807891085@nixpkgs.nixlore.dev>
-In-Reply-To: <484538@nixpkgs.nixlore.dev>
-References: <484538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.13 -> 26.1.27
+Date: Tue, 27 Jan 2026 22:44:00 +0000
+Message-ID: <484530.c3807891195@nixpkgs.nixlore.dev>
+In-Reply-To: <484530@nixpkgs.nixlore.dev>
+References: <484530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484538#issuecomment-3807891085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484530#issuecomment-3807891195
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
