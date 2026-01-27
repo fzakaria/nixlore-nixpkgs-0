@@ -1,69 +1,56 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "blackxored" <blackxored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.0.221 -> 0.1.1
-Date: Tue, 27 Jan 2026 02:10:58 +0000
-Message-ID: <484186.r3708797643@nixpkgs.nixlore.dev>
-In-Reply-To: <484186@nixpkgs.nixlore.dev>
-References: <484186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: add packaging info and fix install dir
+Date: Tue, 27 Jan 2026 02:15:33 +0000
+Message-ID: <484258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484186#pullrequestreview-3708797643
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484258
+X-GitHub-Login: blackxored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent versions of rumdl introduced proptest, and it fails frequently. For example, it failed during the [0.1.0 update in nixpkgs-bot](https://nixpkgs-update-logs.nix-community.org/rumdl/2026-01-26.log) and [nixpkgs-review on GHA](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/21380936595/job/61547476936). It might be flaky on Hydra too.
+Upstream provides `PackageAuthor` and `PackageVersion` for packagers, docker images, etc. This is presumably to help with debugging, and considering how much this package has diverged from upstream, we should provide this info.
 
-The configuration in [nextest.toml](https://github.com/rvben/rumdl/blob/v0.1.1/.config/nextest.toml) does not have a profile to skip proptests. Because of this, I think we can skip them in `checkFlags` or just disable `doCheck` for all platforms.
+In addition, there are some assumptions in code that Sonarr is always running from a directory called "bin", this was not the case with this package, so the output has been moved one level deeper.
 
-## `nixpkgs-review` result
+### Screenshot: System -> Status
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/user-attachments/assets/4279a795-7f22-4f59-ab8d-0786dca61343
 
-Command: `nixpkgs-review pr 484186`
-Commit: `780fd29fc3fead43e334eb3420f3806a8cce1e3a`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 1 package built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- rumdl
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- rumdl
-
----
-
-Error logs: `aarch64-linux`
-
-rumdl
-<pre>
-
-------------
-     Summary [  10.107s] 3927/6681 tests run: 3926 passed, 1 failed, 89 skipped
-        FAIL [   0.032s] rumdl::lib rules::formatter_proptest::test_md037_idempotent
-warning: 2754/6681 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
-  Cancelling [ 00:00:10]  3927/6681: 2 running, 3924 passed, 1 failed, 89 skipped
-             [ 00:00:00] rumdl::lib s::formatter_proptest::test_md047_idempotent
-             [ 00:00:00] rumdl::lib s::formatter_proptest::test_md049_idempotent
-
-error: test run failed</pre>
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+/cc @fadenb @purcell @tie @niklaskorz
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+GitHub: https://github.com/NixOS/nixpkgs/pull/484258
+base-commit: 449fa04ebfa39079009253daef20cb56c3277da5
