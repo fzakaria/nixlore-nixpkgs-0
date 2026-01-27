@@ -1,15 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchVsixFromVscodeMarketplace` hash instability
-Date: Tue, 27 Jan 2026 23:08:03 +0000
-Message-ID: <484547.c3808008388@nixpkgs.nixlore.dev>
-In-Reply-To: <484547@nixpkgs.nixlore.dev>
-References: <484547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-scan: 6.0.0 -> 6.1.0
+Date: Tue, 27 Jan 2026 23:08:40 +0000
+Message-ID: <484519.c3808011376@nixpkgs.nixlore.dev>
+In-Reply-To: <484519@nixpkgs.nixlore.dev>
+References: <484519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484547#issuecomment-3808008388
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484519#issuecomment-3808011376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar issues have been reported before, most likely due to the use of unreliable download links. `elijah-potter.harper` is an architecture-related extension package, and `bin/harper-ls` is an ELF file. The VS Code Marketplace determines the platform based on the request environment, which may be inaccurate, and multiple platforms will not use the same hash. Since their code is not properly written, it's uncertain whether `fetchVsixFromVscodeMarketplace` has any issues.
+@ethancedwards8 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
