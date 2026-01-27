@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] atlauncher: 3.4.38.2 -> 3.4.40.2
-Date: Tue, 27 Jan 2026 20:43:43 +0000
-Message-ID: <484500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atlauncher: drop postPatch
+Date: Tue, 27 Jan 2026 20:43:44 +0000
+Message-ID: <484500.patch.6c255b7eb6e2@nixpkgs.nixlore.dev>
+In-Reply-To: <484500@nixpkgs.nixlore.dev>
+References: <484500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484500/commits/6c255b7eb6e24cf4279a5e9bee6e506d03244ea5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483573.
+UI tests were removed from the default set of tests upstream
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Ref: https://github.com/ATLauncher/ATLauncher/commit/0cc353e87e57e7cf8f52e20fbe05b22ced8f2633
+(cherry picked from commit aefe709b072ad6a8e888744734d4fddf8daca574)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484500
-base-commit: 0531ce78b13cd72254370afae04a109801aa9394
+ pkgs/by-name/at/atlauncher/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+index 2ec41ca791d2..068bce7b792c 100644
+--- a/pkgs/by-name/at/atlauncher/package.nix
++++ b/pkgs/by-name/at/atlauncher/package.nix
+@@ -33,11 +33,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-x8ch8BdUckweuwEvsOxYG2M5UmbW4fRjF/jJ6feIjIA=";
+   };
+ 
+-  postPatch = ''
+-    # exclude UI tests
+-    sed -i "/test {/a\    exclude '**/BasicLauncherUiTest.class'" build.gradle
+-  '';
+-
+   nativeBuildInputs = [
+     gradle
+     makeWrapper
