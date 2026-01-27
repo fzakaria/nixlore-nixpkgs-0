@@ -1,24 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brainflow: 5.20.0 -> 5.20.1
-Date: Tue, 27 Jan 2026 07:44:42 +0000
-Message-ID: <483844.c3803621806@nixpkgs.nixlore.dev>
-In-Reply-To: <483844@nixpkgs.nixlore.dev>
-References: <483844@nixpkgs.nixlore.dev>
+Subject: Re: nixos/howdy: incompatible with polkit-127
+Date: Tue, 27 Jan 2026 07:46:14 +0000
+Message-ID: <483867.c3803628052@nixpkgs.nixlore.dev>
+In-Reply-To: <483867@nixpkgs.nixlore.dev>
+References: <483867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483844#issuecomment-3803621806
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483867#issuecomment-3803628052
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-483844-to-release-25.11 origin/release-25.11
-cd .worktree/backport-483844-to-release-25.11
-git switch --create backport-483844-to-release-25.11
-git cherry-pick -x 7cf79f586f8c4a518428687527e606669e036776
+I didn't need any special config for howdy before polkit-127, but polkit-127 just breaks it.
+For anyone who is looking for a solution, add these lines into your configuration. 
+```nix
+systemd.services."polkit-agent-helper@".serviceConfig = {
+  DeviceAllow = "char-video4linux rw";
+  PrivateDevices = "no";
+};
 ```
