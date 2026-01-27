@@ -1,31 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.pyvlx: 0.2.27 -> 0.2.28
-Date: Tue, 27 Jan 2026 11:28:25 +0000
-Message-ID: <484348.c3804629009@nixpkgs.nixlore.dev>
-In-Reply-To: <484348@nixpkgs.nixlore.dev>
-References: <484348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] continuwuity: add conduwuit command
+Date: Tue, 27 Jan 2026 11:28:43 +0000
+Message-ID: <484273.rc2731554469@nixpkgs.nixlore.dev>
+In-Reply-To: <484273.patch.9c2521f772b7@nixpkgs.nixlore.dev>
+References: <484273@nixpkgs.nixlore.dev> <484273.patch.9c2521f772b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484348#issuecomment-3804629009
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484273#discussion_r2731554469
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/continuwuity.nix b/nixos/modules/services/matrix/continuwuity.nix
+> @@ -11,6 +11,14 @@ let
+> [...]
+> +
+> +  conduwuitWrapper =
+> +    let
+> +      cfgSystemd = config.systemd.services.continuwuity.serviceConfig;
+> +    in
+> +    pkgs.writeShellScriptBin "conduwuit" ''
+> +      exec ${lib.getExe cfg.package} --config ${configFile} "$@"
+> +    '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484348`
-Commit: `bd32c1eb05256f05b109b98be6c6b41d951ee945`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pyvlx
-- python313Packages.pyvlx.dist
-- python314Packages.pyvlx
-- python314Packages.pyvlx.dist
-- tests.home-assistant-component-tests.velux
+the `let .. in` is doing nothing here
+```suggestion
+  conduwuitWrapper = pkgs.writeShellScriptBin "conduwuit" ''
+    exec ${lib.getExe cfg.package} --config ${configFile} "$@"
+  '';
+```
