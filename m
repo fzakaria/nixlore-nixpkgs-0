@@ -1,48 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python314Packages.aiovodafone: 3.0.0 -> 3.1.1
-Date: Tue, 27 Jan 2026 10:53:50 +0000
-Message-ID: <484344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python314Packages.aiovodafone: 3.0.0 -> 3.1.1
+Date: Tue, 27 Jan 2026 10:53:51 +0000
+Message-ID: <484344.patch.0629d6711cae@nixpkgs.nixlore.dev>
+In-Reply-To: <484344@nixpkgs.nixlore.dev>
+References: <484344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484344/commits/0629d6711cae742e12c64fddb749d790233d4e37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/chemelli74/aiovodafone/blob/v3.1.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484344
-base-commit: 2fa9acad70a07ae3074489dea20dc88d0a338d67
+ .../python-modules/aiovodafone/default.nix          | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
+index 1d804579bae1..140587f11e46 100644
+--- a/pkgs/development/python-modules/aiovodafone/default.nix
++++ b/pkgs/development/python-modules/aiovodafone/default.nix
+@@ -8,23 +8,22 @@
+   fetchFromGitHub,
+   orjson,
+   poetry-core,
++  pycryptodome,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
++  segno,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiovodafone";
+-  version = "3.0.0";
++  version = "3.1.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
+     owner = "chemelli74";
+     repo = "aiovodafone";
+     tag = "v${version}";
+-    hash = "sha256-JeMB7K2NURvMPgCZRNAFt9ThIu4LDq3WlmAXsgm1CKs=";
++    hash = "sha256-NhtclSuwiEuGAA/zhKEL/5S/WTFTjo87BTQPuSVX0sE=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -32,9 +31,11 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     beautifulsoup4
+-    cryptography
+     colorlog
++    cryptography
+     orjson
++    pycryptodome
++    segno
+   ];
+ 
+   nativeCheckInputs = [
