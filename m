@@ -1,55 +1,50 @@
-From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] workflows/eval: Ensure NixOS modules meta is valid
-Date: Tue, 27 Jan 2026 02:50:21 +0000
-Message-ID: <484265.patch.f58b11edad28@nixpkgs.nixlore.dev>
-In-Reply-To: <484265@nixpkgs.nixlore.dev>
-References: <484265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: update patch for darwin-to-linux cross compilation
+Date: Tue, 27 Jan 2026 02:51:10 +0000
+Message-ID: <484266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484265/commits/f58b11edad28c69a000837ef701583b85b7149fc
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484266
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As observed in #484155, it was possible for broken meta information to
-slip its way into the NixOS modules system. It looks like that data was
-never checked. At this point I wonder if it ever was *used* in a
-programmatic manner, given how long it took for it to get noticed.
+On my `aarch64-darwin` this gets rid of a patch chunk failure so it fixes
+- `nix-build -A pkgsCross.aarch64-multiplatform.glibc`
+- `nix-build -A pkgsCross.gnu64.glibc --argstr localSystem 'x86_64-darwin'`
 
-This simple check causes the results to be evaluated in a format that
-isn't "Nix-brained". Not using `--json` *could* allow `<LAMBDA>` to be
-in the output, which is AFAICT undesirable.
+## Things done
 
-```
- $ nix-instantiate --strict --eval --expr '{ x = a: a; }'
-{ x = <LAMBDA>; }
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
- $ nix-instantiate --strict --eval --expr --json '{ x = a: a; }'
-error:
-       … while evaluating attribute 'x'
-         at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-       error: cannot convert a function to JSON
-       at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .github/workflows/eval.yml | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 7a059230138a..6949cb1ca35b 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -459,3 +459,7 @@ jobs:
-       - name: Query nixpkgs with aliases enabled to check for basic syntax errors
-         run: |
-           time nix-env -I ./nixpkgs/untrusted -f ./nixpkgs/untrusted -qa '*' --option restrict-eval true --option allow-import-from-derivation false >/dev/null
-+
-+      - name: Ensure NixOS modules meta is valid
-+        run: |
-+          time nix-instantiate -I ./nixpkgs/untrusted --strict --eval --json ./nixpkgs/untrusted/nixos --arg configuration '{}' --attr config.meta --option restrict-eval true --option allow-import-from-derivation false
+GitHub: https://github.com/NixOS/nixpkgs/pull/484266
+base-commit: 4376336971debcb6bad930f527dacd011a4cade7
