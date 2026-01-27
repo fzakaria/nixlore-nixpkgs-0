@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "alberand" <alberand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solaar: 1.1.16 -> 1.1.19
-Date: Tue, 27 Jan 2026 14:44:37 +0000
-Message-ID: <477215.r3711637716@nixpkgs.nixlore.dev>
-In-Reply-To: <477215@nixpkgs.nixlore.dev>
-References: <477215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfs: 6.17.0 -> 6.19.0
+Date: Tue, 27 Jan 2026 17:24:12 +0000
+Message-ID: <477303.c3806487743@nixpkgs.nixlore.dev>
+In-Reply-To: <477303@nixpkgs.nixlore.dev>
+References: <477303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477215#pullrequestreview-3711637716
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477303#issuecomment-3806487743
+X-GitHub-Login: alberand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+The main change in defaults is parent pointers are now enabled. These are extended attributes on an inode pointing to the parent inode. This will allow XFS's online repair/health system to work.
