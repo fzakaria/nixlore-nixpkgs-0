@@ -1,48 +1,95 @@
-From: "vtourneur" <vtourneur@users.noreply.github.com>
+From: "Vincent Tourneur" <vincent@pimoid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acgtk: 2.1.0 -> 2.2.0
-Date: Tue, 27 Jan 2026 13:17:18 +0000
-Message-ID: <484383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acgtk: 2.1.0 -> 2.2.0
+Date: Tue, 27 Jan 2026 13:17:19 +0000
+Message-ID: <484383.patch.cee054ce648d@nixpkgs.nixlore.dev>
+In-Reply-To: <484383@nixpkgs.nixlore.dev>
+References: <484383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484383/commits/cee054ce648dfd61064b8ee010d646aa5a3402d5
 X-GitHub-Login: vtourneur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.inria.fr/ACG/dev/ACGtk/-/releases/release-2.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484383
-base-commit: adf094941d6aa880bf36578ac4aae1573ee10e8a
+ pkgs/by-name/ac/acgtk/package.nix | 31 +++++++++----------------------
+ 1 file changed, 9 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acgtk/package.nix b/pkgs/by-name/ac/acgtk/package.nix
+index ba2b29b42281..f2b10fb687cb 100644
+--- a/pkgs/by-name/ac/acgtk/package.nix
++++ b/pkgs/by-name/ac/acgtk/package.nix
+@@ -10,43 +10,30 @@
+ stdenv.mkDerivation {
+ 
+   pname = "acgtk";
+-  version = "2.1.0";
++  version = "2.2.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.inria.fr";
+     owner = "acg";
+     repo = "dev/acgtk";
+-    tag = "release-2.1.0";
+-    hash = "sha256-XuPcubt1lvnQio+km6MhmDu41NXNVXKKpzGd/Y1XzLo=";
++    tag = "release-2.2.0";
++    hash = "sha256-cDP41a3CHh+KW2PAZ3WTRA2HTXKhb8mMCTNddv6M8Bg=";
+   };
+ 
+-  # Compatibility with fmt 0.10.0
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.inria.fr/ACG/dev/ACGtk/-/commit/613454b376d10974f539ab398a269be061c5bc9c.patch";
+-      hash = "sha256-l/V8oEgntnFtrhpTQSk7PkpaX+dBq4izG/tloCQRbDY=";
+-    })
+-  ];
+-
+-  # Compatibility with logs 0.8.0
+-  postPatch = ''
+-    substituteInPlace src/utils/dune \
+-      --replace-warn 'logs mtime' 'logs logs.fmt mtime'
+-  '';
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = with ocamlPackages; [
++    dune
++    findlib
+     menhir
+     ocaml
+-    findlib
+-    dune
+   ];
+ 
+   buildInputs = with ocamlPackages; [
+     ansiterminal
+     cairo2
+     cmdliner
++    dune-site
+     fmt
+     logs
+     menhirLib
+@@ -59,12 +46,12 @@ stdenv.mkDerivation {
+ 
+   buildPhase = ''
+     runHook preBuild
+-    dune build --profile=release ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
++    dune build -p acgtk --profile=release ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+-    dune install --prefix $out --libdir $OCAMLFIND_DESTDIR
++    dune install -p acgtk --prefix $out --libdir $OCAMLFIND_DESTDIR
+   '';
+ 
+   meta = {
+@@ -72,6 +59,6 @@ stdenv.mkDerivation {
+     description = "Toolkit for developing ACG signatures and lexicon";
+     license = lib.licenses.cecill20;
+     inherit (ocamlPackages.ocaml.meta) platforms;
+-    maintainers = with lib.maintainers; [ jirkamarsik ];
++    maintainers = with lib.maintainers; [ tournev ];
+   };
+ }
