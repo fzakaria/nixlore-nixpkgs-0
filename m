@@ -1,15 +1,15 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 26.1.13 -> 26.1.27
-Date: Tue, 27 Jan 2026 21:50:54 +0000
-Message-ID: <484517.c3807712048@nixpkgs.nixlore.dev>
-In-Reply-To: <484517@nixpkgs.nixlore.dev>
-References: <484517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google-beta: 7.16.0 -> 7.17.0
+Date: Tue, 27 Jan 2026 21:51:03 +0000
+Message-ID: <484499.merged.1769550663@nixpkgs.nixlore.dev>
+In-Reply-To: <484499@nixpkgs.nixlore.dev>
+References: <484499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484517#issuecomment-3807712048
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484499
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 3980e2177e7998c86a1c6c4a59e6ea8eabc88936.
