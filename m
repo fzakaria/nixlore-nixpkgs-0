@@ -1,15 +1,18 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] firefox-{devedition,beta}-unwrapped: 147.0b9 -> 148.0b3
-Date: Tue, 27 Jan 2026 08:20:22 +0000
-Message-ID: <481129.merged.1769502022@nixpkgs.nixlore.dev>
-In-Reply-To: <481129@nixpkgs.nixlore.dev>
-References: <481129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages: 7.0.2 -> 7.1.1
+Date: Tue, 27 Jan 2026 09:35:53 +0000
+Message-ID: <481349.c3804120330@nixpkgs.nixlore.dev>
+In-Reply-To: <481349@nixpkgs.nixlore.dev>
+References: <481349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481129
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481349#issuecomment-3804120330
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as dc70a905f9788ac2ebfbe3ccf37113ed5b74cbcc.
+@elis1000 I think the following table might clarify a few solutions:
+https://github.com/kyuz0/amd-strix-halo-gfx1151-toolboxes?tab=readme-ov-file#%EF%B8%8F-compatibility-matrix-kernel-vs-rocm
+
+However, 6 months ago, I tried to upgrade ROCm packages I experienced many issues that I had no idea how to solve. Thus I am thankful for the work done by @LunNova , and I will patiently wait for the version 7.2 to becomes stable.
