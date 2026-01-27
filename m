@@ -1,27 +1,55 @@
-From: "Renna42" <Renna42@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscreen: init at 1.1.0
-Date: Tue, 27 Jan 2026 16:14:28 +0000
-Message-ID: <483633.rc2732788016@nixpkgs.nixlore.dev>
-In-Reply-To: <483633.rc2732626783@nixpkgs.nixlore.dev>
-References: <483633@nixpkgs.nixlore.dev> <483633.rc2732626783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.23.0 -> 0.25.2
+Date: Tue, 27 Jan 2026 16:17:57 +0000
+Message-ID: <484014.c3806123847@nixpkgs.nixlore.dev>
+In-Reply-To: <484014@nixpkgs.nixlore.dev>
+References: <484014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483633#discussion_r2732788016
-X-GitHub-Login: Renna42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014#issuecomment-3806123847
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscreen/package.nix b/pkgs/by-name/op/openscreen/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +
-> +      install -Dm644 icons/icons/png/512x512.png $out/share/icons/hicolor/512x512/apps/openscreen.png
-> +    ''}
-> +
-> +    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      mkdir -p $out/Applications
-> +      cp -r release/*/mac*/"Openscreen.app" $out/Applications/
-> +      makeWrapper "$out/Applications/Openscreen.app/Contents/MacOS/Openscreen" $out/bin/openscreen
+## `nixpkgs-review` result
 
-Use makeWrapper here to let us execute mainProgram normally. Or we can change the mainProgram to a mkIf.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484014`
+Commit: [`4e3cda28d16720a59e6bb2f3a06ba407010ff208`](https://github.com/NixOS/nixpkgs/commit/4e3cda28d16720a59e6bb2f3a06ba407010ff208) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e3cda28d16720a59e6bb2f3a06ba407010ff208..pull/484014/head))
+Merge: [`39210a6b8172cb00f27de9952468ccaf8dee416d`](https://github.com/NixOS/nixpkgs/commit/39210a6b8172cb00f27de9952468ccaf8dee416d)
+
+Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/21404390406
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
