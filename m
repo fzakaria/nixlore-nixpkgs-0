@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kisel13" <Kisel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rinf_cli: 8.8.1 -> 8.9.0
-Date: Tue, 27 Jan 2026 19:37:22 +0000
-Message-ID: <484478.c3807142784@nixpkgs.nixlore.dev>
-In-Reply-To: <484478@nixpkgs.nixlore.dev>
-References: <484478@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: network doesn't work when connected to tailnet
+Date: Tue, 27 Jan 2026 19:37:43 +0000
+Message-ID: <484480.c3807144265@nixpkgs.nixlore.dev>
+In-Reply-To: <484480@nixpkgs.nixlore.dev>
+References: <484480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484478#issuecomment-3807142784
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484480#issuecomment-3807144265
+X-GitHub-Login: Kisel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Noah765 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Noah765 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Noah765 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Ok, sorry. Now it works. I don't know how :]
