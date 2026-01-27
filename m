@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/reviews: detect reviews belonging to commits.js
-Date: Tue, 27 Jan 2026 00:44:59 +0000
-Message-ID: <484243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/reviews: detect reviews belonging to commits.js
+Date: Tue, 27 Jan 2026 00:45:00 +0000
+Message-ID: <484237.c3802492449@nixpkgs.nixlore.dev>
+In-Reply-To: <484237@nixpkgs.nixlore.dev>
+References: <484237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484237#issuecomment-3802492449
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484237.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/484243
-base-commit: 02111c766c65b5873fc88b61ee9000b9bb28b30b
+Successfully created backport PR for `release-25.11`:
+- #484243
