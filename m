@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sirikali: 1.8.4 -> 1.8.5
-Date: Tue, 27 Jan 2026 22:30:59 +0000
-Message-ID: <484503.c3807844657@nixpkgs.nixlore.dev>
-In-Reply-To: <484503@nixpkgs.nixlore.dev>
-References: <484503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: use upstream patch to fix the nvcc compiler bug
+Date: Tue, 27 Jan 2026 22:31:51 +0000
+Message-ID: <484483.c3807847580@nixpkgs.nixlore.dev>
+In-Reply-To: <484483@nixpkgs.nixlore.dev>
+References: <484483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484503#issuecomment-3807844657
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484483#issuecomment-3807847580
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@linuxissuper wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: linuxissuper is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: linuxissuper is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 484483 --package protobuf.tests`
+Commit: `9543473443ba83c4b52e8e1faee4af8698f3e058`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
