@@ -1,13 +1,13 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Wed, 28 Jan 2026 14:45:38 +0000
-Message-ID: <478109.rc2736981219@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 14:49:21 +0000
+Message-ID: <478109.rc2736998089@nixpkgs.nixlore.dev>
 In-Reply-To: <478109.rc2720637118@nixpkgs.nixlore.dev>
 References: <478109@nixpkgs.nixlore.dev> <478109.rc2720637118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2736981219
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2736998089
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    def wait_for_job(self, jobname: str) -> None:
 > +        self.wait_for_unit(jobname)
 
-I have no idea, sorry. It doesn't look like I got this from the clan folks (checking on a phone, so I'm only pretty sure about that).
-
-Maybe I was experimenting with what exact the Machine class refactor should look like?
-
-Is this even used anywhere? Feel free to remove it.
+Thanks for the quick feedback! I removed it now.
