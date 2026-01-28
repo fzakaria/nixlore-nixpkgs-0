@@ -1,15 +1,15 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: allow automatic creation of a local database
-Date: Wed, 28 Jan 2026 10:16:34 +0000
-Message-ID: <474570.c3810365995@nixpkgs.nixlore.dev>
-In-Reply-To: <474570@nixpkgs.nixlore.dev>
-References: <474570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imagemagick: fix cross compile
+Date: Wed, 28 Jan 2026 11:25:08 +0000
+Message-ID: <474586.c3810733431@nixpkgs.nixlore.dev>
+In-Reply-To: <474586@nixpkgs.nixlore.dev>
+References: <474586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474570#issuecomment-3810365995
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474586#issuecomment-3810733431
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas Do you have merge rights ?
+thanks for the reminder, this week i will still be busy but continue to work on this on sunday. otherwise feel free to take over
