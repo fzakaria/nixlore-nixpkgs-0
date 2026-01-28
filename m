@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabby-agent: 0.31.2 -> 0.32.0
-Date: Wed, 28 Jan 2026 11:36:10 +0000
-Message-ID: <484702.patch.af53179f5bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <484702@nixpkgs.nixlore.dev>
-References: <484702@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_transmission_4.0.6_=E2=86=92_4.1.0?=
+Date: Wed, 28 Jan 2026 11:37:10 +0000
+Message-ID: <484703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484702/commits/af53179f5bb34f6b644efa86bb5095aa1e14974c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484703
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabby-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ta/tabby-agent/package.nix b/pkgs/by-name/ta/tabby-agent/package.nix
-index fe2fe29fcfe2..fbd69006893d 100644
---- a/pkgs/by-name/ta/tabby-agent/package.nix
-+++ b/pkgs/by-name/ta/tabby-agent/package.nix
-@@ -11,13 +11,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tabby-agent";
--  version = "0.31.2";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "TabbyML";
-     repo = "tabby";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dVQ/OLJnXgkzWfX3p6Cplw9hti2jXoMKCvKhm6YNzAI=";
-+    hash = "sha256-OeHRJOg7UEOVBG7jTUGCpiuKZI0Jj7Gl7QDKpsjX5Bc=";
-   };
- 
-   nativeBuildInputs = [
+Please select a version.
+
+### Package name
+
+transmission
+
+### Upstream version
+
+4.1.0
+
+### Nixpkgs version
+
+4.0.6
+
+### Changelog
+
+https://github.com/transmission/transmission/releases/tag/4.1.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/484703
