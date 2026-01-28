@@ -1,22 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ly: add support for auto-login
-Date: Wed, 28 Jan 2026 16:19:26 +0000
-Message-ID: <473013.rc2737423391@nixpkgs.nixlore.dev>
-In-Reply-To: <473013.rc2661047583@nixpkgs.nixlore.dev>
-References: <473013@nixpkgs.nixlore.dev> <473013.rc2661047583@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 18:17:40 +0000
+Message-ID: <473013.c3813016986@nixpkgs.nixlore.dev>
+In-Reply-To: <473013@nixpkgs.nixlore.dev>
+References: <473013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473013#discussion_r2737423391
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473013#issuecomment-3813016986
+X-GitHub-Login: zacharyarnaise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
-> @@ -37,6 +38,7 @@ let
->      shutdown_cmd = "/run/current-system/systemd/bin/systemctl poweroff";
->      restart_cmd = "/run/current-system/systemd/bin/systemctl reboot";
->      service_name = "ly";
-> +    auto_login_service = "ly-autologin";
+> @Defelo  I'm sure you already tested this manually, but would it be possible to extend the NixOS test to also cover the auto login case (at least for one of the x11/wayland scenarios)? Not a blocker, but at first glance it doesn't seem to be too complicated, and I would feel more confident merging this.
 
-Looks like it's resolved
+Ha good point, I added a test using X11.
