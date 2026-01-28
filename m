@@ -1,23 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: use Rust where possible
-Date: Wed, 28 Jan 2026 08:57:12 +0000
-Message-ID: <484324.rc2735542740@nixpkgs.nixlore.dev>
-In-Reply-To: <484324.rc2734502812@nixpkgs.nixlore.dev>
-References: <484324@nixpkgs.nixlore.dev> <484324.rc2734502812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/postgresql: migrate from handleTest to runTest
+Date: Wed, 28 Jan 2026 08:59:05 +0000
+Message-ID: <484353.rc2735550283@nixpkgs.nixlore.dev>
+In-Reply-To: <484353.rc2735463424@nixpkgs.nixlore.dev>
+References: <484353@nixpkgs.nixlore.dev> <484353.rc2735463424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484324#discussion_r2735542740
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484353#discussion_r2735550283
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -51,7 +51,7 @@
->    deterministic-host-uname, # trick Makefile into targeting the host platform when cross-compiling
->    doInstallCheck ? !stdenv.hostPlatform.isDarwin, # extremely slow on darwin
->    tests,
-> -  rustSupport ? false,
-> +  rustSupport ? null,
+> diff --git a/pkgs/by-name/ni/nixos-init/src/reactivate.rs b/pkgs/by-name/ni/nixos-init/src/reactivate.rs
 
-Yes, fair. Done!
+Ah yes, that's another WIP. Let me remove that from this commit.
