@@ -1,15 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] natscli: 0.3.0 -> 0.3.1
-Date: Wed, 28 Jan 2026 16:29:24 +0000
-Message-ID: <484739.c3812329718@nixpkgs.nixlore.dev>
-In-Reply-To: <484739@nixpkgs.nixlore.dev>
-References: <484739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuclei: 3.6.2 -> 3.7.0
+Date: Wed, 28 Jan 2026 16:30:49 +0000
+Message-ID: <484737.r3717723067@nixpkgs.nixlore.dev>
+In-Reply-To: <484737@nixpkgs.nixlore.dev>
+References: <484737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484739#issuecomment-3812329718
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484737#pullrequestreview-3717723067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
