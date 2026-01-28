@@ -1,64 +1,79 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] natscli: migrate to finalAttrs
-Date: Wed, 28 Jan 2026 16:51:26 +0000
-Message-ID: <484783.patch.e9e4f7eb81a4@nixpkgs.nixlore.dev>
-In-Reply-To: <484783@nixpkgs.nixlore.dev>
-References: <484783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: init at 0.6; init encoders
+Date: Wed, 28 Jan 2026 16:53:15 +0000
+Message-ID: <484748.c3812513531@nixpkgs.nixlore.dev>
+In-Reply-To: <484748@nixpkgs.nixlore.dev>
+References: <484748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783/commits/e9e4f7eb81a454e7548e07b15e7c8deae5df6846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484748#issuecomment-3812513531
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 31e5061822d933de749e2a03f17420eae04b32ee)
----
- pkgs/by-name/na/natscli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result for [#484748](https://github.com/NixOS/nixpkgs/pull/484748)
 
-diff --git a/pkgs/by-name/na/natscli/package.nix b/pkgs/by-name/na/natscli/package.nix
-index b1afc4eab4ce..db237076fc25 100644
---- a/pkgs/by-name/na/natscli/package.nix
-+++ b/pkgs/by-name/na/natscli/package.nix
-@@ -5,14 +5,14 @@
-   versionCheckHook,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "natscli";
-   version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "natscli";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Y68AnYHud7tUVwd7+3/XmuQcyzFWVrh3UlKQ7uvsDxE=";
-   };
- 
-@@ -24,7 +24,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=main.version=${version}"
-+    "-X=main.version=${finalAttrs.version}"
-   ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-@@ -41,7 +41,7 @@ buildGoModule rec {
-   meta = {
-     description = "NATS Command Line Interface";
-     homepage = "https://github.com/nats-io/natscli";
--    changelog = "https://github.com/nats-io/natscli/releases/tag/${src.tag}";
-+    changelog = "https://github.com/nats-io/natscli/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       bengsparks
-@@ -49,4 +49,4 @@ buildGoModule rec {
-     ];
-     mainProgram = "nats";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484748`
+Commit: [`ffc2235f266b5cd005b21d5ff2e1366cf07b8e91`](https://github.com/NixOS/nixpkgs/commit/ffc2235f266b5cd005b21d5ff2e1366cf07b8e91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffc2235f266b5cd005b21d5ff2e1366cf07b8e91..pull/484748/head))
+Merge: [`39590dc7b6620889cf87aae85f63544b9c0d87ba`](https://github.com/NixOS/nixpkgs/commit/39590dc7b6620889cf87aae85f63544b9c0d87ba)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21446376084
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
