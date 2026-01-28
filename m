@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: Set ProtectSystem to strict
-Date: Wed, 28 Jan 2026 23:19:52 +0000
-Message-ID: <472066.c3814431007@nixpkgs.nixlore.dev>
-In-Reply-To: <472066@nixpkgs.nixlore.dev>
-References: <472066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgpool: 4.6.4 -> 4.7.1
+Date: Wed, 28 Jan 2026 23:50:08 +0000
+Message-ID: <472100.c3814537460@nixpkgs.nixlore.dev>
+In-Reply-To: <472100@nixpkgs.nixlore.dev>
+References: <472100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472066#issuecomment-3814431007
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472100#issuecomment-3814537460
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately i'm not familiar with `jenkins` _at all_ so i probably should not merge this PR - my apologies @felixsinger
+https://github.com/NixOS/nixpkgs/pull/484902
