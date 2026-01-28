@@ -1,57 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mizani: 0.14.3 -> 0.14.4
-Date: Wed, 28 Jan 2026 15:20:27 +0000
-Message-ID: <484758.patch.1cb769711734@nixpkgs.nixlore.dev>
-In-Reply-To: <484758@nixpkgs.nixlore.dev>
-References: <484758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
+Date: Wed, 28 Jan 2026 15:20:51 +0000
+Message-ID: <484655.rc2737151273@nixpkgs.nixlore.dev>
+In-Reply-To: <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
+References: <484655@nixpkgs.nixlore.dev> <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484758/commits/1cb7697117342017fa17eafd9211758ce65b06ed
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2737151273
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/has2k1/mizani/compare/v0.14.3...v0.14.4
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -244,13 +244,11 @@ let
+> [...]
+> -        cmdliner = if lib.versionAtLeast ocaml.version "4.08" then cmdliner_1_1 else cmdliner_1_0;
+> +        cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
+> 
+> -        cmdliner_1_0 = callPackage ../development/ocaml-modules/cmdliner/1_0.nix { };
+> +        cmdliner_1_0 = cmdliner.override { version = "1.0.4"; };
+> 
+> -        cmdliner_1_1 = callPackage ../development/ocaml-modules/cmdliner/1_1.nix { };
+> +        cmdliner_1 = cmdliner.override { version = "1.3.0"; };
 
-Changelog: https://github.com/has2k1/mizani/releases/tag/v0.14.4
----
- pkgs/development/python-modules/mizani/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-index 6035a4a37efd..d7f0c24b64b3 100644
---- a/pkgs/development/python-modules/mizani/default.nix
-+++ b/pkgs/development/python-modules/mizani/default.nix
-@@ -17,16 +17,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "mizani";
--  version = "0.14.3";
-+  version = "0.14.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "has2k1";
-     repo = "mizani";
--    tag = "v${version}";
--    hash = "sha256-LUustvdD+8J6xu4HrvdFlVHlPGnt+h/0ZvGH7ZiVBUY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aBBT0zrBFi2LW1pU83sxeRJh0B2IXa/0UNyXMfWSyAI=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -48,8 +48,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Scales for Python";
-     homepage = "https://github.com/has2k1/mizani";
--    changelog = "https://github.com/has2k1/mizani/releases/tag/v${version}";
-+    changelog = "https://github.com/has2k1/mizani/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ samuela ];
-   };
--}
-+})
+This breaks the naming convention previously established. It would probably be better to have `cmdliner_1_0`, `cmdliner_1_3`, `cmdliner_2_1` and a toplevel `cmdliner` which is latest.
