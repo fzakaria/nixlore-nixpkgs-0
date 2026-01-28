@@ -1,34 +1,37 @@
-From: "Brenton Simpson" <appsforartists@google.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] balatro: add appsforartists as co-maintainer
-Date: Wed, 28 Jan 2026 20:53:32 +0000
-Message-ID: <484854.patch.5869150fed00@nixpkgs.nixlore.dev>
-In-Reply-To: <484854@nixpkgs.nixlore.dev>
-References: <484854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale.gui: init at 1.94.1; move from tailscale-gui
+Date: Wed, 28 Jan 2026 20:53:34 +0000
+Message-ID: <484852.c3813877979@nixpkgs.nixlore.dev>
+In-Reply-To: <484852@nixpkgs.nixlore.dev>
+References: <484852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484854/commits/5869150fed007a9386d1ccfac963aa3d2911c63e
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484852#issuecomment-3813877979
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/balatro/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
-index ec56a60e8bda..98bbb722da7d 100644
---- a/pkgs/by-name/ba/balatro/package.nix
-+++ b/pkgs/by-name/ba/balatro/package.nix
-@@ -71,7 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = lib.licenses.unfree;
-     homepage = "https://store.steampowered.com/app/2379780/Balatro/";
--    maintainers = [ lib.maintainers.antipatico ];
-+    maintainers = with lib.maintainers; [
-+      antipatico
-+      appsforartists
-+    ];
-     platforms = love.meta.platforms;
-     mainProgram = "balatro";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484852 -p tailscale.gui`
+Commit: [`946ace52047a28407d6eaab913ef9e6335029c0f`](https://github.com/NixOS/nixpkgs/commit/946ace52047a28407d6eaab913ef9e6335029c0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/946ace52047a28407d6eaab913ef9e6335029c0f..pull/484852/head))
+Merge: [`8fcbbc0388b3a66f3632370e3aa24b4b429c2c33`](https://github.com/NixOS/nixpkgs/commit/8fcbbc0388b3a66f3632370e3aa24b4b429c2c33)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21454924208
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tailscale.gui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- tailscale.gui
