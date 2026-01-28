@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-bin: 2.1.20 -> 2.1.21
-Date: Wed, 28 Jan 2026 07:13:11 +0000
-Message-ID: <484636.merged.1769584391@nixpkgs.nixlore.dev>
-In-Reply-To: <484636@nixpkgs.nixlore.dev>
-References: <484636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amp-cli: 0.0.1769346334-gc7e300 -> 0.0.1769573834-gf25e1e
+Date: Wed, 28 Jan 2026 07:17:02 +0000
+Message-ID: <484640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484640
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fac71dc3f583f34db6add781efe1d48ef249a351.
+## Summary
+- Update amp-cli from 0.0.1769346334-gc7e300 to 0.0.1769573834-gf25e1e
+- Generated automatically using the package's `passthru.updateScript`
+
+## Checklist
+- [x] Package has been updated using its auto-updater
+- [x] Package builds successfully (tested locally)
+- [ ] Tested on NixOS/nix-darwin/other
+
+## Notes
+This PR was created using [nix-updater](https://github.com/deftdawg/nix-updater).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484640
+base-commit: aa130ba8926861ca83f4127cd0ac88e6edcdccbc
