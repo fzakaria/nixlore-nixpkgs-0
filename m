@@ -1,29 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/n8n: add custom nodes option
-Date: Wed, 28 Jan 2026 23:12:37 +0000
-Message-ID: <484577.rc2738996895@nixpkgs.nixlore.dev>
-In-Reply-To: <484577.patch.267c9bbb92df@nixpkgs.nixlore.dev>
-References: <484577@nixpkgs.nixlore.dev> <484577.patch.267c9bbb92df@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wechat: 4.1.6.47-33480 -> 4.1.7.30-34346 for darwin
+Date: Wed, 28 Jan 2026 23:12:58 +0000
+Message-ID: <484893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484577#discussion_r2738996895
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484893
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "n8n community node for rendering Word templates using Carbone.js";
-> +    homepage = "https://github.com/jreyesr/n8n-nodes-carbonejs";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ sweenu ];
-> +  };
-> +}
+Bot-based backport to `release-25.11`, triggered by a label in #484401.
 
-```suggestion
-})
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484893
+base-commit: f70c37b47c499d0bf814178624896ef570cfb635
