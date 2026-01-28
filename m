@@ -1,50 +1,141 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/services.picom: use libconfig to generate the config"
-Date: Wed, 28 Jan 2026 12:40:17 +0000
-Message-ID: <484717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/services.picom: use libconfig to generate the config"
+Date: Wed, 28 Jan 2026 12:40:18 +0000
+Message-ID: <484717.patch.9bf2d94d0aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <484717@nixpkgs.nixlore.dev>
+References: <484717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484717/commits/9bf2d94d0aa35be373f796124b5ded33c2732b46
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit 7a055af8e7ccb3473cfa733818c8100e80f47e4e.
-
-See https://github.com/NixOS/nixpkgs/pull/480156#issuecomment-3810732898
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484717
-base-commit: 28367ae7cfe5d7d11b7bf69f12aefdf56b254e43
+ nixos/modules/services/x11/picom.nix | 103 ++++++++++++++++++++++-----
+ 1 file changed, 86 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index 399f2a66370b..33d53930dff0 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -20,8 +20,43 @@ let
+ 
+   mkDefaultAttrs = mapAttrs (n: v: mkDefault v);
+ 
+-  libconfig = pkgs.formats.libconfig { };
+-  configFile = libconfig.generate "picom.conf" cfg.settings;
++  # Basically a tinkered lib.generators.mkKeyValueDefault
++  # It either serializes a top-level definition "key: { values };"
++  # or an expression "key = { values };"
++  mkAttrsString =
++    top:
++    mapAttrsToList (
++      k: v:
++      let
++        sep = if (top && isAttrs v) then ":" else "=";
++      in
++      "${escape [ sep ] k}${sep}${mkValueString v};"
++    );
++
++  # This serializes a Nix expression to the libconfig format.
++  mkValueString =
++    v:
++    if types.bool.check v then
++      boolToString v
++    else if types.int.check v then
++      toString v
++    else if types.float.check v then
++      toString v
++    else if types.str.check v then
++      "\"${escape [ "\"" ] v}\""
++    else if builtins.isList v then
++      "[ ${concatMapStringsSep " , " mkValueString v} ]"
++    else if types.attrs.check v then
++      "{ ${concatStringsSep " " (mkAttrsString false v)} }"
++    else
++      throw ''
++        invalid expression used in option services.picom.settings:
++        ${v}
++      '';
++
++  toConf = attrs: concatStringsSep "\n" (mkAttrsString true cfg.settings);
++
++  configFile = pkgs.writeText "picom.conf" (toConf cfg.settings);
+ 
+ in
+ {
+@@ -244,22 +279,56 @@ in
+       '';
+     };
+ 
+-    settings = mkOption {
+-      type = libconfig.type;
+-      default = { };
+-      example = literalExpression ''
+-        blur =
+-          { method = "gaussian";
+-            size = 10;
+-            deviation = 5.0;
++    settings =
++      with types;
++      let
++        scalar =
++          oneOf [
++            bool
++            int
++            float
++            str
++          ]
++          // {
++            description = "scalar types";
+           };
+-      '';
+-      description = ''
+-        Picom settings. Use this option to configure Picom settings not exposed
+-        in a NixOS option or to bypass one.  For the available options see the
+-        CONFIGURATION FILES section at {manpage}`picom(1)`.
+-      '';
+-    };
++
++        libConfig =
++          oneOf [
++            scalar
++            (listOf libConfig)
++            (attrsOf libConfig)
++          ]
++          // {
++            description = "libconfig type";
++          };
++
++        topLevel = attrsOf libConfig // {
++          description = ''
++            libconfig configuration. The format consists of an attributes
++            set (called a group) of settings. Each setting can be a scalar type
++            (boolean, integer, floating point number or string), a list of
++            scalars or a group itself
++          '';
++        };
++
++      in
++      mkOption {
++        type = topLevel;
++        default = { };
++        example = literalExpression ''
++          blur =
++            { method = "gaussian";
++              size = 10;
++              deviation = 5.0;
++            };
++        '';
++        description = ''
++          Picom settings. Use this option to configure Picom settings not exposed
++          in a NixOS option or to bypass one.  For the available options see the
++          CONFIGURATION FILES section at {manpage}`picom(1)`.
++        '';
++      };
+   };
+ 
+   config = mkIf cfg.enable {
