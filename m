@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zopfli: 0.2.3 -> 0.4.0, modernize
-Date: Wed, 28 Jan 2026 15:29:20 +0000
-Message-ID: <481952.merged.1769614160@nixpkgs.nixlore.dev>
-In-Reply-To: <481952@nixpkgs.nixlore.dev>
-References: <481952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espeak-ng: enable compat symlinks like before
+Date: Wed, 28 Jan 2026 20:53:24 +0000
+Message-ID: <482043.merged.1769633604@nixpkgs.nixlore.dev>
+In-Reply-To: <482043@nixpkgs.nixlore.dev>
+References: <482043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481952
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482043
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f96f00d6f4e7f6d53e82fb598917504fc8554b58.
+Merged into master as 3407edd68ca49b4a83cfaf7a4a8c22aa4fe114af.
