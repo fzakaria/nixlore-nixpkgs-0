@@ -1,15 +1,17 @@
 From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.30.1 -> 0.31.0
-Date: Wed, 28 Jan 2026 15:19:32 +0000
-Message-ID: <482511.merged.1769613572@nixpkgs.nixlore.dev>
-In-Reply-To: <482511@nixpkgs.nixlore.dev>
-References: <482511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] less: 685 -> 691
+Date: Wed, 28 Jan 2026 15:22:01 +0000
+Message-ID: <482131.r3717315261@nixpkgs.nixlore.dev>
+In-Reply-To: <482131@nixpkgs.nixlore.dev>
+References: <482131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482131#pullrequestreview-3717315261
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e04ce74b90822953428893d3768d69984b31712.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
