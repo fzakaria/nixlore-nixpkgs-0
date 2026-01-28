@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: Add nodejs as emulator for pkgsCross.ghcjs
-Date: Wed, 28 Jan 2026 08:54:35 +0000
-Message-ID: <483800.merged.1769590475@nixpkgs.nixlore.dev>
-In-Reply-To: <483800@nixpkgs.nixlore.dev>
-References: <483800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkwarden: 2.13.4 -> 2.13.5
+Date: Wed, 28 Jan 2026 09:43:23 +0000
+Message-ID: <483764.c3810147297@nixpkgs.nixlore.dev>
+In-Reply-To: <483764@nixpkgs.nixlore.dev>
+References: <483764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483800
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483764#issuecomment-3810147297
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8db4c5cf39e35e0b999e177b3cc9ce3f1d90172b.
+> Not sure what I am doing wrong here, I specified 2.13.5 as the tag but it still seems to pull 2.13.4.
+> 
+> `/nix/store/jsjidnwxdbb224c07s4syiwaw48q8cn9-linkwarden-2.13.5/share/linkwarden/apps/web/package.json` still shows version 2.13.4.
+
+Hii, I checked the source fetch for `v2.13.5`. It resolves to different commit from `v2.13.4`, so the `fetchFromGitHub` hash also needs updating.
