@@ -1,27 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: incorporate upstream changes and simplify build
-Date: Wed, 28 Jan 2026 12:09:34 +0000
-Message-ID: <484668.rc2736348425@nixpkgs.nixlore.dev>
-In-Reply-To: <484668.rc2736321723@nixpkgs.nixlore.dev>
-References: <484668@nixpkgs.nixlore.dev> <484668.rc2736321723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamtype: 0.9.0 -> 0.9.1; vscode-extensions.teamtype.teamtype: 0.8.0 -> 0.8.2
+Date: Wed, 28 Jan 2026 12:10:30 +0000
+Message-ID: <484704.r3716381117@nixpkgs.nixlore.dev>
+In-Reply-To: <484704@nixpkgs.nixlore.dev>
+References: <484704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484668#discussion_r2736348425
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484704#pullrequestreview-3716381117
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -136,16 +121,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> -         fzf
-> -         ripgrep
-> -       ]
-> +       lib.makeBinPath (
-> +         [
-> +           ripgrep
-> +         ]
-> +         ++ lib.optional stdenvNoCC.hostPlatform.isDarwin sysctl
+Approved.
 
-Done.
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
