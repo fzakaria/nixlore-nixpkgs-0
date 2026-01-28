@@ -1,16 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
-Date: Wed, 28 Jan 2026 20:05:36 +0000
-Message-ID: <484662.c3813630106@nixpkgs.nixlore.dev>
-In-Reply-To: <484662@nixpkgs.nixlore.dev>
-References: <484662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.15 -> 11.0.18
+Date: Wed, 28 Jan 2026 20:05:49 +0000
+Message-ID: <484775.merged.1769630749@nixpkgs.nixlore.dev>
+In-Reply-To: <484775@nixpkgs.nixlore.dev>
+References: <484775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3813630106
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484775
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mudlet` also fails on `master`, so it's probably nothing to do with the `luafilesystem` update.
-It's probably caused by the recent change in which the default gcc was set to version 15.
+Merged into master as eba51ed5961e4f42e922d3f74b0c19798cdd715a.
