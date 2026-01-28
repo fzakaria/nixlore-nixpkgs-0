@@ -1,44 +1,68 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost190: init at 1.90.0
-Date: Wed, 28 Jan 2026 17:08:46 +0000
-Message-ID: <484767.c3812635465@nixpkgs.nixlore.dev>
-In-Reply-To: <484767@nixpkgs.nixlore.dev>
-References: <484767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: init at 0.6; init encoders
+Date: Wed, 28 Jan 2026 17:08:49 +0000
+Message-ID: <484748.c3812635736@nixpkgs.nixlore.dev>
+In-Reply-To: <484748@nixpkgs.nixlore.dev>
+References: <484748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484767#issuecomment-3812635465
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484748#issuecomment-3812635736
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## srcbot: Full Evaluation Results for PR #484748
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+compared base commit `8d2315e9` against head of PR commit `ffc2235f`
 
-Command: `nixpkgs-review pr 484767`
-Commit: `702146a18c3c45c9449eefb52d2479bf0deec5f3`
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 484748 \
+  --aggressively-check-fods true \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 180G \
+  --remote-gc-keep-days 1
+```
+**Status**: 18/18 packages passed, 0 failed across 2 architectures
 
----
-### `aarch64-linux`
+### x86_64-linux
 
-  :white_check_mark: 2 packages built:
+9 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.nixpkgs-manual.package.log) |
+| ocamlPackages.gendarme-csv | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-csv.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-csv.package.log) |
+| ocamlPackages.gendarme-ezjsonm | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-ezjsonm.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-ezjsonm.package.log) |
+| ocamlPackages.gendarme-json | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-json.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-json.package.log) |
+| ocamlPackages.gendarme-toml | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-toml.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-toml.package.log) |
+| ocamlPackages.gendarme-yaml | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-yaml.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-yaml.package.log) |
+| ocamlPackages.gendarme-yojson | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-yojson.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_gendarme-yojson.package.log) |
+| ocamlPackages.ppx_marshal | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_ppx_marshal.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_ppx_marshal.package.log) |
+| ocamlPackages.ppx_marshal_ext | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_ppx_marshal_ext.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/x86_64-linux.ocamlPackages_ppx_marshal_ext.package.log) |
 
-- boost190
-- boost190.dev
+### aarch64-linux
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- boost190
-- boost190.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- boost190
-- boost190.dev
+9 packages passed
+| Package | Steps Built |
+|---------|-------------|
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.nixpkgs-manual.package.log) |
+| ocamlPackages.gendarme-csv | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-csv.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-csv.package.log) |
+| ocamlPackages.gendarme-ezjsonm | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-ezjsonm.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-ezjsonm.package.log) |
+| ocamlPackages.gendarme-json | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-json.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-json.package.log) |
+| ocamlPackages.gendarme-toml | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-toml.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-toml.package.log) |
+| ocamlPackages.gendarme-yaml | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-yaml.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-yaml.package.log) |
+| ocamlPackages.gendarme-yojson | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-yojson.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_gendarme-yojson.package.log) |
+| ocamlPackages.ppx_marshal | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_ppx_marshal.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_ppx_marshal.package.log) |
+| ocamlPackages.ppx_marshal_ext | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_ppx_marshal_ext.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/484748_2/aarch64-linux.ocamlPackages_ppx_marshal_ext.package.log) |
