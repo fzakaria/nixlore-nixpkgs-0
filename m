@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prefetch-npm-deps: support file: scheme for dependencies
-Date: Wed, 28 Jan 2026 15:56:10 +0000
-Message-ID: <484423.closed.1769615770@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 15:56:12 +0000
+Message-ID: <484423.reopened.1769615772@nixpkgs.nixlore.dev>
 In-Reply-To: <484423@nixpkgs.nixlore.dev>
 References: <484423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
