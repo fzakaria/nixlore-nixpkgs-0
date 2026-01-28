@@ -1,17 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "dniku" <dniku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Wed, 28 Jan 2026 22:07:57 +0000
-Message-ID: <483099.c3814179215@nixpkgs.nixlore.dev>
-In-Reply-To: <483099@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-ucm-conf: 1.2.15.1 -> 1.2.15.3
+Date: Wed, 28 Jan 2026 22:16:41 +0000
+Message-ID: <483379.c3814213508@nixpkgs.nixlore.dev>
+In-Reply-To: <483379@nixpkgs.nixlore.dev>
+References: <483379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3814179215
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483379#issuecomment-3814213508
+X-GitHub-Login: dniku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What I'm curious about: Is the upstream prebuilt binary (v8.0.1) showing the same empty drop-down menus on your setups?
-
-I managed to get the prebuilt binary (v8.0.1) to run on my setup with `steam-run` (updating the source on the existing derivation gave a segfault) and the issues with the drop-down menus and menu bar were not there :/
+This update includes a fix for audio on Framework Laptop 16 (https://github.com/alsa-project/alsa-ucm-conf/issues/673; also related: https://github.com/NixOS/nixos-hardware/issues/1603). Would be good to get it (or the next tagged release, if the Universal Audio Volt 2 issue is blocking) in ASAP.
