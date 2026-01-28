@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpvacious: 0.42 -> 26.1.26.0
-Date: Wed, 28 Jan 2026 10:35:22 +0000
-Message-ID: <484683.patch.91e77f6b05e5@nixpkgs.nixlore.dev>
-In-Reply-To: <484683@nixpkgs.nixlore.dev>
-References: <484683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] openssl_3: 3.0.18 -> 3.0.19
+Date: Wed, 28 Jan 2026 10:35:41 +0000
+Message-ID: <484684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484683/commits/91e77f6b05e5ca4af9907e99a1ba07af89774b1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/mpvacious.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484641.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/mpvacious.nix b/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-index 6f1a4f586645..6ab3ae4222d1 100644
---- a/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/mpvacious.nix
-@@ -10,13 +10,13 @@
- 
- buildLua rec {
-   pname = "mpvacious";
--  version = "0.42";
-+  version = "26.1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "Ajatt-Tools";
-     repo = "mpvacious";
-     rev = "v${version}";
--    sha256 = "sha256-26GbP969b6aT6UyYDYyC01QjAnIY4wUHqGUaXBaHQZo=";
-+    sha256 = "sha256-I0h9tf1pwCkWPn/6t2mxhe4MPx6GsPR+F5F29NAgdXI=";
-   };
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484684
+base-commit: e5c7ed772626d93d5ccd219bc1eef98c7a7a49c8
