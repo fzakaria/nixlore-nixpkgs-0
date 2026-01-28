@@ -1,24 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
-Date: Wed, 28 Jan 2026 17:56:19 +0000
-Message-ID: <484635.rc2737834880@nixpkgs.nixlore.dev>
-In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
-References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshutdown: 0-unstable-2026-01-11 -> 0-unstable-2026-01-27
+Date: Wed, 28 Jan 2026 17:59:06 +0000
+Message-ID: <484716.r3718176632@nixpkgs.nixlore.dev>
+In-Reply-To: <484716@nixpkgs.nixlore.dev>
+References: <484716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2737834880
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484716#pullrequestreview-3718176632
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -444,6 +444,12 @@ in
->      '';
->    };
->  
-> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
-> +    postConfigure = ''
-> +      rockspecFilename=rockspec/''${rockspecFilename}
+Approved.
 
-the updater uses the rockspec uploaded to luarocks.org as a reference, this uses another so it's confusing
+Init was yesterday and we've already got an update. At least this confirms the update script is configured correctly for unstable releases lol.
+
+Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>
