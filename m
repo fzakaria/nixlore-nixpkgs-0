@@ -1,32 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccze: split man, dev & lib outputs
-Date: Wed, 28 Jan 2026 17:40:03 +0000
-Message-ID: <484785.c3812814270@nixpkgs.nixlore.dev>
-In-Reply-To: <484785@nixpkgs.nixlore.dev>
-References: <484785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _3cpio: 0.13.0 -> 0.13.1
+Date: Wed, 28 Jan 2026 17:40:51 +0000
+Message-ID: <484788.c3812817913@nixpkgs.nixlore.dev>
+In-Reply-To: <484788@nixpkgs.nixlore.dev>
+References: <484788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484785#issuecomment-3812814270
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484788#issuecomment-3812817913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jmbaur wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jmbaur is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jmbaur is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 484785`
-Commit: `7fb4ebf9fc65aa50fafad7a6c4f6bdbe5fdf06d4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- airgeddon
-- ccze
-- ccze.dev
-- ccze.lib
-- ccze.man
-- hollywood
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
