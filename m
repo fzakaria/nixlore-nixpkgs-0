@@ -1,44 +1,37 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.6.2 -> 12.6.3
-Date: Wed, 28 Jan 2026 21:41:26 +0000
-Message-ID: <484872.patch.31df261c9180@nixpkgs.nixlore.dev>
-In-Reply-To: <484872@nixpkgs.nixlore.dev>
-References: <484872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 34.0.0 -> 34.0.1
+Date: Wed, 28 Jan 2026 21:42:24 +0000
+Message-ID: <484726.r3719306247@nixpkgs.nixlore.dev>
+In-Reply-To: <484726@nixpkgs.nixlore.dev>
+References: <484726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484872/commits/31df261c9180b69cab82dc114af4a47c9df4ebb4
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484726#pullrequestreview-3719306247
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.6.3
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 8f0e21779ecf..fb0e6d316401 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -49,17 +49,17 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "12.6.2";
-+  version = "12.6.3";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-Y5dX1iemh4o5dZrDyhWeMEiocpplEe66p8UadtbJ4Jw=";
-+    hash = "sha256-YBPUxKFHB6eqYyDAFBEbVVTLe5tfHwtLYfR+uCU73hc=";
-   };
- 
--  vendorHash = "sha256-fvSiEIE4XSJ8Ot4Tcmt8chD11fHVsECD2/8xrgIKhJs=";
-+  vendorHash = "sha256-MrumzEpSuLVmtrySnlI7Nb7GqxmW8Yk9agsaH4HA6QU=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484726`
+Commit: `b3eadb76f42795e4300a4c330d4dc802de73916a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- palemoon-bin
+- palemoon-gtk2-bin
+
+---
+
+https://github.com/user-attachments/assets/5f38cc9f-8db3-492d-b1cc-41a51fcdab4c
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
