@@ -1,56 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.26 -> 0.9.27
-Date: Wed, 28 Jan 2026 10:02:57 +0000
-Message-ID: <484299.c3810263173@nixpkgs.nixlore.dev>
-In-Reply-To: <484299@nixpkgs.nixlore.dev>
-References: <484299@nixpkgs.nixlore.dev>
+Subject: Re: speech-tools: Does not compile with gcc 15
+Date: Wed, 28 Jan 2026 10:06:19 +0000
+Message-ID: <484513.c3810284600@nixpkgs.nixlore.dev>
+In-Reply-To: <484513@nixpkgs.nixlore.dev>
+References: <484513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484299#issuecomment-3810263173
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484513#issuecomment-3810284600
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484299 --package uv.tests --package uv`
-Commit: `1785700e95a6dc554813d30e7aa77d2955cda7b5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+The problem is C23. 
+I got the code to compile by setting `-std=gnu17`.
+```nix
+  env.NIX_CFLAGS_COMPILE = toString [
+    "-fcommon"
+    "-std=gnu17"
+  ];
+```
