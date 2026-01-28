@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] btop: 1.4.5 -> 1.4.6
-Date: Wed, 28 Jan 2026 19:32:34 +0000
-Message-ID: <484827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btop: 1.4.5 -> 1.4.6
+Date: Wed, 28 Jan 2026 19:32:35 +0000
+Message-ID: <484827.patch.ad5451368da0@nixpkgs.nixlore.dev>
+In-Reply-To: <484827@nixpkgs.nixlore.dev>
+References: <484827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484827/commits/ad5451368da0c31d8aa9e26f9ad9228ef9b97aff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474384.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/aristocratos/btop/releases/tag/v1.4.6
+Diff: https://github.com/aristocratos/btop/compare/v1.4.5...v1.4.6
+(cherry picked from commit 0005fb136e9b0cb0cbffebe859a648867370e372)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484827
-base-commit: e2bb45e7a4f4221b65c46b937244326a778f7e91
+ pkgs/by-name/bt/btop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btop/package.nix b/pkgs/by-name/bt/btop/package.nix
+index 89a6d5ef271d..40daf894a3be 100644
+--- a/pkgs/by-name/bt/btop/package.nix
++++ b/pkgs/by-name/bt/btop/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "btop";
+-  version = "1.4.5";
++  version = "1.4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = "btop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZLT+Hc1rvBFyhey+imbgGzSH/QaVxIh/jvDKVSmDrA0=";
++    hash = "sha256-h472rcXzpBkPYAEy9JaVlanaavaz0WcdkhmwsVdDRdo=";
+   };
+ 
+   nativeBuildInputs = [
