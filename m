@@ -1,32 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] viceroy: fix cargoTestFlags/cargoBuildFlags for structuredAttrs
-Date: Wed, 28 Jan 2026 11:18:57 +0000
-Message-ID: <484699.patch.fc5ef75e4df8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] xdvdfs-cli: fix cargoTestFlags/cargoBuildFlags for structuredAttrs
+Date: Wed, 28 Jan 2026 11:18:58 +0000
+Message-ID: <484699.patch.a9bfaf1ca8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <484699@nixpkgs.nixlore.dev>
 References: <484699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484699/commits/fc5ef75e4df8baea2f9780397074d2eced1b5a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484699/commits/a9bfaf1ca8c86e025e11145dcf19783d37b8a05a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vi/viceroy/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/xd/xdvdfs-cli/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/viceroy/package.nix b/pkgs/by-name/vi/viceroy/package.nix
-index adf88f4a2027..732e0721f2ca 100644
---- a/pkgs/by-name/vi/viceroy/package.nix
-+++ b/pkgs/by-name/vi/viceroy/package.nix
-@@ -18,7 +18,8 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-PoexldRTp2cPu7iF7te//kO4Ph1P6A/jNZdMkYKERqM=";
+diff --git a/pkgs/by-name/xd/xdvdfs-cli/package.nix b/pkgs/by-name/xd/xdvdfs-cli/package.nix
+index 6a3f7769a99c..14a6892784fc 100644
+--- a/pkgs/by-name/xd/xdvdfs-cli/package.nix
++++ b/pkgs/by-name/xd/xdvdfs-cli/package.nix
+@@ -19,8 +19,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoTestFlags = [
--    "--package viceroy-lib"
+   cargoHash = "sha256-vNCqfXsPjb3mph28YuYKpWTs9VHbIcXs6GVn4XgQKtQ=";
+ 
+-  cargoBuildFlags = [ "--package xdvdfs-cli" ];
+-  cargoTestFlags = [ "--package xdvdfs-cli" ];
++  cargoBuildFlags = [
 +    "--package"
-+    "viceroy-lib"
-   ];
++    "xdvdfs-cli"
++  ];
++  cargoTestFlags = [
++    "--package"
++    "xdvdfs-cli"
++  ];
  
-   meta = {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgram = "${placeholder "out"}/bin/xdvdfs";
