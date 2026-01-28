@@ -1,34 +1,43 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.smtml: add ngi team
-Date: Wed, 28 Jan 2026 01:13:51 +0000
-Message-ID: <484598.patch.6fe0a59d1765@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] owi: 0.2-unstable-2026-01-21 -> 0.2-unstable-2026-01-26
+Date: Wed, 28 Jan 2026 01:13:52 +0000
+Message-ID: <484598.patch.d6102f033ff6@nixpkgs.nixlore.dev>
 In-Reply-To: <484598@nixpkgs.nixlore.dev>
 References: <484598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484598/commits/6fe0a59d176547f0b0ffa14284fa400425121e43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484598/commits/d6102f033ff647e3b87d5b2d5bc54947ccbf5eb4
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smtml and owi (an NGI package) are tightly intertwined and the NGI team
-should know about any updates/potential breakages (which are often).
+Required to successfully build after the smtml bump
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/ocaml-modules/smtml/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ow/owi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
-index dacbbea29d8e..72ea1a635acd 100644
---- a/pkgs/development/ocaml-modules/smtml/default.nix
-+++ b/pkgs/development/ocaml-modules/smtml/default.nix
-@@ -85,6 +85,7 @@ buildDunePackage (finalAttrs: {
-     downloadPage = "https://github.com/formalsec/smtml";
-     changelog = "https://github.com/formalsec/smtml/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-+    teams = with lib.teams; [ ngi ];
-     maintainers = with lib.maintainers; [
-       ethancedwards8
-       redianthus
+diff --git a/pkgs/by-name/ow/owi/package.nix b/pkgs/by-name/ow/owi/package.nix
+index c18ef8908d1d..ad12f077ba8b 100644
+--- a/pkgs/by-name/ow/owi/package.nix
++++ b/pkgs/by-name/ow/owi/package.nix
+@@ -15,14 +15,14 @@ let
+ in
+ ocamlPackages.buildDunePackage {
+   pname = "owi";
+-  version = "0.2-unstable-2026-01-21";
++  version = "0.2-unstable-2026-01-26";
+ 
+   src = fetchFromGitHub {
+     owner = "ocamlpro";
+     repo = "owi";
+-    rev = "66e4d2ddaa03ee441dc6156b681ad832522ff2cf";
++    rev = "a757ce0dd8ec6b60de019da794c13756b5795aa5";
+     fetchSubmodules = true;
+-    hash = "sha256-KTeCDI67BGkoDBBeBG96BJrvO9kPX+Vztgk1S1PoyIM=";
++    hash = "sha256-D5+vo4MDpku5Z2QqAmulwa49h+Enze2TtVW47AHNLBc=";
+   };
+ 
+   nativeBuildInputs = with ocamlPackages; [
