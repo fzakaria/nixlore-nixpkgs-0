@@ -1,19 +1,23 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: Improve sourcing
-Date: Tue, 27 Jan 2026 22:52:15 +0000
-Message-ID: <463332.r3713808049@nixpkgs.nixlore.dev>
-In-Reply-To: <463332@nixpkgs.nixlore.dev>
-References: <463332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
+Date: Wed, 28 Jan 2026 03:19:23 +0000
+Message-ID: <463361.rc2734685087@nixpkgs.nixlore.dev>
+In-Reply-To: <463361.rc2546241634@nixpkgs.nixlore.dev>
+References: <463361@nixpkgs.nixlore.dev> <463361.rc2546241634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463332#pullrequestreview-3713808049
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2734685087
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/llvm/common/bintools.nix b/pkgs/development/compilers/llvm/common/bintools.nix
+> @@ -15,6 +15,8 @@ let
+>  in
+>  runCommand "llvm-binutils-${version}"
+>    {
+> +    pname = "llvm-binutils";
+> +    inherit version;
 
-Thanks, I think this is a good compromise.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Done
