@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] natscli: 0.3.0 -> 0.3.1
-Date: Wed, 28 Jan 2026 17:03:32 +0000
-Message-ID: <484783.c3812598764@nixpkgs.nixlore.dev>
-In-Reply-To: <484783@nixpkgs.nixlore.dev>
-References: <484783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankiAddons.buildAnkiAddon: enable strictDeps
+Date: Wed, 28 Jan 2026 17:04:12 +0000
+Message-ID: <484722.r3717918179@nixpkgs.nixlore.dev>
+In-Reply-To: <484722@nixpkgs.nixlore.dev>
+References: <484722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783#issuecomment-3812598764
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484722#pullrequestreview-3717918179
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Why not put it in `extendDrvArgs`?
