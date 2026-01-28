@@ -1,79 +1,15 @@
-From: "Reylak" <ANGULO18112008@gmail.com>
+From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phantom: fix mainProgram, install.dekstop
-Date: Wed, 28 Jan 2026 01:15:31 +0000
-Message-ID: <484599.patch.e6b65d007f60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] phantom: resolve conflicts
+Date: Wed, 28 Jan 2026 01:15:32 +0000
+Message-ID: <484599.patch.d2d778061131@nixpkgs.nixlore.dev>
 In-Reply-To: <484599@nixpkgs.nixlore.dev>
 References: <484599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484599/commits/e6b65d007f60b1f45b31f5aca707328ecf7d8883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484599/commits/d2d7780611310c3f080ac97bac00bd4d13dd1dd7
 X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phantom/package.nix | 54 +++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ph/phantom/package.nix
-
-diff --git a/pkgs/by-name/ph/phantom/package.nix b/pkgs/by-name/ph/phantom/package.nix
-new file mode 100644
-index 000000000000..def691125ec5
---- /dev/null
-+++ b/pkgs/by-name/ph/phantom/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  stdenv,
-+  fetchFromCodeberg,
-+  qt6,
-+  cmark-gfm,
-+  cmake,
-+  pkg-config,
-+  lib,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "phantom";
-+  version = "0.0.0-unstable-2025-12-22";
-+
-+  src = fetchFromCodeberg {
-+    owner = "ItsZariep";
-+    repo = "Phantom";
-+    rev = "7bba1e0a2d9b33d881fb999bb543324d14355505";
-+    hash = "sha256-KjQX6Hxp4hcRJWRF/CDxZGQtzQqozGWxxHn0VpOzR0U=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    qt6.wrapQtAppsHook
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwebengine
-+    cmark-gfm
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/share/applications $out/share/icons/hicolor/scalable/app
-+    cp phantom-qt $out/bin
-+    cp ../src/phantom-qt.desktop $out/share/applications
-+    cp ../src/phantom.svg $out/share/icons/hicolor/scalable/app
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Markdown editor with support for multi-tab";
-+    homepage = "https://codeberg.org/ItsZariep/Phantom";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "phantom-qt";
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ reylak ];
-+  };
-+}
+[nixlore: commit d2d7780611310c3f080ac97bac00bd4d13dd1dd7 is a merge and has no patch of its own.]
