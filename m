@@ -1,44 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] natscli: 0.3.0 -> 0.3.1
-Date: Wed, 28 Jan 2026 16:51:25 +0000
-Message-ID: <484783.patch.16eb7f8b8aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] natscli: migrate to finalAttrs
+Date: Wed, 28 Jan 2026 16:51:26 +0000
+Message-ID: <484783.patch.e9e4f7eb81a4@nixpkgs.nixlore.dev>
 In-Reply-To: <484783@nixpkgs.nixlore.dev>
 References: <484783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783/commits/16eb7f8b8aef3446d3dfe7b2cc8de17b230fbfdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783/commits/e9e4f7eb81a454e7548e07b15e7c8deae5df6846
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25a83be5d0dd6f8c2646596e9b1f5500e297111b)
+(cherry picked from commit 31e5061822d933de749e2a03f17420eae04b32ee)
 ---
- pkgs/by-name/na/natscli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/na/natscli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/na/natscli/package.nix b/pkgs/by-name/na/natscli/package.nix
-index 14f3fee1db43..b1afc4eab4ce 100644
+index b1afc4eab4ce..db237076fc25 100644
 --- a/pkgs/by-name/na/natscli/package.nix
 +++ b/pkgs/by-name/na/natscli/package.nix
-@@ -7,17 +7,17 @@
+@@ -5,14 +5,14 @@
+   versionCheckHook,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "natscli";
--  version = "0.3.0";
-+  version = "0.3.1";
+   version = "0.3.1";
  
    src = fetchFromGitHub {
      owner = "nats-io";
      repo = "natscli";
-     tag = "v${version}";
--    hash = "sha256-GaP1qC90agVJa7t8aAyB+t++URxbQzkrCJ+KAVFqoBA=";
-+    hash = "sha256-Y68AnYHud7tUVwd7+3/XmuQcyzFWVrh3UlKQ7uvsDxE=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Y68AnYHud7tUVwd7+3/XmuQcyzFWVrh3UlKQ7uvsDxE=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-8Kva9aMWzGctpq51jVOz6umVTNB9NaGHIGoKmw7gl3I=";
-+  vendorHash = "sha256-nPdLCRhTbj1gBm1oXOM3tUEYk5iwBS6lpzfY8fqoMBM=";
+@@ -24,7 +24,7 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=main.version=${version}"
++    "-X=main.version=${finalAttrs.version}"
+   ];
  
-   subPackages = [ "nats" ];
- 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -41,7 +41,7 @@ buildGoModule rec {
+   meta = {
+     description = "NATS Command Line Interface";
+     homepage = "https://github.com/nats-io/natscli";
+-    changelog = "https://github.com/nats-io/natscli/releases/tag/${src.tag}";
++    changelog = "https://github.com/nats-io/natscli/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       bengsparks
+@@ -49,4 +49,4 @@ buildGoModule rec {
+     ];
+     mainProgram = "nats";
+   };
+-}
++})
