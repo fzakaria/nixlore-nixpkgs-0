@@ -1,40 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.notobuilder: 0-unstable-2026-01-09 -> 0-unstable-2026-01-27
-Date: Wed, 28 Jan 2026 00:58:31 +0000
-Message-ID: <484595.patch.5d6fcbf27a76@nixpkgs.nixlore.dev>
-In-Reply-To: <484595@nixpkgs.nixlore.dev>
-References: <484595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtfedit: use scopes as arguments, remove all-packages.nix override
+Date: Wed, 28 Jan 2026 00:59:13 +0000
+Message-ID: <484596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484595/commits/5d6fcbf27a7610eaf52d1a863ee05f1c04799e47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484596
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notobuilder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Split from #474456.
 
-diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
-index c9fb6b26e16f..6f4198953ea1 100644
---- a/pkgs/development/python-modules/notobuilder/default.nix
-+++ b/pkgs/development/python-modules/notobuilder/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage {
-   pname = "notobuilder";
--  version = "0-unstable-2026-01-09";
-+  version = "0-unstable-2026-01-27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notobuilder";
--    rev = "424667c0603ecae86424961ad7f8dee97e6b134c";
--    hash = "sha256-FzxYm602w2h58g8D9rk8cJAYWgxMJNMngeWUWnpRfdA=";
-+    rev = "5d66754065c6257278d5cb780f6b8dc80d2a686b";
-+    hash = "sha256-ba9+X1ybaHW8ZWfrIuZnnJXeFZhkcXO9RXrc37mVz4U=";
-   };
- 
-   postPatch = ''
+This is a step towards #454525/#483820, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
+
+For more information, please see https://github.com/NixOS/nixpkgs/pull/483859#issuecomment-3799768711.
+
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484596
+base-commit: 1de2d90d5b1684e045bd5ac6f08affce0bce0578
