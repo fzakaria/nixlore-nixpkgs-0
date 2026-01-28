@@ -1,47 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvtm{,-unstable}: split man output
-Date: Wed, 28 Jan 2026 16:58:30 +0000
-Message-ID: <484786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvtm{,-unstable}: split man output
+Date: Wed, 28 Jan 2026 16:58:31 +0000
+Message-ID: <484786.patch.de433b4c2eea@nixpkgs.nixlore.dev>
+In-Reply-To: <484786@nixpkgs.nixlore.dev>
+References: <484786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484786/commits/de433b4c2eea8a86b858ad3fc75ac57132f5c641
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484786
-base-commit: 7925c241e80e764cb2a35fa4079037e662fa7d95
+ pkgs/tools/misc/dvtm/dvtm.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/dvtm/dvtm.nix b/pkgs/tools/misc/dvtm/dvtm.nix
+index 5374e5b52f49..bf162bbce815 100644
+--- a/pkgs/tools/misc/dvtm/dvtm.nix
++++ b/pkgs/tools/misc/dvtm/dvtm.nix
+@@ -33,6 +33,11 @@ stdenv.mkDerivation {
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
++  outputs = [
++    "out"
++    "man"
++  ];
++
+   meta = {
+     description = "Dynamic virtual terminal manager";
+     homepage = "http://www.brain-dump.org/projects/dvtm";
