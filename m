@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocaml: default to version 5.4
-Date: Wed, 28 Jan 2026 05:51:42 +0000
-Message-ID: <483063.merged.1769579502@nixpkgs.nixlore.dev>
-In-Reply-To: <483063@nixpkgs.nixlore.dev>
-References: <483063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xcaplib: 2.0.1-unstable-2025-03-20 -> 2.0.2
+Date: Wed, 28 Jan 2026 07:21:15 +0000
+Message-ID: <483164.rc2735194946@nixpkgs.nixlore.dev>
+In-Reply-To: <483164.patch.c80822298fcd@nixpkgs.nixlore.dev>
+References: <483164@nixpkgs.nixlore.dev> <483164.patch.c80822298fcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483063
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483164#discussion_r2735194946
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3086aa2a734e3a18f367a7f96c8b34fe3aa370ae.
+> diff --git a/pkgs/development/python-modules/xcaplib/default.nix b/pkgs/development/python-modules/xcaplib/default.nix
+> @@ -37,7 +36,7 @@ buildPythonPackage {
+>  
+>    pythonImportsCheck = [ "xcaplib" ];
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = nix-update-script { };
+
+We can remove this entirely since it's [implicitly passed to python modules](https://github.com/NixOS/nixpkgs/blob/aa130ba8926861ca83f4127cd0ac88e6edcdccbc/pkgs/development/interpreters/python/mk-python-derivation.nix#L420).
+
+
+```suggestion
+```
