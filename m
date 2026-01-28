@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.prophet: 1.2.1 -> 1.3.0
-Date: Wed, 28 Jan 2026 10:58:06 +0000
-Message-ID: <484690.patch.8d86bd7bd017@nixpkgs.nixlore.dev>
-In-Reply-To: <484690@nixpkgs.nixlore.dev>
-References: <484690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] troubadix: 25.2.4 -> 26.1.0
+Date: Wed, 28 Jan 2026 10:58:21 +0000
+Message-ID: <484686.c3810610378@nixpkgs.nixlore.dev>
+In-Reply-To: <484686@nixpkgs.nixlore.dev>
+References: <484686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484690/commits/8d86bd7bd0170ba78b663f39754e6d013c52fbfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484686#issuecomment-3810610378
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prophet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/prophet/default.nix b/pkgs/development/python-modules/prophet/default.nix
-index e557f03774ed..d12564bae9b1 100644
---- a/pkgs/development/python-modules/prophet/default.nix
-+++ b/pkgs/development/python-modules/prophet/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "prophet";
--  version = "1.2.1";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "prophet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rG21Q4V0XQjReIHd7vV/aFOUvnLEw/dm8AobXRDUfuA=";
-+    hash = "sha256-Bu+ztg6sj1jh2iair6v1CdbF0Fi4b+h8yLzB3xTMD3Y=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484686`
+Commit: `a8e6963fc5b3c7c96ee36a65e0dab9f1c613f4b3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- troubadix
+- troubadix.dist
