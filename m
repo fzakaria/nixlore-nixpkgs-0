@@ -1,42 +1,35 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "Brett Eisenberg" <brett@librum.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add firewarden
-Date: Wed, 28 Jan 2026 17:21:20 +0000
-Message-ID: <484794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add brett
+Date: Wed, 28 Jan 2026 17:21:21 +0000
+Message-ID: <484794.patch.3559e7e28f63@nixpkgs.nixlore.dev>
+In-Reply-To: <484794@nixpkgs.nixlore.dev>
+References: <484794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484794/commits/3559e7e28f633d7e1135261b49c0a760b1f11b6e
 X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Firewarden is a bash script that wraps application launches with Firejail sandboxing, creating isolated environments with temporary filesystems. It is particularly useful for mitigating harm caused by opening potentially malicious files, such as PDFs and images.
-
-## Metadata
-
-- **Upstream**: https://github.com/pigmonkey/firewarden
-- **License**: Unlicense (Public Domain)
-- **Version**: 1.1.5
-- **Platforms**: Linux only (requires firejail)
-
-## Testing
-
-Built and tested locally:
-- [x] Package builds successfully
-- [x] Binary is executable
-- [x] Runtime dependencies (firejail) are correctly wrapped
-- [x] Metadata is complete
-
-## Checklist
-
-- [x] Built on Linux
-- [ ] Built on Darwin (N/A - Linux only)
-- [x] Formatted with nixfmt-rfc-style
-- [x] Added myself to maintainer-list.nix
-- [x] No hash placeholders
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484794
-base-commit: 9774bb59bd3bb978cf86b38afc70f9c6d5505983
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 752bb5a64c63..26bd0294d7e3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3875,6 +3875,12 @@
+     name = "Joseph Madden";
+     keys = [ { fingerprint = "3CF8 E983 2219 AB4B 0E19  158E 6112 1921 C9F8 117C"; } ];
+   };
++  brett = {
++    email = "brett@librum.org";
++    github = "brett";
++    githubId = 523;
++    name = "Brett Eisenberg";
++  };
+   brettlyons = {
+     email = "blyons@fastmail.com";
+     github = "brettlyons";
