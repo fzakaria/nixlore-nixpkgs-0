@@ -1,68 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmmpr: init at 0.1.1
-Date: Wed, 28 Jan 2026 20:00:42 +0000
-Message-ID: <484837.patch.3e736b3adaee@nixpkgs.nixlore.dev>
-In-Reply-To: <484837@nixpkgs.nixlore.dev>
-References: <484837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
+Date: Wed, 28 Jan 2026 20:01:24 +0000
+Message-ID: <484662.c3813601924@nixpkgs.nixlore.dev>
+In-Reply-To: <484662@nixpkgs.nixlore.dev>
+References: <484662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484837/commits/3e736b3adaeed01e4c305d39256e3db91a40153c
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3813601924
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmmpr/package.nix | 43 +++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/tm/tmmpr/package.nix
+This is the real error:
 
-diff --git a/pkgs/by-name/tm/tmmpr/package.nix b/pkgs/by-name/tm/tmmpr/package.nix
-new file mode 100644
-index 000000000000..448ccfb2e7ab
---- /dev/null
-+++ b/pkgs/by-name/tm/tmmpr/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tmmpr";
-+  version = "0.1.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tanciaku";
-+    repo = "tmmpr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-utglXs20gGRWuxp33F+YOxEBc/MN9qBhDeYDt8R74y8=";
-+  };
-+
-+  cargoHash = "sha256-HWR9txADPmO5HwRZ/mskYxtUqe7w+1wkSr/cib40A3w=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal mind mapper";
-+    longDescription = ''
-+      tmmpr is a terminal application that lets you create, organize,
-+      and connect notes on an infinite canvas.  Think of it as a
-+      digital whiteboard in your terminal where you can freely place
-+      notes anywhere and draw connections between them.
-+
-+      The application is entirely keyboard-driven, offering efficient
-+      navigation and control through vim-inspired keybindings.
-+      Perfect for brainstorming, project planning, or organizing
-+      complex ideas.
-+    '';
-+    homepage = "https://github.com/tanciaku/tmmpr";
-+    changelog = "https://github.com/tanciaku/tmmpr/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ yiyu ];
-+    mainProgram = "tmmpr";
-+  };
-+})
+```
+Lua 5.5.0  Copyright (C) 1994-2025 Lua.org, PUC-Rio
+> require('lfs')
+error loading module 'lfs' from file '/nix/store/v1vzcy780zpsdahjq1fj6khb46jnxwm5-lua-5.5.0-env/lib/lua/5.5/lfs.so':
+        dynamic libraries not enabled; check your Lua installation
+stack traceback:
+        [C]: in ?
+        [C]: in global 'require'
+        stdin:1: in main chunk
+        [C]: in ?
+> 
+```
+
+This only happens with Lua 5.5.
