@@ -1,24 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bpopovych" <bpopovych@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: leave comment why ffmpeg was pinned
-Date: Wed, 28 Jan 2026 21:40:05 +0000
-Message-ID: <483790.rc2738729049@nixpkgs.nixlore.dev>
-In-Reply-To: <483790.rc2726005421@nixpkgs.nixlore.dev>
-References: <483790@nixpkgs.nixlore.dev> <483790.rc2726005421@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gdb on darwin
+Date: Wed, 28 Jan 2026 21:47:06 +0000
+Message-ID: <483562.c3814099015@nixpkgs.nixlore.dev>
+In-Reply-To: <483562@nixpkgs.nixlore.dev>
+References: <483562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2738729049
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483562#issuecomment-3814099015
+X-GitHub-Login: bpopovych
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -11,7 +11,7 @@
->    writeText,
->  
->    ## various stuff that can be plugged in
-> -  ffmpeg_7,
+This is fixed in upstream: https://sourceware.org/git/?p=binutils-gdb.git;a=patch;h=dece3865c2d6420e8193598a33e8a9cd71598547
 
-I don't know the details of the firefox packaging (perhaps @mweinelt can chime in) but what I did in ffmpeg was to introduce an explicit version parameter that sets the ABI level and the expressions make choices based on that.
+But after applying this patch another error occurs when building gdb:
 
-The ffmpeg forks are expected to set this according to the version they're based on.
+`checking for sys/stat.h... ../../opcodes/z80-dis.c:807:41: error: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Werror,-Wdeprecated-declarations]`
