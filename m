@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] by-name-overlay: enable `structuredAttrs`, `strictDeps` and `parallelBuilding` for some directories
-Date: Wed, 28 Jan 2026 01:44:01 +0000
-Message-ID: <483445.r3714229285@nixpkgs.nixlore.dev>
-In-Reply-To: <483445@nixpkgs.nixlore.dev>
-References: <483445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocaml: default to version 5.4
+Date: Wed, 28 Jan 2026 05:51:42 +0000
+Message-ID: <483063.merged.1769579502@nixpkgs.nixlore.dev>
+In-Reply-To: <483063@nixpkgs.nixlore.dev>
+References: <483063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483445#pullrequestreview-3714229285
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483063
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Requesting changes for the overlay / ratchet stuff, nothing else.
+Merged into staging as 3086aa2a734e3a18f367a7f96c8b34fe3aa370ae.
