@@ -1,21 +1,15 @@
-From: "dastarruer" <dastarruer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.buildAnkiAddon: enable strictDeps
-Date: Wed, 28 Jan 2026 23:00:46 +0000
-Message-ID: <484722.r3719567885@nixpkgs.nixlore.dev>
-In-Reply-To: <484722@nixpkgs.nixlore.dev>
-References: <484722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] micro: use versionCheckHook
+Date: Wed, 28 Jan 2026 23:01:45 +0000
+Message-ID: <484744.merged.1769641305@nixpkgs.nixlore.dev>
+In-Reply-To: <484744@nixpkgs.nixlore.dev>
+References: <484744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484722#pullrequestreview-3719567885
-X-GitHub-Login: dastarruer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484744
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Apparently I'm qualified to review this. Not sure why.
-
-approved
-
-Reviewed-by: dastarruer <dastarruer@users.noreply.github.com>
+Merged into master as 924b218ecb7a59246ca165285dd27111e7514826.
