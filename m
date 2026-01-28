@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.logfire: init at 4.6.0
-Date: Wed, 28 Jan 2026 09:28:00 +0000
-Message-ID: <483105.rc2735681686@nixpkgs.nixlore.dev>
-In-Reply-To: <483105.rc2723332925@nixpkgs.nixlore.dev>
-References: <483105@nixpkgs.nixlore.dev> <483105.rc2723332925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] languagetool: use minimal jre
+Date: Wed, 28 Jan 2026 09:45:29 +0000
+Message-ID: <483238.c3810158384@nixpkgs.nixlore.dev>
+In-Reply-To: <483238@nixpkgs.nixlore.dev>
+References: <483238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483105#discussion_r2735681686
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#issuecomment-3810158384
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastapi-versionizer/default.nix b/pkgs/development/python-modules/fastapi-versionizer/default.nix
-> @@ -0,0 +1,58 @@
-> +{
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  lib,
+> Have you tested the module evaluates as expected? If yes, should be good to go.
 
-Fine by me.
+No, I just reviewed the change, I will try to test it this week.
