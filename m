@@ -1,21 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.145.0 -> 1.146.0
-Date: Wed, 28 Jan 2026 13:08:39 +0000
-Message-ID: <484430.r3716614484@nixpkgs.nixlore.dev>
-In-Reply-To: <484430@nixpkgs.nixlore.dev>
-References: <484430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd-mpris: apply upstream fix
+Date: Wed, 28 Jan 2026 13:24:37 +0000
+Message-ID: <484263.rc2736629110@nixpkgs.nixlore.dev>
+In-Reply-To: <484263.patch.8d76e4c7cac4@nixpkgs.nixlore.dev>
+References: <484263@nixpkgs.nixlore.dev> <484263.patch.8d76e4c7cac4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484430#pullrequestreview-3716614484
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484263#discussion_r2736629110
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mp/mpd-mpris/package.nix b/pkgs/by-name/mp/mpd-mpris/package.nix
+> @@ -19,6 +20,13 @@ buildGoModule (finalAttrs: {
+>  
+>    subPackages = [ "cmd/mpd-mpris" ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/natsukagami/mpd-mpris/pull/76.patch";
 
-Also works for me.
+Now that the PR is merged you can use the merge commit:
 
-PSA: don't disable local media storage: https://github.com/element-hq/synapse/issues/19413
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```
+https://github.com/natsukagami/mpd-mpris/commit/ceb2365d0f322539c295571bd6561c100a04ed02.patch
+```
