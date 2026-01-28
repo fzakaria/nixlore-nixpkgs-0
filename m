@@ -1,47 +1,41 @@
-From: "Rixxc" <Rixxc@users.noreply.github.com>
+From: "Aaron Kaiser" <a_kaiser@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oqs-provider: 0.10.0 -> 0.11.0
-Date: Wed, 28 Jan 2026 12:16:36 +0000
-Message-ID: <484710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oqs-provider: 0.10.0 -> 0.11.0
+Date: Wed, 28 Jan 2026 12:16:37 +0000
+Message-ID: <484710.patch.78b46771af2b@nixpkgs.nixlore.dev>
+In-Reply-To: <484710@nixpkgs.nixlore.dev>
+References: <484710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484710/commits/78b46771af2b9151ba56877bc0ea5760bd19061d
 X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates the oqs-provider package from version 0.10.0 to the latest version 0.11.0
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484710
-base-commit: 20bff290a6f4cf2666dc431bb6fdd64f2f30b09c
+ pkgs/by-name/oq/oqs-provider/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
+index 9ac36e32768e..c6d8a7bfad8f 100644
+--- a/pkgs/by-name/oq/oqs-provider/package.nix
++++ b/pkgs/by-name/oq/oqs-provider/package.nix
+@@ -8,14 +8,14 @@
+   nix-update-script,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+-  name = "oqs-provider";
+-  version = "0.10.0";
++  pname = "oqs-provider";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "open-quantum-safe";
+     repo = "oqs-provider";
+-    rev = finalAttrs.version;
+-    hash = "sha256-/FdVcFNrRWJmEmO1B+LybL+MH4N7LdwvHaOpQi6vCTU=";
++    tag = finalAttrs.version;
++    hash = "sha256-7nPYnlq6/GokWceHk1ZcnZo9A1z6LMtLBGM61zHvcyY=";
+   };
+ 
+   nativeBuildInputs = [
