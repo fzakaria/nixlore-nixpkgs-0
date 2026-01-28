@@ -1,122 +1,42 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.silver-platter: init at 0.8.1
-Date: Wed, 28 Jan 2026 02:33:46 +0000
-Message-ID: <484609.patch.6e4f96ca6aa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] silver-platter: 0.8.1 -> 0.8.2
+Date: Wed, 28 Jan 2026 02:33:47 +0000
+Message-ID: <484609.patch.8005fb4a15f2@nixpkgs.nixlore.dev>
 In-Reply-To: <484609@nixpkgs.nixlore.dev>
 References: <484609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484609/commits/6e4f96ca6aa0102be8e60cc23510a3ee395b18dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484609/commits/8005fb4a15f2f5e1a323e8da4f2ed0e285d889d2
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the Python bindings that were previously in the repo as
-`silver-platter` at the top level. These are Python version dependent
-now, so they live inside the `python3Packages` subtree.
 ---
- pkgs/by-name/si/silver-platter/package.nix    |  4 ++
- .../python-modules/silver-platter/default.nix | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/silver-platter/default.nix
+ pkgs/by-name/si/silver-platter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/si/silver-platter/package.nix b/pkgs/by-name/si/silver-platter/package.nix
-index 8674f0e5926c..2ae743478432 100644
+index 2ae743478432..a668df2a33d0 100644
 --- a/pkgs/by-name/si/silver-platter/package.nix
 +++ b/pkgs/by-name/si/silver-platter/package.nix
-@@ -58,6 +58,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -13,16 +13,16 @@
  
-+  passthru.tests = {
-+    python3-bindings = python3.pkgs.silver-platter;
-+  };
-+
-   meta = {
-     description = "Automate the creation of merge proposals for scriptable changes";
-     homepage = "https://jelmer.uk/code/silver-platter";
-diff --git a/pkgs/development/python-modules/silver-platter/default.nix b/pkgs/development/python-modules/silver-platter/default.nix
-new file mode 100644
-index 000000000000..68c3dc6bf979
---- /dev/null
-+++ b/pkgs/development/python-modules/silver-platter/default.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  pkgs,
-+  pkg-config,
-+  rustPlatform,
-+  cargo,
-+  rustc,
-+  libiconv,
-+  openssl,
-+
-+  setuptools,
-+  setuptools-rust,
-+  breezy,
-+  dulwich,
-+  jinja2,
-+  pyyaml,
-+  ruamel-yaml,
-+}:
-+
-+let
-+  inherit (pkgs) silver-platter;
-+in
-+buildPythonPackage {
-+  inherit (silver-platter)
-+    pname
-+    version
-+    src
-+    cargoDeps
-+    ;
-+
-+  pyproject = true;
-+
-+  dependencies = [
-+    setuptools
-+    breezy
-+    dulwich
-+    jinja2
-+    pyyaml
-+    ruamel-yaml
-+  ];
-+  nativeBuildInputs = [
-+    setuptools-rust
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
-+  buildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+
-+  pythonImportsCheck = [ "silver_platter" ];
-+
-+  meta = {
-+    inherit (silver-platter.meta)
-+      description
-+      homepage
-+      license
-+      maintainers
-+      ;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a00111cb5d7a..852d28ef3031 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17327,6 +17327,8 @@ self: super: with self; {
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "silver-platter";
+-  version = "0.8.1";
++  version = "0.8.2";
  
-   sigtools = callPackage ../development/python-modules/sigtools { };
+   src = fetchFromGitHub {
+     owner = "jelmer";
+     repo = "silver-platter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/GFTM/VF+b0I8cDY4vkHzSxCBbvpMiLBVVEPFHcn1/Q=";
++    hash = "sha256-CvFnmGMV46nX6d568pZPqmDEyLZkDnDPpTtf0dMJd4U=";
+   };
  
-+  silver-platter = callPackage ../development/python-modules/silver-platter { };
-+
-   simanneal = callPackage ../development/python-modules/simanneal { };
+-  cargoHash = "sha256-Y16OnSBC4v21NcCeWAwwGoFYJMQq/se25QqvpMyblmk=";
++  cargoHash = "sha256-nMCOEb1WTG320ozno0H/5JeZql5TqFakO8TghjbKbiQ=";
  
-   simber = callPackage ../development/python-modules/simber { };
+   buildInputs = [
+     python3
