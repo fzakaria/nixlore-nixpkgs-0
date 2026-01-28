@@ -1,15 +1,28 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.13 -> 26.1.27
-Date: Wed, 28 Jan 2026 17:55:20 +0000
-Message-ID: <484530.c3812888164@nixpkgs.nixlore.dev>
-In-Reply-To: <484530@nixpkgs.nixlore.dev>
-References: <484530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.14.17-lts -> 25.8.15.35-lts
+Date: Wed, 28 Jan 2026 17:57:06 +0000
+Message-ID: <484424.c3812901378@nixpkgs.nixlore.dev>
+In-Reply-To: <484424@nixpkgs.nixlore.dev>
+References: <484424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484530#issuecomment-3812888164
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484424#issuecomment-3812901378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay looks like re-requesting was the move, sorry for the noise
+@thevar1able wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thevar1able is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
