@@ -1,29 +1,29 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] php85Extensions.phalcon: mark as broken
-Date: Wed, 28 Jan 2026 13:43:21 +0000
-Message-ID: <484734.patch.eab8e07e170e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] php85Extensions.pdo_sqlsrv: mark as broken
+Date: Wed, 28 Jan 2026 13:43:22 +0000
+Message-ID: <484734.patch.5b25a96233bc@nixpkgs.nixlore.dev>
 In-Reply-To: <484734@nixpkgs.nixlore.dev>
 References: <484734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/eab8e07e170ef901e548ef16739151fb49968ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/5b25a96233bc506dff43892302a3c88e108f76af
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ce19bf8075809d0d0d959436d384e03f9627ca2d)
+(cherry picked from commit cfa87f5b7ce4132546b70fb641231c0fa93a4ef7)
 ---
- pkgs/development/php-packages/phalcon/default.nix | 1 +
+ pkgs/development/php-packages/pdo_sqlsrv/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
-index 1f81088f7251..94d0050da2ac 100644
---- a/pkgs/development/php-packages/phalcon/default.nix
-+++ b/pkgs/development/php-packages/phalcon/default.nix
-@@ -38,5 +38,6 @@ buildPecl rec {
-     homepage = "https://phalcon.io";
-     maintainers = [ lib.maintainers.krzaczek ];
+diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+index b691d99487cb..451942fe5604 100644
+--- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
++++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+@@ -22,5 +22,6 @@ buildPecl {
+     license = lib.licenses.mit;
+     homepage = "https://github.com/Microsoft/msphpsql";
      teams = [ lib.teams.php ];
 +    broken = lib.versionAtLeast php.version "8.5";
    };
