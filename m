@@ -1,25 +1,201 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.bridges is broken
-Date: Wed, 28 Jan 2026 11:14:57 +0000
-Message-ID: <483785.c3810687147@nixpkgs.nixlore.dev>
-In-Reply-To: <483785@nixpkgs.nixlore.dev>
-References: <483785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.mcp: 1.25.0 -> 1.26.0
+Date: Wed, 28 Jan 2026 12:04:31 +0000
+Message-ID: <483941.c3810920193@nixpkgs.nixlore.dev>
+In-Reply-To: <483941@nixpkgs.nixlore.dev>
+References: <483941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483785#issuecomment-3810687147
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483941#issuecomment-3810920193
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> After updating to the latest nixpgks-unstable (https://github.com/NixOS/nixpkgs/commit/c5296fdd05cfa2c187990dd909864da9658df755)
+## `nixpkgs-review` result
 
-Updating from unstable? Do you know the version to help bisecting?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> and rebooting, the bridge stopped working: my desktop PC went offline.
+Command: `nixpkgs-review pr 483941`
+Commit: `642ed6e41f2a5e2f8ae382a4105df9b2a8601cb9`
 
-Offline as in? Can you ping the machine? Try `ping ff02::1%br0`, maybe the link is working but DHCP or IP address aren't configured.
+---
+### `x86_64-linux`
 
-> I'm using iptables by the way. Maybe I should finally switch to nftables ?
+  :x: 8 packages failed to build:
 
-It should have nothing to do with a bridge at that layer.
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+
+  :white_check_mark: 79 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- litellm
+- litellm.dist
+- mcp-nixos
+- mcp-nixos.dist
+- mcp-proxy
+- mcp-proxy.dist
+- mistral-vibe
+- mistral-vibe.dist
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- pentestgpt
+- pentestgpt.dist
+- powerview
+- powerview.dist
+- python313Packages.claude-agent-sdk
+- python313Packages.claude-agent-sdk.dist
+- python313Packages.django-mcp-server
+- python313Packages.django-mcp-server.dist
+- python313Packages.fastapi-mcp
+- python313Packages.fastapi-mcp.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- semgrep (python313Packages.semgrep)
+- semgrep.dist (python313Packages.semgrep.dist)
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+- whispers (python313Packages.whispers)
+- whispers.dist (python313Packages.whispers.dist)
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk.dist
+- python314Packages.django-mcp-server
+- python314Packages.django-mcp-server.dist
+- python314Packages.fastapi-mcp
+- python314Packages.fastapi-mcp.dist
+- python314Packages.mcp
+- python314Packages.mcp.dist
+- python314Packages.mcpadapt
+- python314Packages.mcpadapt.dist
+- python314Packages.openai-agents
+- python314Packages.openai-agents.dist
+- python314Packages.semgrep
+- python314Packages.semgrep.dist
+- python314Packages.whispers
+- python314Packages.whispers.dist
+- rembg
+- rembg.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- tests.home-assistant-component-tests.mcp
+- tests.home-assistant-component-tests.mcp_server
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+- vllm
+- vllm.dist
+
+---
+### `aarch64-linux`
+
+  :x: 18 packages failed to build:
+
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- mistral-vibe
+- mistral-vibe.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- rembg
+- rembg.dist
+
+  :white_check_mark: 58 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- litellm
+- litellm.dist
+- mcp-nixos
+- mcp-nixos.dist
+- mcp-proxy
+- mcp-proxy.dist
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- pentestgpt
+- pentestgpt.dist
+- powerview
+- powerview.dist
+- python313Packages.claude-agent-sdk
+- python313Packages.claude-agent-sdk.dist
+- python313Packages.django-mcp-server
+- python313Packages.django-mcp-server.dist
+- python313Packages.fastapi-mcp
+- python313Packages.fastapi-mcp.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- semgrep (python313Packages.semgrep)
+- semgrep.dist (python313Packages.semgrep.dist)
+- whispers (python313Packages.whispers)
+- whispers.dist (python313Packages.whispers.dist)
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk.dist
+- python314Packages.django-mcp-server
+- python314Packages.django-mcp-server.dist
+- python314Packages.fastapi-mcp
+- python314Packages.fastapi-mcp.dist
+- python314Packages.mcp
+- python314Packages.mcp.dist
+- python314Packages.mcpadapt
+- python314Packages.mcpadapt.dist
+- python314Packages.openai-agents
+- python314Packages.openai-agents.dist
+- python314Packages.semgrep
+- python314Packages.semgrep.dist
+- python314Packages.whispers
+- python314Packages.whispers.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- tests.home-assistant-component-tests.mcp
+- tests.home-assistant-component-tests.mcp_server
