@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: 3.3.2958.0 -> 3.3.3598.0
-Date: Tue, 27 Jan 2026 23:53:39 +0000
-Message-ID: <484576.patch.499f85e964ee@nixpkgs.nixlore.dev>
-In-Reply-To: <484576@nixpkgs.nixlore.dev>
-References: <484576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/n8n: add custom nodes option
+Date: Wed, 28 Jan 2026 00:01:32 +0000
+Message-ID: <484577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484576/commits/499f85e964eea2bae4cbd8475ca51c287280e6da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484577
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds an option to the n8n module for custom nodes.
+Also added a first custom node: n8n-nodes-carbonejs
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index 7b4a11224af8..f5d21420d69e 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -42,13 +42,13 @@ let
- in
- buildGoModule rec {
-   pname = "amazon-ssm-agent";
--  version = "3.3.2958.0";
-+  version = "3.3.3598.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-ssm-agent";
-     tag = version;
--    hash = "sha256-3srkgTAQtxzT+orI1ntb9gt+pKWxVEFvUkQOarHCr7I=";
-+    hash = "sha256-keagFjifd3Ok3mgheDAb9OSGHmd3HBOo5I0WaBHWJzE=";
-   };
- 
-   vendorHash = null;
+I wonder if the custom node packages should be built in the n8n directory rather than their own?
+
+Fixes https://github.com/NixOS/nixpkgs/issues/435198
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484577
+base-commit: 332ed114efcf99d73edbf6da01be07dba719ade3
