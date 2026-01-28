@@ -1,33 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.oracle.oracle-java: 25.0.0 -> 25.0.1
-Date: Wed, 28 Jan 2026 19:41:03 +0000
-Message-ID: <484832.patch.908862764717@nixpkgs.nixlore.dev>
-In-Reply-To: <484832@nixpkgs.nixlore.dev>
-References: <484832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 11.0.15 -> 11.0.18
+Date: Wed, 28 Jan 2026 19:43:27 +0000
+Message-ID: <484775.c3813498962@nixpkgs.nixlore.dev>
+In-Reply-To: <484775@nixpkgs.nixlore.dev>
+References: <484775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484832/commits/908862764717aea4e74cf7fb777e6be47d4023a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484775#issuecomment-3813498962
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/oracle.oracle-java/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix b/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
-index 5dfd63e0dd48..a94b3bff2e48 100644
---- a/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/oracle.oracle-java/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
-   mktplcRef = {
-     name = "oracle-java";
-     publisher = "oracle";
--    version = "25.0.0";
--    hash = "sha256-e0DO+42+3CyMP3+25gj0kLDFK53vkv4UqD2pQhXmqng=";
-+    version = "25.0.1";
-+    hash = "sha256-6l1StFyGixGCvOfpq4iyHkoGQb1UZGlB4j0IQxAuXl8=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484775`
+Commit: [`bec6a42e95d349aa651e286b3f8634595bcbcd8c`](https://github.com/NixOS/nixpkgs/commit/bec6a42e95d349aa651e286b3f8634595bcbcd8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bec6a42e95d349aa651e286b3f8634595bcbcd8c..pull/484775/head))
+Merge: [`e78c72959c0da2754d2058e4eacf03e1e5c1c2e7`](https://github.com/NixOS/nixpkgs/commit/e78c72959c0da2754d2058e4eacf03e1e5c1c2e7)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21452817409
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat (tomcat11)
+- tomcat.webapps (tomcat11.webapps)
