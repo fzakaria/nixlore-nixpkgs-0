@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] natscli: 0.3.0 -> 0.3.1
-Date: Wed, 28 Jan 2026 17:25:53 +0000
-Message-ID: <484783.merged.1769621153@nixpkgs.nixlore.dev>
-In-Reply-To: <484783@nixpkgs.nixlore.dev>
-References: <484783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mizani: 0.14.3 -> 0.14.4
+Date: Wed, 28 Jan 2026 17:25:54 +0000
+Message-ID: <484758.r3718025013@nixpkgs.nixlore.dev>
+In-Reply-To: <484758@nixpkgs.nixlore.dev>
+References: <484758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484758#pullrequestreview-3718025013
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 546f757cc6b8bdb2a3704ab0cdb69416487d9fe1.
+Approved.
+
+thanks @GaetanLepage !
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
