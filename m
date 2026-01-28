@@ -1,37 +1,40 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] php85Extensions.grpc: mark as broken
-Date: Wed, 28 Jan 2026 13:43:24 +0000
-Message-ID: <484734.patch.972f4a3ecd8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] php85Extensions.igbinary: mark as broken
+Date: Wed, 28 Jan 2026 13:43:25 +0000
+Message-ID: <484734.patch.b9c3e292a3e1@nixpkgs.nixlore.dev>
 In-Reply-To: <484734@nixpkgs.nixlore.dev>
 References: <484734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/972f4a3ecd8f768f730e37511f62a7a2f018ef5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/b9c3e292a3e1c0105a7e8cff12cf6c8296045cf2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 29f933ed17585ff7746b81d0c45e4c5ffe4a63ae)
+(cherry picked from commit 1c614d75004b9eb1ecda6ddeb959c4f544403de5)
 ---
- pkgs/development/php-packages/grpc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/php-packages/igbinary/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/grpc/default.nix b/pkgs/development/php-packages/grpc/default.nix
-index 5a5d261633fb..c96c6090a097 100644
---- a/pkgs/development/php-packages/grpc/default.nix
-+++ b/pkgs/development/php-packages/grpc/default.nix
-@@ -3,6 +3,7 @@
-   pkg-config,
-   lib,
-   grpc,
+diff --git a/pkgs/development/php-packages/igbinary/default.nix b/pkgs/development/php-packages/igbinary/default.nix
+index a4be541075bc..f93f16a06e03 100644
+--- a/pkgs/development/php-packages/igbinary/default.nix
++++ b/pkgs/development/php-packages/igbinary/default.nix
+@@ -1,5 +1,8 @@
+-{ buildPecl, lib }:
+-
++{
++  buildPecl,
++  lib,
 +  php,
- }:
- 
++}:
  buildPecl {
-@@ -26,5 +27,6 @@ buildPecl {
-     homepage = "https://github.com/grpc/grpc/tree/master/src/php/ext/grpc";
-     license = lib.licenses.asl20;
+   pname = "igbinary";
+   version = "3.2.14";
+@@ -17,5 +20,6 @@ buildPecl {
+     homepage = "https://github.com/igbinary/igbinary/";
+     license = lib.licenses.bsd3;
      teams = [ lib.teams.php ];
 +    broken = lib.versionAtLeast php.version "8.5";
    };
