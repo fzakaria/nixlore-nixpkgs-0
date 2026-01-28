@@ -1,17 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-tpm: remove swtpm from nativeCheckInputs
-Date: Wed, 28 Jan 2026 01:40:05 +0000
-Message-ID: <484138.r3714221772@nixpkgs.nixlore.dev>
-In-Reply-To: <484138@nixpkgs.nixlore.dev>
-References: <484138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: use Rust where possible
+Date: Wed, 28 Jan 2026 01:40:09 +0000
+Message-ID: <484324.rc2734502812@nixpkgs.nixlore.dev>
+In-Reply-To: <484324.patch.5fbf35aed721@nixpkgs.nixlore.dev>
+References: <484324@nixpkgs.nixlore.dev> <484324.patch.5fbf35aed721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484138#pullrequestreview-3714221772
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484324#discussion_r2734502812
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+> @@ -51,7 +51,7 @@
+>    deterministic-host-uname, # trick Makefile into targeting the host platform when cross-compiling
+>    doInstallCheck ? !stdenv.hostPlatform.isDarwin, # extremely slow on darwin
+>    tests,
+> -  rustSupport ? false,
+> +  rustSupport ? null,
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I think this just wants to be this:
+
+```suggestion
+  rustSupport ? lib.meta.availableOn stdenv.hostPlatform rustc,
+```
+
+The warn isn't useful to anyone but us, and annoying to boot.
