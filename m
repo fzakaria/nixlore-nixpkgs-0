@@ -1,65 +1,51 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stevenblack: add `whitelistRegex` option
-Date: Wed, 28 Jan 2026 08:21:31 +0000
-Message-ID: <484658.patch.17d1b9abd375@nixpkgs.nixlore.dev>
-In-Reply-To: <484658@nixpkgs.nixlore.dev>
-References: <484658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 12.5.6 -> 12.5.8
+Date: Wed, 28 Jan 2026 08:27:35 +0000
+Message-ID: <484656.c3809754855@nixpkgs.nixlore.dev>
+In-Reply-To: <484656@nixpkgs.nixlore.dev>
+References: <484656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484658/commits/17d1b9abd3755356484af9599025e401c3392a3f
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484656#issuecomment-3809754855
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/stevenblack.nix | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#484656](https://github.com/NixOS/nixpkgs/pull/484656)
 
-diff --git a/nixos/modules/config/stevenblack.nix b/nixos/modules/config/stevenblack.nix
-index c09a913bcdbe..bdb80cbc32b6 100644
---- a/nixos/modules/config/stevenblack.nix
-+++ b/nixos/modules/config/stevenblack.nix
-@@ -19,14 +19,17 @@ let
- 
-   filterHostsFile =
-     hostsFile:
--    if cfg.whitelist == [ ] then
-+    if cfg.whitelist == [ ] && cfg.whitelistRegex == [ ] then
-       hostsFile
-     else
-       let
--        pattern = lib.escape [ "." "|" ] (lib.concatStringsSep "|" cfg.whitelist);
-+        # the hostfile entries are in the form of "0.0.0.0 subdomain.domain.com"
-+        escapedWhitelist = lib.map (w: "^\\S+\\s${lib.escape [ "." ] w}$") cfg.whitelist;
-+        escapedWhitelistRegex = lib.map (r: "^\\S+\\s${lib.removePrefix "^" r}") cfg.whitelistRegex;
-+        pattern = lib.concatStringsSep "|" (escapedWhitelist ++ escapedWhitelistRegex);
-       in
-       pkgs.runCommand "filtered-hosts" { } ''
--        sed '/${pattern}/d' ${hostsFile} > $out
-+        sed -E '/${pattern}/d' ${hostsFile} > $out
-       '';
- in
- {
-@@ -48,6 +51,21 @@ in
-       description = "Additional blocklist extensions.";
-     };
- 
-+    whitelistRegex = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = ''
-+        Domain regular expressions to exclude from blocking.
-+
-+        The regular expression must follows `sed`'s [ERE specs].
-+
-+        [ERE specs]: https://www.gnu.org/software/sed/manual/html_node/ERE-syntax.html
-+      '';
-+      example = lib.literalExpression ''
-+        [ "^.*\\.donmai\\.us$" ]
-+      '';
-+    };
-+
-     whitelist = mkOption {
-       # https://datatracker.ietf.org/doc/html/rfc1035
-       type = types.listOf (types.strMatching "^[a-zA-Z0-9_-]+([.][a-zA-Z0-9_-]+)+$");
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484656`
+Commit: [`ce315a5be792d58c6f45df56430668d2a62be73e`](https://github.com/NixOS/nixpkgs/commit/ce315a5be792d58c6f45df56430668d2a62be73e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce315a5be792d58c6f45df56430668d2a62be73e..pull/484656/head))
+Merge: [`352a170f5dfd537d4b9c451d6583ebdf220a8e97`](https://github.com/NixOS/nixpkgs/commit/352a170f5dfd537d4b9c451d6583ebdf220a8e97)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21430398453
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpunit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpunit
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpunit
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpunit
