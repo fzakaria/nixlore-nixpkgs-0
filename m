@@ -1,15 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usb-modeswitch-data: refactor into its own package
-Date: Wed, 28 Jan 2026 21:04:35 +0000
-Message-ID: <484584.merged.1769634275@nixpkgs.nixlore.dev>
-In-Reply-To: <484584@nixpkgs.nixlore.dev>
-References: <484584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2025-10-08 -> 0-unstable-2025-12-01
+Date: Wed, 28 Jan 2026 21:05:28 +0000
+Message-ID: <484811.r3719151105@nixpkgs.nixlore.dev>
+In-Reply-To: <484811@nixpkgs.nixlore.dev>
+References: <484811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484584
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484811#pullrequestreview-3719151105
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bc0621ff46a81a7fa9063788127bad9906ad1a9.
+Approved.
+
+Tested by building `signal-desktop`
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
