@@ -1,72 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
-Date: Wed, 28 Jan 2026 18:36:10 +0000
-Message-ID: <484742.c3813116588@nixpkgs.nixlore.dev>
-In-Reply-To: <484742@nixpkgs.nixlore.dev>
-References: <484742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fresh-editor: 0.1.90 -> 0.1.97
+Date: Wed, 28 Jan 2026 18:36:28 +0000
+Message-ID: <484812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#issuecomment-3813116588
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484812
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 484742`
-Commit: `5f006e07eb09fea600a2e926866c9a343ceb13ec`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.image-nvim
-- luaPackages.image-nvim (lua52Packages.image-nvim)
-- lua53Packages.image-nvim
-- lua54Packages.image-nvim
-- lua55Packages.image-nvim
-- luajitPackages.image-nvim
-- vimPlugins.image-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.image-nvim
-- luaPackages.image-nvim (lua52Packages.image-nvim)
-- lua53Packages.image-nvim
-- lua54Packages.image-nvim
-- lua55Packages.image-nvim
-- luajitPackages.image-nvim
-- vimPlugins.image-nvim
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.image-nvim
-- luaPackages.image-nvim (lua52Packages.image-nvim)
-- lua53Packages.image-nvim
-- lua54Packages.image-nvim
-- lua55Packages.image-nvim
-- luajitPackages.image-nvim
-- vimPlugins.image-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 7 packages built:
-
-- lua51Packages.image-nvim
-- luaPackages.image-nvim (lua52Packages.image-nvim)
-- lua53Packages.image-nvim
-- lua54Packages.image-nvim
-- lua55Packages.image-nvim
-- luajitPackages.image-nvim
-- vimPlugins.image-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/484812
+base-commit: fc6c9b7e366a82e05ecb20a3b1968e428c8c8df2
