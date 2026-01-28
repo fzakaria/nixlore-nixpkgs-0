@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: 1.24.35 -> 1.24.36
-Date: Wed, 28 Jan 2026 21:58:14 +0000
-Message-ID: <484797.r3719374320@nixpkgs.nixlore.dev>
-In-Reply-To: <484797@nixpkgs.nixlore.dev>
-References: <484797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cvxpy: 1.7.5 -> 1.8.0
+Date: Wed, 28 Jan 2026 21:59:46 +0000
+Message-ID: <484808.r3719379699@nixpkgs.nixlore.dev>
+In-Reply-To: <484808@nixpkgs.nixlore.dev>
+References: <484808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484797#pullrequestreview-3719374320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484808#pullrequestreview-3719379699
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
