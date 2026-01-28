@@ -1,17 +1,24 @@
-From: "pho3nixf1re" <pho3nixf1re@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xone{,-dongle-firmware}: various fixes and updates
-Date: Wed, 28 Jan 2026 14:29:54 +0000
-Message-ID: <472163.r3717027113@nixpkgs.nixlore.dev>
-In-Reply-To: <472163@nixpkgs.nixlore.dev>
-References: <472163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.gem: add structuredAttrs support
+Date: Wed, 28 Jan 2026 22:41:45 +0000
+Message-ID: <472390.rc2738919309@nixpkgs.nixlore.dev>
+In-Reply-To: <472390.rc2669867781@nixpkgs.nixlore.dev>
+References: <472390@nixpkgs.nixlore.dev> <472390.rc2669867781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472163#pullrequestreview-3717027113
-X-GitHub-Login: pho3nixf1re
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472390#discussion_r2738919309
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+> @@ -256,7 +260,7 @@ lib.makeOverridable (
+>                --backtrace \
+>                --no-env-shebang \
+>                ${documentFlag} \
+> -              $gempkg $gemFlags -- $buildFlags
 
-Reviewed-by: pho3nixf1re <pho3nixf1re@users.noreply.github.com>
+Rewrote this with `concatTo` to force things into the proper array shape.
+
+What is up with `$gemFlags` by the way? It is referenced nowhere else in `nixpkgs` (`git grep -i gemflags`).
