@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Wed, 28 Jan 2026 15:30:53 +0000
-Message-ID: <484169.rc2737204235@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 15:33:00 +0000
+Message-ID: <484169.rc2737214260@nixpkgs.nixlore.dev>
 In-Reply-To: <484169.rc2735039698@nixpkgs.nixlore.dev>
 References: <484169@nixpkgs.nixlore.dev> <484169.rc2735039698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2737204235
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2737214260
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-This is okay by me, we wait for the response of the upstream maintainers.
+> I think we should have a proper option to turn it back on instead of forcing people to override the package attributes.
 
-However, if we are to have simple mode disabled by default, I think we should have a proper option to turn it back on instead of forcing people to override the package attributes.
+SGTM, that was originally in the first PR as well but got reviewed-out 😄 Let's see if we go full circle ^^
