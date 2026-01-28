@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHPUnit Vulnerable to Unsafe Deserialization in PHPT Code Coverage Handling
-Date: Wed, 28 Jan 2026 09:35:00 +0000
-Message-ID: <484639.closed.1769592900@nixpkgs.nixlore.dev>
-In-Reply-To: <484639@nixpkgs.nixlore.dev>
-References: <484639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.1.35 -> 2.1.37
+Date: Wed, 28 Jan 2026 09:35:20 +0000
+Message-ID: <484646.r3715595770@nixpkgs.nixlore.dev>
+In-Reply-To: <484646@nixpkgs.nixlore.dev>
+References: <484646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484639
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484646#pullrequestreview-3715595770
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
