@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix pkgsStatic on aarch64-darwin
-Date: Wed, 28 Jan 2026 17:06:24 +0000
-Message-ID: <484571.merged.1769619984@nixpkgs.nixlore.dev>
-In-Reply-To: <484571@nixpkgs.nixlore.dev>
-References: <484571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapzap: 6.2.7 -> 6.2.8
+Date: Wed, 28 Jan 2026 17:07:53 +0000
+Message-ID: <484765.c3812629790@nixpkgs.nixlore.dev>
+In-Reply-To: <484765@nixpkgs.nixlore.dev>
+References: <484765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484765#issuecomment-3812629790
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 672bdf5755326a3efe6e4dc09bb13b83e5c13528.
+@NixOS/nixpkgs-merge-bot
