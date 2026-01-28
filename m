@@ -1,52 +1,56 @@
-From: "FerranAD" <FerranAD@users.noreply.github.com>
+From: "Ferran Aran" <ferran@ferranaran.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reqable: add wrapGAppsHook3 to fix GSettings runtime error
-Date: Wed, 28 Jan 2026 17:20:51 +0000
-Message-ID: <484793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reqable: add wrapGAppsHook
+Date: Wed, 28 Jan 2026 17:20:52 +0000
+Message-ID: <484793.patch.c001304d6a50@nixpkgs.nixlore.dev>
+In-Reply-To: <484793@nixpkgs.nixlore.dev>
+References: <484793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484793/commits/c001304d6a50e87daf4e4edef9da3e39cda5de6d
 X-GitHub-Login: FerranAD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a runtime crash in reqable caused by missing GSettings schemas.
-
-Without wrapping the application, reqable crashes at runtime with: `GLib-GIO-ERROR: No GSettings schemas are installed on the system`, for example when exporting CA certificates from the UI.
-
-Adding `wrapGAppsHook3` ensures the required GTK/GSettings environment variables are set correctly, making the application usable on NixOS.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484793
-base-commit: 6e23c9ea062f38750bc07869cd8e92ed6dbb6ed6
+ pkgs/by-name/re/reqable/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
+index 66b6eedce418..eacced666f2a 100644
+--- a/pkgs/by-name/re/reqable/package.nix
++++ b/pkgs/by-name/re/reqable/package.nix
+@@ -4,7 +4,7 @@
+   fetchurl,
+   dpkg,
+   autoPatchelfHook,
+-  makeBinaryWrapper,
++  wrapGAppsHook3,
+   fontconfig,
+   atk,
+   cairo,
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     dpkg
+     autoPatchelfHook
+-    makeBinaryWrapper
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -72,11 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  dontWrapGApps = true;
++
+   preFixup = ''
+-    mkdir $out/bin
+     makeWrapper $out/share/reqable/reqable $out/bin/reqable \
+-      --prefix LD_LIBRARY_PATH : $out/share/reqable/lib \
+-      --set GIO_MODULE_DIR "${glib.out}/lib/gio/modules"
++     --prefix LD_LIBRARY_PATH : $out/share/reqable/lib \
++     ''${gappsWrapperArgs[@]}
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
