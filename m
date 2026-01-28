@@ -1,15 +1,19 @@
-From: "Wateir" <Wateir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_notesnook_3.3.5_=E2=86=92_3.3.8?=
-Date: Wed, 28 Jan 2026 11:23:22 +0000
-Message-ID: <484657.c3810724878@nixpkgs.nixlore.dev>
-In-Reply-To: <484657@nixpkgs.nixlore.dev>
-References: <484657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.mkdocstrings: 1.0.1 -> 1.0.2
+Date: Wed, 28 Jan 2026 11:23:37 +0000
+Message-ID: <484674.r3716159080@nixpkgs.nixlore.dev>
+In-Reply-To: <484674@nixpkgs.nixlore.dev>
+References: <484674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484657#issuecomment-3810724878
-X-GitHub-Login: Wateir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484674#pullrequestreview-3716159080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/474269
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
