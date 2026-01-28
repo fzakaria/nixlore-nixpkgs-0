@@ -1,23 +1,22 @@
-From: "7c6f434c" <7c6f434c@mail.ru>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lispPackages: update from quickisp-2026-01-01
-Date: Wed, 28 Jan 2026 02:08:07 +0000
-Message-ID: <484607.patch.131418601897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lispPackages: update to Quicklisp 2026 01 01
+Date: Wed, 28 Jan 2026 02:08:26 +0000
+Message-ID: <484607.r3714271541@nixpkgs.nixlore.dev>
 In-Reply-To: <484607@nixpkgs.nixlore.dev>
 References: <484607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607/commits/131418601897b01a6081b04acae3b878c341253b
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607#pullrequestreview-3714271541
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/imported.nix | 8138 +++++++++-----------
- 1 file changed, 3804 insertions(+), 4334 deletions(-)
-
-[nixlore: this patch is 729645 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/lisp-modules/imported.nix b/pkgs/development/lisp-modules/imported.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/131418601897b01a6081b04acae3b878c341253b.patch
+The PR's base branch is set to `master`, but 469 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 03b3ac9c0d3ea66175ddc49ebb8af98fa6ebb44e 2eb9b17682a344837e946e242e16dcfb37539e70
+  git push --force-with-lease
+  ```
