@@ -1,15 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-ironicclient: 5.14.0 -> 5.15.0
-Date: Wed, 28 Jan 2026 20:33:39 +0000
-Message-ID: <484238.merged.1769632419@nixpkgs.nixlore.dev>
-In-Reply-To: <484238@nixpkgs.nixlore.dev>
-References: <484238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py-key-value-aio: drop pytest-xdist due to test crashes
+Date: Wed, 28 Jan 2026 20:35:05 +0000
+Message-ID: <484275.rc2738506453@nixpkgs.nixlore.dev>
+In-Reply-To: <484275.rc2738458078@nixpkgs.nixlore.dev>
+References: <484275@nixpkgs.nixlore.dev> <484275.rc2738458078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484238
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275#discussion_r2738506453
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f86e9fe549f551d6bb738a1d01efa7d61b2da3e7.
+> diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
+> @@ -81,6 +80,14 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail \
+> +        '"-n=auto",' \
+> +        ""
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail \
+> +        '"--dist=loadfile",' \
+> +        ""
+
+Done
