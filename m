@@ -1,23 +1,24 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.bridges is broken
-Date: Wed, 28 Jan 2026 21:31:43 +0000
-Message-ID: <483785.c3814038351@nixpkgs.nixlore.dev>
-In-Reply-To: <483785@nixpkgs.nixlore.dev>
-References: <483785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: leave comment why ffmpeg was pinned
+Date: Wed, 28 Jan 2026 21:40:05 +0000
+Message-ID: <483790.rc2738729049@nixpkgs.nixlore.dev>
+In-Reply-To: <483790.rc2726005421@nixpkgs.nixlore.dev>
+References: <483790@nixpkgs.nixlore.dev> <483790.rc2726005421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483785#issuecomment-3814038351
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483790#discussion_r2738729049
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updating from unstable? Do you know the version to help bisecting?
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -11,7 +11,7 @@
+>    writeText,
+>  
+>    ## various stuff that can be plugged in
+> -  ffmpeg_7,
 
-~~Updating from the previous nixos-unstable, so about 3 days prior. Unfortunately even `git reflog` can't help me find the exact commit :'(~~
+I don't know the details of the firefox packaging (perhaps @mweinelt can chime in) but what I did in ffmpeg was to introduce an explicit version parameter that sets the ABI level and the expressions make choices based on that.
 
-88d3861acdd3
-
-> Offline as in? Can you ping the machine? Try ping ff02::1%br0, maybe the link is working but DHCP or IP address aren't configured.
-
-I'm using static ipv4 addresses on my lan. It's offline as in no ping to the server, nor to anything else. As soon as I execute `sudo ip link set enp196s0 master br0` on the server, my secondary PC immediately resumes normal network / internet access.
+The ffmpeg forks are expected to set this according to the version they're based on.
