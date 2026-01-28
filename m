@@ -1,19 +1,17 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Wed, 28 Jan 2026 20:53:32 +0000
-Message-ID: <483099.c3813877885@nixpkgs.nixlore.dev>
-In-Reply-To: <483099@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-aodhclient: 3.9.1 -> 3.10.0
+Date: Wed, 28 Jan 2026 21:06:27 +0000
+Message-ID: <483311.c3813934119@nixpkgs.nixlore.dev>
+In-Reply-To: <483311@nixpkgs.nixlore.dev>
+References: <483311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3813877885
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483311#issuecomment-3813934119
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried to add all the following packages from firefox-wrapper (and the `lib64` path as well), without success: udev libva libgbm libnotify libxscrnsaver cups vulkan-loader libcanberra-gtk3 wayland mesa
+Diff: https://github.com/openstack/python-aodhclient/compare/3.9.1...3.10.0
 
-It seems that `libGL` provides `libEGL.so` and it start without the glxtest errors.
-
-(it does not solve the menu issues though)
+aodhclient is not compatible with Python 3.14 at this time.
