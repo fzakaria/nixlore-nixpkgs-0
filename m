@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/kde-pim: include akonadi-contacts for merkuro contacts widget
-Date: Wed, 28 Jan 2026 23:35:59 +0000
-Message-ID: <484899.closed.1769643359@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 23:36:00 +0000
+Message-ID: <484899.reopened.1769643360@nixpkgs.nixlore.dev>
 In-Reply-To: <484899@nixpkgs.nixlore.dev>
 References: <484899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
