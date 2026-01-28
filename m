@@ -1,24 +1,53 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
-Date: Wed, 28 Jan 2026 21:07:19 +0000
-Message-ID: <484655.rc2738613472@nixpkgs.nixlore.dev>
-In-Reply-To: <484655.rc2737531934@nixpkgs.nixlore.dev>
-References: <484655@nixpkgs.nixlore.dev> <484655.rc2737531934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitlbee-mastodon: fix `gcc-15` build
+Date: Wed, 28 Jan 2026 21:09:14 +0000
+Message-ID: <484860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2738613472
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484860
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slipshow/package.nix b/pkgs/by-name/sl/slipshow/package.nix
-> @@ -45,7 +45,8 @@ ocamlPackages.buildDunePackage rec {
->      sexplib
->    ];
->  
-> -  doCheck = true;
-> +  # Checks fail with cmdliner ≥ 2.0
-> +  doCheck = false;
+Without the change the build fails on `master` as
+https://hydra.nixos.org/build/319885265:
 
-Yes, they do.
+    mastodon-lib.c:2096:28: error: 'bool' cannot be used here
+     2096 | static char *yes_or_no(int bool)
+          |                            ^~~~
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484860
+base-commit: 6bc0621ff46a81a7fa9063788127bad9906ad1a9
