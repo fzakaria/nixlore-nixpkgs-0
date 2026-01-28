@@ -1,22 +1,52 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] age-plugin-tpm: use finalAttrs
-Date: Wed, 28 Jan 2026 08:14:28 +0000
-Message-ID: <484132.rc2735379987@nixpkgs.nixlore.dev>
-In-Reply-To: <484132.patch.411026066a61@nixpkgs.nixlore.dev>
-References: <484132@nixpkgs.nixlore.dev> <484132.patch.411026066a61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tldr: 3.3.0 -> 3.4.3
+Date: Wed, 28 Jan 2026 08:25:26 +0000
+Message-ID: <484512.c3809742015@nixpkgs.nixlore.dev>
+In-Reply-To: <484512@nixpkgs.nixlore.dev>
+References: <484512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484132#discussion_r2735379987
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484512#issuecomment-3809742015
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/age-plugin-tpm/package.nix b/pkgs/by-name/ag/age-plugin-tpm/package.nix
-> @@ -30,6 +30,7 @@ buildGoModule rec {
->      swtpm
->    ];
->    nativeInstallCheckInputs = [ versionCheckHook ];
-> +  doVersionCheck = true;
+## `nixpkgs-review` result
 
-This isn't defined anywhere in `nixpkgs`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484512`
+Commit: `12590cdc65a81a25fc03f622a6f17d7c215900b0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tldr
+- tldr.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tldr
+- tldr.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tldr
+- tldr.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- tldr
+- tldr.dist
