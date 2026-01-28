@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mizani: 0.14.3 -> 0.14.4
-Date: Wed, 28 Jan 2026 22:02:49 +0000
-Message-ID: <484758.r3719391349@nixpkgs.nixlore.dev>
-In-Reply-To: <484758@nixpkgs.nixlore.dev>
-References: <484758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.e-breuninger_netbox: 5.0.1 -> 5.1.0
+Date: Wed, 28 Jan 2026 22:03:12 +0000
+Message-ID: <484795.merged.1769637792@nixpkgs.nixlore.dev>
+In-Reply-To: <484795@nixpkgs.nixlore.dev>
+References: <484795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484758#pullrequestreview-3719391349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484795
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 549364747f7fc631b91780ef23237f7b04aa5577.
