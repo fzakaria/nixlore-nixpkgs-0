@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiremix: 0.8.0 -> 0.9.0
-Date: Wed, 28 Jan 2026 22:16:02 +0000
-Message-ID: <484724.merged.1769638562@nixpkgs.nixlore.dev>
-In-Reply-To: <484724@nixpkgs.nixlore.dev>
-References: <484724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-identity-broker: 2.0.1 -> 2.5.0
+Date: Wed, 28 Jan 2026 22:17:16 +0000
+Message-ID: <484880.c3814216046@nixpkgs.nixlore.dev>
+In-Reply-To: <484880@nixpkgs.nixlore.dev>
+References: <484880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484724
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484880#issuecomment-3814216046
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69eaecfabbeed209c3c6c40f69719448e27bd689.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484880`
+Commit: `574c7f699a52fedad99d1236e07808676f6341f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microsoft-identity-broker
