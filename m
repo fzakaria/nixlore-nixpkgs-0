@@ -1,35 +1,34 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add miniharinn
-Date: Wed, 28 Jan 2026 10:58:46 +0000
-Message-ID: <484691.patch.4202c65cd0fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] your_spotify: add miniharinn as co-maintainer
+Date: Wed, 28 Jan 2026 10:58:47 +0000
+Message-ID: <484691.patch.d86007e114aa@nixpkgs.nixlore.dev>
 In-Reply-To: <484691@nixpkgs.nixlore.dev>
 References: <484691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484691/commits/4202c65cd0fbbb050bb16afc6f42fd442b411bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484691/commits/d86007e114aace19c20406e77e347ae3e7444038
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/yo/your_spotify/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 752bb5a64c63..2b051cd9e014 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17354,6 +17354,12 @@
-     githubId = 66798382;
-     name = "Sebastian Maximilian Scherthan";
+diff --git a/pkgs/by-name/yo/your_spotify/package.nix b/pkgs/by-name/yo/your_spotify/package.nix
+index 83fe39de047d..6d55b44c6b15 100644
+--- a/pkgs/by-name/yo/your_spotify/package.nix
++++ b/pkgs/by-name/yo/your_spotify/package.nix
+@@ -82,7 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/Yooooomi/your_spotify/releases/tag/${finalAttrs.version}";
+     description = "Self-hosted application that tracks what you listen and offers you a dashboard to explore statistics about it";
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ patrickdag ];
++    maintainers = with lib.maintainers; [
++      patrickdag
++      miniharinn
++    ];
+     mainProgram = "your_spotify_server";
    };
-+  miniharinn = {
-+    name = "Harinn";
-+    github = "MiniHarinn";
-+    githubId = 52773156;
-+    email = "prinn.dev@pm.me";
-+  };
-   minijackson = {
-     email = "minijackson@riseup.net";
-     github = "minijackson";
+ })
