@@ -1,25 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
-Date: Wed, 28 Jan 2026 01:16:46 +0000
-Message-ID: <484507.rc2734456223@nixpkgs.nixlore.dev>
-In-Reply-To: <484507.patch.e447f6c2393f@nixpkgs.nixlore.dev>
-References: <484507@nixpkgs.nixlore.dev> <484507.patch.e447f6c2393f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
+Date: Wed, 28 Jan 2026 01:24:31 +0000
+Message-ID: <484539.r3714194512@nixpkgs.nixlore.dev>
+In-Reply-To: <484539@nixpkgs.nixlore.dev>
+References: <484539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#discussion_r2734456223
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#pullrequestreview-3714194512
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -115,27 +115,27 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "immich";
-> -  version = "2.4.1";
-> +  version = "2.5.0";
+Approved.
 
-```suggestion
-  version = "2.5.1";
-```
+i'm confused why this causes rebuilds
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
