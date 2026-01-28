@@ -1,27 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazykube: init at 0.10.3
-Date: Wed, 28 Jan 2026 17:40:27 +0000
-Message-ID: <484187.rc2737776032@nixpkgs.nixlore.dev>
-In-Reply-To: <484187.rc2734501771@nixpkgs.nixlore.dev>
-References: <484187@nixpkgs.nixlore.dev> <484187.rc2734501771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.13 -> 26.1.27
+Date: Wed, 28 Jan 2026 17:40:45 +0000
+Message-ID: <484530.c3812817506@nixpkgs.nixlore.dev>
+In-Reply-To: <484530@nixpkgs.nixlore.dev>
+References: <484530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484187#discussion_r2737776032
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484530#issuecomment-3812817506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazykube/package.nix b/pkgs/by-name/la/lazykube/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    longDescription = ''
-> +      lazykube is a terminal-based UI for Kubernetes that provides an easy way to
-> +      browse and manage Kubernetes clusters with mouse and keyboard navigation.
-> +    '';
-> +    homepage = "https://github.com/TNK-Studio/lazykube";
-> +    changelog = "https://github.com/TNK-Studio/lazykube/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = [ ];
+@Parth wants to merge this PR.
 
-Ideally, you include the commit in this PR. It's a bit unorthodox to make a PR for adding a maintainer
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
