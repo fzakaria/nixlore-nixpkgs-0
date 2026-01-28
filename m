@@ -1,15 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-01-20 -> 0-unstable-2026-01-22
-Date: Wed, 28 Jan 2026 13:05:01 +0000
-Message-ID: <484600.merged.1769605501@nixpkgs.nixlore.dev>
-In-Reply-To: <484600@nixpkgs.nixlore.dev>
-References: <484600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Improve clang-tools wrapper
+Date: Wed, 28 Jan 2026 13:09:06 +0000
+Message-ID: <484705.rc2736562436@nixpkgs.nixlore.dev>
+In-Reply-To: <484705.rc2736502879@nixpkgs.nixlore.dev>
+References: <484705@nixpkgs.nixlore.dev> <484705.rc2736502879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484600
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484705#discussion_r2736562436
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a94044ac5a2810a0ccf907b59e46a59980ecbe4.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -32,9 +50,9 @@ if [ "$extendcpath" = true ]; then
+>    export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+>                                                   $(<@clang@/nix-support/libc-cflags))
+> 
+> -  export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+> -                                                                                        $(<@clang@/nix-support/libcxx-cxxflags) \
+> -                                                                                        $(<@clang@/nix-support/libc-cflags))
+> +  export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcxxpath ${NIX_CFLAGS_COMPILE} \
+
+good point, updated
