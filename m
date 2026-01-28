@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensordict: 0.10.0 -> 0.11.0
-Date: Wed, 28 Jan 2026 09:56:44 +0000
-Message-ID: <484032.c3810230813@nixpkgs.nixlore.dev>
-In-Reply-To: <484032@nixpkgs.nixlore.dev>
-References: <484032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.mcp: 1.25.0 -> 1.26.0
+Date: Wed, 28 Jan 2026 09:57:04 +0000
+Message-ID: <483941.c3810232340@nixpkgs.nixlore.dev>
+In-Reply-To: <483941@nixpkgs.nixlore.dev>
+References: <483941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484032#issuecomment-3810230813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483941#issuecomment-3810232340
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,78 +16,98 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 484032`
-Commit: `fff28b2524429172cd5024cbab6d5df408f6f52a`
+Command: `nixpkgs-review pr 483941`
+Commit: `642ed6e41f2a5e2f8ae382a4105df9b2a8601cb9`
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 87 packages built:
 
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- litellm
+- litellm.dist
+- mcp-nixos
+- mcp-nixos.dist
+- mcp-proxy
+- mcp-proxy.dist
+- mistral-vibe
+- mistral-vibe.dist
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- pentestgpt
+- pentestgpt.dist
+- powerview
+- powerview.dist
+- python313Packages.claude-agent-sdk
+- python313Packages.claude-agent-sdk.dist
+- python313Packages.django-mcp-server
+- python313Packages.django-mcp-server.dist
+- python313Packages.fastapi-mcp
+- python313Packages.fastapi-mcp.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- semgrep (python313Packages.semgrep)
+- semgrep.dist (python313Packages.semgrep.dist)
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
 - python313Packages.torchrl
 - python313Packages.torchrl.dist
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python314Packages.pyvers
-- python314Packages.pyvers.dist
-- python314Packages.tensordict
-- python314Packages.tensordict.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python314Packages.pyvers
-- python314Packages.pyvers.dist
-- python314Packages.tensordict
-- python314Packages.tensordict.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.pyvers
-- python313Packages.pyvers.dist
-- python313Packages.tensordict
-- python313Packages.tensordict.dist
-- python314Packages.pyvers
-- python314Packages.pyvers.dist
-- python314Packages.tensordict
-- python314Packages.tensordict.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.torchrl
-<pre>Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-running egg_info
-creating torchrl.egg-info
-writing torchrl.egg-info/PKG-INFO
-writing dependency_links to torchrl.egg-info/dependency_links.txt
-writing entry points to torchrl.egg-info/entry_points.txt
-writing requirements to torchrl.egg-info/requires.txt
-writing top-level names to torchrl.egg-info/top_level.txt
-writing manifest file &#x27;torchrl.egg-info/SOURCES.txt&#x27;
-reading manifest file &#x27;torchrl.egg-info/SOURCES.txt&#x27;
-reading manifest template &#x27;MANIFEST.in&#x27;
-warning: no files found matching &#x27;torchrl/version.py&#x27;
-adding license file &#x27;LICENSE&#x27;
-writing manifest file &#x27;torchrl.egg-info/SOURCES.txt&#x27;
-
-ERROR Missing dependencies:
-	setuptools_scm</pre>
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+- whispers (python313Packages.whispers)
+- whispers.dist (python313Packages.whispers.dist)
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk.dist
+- python314Packages.django-mcp-server
+- python314Packages.django-mcp-server.dist
+- python314Packages.fastapi-mcp
+- python314Packages.fastapi-mcp.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.mcp
+- python314Packages.mcp.dist
+- python314Packages.mcpadapt
+- python314Packages.mcpadapt.dist
+- python314Packages.openai-agents
+- python314Packages.openai-agents.dist
+- python314Packages.semgrep
+- python314Packages.semgrep.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.whispers
+- python314Packages.whispers.dist
+- rembg
+- rembg.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- tests.home-assistant-component-tests.mcp
+- tests.home-assistant-component-tests.mcp_server
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+- vllm
+- vllm.dist
