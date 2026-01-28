@@ -1,48 +1,48 @@
-From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
+From: "Rohit1 Singh" <sinrohit@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dcgm: fix build with gcc15
-Date: Wed, 28 Jan 2026 08:47:41 +0000
-Message-ID: <484663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dcgm: add sinrohit-desco as a maintainer
+Date: Wed, 28 Jan 2026 08:47:42 +0000
+Message-ID: <484663.patch.6a3cc91491a9@nixpkgs.nixlore.dev>
+In-Reply-To: <484663@nixpkgs.nixlore.dev>
+References: <484663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484663/commits/6a3cc91491a9cfd51e7ef446f2fac4e32b2d8505
 X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/478083
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484663
-base-commit: 8d888decfdb06112f18b672eb68ea44ea1db20d4
+ maintainers/maintainer-list.nix  | 6 ++++++
+ pkgs/by-name/dc/dcgm/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 752bb5a64c63..79190de905d0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24478,6 +24478,12 @@
+     github = "Sinjin2300";
+     githubId = 35543336;
+   };
++  sinrohit-desco = {
++    email = "rohit1.singh@deshaw.com";
++    github = "sinrohit-desco";
++    githubId = 207977821;
++    name = "Rohit Singh";
++  };
+   sioodmy = {
+     name = "Antoni Sokołowski";
+     github = "sioodmy";
+diff --git a/pkgs/by-name/dc/dcgm/package.nix b/pkgs/by-name/dc/dcgm/package.nix
+index de95cb179d48..fd5d36113243 100644
+--- a/pkgs/by-name/dc/dcgm/package.nix
++++ b/pkgs/by-name/dc/dcgm/package.nix
+@@ -173,6 +173,7 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [
+       de11n
+       despsyched
++      sinrohit-desco
+     ];
+     mainProgram = "dcgmi";
+     platforms = lib.platforms.linux;
