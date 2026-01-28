@@ -1,31 +1,115 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixtamal: init at 0.1.1-beta
-Date: Wed, 28 Jan 2026 07:12:06 +0000
-Message-ID: <484301.rc2735161287@nixpkgs.nixlore.dev>
-In-Reply-To: <484301.rc2732229757@nixpkgs.nixlore.dev>
-References: <484301@nixpkgs.nixlore.dev> <484301.rc2732229757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python3-application: 3.0.9 -> 3.0.10
+Date: Wed, 28 Jan 2026 07:13:04 +0000
+Message-ID: <484466.r3714927737@nixpkgs.nixlore.dev>
+In-Reply-To: <484466@nixpkgs.nixlore.dev>
+References: <484466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484301#discussion_r2735161287
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484466#pullrequestreview-3714927737
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    python3Packages.pygments
-> +  ];
-> +
-> +  buildInputs = [
-> +    coreutils
-> +    nix-prefetch-darcs
-> +    nix-prefetch-git
-> +    nix-prefetch-pijul
+Approved.
 
-> hmm... aren't these 4 pkgs only have `bin` in output? if they are indeed needed in check phase maybe wrapProgram should happen right in install phase (i think)
+## `nixpkgs-review` result for [#484466](https://github.com/NixOS/nixpkgs/pull/484466)
 
-In his tests he might call a function that calls one of these binaries. They aren't a runtime dependencies for no reason, they are probably used to implement some functionality of this tool.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-But apparently this is not the case since tests seem to pass.
+Command: `nixpkgs-review pr 484466`
+Commit: [`e5d281d2debf9592495eb633ee44215fae7ecedf`](https://github.com/NixOS/nixpkgs/commit/e5d281d2debf9592495eb633ee44215fae7ecedf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5d281d2debf9592495eb633ee44215fae7ecedf..pull/484466/head))
+Merge: [`5007fbc7f18ccc881fda7e2282380a75fd737492`](https://github.com/NixOS/nixpkgs/commit/5007fbc7f18ccc881fda7e2282380a75fd737492)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21428454895
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- blink-qt
+- blink-qt.dist
+- python313Packages.otr
+- python313Packages.otr.dist
+- python313Packages.python3-application
+- python313Packages.python3-application.dist
+- python313Packages.python3-sipsimple
+- python313Packages.python3-sipsimple.dist
+- python313Packages.xcaplib
+- python313Packages.xcaplib.dist
+- python314Packages.otr
+- python314Packages.otr.dist
+- python314Packages.python3-application
+- python314Packages.python3-application.dist
+- python314Packages.python3-sipsimple
+- python314Packages.python3-sipsimple.dist
+- python314Packages.xcaplib
+- python314Packages.xcaplib.dist
+- sylkserver
+- sylkserver.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- blink-qt
+- blink-qt.dist
+- python313Packages.otr
+- python313Packages.otr.dist
+- python313Packages.python3-application
+- python313Packages.python3-application.dist
+- python313Packages.python3-sipsimple
+- python313Packages.python3-sipsimple.dist
+- python313Packages.xcaplib
+- python313Packages.xcaplib.dist
+- python314Packages.otr
+- python314Packages.otr.dist
+- python314Packages.python3-application
+- python314Packages.python3-application.dist
+- python314Packages.python3-sipsimple
+- python314Packages.python3-sipsimple.dist
+- python314Packages.xcaplib
+- python314Packages.xcaplib.dist
+- sylkserver
+- sylkserver.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.otr
+- python313Packages.otr.dist
+- python313Packages.python3-application
+- python313Packages.python3-application.dist
+- python313Packages.xcaplib
+- python313Packages.xcaplib.dist
+- python314Packages.otr
+- python314Packages.otr.dist
+- python314Packages.python3-application
+- python314Packages.python3-application.dist
+- python314Packages.xcaplib
+- python314Packages.xcaplib.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.otr
+- python313Packages.otr.dist
+- python313Packages.python3-application
+- python313Packages.python3-application.dist
+- python313Packages.xcaplib
+- python313Packages.xcaplib.dist
+- python314Packages.otr
+- python314Packages.otr.dist
+- python314Packages.python3-application
+- python314Packages.python3-application.dist
+- python314Packages.xcaplib
+- python314Packages.xcaplib.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
