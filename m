@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] languagetool: use minimal jre
-Date: Wed, 28 Jan 2026 15:22:35 +0000
-Message-ID: <483238.c3811922545@nixpkgs.nixlore.dev>
-In-Reply-To: <483238@nixpkgs.nixlore.dev>
-References: <483238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.133.0 -> 1.134.0
+Date: Wed, 28 Jan 2026 15:24:02 +0000
+Message-ID: <483328.c3811932114@nixpkgs.nixlore.dev>
+In-Reply-To: <483328@nixpkgs.nixlore.dev>
+References: <483328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#issuecomment-3811922545
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483328#issuecomment-3811932114
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 483238`
-Commit: `ea02f85b686788f01a9a3a79b33aeccdebc8a9a7`
+Command: `nixpkgs-review pr 483328`
+Commit: `41ddef075861cada9f07a692a949227de8cae8ec`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
   :white_check_mark: 2 packages built:
 
-- eloquent
-- languagetool
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- eloquent
-- languagetool
+- victoriametrics
+- vmagent
