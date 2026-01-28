@@ -1,81 +1,117 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: brave: video decoding problems
-Date: Wed, 28 Jan 2026 19:19:22 +0000
-Message-ID: <484821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
+Date: Wed, 28 Jan 2026 19:20:20 +0000
+Message-ID: <484805.c3813385273@nixpkgs.nixlore.dev>
+In-Reply-To: <484805@nixpkgs.nixlore.dev>
+References: <484805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484821
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3813385273
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 484805`
+Commit: `55f4b296c09ab08a2ddb006333b555d7c9b5792b`
 
-I just updated to 26.05 unstable from 25.05 unstable, and there is a weird bug where video decoding shows a glitchy green screen. A colleague mentioned having the same issue using google meet the past few weeks, but I wasn't having the problem then on 25.05. I'm now seeing the problem using discord, the image coming in from anyone sharing their screen or video from the discord app (not browser) on linux is just a glitchy green square. Both I and the other user are on the same version of nixos, running the same version of hyprland and brave (we share dotfiles).
+---
+### `x86_64-linux`
 
-### Steps to reproduce
+  :x: 8 packages failed to build:
 
-Have two users:
-1. open discord app/, join server
-2. open discord in brave browser, join server
-3. share video, person using brave will see a glitchy green blob where the other persons video is expected to be
+- python314Packages.eth-tester
+- python314Packages.eth-tester.dist
+- python314Packages.py-evm
+- python314Packages.py-evm.dist
+- python314Packages.slither-analyzer
+- python314Packages.slither-analyzer.dist
+- python314Packages.web3
+- python314Packages.web3.dist
 
-Tested the same above using firefox and the problem is not there.
+  :white_check_mark: 54 packages built:
 
-### Expected behaviour
-
-Video and screen sharing should work
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.63, NixOS, 26.05 (Yarara), 26.05.20251221.a653104`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.32.4`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/1ny7brxnqbx6xilj7mjdlinzpb5a1s3i-source`
-
-### Notify maintainers
-
-
+- python313Packages.cytoolz
+- python313Packages.cytoolz.dist
+- python313Packages.eth-abi
+- python313Packages.eth-abi.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-rlp
+- python313Packages.eth-rlp.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.eth-utils
+- python313Packages.eth-utils.dist
+- python313Packages.hexbytes
+- python313Packages.hexbytes.dist
+- python313Packages.py-ecc
+- python313Packages.py-ecc.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.rlp
+- python313Packages.rlp.dist
+- slither-analyzer (python313Packages.slither-analyzer)
+- slither-analyzer.dist (python313Packages.slither-analyzer.dist)
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.trie
+- python313Packages.trie.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+- python314Packages.cytoolz
+- python314Packages.cytoolz.dist
+- python314Packages.eth-abi
+- python314Packages.eth-abi.dist
+- python314Packages.eth-account
+- python314Packages.eth-account.dist
+- python314Packages.eth-keyfile
+- python314Packages.eth-keyfile.dist
+- python314Packages.eth-keys
+- python314Packages.eth-keys.dist
+- python314Packages.eth-rlp
+- python314Packages.eth-rlp.dist
+- python314Packages.eth-utils
+- python314Packages.eth-utils.dist
+- python314Packages.hexbytes
+- python314Packages.hexbytes.dist
+- python314Packages.py-ecc
+- python314Packages.py-ecc.dist
+- python314Packages.rlp
+- python314Packages.rlp.dist
+- python314Packages.trie
+- python314Packages.trie.dist
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Error logs: `x86_64-linux`
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/484821
+python314Packages.py-evm
+<pre>2.28s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-BerlinVM-186120]
+2.16s call     tests/core/consensus/test_pow_mining.py::test_mining_tools_proof_of_work_mining[GrayGlacierVM]
+2.11s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-IstanbulVM-186120]
+1.95s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-LondonVM-186120]
+1.82s call     tests/database/test_eth1_chaindb.py::test_chaindb_persist_unexecuted_block[MiningChain-MiningChain-FrontierVM-True]
+=========================== short test summary info ============================
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[FrontierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MainnetHomesteadVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[TangerineWhistleVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[SpuriousDragonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ByzantiumVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[PetersburgVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[IstanbulVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MuirGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[BerlinVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[LondonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ArrowGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[GrayGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ParisVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+== 13 failed, 4643 passed, 363 skipped, 52 xfailed, 12708 warnings in 47.11s ===</pre>
