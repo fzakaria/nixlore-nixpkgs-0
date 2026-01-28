@@ -1,27 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazykube: init at 0.10.3
-Date: Wed, 28 Jan 2026 01:37:13 +0000
-Message-ID: <484187.c3808471572@nixpkgs.nixlore.dev>
-In-Reply-To: <484187@nixpkgs.nixlore.dev>
-References: <484187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.throttler: 1.2.2. -> 1.2.3 (python 3.14)
+Date: Wed, 28 Jan 2026 01:39:19 +0000
+Message-ID: <484099.rc2734501423@nixpkgs.nixlore.dev>
+In-Reply-To: <484099.rc2733811253@nixpkgs.nixlore.dev>
+References: <484099@nixpkgs.nixlore.dev> <484099.rc2733811253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484187#issuecomment-3808471572
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484099#discussion_r2734501423
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/throttler/default.nix b/pkgs/development/python-modules/throttler/default.nix
+> @@ -4,19 +4,20 @@
+>    fetchFromGitHub,
+>    pytestCheckHook,
+>    pytest-asyncio,
+> +  pythonAtLeast,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484187`
-Commit: `6d3d88d53449ea9ce53bcc3d142a4c35e4084c27`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lazykube
+Indeed. Removed.
