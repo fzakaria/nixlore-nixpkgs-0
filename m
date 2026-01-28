@@ -1,59 +1,46 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.20 -> 2.1.22
-Date: Wed, 28 Jan 2026 18:06:29 +0000
-Message-ID: <484803.c3812952410@nixpkgs.nixlore.dev>
-In-Reply-To: <484803@nixpkgs.nixlore.dev>
-References: <484803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kiro-cli: 1.24.0 -> 1.25.0
+Date: Wed, 28 Jan 2026 18:08:41 +0000
+Message-ID: <484804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484803#issuecomment-3812952410
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484804
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 484803`
-Commit: [`1b8c46bbb8fd8998ac98efcec4c11ac1d74c35ba`](https://github.com/NixOS/nixpkgs/commit/1b8c46bbb8fd8998ac98efcec4c11ac1d74c35ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b8c46bbb8fd8998ac98efcec4c11ac1d74c35ba..pull/484803/head))
-Merge: [`c7a61a49455923f8635b6108a550f1a53d8926b3`](https://github.com/NixOS/nixpkgs/commit/c7a61a49455923f8635b6108a550f1a53d8926b3)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21449707611
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/484804
+base-commit: 8c6cf3a19b1f7a9a502499eb948fd00cfb02d132
