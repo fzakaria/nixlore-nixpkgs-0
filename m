@@ -1,27 +1,15 @@
-From: "bcyran" <bcyran@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrsync: init at 0.3
-Date: Wed, 28 Jan 2026 17:42:04 +0000
-Message-ID: <484131.rc2737781403@nixpkgs.nixlore.dev>
-In-Reply-To: <484131.rc2734504665@nixpkgs.nixlore.dev>
-References: <484131@nixpkgs.nixlore.dev> <484131.rc2734504665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.145.0 -> 1.146.0
+Date: Wed, 28 Jan 2026 17:42:55 +0000
+Message-ID: <484430.merged.1769622175@nixpkgs.nixlore.dev>
+In-Reply-To: <484430@nixpkgs.nixlore.dev>
+References: <484430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484131#discussion_r2737781403
-X-GitHub-Login: bcyran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484430
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/btrsync/default.nix b/pkgs/development/python-modules/btrsync/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "btrsync" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "btrfs replication made easy";
-
-Corrected.
+Merged into master as 90c4130e5b1396c3c1cf733b547029b4edfa6cf0.
