@@ -1,50 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lispPackages: update to Quicklisp 2026 01 01
-Date: Wed, 28 Jan 2026 02:08:05 +0000
-Message-ID: <484607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lispPackages: shell.nix: update nixfmt reference
+Date: Wed, 28 Jan 2026 02:08:06 +0000
+Message-ID: <484607.patch.5f39d335286e@nixpkgs.nixlore.dev>
+In-Reply-To: <484607@nixpkgs.nixlore.dev>
+References: <484607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607/commits/5f39d335286e4cbd20ec8e511ce59bac8d1b21ff
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed builds on SBCL go down, sampling on ECL looks reasonable
-
-Will maybe self-merge.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484607
-base-commit: 2eb9b17682a344837e946e242e16dcfb37539e70
+ pkgs/development/lisp-modules/shell.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
+index 811e8d3c1d28..4dd970c30821 100644
+--- a/pkgs/development/lisp-modules/shell.nix
++++ b/pkgs/development/lisp-modules/shell.nix
+@@ -1,10 +1,10 @@
+ let
+   pkgs = import ../../../. { };
+-  inherit (pkgs) mkShellNoCC sbcl nixfmt-rfc-style;
++  inherit (pkgs) mkShellNoCC sbcl nixfmt;
+ in
+ mkShellNoCC {
+   packages = [
+-    nixfmt-rfc-style
++    nixfmt
+     (sbcl.withPackages (
+       ps:
+       builtins.attrValues {
