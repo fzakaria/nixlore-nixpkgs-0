@@ -1,15 +1,27 @@
-From: "eiis1000" <eiis1000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_rocmPackages_7.1.1_=E2=86=92_7.2.0?=
-Date: Wed, 28 Jan 2026 01:27:59 +0000
-Message-ID: <484525.c3808444623@nixpkgs.nixlore.dev>
-In-Reply-To: <484525@nixpkgs.nixlore.dev>
-References: <484525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-with-plugs: enable strictDeps
+Date: Wed, 28 Jan 2026 01:33:01 +0000
+Message-ID: <484270.rc2734489002@nixpkgs.nixlore.dev>
+In-Reply-To: <484270.patch.6a5470f4a0b2@nixpkgs.nixlore.dev>
+References: <484270@nixpkgs.nixlore.dev> <484270.patch.6a5470f4a0b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484525#issuecomment-3808444623
-X-GitHub-Login: eiis1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484270#discussion_r2734489002
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the intermittent "MES failed to respond to msg=MISC (WAIT_IDONTREMEMBER)"--> "MES ring buffer full" full system crashes on **gfx1150**; I unfortunately don't have a reliable reproducer, but if you have one and have anything you'd like me to test I'd be happy to if given detailed instructions on how to do so.
+> diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+> @@ -47,11 +48,12 @@ stdenv.mkDerivation {
+> [...]
+>    allowSubstitutes = false;
+> +  strictDeps = true;
+>  
+>    installPhase = ''
+>      mkdir -p $out
+>      for i in $(cat $pathsPath); do
+> -      ${lndir}/bin/lndir -silent $i $out
+> +      lndir -silent $i $out
+
+would it be better to use lib.getExe? im not sure tbh...
