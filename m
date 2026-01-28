@@ -1,29 +1,26 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Wed, 28 Jan 2026 15:33:00 +0000
-Message-ID: <484169.rc2737214260@nixpkgs.nixlore.dev>
-In-Reply-To: <484169.rc2735039698@nixpkgs.nixlore.dev>
-References: <484169@nixpkgs.nixlore.dev> <484169.rc2735039698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.34.0 -> 1.34.1
+Date: Wed, 28 Jan 2026 15:36:45 +0000
+Message-ID: <484375.c3812012506@nixpkgs.nixlore.dev>
+In-Reply-To: <484375@nixpkgs.nixlore.dev>
+References: <484375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2737214260
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484375#issuecomment-3812012506
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  options.services.bentopdf = {
-> +    enable = lib.mkEnableOption "bentopdf Privacy First PDF Toolkit";
-> +
-> +    package = lib.mkPackageOption pkgs "bentopdf" {
-> +      extraDescription = ''
-> +        To use the "normal mode" variant of bentopdf, which includes all socials, marketing and explanatory texts, set this option to `pkgs.bentopdf.override { simpleMode = false; }`.
-> +      '';
-> +    };
+This was merged even though `meilisearch.tests` was failing:
 
-> I think we should have a proper option to turn it back on instead of forcing people to override the package attributes.
+```
+machine # [    9.665338] meilisearch[845]: Error: TOML parse error at line 1, column 1
+machine # [    9.667434] meilisearch[845]:   |
+machine # [    9.669089] meilisearch[845]: 1 | db_path = "/var/lib/meilisearch"
+machine # [    9.670721] meilisearch[845]:   | ^
+machine # [    9.671784] meilisearch[845]: missing field `experimental_allowed_ip_networks`
+```
 
-SGTM, that was originally in the first PR as well but got reviewed-out 😄 Let's see if we go full circle ^^
+This has been fixed in https://github.com/meilisearch/meilisearch/releases/tag/v1.34.2.
+I'll open a PR shortly so we don't have to wait for @r-ryantm.
