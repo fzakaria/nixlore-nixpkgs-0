@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xla: init at unstable-2025-01-21
-Date: Wed, 28 Jan 2026 14:59:56 +0000
-Message-ID: <483141.c3811788996@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 15:00:39 +0000
+Message-ID: <483141.c3811792904@nixpkgs.nixlore.dev>
 In-Reply-To: <483141@nixpkgs.nixlore.dev>
 References: <483141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141#issuecomment-3811788996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141#issuecomment-3811792904
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
