@@ -1,52 +1,46 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vector: Install shell completions
-Date: Wed, 28 Jan 2026 21:17:15 +0000
-Message-ID: <484862.patch.980cec0f037e@nixpkgs.nixlore.dev>
-In-Reply-To: <484862@nixpkgs.nixlore.dev>
-References: <484862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] incus-ui-canonical: 0.19.2 -> 0.19.3
+Date: Wed, 28 Jan 2026 21:17:23 +0000
+Message-ID: <484863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484862/commits/980cec0f037ecc55db5b6a504a26c78d873b8f61
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484863
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: https://github.com/vectordotdev/vector/issues/24513
----
- pkgs/by-name/ve/vector/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index e1e46048e2fc..1d2cbf910a65 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  installShellFiles,
-   rustPlatform,
-   pkg-config,
-   openssl,
-@@ -43,6 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     perl
-     git
-     rustPlatform.bindgenHook
-+    installShellFiles
-   ]
-   # Provides the mig command used by the build scripts
-   ++ lib.optional stdenv.hostPlatform.isDarwin darwin.bootstrap_cmds;
-@@ -116,6 +118,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "#[tokio::test]" ""
-   '';
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd vector --$shell <($out/bin/vector completion $shell)
-+    done
-+  '';
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484863
+base-commit: c4b6a0009ffeab20234369726df7277389e55c75
