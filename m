@@ -1,53 +1,28 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrar-free: fix darwin build
-Date: Wed, 28 Jan 2026 19:37:29 +0000
-Message-ID: <484831.patch.01b93689bcf4@nixpkgs.nixlore.dev>
-In-Reply-To: <484831@nixpkgs.nixlore.dev>
-References: <484831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.6.0 -> 5.7.0
+Date: Wed, 28 Jan 2026 19:38:58 +0000
+Message-ID: <484740.c3813475306@nixpkgs.nixlore.dev>
+In-Reply-To: <484740@nixpkgs.nixlore.dev>
+References: <484740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484831/commits/01b93689bcf47ef80c46679dd83ab12d45c85c42
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484740#issuecomment-3813475306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrar-free/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+@Zebradil wants to merge this PR.
 
-diff --git a/pkgs/by-name/un/unrar-free/package.nix b/pkgs/by-name/un/unrar-free/package.nix
-index 3f445bfd2e02..4fe0e9d8d41c 100644
---- a/pkgs/by-name/un/unrar-free/package.nix
-+++ b/pkgs/by-name/un/unrar-free/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  argp-standalone,
-   fetchFromGitLab,
-   autoreconfHook,
-   libarchive,
-@@ -24,7 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ];
- 
--  buildInputs = [ libarchive ];
-+  buildInputs = [
-+    libarchive
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    argp-standalone
-+  ];
-+
-+  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-largp";
- 
-   setupHook = ./setup-hook.sh;
- 
-@@ -50,6 +58,5 @@ stdenv.mkDerivation (finalAttrs: {
-       thiagokokada
-     ];
-     platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
