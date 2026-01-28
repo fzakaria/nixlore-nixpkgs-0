@@ -1,15 +1,45 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: corretto11
-Date: Wed, 28 Jan 2026 05:37:43 +0000
-Message-ID: <484613.c3809100743@nixpkgs.nixlore.dev>
-In-Reply-To: <484613@nixpkgs.nixlore.dev>
-References: <484613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.1 -> 0.1.2
+Date: Wed, 28 Jan 2026 05:54:15 +0000
+Message-ID: <484619.r3714714734@nixpkgs.nixlore.dev>
+In-Reply-To: <484619@nixpkgs.nixlore.dev>
+References: <484619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484613#issuecomment-3809100743
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484619#pullrequestreview-3714714734
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @josh-sukheja, thanks for reporting this. I had seen this error when previously working on https://github.com/NixOS/nixpkgs/pull/472392 but confirmed that my changes in this PR did not cause the problem (i.e. master was already broken at that time). I will have a look into this, but definitely not this week.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484619`
+Commit: `c0ca5aa00fb8a97dd24fe5e9eb115524634da8eb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
