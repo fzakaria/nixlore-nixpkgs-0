@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nukeReferences/removeReferencesTo: use `replaceVarsWith` instead of `substituteAll`
-Date: Wed, 28 Jan 2026 16:27:11 +0000
-Message-ID: <484772.r3717698024@nixpkgs.nixlore.dev>
-In-Reply-To: <484772@nixpkgs.nixlore.dev>
-References: <484772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: migrate packages to by-name
+Date: Wed, 28 Jan 2026 16:28:05 +0000
+Message-ID: <484768.c3812319461@nixpkgs.nixlore.dev>
+In-Reply-To: <484768@nixpkgs.nixlore.dev>
+References: <484768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772#pullrequestreview-3717698024
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484768#issuecomment-3812319461
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 78307 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Please don't do these sorts of PRs that lump unrelated packages together. A GTK2/3 web browser has nothing to do with an ncurses calculator, which has nothing to do with a Matrix reverse proxy.
+
+I request that the changes to Pale Moon be extracted into their own PR, so I can properly review the changes that affect the packages that I maintain. Thanks.
