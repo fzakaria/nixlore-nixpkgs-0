@@ -1,17 +1,45 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vicgeentor" <vicgeentor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] languagetool: use minimal jre
-Date: Wed, 28 Jan 2026 09:45:29 +0000
-Message-ID: <483238.c3810158384@nixpkgs.nixlore.dev>
-In-Reply-To: <483238@nixpkgs.nixlore.dev>
-References: <483238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.13.1 -> 1.15.1
+Date: Wed, 28 Jan 2026 09:52:18 +0000
+Message-ID: <483348.c3810206840@nixpkgs.nixlore.dev>
+In-Reply-To: <483348@nixpkgs.nixlore.dev>
+References: <483348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#issuecomment-3810158384
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483348#issuecomment-3810206840
+X-GitHub-Login: vicgeentor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tested the module evaluates as expected? If yes, should be good to go.
+## `nixpkgs-review` result
 
-No, I just reviewed the change, I will try to test it this week.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 483348`
+Commit: [`fe99d3e347b46e4add03dc36223e5b2f5580153d`](https://github.com/NixOS/nixpkgs/commit/fe99d3e347b46e4add03dc36223e5b2f5580153d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe99d3e347b46e4add03dc36223e5b2f5580153d..pull/483348/head))
+Merge: [`f9a6875fa5b2c45fe5fc2957736ec11d04d6bd80`](https://github.com/NixOS/nixpkgs/commit/f9a6875fa5b2c45fe5fc2957736ec11d04d6bd80)
+
+Logs: https://github.com/vicgeentor/nixpkgs-review-gha/actions/runs/21433208196
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
