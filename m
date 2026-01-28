@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] rumdl: 0.1.1 -> 0.1.2
-Date: Wed, 28 Jan 2026 06:11:32 +0000
-Message-ID: <484619.c3809197689@nixpkgs.nixlore.dev>
-In-Reply-To: <484619@nixpkgs.nixlore.dev>
-References: <484619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {vanillatd,vanillara}: use explicit default values, remove override in all-packages.nix
+Date: Wed, 28 Jan 2026 06:14:28 +0000
+Message-ID: <484586.r3714764232@nixpkgs.nixlore.dev>
+In-Reply-To: <484586@nixpkgs.nixlore.dev>
+References: <484586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484619#issuecomment-3809197689
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484586#pullrequestreview-3714764232
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
