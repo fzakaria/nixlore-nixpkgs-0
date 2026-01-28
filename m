@@ -1,42 +1,41 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] triton-llvm: 22.0.0-unstable-2025-07-16 -> 22.0.0-2025-09-26
-Date: Wed, 28 Jan 2026 22:13:19 +0000
-Message-ID: <484881.patch.8d1238afcf3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.triton: 3.5.1 -> 3.6.0
+Date: Wed, 28 Jan 2026 22:13:20 +0000
+Message-ID: <484881.patch.3f23cd80d1d7@nixpkgs.nixlore.dev>
 In-Reply-To: <484881@nixpkgs.nixlore.dev>
 References: <484881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484881/commits/8d1238afcf3dc2ca476e772209641980c2ad505e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484881/commits/3f23cd80d1d78a80e193a02c74a23780f56e096d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/triton-lang/triton/compare/v3.5.1...v3.6.0
 ---
- pkgs/by-name/tr/triton-llvm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/triton/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
-index 833609e70713..b8072db53644 100644
---- a/pkgs/by-name/tr/triton-llvm/package.nix
-+++ b/pkgs/by-name/tr/triton-llvm/package.nix
-@@ -68,7 +68,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "triton-llvm";
--  version = "22.0.0-unstable-2025-07-15"; # See https://github.com/llvm/llvm-project/blob/main/cmake/Modules/LLVMVersion.cmake
-+  version = "22.0.0-unstable-2025-09-26"; # See https://github.com/llvm/llvm-project/blob/main/cmake/Modules/LLVMVersion.cmake
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 8ac1ee801182..20151128fa89 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -44,7 +44,7 @@
  
-   outputs = [
-     "out"
-@@ -84,8 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "llvm";
-     repo = "llvm-project";
--    rev = "7d5de3033187c8a3bb4d2e322f5462cdaf49808f";
--    hash = "sha256-ayW6sOZGvP3SBjfmpXvYQJrPOAElY0MEHPFvj2fq+bM=";
-+    rev = "f6ded0be897e2878612dd903f7e8bb85448269e5";
-+    hash = "sha256-T76zHZZ2bp3Ye9GTV+MgbKqMbtmMGElMFsWuCkiWqrM=";
+ buildPythonPackage (finalAttrs: {
+   pname = "triton";
+-  version = "3.5.1";
++  version = "3.6.0";
+   pyproject = true;
+ 
+   # Remember to bump triton-llvm as well!
+@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "triton-lang";
+     repo = "triton";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dyNRtS1qtU8C/iAf0Udt/1VgtKGSvng1+r2BtvT9RB4=";
++    hash = "sha256-JFSpQn+WsNnh7CAPlcpOcUp0nyKXNbJEANdXqmkt4Tc=";
    };
  
-   nativeBuildInputs = [
+   patches = [
