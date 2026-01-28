@@ -1,27 +1,17 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Wed, 28 Jan 2026 14:49:21 +0000
-Message-ID: <478109.rc2736998089@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.rc2720637118@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.rc2720637118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
+Date: Wed, 28 Jan 2026 17:36:20 +0000
+Message-ID: <478539.rc2737760839@nixpkgs.nixlore.dev>
+In-Reply-To: <478539.rc2729519006@nixpkgs.nixlore.dev>
+References: <478539@nixpkgs.nixlore.dev> <478539.rc2729519006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2736998089
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#discussion_r2737760839
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -424,43 +401,400 @@ def get_unit_property(
-> [...]
-> +    def stop_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
-> +        """
-> +        Stop systemd service.
-> +        """
-> +        return self.systemctl(f"stop {jobname}", user)
-> +
-> +    def wait_for_job(self, jobname: str) -> None:
-> +        self.wait_for_unit(jobname)
+> diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
 
-Thanks for the quick feedback! I removed it now.
+I may be misremembering the implementation, I've been working on HNix too much 🥴
