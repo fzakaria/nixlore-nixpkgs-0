@@ -1,17 +1,19 @@
-From: "Continous" <Continous@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protontricks: can't install visual C++ runtime libraries
-Date: Wed, 28 Jan 2026 08:34:46 +0000
-Message-ID: <479497.c3809793931@nixpkgs.nixlore.dev>
-In-Reply-To: <479497@nixpkgs.nixlore.dev>
-References: <479497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.dataframe: pin to 0.3.3.6
+Date: Wed, 28 Jan 2026 09:54:22 +0000
+Message-ID: <479504.r3715722200@nixpkgs.nixlore.dev>
+In-Reply-To: <479504@nixpkgs.nixlore.dev>
+References: <479504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479497#issuecomment-3809793931
-X-GitHub-Login: Continous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479504#pullrequestreview-3715722200
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this is also a problem even if running in silent (-q) mode. It still hangs. Identical log ending.
+Approved.
 
-Edit: As pointed out on the protontricks issue thread, for some reason installing d3dcompiler_47 beforehand does resolve the issue. Though, this is a sample size of seemingly 3.
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
