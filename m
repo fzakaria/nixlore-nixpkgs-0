@@ -1,17 +1,15 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixtamal: init at 0.1.1-beta
-Date: Wed, 28 Jan 2026 07:14:43 +0000
-Message-ID: <484301.r3714935244@nixpkgs.nixlore.dev>
-In-Reply-To: <484301@nixpkgs.nixlore.dev>
-References: <484301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1769346334-gc7e300 -> 0.0.1769515295-g65c888
+Date: Wed, 28 Jan 2026 07:16:06 +0000
+Message-ID: <484406.closed.1769584566@nixpkgs.nixlore.dev>
+In-Reply-To: <484406@nixpkgs.nixlore.dev>
+References: <484406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484301#pullrequestreview-3714935244
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484406
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Closed without merging.
