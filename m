@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] temurin-bin: cleanups and minor version bumps
-Date: Wed, 28 Jan 2026 14:07:27 +0000
-Message-ID: <484741.r3716913494@nixpkgs.nixlore.dev>
-In-Reply-To: <484741@nixpkgs.nixlore.dev>
-References: <484741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.blackfire: 1.92.48 -> 1.92.51
+Date: Wed, 28 Jan 2026 14:07:54 +0000
+Message-ID: <484735.merged.1769609274@nixpkgs.nixlore.dev>
+In-Reply-To: <484735@nixpkgs.nixlore.dev>
+References: <484735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484741#pullrequestreview-3716913494
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484735
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1966 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into release-25.11 as f3066ad2b71c950649f39a9d89ae3ad1a7563300.
