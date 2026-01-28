@@ -1,148 +1,58 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] removeReferencesTo: rewrite using replaceVarsWith
-Date: Wed, 28 Jan 2026 16:21:13 +0000
-Message-ID: <484772.patch.13579012083b@nixpkgs.nixlore.dev>
-In-Reply-To: <484772@nixpkgs.nixlore.dev>
-References: <484772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/networking: add eap tests
+Date: Wed, 28 Jan 2026 16:21:31 +0000
+Message-ID: <484773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772/commits/13579012083b26931130c754c39be7eb41c66f19
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484773
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../remove-references-to/default.nix          | 27 ++++-----------
- .../remove-references-to/remove-references-to | 34 +++++++++++++++++++
- .../remove-references-to.sh                   | 34 -------------------
- 3 files changed, 41 insertions(+), 54 deletions(-)
- create mode 100755 pkgs/build-support/remove-references-to/remove-references-to
- delete mode 100755 pkgs/build-support/remove-references-to/remove-references-to.sh
+As described [here](https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3810478790), this PR adds tests for NetworkManager with 802.1x in EAP mode. The tests use the `wired` driver.
 
-diff --git a/pkgs/build-support/remove-references-to/default.nix b/pkgs/build-support/remove-references-to/default.nix
-index d119a0d507ab..95fa6e402fb8 100644
---- a/pkgs/build-support/remove-references-to/default.nix
-+++ b/pkgs/build-support/remove-references-to/default.nix
-@@ -5,34 +5,21 @@
- 
- {
-   lib,
--  stdenvNoCC,
-+  replaceVarsWith,
-   signingUtils,
--  replaceVars,
-+  stdenvNoCC,
-   shell ? stdenvNoCC.shell,
- }:
--
--let
--  remove-references-to = replaceVars ./remove-references-to.sh {
-+replaceVarsWith {
-+  src = ./remove-references-to;
-+  replacements = {
-     inherit (builtins) storeDir;
-     shell = lib.getBin shell + (shell.shellPath or "");
-     signingUtils = lib.optionalString (
-       stdenvNoCC.targetPlatform.isDarwin && stdenvNoCC.targetPlatform.isAarch64
-     ) signingUtils;
-   };
--in
--stdenvNoCC.mkDerivation {
--  name = "remove-references-to";
--
--  strictDeps = true;
--  enableParallelBuilding = true;
--  dontUnpack = true;
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out/bin
--    install -Dm755 ${remove-references-to} $out/bin/remove-references-to
--  '';
--
-+  dir = "bin";
-+  isExecutable = true;
-   meta.mainProgram = "remove-references-to";
- }
-diff --git a/pkgs/build-support/remove-references-to/remove-references-to b/pkgs/build-support/remove-references-to/remove-references-to
-new file mode 100755
-index 000000000000..e24524d0c574
---- /dev/null
-+++ b/pkgs/build-support/remove-references-to/remove-references-to
-@@ -0,0 +1,34 @@
-+#! @shell@ -e
-+
-+fixupHooks=()
-+
-+# References to remove
-+targets=()
-+while getopts t: o; do
-+    case "$o" in
-+        t) storeId=$(echo "$OPTARG" | sed -n "s|^@storeDir@/\\([a-z0-9]\{32\}\\)-.*|\1|p")
-+           if [ -z "$storeId" ]; then
-+               echo "-t argument must be a Nix store path"
-+               exit 1
-+           fi
-+           targets+=("$storeId")
-+    esac
-+done
-+shift $(($OPTIND-1))
-+
-+# Files to remove the references from
-+regions=()
-+for i in "$@"; do
-+    test ! -L "$i" -a -f "$i" && regions+=("$i")
-+done
-+
-+for target in "${targets[@]}" ; do
-+    sed -i -e "s|$target|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" "${regions[@]}"
-+done
-+
-+if [[ -n "@signingUtils@" ]]; then
-+    source "@signingUtils@"
-+    for region in "${regions[@]}"; do
-+        signIfRequired "$region"
-+    done
-+fi
-diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
-deleted file mode 100755
-index e24524d0c574..000000000000
---- a/pkgs/build-support/remove-references-to/remove-references-to.sh
-+++ /dev/null
-@@ -1,34 +0,0 @@
--#! @shell@ -e
--
--fixupHooks=()
--
--# References to remove
--targets=()
--while getopts t: o; do
--    case "$o" in
--        t) storeId=$(echo "$OPTARG" | sed -n "s|^@storeDir@/\\([a-z0-9]\{32\}\\)-.*|\1|p")
--           if [ -z "$storeId" ]; then
--               echo "-t argument must be a Nix store path"
--               exit 1
--           fi
--           targets+=("$storeId")
--    esac
--done
--shift $(($OPTIND-1))
--
--# Files to remove the references from
--regions=()
--for i in "$@"; do
--    test ! -L "$i" -a -f "$i" && regions+=("$i")
--done
--
--for target in "${targets[@]}" ; do
--    sed -i -e "s|$target|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" "${regions[@]}"
--done
--
--if [[ -n "@signingUtils@" ]]; then
--    source "@signingUtils@"
--    for region in "${regions[@]}"; do
--        signIfRequired "$region"
--    done
--fi
+Two variants are implemented:
+
+* storage of certificates and key material as `blob`
+* storage of certificates and key material in `/etc/wpa_supplicant` with proper ownership as documented in the NixOS documentation
+
+NixOS currently does no longer support the desktop use case of `NetworkManager` that certificates and keys are provided as reference to folders and files owned by other users than `wpa_supplicant`.
+Should this be possible in the future, e.g. by the suggested change to `NetworkManager` in my [comment](https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-3810478790), such a test can be added as well.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+CC @rnhmjoj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484773
+base-commit: 542def18d1400d7f66f9e93141411a4923c0520f
