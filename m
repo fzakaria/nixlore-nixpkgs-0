@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: 0.21.1 -> 0.24.0
-Date: Wed, 28 Jan 2026 10:50:34 +0000
-Message-ID: <483973.c3810568951@nixpkgs.nixlore.dev>
-In-Reply-To: <483973@nixpkgs.nixlore.dev>
-References: <483973@nixpkgs.nixlore.dev>
+Subject: Re: networking.bridges is broken
+Date: Wed, 28 Jan 2026 11:14:57 +0000
+Message-ID: <483785.c3810687147@nixpkgs.nixlore.dev>
+In-Reply-To: <483785@nixpkgs.nixlore.dev>
+References: <483785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483973#issuecomment-3810568951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483785#issuecomment-3810687147
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd wants to merge this PR.
+> After updating to the latest nixpgks-unstable (https://github.com/NixOS/nixpkgs/commit/c5296fdd05cfa2c187990dd909864da9658df755)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xrelkd is a maintainer of all touched packages.
+Updating from unstable? Do you know the version to help bisecting?
 
-:x: Pull Request could not be merged (#305350)
+> and rebooting, the bridge stopped working: my desktop PC went offline.
+
+Offline as in? Can you ping the machine? Try `ping ff02::1%br0`, maybe the link is working but DHCP or IP address aren't configured.
+
+> I'm using iptables by the way. Maybe I should finally switch to nftables ?
+
+It should have nothing to do with a bridge at that layer.
