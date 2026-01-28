@@ -1,46 +1,123 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postman: 11.81.0 -> 11.82.1
-Date: Wed, 28 Jan 2026 16:06:44 +0000
-Message-ID: <484769.patch.a2bbfd184602@nixpkgs.nixlore.dev>
-In-Reply-To: <484769@nixpkgs.nixlore.dev>
-References: <484769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: init at 0.6; init encoders
+Date: Wed, 28 Jan 2026 16:07:11 +0000
+Message-ID: <484748.c3812203589@nixpkgs.nixlore.dev>
+In-Reply-To: <484748@nixpkgs.nixlore.dev>
+References: <484748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484769/commits/a2bbfd18460254dc0464013957760009f81c55b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484748#issuecomment-3812203589
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postman/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result for [#484748](https://github.com/NixOS/nixpkgs/pull/484748)
 
-diff --git a/pkgs/by-name/po/postman/package.nix b/pkgs/by-name/po/postman/package.nix
-index ad7454193a50..340cf9d2e62e 100644
---- a/pkgs/by-name/po/postman/package.nix
-+++ b/pkgs/by-name/po/postman/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "postman";
--  version = "11.81.0";
-+  version = "11.82.1";
- 
-   src =
-     let
-@@ -27,10 +27,10 @@ let
-       name = "postman-${version}.${if stdenvNoCC.hostPlatform.isLinux then "tar.gz" else "zip"}";
-       url = "https://dl.pstmn.io/download/version/${version}/${system}";
-       hash = selectSystem {
--        aarch64-darwin = "sha256-GpX6xhWehKsEe/rSu6am7j5S5TJzyKtkUNokZmlCqA4=";
--        aarch64-linux = "sha256-/M7jzlEI3OD9GmgehBK7TDersB2RjBzsjd3Xs5e46ys=";
--        x86_64-darwin = "sha256-5DCt/W3mWTj0UL65uKmwXnRhIydWRVvBUNVPxwdexYE=";
--        x86_64-linux = "sha256-QgB7eyjl54Grt6ibfffMqO5zOOsUTueoMuDM2Zq9ZsY=";
-+        aarch64-darwin = "sha256-7n/9ezPgpon3AEQXmoK/iazOPvRh/pDVy/YBVUwjbkI=";
-+        aarch64-linux = "sha256-nn6Krn3/z7FkPRJDO7wNhny50YvuWwWWQ9lf9mk8ZGo=";
-+        x86_64-darwin = "sha256-jN6TbPRkEFH9KyU3owcsrWbJvyIqMT0f8zV9OymiNzY=";
-+        x86_64-linux = "sha256-PEPMrWrm57SAdaHL6ZWES0Ao7J7vn0TAX9WZ/WCFq6U=";
-       };
-     };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484748`
+Commit: [`5424c770765738b42437fe294d3ff258454fe398`](https://github.com/NixOS/nixpkgs/commit/5424c770765738b42437fe294d3ff258454fe398) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5424c770765738b42437fe294d3ff258454fe398..pull/484748/head))
+Merge: [`6a0b06e61a1bf6bed51d7c838efaf3d82c9a8417`](https://github.com/NixOS/nixpkgs/commit/6a0b06e61a1bf6bed51d7c838efaf3d82c9a8417)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21443744334
+
+---
+### `x86_64-linux`
+
+  :x: 7 packages failed to build:
+
+- ocamlPackages_latest.gendarme-csv
+- ocamlPackages_latest.gendarme-ezjsonm
+- ocamlPackages_latest.gendarme-toml
+- ocamlPackages_latest.gendarme-yaml
+- ocamlPackages_latest.gendarme-yojson
+- ocamlPackages_latest.ppx_marshal
+- ocamlPackages_latest.ppx_marshal_ext
+
+  :white_check_mark: 9 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+- ocamlPackages_latest.gendarme-json
+
+---
+### `aarch64-linux`
+
+  :x: 7 packages failed to build:
+
+- ocamlPackages_latest.gendarme-csv
+- ocamlPackages_latest.gendarme-ezjsonm
+- ocamlPackages_latest.gendarme-toml
+- ocamlPackages_latest.gendarme-yaml
+- ocamlPackages_latest.gendarme-yojson
+- ocamlPackages_latest.ppx_marshal
+- ocamlPackages_latest.ppx_marshal_ext
+
+  :white_check_mark: 9 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+- ocamlPackages_latest.gendarme-json
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- ocamlPackages_latest.gendarme-csv
+- ocamlPackages_latest.gendarme-ezjsonm
+- ocamlPackages_latest.gendarme-toml
+- ocamlPackages_latest.gendarme-yaml
+- ocamlPackages_latest.gendarme-yojson
+- ocamlPackages_latest.ppx_marshal
+- ocamlPackages_latest.ppx_marshal_ext
+
+  :white_check_mark: 9 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+- ocamlPackages_latest.gendarme-json
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 7 packages failed to build:
+
+- ocamlPackages_latest.gendarme-csv
+- ocamlPackages_latest.gendarme-ezjsonm
+- ocamlPackages_latest.gendarme-toml
+- ocamlPackages_latest.gendarme-yaml
+- ocamlPackages_latest.gendarme-yojson
+- ocamlPackages_latest.ppx_marshal
+- ocamlPackages_latest.ppx_marshal_ext
+
+  :white_check_mark: 9 packages built:
+
+- ocamlPackages.gendarme-csv
+- ocamlPackages.gendarme-ezjsonm
+- ocamlPackages.gendarme-json
+- ocamlPackages.gendarme-toml
+- ocamlPackages.gendarme-yaml
+- ocamlPackages.gendarme-yojson
+- ocamlPackages.ppx_marshal
+- ocamlPackages.ppx_marshal_ext
+- ocamlPackages_latest.gendarme-json
