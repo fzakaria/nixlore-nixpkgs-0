@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.mcp: 1.25.0 -> 1.26.0
-Date: Wed, 28 Jan 2026 13:39:56 +0000
-Message-ID: <483941.merged.1769607596@nixpkgs.nixlore.dev>
-In-Reply-To: <483941@nixpkgs.nixlore.dev>
-References: <483941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemini-cli: 0.23.0 -> 0.25.2
+Date: Wed, 28 Jan 2026 14:12:09 +0000
+Message-ID: <484014.c3811546389@nixpkgs.nixlore.dev>
+In-Reply-To: <484014@nixpkgs.nixlore.dev>
+References: <484014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483941
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014#issuecomment-3811546389
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa37ac266b68d9bfb9e0d10be12c0ce6bd8b8eda.
+> Version [0.26.0](https://github.com/google-gemini/gemini-cli/releases/tag/v0.26.0) has been released.
+
+I'd do that in a separate PR
