@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtfedit: use scopes as arguments, remove all-packages.nix override
-Date: Wed, 28 Jan 2026 07:45:33 +0000
-Message-ID: <484596.r3715070791@nixpkgs.nixlore.dev>
-In-Reply-To: <484596@nixpkgs.nixlore.dev>
-References: <484596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {vanillatd,vanillara}: use explicit default values, remove override in all-packages.nix
+Date: Wed, 28 Jan 2026 07:46:12 +0000
+Message-ID: <484586.r3715072999@nixpkgs.nixlore.dev>
+In-Reply-To: <484586@nixpkgs.nixlore.dev>
+References: <484586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484596#pullrequestreview-3715070791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484586#pullrequestreview-3715072999
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
