@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libks: 2.0.8 -> 2.0.9
-Date: Wed, 28 Jan 2026 09:30:28 +0000
-Message-ID: <484644.merged.1769592628@nixpkgs.nixlore.dev>
-In-Reply-To: <484644@nixpkgs.nixlore.dev>
-References: <484644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 12.5.6 -> 12.5.8
+Date: Wed, 28 Jan 2026 09:34:58 +0000
+Message-ID: <484656.merged.1769592898@nixpkgs.nixlore.dev>
+In-Reply-To: <484656@nixpkgs.nixlore.dev>
+References: <484656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484644
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484656
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e6a0e3c54f346a19e3e3ac42e1a4d7f8e6d016a.
+Merged into master as bdcd224b02d41e8dd1343bcf6c1f53670a7e0794.
