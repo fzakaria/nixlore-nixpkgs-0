@@ -1,19 +1,27 @@
-From: "far-cake7739" <far-cake7739@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisparr: 2.0.0.1282 -> 2.0.0.2151
-Date: Tue, 27 Jan 2026 14:10:57 +0000
-Message-ID: <458776.r3711431666@nixpkgs.nixlore.dev>
-In-Reply-To: <458776@nixpkgs.nixlore.dev>
-References: <458776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
+Date: Wed, 28 Jan 2026 15:41:19 +0000
+Message-ID: <458881.rc2737253749@nixpkgs.nixlore.dev>
+In-Reply-To: <458881.rc2702613417@nixpkgs.nixlore.dev>
+References: <458881@nixpkgs.nixlore.dev> <458881.rc2702613417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458776#pullrequestreview-3711431666
-X-GitHub-Login: far-cake7739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r2737253749
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/rust/hooks/cargo-audit-hook.sh b/pkgs/build-support/rust/hooks/cargo-audit-hook.sh
+> @@ -0,0 +1,53 @@
+> [...]
+> +      "--json"
+> +      # Only look at the OS and CPU arch we are building for
+> +      "--target-os" "@os@"
+> +      "--target-arch" "@arch@"
+> +      # Use the Nixpkgs database
+> +      "--db" "@auditDatabase"
+> +      # Ignore yanked because we cannot look that up in the sandbox
+> +      "--ignore" "yanked"
 
-Tested the x86-64-linux and running successfully.
-
-Reviewed-by: far-cake7739 <far-cake7739@users.noreply.github.com>
+No, it directly queries crates.io to see if they are yanked unfortunately.
