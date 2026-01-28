@@ -1,31 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readability-cli: 2.4.5-unstable-2026-01-07 -> 2.4.5
-Date: Wed, 28 Jan 2026 11:18:22 +0000
-Message-ID: <484698.patch.bcff20911f69@nixpkgs.nixlore.dev>
-In-Reply-To: <484698@nixpkgs.nixlore.dev>
-References: <484698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenbone-feed-sync: init at 25.2.0
+Date: Wed, 28 Jan 2026 11:18:23 +0000
+Message-ID: <484689.c3810702068@nixpkgs.nixlore.dev>
+In-Reply-To: <484689@nixpkgs.nixlore.dev>
+References: <484689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484698/commits/bcff20911f695dc233a4e1b4204e9d138d2ebaf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484689#issuecomment-3810702068
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/readability-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/readability-cli/package.nix b/pkgs/by-name/re/readability-cli/package.nix
-index a3d411d3d16c..a424d810f95d 100644
---- a/pkgs/by-name/re/readability-cli/package.nix
-+++ b/pkgs/by-name/re/readability-cli/package.nix
-@@ -9,7 +9,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "readability-cli";
--  version = "2.4.5-unstable-2026-01-07";
-+  version = "2.4.5";
- 
-   src = fetchFromGitLab {
-     owner = "gardenappl";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484689`
+Commit: `c795173960c7d1e9dd3eccca278b7c68d33f9ec7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- greenbone-feed-sync
+- greenbone-feed-sync.dist
