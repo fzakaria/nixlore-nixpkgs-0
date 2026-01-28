@@ -1,15 +1,39 @@
-From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fetchVsixFromVscodeMarketplace` hash instability
-Date: Wed, 28 Jan 2026 20:47:03 +0000
-Message-ID: <484547.c3813851459@nixpkgs.nixlore.dev>
-In-Reply-To: <484547@nixpkgs.nixlore.dev>
-References: <484547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: enable darwin build
+Date: Wed, 28 Jan 2026 20:48:16 +0000
+Message-ID: <484459.rc2738545326@nixpkgs.nixlore.dev>
+In-Reply-To: <484459.rc2734795213@nixpkgs.nixlore.dev>
+References: <484459@nixpkgs.nixlore.dev> <484459.rc2734795213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484547#issuecomment-3813851459
-X-GitHub-Login: MasterEvarior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484459#discussion_r2738545326
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qzylinra Oh, [I saw #477368](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR2OXRzMDMxZHB1ZGZ2YXdiNmt3czB3M2o0OTZ2ZjMzejRlNDEzYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pJmnk86fXFNmrUb8LB/giphy.gif) but did not connect the dots, my apologies.
+> diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
+> @@ -45,16 +47,16 @@ stdenv.mkDerivation rec {
+>    outputs = [
+>      "out"
+>      "dev"
+> -    "layers"
+> -  ];
+> +  ]
+> +  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "layers";
+
+I'm still trying to work out what's actually going wrong.  For some reason the layers are compiling to .so:
+
+```
+Linking CXX shared module ../libXrApiLayer_best_practices_validation.so
+```
+
+But the loader is .dylib:
+
+```
+Linking CXX shared library libopenxr_loader.dylib
+```
+
+And only the loader is installed in $out/lib.
+
+There's a bunch of APPLE stuff in the layer build scripts though, so it seems like someone meant for it to work.
