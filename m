@@ -1,15 +1,24 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: use scopes as arguments, remove all-packages.nix override
-Date: Wed, 28 Jan 2026 04:17:33 +0000
-Message-ID: <484590.merged.1769573853@nixpkgs.nixlore.dev>
-In-Reply-To: <484590@nixpkgs.nixlore.dev>
-References: <484590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.49.0 -> 0.50.0
+Date: Wed, 28 Jan 2026 04:29:04 +0000
+Message-ID: <484617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484590
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88bc8701a679c47e24c8d9cdc149664a7893b5a6.
+Bot-based backport to `release-25.11`, triggered by a label in #484510.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484617
+base-commit: b8b099e0cf8cf14c3ff5482bf3c3cd92f8efa628
