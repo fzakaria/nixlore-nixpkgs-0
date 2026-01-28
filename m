@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretix: relax django-otp version constraints
-Date: Tue, 27 Jan 2026 22:55:01 +0000
-Message-ID: <483342.closed.1769554501@nixpkgs.nixlore.dev>
-In-Reply-To: <483342@nixpkgs.nixlore.dev>
-References: <483342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] by-name-overlay: enable `structuredAttrs`, `strictDeps` and `parallelBuilding` for some directories
+Date: Wed, 28 Jan 2026 01:44:01 +0000
+Message-ID: <483445.r3714229285@nixpkgs.nixlore.dev>
+In-Reply-To: <483445@nixpkgs.nixlore.dev>
+References: <483445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483342
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483445#pullrequestreview-3714229285
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Requesting changes for the overlay / ratchet stuff, nothing else.
