@@ -1,56 +1,55 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nukeReferences: rewrite using replaceVarsWith
-Date: Wed, 28 Jan 2026 16:21:12 +0000
-Message-ID: <484772.patch.31cb1cec008d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] removeReferencesTo: rewrite using replaceVarsWith
+Date: Wed, 28 Jan 2026 16:21:13 +0000
+Message-ID: <484772.patch.13579012083b@nixpkgs.nixlore.dev>
 In-Reply-To: <484772@nixpkgs.nixlore.dev>
 References: <484772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772/commits/31cb1cec008deac5e84c635344d51f0bd839e95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772/commits/13579012083b26931130c754c39be7eb41c66f19
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-support/nuke-references/default.nix | 26 ++++-----------
- pkgs/build-support/nuke-references/nuke-refs  | 32 +++++++++++++++++++
- .../nuke-references/nuke-refs.sh              | 32 -------------------
- 3 files changed, 39 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/build-support/nuke-references/nuke-refs
- delete mode 100644 pkgs/build-support/nuke-references/nuke-refs.sh
+ .../remove-references-to/default.nix          | 27 ++++-----------
+ .../remove-references-to/remove-references-to | 34 +++++++++++++++++++
+ .../remove-references-to.sh                   | 34 -------------------
+ 3 files changed, 41 insertions(+), 54 deletions(-)
+ create mode 100755 pkgs/build-support/remove-references-to/remove-references-to
+ delete mode 100755 pkgs/build-support/remove-references-to/remove-references-to.sh
 
-diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
-index de073598380f..6eab2ecb7144 100644
---- a/pkgs/build-support/nuke-references/default.nix
-+++ b/pkgs/build-support/nuke-references/default.nix
-@@ -5,14 +5,15 @@
+diff --git a/pkgs/build-support/remove-references-to/default.nix b/pkgs/build-support/remove-references-to/default.nix
+index d119a0d507ab..95fa6e402fb8 100644
+--- a/pkgs/build-support/remove-references-to/default.nix
++++ b/pkgs/build-support/remove-references-to/default.nix
+@@ -5,34 +5,21 @@
  
  {
    lib,
 -  stdenvNoCC,
 +  replaceVarsWith,
-   perl,
    signingUtils,
 -  replaceVars,
 +  stdenvNoCC,
    shell ? stdenvNoCC.shell,
  }:
+-
 -let
--  nuke-refs = replaceVars ./nuke-refs.sh {
+-  remove-references-to = replaceVars ./remove-references-to.sh {
 +replaceVarsWith {
-+  src = ./nuke-refs;
++  src = ./remove-references-to;
 +  replacements = {
-     inherit perl; # FIXME: get rid of perl dependency.
      inherit (builtins) storeDir;
      shell = lib.getBin shell + (shell.shellPath or "");
-@@ -20,20 +21,7 @@ let
+     signingUtils = lib.optionalString (
        stdenvNoCC.targetPlatform.isDarwin && stdenvNoCC.targetPlatform.isAarch64
      ) signingUtils;
    };
 -in
 -stdenvNoCC.mkDerivation {
--  name = "nuke-references";
+-  name = "remove-references-to";
 -
 -  strictDeps = true;
 -  enableParallelBuilding = true;
@@ -60,86 +59,90 @@ index de073598380f..6eab2ecb7144 100644
 -
 -  installPhase = ''
 -    mkdir -p $out/bin
--    install -Dm755 ${nuke-refs} $out/bin/nuke-refs
+-    install -Dm755 ${remove-references-to} $out/bin/remove-references-to
 -  '';
 -
 +  dir = "bin";
 +  isExecutable = true;
-   meta.mainProgram = "nuke-refs";
+   meta.mainProgram = "remove-references-to";
  }
-diff --git a/pkgs/build-support/nuke-references/nuke-refs b/pkgs/build-support/nuke-references/nuke-refs
-new file mode 100644
-index 000000000000..8a5a65973fca
+diff --git a/pkgs/build-support/remove-references-to/remove-references-to b/pkgs/build-support/remove-references-to/remove-references-to
+new file mode 100755
+index 000000000000..e24524d0c574
 --- /dev/null
-+++ b/pkgs/build-support/nuke-references/nuke-refs
-@@ -0,0 +1,32 @@
-+#! @shell@
++++ b/pkgs/build-support/remove-references-to/remove-references-to
+@@ -0,0 +1,34 @@
++#! @shell@ -e
 +
 +fixupHooks=()
 +
-+if [[ -n "@signingUtils@" ]]; then
-+    source "@signingUtils@"
-+fi
-+
-+excludes=""
-+while getopts e: o; do
++# References to remove
++targets=()
++while getopts t: o; do
 +    case "$o" in
-+        e) storeId=$(echo "$OPTARG" | @perl@/bin/perl -ne "print \"\$1\" if m|^\Q@storeDir@\E/([a-z0-9]{32})-.*|")
++        t) storeId=$(echo "$OPTARG" | sed -n "s|^@storeDir@/\\([a-z0-9]\{32\}\\)-.*|\1|p")
 +           if [ -z "$storeId" ]; then
-+               echo "-e argument must be a Nix store path"
++               echo "-t argument must be a Nix store path"
 +               exit 1
 +           fi
-+           excludes="$excludes(?!$storeId)"
-+        ;;
++           targets+=("$storeId")
 +    esac
 +done
 +shift $(($OPTIND-1))
 +
++# Files to remove the references from
++regions=()
 +for i in "$@"; do
-+    if test ! -L "$i" -a -f "$i"; then
-+        cat "$i" | @perl@/bin/perl -pe "s|\Q@storeDir@\E/$excludes[a-z0-9]{32}-|@storeDir@/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "$i.tmp"
-+        if test -x "$i"; then chmod +x "$i.tmp"; fi
-+        mv "$i.tmp" "$i"
-+        if [[ -n "@signingUtils@" ]]; then
-+            signIfRequired "$i"
-+        fi
-+    fi
++    test ! -L "$i" -a -f "$i" && regions+=("$i")
 +done
-diff --git a/pkgs/build-support/nuke-references/nuke-refs.sh b/pkgs/build-support/nuke-references/nuke-refs.sh
-deleted file mode 100644
-index 8a5a65973fca..000000000000
---- a/pkgs/build-support/nuke-references/nuke-refs.sh
++
++for target in "${targets[@]}" ; do
++    sed -i -e "s|$target|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" "${regions[@]}"
++done
++
++if [[ -n "@signingUtils@" ]]; then
++    source "@signingUtils@"
++    for region in "${regions[@]}"; do
++        signIfRequired "$region"
++    done
++fi
+diff --git a/pkgs/build-support/remove-references-to/remove-references-to.sh b/pkgs/build-support/remove-references-to/remove-references-to.sh
+deleted file mode 100755
+index e24524d0c574..000000000000
+--- a/pkgs/build-support/remove-references-to/remove-references-to.sh
 +++ /dev/null
-@@ -1,32 +0,0 @@
--#! @shell@
+@@ -1,34 +0,0 @@
+-#! @shell@ -e
 -
 -fixupHooks=()
 -
--if [[ -n "@signingUtils@" ]]; then
--    source "@signingUtils@"
--fi
--
--excludes=""
--while getopts e: o; do
+-# References to remove
+-targets=()
+-while getopts t: o; do
 -    case "$o" in
--        e) storeId=$(echo "$OPTARG" | @perl@/bin/perl -ne "print \"\$1\" if m|^\Q@storeDir@\E/([a-z0-9]{32})-.*|")
+-        t) storeId=$(echo "$OPTARG" | sed -n "s|^@storeDir@/\\([a-z0-9]\{32\}\\)-.*|\1|p")
 -           if [ -z "$storeId" ]; then
--               echo "-e argument must be a Nix store path"
+-               echo "-t argument must be a Nix store path"
 -               exit 1
 -           fi
--           excludes="$excludes(?!$storeId)"
--        ;;
+-           targets+=("$storeId")
 -    esac
 -done
 -shift $(($OPTIND-1))
 -
+-# Files to remove the references from
+-regions=()
 -for i in "$@"; do
--    if test ! -L "$i" -a -f "$i"; then
--        cat "$i" | @perl@/bin/perl -pe "s|\Q@storeDir@\E/$excludes[a-z0-9]{32}-|@storeDir@/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" > "$i.tmp"
--        if test -x "$i"; then chmod +x "$i.tmp"; fi
--        mv "$i.tmp" "$i"
--        if [[ -n "@signingUtils@" ]]; then
--            signIfRequired "$i"
--        fi
--    fi
+-    test ! -L "$i" -a -f "$i" && regions+=("$i")
 -done
+-
+-for target in "${targets[@]}" ; do
+-    sed -i -e "s|$target|eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|g" "${regions[@]}"
+-done
+-
+-if [[ -n "@signingUtils@" ]]; then
+-    source "@signingUtils@"
+-    for region in "${regions[@]}"; do
+-        signIfRequired "$region"
+-    done
+-fi
