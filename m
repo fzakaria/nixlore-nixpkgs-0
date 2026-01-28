@@ -1,15 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.2.2 -> 3.3.0
-Date: Wed, 28 Jan 2026 12:21:51 +0000
-Message-ID: <484667.c3811006761@nixpkgs.nixlore.dev>
-In-Reply-To: <484667@nixpkgs.nixlore.dev>
-References: <484667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-nixos: 2.1.0 -> 2.1.1
+Date: Wed, 28 Jan 2026 12:24:55 +0000
+Message-ID: <484687.merged.1769603095@nixpkgs.nixlore.dev>
+In-Reply-To: <484687@nixpkgs.nixlore.dev>
+References: <484687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484667#issuecomment-3811006761
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 132be02506e4a87e7bf1e15a0b3c7ad927eaf80e.
