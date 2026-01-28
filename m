@@ -1,29 +1,21 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliyunpan: init at 0.3.7
-Date: Wed, 28 Jan 2026 04:05:12 +0000
-Message-ID: <483949.rc2734763178@nixpkgs.nixlore.dev>
-In-Reply-To: <483949.patch.74cc2f96699f@nixpkgs.nixlore.dev>
-References: <483949@nixpkgs.nixlore.dev> <483949.patch.74cc2f96699f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsar: 1.129.0 -> 1.130.1
+Date: Wed, 28 Jan 2026 05:33:06 +0000
+Message-ID: <483732.c3809088592@nixpkgs.nixlore.dev>
+In-Reply-To: <483732@nixpkgs.nixlore.dev>
+References: <483732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483949#discussion_r2734763178
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483732#issuecomment-3809088592
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/aliyunpan/package.nix b/pkgs/by-name/al/aliyunpan/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +    ldflags = [
-> +      "-s"
-> +      "-w"
-> +    ];
-> +
-> +    # skip test
-> +    doCheck = false;
+Thank you very much! I have mostly migrated to zed, so I am a bit slow on reviewing this... On the other hand, is pulsar going to be safe again, after:
+- https://github.com/pulsar-edit/pulsar/pull/1367
+- https://blog.pulsar-edit.dev/posts/20251202-savetheclocktower-pulsar-on-electron-30/
 
-We should try to enable tests when possible.  If there are tests that do not work in the nix build sandbox, we can disable only those tests with other tests enabled.  See https://nixos.org/manual/nixpkgs/unstable/#ssec-skip-go-tests  
+is released? That would be great news and the package can be redistributed through hydra.
 
-Each disabled test should have a comment specifying why it is disabled.
+**Update:** oh but it seems by Nixpkgs standard, electron 30 is probably still a bit too old (it would be difficult to build it from source).
