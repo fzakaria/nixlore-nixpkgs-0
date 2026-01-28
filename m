@@ -1,27 +1,17 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ufo-extractor: init at 0.8.1
-Date: Wed, 28 Jan 2026 18:47:32 +0000
-Message-ID: <482691.rc2738031648@nixpkgs.nixlore.dev>
-In-Reply-To: <482691.patch.ea904951aab5@nixpkgs.nixlore.dev>
-References: <482691@nixpkgs.nixlore.dev> <482691.patch.ea904951aab5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] recurseIntoAttrsWith: init
+Date: Wed, 28 Jan 2026 18:56:14 +0000
+Message-ID: <482817.c3813255639@nixpkgs.nixlore.dev>
+In-Reply-To: <482817@nixpkgs.nixlore.dev>
+References: <482817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482691#discussion_r2738031648
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482817#issuecomment-3813255639
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ufo-extractor/default.nix b/pkgs/development/python-modules/ufo-extractor/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  fetchPypi,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "ufo-extractor";
-> +  version = "0.8.1";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> I believe the first four commits should be squashed, they form a single logical unit.
 
-You should use [fetchFromGithub](https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub) instead.
+Sure thing, also applied your nits.
