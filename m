@@ -1,156 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.islpy: 2025.2.5 -> 2026.1
-Date: Wed, 28 Jan 2026 17:41:45 +0000
-Message-ID: <484728.c3812821889@nixpkgs.nixlore.dev>
-In-Reply-To: <484728@nixpkgs.nixlore.dev>
-References: <484728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.220.6 -> 0.221.4
+Date: Wed, 28 Jan 2026 17:43:06 +0000
+Message-ID: <484798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484728#issuecomment-3812821889
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484798
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/zed-industries/zed/releases/tag/v0.221.4
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 484728`
-Commit: `e9ee82b3c8a81d13f02167ab56739eb1612424b3`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 36 packages built:
-
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python313Packages.qutip
-- python313Packages.qutip.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-- python314Packages.islpy
-- python314Packages.islpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.loopy
-- python314Packages.loopy.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
-- python314Packages.qutip
-- python314Packages.qutip.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-- python314Packages.islpy
-- python314Packages.islpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.loopy
-- python314Packages.loopy.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.islpy
-- python314Packages.islpy.dist
-- python314Packages.loopy
-- python314Packages.loopy.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 28 packages built:
-
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.firedrake
-- python313Packages.firedrake.dist
-- python313Packages.islpy
-- python313Packages.islpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.firedrake
-- python314Packages.firedrake.dist
-- python314Packages.islpy
-- python314Packages.islpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.loopy
-- python314Packages.loopy.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/484798
+base-commit: 90c4130e5b1396c3c1cf733b547029b4edfa6cf0
