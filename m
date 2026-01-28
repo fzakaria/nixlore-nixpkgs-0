@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sqlfluff: 3.5.0 -> 4.0.0
-Date: Wed, 28 Jan 2026 00:11:58 +0000
-Message-ID: <484336.closed.1769559118@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 00:12:03 +0000
+Message-ID: <484336.reopened.1769559123@nixpkgs.nixlore.dev>
 In-Reply-To: <484336@nixpkgs.nixlore.dev>
 References: <484336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
