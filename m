@@ -1,27 +1,27 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
-Date: Wed, 28 Jan 2026 15:18:09 +0000
-Message-ID: <484655.rc2737135774@nixpkgs.nixlore.dev>
-In-Reply-To: <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
-References: <484655@nixpkgs.nixlore.dev> <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wire-desktop: linux 3.40.3718 -> 3.40.3882, macos 3.40.5285 -> 3.40.5442
+Date: Wed, 28 Jan 2026 15:18:20 +0000
+Message-ID: <484697.c3811893912@nixpkgs.nixlore.dev>
+In-Reply-To: <484697@nixpkgs.nixlore.dev>
+References: <484697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2737135774
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484697#issuecomment-3811893912
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://erratique.ch/software/cmdliner";
-> +    description = "OCaml module for the declarative definition of command line interfaces";
-> +    license = lib.licenses.isc;
-> +    inherit (ocaml.meta) platforms;
-> +    maintainers = [ lib.maintainers.vbgl ];
+## `nixpkgs-review` result
 
-Could you add the `minimalOCamlVersion` check here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484697 --package wire-desktop`
+Commit: `0ebc5be6ca89dae2f04bf8c9431d432376ab9986`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wire-desktop
