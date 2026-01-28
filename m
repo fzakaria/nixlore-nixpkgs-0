@@ -1,53 +1,45 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meilisearch: 1.34.1 -> 1.34.3
-Date: Wed, 28 Jan 2026 15:42:02 +0000
-Message-ID: <484762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meilisearch: 1.34.1 -> 1.34.3
+Date: Wed, 28 Jan 2026 15:42:03 +0000
+Message-ID: <484762.patch.c3556dd6822c@nixpkgs.nixlore.dev>
+In-Reply-To: <484762@nixpkgs.nixlore.dev>
+References: <484762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484762/commits/c3556dd6822c2aeea9fd2135d9c276d72a113277
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/meilisearch/meilisearch/releases/tag/v1.34.2
-https://github.com/meilisearch/meilisearch/releases/tag/v1.34.3
-
-Fixes startup issue when using with the NixOS module (with update to 1.32.2).
-
-See https://github.com/NixOS/nixpkgs/pull/484375#issuecomment-3812012506
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes startup issue when using with the NixOS module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484762
-base-commit: 88bbdb44d03832ca040831ca9e943eadf8cd0041
+ pkgs/by-name/me/meilisearch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index 22abda087c41..844f540e3cee 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -8,18 +8,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "meilisearch";
+-  version = "1.34.1";
++  version = "1.34.3";
+ 
+   src = fetchFromGitHub {
+     owner = "meilisearch";
+     repo = "meilisearch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1wNaf36z4CIyhyhNOLZbKSSSIRjhTRB84hdkgtHU7rA=";
++    hash = "sha256-aO2OEXnYnejG3/7rVtpgIuPJkFW2clj4HooIWoEWDcE=";
+   };
+ 
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+-  cargoHash = "sha256-8o4q2K93geIs3Ru7yUFShqCqELchVb0N2p4qEle6wss=";
++  cargoHash = "sha256-ZnztQOL+q+Bk+Vms5NiBVG2FrzKS0Cn+S3COWMe+tbw=";
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
