@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix pkgsStatic on aarch64-darwin
-Date: Wed, 28 Jan 2026 17:21:38 +0000
-Message-ID: <484571.c3812705530@nixpkgs.nixlore.dev>
-In-Reply-To: <484571@nixpkgs.nixlore.dev>
-References: <484571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] natscli: 0.3.0 -> 0.3.1
+Date: Wed, 28 Jan 2026 17:25:53 +0000
+Message-ID: <484783.merged.1769621153@nixpkgs.nixlore.dev>
+In-Reply-To: <484783@nixpkgs.nixlore.dev>
+References: <484783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571#issuecomment-3812705530
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484783
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Haven't noticed any other failures specific to "static cross" yet, but I'll wait for your local fixes until I poke around these parts again.
-
-Mine are not done and I haven't worked on them in a while, so don't wait for them. This was mostly taken out of https://github.com/NixOS/nixpkgs/pull/383165. I don't remember anymore where I hit other things exactly, they have possibly been fixed in the meantime in better ways or so.
-
-If a lot of stuff is building, except for TH due to networking, that is a great sign.
+Merged into release-25.11 as 546f757cc6b8bdb2a3704ab0cdb69416487d9fe1.
