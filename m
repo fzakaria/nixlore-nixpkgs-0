@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] treewide: prepare Rust packages for structuredAttrs by fixing checkFlags
-Date: Wed, 28 Jan 2026 06:44:56 +0000
-Message-ID: <472429.c3809307070@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 08:53:24 +0000
+Message-ID: <472429.c3809894071@nixpkgs.nixlore.dev>
 In-Reply-To: <472429@nixpkgs.nixlore.dev>
 References: <472429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429#issuecomment-3809307070
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472429#issuecomment-3809894071
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved merge conflicts, again.
+Sorry for the delay and thanks for your patience.
