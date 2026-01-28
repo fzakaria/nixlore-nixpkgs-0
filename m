@@ -1,83 +1,46 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] notesnook: add update script
-Date: Wed, 28 Jan 2026 15:21:06 +0000
-Message-ID: <484759.patch.2884cf473581@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] notesnook: 3.3.5 -> 3.3.8
+Date: Wed, 28 Jan 2026 15:21:07 +0000
+Message-ID: <484759.patch.082964828235@nixpkgs.nixlore.dev>
 In-Reply-To: <484759@nixpkgs.nixlore.dev>
 References: <484759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484759/commits/2884cf473581d4553270af20d7f535e33a882a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484759/commits/08296482823552087ecbcb0fcefbcbc8765d474b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/notesnook/package.nix |  6 ++++++
- pkgs/by-name/no/notesnook/update.sh   | 26 ++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100755 pkgs/by-name/no/notesnook/update.sh
+ pkgs/by-name/no/notesnook/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index 582e567759bf..4dd5d282e9ae 100644
+index 4dd5d282e9ae..f3df2ffb8ac6 100644
 --- a/pkgs/by-name/no/notesnook/package.nix
 +++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -35,6 +35,10 @@ let
+@@ -9,7 +9,7 @@
+ 
+ let
+   pname = "notesnook";
+-  version = "3.3.5";
++  version = "3.3.8";
+ 
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+@@ -27,10 +27,10 @@ let
+     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
+     hash =
+       {
+-        x86_64-linux = "sha256-jvQph74dMQgino3K1ZFLT/fsJVdTHVqMQaW0RQhfci0=";
+-        aarch64-linux = "sha256-jrKmZmdx1T1wrlM0y195Z2MsI1XpFn0gyFyf7N/aUzo=";
+-        x86_64-darwin = "sha256-bJ+sq6/lZcLcM7R2KAigemdpRDqSiExfcSunNQ7cGw0=";
+-        aarch64-darwin = "sha256-DTY0gq62aXOanZvYletyXl5xmcs30vWTKE4nZujRCq0=";
++        x86_64-linux = "sha256-7gPCmC3uol5ukwu8OOhhqk9pBTgWjI14wYmM61nlg+A=";
++        aarch64-linux = "sha256-JmWt7yr/Ij01x7bTWUQ7UAwKcEf9i91fZZsHpEWRJYY=";
++        x86_64-darwin = "sha256-5Obl3YveMx38sdLIGRz3Lqi3mloruTyH/3MsNNX03TA=";
++        aarch64-darwin = "sha256-P1xqMFGAQQVq76O1RTp+3kZtzM1xGvSUpbki64KTji8=";
+       }
        .${system} or throwSystem;
    };
- 
-+  passthru = {
-+    updateScript = ./update.sh;
-+  };
-+
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version src;
-   };
-@@ -67,6 +71,7 @@ let
-       version
-       src
-       meta
-+      passthru
-       ;
- 
-     nativeBuildInputs = [ makeWrapper ];
-@@ -91,6 +96,7 @@ let
-       version
-       src
-       meta
-+      passthru
-       ;
- 
-     nativeBuildInputs = [ _7zz ];
-diff --git a/pkgs/by-name/no/notesnook/update.sh b/pkgs/by-name/no/notesnook/update.sh
-new file mode 100755
-index 000000000000..ed977f182a0d
---- /dev/null
-+++ b/pkgs/by-name/no/notesnook/update.sh
-@@ -0,0 +1,26 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p bash curl jq common-updater-scripts
-+
-+set -xe
-+
-+latestTag=$(curl ${GITHUB_TOKEN:+-u":$GITHUB_TOKEN"} https://api.github.com/repos/streetwriters/notesnook/releases/latest | jq -r ".tag_name")
-+latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
-+currentVersion=$(nix-instantiate --eval -E "with import ./. {}; notesnook.version or (lib.getVersion notesnook)" | tr -d '"')
-+
-+echo "latest  version: $latestVersion"
-+echo "current version: $currentVersion"
-+
-+if [[ "$latestVersion" == "$currentVersion" ]]; then
-+    echo "package is up-to-date"
-+    exit 0
-+fi
-+
-+for i in \
-+  "x86_64-linux linux_x86_64.AppImage" \
-+  "aarch64-linux linux_arm64.AppImage" \
-+  "x86_64-darwin mac_x64.dmg" \
-+  "aarch64-darwin mac_arm64.dmg"; do
-+  set -- $i
-+  hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "https://github.com/streetwriters/notesnook/releases/download/v$latestVersion/notesnook_$2")")
-+  update-source-version notesnook $latestVersion $hash --system=$1 --ignore-same-version
-+done
