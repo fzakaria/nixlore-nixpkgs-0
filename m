@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl_3: 3.0.18 -> 3.0.19
-Date: Wed, 28 Jan 2026 07:19:50 +0000
-Message-ID: <484641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_3: 3.0.18 -> 3.0.19
+Date: Wed, 28 Jan 2026 07:19:51 +0000
+Message-ID: <484641.patch.3fccac4914d4@nixpkgs.nixlore.dev>
+In-Reply-To: <484641@nixpkgs.nixlore.dev>
+References: <484641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484641/commits/3fccac4914d428169757f52ce9c94c0966cb889b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,72 @@ https://www.openwall.com/lists/oss-security/2026/01/27/5
 https://github.com/openssl/openssl/blob/openssl-3.0.19/CHANGES.md#openssl-30
 
 The patches differ in whitespace only, as that's what upstream changed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484641
-base-commit: aa130ba8926861ca83f4127cd0ac88e6edcdccbc
+ pkgs/development/libraries/openssl/default.nix   |  4 ++--
+ .../openssl/use-etc-ssl-certs-darwin.patch       | 16 ++++++++--------
+ .../libraries/openssl/use-etc-ssl-certs.patch    | 16 ++++++++--------
+ 3 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 3ce6b0acb111..b4aff30cb3c0 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -429,8 +429,8 @@ in
+   };
+ 
+   openssl_3 = common {
+-    version = "3.0.18";
+-    hash = "sha256-2Aw09c+QLczx8bXfXruG0DkuNwSeXXPfGzq65y5P/os=";
++    version = "3.0.19";
++    hash = "sha256-+lpBQ7iq4YvlPvLzyvKaLgdHQwuLx00y2IM1uUq2MHI=";
+ 
+     patches = [
+       # Support for NIX_SSL_CERT_FILE, motivation:
+diff --git a/pkgs/development/libraries/openssl/use-etc-ssl-certs-darwin.patch b/pkgs/development/libraries/openssl/use-etc-ssl-certs-darwin.patch
+index 2c98ccfa7ed0..1699cbfb20e5 100644
+--- a/pkgs/development/libraries/openssl/use-etc-ssl-certs-darwin.patch
++++ b/pkgs/development/libraries/openssl/use-etc-ssl-certs-darwin.patch
+@@ -3,11 +3,11 @@ index 329ef62..9a8df64 100644
+ --- a/include/internal/cryptlib.h
+ +++ b/include/internal/cryptlib.h
+ @@ -56,7 +56,7 @@ DEFINE_LHASH_OF(MEM);
+- # ifndef OPENSSL_SYS_VMS
+- #  define X509_CERT_AREA          OPENSSLDIR
+- #  define X509_CERT_DIR           OPENSSLDIR "/certs"
+--#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
+-+#  define X509_CERT_FILE          "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt"
+- #  define X509_PRIVATE_DIR        OPENSSLDIR "/private"
+- #  define CTLOG_FILE              OPENSSLDIR "/ct_log_list.cnf"
+- # else
++ #ifndef OPENSSL_SYS_VMS
++ #define X509_CERT_AREA OPENSSLDIR
++ #define X509_CERT_DIR OPENSSLDIR "/certs"
++-#define X509_CERT_FILE OPENSSLDIR "/cert.pem"
+++#define X509_CERT_FILE "/nix/var/nix/profiles/default/etc/ssl/certs/ca-bundle.crt"
++ #define X509_PRIVATE_DIR OPENSSLDIR "/private"
++ #define CTLOG_FILE OPENSSLDIR "/ct_log_list.cnf"
++ #else
+diff --git a/pkgs/development/libraries/openssl/use-etc-ssl-certs.patch b/pkgs/development/libraries/openssl/use-etc-ssl-certs.patch
+index 67d199681f96..7750efbe0083 100644
+--- a/pkgs/development/libraries/openssl/use-etc-ssl-certs.patch
++++ b/pkgs/development/libraries/openssl/use-etc-ssl-certs.patch
+@@ -3,11 +3,11 @@ index 329ef62..9a8df64 100644
+ --- a/include/internal/cryptlib.h
+ +++ b/include/internal/cryptlib.h
+ @@ -56,7 +56,7 @@ DEFINE_LHASH_OF(MEM);
+- # ifndef OPENSSL_SYS_VMS
+- #  define X509_CERT_AREA          OPENSSLDIR
+- #  define X509_CERT_DIR           OPENSSLDIR "/certs"
+--#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
+-+#  define X509_CERT_FILE          "/etc/ssl/certs/ca-certificates.crt"
+- #  define X509_PRIVATE_DIR        OPENSSLDIR "/private"
+- #  define CTLOG_FILE              OPENSSLDIR "/ct_log_list.cnf"
+- # else
++ #ifndef OPENSSL_SYS_VMS
++ #define X509_CERT_AREA OPENSSLDIR
++ #define X509_CERT_DIR OPENSSLDIR "/certs"
++-#define X509_CERT_FILE OPENSSLDIR "/cert.pem"
+++#define X509_CERT_FILE "/etc/ssl/certs/ca-certificates.crt"
++ #define X509_PRIVATE_DIR OPENSSLDIR "/private"
++ #define CTLOG_FILE OPENSSLDIR "/ct_log_list.cnf"
++ #else
