@@ -1,19 +1,28 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: init at 0.6; init encoders
-Date: Wed, 28 Jan 2026 17:16:34 +0000
-Message-ID: <484748.r3717978887@nixpkgs.nixlore.dev>
-In-Reply-To: <484748@nixpkgs.nixlore.dev>
-References: <484748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] hmcl: add wayland support (via gtk3)
+Date: Wed, 28 Jan 2026 17:20:45 +0000
+Message-ID: <484770.c3812701441@nixpkgs.nixlore.dev>
+In-Reply-To: <484770@nixpkgs.nixlore.dev>
+References: <484770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484748#pullrequestreview-3717978887
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484770#issuecomment-3812701441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Moraxyc wants to merge this PR.
 
-LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
