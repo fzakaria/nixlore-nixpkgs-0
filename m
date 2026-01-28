@@ -1,53 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone-ui: 3.2.2 -> 3.3.0
-Date: Wed, 28 Jan 2026 09:17:05 +0000
-Message-ID: <484667.patch.0e8b67cfd505@nixpkgs.nixlore.dev>
-In-Reply-To: <484667@nixpkgs.nixlore.dev>
-References: <484667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode: incorporate upstream changes and simplify build
+Date: Wed, 28 Jan 2026 09:22:20 +0000
+Message-ID: <484668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484667/commits/0e8b67cfd505f6f50d6761d06a78dff855637639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484668
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rclone-ui/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Remove unnecessary build customizations that are no longer required:
+- Drop patch removing special build targets (fixed upstream)
+- Remove preBuild hook (builds successfully without it)
+- Remove fzf PATH addition (no longer needed)
 
-diff --git a/pkgs/by-name/rc/rclone-ui/package.nix b/pkgs/by-name/rc/rclone-ui/package.nix
-index 883f053356fe..ca6dcb86d3d7 100644
---- a/pkgs/by-name/rc/rclone-ui/package.nix
-+++ b/pkgs/by-name/rc/rclone-ui/package.nix
-@@ -20,26 +20,26 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rclone-ui";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "rclone-ui";
-     repo = "rclone-ui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CQnjwbmVpCTvt9FSmQhYmU+0y+jSsR7bFBbeoZu16a4=";
-+    hash = "sha256-GKOIS/kp1zfBu1/goH3zjQGrvs6opS4Sghpgc60xn0s=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     forceGitDeps = true;
--    hash = "sha256-zGgW/WikSVBE1goJ3zTf0ijBUghb+MlzMI+OxiLvzfY=";
-+    hash = "sha256-uvtYyAE68atl933dhgpwBipO01xecSCMKsrv9NdSEhk=";
-   };
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-nQhZuG3CxoLZwBSbA8I/Ft6HRkdb/5CRrpF6423lsFo=";
-+  cargoHash = "sha256-1RxgcRM0Qs/bMj8mVLFZXD1Y8L+JZnc4BTmD5Y609Sk=";
- 
-   # Disable tauri bundle updater, can be removed when #389107 is merged
-   patches = [ ./remove_updater.patch ];
+Add sysctl to nativeBuildInputs on Darwin to properly detect Rosetta 2 execution environment.
+
+Enable zsh completions by tricking yargs into generating them.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484668
+base-commit: 20bff290a6f4cf2666dc431bb6fdd64f2f30b09c
