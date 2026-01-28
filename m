@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.13 -> 26.1.27
-Date: Wed, 28 Jan 2026 17:45:54 +0000
-Message-ID: <484530.merged.1769622354@nixpkgs.nixlore.dev>
-In-Reply-To: <484530@nixpkgs.nixlore.dev>
-References: <484530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 25.8.14.17-lts -> 25.8.15.35-lts
+Date: Wed, 28 Jan 2026 17:50:16 +0000
+Message-ID: <484424.r3718132192@nixpkgs.nixlore.dev>
+In-Reply-To: <484424@nixpkgs.nixlore.dev>
+References: <484424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484424#pullrequestreview-3718132192
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e2bb45e7a4f4221b65c46b937244326a778f7e91.
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
