@@ -1,51 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2026-01-10 -> 0-unstable-2026-01-22
-Date: Wed, 28 Jan 2026 08:16:40 +0000
-Message-ID: <484654.c3809700716@nixpkgs.nixlore.dev>
-In-Reply-To: <484654@nixpkgs.nixlore.dev>
-References: <484654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_notesnook_3.3.5_=E2=86=92_3.3.8?=
+Date: Wed, 28 Jan 2026 08:19:32 +0000
+Message-ID: <484657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484654#issuecomment-3809700716
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484657
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#484654](https://github.com/NixOS/nixpkgs/pull/484654)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 484654`
-Commit: [`4a672012564972c228b184d4f5e5d7b12ea6d781`](https://github.com/NixOS/nixpkgs/commit/4a672012564972c228b184d4f5e5d7b12ea6d781) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a672012564972c228b184d4f5e5d7b12ea6d781..pull/484654/head))
-Merge: [`f0db1eff5cc1663cfccec46e963c7214479d6e7a`](https://github.com/NixOS/nixpkgs/commit/f0db1eff5cc1663cfccec46e963c7214479d6e7a)
+### Package name
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21430085742
+notesnook
 
----
-### `x86_64-linux`
+### Upstream version
 
-  :white_check_mark: 1 package built:
+3.3.8
 
-- dokieli
+### Nixpkgs version
 
----
-### `aarch64-linux`
+3.3.5
 
-  :white_check_mark: 1 package built:
+### Changelog
 
-- dokieli
+https://blog.notesnook.com/notesnook-v3.3.8
 
----
-### `x86_64-darwin` (sandbox = relaxed)
+### Additional context
 
-  :white_check_mark: 1 package built:
+_No response_
 
-- dokieli
+### Notify maintainers
+
+@keysmashes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- dokieli
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/484657
