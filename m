@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monado: use scopes as arguments, remove all-packages.nix override
+Subject: Re: [PATCH 0/1] gvm-libs: 22.35.2 -> 22.35.4
 Date: Wed, 28 Jan 2026 07:38:35 +0000
-Message-ID: <484592.merged.1769585915@nixpkgs.nixlore.dev>
-In-Reply-To: <484592@nixpkgs.nixlore.dev>
-References: <484592@nixpkgs.nixlore.dev>
+Message-ID: <484616.merged.1769585915@nixpkgs.nixlore.dev>
+In-Reply-To: <484616@nixpkgs.nixlore.dev>
+References: <484616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484592
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c96281c1d9ce4b1ac09bb5b5f9eef8c55cd496dd.
+Merged into master as 743c9fa41611d116fe89b68958608e7895161d05.
