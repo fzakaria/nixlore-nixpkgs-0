@@ -1,15 +1,15 @@
-From: "1RandHomme" <1RandHomme@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evolution: Backup failed because of tar dependancy
-Date: Tue, 27 Jan 2026 11:59:45 +0000
-Message-ID: <465392.c3804802957@nixpkgs.nixlore.dev>
-In-Reply-To: <465392@nixpkgs.nixlore.dev>
-References: <465392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intune-portal: 1.2508.17-noble -> 1.2511.7-noble
+Date: Wed, 28 Jan 2026 21:31:42 +0000
+Message-ID: <465456.c3814038289@nixpkgs.nixlore.dev>
+In-Reply-To: <465456@nixpkgs.nixlore.dev>
+References: <465456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465392#issuecomment-3804802957
-X-GitHub-Login: 1RandHomme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465456#issuecomment-3814038289
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I haven't Nixos anymore, I've returned on Bazzite :/
+Could you rebase please? Looks like #478352 was merged first.
