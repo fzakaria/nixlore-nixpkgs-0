@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix pkgsStatic on aarch64-darwin
-Date: Wed, 28 Jan 2026 09:13:58 +0000
-Message-ID: <484571.c3810000242@nixpkgs.nixlore.dev>
-In-Reply-To: <484571@nixpkgs.nixlore.dev>
-References: <484571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
+Date: Wed, 28 Jan 2026 09:14:43 +0000
+Message-ID: <484662.c3810003726@nixpkgs.nixlore.dev>
+In-Reply-To: <484662@nixpkgs.nixlore.dev>
+References: <484662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571#issuecomment-3810000242
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3810003726
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No clue why this was fine for `x86_64-linux`, but on `aarch64-darwin`,
-
-It works for x86_64-linux, because the triple is not the same there - pkgsStatic uses musl, not glibc. You can get the same failure modes on x86_64-linux for `pkgsMusl.pkgsStatic`, which does musl native -> musl static cross.
+- `rocks.nvim` failure is a flaky test.
+- `lua55Packages.fzy` fails with a confusing error message: `pl.path requires LuaFileSystem`.
+  This is because `penlight` uses `pcall` to require `lfs`, so the real error message is hidden.
+  This will need some more investigation.
+- `mudlet` needs some investigation (cc maintainers: @wyvie @pstn @felixalbrightsen)
