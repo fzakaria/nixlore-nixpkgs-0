@@ -1,17 +1,17 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.13.9 -> 1.13.13
-Date: Wed, 28 Jan 2026 06:32:56 +0000
-Message-ID: <484431.r3714812449@nixpkgs.nixlore.dev>
-In-Reply-To: <484431@nixpkgs.nixlore.dev>
-References: <484431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
+Date: Wed, 28 Jan 2026 07:07:54 +0000
+Message-ID: <484539.c3809383755@nixpkgs.nixlore.dev>
+In-Reply-To: <484539@nixpkgs.nixlore.dev>
+References: <484539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484431#pullrequestreview-3714812449
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#issuecomment-3809383755
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please keep the correct pname: `ocaml${ocaml.version}-${pname}`.
 
-Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
+`ocaml${ocaml.version}-` should not be part of `pname`, `pname` should just be the upstream package name without any prefix or suffix added onto it, those can be added to `name` but not to `pname`.
