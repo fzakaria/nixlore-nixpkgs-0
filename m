@@ -1,22 +1,18 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
-Date: Wed, 28 Jan 2026 15:18:30 +0000
-Message-ID: <484655.rc2737137807@nixpkgs.nixlore.dev>
-In-Reply-To: <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
-References: <484655@nixpkgs.nixlore.dev> <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdelay: add build options, add mrtnvgr to maintainers
+Date: Wed, 28 Jan 2026 15:18:33 +0000
+Message-ID: <484721.c3811895187@nixpkgs.nixlore.dev>
+In-Reply-To: <484721@nixpkgs.nixlore.dev>
+References: <484721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2737137807
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484721#issuecomment-3811895187
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/get-activity/default.nix b/pkgs/development/ocaml-modules/get-activity/default.nix
-> @@ -37,5 +37,6 @@ buildDunePackage rec {
->      license = lib.licenses.mit;
->      changelog = "https://github.com/tarides/get-activity/releases/tag/${version}";
->      maintainers = with lib.maintainers; [ zazedd ];
-> +    broken = true; # Not compatible with cmdliner ≥ 2.0
 
-Just use version 1.3?
+> While testing I found out that some directories are created superfluously.
+
+oops
