@@ -1,48 +1,48 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deno: add dx alias
-Date: Wed, 28 Jan 2026 07:40:43 +0000
-Message-ID: <484647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: add dx alias
+Date: Wed, 28 Jan 2026 07:40:44 +0000
+Message-ID: <484647.patch.e36030058dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <484647@nixpkgs.nixlore.dev>
+References: <484647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484647/commits/e36030058dc534cb5310ecb1b728340df284338d
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #484411
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484647
-base-commit: 5591ce5f98998e7196e3cfb0a5767e5952f257e7
+ pkgs/by-name/de/deno/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index 1be01bc0aa5d..bcafb4211cf6 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -8,6 +8,7 @@
+   yq,
+   protobuf,
+   installShellFiles,
++  makeBinaryWrapper,
+   librusty_v8 ? callPackage ./librusty_v8.nix {
+     inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
+   },
+@@ -67,6 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # required by deno_kv crate
+     protobuf
+     installShellFiles
++    makeBinaryWrapper
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
+ 
+@@ -215,6 +217,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     # Remove non-essential binaries like denort and test_server
+     find $out/bin/* -not -name "deno" -delete
++
++    # Do what `deno x --install-alias` would do (it doesn't work with Nix-packaged Deno)
++    makeBinaryWrapper $out/bin/deno $out/bin/dx --add-flags "x"
+   ''
+   + lib.optionalString canExecute ''
+     installShellCompletion --cmd deno \
