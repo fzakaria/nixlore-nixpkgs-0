@@ -1,17 +1,17 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jishaku: 2.6.0 -> 2.6.3
-Date: Wed, 28 Jan 2026 16:43:42 +0000
-Message-ID: <482837.r3717798571@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 18:27:13 +0000
+Message-ID: <482837.r3718316709@nixpkgs.nixlore.dev>
 In-Reply-To: <482837@nixpkgs.nixlore.dev>
 References: <482837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482837#pullrequestreview-3717798571
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482837#pullrequestreview-3718316709
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
