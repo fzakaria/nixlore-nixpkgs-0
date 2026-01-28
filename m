@@ -1,29 +1,21 @@
 From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Wed, 28 Jan 2026 19:47:15 +0000
-Message-ID: <483099.rc2738332285@nixpkgs.nixlore.dev>
-In-Reply-To: <483099.patch.fbbca38ddee3@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev> <483099.patch.fbbca38ddee3@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 20:01:06 +0000
+Message-ID: <483099.r3718579177@nixpkgs.nixlore.dev>
+In-Reply-To: <483099@nixpkgs.nixlore.dev>
+References: <483099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#discussion_r2738332285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#pullrequestreview-3718579177
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-> @@ -1,30 +1,309 @@
-> [...]
-> +    else
-> +      cp -r '${firefox-esr-140-unwrapped}/lib/firefox' app/xulrunner/firefox-${stdenv.targetPlatform.parsed.kernel.name}-${
-> +        lib.replaceString "aarch64" "arm64" stdenv.targetPlatform.parsed.cpu.name
-> +      }
-> +    fi
-> +    chmod -R u+w app/xulrunner/
-> +
-> +    app/scripts/dir_build
+Changes requested.
 
-```suggestion
-    ./app/scripts/dir_build
-```
+Thank you for this! Builds and runs mostly fine for me.
+
+Testing on my laptop (nixos-25.11 + Hyprland) I have the same issues as https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3811088473 (empty right-click menus, no text or buttons in the menu bar). With and without the [patch](https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3811573603) you sent.
+
+I also have some small, mostly stylistic, suggestions for `package.nix`.
