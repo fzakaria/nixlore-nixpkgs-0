@@ -1,44 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exo: 1.0.65 -> 1.0.67
-Date: Wed, 28 Jan 2026 13:04:31 +0000
-Message-ID: <484190.c3811196444@nixpkgs.nixlore.dev>
-In-Reply-To: <484190@nixpkgs.nixlore.dev>
-References: <484190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.145.0 -> 1.146.0
+Date: Wed, 28 Jan 2026 13:08:39 +0000
+Message-ID: <484430.r3716614484@nixpkgs.nixlore.dev>
+In-Reply-To: <484430@nixpkgs.nixlore.dev>
+References: <484430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484190#issuecomment-3811196444
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484430#pullrequestreview-3716614484
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Also works for me.
 
-Command: `nixpkgs-review pr 484190`
-Commit: `3dc95696095448d6b39b21e5214f5180cba7b76b`
+PSA: don't disable local media storage: https://github.com/element-hq/synapse/issues/19413
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- exo
-- exo.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
