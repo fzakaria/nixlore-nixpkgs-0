@@ -1,56 +1,48 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 12.3.1 -> 12.3.2
-Date: Wed, 28 Jan 2026 10:11:01 +0000
-Message-ID: <484677.patch.98bf5394ab2d@nixpkgs.nixlore.dev>
-In-Reply-To: <484677@nixpkgs.nixlore.dev>
-References: <484677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/display-managers: enable displayManager when generic DM is enabled, not X11
+Date: Wed, 28 Jan 2026 10:11:13 +0000
+Message-ID: <484678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484677/commits/98bf5394ab2d4f517b178299b51c516d4dd68e6d
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484678
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v12.3.2
----
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Should fix startx setups and whatnot. God.
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 11d0970720d3..43a0cc71034a 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -21,7 +21,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana";
--  version = "12.3.1";
-+  version = "12.3.2";
- 
-   subPackages = [
-     "pkg/cmd/grafana"
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     owner = "grafana";
-     repo = "grafana";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-OGk7dq5jr3rEGqkWLBHrna02ireXHfYoLWJcWIY6Ccg=";
-+    hash = "sha256-yyToc7jVLqCwZINhya35KGuCRP24TzWouHUm8Yd8e1o=";
-   };
- 
-   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
-@@ -49,12 +49,12 @@ buildGoModule (finalAttrs: {
-   # Since this is not a dependency attribute the buildPackages has to be specified.
-   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes;
--    hash = "sha256-mdQC0QCqOcP+uQaS1j2QktigEQKUQxLD3wkiMBVVuHE=";
-+    hash = "sha256-RnYxki15s2crHHBDjpw7vLIMt5fIzM9rWTNjwQlLJ/o=";
-   };
- 
-   disallowedRequisites = [ finalAttrs.offlineCache ];
- 
--  vendorHash = "sha256-xT99rvarFwidwpnxUGchv3Ny0v2hLHAcG8epV01Vc30=";
-+  vendorHash = "sha256-PN5YM0qstHm68ZvBsHBcRVD9NfrJ48EvBJlbwfsyBVY=";
- 
-   # Grafana seems to just set it to the latest version available
-   # nowadays.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484678
+base-commit: a635b5ee0773f24d5ff98157339b9560d4d07ef7
