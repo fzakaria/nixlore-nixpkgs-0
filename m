@@ -1,17 +1,20 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift on darwin
-Date: Wed, 28 Jan 2026 22:04:46 +0000
-Message-ID: <483584.c3814166151@nixpkgs.nixlore.dev>
-In-Reply-To: <483584@nixpkgs.nixlore.dev>
-References: <483584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulsar: 1.129.0 -> 1.130.1
+Date: Wed, 28 Jan 2026 22:24:57 +0000
+Message-ID: <483732.c3814244968@nixpkgs.nixlore.dev>
+In-Reply-To: <483732@nixpkgs.nixlore.dev>
+References: <483732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3814166151
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483732#issuecomment-3814244968
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `strictflexarrays3`
+well, they might be able to bump the version even further now that they finally managed to bump it to 30.
+I'll go through the `meta.knownVulnerabilities` once the electron bump is tagged and released. :+1:
 
-Just starting a build with this disabled now.
+> ... I have mostly migrated to zed ...
+
+Mostly the same here, there is just one project i remain on Pulsar for at the moment...
