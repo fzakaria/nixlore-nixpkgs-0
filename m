@@ -1,28 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.7.1 -> 0.7.2
-Date: Wed, 28 Jan 2026 22:48:14 +0000
-Message-ID: <484878.c3814320484@nixpkgs.nixlore.dev>
-In-Reply-To: <484878@nixpkgs.nixlore.dev>
-References: <484878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.papis: cleanup, skip failing test on python>=3.14
+Date: Wed, 28 Jan 2026 22:51:46 +0000
+Message-ID: <484887.c3814330605@nixpkgs.nixlore.dev>
+In-Reply-To: <484887@nixpkgs.nixlore.dev>
+References: <484887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484878#issuecomment-3814320484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484887#issuecomment-3814330605
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 484887`
+Commit: `387771b7b50c4567b326ec6cf91fa34ad694c7e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- papis (python313Packages.papis)
+- papis.dist (python313Packages.papis.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- papis (python313Packages.papis)
+- papis.dist (python313Packages.papis.dist)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- papis (python313Packages.papis)
+- papis.dist (python313Packages.papis.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- papis (python313Packages.papis)
+- papis.dist (python313Packages.papis.dist)
