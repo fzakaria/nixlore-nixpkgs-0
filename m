@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumen: init at 2.19.0
-Date: Wed, 28 Jan 2026 22:09:23 +0000
-Message-ID: <484661.r3719416186@nixpkgs.nixlore.dev>
-In-Reply-To: <484661@nixpkgs.nixlore.dev>
-References: <484661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2026-01-18 -> 0-unstable-2026-01-25
+Date: Wed, 28 Jan 2026 22:09:48 +0000
+Message-ID: <484755.merged.1769638188@nixpkgs.nixlore.dev>
+In-Reply-To: <484755@nixpkgs.nixlore.dev>
+References: <484755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484661#pullrequestreview-3719416186
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484755
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-niceeee work.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 1ea6dc3fef3b57ccdf644de07ed58e76ef4eebe7.
