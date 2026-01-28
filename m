@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironicclient: 5.14.0 -> 5.15.0
-Date: Wed, 28 Jan 2026 19:54:45 +0000
-Message-ID: <484101.merged.1769630085@nixpkgs.nixlore.dev>
-In-Reply-To: <484101@nixpkgs.nixlore.dev>
-References: <484101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook: 26.1.13 -> 26.1.27
+Date: Wed, 28 Jan 2026 20:03:11 +0000
+Message-ID: <484530.c3813613971@nixpkgs.nixlore.dev>
+In-Reply-To: <484530@nixpkgs.nixlore.dev>
+References: <484530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484101
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484530#issuecomment-3813613971
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd4a07a5595e6339ccae55e8423897987d2ec520.
+Yeah, I think CI is broken on 25.11. I've had similar issues with my own backports.
