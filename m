@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nuclei: 3.6.2 -> 3.7.0
-Date: Wed, 28 Jan 2026 13:56:09 +0000
-Message-ID: <484737.patch.9bc15022cbc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nuclei: migrate to finalAttrs
+Date: Wed, 28 Jan 2026 13:56:10 +0000
+Message-ID: <484737.patch.1605a32568aa@nixpkgs.nixlore.dev>
 In-Reply-To: <484737@nixpkgs.nixlore.dev>
 References: <484737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484737/commits/9bc15022cbc4bf22099599846668f4982b63db6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484737/commits/1605a32568aa935776ad8097e7d44939d8f74518
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nuclei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/nuclei/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
-index 815a31caa2c5..cffd9103c627 100644
+index cffd9103c627..63c11e8c55cf 100644
 --- a/pkgs/by-name/nu/nuclei/package.nix
 +++ b/pkgs/by-name/nu/nuclei/package.nix
-@@ -7,16 +7,16 @@
+@@ -5,14 +5,14 @@
+   versionCheckHook,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "nuclei";
--  version = "3.6.2";
-+  version = "3.7.0";
+   version = "3.7.0";
  
    src = fetchFromGitHub {
      owner = "projectdiscovery";
      repo = "nuclei";
-     tag = "v${version}";
--    hash = "sha256-cWfX1W9foaCmqH17RDNHq38SYbl9enzZmyYZKkHz36k=";
-+    hash = "sha256-MAOyMpcJsw4O+oC3IhEBF1XR6KSLBHhYZDnmNnwX4mo=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-MAOyMpcJsw4O+oC3IhEBF1XR6KSLBHhYZDnmNnwX4mo=";
    };
  
--  vendorHash = "sha256-yXXjYsLO3jQI0fS7f5LG/KTVpRg+ROc0DPUVYdNOW8I=";
-+  vendorHash = "sha256-XaRcVKFgsQnPngqmp7QIcx2jV7h51EafNlZjSd9lUIE=";
- 
-   proxyVendor = true; # hash mismatch between Linux and Darwin
- 
+@@ -46,7 +46,7 @@ buildGoModule rec {
+       CVEs across targets that are known and easily detectable.
+     '';
+     homepage = "https://github.com/projectdiscovery/nuclei";
+-    changelog = "https://github.com/projectdiscovery/nuclei/releases/tag/v${version}";
++    changelog = "https://github.com/projectdiscovery/nuclei/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       fab
+@@ -54,4 +54,4 @@ buildGoModule rec {
+     ];
+     mainProgram = "nuclei";
+   };
+-}
++})
