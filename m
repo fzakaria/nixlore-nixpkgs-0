@@ -1,67 +1,28 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] naja: 0.3.4 -> 0.3.5
-Date: Wed, 28 Jan 2026 06:43:13 +0000
-Message-ID: <484044.r3714838499@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 06:52:57 +0000
+Message-ID: <484044.c3809331499@nixpkgs.nixlore.dev>
 In-Reply-To: <484044@nixpkgs.nixlore.dev>
 References: <484044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484044#pullrequestreview-3714838499
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484044#issuecomment-3809331499
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eljamm wants to merge this PR.
 
-## `nixpkgs-review` result for [#484044](https://github.com/NixOS/nixpkgs/pull/484044)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 484044`
-Commit: [`96904713bf666da26c714b130ba32457506bbdd2`](https://github.com/NixOS/nixpkgs/commit/96904713bf666da26c714b130ba32457506bbdd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96904713bf666da26c714b130ba32457506bbdd2..pull/484044/head))
-Merge: [`cdea69a248e35d94b51ef767712c5a36107a6414`](https://github.com/NixOS/nixpkgs/commit/cdea69a248e35d94b51ef767712c5a36107a6414)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21427409344
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
