@@ -1,24 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
-Date: Wed, 28 Jan 2026 21:37:31 +0000
-Message-ID: <484655.rc2738720185@nixpkgs.nixlore.dev>
-In-Reply-To: <484655.rc2737531934@nixpkgs.nixlore.dev>
-References: <484655@nixpkgs.nixlore.dev> <484655.rc2737531934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexpatch: 1.12.4 -> 1.12.5
+Date: Wed, 28 Jan 2026 21:38:30 +0000
+Message-ID: <484575.merged.1769636310@nixpkgs.nixlore.dev>
+In-Reply-To: <484575@nixpkgs.nixlore.dev>
+References: <484575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2738720185
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484575
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slipshow/package.nix b/pkgs/by-name/sl/slipshow/package.nix
-> @@ -45,7 +45,8 @@ ocamlPackages.buildDunePackage rec {
->      sexplib
->    ];
->  
-> -  doCheck = true;
-> +  # Checks fail with cmdliner ≥ 2.0
-> +  doCheck = false;
-
-Updated to only disable the single failing check.
+Merged into master as 1777775866fd3a77cca9568722648e6406ab6c94.
