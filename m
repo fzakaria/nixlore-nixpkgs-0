@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium-cli: 0.31.0 -> 0.32.0
-Date: Wed, 28 Jan 2026 01:07:09 +0000
-Message-ID: <484578.c3808387740@nixpkgs.nixlore.dev>
-In-Reply-To: <484578@nixpkgs.nixlore.dev>
-References: <484578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.notobuilder: 0-unstable-2026-01-09 -> 0-unstable-2026-01-27
+Date: Wed, 28 Jan 2026 01:08:12 +0000
+Message-ID: <484595.merged.1769562492@nixpkgs.nixlore.dev>
+In-Reply-To: <484595@nixpkgs.nixlore.dev>
+References: <484595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484578#issuecomment-3808387740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484595
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: lukegb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lukegb is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as d37db909e631cabc8482e975c6bbb43480617246.
