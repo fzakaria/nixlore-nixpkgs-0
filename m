@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.27.5 -> 2.27.6
-Date: Wed, 28 Jan 2026 22:19:53 +0000
-Message-ID: <484868.r3719449629@nixpkgs.nixlore.dev>
-In-Reply-To: <484868@nixpkgs.nixlore.dev>
-References: <484868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnd: 0.68 -> 0.69
+Date: Wed, 28 Jan 2026 22:20:07 +0000
+Message-ID: <484652.merged.1769638807@nixpkgs.nixlore.dev>
+In-Reply-To: <484652@nixpkgs.nixlore.dev>
+References: <484652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484868#pullrequestreview-3719449629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484652
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 61f80857be545a65b2bb9b7f91682cb9fd7ece76.
