@@ -1,41 +1,24 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] php85Extensions.igbinary: mark as broken
-Date: Wed, 28 Jan 2026 13:43:25 +0000
-Message-ID: <484734.patch.b9c3e292a3e1@nixpkgs.nixlore.dev>
-In-Reply-To: <484734@nixpkgs.nixlore.dev>
-References: <484734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] phpExtensions.blackfire: 1.92.48 -> 1.92.51
+Date: Wed, 28 Jan 2026 13:51:22 +0000
+Message-ID: <484735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/b9c3e292a3e1c0105a7e8cff12cf6c8296045cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484735
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c614d75004b9eb1ecda6ddeb959c4f544403de5)
----
- pkgs/development/php-packages/igbinary/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #464506.
 
-diff --git a/pkgs/development/php-packages/igbinary/default.nix b/pkgs/development/php-packages/igbinary/default.nix
-index a4be541075bc..f93f16a06e03 100644
---- a/pkgs/development/php-packages/igbinary/default.nix
-+++ b/pkgs/development/php-packages/igbinary/default.nix
-@@ -1,5 +1,8 @@
--{ buildPecl, lib }:
--
-+{
-+  buildPecl,
-+  lib,
-+  php,
-+}:
- buildPecl {
-   pname = "igbinary";
-   version = "3.2.14";
-@@ -17,5 +20,6 @@ buildPecl {
-     homepage = "https://github.com/igbinary/igbinary/";
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.php ];
-+    broken = lib.versionAtLeast php.version "8.5";
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484735
+base-commit: eb10f027280cf4230cc89eea8c976ee3c5b569a3
