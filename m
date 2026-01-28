@@ -1,33 +1,159 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lua-modules: delete unused flake8 file
-Date: Wed, 28 Jan 2026 14:02:55 +0000
-Message-ID: <484742.patch.a325eebd210f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
+Date: Wed, 28 Jan 2026 14:02:56 +0000
+Message-ID: <484742.patch.4861f9d03206@nixpkgs.nixlore.dev>
 In-Reply-To: <484742@nixpkgs.nixlore.dev>
 References: <484742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742/commits/a325eebd210f373d75174792243f40bcbeea9a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742/commits/4861f9d03206d3fa945e03442fe6207d9bd9f927
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/updater/.flake8 | 8 --------
- 1 file changed, 8 deletions(-)
- delete mode 100644 pkgs/development/lua-modules/updater/.flake8
+ maintainers/scripts/luarocks-packages.csv     |  1 -
+ .../lua-modules/generated-packages.nix        | 33 -----------------
+ .../lua-modules/image-nvim/default.nix        | 35 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    |  8 -----
+ pkgs/top-level/lua-packages.nix               |  2 ++
+ 5 files changed, 37 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/lua-modules/image-nvim/default.nix
 
-diff --git a/pkgs/development/lua-modules/updater/.flake8 b/pkgs/development/lua-modules/updater/.flake8
-deleted file mode 100644
-index 7ad3e937c9a5..000000000000
---- a/pkgs/development/lua-modules/updater/.flake8
-+++ /dev/null
-@@ -1,8 +0,0 @@
--[flake8]
--# E111 => 4 spaces tabs
--# don't let spaces else it is not recognized
--# E123 buggy
--ignore =
--	E501,E265,E402
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 877e97fd2aed..3cb60cea6ae2 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -29,7 +29,6 @@ gitsigns.nvim,,,,,5.1,
+ grug-far.nvim,,,,,5.1,teto
+ haskell-tools.nvim,,,,,5.1,mrcjkb
+ http,,,,0.4-0,,vcunat
+-image.nvim,,,,,5.1,teto
+ inspect,,,,,,
+ jsregexp,,,,0.0.7-2,,
+ ldbus,,,https://luarocks.org/dev,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index cb1189466280..6af1545fde09 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1010,39 +1010,6 @@ final: prev: {
+     }
+   ) { };
+ 
+-  image-nvim = callPackage (
+-    {
+-      buildLuarocksPackage,
+-      fetchurl,
+-      fetchzip,
+-      luaOlder,
+-      magick,
+-    }:
+-    buildLuarocksPackage {
+-      pname = "image.nvim";
+-      version = "1.3.0-1";
+-      knownRockspec =
+-        (fetchurl {
+-          url = "mirror://luarocks/image.nvim-1.3.0-1.rockspec";
+-          sha256 = "1ls3v5xcgmqmscqk5prpj0q9sy0946rfb2dfva5f1axb5x4jbvj9";
+-        }).outPath;
+-      src = fetchzip {
+-        url = "https://github.com/3rd/image.nvim/archive/v1.3.0.zip";
+-        sha256 = "0fbc3wvzsck8bbz8jz5piy68w1xmq5cnhaj1lw91d8hkyjryrznr";
+-      };
 -
--max-line-length = 120
+-      disabled = luaOlder "5.1";
+-      propagatedBuildInputs = [ magick ];
+-
+-      meta = {
+-        homepage = "https://github.com/3rd/image.nvim";
+-        description = "🖼️ Bringing images to Neovim.";
+-        maintainers = with lib.maintainers; [ teto ];
+-        license.fullName = "MIT";
+-      };
+-    }
+-  ) { };
+-
+   inspect = callPackage (
+     {
+       buildLuarocksPackage,
+diff --git a/pkgs/development/lua-modules/image-nvim/default.nix b/pkgs/development/lua-modules/image-nvim/default.nix
+new file mode 100644
+index 000000000000..bd7abb627618
+--- /dev/null
++++ b/pkgs/development/lua-modules/image-nvim/default.nix
+@@ -0,0 +1,35 @@
++{
++  buildLuarocksPackage,
++  fetchFromGitHub,
++  lib,
++  lua,
++  luaOlder,
++  luajitPackages,
++}:
++buildLuarocksPackage rec {
++  pname = "image.nvim";
++  version = "1.4.0";
++
++  disabled = luaOlder "5.1";
++  knownRockspec = "image.nvim-scm-1.rockspec";
++  rockspecVersion = "scm-1";
++
++  src = fetchFromGitHub {
++    owner = "3rd";
++    repo = "image.nvim";
++    tag = "v${version}";
++    hash = "sha256-EaDeY8aP41xHTw5epqYjaBqPYs6Z2DABzSaVOnG6D6I=";
++  };
++
++  propagatedBuildInputs = [
++    lua
++    luajitPackages.magick
++  ];
++
++  meta = {
++    homepage = "https://github.com/3rd/image.nvim";
++    description = "🖼️ Bringing images to Neovim.";
++    maintainers = with lib.maintainers; [ teto ];
++    license.fullName = "MIT";
++  };
++}
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 3c3c5ef0677c..fd95c001628a 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -35,7 +35,6 @@
+   libxcrypt,
+   libyaml,
+   lua-language-server,
+-  luajitPackages,
+   mariadb,
+   mpfr,
+   neovim-unwrapped,
+@@ -251,13 +250,6 @@ in
+     '';
+   };
+ 
+-  image-nvim = prev.image-nvim.overrideAttrs {
+-    propagatedBuildInputs = [
+-      lua
+-      luajitPackages.magick
+-    ];
+-  };
+-
+   ldbus = prev.ldbus.overrideAttrs (old: {
+     luarocksConfig = old.luarocksConfig // {
+       variables = {
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index e2a42938108b..fc17bc35f2bd 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -110,6 +110,8 @@ rec {
+     }
+   ) { };
+ 
++  image-nvim = callPackage ../development/lua-modules/image-nvim { };
++
+   lua-pam = callPackage (
+     {
+       fetchFromGitHub,
