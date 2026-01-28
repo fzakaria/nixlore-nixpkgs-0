@@ -1,47 +1,100 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 1.0.4 -> 1.0.5
-Date: Wed, 28 Jan 2026 15:45:34 +0000
-Message-ID: <484763.patch.9fe291af1034@nixpkgs.nixlore.dev>
-In-Reply-To: <484763@nixpkgs.nixlore.dev>
-References: <484763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.onnxscript: disable flaky cuda tests
+Date: Wed, 28 Jan 2026 15:45:53 +0000
+Message-ID: <484764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484763/commits/9fe291af1034486fd98bd06583690fca47475107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+```
+FAILED onnxscript/rewriter/rules/common/_fuse_pad_into_conv_test.py::FuseConvPadTest::test_fuse_pad_into_conv_4 - AssertionError:
+Not equal to tolerance rtol=0, atol=0
 
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index 1abcceb294dd..c9a671fb7242 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-18i2xiVDjIRG0RD5R7t2BsyB9N+hhYOOByV6snGBCkM=";
-+    hash = "sha256-7KDyTXqIM4hUnNVJt4xwsuUdP0eYSF+fSBRuSKs8VzQ=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-P8/0VSx4JfWgbMUuvo1Z0BhtC1TgGITSHLMHSzigeEg=";
-+  vendorHash = "sha256-vHTJCfXVlbBLQXC/tsXJsGoACcxAhJmFlU/tq10836Q=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Mismatched elements: 2043 / 2520 (81.1%)
+Max absolute difference among violations: 3.8146973e-06
+Max relative difference among violations: 0.00052819
+ ACTUAL: array([[[[[ 1.049978,  2.382957,  3.18309 , ...,  0.109219, -0.705735,
+           -1.020914],
+          [ 0.727048,  4.678765,  4.825941, ...,  4.942149,  5.020426,...
+ DESIRED: array([[[[[ 1.049977,  2.382957,  3.18309 , ...,  0.109219, -0.705735,
+           -1.020914],
+          [ 0.727048,  4.678766,  4.825942, ...,  4.942148,  5.020427,...
+FAILED onnxscript/rewriter/rules/common/_fuse_pad_into_conv_test.py::FuseConvPadTest::test_fuse_pad_into_conv_5 - AssertionError:
+Not equal to tolerance rtol=0, atol=0
+
+Mismatched elements: 2043 / 2520 (81.1%)
+Max absolute difference among violations: 3.8146973e-06
+Max relative difference among violations: 0.00052819
+ ACTUAL: array([[[[[ 1.049978,  2.382957,  3.18309 , ...,  0.109219, -0.705735,
+           -1.020914],
+          [ 0.727048,  4.678765,  4.825941, ...,  4.942149,  5.020426,...
+ DESIRED: array([[[[[ 1.049977,  2.382957,  3.18309 , ...,  0.109219, -0.705735,
+           -1.020914],
+          [ 0.727048,  4.678766,  4.825942, ...,  4.942148,  5.020427,...
+FAILED onnxscript/rewriter/rules/common/_fuse_pad_into_conv_test.py::FuseConvPadTest::test_fuse_pad_into_conv_6 - AssertionError:
+Not equal to tolerance rtol=0, atol=0
+
+Mismatched elements: 2560 / 2880 (88.9%)
+Max absolute difference among violations: 0.00281596
+Max relative difference among violations: 0.6178971
+ ACTUAL: array([[[[[ 0.000000e+00,  0.000000e+00,  0.000000e+00, ...,
+            0.000000e+00,  0.000000e+00,  0.000000e+00],
+          [ 4.267471e+00,  2.317511e+00,  2.724599e+00, ...,...
+ DESIRED: array([[[[[ 0.000000e+00,  0.000000e+00,  0.000000e+00, ...,
+            0.000000e+00,  0.000000e+00,  0.000000e+00],
+          [ 4.267610e+00,  2.317051e+00,  2.724379e+00, ...,...
+FAILED onnxscript/rewriter/rules/common/_fuse_pad_into_conv_test.py::FuseConvPadTest::test_fuse_pad_into_conv_7 - AssertionError:
+Not equal to tolerance rtol=0, atol=0
+
+Mismatched elements: 2560 / 2880 (88.9%)
+Max absolute difference among violations: 0.00281596
+Max relative difference among violations: 0.6178971
+ ACTUAL: array([[[[[ 0.000000e+00,  0.000000e+00,  0.000000e+00, ...,
+            0.000000e+00,  0.000000e+00,  0.000000e+00],
+          [ 4.267471e+00,  2.317511e+00,  2.724599e+00, ...,...
+ DESIRED: array([[[[[ 0.000000e+00,  0.000000e+00,  0.000000e+00, ...,
+            0.000000e+00,  0.000000e+00,  0.000000e+00],
+          [ 4.267610e+00,  2.317051e+00,  2.724379e+00, ...,...
+= 4 failed, 4027 passed, 1862 skipped, 34 deselected, 213 xfailed, 21389 warnings in 555.90s (0:09:15) =
+```
+https://hydra.nixos-cuda.org/build/137915
+
+cc @SomeoneSerge
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484764
+base-commit: 3f96296da66f5ecf3d8106c61281b823949a56c0
