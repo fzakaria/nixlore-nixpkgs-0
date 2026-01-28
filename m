@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.49.0 -> 0.50.0
-Date: Wed, 28 Jan 2026 04:29:04 +0000
-Message-ID: <484617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyrefly: 0.49.0 -> 0.50.0
+Date: Wed, 28 Jan 2026 04:29:05 +0000
+Message-ID: <484617.patch.533f7c99787f@nixpkgs.nixlore.dev>
+In-Reply-To: <484617@nixpkgs.nixlore.dev>
+References: <484617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484617/commits/533f7c99787f9c797590b1d00a3ec84c494c8c0c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484510.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 02b48586d040bd66da7d293efd63efb9079d6257)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484617
-base-commit: b8b099e0cf8cf14c3ff5482bf3c3cd92f8efa628
+ pkgs/by-name/py/pyrefly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+index b0857f17b8d4..3c699febe550 100644
+--- a/pkgs/by-name/py/pyrefly/package.nix
++++ b/pkgs/by-name/py/pyrefly/package.nix
+@@ -10,17 +10,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pyrefly";
+-  version = "0.49.0";
++  version = "0.50.0";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "pyrefly";
+     tag = finalAttrs.version;
+-    hash = "sha256-r0KNzXZA02J9fYUI0oEoH188OemVzambC+GKlQaq5oU=";
++    hash = "sha256-F8r+kJx2nBwekeU2d2xLo+pggAzVWy0V0CV8Z0ZfLs8=";
+   };
+ 
+   buildAndTestSubdir = "pyrefly";
+-  cargoHash = "sha256-nL703jB01JI7LILJKl4FiaRHNyjxNluZpQmJCTTzVdY=";
++  cargoHash = "sha256-vkqxRIbNEKJWNIIAMtny1XF6TSzV7KCpZPl+OCDEiPo=";
+ 
+   buildInputs = [ rust-jemalloc-sys ];
+ 
