@@ -1,15 +1,39 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] asterisk: 22.7.0 -> 22.8.0
-Date: Wed, 28 Jan 2026 15:23:14 +0000
-Message-ID: <484727.merged.1769613794@nixpkgs.nixlore.dev>
-In-Reply-To: <484727@nixpkgs.nixlore.dev>
-References: <484727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
+Date: Wed, 28 Jan 2026 15:24:08 +0000
+Message-ID: <484655.rc2737172117@nixpkgs.nixlore.dev>
+In-Reply-To: <484655.rc2737151273@nixpkgs.nixlore.dev>
+References: <484655@nixpkgs.nixlore.dev> <484655.rc2737151273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484727
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2737172117
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 35d2e1ffacbf5aa6dc25af74564aeedadd8080d5.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -244,13 +244,11 @@ let
+> [...]
+> -        cmdliner = if lib.versionAtLeast ocaml.version "4.08" then cmdliner_1_1 else cmdliner_1_0;
+> +        cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
+> 
+> -        cmdliner_1_0 = callPackage ../development/ocaml-modules/cmdliner/1_0.nix { };
+> +        cmdliner_1_0 = cmdliner.override { version = "1.0.4"; };
+> 
+> -        cmdliner_1_1 = callPackage ../development/ocaml-modules/cmdliner/1_1.nix { };
+> +        cmdliner_1 = cmdliner.override { version = "1.3.0"; };
+
+I ended up with this, yesterday:
+
+```nix
+{
+        cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
+
+        cmdliner_1_0 = cmdliner.override { version = "1.0.4"; };
+
+        cmdliner_1_3 = cmdliner.override { version = "1.3.0"; };
+
+        cmdliner_2_1 = cmdliner;
+}
+```
