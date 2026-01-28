@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Wed, 28 Jan 2026 15:25:37 +0000
-Message-ID: <484169.rc2737179966@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 15:29:48 +0000
+Message-ID: <484169.rc2737199299@nixpkgs.nixlore.dev>
 In-Reply-To: <484169.rc2735025843@nixpkgs.nixlore.dev>
 References: <484169@nixpkgs.nixlore.dev> <484169.rc2735025843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2737179966
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2737199299
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        locations."/" = {
 
-I think this is fine, as most people probably want it to be served alongside their existing nginx/caddy config.
+The zabbix-like solution SGTM! True, most people probably want to just set the domain. But for others (myself included :D) I actually just want to have this running on 0.0.0.0:XY and have another machine do the SSL termination and network-internal reverse proxying.
 
-We could do the same as it is done for zabbix for example, which allows further configuration of the virtual host, but I think it is complicating too much tbh: https://github.com/NixOS/nixpkgs/blob/1cd347bf3355fce6c64ab37d3967b4a2cb4b878c/nixos/modules/services/web-apps/zabbix.nix#L210-L224
-
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%22nginx%2Fvhost-options.nix%22&type=code
-
-(The same exists for caddy)
+In short: I like this idea, but I won't throw a fit if this is not included 😄
