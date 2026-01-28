@@ -1,23 +1,23 @@
-From: "neon-mmd" <neon-mmd@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/websurfx: init module
-Date: Wed, 28 Jan 2026 11:33:34 +0000
-Message-ID: <471684.c3810775413@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 13:14:51 +0000
+Message-ID: <471684.c3811247061@nixpkgs.nixlore.dev>
 In-Reply-To: <471684@nixpkgs.nixlore.dev>
 References: <471684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#issuecomment-3810775413
-X-GitHub-Login: neon-mmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#issuecomment-3811247061
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey,
-> 
-> with the settings option, you can specify a port that should be used locally, by default in this module it is: `services.websurfx.settings.port = "4567";` The nginx option creates a reverse proxy to the port: sub.domain.tld -> localhost:4567 (`services.websurfx.localDomain` -> `http://localhost:${services.websurfx.settings.port}`)
-> 
-> Without the module and these setting, running the websurfx binary would run the webserver on 8080, which would be perfect for e.g. containers but conflicted with other webservices that I had enabled.
-> 
-> I'm sorry if it sounds confusing. Basically, it lets you specify a backend port and puts a website on the specified domain.
+The config.lua file gets modified by `services.websurfx.settings`.
 
-Wait you can change the `websurfx` port via the config, see the `port` option in the `config.lua` file. So @RAVENz46 is right, I don't think you would need an extra nginx layer on top of it, unless if it has a valid reason like it is being used as caching proxy or to speed up requests by pipelining. 😅
+The nginx part only creates a reverse proxy to the port.
+Yes, you don't need the nginx option if you just want to start the webserver. I added this, so you can type in "your.domain.tld" instead of opening the port in the firewall and typing in "domain.tld:port".
+
+I hope this makes sense. It's the same way that I use for all the webservices.
+It's kinda similar so the weblate or invidious modules, but they used sockets instead of local ports.
+
+Maybe it shouldn't be here in nixpkgs but my local config? I thought that it might be useful (see https://github.com/NixOS/nixpkgs/pull/471684#discussion_r2701178999). I can remove it again if you want.
