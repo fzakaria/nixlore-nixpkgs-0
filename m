@@ -1,30 +1,31 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] php85Extensions.pdo_sqlsrv: mark as broken
-Date: Wed, 28 Jan 2026 13:43:22 +0000
-Message-ID: <484734.patch.5b25a96233bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] php85Extensions.openswoole: mark as broken
+Date: Wed, 28 Jan 2026 13:43:23 +0000
+Message-ID: <484734.patch.aaefbcf283bb@nixpkgs.nixlore.dev>
 In-Reply-To: <484734@nixpkgs.nixlore.dev>
 References: <484734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/5b25a96233bc506dff43892302a3c88e108f76af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734/commits/aaefbcf283bb9d6a15cf4dbc14378a53bc19d716
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cfa87f5b7ce4132546b70fb641231c0fa93a4ef7)
+(cherry picked from commit f8eba64602d02e4a687cf70ba1fef145025db569)
 ---
- pkgs/development/php-packages/pdo_sqlsrv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/php-packages/openswoole/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-index b691d99487cb..451942fe5604 100644
---- a/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-+++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
-@@ -22,5 +22,6 @@ buildPecl {
-     license = lib.licenses.mit;
-     homepage = "https://github.com/Microsoft/msphpsql";
+diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
+index f46c8b6a8f9f..2dec6017a672 100644
+--- a/pkgs/development/php-packages/openswoole/default.nix
++++ b/pkgs/development/php-packages/openswoole/default.nix
+@@ -35,6 +35,6 @@ buildPecl {
+       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
+     '';
      teams = [ lib.teams.php ];
-+    broken = lib.versionAtLeast php.version "8.5";
+-    broken = lib.versionOlder php.version "8.2";
++    broken = lib.versionOlder php.version "8.2" || lib.versionAtLeast php.version "8.5";
    };
  }
