@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskflow: 3.11.0 -> 4.0.0
-Date: Wed, 28 Jan 2026 04:55:39 +0000
-Message-ID: <484624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taskflow: 3.11.0 -> 4.0.0
+Date: Wed, 28 Jan 2026 04:55:40 +0000
+Message-ID: <484624.patch.0c18b421d3b3@nixpkgs.nixlore.dev>
+In-Reply-To: <484624@nixpkgs.nixlore.dev>
+References: <484624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484624/commits/0c18b421d3b3c313476e9d5a289e7fd9ca5fd51c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/taskflow/taskflow/compare/v3.11.0...v4.0.0
 
 Changelog: https://taskflow.github.io/taskflow/release-4-0-0.html
-
-closes https://github.com/NixOS/nixpkgs/pull/476111
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484624
-base-commit: 53319b584db2dc5db0af980e7a3344e5b417cbf6
+ pkgs/by-name/ta/taskflow/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taskflow/package.nix b/pkgs/by-name/ta/taskflow/package.nix
+index cfe18e3c20a6..14e3cb8176e2 100644
+--- a/pkgs/by-name/ta/taskflow/package.nix
++++ b/pkgs/by-name/ta/taskflow/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taskflow";
+-  version = "3.11.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "taskflow";
+     repo = "taskflow";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GIP/69JlygdmryRA4uiyXM3FZZ0wkvP3DceYGkn4+QY=";
++    hash = "sha256-cWnKA6tCsKRfkleBJ38NRP2ciJu4sHtyTS8y5bBTfcA=";
+   };
+ 
+   patches = [
