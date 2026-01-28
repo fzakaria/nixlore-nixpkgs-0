@@ -1,31 +1,27 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Wed, 28 Jan 2026 10:00:28 +0000
-Message-ID: <483099.c3810248663@nixpkgs.nixlore.dev>
-In-Reply-To: <483099@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logfire: init at 4.6.0
+Date: Wed, 28 Jan 2026 10:02:28 +0000
+Message-ID: <483105.rc2735853776@nixpkgs.nixlore.dev>
+In-Reply-To: <483105.rc2723330872@nixpkgs.nixlore.dev>
+References: <483105@nixpkgs.nixlore.dev> <483105.rc2723330872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#issuecomment-3810248663
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483105#discussion_r2735853776
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/logfire/default.nix b/pkgs/development/python-modules/logfire/default.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +  sqlmodel,
+> +  structlog,
+> +  testcontainers,
+> +}:
+> +
+> +let
+> +  logfire-api = callPackage ./logfire-api.nix { };
+> +in
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483099`
-Commit: `106b409db9ddef81a61b56e87db46a4830a1f460`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- zotero
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Done
