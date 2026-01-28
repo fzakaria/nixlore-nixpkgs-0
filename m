@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.fzy: simplify checkPhase
-Date: Wed, 28 Jan 2026 20:50:18 +0000
-Message-ID: <484846.c3813864103@nixpkgs.nixlore.dev>
-In-Reply-To: <484846@nixpkgs.nixlore.dev>
-References: <484846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtfedit: use scopes as arguments, remove all-packages.nix override
+Date: Wed, 28 Jan 2026 20:50:28 +0000
+Message-ID: <484596.r3719090295@nixpkgs.nixlore.dev>
+In-Reply-To: <484596@nixpkgs.nixlore.dev>
+References: <484596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484846#issuecomment-3813864103
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484596#pullrequestreview-3719090295
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See check phase running still and builds fine for supported versions.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
