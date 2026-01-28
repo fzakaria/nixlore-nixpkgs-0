@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: fix eval for native LLVM
-Date: Wed, 28 Jan 2026 17:38:03 +0000
-Message-ID: <463361.rc2737766887@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 17:39:46 +0000
+Message-ID: <463361.rc2737773586@nixpkgs.nixlore.dev>
 In-Reply-To: <463361.rc2736522896@nixpkgs.nixlore.dev>
 References: <463361@nixpkgs.nixlore.dev> <463361.rc2736522896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2737766887
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463361#discussion_r2737773586
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -              cp -a '${prevStage.bintools.bintools}'/bin/* "$out"/bin/
 > +              cp -a '${prevStage.binutils.bintools}'/bin/* "$out"/bin/
 
-No, that's what `bintools` is. binutils is GNU binutils.
+Huh, I'll have to take a look at what I did. It might've been an infinite recursion thing. I'm traveling right now so I won't be able to look at it for some time.
