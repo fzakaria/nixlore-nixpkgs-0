@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] or-tools: fix python installation in sandbox
-Date: Wed, 28 Jan 2026 19:41:39 +0000
-Message-ID: <483150.c3813489814@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 19:45:28 +0000
+Message-ID: <483150.c3813509599@nixpkgs.nixlore.dev>
 In-Reply-To: <483150@nixpkgs.nixlore.dev>
 References: <483150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3813489814
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483150#issuecomment-3813509599
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Maybe @NickCao, @eljamm, @drupol or @imincik can help?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2753
+I have a lot of PRs waiting for this one:
+https://github.com/NixOS/nixpkgs/pulls/gonsolo
