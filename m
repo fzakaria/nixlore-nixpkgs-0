@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "av-gal" <av-gal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: 5.0.9 -> 5.0.10
-Date: Wed, 28 Jan 2026 10:38:04 +0000
-Message-ID: <484255.merged.1769596684@nixpkgs.nixlore.dev>
-In-Reply-To: <484255@nixpkgs.nixlore.dev>
-References: <484255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
+Date: Wed, 28 Jan 2026 10:39:13 +0000
+Message-ID: <484145.c3810512055@nixpkgs.nixlore.dev>
+In-Reply-To: <484145@nixpkgs.nixlore.dev>
+References: <484145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484255
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145#issuecomment-3810512055
+X-GitHub-Login: av-gal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab8709fb1c219aad30a18edbd91aa8dada1f07a3.
+We should add a deprecation warning to the `wine` package since users are now expected to load 32-bit programs through `wine64`. Ideally we would also make that change in all the `nixpkgs` derivations that depend on wine.
+
+Otherwise I think this is fine? I believe the `winbox` build is failing because the `wine64` executable got renamed to `wine`, so hopefully that isn't too much work to fix.
