@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oracle.oracle-java: 25.0.0 -> 25.0.1
-Date: Wed, 28 Jan 2026 22:32:06 +0000
-Message-ID: <484832.merged.1769639526@nixpkgs.nixlore.dev>
-In-Reply-To: <484832@nixpkgs.nixlore.dev>
-References: <484832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.82.57 -> 1.82.62
+Date: Wed, 28 Jan 2026 22:32:22 +0000
+Message-ID: <484836.merged.1769639542@nixpkgs.nixlore.dev>
+In-Reply-To: <484836@nixpkgs.nixlore.dev>
+References: <484836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484836
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c4e087b82d25bc563e69a2b8c8f58604212866.
+Merged into master as c0f35636964dab7b18a5c03664a056da8e18b4ab.
