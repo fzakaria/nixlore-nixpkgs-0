@@ -1,15 +1,17 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.playwright: 1.56.0 -> 1.57.0
-Date: Tue, 27 Jan 2026 06:20:29 +0000
-Message-ID: <473526.closed.1769494829@nixpkgs.nixlore.dev>
-In-Reply-To: <473526@nixpkgs.nixlore.dev>
-References: <473526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: Allow multiarch builds to work
+Date: Wed, 28 Jan 2026 18:52:55 +0000
+Message-ID: <473267.rc2738055182@nixpkgs.nixlore.dev>
+In-Reply-To: <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
+References: <473267@nixpkgs.nixlore.dev> <473267.patch.dd173a4c8f3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473526
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473267#discussion_r2738055182
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
+
+I just stumbled upon this flag; how does it interact with this?
