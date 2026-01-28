@@ -1,43 +1,117 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-hostname: 0.0.1-unstable-2026-01-08 -> 0-unstable-2026-01-28
-Date: Wed, 28 Jan 2026 19:10:20 +0000
-Message-ID: <484818.patch.490aeb65c09e@nixpkgs.nixlore.dev>
-In-Reply-To: <484818@nixpkgs.nixlore.dev>
-References: <484818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
+Date: Wed, 28 Jan 2026 19:10:46 +0000
+Message-ID: <484805.c3813346122@nixpkgs.nixlore.dev>
+In-Reply-To: <484805@nixpkgs.nixlore.dev>
+References: <484805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484818/commits/490aeb65c09e17eac71bc97fbaec95b3ee2be1ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3813346122
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-hostname/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/uu/uutils-hostname/package.nix b/pkgs/by-name/uu/uutils-hostname/package.nix
-index f9de647f54b9..8d4b85bf4b76 100644
---- a/pkgs/by-name/uu/uutils-hostname/package.nix
-+++ b/pkgs/by-name/uu/uutils-hostname/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-hostname";
--  version = "0.0.1-unstable-2026-01-08";
-+  version = "0-unstable-2026-01-28";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "hostname";
--    rev = "a5590e823e2cb488ad14f61dee92e04cb4dc2704";
--    hash = "sha256-nWRkqONxbSwhphULpM+m14H/DSPmM4XdLJ7q2D4kooo=";
-+    rev = "99bba3d33b03da1ff7d961d542ad5804d007b76c";
-+    hash = "sha256-f5LTvSsBsFbK9+MMiJQRvY2ze1t4qE2mEUsV0+2oO9A=";
-   };
- 
--  cargoHash = "sha256-1H4h01IqLVZrXNjnI36lGgsmg8rxHDAn9sbuvUxqPEQ=";
-+  cargoHash = "sha256-nbpyflP4J6V6aEeCp5I+FP2NNmXDS4JhbGWUBbOyJEc=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484805`
+Commit: `55f4b296c09ab08a2ddb006333b555d7c9b5792b`
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python314Packages.eth-tester
+- python314Packages.eth-tester.dist
+- python314Packages.py-evm
+- python314Packages.py-evm.dist
+- python314Packages.slither-analyzer
+- python314Packages.slither-analyzer.dist
+- python314Packages.web3
+- python314Packages.web3.dist
+
+  :white_check_mark: 54 packages built:
+
+- python313Packages.cytoolz
+- python313Packages.cytoolz.dist
+- python313Packages.eth-abi
+- python313Packages.eth-abi.dist
+- python313Packages.eth-account
+- python313Packages.eth-account.dist
+- python313Packages.eth-keyfile
+- python313Packages.eth-keyfile.dist
+- python313Packages.eth-keys
+- python313Packages.eth-keys.dist
+- python313Packages.eth-rlp
+- python313Packages.eth-rlp.dist
+- python313Packages.eth-tester
+- python313Packages.eth-tester.dist
+- python313Packages.eth-utils
+- python313Packages.eth-utils.dist
+- python313Packages.hexbytes
+- python313Packages.hexbytes.dist
+- python313Packages.py-ecc
+- python313Packages.py-ecc.dist
+- python313Packages.py-evm
+- python313Packages.py-evm.dist
+- python313Packages.rlp
+- python313Packages.rlp.dist
+- slither-analyzer (python313Packages.slither-analyzer)
+- slither-analyzer.dist (python313Packages.slither-analyzer.dist)
+- python313Packages.textacy
+- python313Packages.textacy.dist
+- python313Packages.trie
+- python313Packages.trie.dist
+- python313Packages.web3
+- python313Packages.web3.dist
+- python314Packages.cytoolz
+- python314Packages.cytoolz.dist
+- python314Packages.eth-abi
+- python314Packages.eth-abi.dist
+- python314Packages.eth-account
+- python314Packages.eth-account.dist
+- python314Packages.eth-keyfile
+- python314Packages.eth-keyfile.dist
+- python314Packages.eth-keys
+- python314Packages.eth-keys.dist
+- python314Packages.eth-rlp
+- python314Packages.eth-rlp.dist
+- python314Packages.eth-utils
+- python314Packages.eth-utils.dist
+- python314Packages.hexbytes
+- python314Packages.hexbytes.dist
+- python314Packages.py-ecc
+- python314Packages.py-ecc.dist
+- python314Packages.rlp
+- python314Packages.rlp.dist
+- python314Packages.trie
+- python314Packages.trie.dist
+
+---
+
+Error logs: `aarch64-darwin`
+
+python314Packages.py-evm
+<pre>4.79s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-MuirGlacierVM-186120]
+4.15s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-BerlinVM-186120]
+4.08s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-LondonVM-186120]
+2.83s call     tests/database/test_eth1_chaindb.py::test_chaindb_get_receipt_and_tx_by_index[MiningChain-BerlinVM]
+2.80s call     tests/database/test_eth1_chaindb.py::test_chaindb_persist_unexecuted_block[MiningChain-MiningChain-ByzantiumVM-False]
+=========================== short test summary info ============================
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[FrontierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MainnetHomesteadVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[TangerineWhistleVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[SpuriousDragonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ByzantiumVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[PetersburgVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[IstanbulVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MuirGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[BerlinVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[LondonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ArrowGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[GrayGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ParisVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+== 13 failed, 4643 passed, 363 skipped, 52 xfailed, 12712 warnings in 54.17s ===</pre>
