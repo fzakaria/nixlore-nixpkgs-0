@@ -1,17 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.6 -> 1.3.7
-Date: Wed, 28 Jan 2026 09:51:29 +0000
-Message-ID: <484365.c3810201671@nixpkgs.nixlore.dev>
-In-Reply-To: <484365@nixpkgs.nixlore.dev>
-References: <484365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
+Date: Wed, 28 Jan 2026 09:54:59 +0000
+Message-ID: <484539.rc2735813022@nixpkgs.nixlore.dev>
+In-Reply-To: <484539.patch.9a9b815e3074@nixpkgs.nixlore.dev>
+References: <484539@nixpkgs.nixlore.dev> <484539.patch.9a9b815e3074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484365#issuecomment-3810201671
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#discussion_r2735813022
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the installation of shell completions in the latest force push. This should fix building issues on `aarch64-linux`.
+> diff --git a/pkgs/development/ocaml-modules/xmlm/default.nix b/pkgs/development/ocaml-modules/xmlm/default.nix
 
-I'm currently unable to investigate the building issues on `x86_64-darwin`. Would be happy if someone could investigate.
+You may want to remove the `meta.broken` attribute.
