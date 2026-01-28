@@ -1,64 +1,61 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] rocmPackages: 7.1.1 -> 7.2.0
-Date: Wed, 28 Jan 2026 17:12:33 +0000
-Message-ID: <484792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rocmPackages.llvm: use clang config file instead of deprecated GCC_INSTALL_PREFIX
+Date: Wed, 28 Jan 2026 17:12:34 +0000
+Message-ID: <484792.patch.5f83595ff1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <484792@nixpkgs.nixlore.dev>
+References: <484792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484792/commits/5f83595ff1ea7e10ae0e7d01cc233d19f6dd5ae1
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issues encountered so far:
-
-- Broken standalone clang build due to emissary changes
-  - Worked around version in ROCm repo as it differs from the one that will be upstreamed, reviewed upstream PR llvm/llvm-project#175265 to try to make sure it doesn't cause standalone build issues
-- ~~Missing tags for some repos~~
-  - [x] rocMLIR https://github.com/ROCm/rocMLIR/issues/2218
-  - [x] rocsolver
-  - [x] hipsolver
-- Backported fix for loop unrolling perf issues https://github.com/ROCm/rocm-systems/issues/2865 https://github.com/ROCm/llvm-project/pull/1349
-
-Eval diff
-
-5f83595ff1ea (+0    -0    ~79  ) rocmPackages.llvm: use clang config file instead of deprecated GCC_INSTALL_PREFIX
-691e49259092 (+0    -0    ~92  ) rocmPackages: 7.1.1 -> 7.2.0
-331070f87dcc (+0    -0    ~82  ) rocmPackages.llvm: revert loop unrolling pessimisation
-3376d1efb517 (+0    -0    ~0   ) rocmPackages.miopen: add updateScript for DVC S3 kdb files
-3bc0e6a4c5fc (+0    -0    ~0   ) rocmPackages: sha256 = -> hash =
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484792
-base-commit: e5de12531e9cdfcac2da5573c91c97b3188a5160
+ .../development/rocm-modules/llvm/default.nix | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/rocm-modules/llvm/default.nix b/pkgs/development/rocm-modules/llvm/default.nix
+index 77be091e4c62..d6a54f3b5387 100644
+--- a/pkgs/development/rocm-modules/llvm/default.nix
++++ b/pkgs/development/rocm-modules/llvm/default.nix
+@@ -197,10 +197,23 @@ let
+         rm -rf $out/lib/cmake $out/lib/lib*.a
+         mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/linux/
+         ln -s $out/lib/linux/libclang_rt.* $out/lib/clang/${llvmMajorVersion}/lib/linux/
++        mkdir -p $out/lib/clang/${llvmMajorVersion}/lib/${stdenv.hostPlatform.config}/
++        for f in $out/lib/linux/*-${stdenv.hostPlatform.parsed.cpu.name}.*; do
++          [ -e "$f" ] || continue
++          base="$(basename "$f" | sed 's/-${stdenv.hostPlatform.parsed.cpu.name}\././')"
++          ln -sf "$f" "$out/lib/clang/${llvmMajorVersion}/lib/${stdenv.hostPlatform.config}/$base"
++        done
+ 
+         find $out -type f -exec sed -i "s|${cc.out}|$out|g" {} +
+         find $out -type f -exec sed -i "s|${cc.dev}|$out|g" {} +
+ 
++        # Clang config file: redirect resource dir to the sysroot (where compiler-rt
++        # lives) and set GCC install prefix for header/library search
++        cat > $out/bin/${stdenv.hostPlatform.config}.cfg <<CFG
++        -resource-dir=$out/lib/clang/${llvmMajorVersion}
++        ${lib.optionalString (!withLibcxx) "--gcc-toolchain=${gcc-prefix}"}
++        CFG
++
+         ${lib.getExe rdfind} -makesymlinks true ${
+           builtins.concatStringsSep " " (map (x: "${x}/lib") paths)
+         } $out/ # create links *within* the sysroot to save space
+@@ -376,13 +389,7 @@ overrideLlvmPackagesRocm (s: {
+         cmakeFlags =
+           # TODO: Remove in followup, tblgen now works correctly but would rebuild
+           (builtins.filter tablegenUsage old.cmakeFlags)
+-          ++ commonCmakeFlags
+-          ++ lib.optionals (!withLibcxx) [
+-            # FIXME: Config file in rocm-toolchain instead of GCC_INSTALL_PREFIX?
+-            # Expected to be fully removed eventually
+-            "-DUSE_DEPRECATED_GCC_INSTALL_PREFIX=ON"
+-            "-DGCC_INSTALL_PREFIX=${gcc-prefix}"
+-          ];
++          ++ commonCmakeFlags;
+         preFixup = ''
+           ${toString old.preFixup or ""}
+           moveToOutput "lib/lib*.a" "$dev"
