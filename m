@@ -1,50 +1,49 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.eio: drop rec
-Date: Wed, 28 Jan 2026 08:28:03 +0000
-Message-ID: <484659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.eio: drop rec
+Date: Wed, 28 Jan 2026 08:28:04 +0000
+Message-ID: <484659.patch.ad9fb7e738f1@nixpkgs.nixlore.dev>
+In-Reply-To: <484659@nixpkgs.nixlore.dev>
+References: <484659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484659/commits/ad9fb7e738f12a490394eb18fc207eed5074b5f2
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484659
-base-commit: 491ae2105e527b4900b37a5b52ece9593664d548
+ pkgs/development/ocaml-modules/eio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
+index f9714ee8fbf1..d666f11d4b45 100644
+--- a/pkgs/development/ocaml-modules/eio/default.nix
++++ b/pkgs/development/ocaml-modules/eio/default.nix
+@@ -42,13 +42,13 @@ let
+     }
+     ."${version}";
+ in
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "eio";
+   inherit version;
+   inherit (param) minimalOCamlVersion;
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml-multicore/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
++    url = "https://github.com/ocaml-multicore/eio/releases/download/v${version}/eio-${version}.tbz";
+     inherit (param) hash;
+   };
+ 
+@@ -75,8 +75,8 @@ buildDunePackage rec {
+   ];
+ 
+   meta = {
+-    homepage = "https://github.com/ocaml-multicore/${pname}";
+-    changelog = "https://github.com/ocaml-multicore/${pname}/raw/v${version}/CHANGES.md";
++    homepage = "https://github.com/ocaml-multicore/eio";
++    changelog = "https://github.com/ocaml-multicore/eio/raw/v${version}/CHANGES.md";
+     description = "Effects-Based Parallel IO for OCaml";
+     license = with lib.licenses; [ isc ];
+     maintainers = with lib.maintainers; [ toastal ];
