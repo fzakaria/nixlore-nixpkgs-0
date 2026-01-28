@@ -1,34 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: 6.18.6 -> 6.18.7
-Date: Wed, 28 Jan 2026 23:33:50 +0000
-Message-ID: <484898.patch.35559f3250df@nixpkgs.nixlore.dev>
-In-Reply-To: <484898@nixpkgs.nixlore.dev>
-References: <484898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/n8n: add custom nodes option
+Date: Wed, 28 Jan 2026 23:33:59 +0000
+Message-ID: <484577.r3719601909@nixpkgs.nixlore.dev>
+In-Reply-To: <484577@nixpkgs.nixlore.dev>
+References: <484577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484898/commits/35559f3250dfe2fa998a3599dd89cf4d62b412f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484577#pullrequestreview-3719601909
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 85dd9331c137..3f1efddf973d 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -23,9 +23,9 @@ let
-     };
-     # ./update-zen.py lqx
-     lqx = {
--      version = "6.18.6"; # lqx
-+      version = "6.18.7"; # lqx
-       suffix = "lqx1"; # lqx
--      sha256 = "18b5yw91k4m9cfa2gw6n07sw3xfnzs9xx7hb0ls26r4d8jn01lsq"; # lqx
-+      sha256 = "1wm1qzim11gka3fmfz3qxxhl1rjyy9jb6pjqh2q8fpg33g005wsh"; # lqx
-       isLqx = true;
-     };
-   };
+> I wonder if the custom node packages should be built in the n8n directory rather than their own?
+
+It should go separate directories, so the current one is good. Later we may move it into something like a [package set](https://github.com/NixOS/nixpkgs/pull/483432), but currently this is the best solution as otherwise you'd need to do `callPackage ../by-name/n8/n8n/xyz-plugin.nix { }` in `all-packages.nix` which is an anti-pattern.
+
+I briefly tested it, I see the carbone node in the web app.
