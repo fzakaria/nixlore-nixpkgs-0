@@ -1,67 +1,48 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildDunePackage: the OCaml compiler is being detected as a runtime dependency for some packages
-Date: Wed, 28 Jan 2026 07:58:58 +0000
-Message-ID: <484653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dokieli: 0-unstable-2026-01-10 -> 0-unstable-2026-01-22
+Date: Wed, 28 Jan 2026 08:02:30 +0000
+Message-ID: <484654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484653
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484654
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Supersedes https://github.com/NixOS/nixpkgs/pull/483442
 
-- Unstable (26.05)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-There is a problem with some OCaml packages that for some reason depend on the OCaml compiler at runtime, bloating the runtime closure (see screenshot running `nix-tree`). We probably need to address this in `buildDunePackage` and call `removeReferencesTo` by default.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-```
-nix run nixpkgs#nix-tree -- nixpkgs#ocamlPackages.eio
-```
-### Expected behaviour
-
-No OCaml compiler in the runtime closure.
-
-### Screenshots
-
-https://github.com/user-attachments/assets/7de7f873-8d0c-427b-adc2-f61042e8408b
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
-irrelevant
-
-### Notify maintainers
-
-@vbgl @ulrikstrid @stepbrobd
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/484653
+GitHub: https://github.com/NixOS/nixpkgs/pull/484654
+base-commit: 491ae2105e527b4900b37a5b52ece9593664d548
