@@ -1,15 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 34.0.0 -> 34.0.1
-Date: Wed, 28 Jan 2026 13:10:20 +0000
-Message-ID: <484605.merged.1769605820@nixpkgs.nixlore.dev>
-In-Reply-To: <484605@nixpkgs.nixlore.dev>
-References: <484605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 34.0.0 -> 34.0.1
+Date: Wed, 28 Jan 2026 13:10:55 +0000
+Message-ID: <484726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484605
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484726
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6147a15ec36ddf7530991ce180a2b0a4a70bd6c9.
+Bot-based backport to `release-25.11`, triggered by a label in #484605.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484726
+base-commit: 42db5b1aa4fd53e720c389049574d3eb655e14f7
