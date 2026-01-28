@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.smtml: 0.19.0 -> 0.20.0
-Date: Wed, 28 Jan 2026 00:42:23 +0000
-Message-ID: <484587.patch.14636de1f26d@nixpkgs.nixlore.dev>
-In-Reply-To: <484587@nixpkgs.nixlore.dev>
-References: <484587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-web: use explicit default values, remove override in all-packages.nix
+Date: Wed, 28 Jan 2026 00:43:18 +0000
+Message-ID: <484588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484587/commits/14636de1f26de67f42586cb35c0cf989a163ea38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484588
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/smtml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Split from #474456.
 
-diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
-index 612c0c442520..dacbbea29d8e 100644
---- a/pkgs/development/ocaml-modules/smtml/default.nix
-+++ b/pkgs/development/ocaml-modules/smtml/default.nix
-@@ -27,13 +27,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "smtml";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "formalsec";
-     repo = "smtml";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZS+SVmpmvUP2V3DTQ5+QNjFWgj3O3vFIST5c7CifIos=";
-+    hash = "sha256-VnkF+bZXeqaj9LSpyzqH5AM9EQsrW4Rlj5kvyTfYTKE=";
-   };
- 
-   minimalOCamlVersion = "4.14";
+This is a step towards #454525/#483820, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
+
+For more information, please see https://github.com/NixOS/nixpkgs/pull/483859#issuecomment-3799768711.
+
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484588
+base-commit: 1de2d90d5b1684e045bd5ac6f08affce0bce0578
