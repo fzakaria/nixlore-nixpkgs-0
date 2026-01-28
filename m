@@ -1,27 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windows10 theme
-Date: Wed, 28 Jan 2026 02:09:54 +0000
-Message-ID: <484334.rc2734554625@nixpkgs.nixlore.dev>
-In-Reply-To: <484334.patch.5e7796686b53@nixpkgs.nixlore.dev>
-References: <484334@nixpkgs.nixlore.dev> <484334.patch.5e7796686b53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] xen: patch with XSAs 477 and 479
+Date: Wed, 28 Jan 2026 02:13:22 +0000
+Message-ID: <484417.c3808559793@nixpkgs.nixlore.dev>
+In-Reply-To: <484417@nixpkgs.nixlore.dev>
+References: <484417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484334#discussion_r2734554625
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484417#issuecomment-3808559793
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/windows10-theme/package.nix b/pkgs/by-name/wi/windows10-theme/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  meta = {
-> +    description = "Windows 10 Light theme for Linux (GTK)";
-> +    homepage = "http://b00merang.weebly.com/windows-10.html";
-
-This url returns 404
+okay who broke eval this time? There's no way this is the cause of a Haskell build failure
