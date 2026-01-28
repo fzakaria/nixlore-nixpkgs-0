@@ -1,52 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.0.0 -> 2.0.1
-Date: Wed, 28 Jan 2026 18:22:27 +0000
-Message-ID: <484799.c3813040338@nixpkgs.nixlore.dev>
-In-Reply-To: <484799@nixpkgs.nixlore.dev>
-References: <484799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
+Date: Wed, 28 Jan 2026 18:22:28 +0000
+Message-ID: <484662.c3813040477@nixpkgs.nixlore.dev>
+In-Reply-To: <484662@nixpkgs.nixlore.dev>
+References: <484662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484799#issuecomment-3813040338
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3813040477
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > pl.path requires LuaFileSystem
+> 
+> I've seen that before in other context. Not sure why. Maybe some transitive deps not propagated or hidden. Or maybe the CPATH is different for 5.5 and it can't find it (I dont believe it but there are some changes in LUA_(C)PATH defaults between the interpreters)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484799`
-Commit: `60df6c3be1959b996ac6c976984f0ff5fb91f972`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- mistral-vibe
-- mistral-vibe.dist
+It means something went wrong loading luafilesystem.
+The penlight package wraps the `require` in a `pcall` and hides the real error message: 
+- https://github.com/lunarmodules/Penlight/issues/515
