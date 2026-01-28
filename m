@@ -1,17 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phantom: install .desktop, fix mainProgram
-Date: Wed, 28 Jan 2026 01:15:43 +0000
-Message-ID: <484599.r3714166225@nixpkgs.nixlore.dev>
-In-Reply-To: <484599@nixpkgs.nixlore.dev>
-References: <484599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: 2.8.3 -> 2.8.4
+Date: Wed, 28 Jan 2026 01:19:00 +0000
+Message-ID: <484593.r3714180713@nixpkgs.nixlore.dev>
+In-Reply-To: <484593@nixpkgs.nixlore.dev>
+References: <484593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484599#pullrequestreview-3714166225
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484593#pullrequestreview-3714180713
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+Approved.
 
-Please target `master` instead.
+Changelog looks good, NixOS tests pass.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
