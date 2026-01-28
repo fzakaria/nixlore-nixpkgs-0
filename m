@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.26 -> 0.9.27
-Date: Wed, 28 Jan 2026 10:34:17 +0000
-Message-ID: <484299.c3810472436@nixpkgs.nixlore.dev>
-In-Reply-To: <484299@nixpkgs.nixlore.dev>
-References: <484299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prrte: 3.0.12 -> 3.0.13
+Date: Wed, 28 Jan 2026 10:38:04 +0000
+Message-ID: <484209.merged.1769596684@nixpkgs.nixlore.dev>
+In-Reply-To: <484209@nixpkgs.nixlore.dev>
+References: <484209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484299#issuecomment-3810472436
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484209
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #484682
+Merged into staging as 3454ba0ed8556e1a2a4222bac5310ebc9719961f.
