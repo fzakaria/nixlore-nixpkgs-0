@@ -1,17 +1,25 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
-Date: Wed, 28 Jan 2026 18:31:11 +0000
-Message-ID: <484433.r3718336992@nixpkgs.nixlore.dev>
-In-Reply-To: <484433@nixpkgs.nixlore.dev>
-References: <484433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: enable darwin build
+Date: Wed, 28 Jan 2026 18:34:44 +0000
+Message-ID: <484459.rc2737977736@nixpkgs.nixlore.dev>
+In-Reply-To: <484459.rc2734795213@nixpkgs.nixlore.dev>
+References: <484459@nixpkgs.nixlore.dev> <484459.rc2734795213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484433#pullrequestreview-3718336992
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484459#discussion_r2737977736
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
+> @@ -45,16 +47,16 @@ stdenv.mkDerivation rec {
+>    outputs = [
+>      "out"
+>      "dev"
+> -    "layers"
+> -  ];
+> +  ]
+> +  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "layers";
 
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+Aw. Would be nice to cite an upstream issue for this.
