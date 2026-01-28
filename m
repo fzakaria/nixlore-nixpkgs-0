@@ -1,40 +1,35 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] pgpool: add versionCheckHook
-Date: Wed, 28 Jan 2026 23:43:55 +0000
-Message-ID: <484902.patch.90206203926d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pgpool: split out, dev, lib outputs
+Date: Wed, 28 Jan 2026 23:43:56 +0000
+Message-ID: <484902.patch.900ccdd56646@nixpkgs.nixlore.dev>
 In-Reply-To: <484902@nixpkgs.nixlore.dev>
 References: <484902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484902/commits/90206203926d9ea89c0ab84d8a8e54cfbbce98d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484902/commits/900ccdd5664689a69b4967797f784355281e46c5
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pg/pgpool/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/pg/pgpool/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/pg/pgpool/package.nix b/pkgs/by-name/pg/pgpool/package.nix
-index f9ab88668be0..cff4e00e938d 100644
+index cff4e00e938d..bb748758187b 100644
 --- a/pkgs/by-name/pg/pgpool/package.nix
 +++ b/pkgs/by-name/pg/pgpool/package.nix
-@@ -9,6 +9,7 @@
-   libxcrypt,
-   openssl,
-   pam,
-+  versionCheckHook,
-   withPam ? true,
- }:
+@@ -17,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "pgpool-II";
+   version = "4.7.1";
  
-@@ -63,6 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
++  outputs = [
++    "out"
++    "dev"
++    "lib"
++  ];
 +
-   meta = {
-     description = "Middleware that works between PostgreSQL servers and PostgreSQL clients";
-     homepage = "https://pgpool.net/";
+   src = fetchFromGitHub {
+     owner = "pgpool";
+     repo = "pgpool2";
