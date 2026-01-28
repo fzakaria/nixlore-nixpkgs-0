@@ -1,17 +1,28 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] modrinth-app-unwrapped: 0.10.26 -> 0.10.27, adopt
-Date: Wed, 28 Jan 2026 13:43:14 +0000
-Message-ID: <484433.r3716778359@nixpkgs.nixlore.dev>
-In-Reply-To: <484433@nixpkgs.nixlore.dev>
-References: <484433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlfluff: 3.5.0 -> 4.0.0
+Date: Wed, 28 Jan 2026 13:53:54 +0000
+Message-ID: <484336.c3811439516@nixpkgs.nixlore.dev>
+In-Reply-To: <484336@nixpkgs.nixlore.dev>
+References: <484336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484433#pullrequestreview-3716778359
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484336#issuecomment-3811439516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484336`
+Commit: `06e34737eb275abba8292dec72d86eaeba8d8144`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sqlfluff
+- sqlfluff.dist
