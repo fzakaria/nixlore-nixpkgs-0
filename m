@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python-updates] haskell.compiler.*: fix user's guide build with Sphinx 9
-Date: Wed, 28 Jan 2026 23:39:39 +0000
-Message-ID: <484745.c3814508152@nixpkgs.nixlore.dev>
-In-Reply-To: <484745@nixpkgs.nixlore.dev>
-References: <484745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.6.2 -> 12.6.3
+Date: Wed, 28 Jan 2026 23:41:45 +0000
+Message-ID: <484872.merged.1769643705@nixpkgs.nixlore.dev>
+In-Reply-To: <484872@nixpkgs.nixlore.dev>
+References: <484872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484745#issuecomment-3814508152
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484872
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/nixpkgs-ci
+Merged into master as 71b1eea8b5b204eb5c85da37d988403818beeb99.
