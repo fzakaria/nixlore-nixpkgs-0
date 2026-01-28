@@ -1,21 +1,17 @@
-From: "jacg" <jacg@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] include nixpkgs-unstable channel blockers in nixos-unstable channel blockers
-Date: Wed, 28 Jan 2026 15:12:59 +0000
-Message-ID: <460097.r3717252137@nixpkgs.nixlore.dev>
-In-Reply-To: <460097@nixpkgs.nixlore.dev>
-References: <460097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: boost187 -> boost189
+Date: Wed, 28 Jan 2026 15:53:26 +0000
+Message-ID: <460515.c3812116945@nixpkgs.nixlore.dev>
+In-Reply-To: <460515@nixpkgs.nixlore.dev>
+References: <460515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460097#pullrequestreview-3717252137
-X-GitHub-Login: jacg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460515#issuecomment-3812116945
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here's a PR (targeting `master`) for `boost190`:
 
-Seems both simple enough and useful.
-
-LGTM.
-
-Reviewed-by: jacg <jacg@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/pull/484767
