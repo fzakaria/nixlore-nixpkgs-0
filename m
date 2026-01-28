@@ -1,27 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pantheon.switchboard-with-plugs: enable strictDeps
-Date: Wed, 28 Jan 2026 23:04:25 +0000
-Message-ID: <484270.rc2738973578@nixpkgs.nixlore.dev>
-In-Reply-To: <484270.rc2734489002@nixpkgs.nixlore.dev>
-References: <484270@nixpkgs.nixlore.dev> <484270.rc2734489002@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 23:04:33 +0000
+Message-ID: <484270.r3719580856@nixpkgs.nixlore.dev>
+In-Reply-To: <484270@nixpkgs.nixlore.dev>
+References: <484270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484270#discussion_r2738973578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484270#pullrequestreview-3719580856
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
-> @@ -47,11 +48,12 @@ stdenv.mkDerivation {
-> [...]
->    allowSubstitutes = false;
-> +  strictDeps = true;
->  
->    installPhase = ''
->      mkdir -p $out
->      for i in $(cat $pathsPath); do
-> -      ${lndir}/bin/lndir -silent $i $out
-> +      lndir -silent $i $out
+Approved.
 
-I see.. hm..
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
