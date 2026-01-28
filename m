@@ -1,48 +1,147 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] various: migrate packages to by-name
-Date: Wed, 28 Jan 2026 16:01:01 +0000
-Message-ID: <484768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] devbox: migrate to by-name
+Date: Wed, 28 Jan 2026 16:01:02 +0000
+Message-ID: <484768.patch.b60b7185e424@nixpkgs.nixlore.dev>
+In-Reply-To: <484768@nixpkgs.nixlore.dev>
+References: <484768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484768/commits/b60b7185e4243aa49333af61eaeee45419ca050a
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate packages and overrides from top-level to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484768
-base-commit: 292000313985efc2807ed4e996b9af8b1e710568
+ pkgs/by-name/de/devbox/package.nix        | 50 +++++++++++++++++++++++
+ pkgs/development/tools/devbox/default.nix | 50 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 50 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/de/devbox/package.nix
+ delete mode 100644 pkgs/development/tools/devbox/default.nix
+
+diff --git a/pkgs/by-name/de/devbox/package.nix b/pkgs/by-name/de/devbox/package.nix
+new file mode 100644
+index 000000000000..b933646dcb14
+--- /dev/null
++++ b/pkgs/by-name/de/devbox/package.nix
+@@ -0,0 +1,50 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  lib,
++  stdenv,
++}:
++buildGoModule (finalAttrs: {
++  pname = "devbox";
++  version = "0.16.0";
++
++  src = fetchFromGitHub {
++    owner = "jetify-com";
++    repo = "devbox";
++    tag = finalAttrs.version;
++    hash = "sha256-+OsFKBtc4UkkI37YJM9uKIJZC1+KkuDJJKjipRzyF7k=";
++  };
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X go.jetify.com/devbox/internal/build.Version=${finalAttrs.version}"
++  ];
++
++  subPackages = [ "cmd/devbox" ];
++
++  # integration tests want file system access
++  doCheck = false;
++
++  vendorHash = "sha256-0lDPK9InxoQzndmQvhKCYvqEt2NL2A+rt3sGg+o1HTY=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd devbox \
++      --bash <($out/bin/devbox completion bash) \
++      --fish <($out/bin/devbox completion fish) \
++      --zsh <($out/bin/devbox completion zsh)
++  '';
++
++  meta = {
++    description = "Instant, easy, predictable shells and containers";
++    homepage = "https://www.jetify.com/devbox";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      lagoja
++      madeddie
++    ];
++  };
++})
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+deleted file mode 100644
+index b933646dcb14..000000000000
+--- a/pkgs/development/tools/devbox/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{
+-  buildGoModule,
+-  fetchFromGitHub,
+-  installShellFiles,
+-  lib,
+-  stdenv,
+-}:
+-buildGoModule (finalAttrs: {
+-  pname = "devbox";
+-  version = "0.16.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "jetify-com";
+-    repo = "devbox";
+-    tag = finalAttrs.version;
+-    hash = "sha256-+OsFKBtc4UkkI37YJM9uKIJZC1+KkuDJJKjipRzyF7k=";
+-  };
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X go.jetify.com/devbox/internal/build.Version=${finalAttrs.version}"
+-  ];
+-
+-  subPackages = [ "cmd/devbox" ];
+-
+-  # integration tests want file system access
+-  doCheck = false;
+-
+-  vendorHash = "sha256-0lDPK9InxoQzndmQvhKCYvqEt2NL2A+rt3sGg+o1HTY=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd devbox \
+-      --bash <($out/bin/devbox completion bash) \
+-      --fish <($out/bin/devbox completion fish) \
+-      --zsh <($out/bin/devbox completion zsh)
+-  '';
+-
+-  meta = {
+-    description = "Instant, easy, predictable shells and containers";
+-    homepage = "https://www.jetify.com/devbox";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      lagoja
+-      madeddie
+-    ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9367873dca2..399ff44754ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5963,8 +5963,6 @@ with pkgs;
+ 
+   dbt = with python3Packages; toPythonApplication dbt-core;
+ 
+-  devbox = callPackage ../development/tools/devbox { buildGoModule = buildGo124Module; };
+-
+   libcxx = llvmPackages.libcxx;
+ 
+   libgcc = stdenv.cc.cc.libgcc or null;
