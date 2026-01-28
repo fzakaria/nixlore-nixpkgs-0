@@ -1,53 +1,65 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quickjs{,-ng}: react to CVE-2026-1144 and CVE-2026-1145
-Date: Wed, 28 Jan 2026 22:33:11 +0000
-Message-ID: <484886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quickjs-ng: fix CVE-2026-1144, CVE-2026-1145
+Date: Wed, 28 Jan 2026 22:33:12 +0000
+Message-ID: <484886.patch.b06212255ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <484886@nixpkgs.nixlore.dev>
+References: <484886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484886/commits/b06212255ad4d5aa90958cb57d086708e34ffc45
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
+These vulnerabilities affect quickjs-ng 0.11.0 and earlier:
 
-Marks `quickjs` as vulnerable, and pulls two commits from upstream `quickjs-ng` fixing these issues.
+- CVE-2026-1145: heap-based buffer overflow in js_typed_array_constructor_ta
+  https://github.com/quickjs-ng/quickjs/issues/1305
 
-Closes #482190
-Closes #482191
+- CVE-2026-1144: use-after-free in Atomics Ops Handler
+  https://github.com/quickjs-ng/quickjs/issues/1301
+  https://github.com/quickjs-ng/quickjs/issues/1302
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Apply upstream patches as no new release is available yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484886
-base-commit: c0f35636964dab7b18a5c03664a056da8e18b4ab
+ pkgs/by-name/qu/quickjs-ng/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/qu/quickjs-ng/package.nix b/pkgs/by-name/qu/quickjs-ng/package.nix
+index 889c7d2b052b..26e9f5fc2ce4 100644
+--- a/pkgs/by-name/qu/quickjs-ng/package.nix
++++ b/pkgs/by-name/qu/quickjs-ng/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   stdenv,
+   testers,
+   texinfo,
+@@ -18,6 +19,24 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Mb0YyxTWU6a8HFTVBmlJ5yGEDmjKXHqTSszAvb8Y01U=";
+   };
+ 
++  patches = [
++    # CVE-2026-1145: Fix heap buffer overflow in js_typed_array_constructor_ta
++    # https://github.com/quickjs-ng/quickjs/issues/1305
++    (fetchpatch {
++      name = "CVE-2026-1145.patch";
++      url = "https://github.com/quickjs-ng/quickjs/commit/53aebe66170d545bb6265906fe4324e4477de8b4.patch";
++      hash = "sha256-PObMEqIush07mQ7YcoFUJ3rXitOlEU0tCsgVi6P2zW0=";
++    })
++    # CVE-2026-1144: Fix OOB access in atomic ops
++    # https://github.com/quickjs-ng/quickjs/issues/1301
++    # https://github.com/quickjs-ng/quickjs/issues/1302
++    (fetchpatch {
++      name = "CVE-2026-1144.patch";
++      url = "https://github.com/quickjs-ng/quickjs/commit/ea3e9d77454e8fc9cb3ef3c504e9c16af5a80141.patch";
++      hash = "sha256-ph6U+Mz7gxR4RWEtc+XU5fO6qjApQTqqW5dzwnOqTdc=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "bin"
