@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.7.1 -> 0.7.2
-Date: Wed, 28 Jan 2026 22:41:31 +0000
-Message-ID: <484878.r3719514482@nixpkgs.nixlore.dev>
-In-Reply-To: <484878@nixpkgs.nixlore.dev>
-References: <484878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editorconfig-checker: 3.6.0 -> 3.6.1
+Date: Wed, 28 Jan 2026 22:42:41 +0000
+Message-ID: <484875.merged.1769640161@nixpkgs.nixlore.dev>
+In-Reply-To: <484875@nixpkgs.nixlore.dev>
+References: <484875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484878#pullrequestreview-3719514482
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484875
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Changes don't seem to be breaking.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as c38529621ebbbee409868575db18a9977829cbbb.
