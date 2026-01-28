@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lispPackages: update to Quicklisp 2026 01 01
-Date: Wed, 28 Jan 2026 02:09:40 +0000
-Message-ID: <484607.reopened.1769566180@nixpkgs.nixlore.dev>
-In-Reply-To: <484607@nixpkgs.nixlore.dev>
-References: <484607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: use scopes as arguments, remove all-packages.nix override
+Date: Wed, 28 Jan 2026 02:15:09 +0000
+Message-ID: <484590.r3714283104@nixpkgs.nixlore.dev>
+In-Reply-To: <484590@nixpkgs.nixlore.dev>
+References: <484590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484590#pullrequestreview-3714283104
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Reviewed-by: yzx9 <yzx9@users.noreply.github.com>
