@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nukeReferences/removeReferencesTo: use `replaceVarsWith` instead of `substituteAll`
-Date: Wed, 28 Jan 2026 16:28:12 +0000
-Message-ID: <484772.closed.1769617692@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 16:28:14 +0000
+Message-ID: <484772.reopened.1769617694@nixpkgs.nixlore.dev>
 In-Reply-To: <484772@nixpkgs.nixlore.dev>
 References: <484772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
