@@ -1,27 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Wed, 28 Jan 2026 10:46:31 +0000
-Message-ID: <479902.rc2736049832@nixpkgs.nixlore.dev>
-In-Reply-To: <479902.rc2736017760@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev> <479902.rc2736017760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextflow: 24.08.0-edge -> 25.10.2
+Date: Wed, 28 Jan 2026 15:55:32 +0000
+Message-ID: <479574.c3812130747@nixpkgs.nixlore.dev>
+In-Reply-To: <479574@nixpkgs.nixlore.dev>
+References: <479574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2736049832
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479574#issuecomment-3812130747
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-> @@ -31,10 +31,10 @@ with haskellLib;
-> [...]
->      ;
->  
-> -  # https://github.com/fpco/streaming-commons/pull/84
-> -  streaming-commons = appendPatch (fetchpatch {
-> -    name = "fix-headers-case.patch";
-> -    url = "https://github.com/fpco/streaming-commons/commit/6da611f63e9e862523ce6ee53262ddbc9681ae24.patch";
-> -    sha256 = "sha256-giEQqXZfoiAvtCFohdgOoYna2Tnu5aSYAOUH8YVldi0=";
-> -  }) super.streaming-commons;
+## `nixpkgs-review` result
 
-Ah, https://github.com/NixOS/nixpkgs/pull/481185/changes/17a2ef318bce740bcb7a1fa64c88f3024ec06b5a says yes, so we should merge the other PR first and then rebase here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479574`
+Commit: `72d4e90639c3acd5d9bf80c7b7387b313931bcd5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nextflow
+- nf-test
