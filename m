@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.12.4.1582 -> 1.12.4.1602
-Date: Wed, 28 Jan 2026 12:19:55 +0000
-Message-ID: <484694.c3810998676@nixpkgs.nixlore.dev>
-In-Reply-To: <484694@nixpkgs.nixlore.dev>
-References: <484694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lx-music-desktop: bump electron to v40
+Date: Wed, 28 Jan 2026 12:21:25 +0000
+Message-ID: <484701.c3811004849@nixpkgs.nixlore.dev>
+In-Reply-To: <484701@nixpkgs.nixlore.dev>
+References: <484701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484694#issuecomment-3810998676
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484701#issuecomment-3811004849
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jlesquembre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jlesquembre is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 484701`
+Commit: [`ad3d53860616404baab8d54358e013153c293fea`](https://github.com/NixOS/nixpkgs/commit/ad3d53860616404baab8d54358e013153c293fea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad3d53860616404baab8d54358e013153c293fea..pull/484701/head))
+Merge: [`bce76bceaaf9ddc97f20adf8b8bebf2cda0f8832`](https://github.com/NixOS/nixpkgs/commit/bce76bceaaf9ddc97f20adf8b8bebf2cda0f8832)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/21437694689
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
