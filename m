@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-key-value-aio: drop pytest-xdist due to test crashes
-Date: Wed, 28 Jan 2026 20:45:19 +0000
-Message-ID: <484275.rc2738536606@nixpkgs.nixlore.dev>
-In-Reply-To: <484275.rc2738458592@nixpkgs.nixlore.dev>
-References: <484275@nixpkgs.nixlore.dev> <484275.rc2738458592@nixpkgs.nixlore.dev>
+Subject: Re: `fetchVsixFromVscodeMarketplace` hash instability
+Date: Wed, 28 Jan 2026 20:47:03 +0000
+Message-ID: <484547.c3813851459@nixpkgs.nixlore.dev>
+In-Reply-To: <484547@nixpkgs.nixlore.dev>
+References: <484547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484275#discussion_r2738536606
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484547#issuecomment-3813851459
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-key-value-aio/default.nix b/pkgs/development/python-modules/py-key-value-aio/default.nix
-> @@ -176,13 +182,18 @@ buildPythonPackage (finalAttrs: {
->    ++ finalAttrs.passthru.optional-dependencies.rocksdb
->    ++ finalAttrs.passthru.optional-dependencies.wrappers-encryption;
->  
-> +  # Worker crashes
-> +  # https://github.com/strawgate/py-key-value/issues/266
-> +
-
-Misunderstood what you wanted. (Did I look at the github diff? No. I was going by the email.)
-
-See if it looks right to you now.
+@qzylinra Oh, [I saw #477368](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR2OXRzMDMxZHB1ZGZ2YXdiNmt3czB3M2o0OTZ2ZjMzejRlNDEzYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/pJmnk86fXFNmrUb8LB/giphy.gif) but did not connect the dots, my apologies.
