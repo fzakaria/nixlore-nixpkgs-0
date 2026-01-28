@@ -1,44 +1,79 @@
-From: "Reylak-dev" <Reylak-dev@users.noreply.github.com>
+From: "Reylak" <ANGULO18112008@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] phantom: install .desktop, fix mainProgram
-Date: Wed, 28 Jan 2026 01:15:30 +0000
-Message-ID: <484599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] phantom: fix mainProgram, install.dekstop
+Date: Wed, 28 Jan 2026 01:15:31 +0000
+Message-ID: <484599.patch.e6b65d007f60@nixpkgs.nixlore.dev>
+In-Reply-To: <484599@nixpkgs.nixlore.dev>
+References: <484599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484599/commits/e6b65d007f60b1f45b31f5aca707328ecf7d8883
 X-GitHub-Login: Reylak-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484599
-base-commit: 8302c3565e18bbb09a4dab24e0858846adf16362
+ pkgs/by-name/ph/phantom/package.nix | 54 +++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phantom/package.nix
+
+diff --git a/pkgs/by-name/ph/phantom/package.nix b/pkgs/by-name/ph/phantom/package.nix
+new file mode 100644
+index 000000000000..def691125ec5
+--- /dev/null
++++ b/pkgs/by-name/ph/phantom/package.nix
+@@ -0,0 +1,54 @@
++{
++  stdenv,
++  fetchFromCodeberg,
++  qt6,
++  cmark-gfm,
++  cmake,
++  pkg-config,
++  lib,
++}:
++
++stdenv.mkDerivation {
++  pname = "phantom";
++  version = "0.0.0-unstable-2025-12-22";
++
++  src = fetchFromCodeberg {
++    owner = "ItsZariep";
++    repo = "Phantom";
++    rev = "7bba1e0a2d9b33d881fb999bb543324d14355505";
++    hash = "sha256-KjQX6Hxp4hcRJWRF/CDxZGQtzQqozGWxxHn0VpOzR0U=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    qt6.wrapQtAppsHook
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwebengine
++    cmark-gfm
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/applications $out/share/icons/hicolor/scalable/app
++    cp phantom-qt $out/bin
++    cp ../src/phantom-qt.desktop $out/share/applications
++    cp ../src/phantom.svg $out/share/icons/hicolor/scalable/app
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Markdown editor with support for multi-tab";
++    homepage = "https://codeberg.org/ItsZariep/Phantom";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "phantom-qt";
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ reylak ];
++  };
++}
