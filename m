@@ -1,37 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 0-unstable-2025-10-08 -> 0-unstable-2025-12-01
-Date: Wed, 28 Jan 2026 18:34:25 +0000
-Message-ID: <484811.patch.0a8d7c89a52e@nixpkgs.nixlore.dev>
-In-Reply-To: <484811@nixpkgs.nixlore.dev>
-References: <484811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
+Date: Wed, 28 Jan 2026 18:36:10 +0000
+Message-ID: <484742.c3813116588@nixpkgs.nixlore.dev>
+In-Reply-To: <484742@nixpkgs.nixlore.dev>
+References: <484742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484811/commits/0a8d7c89a52ecc90617fcf70ce08ba6c1b53325b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#issuecomment-3813116588
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gn/package.nix b/pkgs/by-name/gn/gn/package.nix
-index f3fc70734fd7..edfc0f2536e5 100644
---- a/pkgs/by-name/gn/gn/package.nix
-+++ b/pkgs/by-name/gn/gn/package.nix
-@@ -11,11 +11,11 @@
-   version ?
-     # This is a workaround for update-source-version to be able to update this
-     let
--      _version = "0-unstable-2025-10-08";
-+      _version = "0-unstable-2025-12-01";
-     in
-     _version,
--  rev ? "07d3c6f4dc290fae5ca6152ebcb37d6815c411ab",
--  hash ? "sha256-kIPhfuJBQSISdRjloe0N2JrqvuVrEkNijb92/9zSE9I=",
-+  rev ? "6e0b557db44b3c164094e57687d20ba036a80667",
-+  hash ? "sha256-04h38X/hqWwMiAOVsVu4OUrt8N+S7yS/JXc5yvRGo1I=",
- }:
- 
- stdenv.mkDerivation {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484742`
+Commit: `5f006e07eb09fea600a2e926866c9a343ceb13ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
