@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] gnupg: 2.4.8 -> 2.4.9, update freepg patches
-Date: Wed, 28 Jan 2026 13:57:09 +0000
-Message-ID: <484725.reopened.1769608629@nixpkgs.nixlore.dev>
-In-Reply-To: <484725@nixpkgs.nixlore.dev>
-References: <484725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-25.11] php85: init at 8.5.2
+Date: Wed, 28 Jan 2026 13:57:21 +0000
+Message-ID: <484734.c3811461333@nixpkgs.nixlore.dev>
+In-Reply-To: <484734@nixpkgs.nixlore.dev>
+References: <484734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484725
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484734#issuecomment-3811461333
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This PR fails right now because of blackfire, so #484735 should be merged first
