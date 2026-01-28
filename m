@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] universal-android-debloater: 1.1.2 -> 1.2.0
-Date: Wed, 28 Jan 2026 16:22:18 +0000
-Message-ID: <484774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] universal-android-debloater: 1.1.2 -> 1.2.0
+Date: Wed, 28 Jan 2026 16:22:19 +0000
+Message-ID: <484774.patch.be362df5df30@nixpkgs.nixlore.dev>
+In-Reply-To: <484774@nixpkgs.nixlore.dev>
+References: <484774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484774/commits/be362df5df30a19d87abe8f4e17f8b0ddfc5ec09
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #480764.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0d0ebc8d4beb4eb1f8a9f1a6b3f69ae478c262a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484774
-base-commit: 67c0fb7d6ee085801b4e4655253d6f5c67d981bc
+ pkgs/by-name/un/universal-android-debloater/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
+index 3c4d1b9e9a34..f2f7f3a7cb1d 100644
+--- a/pkgs/by-name/un/universal-android-debloater/package.nix
++++ b/pkgs/by-name/un/universal-android-debloater/package.nix
+@@ -20,16 +20,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "universal-android-debloater";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Universal-Debloater-Alliance";
+     repo = "universal-android-debloater-next-generation";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DapPUvkI4y159gYbSGJQbbDfW+C0Ggvaxo45Qj3mLrQ=";
++    hash = "sha256-TGelOjwqTzYShZxXyPTTfkjAreFmZmrCF7jtp1UAfDw=";
+   };
+ 
+-  cargoHash = "sha256-eXbReRi/0h4UyJwIMI3GfHcQzX1E5Spoa4moMXtrBng=";
++  cargoHash = "sha256-RutiCWTkXnF7W86SnXRs+vI7dELrbdZXI62J8suZv5g=";
+ 
+   buildInputs = [
+     expat
