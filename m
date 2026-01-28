@@ -1,40 +1,159 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptsetup: 2.8.3 -> 2.8.4
-Date: Wed, 28 Jan 2026 00:56:40 +0000
-Message-ID: <484593.patch.9d0740c9a6d2@nixpkgs.nixlore.dev>
-In-Reply-To: <484593@nixpkgs.nixlore.dev>
-References: <484593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colord: 1.4.6 -> 1.4.8
+Date: Wed, 28 Jan 2026 00:57:47 +0000
+Message-ID: <484581.c3808362717@nixpkgs.nixlore.dev>
+In-Reply-To: <484581@nixpkgs.nixlore.dev>
+References: <484581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484593/commits/9d0740c9a6d23b3aa6e15d56fa63db3c46a16758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484581#issuecomment-3808362717
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/cryptsetup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-index d310ed986ca9..79a0af738ce0 100644
---- a/pkgs/by-name/cr/cryptsetup/package.nix
-+++ b/pkgs/by-name/cr/cryptsetup/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cryptsetup";
--  version = "2.8.3";
-+  version = "2.8.4";
- 
-   outputs = [
-     "bin"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       "mirror://kernel/linux/utils/cryptsetup/v${lib.versions.majorMinor finalAttrs.version}/"
-       + "cryptsetup-${finalAttrs.version}.tar.xz";
--    hash = "sha256-SoojuLnRoyUEUuQKzq1EIaA+RaOJVK0FlWNPQmaqgA8=";
-+    hash = "sha256-RD5G+JZMmsx4D0Va+7jiOqDo7X7FBM/FngT0BvoeioM=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484581`
+Commit: `9ab0e74748eccc200cce95378bdf4191ab7d0a13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 133 packages built:
+
+- adapta-gtk-theme
+- ansel
+- ayatana-indicator-session
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-session
+- budgie-session.debug
+- budgie-session.man
+- budgie-systemmonitor-applet
+- budgie-user-indicator-redux
+- cinnamon
+- cinnamon-control-center
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- cinnamon-settings-daemon
+- cinnamon-settings-daemon.dev
+- colord
+- colord-gtk
+- colord-gtk.dev
+- colord-gtk.devdoc
+- colord-gtk4
+- colord-gtk4.dev
+- colord-gtk4.devdoc
+- colord.dev
+- colord.devdoc
+- colord.installedTests
+- colord.man
+- darktable
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- gnome-browser-connector
+- gnome-color-manager
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-disk-utility
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-settings-daemon
+- gnome-settings-daemon48 (pantheon.gnome-settings-daemon)
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gthumb
+- img2pdf (python313Packages.img2pdf)
+- img2pdf.dist (python313Packages.img2pdf.dist)
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- manga-cli
+- marble-shell-theme
+- matrix-gtk-theme
+- mojave-gtk-theme
+- mutter
+- mutter.debug
+- mutter.dev
+- mutter.devdoc
+- mutter.man
+- mutter48 (pantheon.mutter)
+- mutter48.debug (pantheon.mutter.debug)
+- mutter48.dev (pantheon.mutter.dev)
+- mutter48.devdoc (pantheon.mutter.devdoc)
+- mutter48.man (pantheon.mutter.man)
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- pantheon-tweaks
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-monitor
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.elementary-settings-daemon
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+- paperless-ngx
+- paperless-ngx.dist
+- pdfarranger
+- pdfarranger.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- photoprism
+- pix
+- plakativ
+- plakativ.dist
+- python314Packages.img2pdf
+- python314Packages.img2pdf.dist
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
+- simple-scan
+- streamcontroller
+- themechanger
+- tokyonight-gtk-theme
+- vimix-gtk-themes
+- wingpanel-indicator-namarupa
+- xdg-desktop-portal-gtk
+- xfce4-settings
+- xiccd
