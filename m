@@ -1,32 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchPnpmDeps: fetcherVersion 3 hash is not consistent on github actions runners
-Date: Wed, 28 Jan 2026 00:16:27 +0000
-Message-ID: <484013.c3808232886@nixpkgs.nixlore.dev>
-In-Reply-To: <484013@nixpkgs.nixlore.dev>
-References: <484013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc-danmaku: init at 2.0.0
+Date: Wed, 28 Jan 2026 00:17:36 +0000
+Message-ID: <483731.c3808236084@nixpkgs.nixlore.dev>
+In-Reply-To: <483731@nixpkgs.nixlore.dev>
+References: <483731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484013#issuecomment-3808232886
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483731#issuecomment-3808236084
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently trying to reproduce it.
+> @Prince213 i would like to merge this, and i don't see anything that's done differently than the README instructs. can you be more specific?
 
-> These actions are run against commit https://github.com/diogotcorreia/dotfiles/commit/7766271a6fe7df93c1f44e146149971ef1a05ee6
+I don't mean to block this (which is why that was just a comment), but generally I do wish to see answers to each of the questions in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package for reference.
 
-I can't check this out locally after cloning the repo, I'll try https://github.com/diogotcorreia/dotfiles/commit/e0c05f5ef260117d0804391d412861133a7d827c instead with `discord-nordis` package as you said this is affected too.
-
-`discord-nordic` was built on GHA:
-- https://github.com/gepbird/diogotcorreia-dotfiles/actions/runs/21419792811/job/61676555766
-- https://github.com/gepbird/diogotcorreia-dotfiles/actions/runs/21419792811/job/61676648417
-- https://github.com/gepbird/diogotcorreia-dotfiles/actions/runs/21419792811/job/61676725150
-
-In an upterm session I also tried `nix run nixpkgs#stress -- --cpu 4` then rebuilding `discord-nordic.pnpmDeps` a few times, I couldn't reproduce the issue. In case you want to get the same environment as me, I was doing this on https://github.com/gepbird/diogotcorreia-dotfiles/tree/pnpm-repro-attempt.
-
-Maybe it's worth trying out older `fetcherVersions`, but I don't think that's related.
-
-Let me know if you can find a consistent reproducer.
-
-(I wonder if it was network related, for example the npm registry was silently misbehaving?)
+The author has answered them in the description.
