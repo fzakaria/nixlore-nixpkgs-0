@@ -1,48 +1,64 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nukeReferences/removeReferencesTo: use `replaceVarsWith` instead of `substituteAll`
-Date: Wed, 28 Jan 2026 16:21:09 +0000
-Message-ID: <484772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nukeReferences: use replaceVars instead of substituteAll
+Date: Wed, 28 Jan 2026 16:21:10 +0000
+Message-ID: <484772.patch.e8ab5d7699f9@nixpkgs.nixlore.dev>
+In-Reply-To: <484772@nixpkgs.nixlore.dev>
+References: <484772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484772/commits/e8ab5d7699f94bc294afaa6f1f3f862c52997451
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/237216
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484772
-base-commit: 840e8808b05f4be901ef12e07aa0c13944c18743
+ .../build-support/nuke-references/default.nix | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/build-support/nuke-references/default.nix b/pkgs/build-support/nuke-references/default.nix
+index 13f2061b5aa8..de073598380f 100644
+--- a/pkgs/build-support/nuke-references/default.nix
++++ b/pkgs/build-support/nuke-references/default.nix
+@@ -8,9 +8,19 @@
+   stdenvNoCC,
+   perl,
+   signingUtils,
++  replaceVars,
+   shell ? stdenvNoCC.shell,
+ }:
+-
++let
++  nuke-refs = replaceVars ./nuke-refs.sh {
++    inherit perl; # FIXME: get rid of perl dependency.
++    inherit (builtins) storeDir;
++    shell = lib.getBin shell + (shell.shellPath or "");
++    signingUtils = lib.optionalString (
++      stdenvNoCC.targetPlatform.isDarwin && stdenvNoCC.targetPlatform.isAarch64
++    ) signingUtils;
++  };
++in
+ stdenvNoCC.mkDerivation {
+   name = "nuke-references";
+ 
+@@ -22,19 +32,8 @@ stdenvNoCC.mkDerivation {
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+-    substituteAll ${./nuke-refs.sh} $out/bin/nuke-refs
+-    chmod a+x $out/bin/nuke-refs
++    install -Dm755 ${nuke-refs} $out/bin/nuke-refs
+   '';
+ 
+-  # FIXME: get rid of perl dependency.
+-  env = {
+-    inherit perl;
+-    inherit (builtins) storeDir;
+-    shell = lib.getBin shell + (shell.shellPath or "");
+-    signingUtils = lib.optionalString (
+-      stdenvNoCC.targetPlatform.isDarwin && stdenvNoCC.targetPlatform.isAarch64
+-    ) signingUtils;
+-  };
+-
+   meta.mainProgram = "nuke-refs";
+ }
