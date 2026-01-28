@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.notobuilder: 0-unstable-2026-01-09 -> 0-unstable-2026-01-27
-Date: Wed, 28 Jan 2026 01:08:12 +0000
-Message-ID: <484595.merged.1769562492@nixpkgs.nixlore.dev>
-In-Reply-To: <484595@nixpkgs.nixlore.dev>
-References: <484595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium-cli: 0.31.0 -> 0.32.0
+Date: Wed, 28 Jan 2026 01:12:22 +0000
+Message-ID: <484578.merged.1769562742@nixpkgs.nixlore.dev>
+In-Reply-To: <484578@nixpkgs.nixlore.dev>
+References: <484578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484595
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d37db909e631cabc8482e975c6bbb43480617246.
+Merged into master as a2b602ac433c7d432320f3f0d1c87fd503bab04c.
