@@ -1,13 +1,13 @@
-From: "ltpie123" <ltpie123@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazykube: init at 0.10.3
-Date: Wed, 28 Jan 2026 17:23:35 +0000
-Message-ID: <484187.rc2737708480@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 17:40:27 +0000
+Message-ID: <484187.rc2737776032@nixpkgs.nixlore.dev>
 In-Reply-To: <484187.rc2734501771@nixpkgs.nixlore.dev>
 References: <484187@nixpkgs.nixlore.dev> <484187.rc2734501771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484187#discussion_r2737708480
-X-GitHub-Login: ltpie123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484187#discussion_r2737776032
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.asl20;
 > +    maintainers = [ ];
 
-I have created a second PR to add myself to the maintainers list, but it has yet to be approved
+Ideally, you include the commit in this PR. It's a bit unorthodox to make a PR for adding a maintainer
