@@ -1,39 +1,20 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellModules.haskellSrc2nix: move LANG and LOCALE_ARCHIVE into env
-Date: Wed, 28 Jan 2026 14:50:44 +0000
-Message-ID: <484750.patch.dfd6999195be@nixpkgs.nixlore.dev>
-In-Reply-To: <484750@nixpkgs.nixlore.dev>
-References: <484750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: disable installCheck on aarch64-linux when cudaSupport is enabled
+Date: Wed, 28 Jan 2026 14:53:27 +0000
+Message-ID: <484719.c3811757527@nixpkgs.nixlore.dev>
+In-Reply-To: <484719@nixpkgs.nixlore.dev>
+References: <484719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484750/commits/dfd6999195be22f095a10b7ecf9f64cdc93542e4
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484719#issuecomment-3811757527
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/make-package-set.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+> I'm not sure we should disable this, I recently experienced the same issue, which was a real one, and had to make alter the LD_LIBRARY_PATH to fix the issue.
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 4b66ccb6314f..8b72e52d2661 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -181,10 +181,12 @@ let
-         nativeBuildInputs = [ buildPackages.cabal2nix-unwrapped ];
-         preferLocalBuild = true;
-         allowSubstitutes = false;
--        LANG = "en_US.UTF-8";
--        LOCALE_ARCHIVE = pkgs.lib.optionalString (
--          buildPlatform.libc == "glibc"
--        ) "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-+        env = {
-+          LANG = "en_US.UTF-8";
-+        }
-+        // lib.optionalAttrs (buildPlatform.libc == "glibc") {
-+          LOCALE_ARCHIVE = "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-+        };
-       }
-       ''
-         export HOME="$TMP"
+The issue is that (in general*), the driver path (`/run/opengl-driver/`) is not accessible from within the nix sandbox.
+This means that any executable that will try to `dlopen` `libcuda.so` when started cannot be run in the sandbox.
+Now, I agree, this prevents us from knowing whether the package is properly packaged, with the right injection of the driver path.
+The best practice is to create a `passthru.gpuCheck` for that, so that it can be run in the [relevant Hydra jobset](https://hydra.nixos-cuda.org/jobset/nixos-cuda/cuda-gpu-checks-unstable), with access to a physical GPU.
