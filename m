@@ -1,48 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove TredwellGit
-Date: Wed, 28 Jan 2026 23:13:28 +0000
-Message-ID: <484894.patch.f441d0fcd833@nixpkgs.nixlore.dev>
-In-Reply-To: <484894@nixpkgs.nixlore.dev>
-References: <484894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/n8n: add custom nodes option
+Date: Wed, 28 Jan 2026 23:13:32 +0000
+Message-ID: <484577.rc2738999683@nixpkgs.nixlore.dev>
+In-Reply-To: <484577.patch.267c9bbb92df@nixpkgs.nixlore.dev>
+References: <484577@nixpkgs.nixlore.dev> <484577.patch.267c9bbb92df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484894/commits/f441d0fcd8332c8c0d90dc60ce710659e0bf7f7c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484577#discussion_r2738999683
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix  | 6 ------
- pkgs/by-name/in/inih/package.nix | 1 -
- 2 files changed, 7 deletions(-)
+> diff --git a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    hash = "sha256-Dvl+Kc04i+hQ8rciT7n3oS4rtgke+HEqUszJnQa7UA0=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-3VwejuSFGvJWNsitLKfVVpB8GnkTrrf/LLobNCpy8gU=";
+> +
+> +  meta = {
+> +    description = "n8n community node for rendering Word templates using Carbone.js";
+> +    homepage = "https://github.com/jreyesr/n8n-nodes-carbonejs";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 652942913ac8..edfa7f8939fc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27136,12 +27136,6 @@
-     githubId = 5623227;
-     name = "Quentin Boyer";
-   };
--  TredwellGit = {
--    email = "tredwell@tutanota.com";
--    github = "TredwellGit";
--    githubId = 61860346;
--    name = "Tredwell";
--  };
-   treemo = {
-     email = "matthieu.chevrier@treemo.fr";
-     github = "treemo";
-diff --git a/pkgs/by-name/in/inih/package.nix b/pkgs/by-name/in/inih/package.nix
-index a852a46aaa57..63ea1f9c9816 100644
---- a/pkgs/by-name/in/inih/package.nix
-+++ b/pkgs/by-name/in/inih/package.nix
-@@ -32,7 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/benhoyt/inih";
-     changelog = "https://github.com/benhoyt/inih/releases/tag/r${finalAttrs.version}";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ TredwellGit ];
-     platforms = lib.platforms.all;
-   };
- })
+```suggestion
+    homepage = "https://github.com/jreyesr/n8n-nodes-carbonejs";
+    changelog = "https://github.com/jreyesr/n8n-nodes-carbonejs/releases/tag/${finalAttrs.src.tag}";
+```
