@@ -1,27 +1,30 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] intel-llvm: init at unstable-2025-11-14
-Date: Wed, 28 Jan 2026 17:28:21 +0000
-Message-ID: <470035.rc2737730059@nixpkgs.nixlore.dev>
-In-Reply-To: <470035.rc2735233355@nixpkgs.nixlore.dev>
-References: <470035@nixpkgs.nixlore.dev> <470035.rc2735233355@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jan 2026 17:37:35 +0000
+Message-ID: <470035.rc2737765231@nixpkgs.nixlore.dev>
+In-Reply-To: <470035.patch.c29a1d038941@nixpkgs.nixlore.dev>
+References: <470035@nixpkgs.nixlore.dev> <470035.patch.c29a1d038941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#discussion_r2737730059
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470035#discussion_r2737765231
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-llvm/unwrapped.nix b/pkgs/by-name/in/intel-llvm/unwrapped.nix
-> @@ -0,0 +1,331 @@
+> diff --git a/pkgs/by-name/in/intel-llvm/unified-runtime.nix b/pkgs/by-name/in/intel-llvm/unified-runtime.nix
+> @@ -0,0 +1,188 @@
 > [...]
-> +      rocmGpuTargets
-> +      nativeCpuSupport
-> +      ;
-> +  };
-> +in
-> +# Tip: This build plays nice with ccacheStdenv.
-> +#      Replace stdenv here to make debugging less tedious.
-> +stdenv.mkDerivation (finalAttrs: {
+> +    cudatoolkit_joined
+> +  ]
+> +  ++ lib.optionals levelZeroSupport [
+> +    level-zero
+> +    intel-compute-runtime
+> +  ];
+> +
+> +  nativeCheckInputs = lib.optionals finalAttrs.doCheck [
 
-It should be possible to get it split apart. We've been able to do this to GCC as well.
+```suggestion
+  nativeCheckInputs = [
+```
+correct me if i am wrong but nativeCheckInputs are only evaluated when doCheck is enabled. I think this is unnecessary.
