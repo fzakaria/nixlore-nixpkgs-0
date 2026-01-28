@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.9.26 -> 0.9.27
-Date: Wed, 28 Jan 2026 10:34:17 +0000
-Message-ID: <484682.patch.f6c588a29b67@nixpkgs.nixlore.dev>
-In-Reply-To: <484682@nixpkgs.nixlore.dev>
-References: <484682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3: 3.0.18 -> 3.0.19
+Date: Wed, 28 Jan 2026 10:35:00 +0000
+Message-ID: <484641.merged.1769596500@nixpkgs.nixlore.dev>
+In-Reply-To: <484641@nixpkgs.nixlore.dev>
+References: <484641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484682/commits/f6c588a29b67a944fec9c8ed032fc099db6b4f1e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484641
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1785700e95a6dc554813d30e7aa77d2955cda7b5)
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 0b19d663b0b3..caf5c004dab9 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.9.26";
-+  version = "0.9.27";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-qvfMB62/0Hvc7m5h+QitvUcS6YZWAV1uGPg8JpCKPNU=";
-+    hash = "sha256-2ArneGmQZhEcFlPm5hlQkHR8wnok7bEzTYBkeR+Gk6U=";
-   };
- 
--  cargoHash = "sha256-3ncKhauappl1MR3EG1bwYVrwhM7gCFRcRyRvYrsDaok=";
-+  cargoHash = "sha256-Qx1oEqmYVpf2M36dsDCIn+xbkjkxlcAHCC+Vlokybf0=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Merged into master as d1cc6bdd4c12c79a7c834ae5e65be863b939ea53.
