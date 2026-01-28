@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.aqua/idea-community/pycharm-community/writerside: drop
-Date: Tue, 27 Jan 2026 17:44:14 +0000
-Message-ID: <478407.merged.1769535854@nixpkgs.nixlore.dev>
-In-Reply-To: <478407@nixpkgs.nixlore.dev>
-References: <478407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fints: 4.2.4 -> 5.0.0
+Date: Wed, 28 Jan 2026 04:34:30 +0000
+Message-ID: <478074.c3808893816@nixpkgs.nixlore.dev>
+In-Reply-To: <478074@nixpkgs.nixlore.dev>
+References: <478074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478074#issuecomment-3808893816
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 101dee4dfea68f5fb92ec7a614f34b513386f13d.
+Maybe we should use `pythonRelaxDeps` to unbreak pretix-banktool?
