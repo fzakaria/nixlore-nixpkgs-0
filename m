@@ -1,35 +1,41 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] nickel: fix cargoTestFlags/cargoBuildFlags for structuredAttrs
-Date: Wed, 28 Jan 2026 11:18:49 +0000
-Message-ID: <484699.patch.9d581f3e5510@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] rerun: fix cargoTestFlags/cargoBuildFlags for structuredAttrs
+Date: Wed, 28 Jan 2026 11:18:50 +0000
+Message-ID: <484699.patch.7ae692a50055@nixpkgs.nixlore.dev>
 In-Reply-To: <484699@nixpkgs.nixlore.dev>
 References: <484699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484699/commits/9d581f3e55101bbf88bdbbc23bc96f97c24a62f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484699/commits/7ae692a500553ef68183dd4f0da2e9f3ccb7c077
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nickel/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/rerun/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
-index 6d50a02eb1e2..081dafa00ab5 100644
---- a/pkgs/by-name/ni/nickel/package.nix
-+++ b/pkgs/by-name/ni/nickel/package.nix
-@@ -26,8 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-uCy/Qo92yZ4pjjgW64nWYH21EbdMMwGXP5522tl8MAE=";
+diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+index 3ff22223e4d5..b41153041177 100644
+--- a/pkgs/by-name/re/rerun/package.nix
++++ b/pkgs/by-name/re/rerun/package.nix
+@@ -58,10 +58,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-FrOo4+5S8JAlQSmDvH0omhOsG9PjZMvRejk9VHEucVY=";
  
    cargoBuildFlags = [
--    "-p nickel-lang-cli"
--    "-p nickel-lang-lsp"
+-    "--package rerun-cli"
+-    "--package rerun_c"
 +    "--package"
-+    "nickel-lang-cli"
++    "rerun-cli"
 +    "--package"
-+    "nickel-lang-lsp"
++    "rerun_c"
++  ];
++  cargoTestFlags = [
++    "--package"
++    "rerun-cli"
    ];
- 
-   nativeBuildInputs = [
+-  cargoTestFlags = [ "--package rerun-cli" ];
+   buildNoDefaultFeatures = true;
+   buildFeatures = [
+     "native_viewer"
