@@ -1,117 +1,52 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
-Date: Wed, 28 Jan 2026 19:20:20 +0000
-Message-ID: <484805.c3813385273@nixpkgs.nixlore.dev>
-In-Reply-To: <484805@nixpkgs.nixlore.dev>
-References: <484805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] offlineimap: 8.0.0 -> 8.0.1
+Date: Wed, 28 Jan 2026 19:21:55 +0000
+Message-ID: <484822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3813385273
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484822
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Since we use installer in `pypaInstallPhase`, we run into https://github.com/OfflineIMAP/offlineimap3/pull/225 and the fix applies verbatim.
 
-Command: `nixpkgs-review pr 484805`
-Commit: `55f4b296c09ab08a2ddb006333b555d7c9b5792b`
+For the `urllib3` dependency, although upstream [pins](https://github.com/OfflineIMAP/offlineimap3/blob/bcf2238db5ae6bbd241b05b2fb8efc1072b07193/pyproject.toml#L6) it to `urllib3~=1.25.9`, it's not actually used anywhere except this [contrib file](https://github.com/OfflineIMAP/offlineimap3/blob/master/contrib/internet-urllib3.py) so it's safe to relax. See https://github.com/OfflineIMAP/offlineimap3/pull/232.
 
----
-### `x86_64-linux`
+We're currently adding `certifi` from `testinternet` and `pysocks` for the optional proxy feature. I don't see any reason not to add the other [optional dependencies](https://github.com/OfflineIMAP/offlineimap3/blob/bcf2238db5ae6bbd241b05b2fb8efc1072b07193/pyproject.toml#L49-L53) (`keyring`, `portalocker`, `gssapi`).
 
-  :x: 8 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- python314Packages.eth-tester
-- python314Packages.eth-tester.dist
-- python314Packages.py-evm
-- python314Packages.py-evm.dist
-- python314Packages.slither-analyzer
-- python314Packages.slither-analyzer.dist
-- python314Packages.web3
-- python314Packages.web3.dist
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 54 packages built:
-
-- python313Packages.cytoolz
-- python313Packages.cytoolz.dist
-- python313Packages.eth-abi
-- python313Packages.eth-abi.dist
-- python313Packages.eth-account
-- python313Packages.eth-account.dist
-- python313Packages.eth-keyfile
-- python313Packages.eth-keyfile.dist
-- python313Packages.eth-keys
-- python313Packages.eth-keys.dist
-- python313Packages.eth-rlp
-- python313Packages.eth-rlp.dist
-- python313Packages.eth-tester
-- python313Packages.eth-tester.dist
-- python313Packages.eth-utils
-- python313Packages.eth-utils.dist
-- python313Packages.hexbytes
-- python313Packages.hexbytes.dist
-- python313Packages.py-ecc
-- python313Packages.py-ecc.dist
-- python313Packages.py-evm
-- python313Packages.py-evm.dist
-- python313Packages.rlp
-- python313Packages.rlp.dist
-- slither-analyzer (python313Packages.slither-analyzer)
-- slither-analyzer.dist (python313Packages.slither-analyzer.dist)
-- python313Packages.textacy
-- python313Packages.textacy.dist
-- python313Packages.trie
-- python313Packages.trie.dist
-- python313Packages.web3
-- python313Packages.web3.dist
-- python314Packages.cytoolz
-- python314Packages.cytoolz.dist
-- python314Packages.eth-abi
-- python314Packages.eth-abi.dist
-- python314Packages.eth-account
-- python314Packages.eth-account.dist
-- python314Packages.eth-keyfile
-- python314Packages.eth-keyfile.dist
-- python314Packages.eth-keys
-- python314Packages.eth-keys.dist
-- python314Packages.eth-rlp
-- python314Packages.eth-rlp.dist
-- python314Packages.eth-utils
-- python314Packages.eth-utils.dist
-- python314Packages.hexbytes
-- python314Packages.hexbytes.dist
-- python314Packages.py-ecc
-- python314Packages.py-ecc.dist
-- python314Packages.rlp
-- python314Packages.rlp.dist
-- python314Packages.trie
-- python314Packages.trie.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Error logs: `x86_64-linux`
-
-python314Packages.py-evm
-<pre>2.28s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-BerlinVM-186120]
-2.16s call     tests/core/consensus/test_pow_mining.py::test_mining_tools_proof_of_work_mining[GrayGlacierVM]
-2.11s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-IstanbulVM-186120]
-1.95s call     tests/core/chain-object/test_gas_estimation.py::test_estimate_gas_on_full_block[MiningChain-LondonVM-186120]
-1.82s call     tests/database/test_eth1_chaindb.py::test_chaindb_persist_unexecuted_block[MiningChain-MiningChain-FrontierVM-True]
-=========================== short test summary info ============================
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[FrontierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MainnetHomesteadVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[TangerineWhistleVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[SpuriousDragonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ByzantiumVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[PetersburgVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[IstanbulVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[MuirGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[BerlinVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[LondonVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ArrowGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[GrayGlacierVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-FAILED tests/core/opcodes/test_opcodes.py::test_selfdestruct_does_not_issue_deprecation_warning_pre_shanghai[ParisVM] - DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-== 13 failed, 4643 passed, 363 skipped, 52 xfailed, 12708 warnings in 47.11s ===</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/484822
+base-commit: 3f4a3c08f2f318ee29fc8a2689f390071a94aaf0
