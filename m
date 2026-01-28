@@ -1,25 +1,24 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Improve clang-tools wrapper
-Date: Wed, 28 Jan 2026 13:09:06 +0000
-Message-ID: <484705.rc2736562436@nixpkgs.nixlore.dev>
-In-Reply-To: <484705.rc2736502879@nixpkgs.nixlore.dev>
-References: <484705@nixpkgs.nixlore.dev> <484705.rc2736502879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gnupg: 2.4.8 -> 2.4.9, update freepg patches
+Date: Wed, 28 Jan 2026 13:10:06 +0000
+Message-ID: <484725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484705#discussion_r2736562436
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484725
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-> @@ -32,9 +50,9 @@ if [ "$extendcpath" = true ]; then
->    export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
->                                                   $(<@clang@/nix-support/libc-cflags))
-> 
-> -  export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-> -                                                                                        $(<@clang@/nix-support/libcxx-cxxflags) \
-> -                                                                                        $(<@clang@/nix-support/libc-cflags))
-> +  export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcxxpath ${NIX_CFLAGS_COMPILE} \
+Bot-based backport to `release-25.11`, triggered by a label in #475065.
 
-good point, updated
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484725
+base-commit: 48f7dd630ecd79b6443ad9c9c5aa56199452deca
