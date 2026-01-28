@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.arxiv: 2.3.1 -> 2.4.0
-Date: Wed, 28 Jan 2026 22:51:13 +0000
-Message-ID: <482463.merged.1769640673@nixpkgs.nixlore.dev>
-In-Reply-To: <482463@nixpkgs.nixlore.dev>
-References: <482463@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: librewolf-unwrapped-147.0-1
+Date: Wed, 28 Jan 2026 23:57:07 +0000
+Message-ID: <482250.c3814554700@nixpkgs.nixlore.dev>
+In-Reply-To: <482250@nixpkgs.nixlore.dev>
+References: <482250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482463
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3814554700
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9ae3b93daf98b6da4cb09daa951f5f603be3527.
+I might keep on looking deeper, but for now I made a PR given my current learnings and I guess I'd like to see how that behaves on hydra before I go further. The mem footprint should be already noticeably better, so maybe that will last us a long while.
