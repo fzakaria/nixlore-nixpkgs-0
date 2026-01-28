@@ -1,21 +1,67 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.129.0 -> 1.130.1
-Date: Wed, 28 Jan 2026 05:33:06 +0000
-Message-ID: <483732.c3809088592@nixpkgs.nixlore.dev>
-In-Reply-To: <483732@nixpkgs.nixlore.dev>
-References: <483732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naja: 0.3.4 -> 0.3.5
+Date: Wed, 28 Jan 2026 06:43:13 +0000
+Message-ID: <484044.r3714838499@nixpkgs.nixlore.dev>
+In-Reply-To: <484044@nixpkgs.nixlore.dev>
+References: <484044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483732#issuecomment-3809088592
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484044#pullrequestreview-3714838499
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much! I have mostly migrated to zed, so I am a bit slow on reviewing this... On the other hand, is pulsar going to be safe again, after:
-- https://github.com/pulsar-edit/pulsar/pull/1367
-- https://blog.pulsar-edit.dev/posts/20251202-savetheclocktower-pulsar-on-electron-30/
+Approved.
 
-is released? That would be great news and the package can be redistributed through hydra.
+## `nixpkgs-review` result for [#484044](https://github.com/NixOS/nixpkgs/pull/484044)
 
-**Update:** oh but it seems by Nixpkgs standard, electron 30 is probably still a bit too old (it would be difficult to build it from source).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484044`
+Commit: [`96904713bf666da26c714b130ba32457506bbdd2`](https://github.com/NixOS/nixpkgs/commit/96904713bf666da26c714b130ba32457506bbdd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96904713bf666da26c714b130ba32457506bbdd2..pull/484044/head))
+Merge: [`cdea69a248e35d94b51ef767712c5a36107a6414`](https://github.com/NixOS/nixpkgs/commit/cdea69a248e35d94b51ef767712c5a36107a6414)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21427409344
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- naja
+- naja.dev
+- naja.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- naja
+- naja.dev
+- naja.lib
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- naja
+- naja.dev
+- naja.lib
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- naja
+- naja.dev
+- naja.lib
+
+---
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
