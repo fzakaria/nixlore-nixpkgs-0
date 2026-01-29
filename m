@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python314Packages.python-roborock: 4.2.1 -> 4.8.0
-Date: Thu, 29 Jan 2026 22:33:49 +0000
-Message-ID: <485147.closed.1769726029@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 22:33:52 +0000
+Message-ID: <485147.reopened.1769726032@nixpkgs.nixlore.dev>
 In-Reply-To: <485147@nixpkgs.nixlore.dev>
 References: <485147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
