@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.fritzconnection: 1.15.0 -> 1.15.1
-Date: Thu, 29 Jan 2026 22:27:51 +0000
-Message-ID: <485141.merged.1769725671@nixpkgs.nixlore.dev>
-In-Reply-To: <485141@nixpkgs.nixlore.dev>
-References: <485141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.5.0 -> 0.5.1
+Date: Thu, 29 Jan 2026 22:28:12 +0000
+Message-ID: <485119.c3820751140@nixpkgs.nixlore.dev>
+In-Reply-To: <485119@nixpkgs.nixlore.dev>
+References: <485119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485141
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485119#issuecomment-3820751140
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f230bdfba162eaf2f6e683bb984246b30f69c7d.
+@GaetanLepage rebase  to fix CI issue https://github.com/NixOS/nixpkgs/pull/485118
