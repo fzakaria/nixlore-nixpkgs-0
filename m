@@ -1,22 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift on darwin
-Date: Thu, 29 Jan 2026 20:41:51 +0000
-Message-ID: <483584.c3820206344@nixpkgs.nixlore.dev>
-In-Reply-To: <483584@nixpkgs.nixlore.dev>
-References: <483584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add jrrom
+Date: Thu, 29 Jan 2026 21:43:32 +0000
+Message-ID: <484053.r3725207283@nixpkgs.nixlore.dev>
+In-Reply-To: <484053@nixpkgs.nixlore.dev>
+References: <484053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3820206344
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484053#pullrequestreview-3725207283
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So with https://github.com/corngood/nixpkgs/commit/67dedc2:
+Approved.
 
-- pure dev shell: success 1/1
-- impure dev shell: fail 1/1
-- sandboxed build: sucess 2/2
-- non-sandboxed build: success 1/1
-
-Is anyone able to test that patch and see if they either get success or more interesting output?
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
