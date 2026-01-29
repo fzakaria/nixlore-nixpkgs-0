@@ -1,12 +1,12 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] netbox_4_2: remove end of life package
-Date: Thu, 29 Jan 2026 18:56:44 +0000
-Message-ID: <485109.patch.36790b3952bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] netbox_4_3: remove end of life package
+Date: Thu, 29 Jan 2026 18:56:45 +0000
+Message-ID: <485109.patch.8b4b6f597761@nixpkgs.nixlore.dev>
 In-Reply-To: <485109@nixpkgs.nixlore.dev>
 References: <485109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485109/commits/36790b3952bddeb41fc1f82481c1166b5dbdd00b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485109/commits/8b4b6f5977616178ead858442cf18ccc4884f412
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/tests/all-tests.nix                     |   1 -
- .../ne/netbox_4_2/custom-static-root.patch    |  13 --
- pkgs/by-name/ne/netbox_4_2/package.nix        | 132 ------------------
- 3 files changed, 146 deletions(-)
- delete mode 100644 pkgs/by-name/ne/netbox_4_2/custom-static-root.patch
- delete mode 100644 pkgs/by-name/ne/netbox_4_2/package.nix
+ .../ne/netbox_4_3/custom-static-root.patch    |  13 --
+ pkgs/by-name/ne/netbox_4_3/package.nix        | 133 ------------------
+ 3 files changed, 147 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/netbox_4_3/custom-static-root.patch
+ delete mode 100644 pkgs/by-name/ne/netbox_4_3/package.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d7644f4254c2..e7f7433d0ea1 100644
+index e7f7433d0ea1..9cb4a0e01846 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
 @@ -1070,7 +1070,6 @@ in
    neo4j = runTest ./neo4j.nix;
    netbird = runTest ./netbird.nix;
    netbox-upgrade = runTest ./web-apps/netbox-upgrade.nix;
--  netbox_4_2 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_2; };
-   netbox_4_3 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_3; };
+-  netbox_4_3 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_3; };
    netbox_4_4 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_4; };
    netbox_4_5 = handleTest ./web-apps/netbox/default.nix { netbox = pkgs.netbox_4_5; };
-diff --git a/pkgs/by-name/ne/netbox_4_2/custom-static-root.patch b/pkgs/by-name/ne/netbox_4_2/custom-static-root.patch
+   netdata = runTest ./netdata.nix;
+diff --git a/pkgs/by-name/ne/netbox_4_3/custom-static-root.patch b/pkgs/by-name/ne/netbox_4_3/custom-static-root.patch
 deleted file mode 100644
 index c9219fa2b871..000000000000
---- a/pkgs/by-name/ne/netbox_4_2/custom-static-root.patch
+--- a/pkgs/by-name/ne/netbox_4_3/custom-static-root.patch
 +++ /dev/null
 @@ -1,13 +0,0 @@
 -diff --git a/netbox/netbox/settings.py b/netbox/netbox/settings.py
@@ -51,12 +51,12 @@ index c9219fa2b871..000000000000
 - STATIC_URL = f'/{BASE_PATH}static/'
 - STATICFILES_DIRS = (
 -     os.path.join(BASE_DIR, 'project-static', 'dist'),
-diff --git a/pkgs/by-name/ne/netbox_4_2/package.nix b/pkgs/by-name/ne/netbox_4_2/package.nix
+diff --git a/pkgs/by-name/ne/netbox_4_3/package.nix b/pkgs/by-name/ne/netbox_4_3/package.nix
 deleted file mode 100644
-index ec7d07d0b243..000000000000
---- a/pkgs/by-name/ne/netbox_4_2/package.nix
+index 3689a4177415..000000000000
+--- a/pkgs/by-name/ne/netbox_4_3/package.nix
 +++ /dev/null
-@@ -1,132 +0,0 @@
+@@ -1,133 +0,0 @@
 -{
 -  lib,
 -  fetchFromGitHub,
@@ -67,6 +67,7 @@ index ec7d07d0b243..000000000000
 -}:
 -let
 -  py = python3.override {
+-    self = py;
 -    packageOverrides = _final: prev: { django = prev.django_5; };
 -  };
 -
@@ -74,22 +75,21 @@ index ec7d07d0b243..000000000000
 -in
 -py.pkgs.buildPythonApplication rec {
 -  pname = "netbox";
--  version = "4.2.9";
--
+-  version = "4.3.7";
 -  pyproject = false;
 -
 -  src = fetchFromGitHub {
 -    owner = "netbox-community";
 -    repo = "netbox";
 -    tag = "v${version}";
--    hash = "sha256-uVe4YTZoxRMBfvItFa9SMHu4AaVvygfAg9GDB115TFc=";
+-    hash = "sha256-xVOP1D3C12M0M8oTrCA0M17NLuor+46UwiaKymSAVJM=";
 -  };
 -
 -  patches = [
 -    ./custom-static-root.patch
 -  ];
 -
--  propagatedBuildInputs =
+-  dependencies =
 -    (
 -      with py.pkgs;
 -      [
@@ -104,6 +104,7 @@ index ec7d07d0b243..000000000000
 -        django-prometheus
 -        django-redis
 -        django-rq
+-        django-storages
 -        django-tables2
 -        django-taggit
 -        django-timezone-field
@@ -117,8 +118,6 @@ index ec7d07d0b243..000000000000
 -        nh3
 -        pillow
 -        psycopg
--        psycopg.optional-dependencies.c
--        psycopg.optional-dependencies.pool
 -        pyyaml
 -        requests
 -        social-auth-core
@@ -137,22 +136,22 @@ index ec7d07d0b243..000000000000
 -        # for error reporting
 -        sentry-sdk
 -      ]
--      ++ social-auth-core.passthru.optional-dependencies.openidconnect
+-      ++ psycopg.optional-dependencies.c
+-      ++ psycopg.optional-dependencies.pool
+-      ++ social-auth-core.optional-dependencies.openidconnect
 -    )
 -    ++ extraBuildInputs;
 -
--  buildInputs = with py.pkgs; [
+-  nativeBuildInputs = with py.pkgs; [
 -    mkdocs-material
 -    mkdocs-material-extensions
 -    mkdocstrings
 -    mkdocstrings-python
 -  ];
 -
--  nativeBuildInputs = [ py.pkgs.mkdocs ];
--
 -  postBuild = ''
 -    PYTHONPATH=$PYTHONPATH:netbox/
--    python -m mkdocs build
+-    ${py.interpreter} -m mkdocs build
 -  '';
 -
 -  installPhase = ''
@@ -164,12 +163,12 @@ index ec7d07d0b243..000000000000
 -  '';
 -
 -  passthru = {
--    python = python3;
+-    python = py;
 -    # PYTHONPATH of all dependencies used by the package
--    pythonPath = py.pkgs.makePythonPath propagatedBuildInputs;
+-    pythonPath = py.pkgs.makePythonPath dependencies;
 -    inherit (py.pkgs) gunicorn;
 -    tests = {
--      netbox = nixosTests.netbox_4_2;
+-      netbox = nixosTests.netbox_4_3;
 -      inherit (nixosTests) netbox-upgrade;
 -    };
 -    updateScript = nix-update-script { };
@@ -177,6 +176,7 @@ index ec7d07d0b243..000000000000
 -
 -  meta = {
 -    homepage = "https://github.com/netbox-community/netbox";
+-    changelog = "https://github.com/netbox-community/netbox/blob/${src.tag}/docs/release-notes/version-${lib.versions.majorMinor version}.md";
 -    description = "IP address management (IPAM) and data center infrastructure management (DCIM) tool";
 -    mainProgram = "netbox";
 -    license = lib.licenses.asl20;
@@ -186,6 +186,7 @@ index ec7d07d0b243..000000000000
 -    maintainers = with lib.maintainers; [
 -      minijackson
 -      raitobezarius
+-      transcaffeine
 -    ];
 -  };
 -}
