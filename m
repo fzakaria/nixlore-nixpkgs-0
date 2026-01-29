@@ -1,51 +1,42 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_gegl:_0.4.64_=E2=86=92_0.4.68?=
-Date: Thu, 29 Jan 2026 05:35:01 +0000
-Message-ID: <484971.patch.5db0e3c7e90f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gimp: silence fontconfig warnings
+Date: Thu, 29 Jan 2026 05:35:02 +0000
+Message-ID: <484971.patch.a098d0156bf6@nixpkgs.nixlore.dev>
 In-Reply-To: <484971@nixpkgs.nixlore.dev>
 References: <484971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484971/commits/5db0e3c7e90fecb4d2279f974de5bbe54d49cb2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484971/commits/a098d0156bf6ea29b9bdebe98c326a169f3bd178
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_64...GEGL_0_4_66
-https://gitlab.gnome.org/GNOME/gegl/-/compare/GEGL_0_4_66...GEGL_0_4_68
 ---
- pkgs/by-name/ge/gegl/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/gimp/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ge/gegl/package.nix b/pkgs/by-name/ge/gegl/package.nix
-index 9ae0814d0610..a59ce0cf13d6 100644
---- a/pkgs/by-name/ge/gegl/package.nix
-+++ b/pkgs/by-name/ge/gegl/package.nix
-@@ -37,7 +37,7 @@
+diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+index ea0d6ef4a0c9..809457ca1039 100644
+--- a/pkgs/applications/graphics/gimp/default.nix
++++ b/pkgs/applications/graphics/gimp/default.nix
+@@ -57,6 +57,7 @@
+   llvmPackages,
+   gexiv2,
+   harfbuzz,
++  makeFontsConf,
+   mypaint-brushes1,
+   libwebp,
+   libheif,
+@@ -250,6 +251,11 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gegl";
--  version = "0.4.64";
-+  version = "0.4.68";
- 
-   outputs = [
-     "out"
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://download.gimp.org/pub/gegl/${lib.versions.majorMinor finalAttrs.version}/gegl-${finalAttrs.version}.tar.xz";
--    hash = "sha256-DeHJ3SLBYNXkvfw4jSkvA0R8ymJYVBuaEv7Xg9DPfGA=";
-+    hash = "sha256-UAIwm5pwEmBljos6YVQP1Wc4h875mDOOGZJSSjOyOuM=";
+     # Check if librsvg was built with --disable-pixbuf-loader.
+     PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${librsvg}/${gdk-pixbuf.moduleDir}";
++
++    # Silence fontconfig warnings about missing config during tests
++    FONTCONFIG_FILE = makeFontsConf {
++      fontDirectories = [ ];
++    };
    };
  
-   nativeBuildInputs = [
-@@ -104,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
-     # Disabled due to multiple vulnerabilities, see
-     # https://github.com/NixOS/nixpkgs/pull/73586
-     "-Djasper=disabled"
-+    # Selecting platform default is broken by -Dauto_features.
-+    "-Drelocatable=disabled"
-   ]
-   ++ lib.optionals (!withLuaJIT) [
-     "-Dlua=disabled"
+   postPatch = ''
