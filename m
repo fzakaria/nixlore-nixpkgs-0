@@ -1,37 +1,37 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: 4.1.7.30-34346 -> 4.1.7.31-34366 for darwin
-Date: Thu, 29 Jan 2026 13:59:53 +0000
-Message-ID: <485048.c3817870045@nixpkgs.nixlore.dev>
-In-Reply-To: <485048@nixpkgs.nixlore.dev>
-References: <485048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkmark: fix build with vulkan-headers >= 1.4.333
+Date: Thu, 29 Jan 2026 14:02:31 +0000
+Message-ID: <485052.c3817885227@nixpkgs.nixlore.dev>
+In-Reply-To: <485052@nixpkgs.nixlore.dev>
+References: <485052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485048#issuecomment-3817870045
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485052#issuecomment-3817885227
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#485052](https://github.com/NixOS/nixpkgs/pull/485052)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 485048`
-Commit: [`1101feddc87437c6d22ccbd9385c45c67aeb8275`](https://github.com/NixOS/nixpkgs/commit/1101feddc87437c6d22ccbd9385c45c67aeb8275) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1101feddc87437c6d22ccbd9385c45c67aeb8275..pull/485048/head))
-Merge: [`7028bcfecf14c0564ed5fecc7a28f2877af91973`](https://github.com/NixOS/nixpkgs/commit/7028bcfecf14c0564ed5fecc7a28f2877af91973)
+Command: `nixpkgs-review pr 485052`
+Commit: [`4378c5f4714de90c0f3f18f9f23fcbc44fb4c442`](https://github.com/NixOS/nixpkgs/commit/4378c5f4714de90c0f3f18f9f23fcbc44fb4c442) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4378c5f4714de90c0f3f18f9f23fcbc44fb4c442..pull/485052/head))
+Merge: [`25f871ff4f621edf11c15702df349d76fb8dd186`](https://github.com/NixOS/nixpkgs/commit/25f871ff4f621edf11c15702df349d76fb8dd186)
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/21480640314
+Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/21480951954
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- wechat
+- vkmark
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- wechat
+- vkmark
