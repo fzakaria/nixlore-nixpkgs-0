@@ -1,51 +1,57 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: 2025.3.1.1 -> 2025.3.2
-Date: Thu, 29 Jan 2026 04:27:08 +0000
-Message-ID: <484896.c3815429450@nixpkgs.nixlore.dev>
-In-Reply-To: <484896@nixpkgs.nixlore.dev>
-References: <484896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [25.11] wrangler: 4.51.0 -> 4.61.1
+Date: Thu, 29 Jan 2026 04:27:52 +0000
+Message-ID: <484964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484896#issuecomment-3815429450
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484964
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backports:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+#468546
+#470442
+#477847
+#479995
+#482030
+#482678
+#484442
+#485364
 
-Command: `nixpkgs-review pr 484896`
-Commit: [`66595dfb9d7d705cf8248326b0e8dcd85a8525d3`](https://github.com/NixOS/nixpkgs/commit/66595dfb9d7d705cf8248326b0e8dcd85a8525d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66595dfb9d7d705cf8248326b0e8dcd85a8525d3..pull/484896/head))
-Merge: [`0908ca167b1eb4d48316155b828c1ad4c855b35b`](https://github.com/NixOS/nixpkgs/commit/0908ca167b1eb4d48316155b828c1ad4c855b35b)
+## Things done
 
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21465376992
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.clion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.clion
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.clion
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.clion
+GitHub: https://github.com/NixOS/nixpkgs/pull/484964
+base-commit: 5409df6383742e7b0c20e4dd81d52e77ec2b2bfc
