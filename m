@@ -1,52 +1,48 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "Varun Narravula" <varun@snare.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legcord: 1.1.6 -> 1.2.1
-Date: Thu, 29 Jan 2026 23:56:36 +0000
-Message-ID: <485178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legcord: 1.1.6 -> 1.2.1
+Date: Thu, 29 Jan 2026 23:56:37 +0000
+Message-ID: <485178.patch.e30a43384059@nixpkgs.nixlore.dev>
+In-Reply-To: <485178@nixpkgs.nixlore.dev>
+References: <485178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485178/commits/e30a43384059dc113a6593bba0440eb9dd2a9689
 X-GitHub-Login: water-sucks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updates Legcord package to v1.2.1.
-
-This fixes various bugs with arRPC and many other parts of the app.
-
 Changelog: https://github.com/Legcord/Legcord/compare/v1.1.6...v1.2.1
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485178
-base-commit: 2e0b6e1ae4e7e0216deecf3f7527e07f019fb30c
+ pkgs/by-name/le/legcord/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
+index 2e8e83411832..498f4253c9ef 100644
+--- a/pkgs/by-name/le/legcord/package.nix
++++ b/pkgs/by-name/le/legcord/package.nix
+@@ -17,13 +17,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "legcord";
+-  version = "1.1.6";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Legcord";
+     repo = "Legcord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AHqaC0N+5grBDixP+wXAzKdOTgohgwP4HbAPEZEVXKQ=";
++    hash = "sha256-196AE244jEZNfhkC+vouNq9M7DOd3kk/1JLW1XRLOHA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 1;
+-    hash = "sha256-D+GPJn3qpIax+YNcLqLX71bobDdfQXyGiJ6b5PiJqC4=";
++    hash = "sha256-ksClxW8dIV72Hky5RFJ6cpPAteL29Cx8Me0aG5V/Y4k=";
+   };
+ 
+   buildPhase = ''
