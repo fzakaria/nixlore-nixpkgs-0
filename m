@@ -1,23 +1,15 @@
-From: "mbr" <mbr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
-Date: Thu, 29 Jan 2026 14:28:25 +0000
-Message-ID: <485055.rc2741938571@nixpkgs.nixlore.dev>
-In-Reply-To: <485055.rc2741861619@nixpkgs.nixlore.dev>
-References: <485055@nixpkgs.nixlore.dev> <485055.rc2741861619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linuxPackages.*: Drop unneeded NIX_CFLAGS_COMPILE usage
+Date: Thu, 29 Jan 2026 14:42:57 +0000
+Message-ID: <484933.merged.1769697777@nixpkgs.nixlore.dev>
+In-Reply-To: <484933@nixpkgs.nixlore.dev>
+References: <484933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485055#discussion_r2741938571
-X-GitHub-Login: mbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484933
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -417,7 +417,10 @@ in
->        ./1.1/nix-ssl-cert-file.patch
->  
->        (
-> -        if stdenv.hostPlatform.isDarwin then ./use-etc-ssl-certs-darwin.patch else ./use-etc-ssl-certs.patch
-> +        if stdenv.hostPlatform.isDarwin then
-
-It seems so, yes. I had to make a correction for master, but not 25.11.
+Merged into master as e407a11c6dc1ae6f020c584c79e5d06610babe3a.
