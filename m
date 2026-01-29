@@ -1,31 +1,17 @@
-From: "uiop" <uiop@wasdhjkl.xyz>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-enter: fix PATH for commands inside chroot
-Date: Thu, 29 Jan 2026 01:17:31 +0000
-Message-ID: <484931.patch.62818fd31544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-enter: fix PATH for commands inside chroot
+Date: Thu, 29 Jan 2026 01:22:03 +0000
+Message-ID: <484931.r3720000033@nixpkgs.nixlore.dev>
 In-Reply-To: <484931@nixpkgs.nixlore.dev>
 References: <484931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484931/commits/62818fd315449f8938f81f66e0623b8c896a4041
-X-GitHub-Login: wasdhjklxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484931#pullrequestreview-3720000033
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commands inherit PATH from installer, which may contain store paths that
-don't exist in the target system if built with different nixpkgs.
-Prepend the target system's PATH before exec'ing into chroot.
----
- pkgs/by-name/ni/nixos-enter/nixos-enter.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-index c57a7858110a..f02202bc2a6a 100755
---- a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-+++ b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-@@ -110,4 +110,4 @@ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf"
- 
- unset TMPDIR
- 
--exec chroot "$mountPoint" "${command[@]}"
-+exec chroot "$mountPoint" /usr/bin/env PATH="$system/sw/bin:/run/wrappers/bin:$PATH" "${command[@]}"
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
