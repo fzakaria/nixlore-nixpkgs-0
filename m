@@ -1,27 +1,70 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 5.040 -> 5.044
-Date: Thu, 29 Jan 2026 21:56:37 +0000
-Message-ID: <482634.rc2743723536@nixpkgs.nixlore.dev>
-In-Reply-To: <482634.patch.8f56e3ccb2a0@nixpkgs.nixlore.dev>
-References: <482634@nixpkgs.nixlore.dev> <482634.patch.8f56e3ccb2a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kagglehub: 0.4.0 -> 0.4.2
+Date: Thu, 29 Jan 2026 22:00:57 +0000
+Message-ID: <482901.c3820652964@nixpkgs.nixlore.dev>
+In-Reply-To: <482901@nixpkgs.nixlore.dev>
+References: <482901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482634#discussion_r2743723536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482901#issuecomment-3820652964
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
-> @@ -1,26 +1,25 @@
-> [...]
->    numactl,
-> -  coreutils,
-> -  gdb,
-> +  perl,
-> +  python3,
-> +  stdenv,
-> +  systemc,
-> +  which,
+## `nixpkgs-review` result
 
-Please, leave the inputs sorted by order of apparition. Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482901`
+Commit: `079ff4845ed3835ca93661f6b7a18d5e42a8c8a1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.kagglehub
+- python313Packages.kagglehub.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python314Packages.kagglehub
+- python314Packages.kagglehub.dist
