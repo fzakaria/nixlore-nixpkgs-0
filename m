@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.geequlim.godot-tools: 2.5.1 -> 2.6.0
-Date: Thu, 29 Jan 2026 22:14:34 +0000
-Message-ID: <485001.merged.1769724874@nixpkgs.nixlore.dev>
-In-Reply-To: <485001@nixpkgs.nixlore.dev>
-References: <485001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
+Date: Thu, 29 Jan 2026 22:16:09 +0000
+Message-ID: <485002.c3820713976@nixpkgs.nixlore.dev>
+In-Reply-To: <485002@nixpkgs.nixlore.dev>
+References: <485002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485001
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002#issuecomment-3820713976
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b774755835eae66779f2db44d12de2333bd248ec.
+Please rebase.
