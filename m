@@ -1,23 +1,27 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `kernelModuleMakeFlags` breaks use of `NIX_CFLAGS_COMPILE`
-Date: Thu, 29 Jan 2026 16:44:54 +0000
-Message-ID: <484935.c3818914302@nixpkgs.nixlore.dev>
-In-Reply-To: <484935@nixpkgs.nixlore.dev>
-References: <484935@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
+Date: Thu, 29 Jan 2026 16:46:13 +0000
+Message-ID: <484655.rc2742577241@nixpkgs.nixlore.dev>
+In-Reply-To: <484655.rc2737135774@nixpkgs.nixlore.dev>
+References: <484655@nixpkgs.nixlore.dev> <484655.rc2737135774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484935#issuecomment-3818914302
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2742577241
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've now looked, since it would help clean up a $WORK related thing.
+> diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://erratique.ch/software/cmdliner";
+> +    description = "OCaml module for the declarative definition of command line interfaces";
+> +    license = lib.licenses.isc;
+> +    inherit (ocaml.meta) platforms;
+> +    maintainers = [ lib.maintainers.vbgl ];
 
-`KBUILD_CFLAGS` can't come from the environment, as [they are set by the entrypoint Makefile](https://github.com/torvalds/linux/blob/8dfce8991b95d8625d0a1d2896e42f93b9d7f68d/Makefile#L586) (which is sourced by `.../lib/modules/.../build/Makefile`).
-
-Setting `KBUILD_CFLAGS` in `makeFlags` overrides it entirely, [losing the expected values](https://github.com/torvalds/linux/blob/8dfce8991b95d8625d0a1d2896e42f93b9d7f68d/Makefile#L587).
-
-It looks like the expectation is that `KBUILD_CFLAGS` would really be for internal use only, as in internal to the consumers of the build system too (the out of tree modules).
-
-Though thankfully, documented in [`Documentation/kbuild/kbuild.rst`](https://origin.kernel.org/doc/html/v6.18/kbuild/kbuild.html), the `KCFLAGS` and accessory flags is the affordance the kernel gives us here.
+Right. Removing this line has been done on purpose.
