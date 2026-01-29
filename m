@@ -1,17 +1,25 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minikube: 1.37.0 -> 1.38.0, remove obsolete docker-machine-kvm2
-Date: Thu, 29 Jan 2026 17:43:31 +0000
-Message-ID: <485038.r3724158321@nixpkgs.nixlore.dev>
-In-Reply-To: <485038@nixpkgs.nixlore.dev>
-References: <485038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
+Date: Thu, 29 Jan 2026 18:01:36 +0000
+Message-ID: <484742.c3819313397@nixpkgs.nixlore.dev>
+In-Reply-To: <484742@nixpkgs.nixlore.dev>
+References: <484742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485038#pullrequestreview-3724158321
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#issuecomment-3819313397
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If we move on to a manual declaration, can you implement it in pkgs/top-level/lua-packages.nix as `image-nvim = callPackage ../development/lua-modules/image.nvim { };` like luv does ?
 
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+done
+
+> we have readline manually defined there but it should probably be moved as well
+
+also done
+
+> Also could you replace me as a maintainer since I moved on to snacks.nvim seeing the issues I had with image.nvim ?
+
+done
