@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: fix plugin module flags and update environment variable
-Date: Thu, 29 Jan 2026 06:54:35 +0000
-Message-ID: <480381.c3815828443@nixpkgs.nixlore.dev>
-In-Reply-To: <480381@nixpkgs.nixlore.dev>
-References: <480381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add expede
+Date: Thu, 29 Jan 2026 08:44:50 +0000
+Message-ID: <480198.c3816298881@nixpkgs.nixlore.dev>
+In-Reply-To: <480198@nixpkgs.nixlore.dev>
+References: <480198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480381#issuecomment-3815828443
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480198#issuecomment-3816298881
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6336
+@expede hum maybe we should improve our wording on that. You can just have 2 separated commit, with the first adding yourself in the maintainer list
