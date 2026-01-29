@@ -1,31 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thc-ipv6: enable parallel building
-Date: Thu, 29 Jan 2026 21:46:56 +0000
-Message-ID: <485149.patch.3dd9c8312643@nixpkgs.nixlore.dev>
-In-Reply-To: <485149@nixpkgs.nixlore.dev>
-References: <485149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
+Date: Thu, 29 Jan 2026 21:48:25 +0000
+Message-ID: <485134.rc2743696766@nixpkgs.nixlore.dev>
+In-Reply-To: <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev> <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485149/commits/3dd9c8312643fd46b033822bd7b72a198f79967b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2743696766
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thc-ipv6/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    makeBinaryWrapper
+> +    nodejs
+> +    node-gyp
+> +    pkg-config
+> +    pnpmConfigHook
+> +    pnpm
+> +    vips
+> +    python3
 
-diff --git a/pkgs/by-name/th/thc-ipv6/package.nix b/pkgs/by-name/th/thc-ipv6/package.nix
-index f44334bd3628..cd3daa1f7c3c 100644
---- a/pkgs/by-name/th/thc-ipv6/package.nix
-+++ b/pkgs/by-name/th/thc-ipv6/package.nix
-@@ -40,6 +40,8 @@ stdenv.mkDerivation rec {
-     "PREFIX=$(out)"
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   meta = {
-     description = "IPv6 attack toolkit";
-     homepage = "https://github.com/vanhauser-thc/thc-ipv6";
+Minor stylistic nitpick: May want to move this up after node-gyp.
