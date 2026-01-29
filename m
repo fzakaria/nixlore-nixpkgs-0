@@ -1,28 +1,19 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librelane: 3.0.0.dev47-unstable-2026-01-12 -> 3.0.0.dev49
-Date: Thu, 29 Jan 2026 01:48:51 +0000
-Message-ID: <483605.c3814893759@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 01:49:41 +0000
+Message-ID: <483605.c3814895602@nixpkgs.nixlore.dev>
 In-Reply-To: <483605@nixpkgs.nixlore.dev>
 References: <483605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483605#issuecomment-3814893759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483605#issuecomment-3814895602
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > This includes a version of #483150 which is still being reviewed there, as well as a version of #483019 which was already merged, and should not be merged as-is.
+> 
+> Yes, as soon as #483150 is merged I will rebase.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483605`
-Commit: `4a357cbdaa0a575d4e9d154957b9b03f107f8ddc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- librelane
-- librelane.dist
+Rebased, @andersk @GaetanLepage!
