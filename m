@@ -1,34 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat9: 9.0.113 -> 9.0.115
-Date: Thu, 29 Jan 2026 21:15:58 +0000
-Message-ID: <485139.patch.70e4529e8de2@nixpkgs.nixlore.dev>
-In-Reply-To: <485139@nixpkgs.nixlore.dev>
-References: <485139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.5.0 -> 0.5.1
+Date: Thu, 29 Jan 2026 21:16:18 +0000
+Message-ID: <485119.c3820381752@nixpkgs.nixlore.dev>
+In-Reply-To: <485119@nixpkgs.nixlore.dev>
+References: <485119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485139/commits/70e4529e8de2db1bb200484a238494b4137426d0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485119#issuecomment-3820381752
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9af27caee914feb69d794184d4373f0ad48b4e17)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 8957d2359201..def36ccfbf93 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -60,8 +60,8 @@ let
- in
- {
-   tomcat9 = common {
--    version = "9.0.113";
--    hash = "sha256-eQ2yuAkreVTewq/Gr3Gnu7bGeZgZhRbdap+GVmG10qc=";
-+    version = "9.0.115";
-+    hash = "sha256-WhZbsSGmnmm/o8UMT5mafR5IEg1iW29d+Dg7kKe7u5g=";
-   };
- 
-   tomcat10 = common {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485119`
+Commit: `9a1f578fe9227d7c87b664fd779e591720eafb53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- systemctl-tui
