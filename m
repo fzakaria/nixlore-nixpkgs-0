@@ -1,178 +1,78 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron-source.electron_{38,39,40}: updates
-Date: Thu, 29 Jan 2026 04:12:39 +0000
-Message-ID: <484961.patch.ecfe9c33e213@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] electron_{38,39,40}-bin: updates
+Date: Thu, 29 Jan 2026 04:12:40 +0000
+Message-ID: <484961.patch.145dee7ed6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <484961@nixpkgs.nixlore.dev>
 References: <484961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484961/commits/ecfe9c33e21340de4e428d6598d52b0a3ae1d02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484961/commits/145dee7ed6cacc034cf060fafdbce6dcf5222cbf
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/info.json | 54 +++++++++++------------
- 1 file changed, 27 insertions(+), 27 deletions(-)
+ .../tools/electron/binary/info.json           | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 5d81857c7929..7ebfabffe257 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1388,10 +1388,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-gSW1dI2PBGaLleuekWEI8Om/HE+V7w7QPy3wWxfN0V0=",
-+                    "hash": "sha256-ptOkmAyByN8nR5/CpFJBLPeNI7zVbz0pqfQcWwbh3R4=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v38.7.2"
-+                    "tag": "v38.8.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -1725,10 +1725,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "args": {
--                    "hash": "sha256-ZfbpeoBBCULqhNQxL78ikXG1OOZI/EQDgcTqgUYY0KY=",
-+                    "hash": "sha256-+/hfkGo3X0bM90vS2uto+6ax4PzMk8ME4BDtQPULOCg=",
-                     "owner": "nodejs",
-                     "repo": "node",
--                    "tag": "v22.21.1"
-+                    "tag": "v22.22.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -2650,10 +2650,10 @@
-                 "fetcher": "fetchFromGitiles"
-             }
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 11b83dff171f..761bce5db825 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -23,35 +23,35 @@
+     },
+     "38": {
+         "hashes": {
+-            "aarch64-darwin": "b91e12ec6695f969ccf792d95dc7ea5da35f399cec2bed4d7b25d8a1f545b5de",
+-            "aarch64-linux": "73e87c432fa52b9005e12e23a1fcffcfada853de19492f905c50dbb46fd778df",
+-            "armv7l-linux": "a78ff548aa93586ce01c6406f49d1f8979a30542f286d05adb56e61a3147bba5",
+-            "headers": "1f1381qc705fv50sbm0g5f6wm8pkwqvrbhb1kvi3i9mk2910y14m",
+-            "x86_64-darwin": "459dd05f00c29d435112596f87bc5bd0aeb16796dff0744e5421086417877d24",
+-            "x86_64-linux": "fe428cd212680e1d6df61fa67efc260b9221d089c7a14c9863f18bcbeace5628"
++            "aarch64-darwin": "5ef05a4719275c14f2fc9f77aef41421c3a7d6ccd8e909bbefda688a5b40f78f",
++            "aarch64-linux": "089681f662520b775bbaf17c9f1aac86861025cbe6ec3007d85ecc7b5662e21a",
++            "armv7l-linux": "d5ebe3191715d2dec081e0e9b09345d0e2c022481fece1207e8cb293acecf745",
++            "headers": "0dwvhcliyjcz6pq9znq81k3r60jfqk92mngf5yglx5j6fql5r4zm",
++            "x86_64-darwin": "72d298f9d8a723651d858406ca48c5aa5eef0308e5d9b3c7deef3ebf70c763b1",
++            "x86_64-linux": "e0a789a809527bd182cc307c46899c7d4fdaf07d7e79aef0dc5e613c80278b88"
          },
--        "electron_yarn_hash": "sha256-R5AHeNFOeH7ZXipzM9u08KG5zJhkDDTW4kGt3BYYN64=",
-+        "electron_yarn_hash": "sha256-JCd5N7Wf17TfVyhEw4JA225vdqXeyMKgADYzOagGYd8=",
-         "modules": "139",
--        "node": "22.21.1",
 -        "version": "38.7.2"
-+        "node": "22.22.0",
 +        "version": "38.8.0"
      },
      "39": {
-         "chrome": "142.0.7444.265",
-@@ -2712,10 +2712,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-udrEpPg2LDThZDTXJ1jpkIEiDwlD7lRUJsV6HSwN0i8=",
-+                    "hash": "sha256-5sOTpnllc27NEZIomvx5oosxKtc3oBm+Dk3r5PZ3f4c=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v39.3.0"
-+                    "tag": "v39.4.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -3049,10 +3049,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "args": {
--                    "hash": "sha256-ZfbpeoBBCULqhNQxL78ikXG1OOZI/EQDgcTqgUYY0KY=",
-+                    "hash": "sha256-+/hfkGo3X0bM90vS2uto+6ax4PzMk8ME4BDtQPULOCg=",
-                     "owner": "nodejs",
-                     "repo": "node",
--                    "tag": "v22.21.1"
-+                    "tag": "v22.22.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -3998,13 +3998,13 @@
-                 "fetcher": "fetchFromGitiles"
-             }
+         "hashes": {
+-            "aarch64-darwin": "064edf951e0ab546809e217a417401023fd7e3b662de8be0316e8173f6f3db6d",
+-            "aarch64-linux": "468d3096630953a52fc051abd48714004b58ac550f9c7e798c256c774811b0f2",
+-            "armv7l-linux": "37a889a488e7a64d86961ad774f20e3cbb5dd965d76a6efd98c83488c33964e0",
+-            "headers": "0ywhsg295d390mgm1dd64jgzag35gib65b3ybzilsg58d4gvvp5g",
+-            "x86_64-darwin": "484c7f39235ea6c2c87b2ce5149436daa4eec97c9a6b11dc662f01ec1b81969e",
+-            "x86_64-linux": "a676357322bdf28153ba3ad67e8558dd54d76757fe2b1ad48c53f4a5e20614c6"
++            "aarch64-darwin": "3261e399827377703671140f04939b2a7d378f8d74bbc64a46277ce3332cc31e",
++            "aarch64-linux": "29123a371161d946fa932bf4be3381a55a99803ec922cf4ca8e699c31a30ba47",
++            "armv7l-linux": "093f5fff73d9a0964e3ed02d57ccc986195078de796dcf83c96079350d983cc9",
++            "headers": "0awfmgrz47ga410rv83f0zppw4vrxxdd3ya4yzd2mmpkcxr80sr9",
++            "x86_64-darwin": "22c8e2c8f6c725c9d99112dae46184d5e357dc3b4b21ec65257083fd42719b3e",
++            "x86_64-linux": "c2be95ee3e7ffa26c674e4af4187dc4b610acb6ea62a869896f0882302923c81"
          },
--        "electron_yarn_hash": "sha256-veyZGCQJO23iQk4gmFo5oLASxamiYm4tAQSUS12IGxg=",
-+        "electron_yarn_hash": "sha256-DyXKL0dXU+9K7EyR4WSsq49w3BOk/hHE6lW2uYS3AAw=",
-         "modules": "140",
--        "node": "22.21.1",
 -        "version": "39.3.0"
-+        "node": "22.22.0",
 +        "version": "39.4.0"
      },
      "40": {
--        "chrome": "144.0.7559.60",
-+        "chrome": "144.0.7559.96",
-         "chromium": {
-             "deps": {
-                 "gn": {
-@@ -4013,15 +4013,15 @@
-                     "version": "0-unstable-2025-12-01"
-                 }
-             },
--            "version": "144.0.7559.60"
-+            "version": "144.0.7559.96"
+         "hashes": {
+-            "aarch64-darwin": "bfa742c44b0053a9b6cf46a8124baff4a8a567feca2a5adbabf749075b298b69",
+-            "aarch64-linux": "46969d090510b26af41d7cde74cab15a9ad35eb45e61e976076626f2db3589a1",
+-            "armv7l-linux": "f87d8643c911c2e3678447be5a44636bdf375a1c3a9a7f20be3171a7ed510b86",
+-            "headers": "0wjpbk33i1z74djqyscribisd281cs5c266nrh2r6aabn2byh16l",
+-            "x86_64-darwin": "0120bcbd5cd063953b477fe8f950244b2f37770b9f85e60ca9b6bcaf85627b33",
+-            "x86_64-linux": "2ac22df42a4368cdd93ff9f9f25c7f04b9157143a3a3a06d4f01ae0dbb4e6fd5"
++            "aarch64-darwin": "f2866f3b84e0bdb7a3333f5401f8244ae14b34f5ce67ed45f259a3ac393b3a87",
++            "aarch64-linux": "4f07ff00445a707289d46f52dffd6faa504a4b60355ddb20df36ff8daa5cfc70",
++            "armv7l-linux": "953ab4b20661a1e6f7d2acadb5e57f67927ea5ad4cb8cf93d5a9634cca7f1f2f",
++            "headers": "0c8h4hcdxqhmjb4x4hf2hpz2lgkqq4nbqs3l4iypywg0qr8d65gn",
++            "x86_64-darwin": "84254c6a2dc1bff85c8c4de3572218101d68314c15c2892693a1992b193ae86b",
++            "x86_64-linux": "26f7675cc103f6ca0a1122d82f30bed7544c1a5d5507a6980992ae07ec876a12"
          },
-         "chromium_npm_hash": "sha256-13sgV/5BD7QvDLBAEmoLN5vongw+S5v5znvZcctxhWc=",
-         "deps": {
-             "src": {
-                 "args": {
--                    "hash": "sha256-xd7eAfRiSMO0NavLy95b78e+fYCV3eGkAyVQhOixvaA=",
-+                    "hash": "sha256-2K/lRbMxLhH1RImERMiwQrDrJPWSAI6ffAFG0rJmJaY=",
-                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
--                    "tag": "144.0.7559.60",
-+                    "tag": "144.0.7559.96",
-                     "url": "https://chromium.googlesource.com/chromium/src.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -4060,10 +4060,10 @@
-             },
-             "src/electron": {
-                 "args": {
--                    "hash": "sha256-/6WaLMcOqIyc02Gjm/B4DRLSsrhn9YkIngB1O9WfpkU=",
-+                    "hash": "sha256-Nt/PmsLg3dfEQYUX9ifzWznvseJq4fSo8jOwMq/euEo=",
-                     "owner": "electron",
-                     "repo": "electron",
--                    "tag": "v40.0.0"
-+                    "tag": "v40.1.0"
-                 },
-                 "fetcher": "fetchFromGitHub"
-             },
-@@ -4285,8 +4285,8 @@
-             },
-             "src/third_party/dawn": {
-                 "args": {
--                    "hash": "sha256-GJuT3rqNxvKkRTMvoMi8/QYda0y0RTkZLhb5v9QkwGA=",
--                    "rev": "a8d1e554a9bd35b0418ba7fd6b0bc005250a7703",
-+                    "hash": "sha256-MsUmRx5fQYWbkPJ/JvaoT//qjPYy5xxZXIa3t5LDxSY=",
-+                    "rev": "9e0e116de6735ab113349675d31a23c121254fe0",
-                     "url": "https://dawn.googlesource.com/dawn.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -4357,8 +4357,8 @@
-             },
-             "src/third_party/devtools-frontend/src": {
-                 "args": {
--                    "hash": "sha256-BmwsvTjgYQayFnyT9EfFzpCfbgdTt9xZlsUba0uJelg=",
--                    "rev": "d5efa4236f8676254c9f39ccfef18bd633de5fd3",
-+                    "hash": "sha256-vLkWH/EiDHxl/dz4soKybQF1hgud/7MlnDhVPicYJGY=",
-+                    "rev": "a3064782146fc247c488d44c1ad3496b29d55ec4",
-                     "url": "https://chromium.googlesource.com/devtools/devtools-frontend"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5339,8 +5339,8 @@
-             },
-             "src/v8": {
-                 "args": {
--                    "hash": "sha256-vyOtnPA3tAeorNOGTDuAnwJ/UtpjeO8z+RSjx9RIFFc=",
--                    "rev": "ad25f9ae50a53bee50f459bfee25fb1e6f64adc3",
-+                    "hash": "sha256-gBzwGvl/tqj4Z6acdLN326I80kBLEk+Nn8oN6D193o4=",
-+                    "rev": "6c2c296f23a5487ccb2536cf7c90d01f35d03077",
-                     "url": "https://chromium.googlesource.com/v8/v8.git"
-                 },
-                 "fetcher": "fetchFromGitiles"
-@@ -5349,6 +5349,6 @@
-         "electron_yarn_hash": "sha256-XfBaGCIERh5B/xq7H5zcB9moB75X1QVR53i3LCpa0D8=",
-         "modules": "143",
-         "node": "24.11.1",
 -        "version": "40.0.0"
 +        "version": "40.1.0"
      }
