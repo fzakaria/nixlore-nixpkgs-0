@@ -1,68 +1,26 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-settings-daemon: 8.4.0 -> 8.5.0
-Date: Thu, 29 Jan 2026 01:33:02 +0000
-Message-ID: <484934.patch.165e87df3f02@nixpkgs.nixlore.dev>
-In-Reply-To: <484934@nixpkgs.nixlore.dev>
-References: <484934@nixpkgs.nixlore.dev>
+Subject: Using `kernelModuleMakeFlags` breaks use of `NIX_CFLAGS_COMPILE`
+Date: Thu, 29 Jan 2026 01:34:30 +0000
+Message-ID: <484935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484934/commits/165e87df3f02e657e02aa27e372c74b1a5f31e32
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484935
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/settings-daemon/compare/8.4.0...8.5.0
----
- .../modules/services/desktop-managers/pantheon.nix  | 13 ++-----------
- .../services/elementary-settings-daemon/default.nix |  6 +++---
- 2 files changed, 5 insertions(+), 14 deletions(-)
+With e9b2edb4916328647571aee01b2a83c02e585df5, part of #402198, the `CC` variable in `kernelModuleMakeFlags` was forced to the unwrapped variant of the compiler.
 
-diff --git a/nixos/modules/services/desktop-managers/pantheon.nix b/nixos/modules/services/desktop-managers/pantheon.nix
-index 7f7cd2593393..1fe99c0f66ac 100644
---- a/nixos/modules/services/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/desktop-managers/pantheon.nix
-@@ -208,20 +208,11 @@ in
-         "org.gnome.SettingsDaemon.XSettings.service"
-       ];
- 
--      # https://github.com/elementary/settings-daemon/issues/217
--      systemd.user.services.elementary-settings-daemon = {
--        description = "elementary Settings Daemon";
-+      systemd.user.services."io.elementary.settings-daemon" = {
-+        # https://github.com/NixOS/nixpkgs/issues/81138
-         wantedBy = [ "gnome-session-initialized.target" ];
--        after = [ "gnome-session-initialized.target" ];
--
-         # The daemon might launch external applications via g_app_info_launch.
-         environment.PATH = lib.mkForce null;
--
--        serviceConfig = {
--          Slice = "session.slice";
--          ExecStart = "${pkgs.pantheon.elementary-settings-daemon}/bin/io.elementary.settings-daemon";
--          Restart = "on-failure";
--        };
-       };
- 
-       # Global environment
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index e78685889584..a28ec005ee85 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-settings-daemon";
--  version = "8.4.0";
-+  version = "8.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "settings-daemon";
--    rev = version;
--    sha256 = "sha256-VdvwrkafZJ0+z2MYWT83POdo8dZrSAOL5RhAiwGEc2g=";
-+    tag = version;
-+    hash = "sha256-npHSj+Zq0fqWVjr5kl/C96gfziLMNOeXxCUgxFGht/s=";
-   };
- 
-   nativeBuildInputs = [
+ - https://github.com/NixOS/nixpkgs/blame/f86e9fe549f551d6bb738a1d01efa7d61b2da3e7/pkgs/os-specific/linux/kernel/common-flags.nix#L10-L11
+
+This breaks usage of `NIX_CFLAGS_COMPILE` when using `kernelModuleMakeFlags`.
+
+This may have *weird* consequences for more complicated builds that would include a C++ compiler, as `CXX` comes from the `-wrapped` compiler still (see #484933 for an example, though no weirdness was observed AFAICT).
+
+I'm pretty sure replacing `CC` in that way is likely a breakage in our "contract" of how the compilers are used withing Nixpkgs. Though I don't truly know what the stance here would be.
+
+cc @RossComputerGuy, author of the PR. cc @blitz, original author of the commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/484935
