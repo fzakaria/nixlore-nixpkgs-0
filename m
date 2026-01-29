@@ -1,69 +1,50 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libbluray: use minimal jdk
-Date: Thu, 29 Jan 2026 00:24:03 +0000
-Message-ID: <484913.patch.4526bfe5f768@nixpkgs.nixlore.dev>
-In-Reply-To: <484913@nixpkgs.nixlore.dev>
-References: <484913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.deebot-client: 17.0.1 -> 17.1.0
+Date: Thu, 29 Jan 2026 00:24:28 +0000
+Message-ID: <484914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484913/commits/4526bfe5f7687b07e868dcb03187a32eca822bac
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484914
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libbluray/package.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Diff: https://github.com/DeebotUniverse/client.py/compare/17.0.1...17.1.0
 
-diff --git a/pkgs/by-name/li/libbluray/package.nix b/pkgs/by-name/li/libbluray/package.nix
-index 5e6fc44f0581..ec990c182410 100644
---- a/pkgs/by-name/li/libbluray/package.nix
-+++ b/pkgs/by-name/li/libbluray/package.nix
-@@ -7,7 +7,8 @@
-   meson,
-   ninja,
-   withJava ? false,
--  jdk21, # Newer JDK's depend on a release with a fix for https://code.videolan.org/videolan/libbluray/-/issues/46
-+  jdk21_headless,
-+  jre21_minimal, # Newer JDK's depend on a release with a fix for https://code.videolan.org/videolan/libbluray/-/issues/46
-   ant,
-   stripJavaArchivesHook,
-   withAACS ? false,
-@@ -24,6 +25,18 @@
- # Info on how to use:
- # https://wiki.archlinux.org/index.php/BluRay
- 
-+let
-+  jre = jre21_minimal.override {
-+    modules = [
-+      "java.base"
-+      "java.datatransfer"
-+      "java.desktop"
-+      "java.rmi"
-+      "java.xml"
-+    ];
-+    jdk = jdk21_headless;
-+  };
-+in
- stdenv.mkDerivation rec {
-   pname = "libbluray";
-   version = "1.4.0";
-@@ -47,7 +60,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ]
-   ++ lib.optionals withJava [
--    jdk21
-+    jdk21_headless
-     ant
-     stripJavaArchivesHook
-   ];
-@@ -66,7 +79,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags =
-     lib.optional (!withJava) "-Dbdj_jar=disabled"
--    ++ lib.optional withJava "-Djdk_home=${jdk21.home}"
-+    ++ lib.optional withJava "-Djdk_home=${jre.home}"
-     ++ lib.optional (!withMetadata) "-dlibxml2=disabled"
-     ++ lib.optional (!withFonts) "-Dfreetype=disabled";
- 
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/17.1.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/484914
+base-commit: 31a7a9ee76392bf8ffc72bd67d50524651e9779a
