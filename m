@@ -1,15 +1,44 @@
-From: "d-goldin" <d-goldin@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: librewolf-unwrapped-147.0-1
-Date: Wed, 28 Jan 2026 23:57:07 +0000
-Message-ID: <482250.c3814554700@nixpkgs.nixlore.dev>
-In-Reply-To: <482250@nixpkgs.nixlore.dev>
-References: <482250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ramalama: 0.15.0 -> 0.17.1
+Date: Thu, 29 Jan 2026 01:58:27 +0000
+Message-ID: <482154.c3814917759@nixpkgs.nixlore.dev>
+In-Reply-To: <482154@nixpkgs.nixlore.dev>
+References: <482154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482250#issuecomment-3814554700
-X-GitHub-Login: d-goldin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482154#issuecomment-3814917759
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might keep on looking deeper, but for now I made a PR given my current learnings and I guess I'd like to see how that behaves on hydra before I go further. The mem footprint should be already noticeably better, so maybe that will last us a long while.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482154`
+Commit: `f327ae27364d56450b547e49e1fed2221eae8ecf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ramalama
+- ramalama.dist
