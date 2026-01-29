@@ -1,15 +1,15 @@
-From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
+From: "expede" <expede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-public-proxy: 1.14.2 -> 1.15.1
-Date: Thu, 29 Jan 2026 01:06:59 +0000
-Message-ID: <480438.c3814766233@nixpkgs.nixlore.dev>
-In-Reply-To: <480438@nixpkgs.nixlore.dev>
-References: <480438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add expede
+Date: Thu, 29 Jan 2026 01:14:22 +0000
+Message-ID: <480198.c3814786771@nixpkgs.nixlore.dev>
+In-Reply-To: <480198@nixpkgs.nixlore.dev>
+References: <480198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480438#issuecomment-3814766233
-X-GitHub-Login: Jaculabilis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480198#issuecomment-3814786771
+X-GitHub-Login: expede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having trouble getting the test to run locally, but not because of any IPP issues, I'm just getting OOM errors or the test hanging forever. Not sure why, but maybe that's why the test failed.
+Hi @Sigmanificient . I would like to publish a couple packages that aren't on here yet. Should I add myself at the same time (IIRC the instructions said that adding myself as a maintainer first was a good idea since it fails to build when I list myself as a maintainer otherwise since I'm not in nixpkgs)
