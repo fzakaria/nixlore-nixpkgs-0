@@ -1,31 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] imagemagick: move to pkgs/by-name
-Date: Thu, 29 Jan 2026 21:29:06 +0000
-Message-ID: <485143.patch.1ecb887191df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] imagemagick6: move to pkgs/by-name
+Date: Thu, 29 Jan 2026 21:29:07 +0000
+Message-ID: <485143.patch.5343d3b78bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <485143@nixpkgs.nixlore.dev>
 References: <485143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485143/commits/1ecb887191df010cdca7e89a1d6ed79cae2dfd88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485143/commits/5343d3b78bc7e00a6756f5889e6c4d88587f7d77
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/ImageMagick/default.nix          | 220 ------------------
- pkgs/by-name/im/imagemagick/package.nix       | 220 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   5 -
- 3 files changed, 220 insertions(+), 225 deletions(-)
- delete mode 100644 pkgs/applications/graphics/ImageMagick/default.nix
- create mode 100644 pkgs/by-name/im/imagemagick/package.nix
+ .../applications/graphics/ImageMagick/6.x.nix | 196 ------------------
+ pkgs/by-name/im/imagemagick6/package.nix      | 196 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 196 insertions(+), 198 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/ImageMagick/6.x.nix
+ create mode 100644 pkgs/by-name/im/imagemagick6/package.nix
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
 deleted file mode 100644
-index 0f4fef3d4a76..000000000000
---- a/pkgs/applications/graphics/ImageMagick/default.nix
+index 6721d21baa54..000000000000
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
 +++ /dev/null
-@@ -1,220 +0,0 @@
+@@ -1,196 +0,0 @@
 -{
 -  lib,
 -  stdenv,
@@ -54,19 +54,12 @@ index 0f4fef3d4a76..000000000000
 -  lcms2,
 -  openexrSupport ? !stdenv.hostPlatform.isMinGW,
 -  openexr,
--  libjxlSupport ? true,
--  libjxl,
 -  libpngSupport ? true,
 -  libpng,
 -  liblqr1Support ? true,
 -  liblqr1,
--  libraqmSupport ? true,
--  libraqm,
--  librawSupport ? true,
--  libraw,
 -  librsvgSupport ? !stdenv.hostPlatform.isMinGW,
 -  librsvg,
--  pango,
 -  libtiffSupport ? true,
 -  libtiff,
 -  libxml2Support ? true,
@@ -77,20 +70,11 @@ index 0f4fef3d4a76..000000000000
 -  libwebp,
 -  libheifSupport ? true,
 -  libheif,
--  fftwSupport ? true,
+-  libde265Support ? true,
+-  libde265,
 -  fftw,
--  potrace,
--  coreutils,
--  curl,
--  versionCheckHook,
 -  testers,
--  nixos-icons,
--  perlPackages,
--  python3,
 -}:
--
--assert libXtSupport -> libX11Support;
--assert libraqmSupport -> freetypeSupport;
 -
 -let
 -  arch =
@@ -114,13 +98,13 @@ index 0f4fef3d4a76..000000000000
 -
 -stdenv.mkDerivation (finalAttrs: {
 -  pname = "imagemagick";
--  version = "7.1.2-13";
+-  version = "6.9.13-38";
 -
 -  src = fetchFromGitHub {
 -    owner = "ImageMagick";
--    repo = "ImageMagick";
--    tag = finalAttrs.version;
--    hash = "sha256-meADRjoV1c48laD35TuWAwuE95L90agROuuKBd++Kn8=";
+-    repo = "ImageMagick6";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-49o1jFFs7GrQMBvkoUvTmlI5TDnS1mVycghuaOfDrIc=";
 -  };
 -
 -  outputs = [
@@ -133,19 +117,12 @@ index 0f4fef3d4a76..000000000000
 -  enableParallelBuilding = true;
 -
 -  configureFlags = [
--    # specify delegates explicitly otherwise `convert` will invoke the build
--    # coreutils for filetypes it doesn't natively support.
--    "MVDelegate=${lib.getExe' coreutils "mv"}"
--    "RMDelegate=${lib.getExe' coreutils "rm"}"
 -    "--with-frozenpaths"
 -    (lib.withFeatureAs (arch != null) "gcc-arch" arch)
 -    (lib.withFeature librsvgSupport "rsvg")
--    (lib.withFeature librsvgSupport "pango")
 -    (lib.withFeature liblqr1Support "lqr")
--    (lib.withFeature libjxlSupport "jxl")
 -    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript.fonts}/share/fonts")
 -    (lib.withFeature ghostscriptSupport "gslib")
--    (lib.withFeature fftwSupport "fftw")
 -  ]
 -  ++ lib.optionals stdenv.hostPlatform.isMinGW [
 -    # due to libxml2 being without DLLs ATM
@@ -158,30 +135,24 @@ index 0f4fef3d4a76..000000000000
 -    libtool
 -  ];
 -
--  buildInputs = [
--    potrace
--  ]
--  ++ lib.optional zlibSupport zlib
--  ++ lib.optional fontconfigSupport fontconfig
--  ++ lib.optional ghostscriptSupport ghostscript
--  ++ lib.optional liblqr1Support liblqr1
--  ++ lib.optional libpngSupport libpng
--  ++ lib.optional libraqmSupport libraqm
--  ++ lib.optional librawSupport libraw
--  ++ lib.optional libtiffSupport libtiff
--  ++ lib.optional libxml2Support libxml2
--  ++ lib.optional libheifSupport libheif
--  ++ lib.optional djvulibreSupport djvulibre
--  ++ lib.optional libjxlSupport libjxl
--  ++ lib.optional openexrSupport openexr
--  ++ lib.optionals librsvgSupport [
--    librsvg
--    pango
--  ]
--  ++ lib.optional openjpegSupport openjpeg;
+-  buildInputs =
+-    [ ]
+-    ++ lib.optional zlibSupport zlib
+-    ++ lib.optional fontconfigSupport fontconfig
+-    ++ lib.optional ghostscriptSupport ghostscript
+-    ++ lib.optional liblqr1Support liblqr1
+-    ++ lib.optional libpngSupport libpng
+-    ++ lib.optional libtiffSupport libtiff
+-    ++ lib.optional libxml2Support libxml2
+-    ++ lib.optional libheifSupport libheif
+-    ++ lib.optional libde265Support libde265
+-    ++ lib.optional djvulibreSupport djvulibre
+-    ++ lib.optional openexrSupport openexr
+-    ++ lib.optional librsvgSupport librsvg
+-    ++ lib.optional openjpegSupport openjpeg;
 -
 -  propagatedBuildInputs = [
--    curl
+-    fftw
 -  ]
 -  ++ lib.optional bzip2Support bzip2
 -  ++ lib.optional freetypeSupport freetype
@@ -189,21 +160,19 @@ index 0f4fef3d4a76..000000000000
 -  ++ lib.optional lcms2Support lcms2
 -  ++ lib.optional libX11Support libX11
 -  ++ lib.optional libXtSupport libXt
--  ++ lib.optional libwebpSupport libwebp
--  ++ lib.optional fftwSupport fftw;
+-  ++ lib.optional libwebpSupport libwebp;
+-
+-  doCheck = false; # fails 2 out of 76 tests
 -
 -  postInstall = ''
 -    (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
--    # Q16HDRI = 16 bit quantum depth with HDRI support, and is the default ImageMagick configuration
--    # If the default is changed, or the derivation is modified to use a different configuration
--    # this will need to be changed below.
 -    moveToOutput "bin/*-config" "$dev"
--    moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
--    configDestination=($out/share/ImageMagick-*)
--    grep -v '/nix/store' $dev/lib/ImageMagick-*/config-Q16HDRI/configure.xml > $configDestination/configure.xml
+-    moveToOutput "lib/ImageMagick-*/config-Q16" "$dev" # includes configure params
 -    for file in "$dev"/bin/*-config; do
--      substituteInPlace "$file" --replace pkg-config \
--        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '$(command -v $PKG_CONFIG)'"
+-      substituteInPlace "$file" --replace "${pkg-config}/bin/pkg-config -config" \
+-        ${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config
+-      substituteInPlace "$file" --replace ${pkg-config}/bin/pkg-config \
+-        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config'"
 -    done
 -  ''
 -  + lib.optionalString ghostscriptSupport ''
@@ -212,46 +181,53 @@ index 0f4fef3d4a76..000000000000
 -    done
 -  '';
 -
--  doInstallCheck = true;
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--
--  passthru.tests = {
--    inherit nixos-icons;
--    inherit (perlPackages) ImageMagick;
--    inherit (python3.pkgs) img2pdf willow;
--    pkg-config = testers.hasPkgConfigModules {
--      package = finalAttrs.finalPackage;
--      version = lib.head (lib.splitString "-" finalAttrs.version);
--    };
--  };
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -
 -  meta = {
--    homepage = "http://www.imagemagick.org/";
--    changelog = "https://github.com/ImageMagick/Website/blob/main/ChangeLog.md";
+-    homepage = "https://legacy.imagemagick.org/";
+-    changelog = "https://legacy.imagemagick.org/script/changelog.php";
 -    description = "Software suite to create, edit, compose, or convert bitmap images";
 -    pkgConfigModules = [
 -      "ImageMagick"
 -      "MagickWand"
 -    ];
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [
--      dotlambda
--      rhendric
--      faukah
--    ];
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    maintainers = [ ];
 -    license = lib.licenses.asl20;
--    mainProgram = "magick";
+-    knownVulnerabilities = [
+-      "CVE-2019-13136"
+-      "CVE-2019-17547"
+-      "CVE-2020-25663"
+-      "CVE-2020-27768"
+-      "CVE-2020-27769"
+-      "CVE-2020-27829"
+-      "CVE-2021-20243"
+-      "CVE-2021-20244"
+-      "CVE-2021-20310"
+-      "CVE-2021-20311"
+-      "CVE-2021-20312"
+-      "CVE-2021-20313"
+-      "CVE-2021-3596"
+-      "CVE-2022-0284"
+-      "CVE-2022-2719"
+-      "CVE-2023-1289"
+-      "CVE-2023-2157"
+-      "CVE-2023-34151"
+-      "CVE-2023-34152"
+-      "CVE-2023-34153"
+-      "CVE-2023-3428"
+-      "CVE-2023-34474"
+-      "CVE-2023-34475"
+-      "CVE-2023-5341"
+-    ];
 -  };
 -})
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+diff --git a/pkgs/by-name/im/imagemagick6/package.nix b/pkgs/by-name/im/imagemagick6/package.nix
 new file mode 100644
-index 000000000000..0f4fef3d4a76
+index 000000000000..6721d21baa54
 --- /dev/null
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -0,0 +1,220 @@
++++ b/pkgs/by-name/im/imagemagick6/package.nix
+@@ -0,0 +1,196 @@
 +{
 +  lib,
 +  stdenv,
@@ -280,19 +256,12 @@ index 000000000000..0f4fef3d4a76
 +  lcms2,
 +  openexrSupport ? !stdenv.hostPlatform.isMinGW,
 +  openexr,
-+  libjxlSupport ? true,
-+  libjxl,
 +  libpngSupport ? true,
 +  libpng,
 +  liblqr1Support ? true,
 +  liblqr1,
-+  libraqmSupport ? true,
-+  libraqm,
-+  librawSupport ? true,
-+  libraw,
 +  librsvgSupport ? !stdenv.hostPlatform.isMinGW,
 +  librsvg,
-+  pango,
 +  libtiffSupport ? true,
 +  libtiff,
 +  libxml2Support ? true,
@@ -303,20 +272,11 @@ index 000000000000..0f4fef3d4a76
 +  libwebp,
 +  libheifSupport ? true,
 +  libheif,
-+  fftwSupport ? true,
++  libde265Support ? true,
++  libde265,
 +  fftw,
-+  potrace,
-+  coreutils,
-+  curl,
-+  versionCheckHook,
 +  testers,
-+  nixos-icons,
-+  perlPackages,
-+  python3,
 +}:
-+
-+assert libXtSupport -> libX11Support;
-+assert libraqmSupport -> freetypeSupport;
 +
 +let
 +  arch =
@@ -340,13 +300,13 @@ index 000000000000..0f4fef3d4a76
 +
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = "imagemagick";
-+  version = "7.1.2-13";
++  version = "6.9.13-38";
 +
 +  src = fetchFromGitHub {
 +    owner = "ImageMagick";
-+    repo = "ImageMagick";
-+    tag = finalAttrs.version;
-+    hash = "sha256-meADRjoV1c48laD35TuWAwuE95L90agROuuKBd++Kn8=";
++    repo = "ImageMagick6";
++    rev = finalAttrs.version;
++    sha256 = "sha256-49o1jFFs7GrQMBvkoUvTmlI5TDnS1mVycghuaOfDrIc=";
 +  };
 +
 +  outputs = [
@@ -359,19 +319,12 @@ index 000000000000..0f4fef3d4a76
 +  enableParallelBuilding = true;
 +
 +  configureFlags = [
-+    # specify delegates explicitly otherwise `convert` will invoke the build
-+    # coreutils for filetypes it doesn't natively support.
-+    "MVDelegate=${lib.getExe' coreutils "mv"}"
-+    "RMDelegate=${lib.getExe' coreutils "rm"}"
 +    "--with-frozenpaths"
 +    (lib.withFeatureAs (arch != null) "gcc-arch" arch)
 +    (lib.withFeature librsvgSupport "rsvg")
-+    (lib.withFeature librsvgSupport "pango")
 +    (lib.withFeature liblqr1Support "lqr")
-+    (lib.withFeature libjxlSupport "jxl")
 +    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript.fonts}/share/fonts")
 +    (lib.withFeature ghostscriptSupport "gslib")
-+    (lib.withFeature fftwSupport "fftw")
 +  ]
 +  ++ lib.optionals stdenv.hostPlatform.isMinGW [
 +    # due to libxml2 being without DLLs ATM
@@ -384,30 +337,24 @@ index 000000000000..0f4fef3d4a76
 +    libtool
 +  ];
 +
-+  buildInputs = [
-+    potrace
-+  ]
-+  ++ lib.optional zlibSupport zlib
-+  ++ lib.optional fontconfigSupport fontconfig
-+  ++ lib.optional ghostscriptSupport ghostscript
-+  ++ lib.optional liblqr1Support liblqr1
-+  ++ lib.optional libpngSupport libpng
-+  ++ lib.optional libraqmSupport libraqm
-+  ++ lib.optional librawSupport libraw
-+  ++ lib.optional libtiffSupport libtiff
-+  ++ lib.optional libxml2Support libxml2
-+  ++ lib.optional libheifSupport libheif
-+  ++ lib.optional djvulibreSupport djvulibre
-+  ++ lib.optional libjxlSupport libjxl
-+  ++ lib.optional openexrSupport openexr
-+  ++ lib.optionals librsvgSupport [
-+    librsvg
-+    pango
-+  ]
-+  ++ lib.optional openjpegSupport openjpeg;
++  buildInputs =
++    [ ]
++    ++ lib.optional zlibSupport zlib
++    ++ lib.optional fontconfigSupport fontconfig
++    ++ lib.optional ghostscriptSupport ghostscript
++    ++ lib.optional liblqr1Support liblqr1
++    ++ lib.optional libpngSupport libpng
++    ++ lib.optional libtiffSupport libtiff
++    ++ lib.optional libxml2Support libxml2
++    ++ lib.optional libheifSupport libheif
++    ++ lib.optional libde265Support libde265
++    ++ lib.optional djvulibreSupport djvulibre
++    ++ lib.optional openexrSupport openexr
++    ++ lib.optional librsvgSupport librsvg
++    ++ lib.optional openjpegSupport openjpeg;
 +
 +  propagatedBuildInputs = [
-+    curl
++    fftw
 +  ]
 +  ++ lib.optional bzip2Support bzip2
 +  ++ lib.optional freetypeSupport freetype
@@ -415,21 +362,19 @@ index 000000000000..0f4fef3d4a76
 +  ++ lib.optional lcms2Support lcms2
 +  ++ lib.optional libX11Support libX11
 +  ++ lib.optional libXtSupport libXt
-+  ++ lib.optional libwebpSupport libwebp
-+  ++ lib.optional fftwSupport fftw;
++  ++ lib.optional libwebpSupport libwebp;
++
++  doCheck = false; # fails 2 out of 76 tests
 +
 +  postInstall = ''
 +    (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
-+    # Q16HDRI = 16 bit quantum depth with HDRI support, and is the default ImageMagick configuration
-+    # If the default is changed, or the derivation is modified to use a different configuration
-+    # this will need to be changed below.
 +    moveToOutput "bin/*-config" "$dev"
-+    moveToOutput "lib/ImageMagick-*/config-Q16HDRI" "$dev" # includes configure params
-+    configDestination=($out/share/ImageMagick-*)
-+    grep -v '/nix/store' $dev/lib/ImageMagick-*/config-Q16HDRI/configure.xml > $configDestination/configure.xml
++    moveToOutput "lib/ImageMagick-*/config-Q16" "$dev" # includes configure params
 +    for file in "$dev"/bin/*-config; do
-+      substituteInPlace "$file" --replace pkg-config \
-+        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '$(command -v $PKG_CONFIG)'"
++      substituteInPlace "$file" --replace "${pkg-config}/bin/pkg-config -config" \
++        ${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config
++      substituteInPlace "$file" --replace ${pkg-config}/bin/pkg-config \
++        "PKG_CONFIG_PATH='$dev/lib/pkgconfig' '${pkg-config}/bin/${pkg-config.targetPrefix}pkg-config'"
 +    done
 +  ''
 +  + lib.optionalString ghostscriptSupport ''
@@ -438,53 +383,57 @@ index 000000000000..0f4fef3d4a76
 +    done
 +  '';
 +
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  passthru.tests = {
-+    inherit nixos-icons;
-+    inherit (perlPackages) ImageMagick;
-+    inherit (python3.pkgs) img2pdf willow;
-+    pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      version = lib.head (lib.splitString "-" finalAttrs.version);
-+    };
-+  };
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
 +  meta = {
-+    homepage = "http://www.imagemagick.org/";
-+    changelog = "https://github.com/ImageMagick/Website/blob/main/ChangeLog.md";
++    homepage = "https://legacy.imagemagick.org/";
++    changelog = "https://legacy.imagemagick.org/script/changelog.php";
 +    description = "Software suite to create, edit, compose, or convert bitmap images";
 +    pkgConfigModules = [
 +      "ImageMagick"
 +      "MagickWand"
 +    ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      dotlambda
-+      rhendric
-+      faukah
-+    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = [ ];
 +    license = lib.licenses.asl20;
-+    mainProgram = "magick";
++    knownVulnerabilities = [
++      "CVE-2019-13136"
++      "CVE-2019-17547"
++      "CVE-2020-25663"
++      "CVE-2020-27768"
++      "CVE-2020-27769"
++      "CVE-2020-27829"
++      "CVE-2021-20243"
++      "CVE-2021-20244"
++      "CVE-2021-20310"
++      "CVE-2021-20311"
++      "CVE-2021-20312"
++      "CVE-2021-20313"
++      "CVE-2021-3596"
++      "CVE-2022-0284"
++      "CVE-2022-2719"
++      "CVE-2023-1289"
++      "CVE-2023-2157"
++      "CVE-2023-34151"
++      "CVE-2023-34152"
++      "CVE-2023-34153"
++      "CVE-2023-3428"
++      "CVE-2023-34474"
++      "CVE-2023-34475"
++      "CVE-2023-5341"
++    ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4d0a2ac1d11..08f97e22c9bf 100644
+index 08f97e22c9bf..4ad2e3472576 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10601,11 +10601,6 @@ with pkgs;
-     }
-   );
+@@ -10570,8 +10570,6 @@ with pkgs;
+     libde265Support = false;
+   };
  
--  imagemagick = lowPrio (
--    callPackage ../applications/graphics/ImageMagick {
--    }
--  );
+-  imagemagick6 = callPackage ../applications/graphics/ImageMagick/6.x.nix { };
 -
-   imagemagickBig = lowPrio (
-     imagemagick.override {
-       ghostscriptSupport = true;
+   imagemagick6Big = imagemagick6.override {
+     ghostscriptSupport = true;
+   };
