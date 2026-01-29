@@ -1,57 +1,86 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 15.0.4 -> 15.0.5
-Date: Thu, 29 Jan 2026 18:40:31 +0000
-Message-ID: <485104.patch.6f8cde21020a@nixpkgs.nixlore.dev>
-In-Reply-To: <485104@nixpkgs.nixlore.dev>
-References: <485104@nixpkgs.nixlore.dev>
+Subject: aks-mcp-server: invalid meta.mainProgram
+Date: Thu, 29 Jan 2026 18:45:30 +0000
+Message-ID: <485105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485104/commits/6f8cde21020a6997053540eec2a2a02b2f5abae7
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485105
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release announcement: https://blog.torproject.org/new-release-tor-browser-1505/
-Changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/maint-15.0/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
+### Nixpkgs version
 
-This is an unscheduled release for Tor Browser designed to fix
-vandalism of Vietnamese translations within the browser. It has no
-corresponding Firefox ESR, and is not security critical (though there is
-an associated update to Tor, which fixes one low-severity security
-issue.)
+- Unstable (26.05)
+
+### Describe the bug
+
+The lib.getExe function [aks-mcp-server](https://search.nixos.org/packages?channel=unstable&type=packages&show=aks-mcp-server) package returns invalid binary name.
+
+It gives incorrect `aks-mcp-server` instead of the correct `aks-mcp`.
+
+https://github.com/Azure/aks-mcp/blob/12eec3c576c45df8c1ba547dd73dae65878e412b/Makefile#L9
+
+### Steps to reproduce
+```console
+$ nix eval --raw nixpkgs#aks-mcp-server.meta.mainProgram
+aks-mcp-server
+$
+$ nix eval --impure --raw --expr 'with import <nixpkgs> {}; lib.getExe aks-mcp-server'
+/nix/store/n42kjxv02mn74pqggj3mwrnwqcjik83n-aks-mcp-server-0.0.12/bin/aks-mcp-server
+$
+$ $(nix eval --raw nixpkgs#aks-mcp-server.outPath)/bin/aks-mcp --version
+aks-mcp version 0.0.12
+Git commit: v0.0.12
+Git tree state: clean
+Go version: go1.25.5
+Platform: darwin/arm64
+```
+### Expected behaviour
+
+The lib.getExe function [aks-mcp-server](https://search.nixos.org/packages?channel=unstable&type=packages&show=aks-mcp-server) package returns valid binary name.
+
+### Screenshots
+
+See https://github.com/Azure/aks-mcp/blob/12eec3c576c45df8c1ba547dd73dae65878e412b/Makefile#L9 line.
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```console
+$ nix shell nixpkgs#nix-info --command nix-info --markdown
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.2.0, macOS 26.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/19n52d86cl95nj8jp5rgrh36sl762fba-source`
+```
+### Notify maintainers
+
 ---
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 965ea6bc310b..2f986a00db31 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.4";
-+  version = "15.0.5";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-Te7E+x4Jqr1g65+FdVZmUMYwDz97ZnJqJvJx48RpSt0=";
-+      hash = "sha256-QD94RdxXl6P7sHPVx11TqpyOvIzq8Y3FMJC91PuyORY=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-Cb7X9QYk1t6u5sjTtDnLWEubliWxpupDfgMKD9PC9VI=";
-+      hash = "sha256-D6umWK8Po+KPLJYfw3NHTX7K2p2Wu+9Jm4ywjMXHte8=";
-     };
-   };
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485105
