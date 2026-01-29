@@ -1,63 +1,65 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 2.1.4 -> 2.1.7
-Date: Thu, 29 Jan 2026 10:15:28 +0000
-Message-ID: <484996.c3816713999@nixpkgs.nixlore.dev>
-In-Reply-To: <484996@nixpkgs.nixlore.dev>
-References: <484996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hockeypuck: add NGI team
+Date: Thu, 29 Jan 2026 10:16:50 +0000
+Message-ID: <485003.c3816723832@nixpkgs.nixlore.dev>
+In-Reply-To: <485003@nixpkgs.nixlore.dev>
+References: <485003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484996#issuecomment-3816713999
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485003#issuecomment-3816723832
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#484996](https://github.com/NixOS/nixpkgs/pull/484996)
+## `nixpkgs-review` result for [#485003](https://github.com/NixOS/nixpkgs/pull/485003)
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 484996`
-Commit: [`5b1a4bd74f2842332b238c6b941684a9129445f2`](https://github.com/NixOS/nixpkgs/commit/5b1a4bd74f2842332b238c6b941684a9129445f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b1a4bd74f2842332b238c6b941684a9129445f2..pull/484996/head))
-Merge: [`36b16667d5f9599477b4ce06eaece1701b9ed64c`](https://github.com/NixOS/nixpkgs/commit/36b16667d5f9599477b4ce06eaece1701b9ed64c)
+Command: `nixpkgs-review pr 485003`
+Commit: [`c8152610bce966ef8206d216c09dee1a920f83ce`](https://github.com/NixOS/nixpkgs/commit/c8152610bce966ef8206d216c09dee1a920f83ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8152610bce966ef8206d216c09dee1a920f83ce..pull/485003/head))
+Merge: [`5397b6c93069f48b50bac4a26645428b36126f9a`](https://github.com/NixOS/nixpkgs/commit/5397b6c93069f48b50bac4a26645428b36126f9a)
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21472192154
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21473487072
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- php82Extensions.mongodb
-- php83Extensions.mongodb
-- phpExtensions.mongodb (php84Extensions.mongodb)
-- php85Extensions.mongodb
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- hockeypuck
+- hockeypuck-web
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- php82Extensions.mongodb
-- php83Extensions.mongodb
-- phpExtensions.mongodb (php84Extensions.mongodb)
-- php85Extensions.mongodb
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
-### `x86_64-darwin` (sandbox = true)
+  :white_check_mark: 2 packages built:
 
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.mongodb
-- php83Extensions.mongodb
-- phpExtensions.mongodb (php84Extensions.mongodb)
-- php85Extensions.mongodb
+- hockeypuck
+- hockeypuck-web
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- php82Extensions.mongodb
-- php83Extensions.mongodb
-- phpExtensions.mongodb (php84Extensions.mongodb)
-- php85Extensions.mongodb
+- hockeypuck
+- hockeypuck-web
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- hockeypuck
+- hockeypuck-web
