@@ -1,48 +1,41 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docker: Revert nvidia container runtime to fix broken `--gpus all` support on NixOS 25.11
-Date: Thu, 29 Jan 2026 23:03:56 +0000
-Message-ID: <485166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "nvidia-container-toolkit: 1.18.0 -> 1.18.1"
+Date: Thu, 29 Jan 2026 23:03:57 +0000
+Message-ID: <485166.patch.abc0804717a9@nixpkgs.nixlore.dev>
+In-Reply-To: <485166@nixpkgs.nixlore.dev>
+References: <485166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485166/commits/abc0804717a9a63798d87cd99709fea988a9dbee
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in #467809, revert `nvidia-container-runtime` to the last version where `--gpus all` still works.
+This reverts commit f5be3974ed1b29400a81c8181e2c197ba527b19c.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Reverted for stability (#467809)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485166
-base-commit: 63590ac958a8af30ebd52c7a0309d8c52a94dd77
+ pkgs/by-name/nv/nvidia-container-toolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+index 148df8fc3ff0..b1175fc571b4 100644
+--- a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
++++ b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+@@ -13,13 +13,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "nvidia-container-toolkit";
+-  version = "1.18.1";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "nvidia-container-toolkit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qrEMfynNXiUrG/QXpgrzu2BAMd5XVh5s3LpirjzX4Z8=";
++    hash = "sha256-VQcuN+LU7iljpSWrmLBHX67esEQN1HYNPj5cLxUB7dI=";
+ 
+   };
+ 
