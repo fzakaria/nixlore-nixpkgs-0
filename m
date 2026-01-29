@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.docling-core: 2.60.2 -> 2.61.0
-Date: Thu, 29 Jan 2026 22:06:49 +0000
-Message-ID: <484948.merged.1769724409@nixpkgs.nixlore.dev>
-In-Reply-To: <484948@nixpkgs.nixlore.dev>
-References: <484948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.7 -> 1.3.8
+Date: Thu, 29 Jan 2026 22:07:29 +0000
+Message-ID: <485025.r3725295482@nixpkgs.nixlore.dev>
+In-Reply-To: <485025@nixpkgs.nixlore.dev>
+References: <485025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485025#pullrequestreview-3725295482
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45dd22580e8e5163ede9e8c2ee42c6e5965d5686.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
