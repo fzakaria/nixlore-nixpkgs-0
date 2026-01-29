@@ -1,57 +1,48 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [25.11] wrangler: 4.51.0 -> 4.61.1
-Date: Thu, 29 Jan 2026 04:27:52 +0000
-Message-ID: <484964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] wrangler: 4.51.0 -> 4.53.0
+Date: Thu, 29 Jan 2026 04:27:53 +0000
+Message-ID: <484964.patch.7c870cd932fd@nixpkgs.nixlore.dev>
+In-Reply-To: <484964@nixpkgs.nixlore.dev>
+References: <484964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484964/commits/7c870cd932fdcdd358bf551286223452c877aefe
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-
-#468546
-#470442
-#477847
-#479995
-#482030
-#482678
-#484442
-#485364
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8c89c77735cd2dbcec28d3c6c7b396ec19fc9bfb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484964
-base-commit: 5409df6383742e7b0c20e4dd81d52e77ec2b2bfc
+ pkgs/by-name/wr/wrangler/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+index 6cc279330638..427d91561a06 100644
+--- a/pkgs/by-name/wr/wrangler/package.nix
++++ b/pkgs/by-name/wr/wrangler/package.nix
+@@ -19,13 +19,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wrangler";
+-  version = "4.51.0";
++  version = "4.53.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "workers-sdk";
+     rev = "wrangler@${finalAttrs.version}";
+-    hash = "sha256-NYYw4/Yx4wVn7snXQsGxtppLNvqzAjg6fqQIFeKc9L4=";
++    hash = "sha256-YVIjmqPPgzf++eSwniR82QMun5/c1O+EerFqamZSyNY=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_9;
+     fetcherVersion = 2;
+-    hash = "sha256-utRo6lI8YgVJItqa/433HWNTp2AAHgiA3xWdJn2IELg=";
++    hash = "sha256-ChOQXP9eW82f6Sxna3mZ5YJMlalPZGaBvsA1C6a5kds=";
+   };
+   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
+   postPatch = ''
