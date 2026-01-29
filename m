@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mbr" <mbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using `kernelModuleMakeFlags` breaks use of `NIX_CFLAGS_COMPILE`
-Date: Thu, 29 Jan 2026 14:25:14 +0000
-Message-ID: <484935.c3818024149@nixpkgs.nixlore.dev>
-In-Reply-To: <484935@nixpkgs.nixlore.dev>
-References: <484935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
+Date: Thu, 29 Jan 2026 14:28:25 +0000
+Message-ID: <485055.rc2741938571@nixpkgs.nixlore.dev>
+In-Reply-To: <485055.rc2741861619@nixpkgs.nixlore.dev>
+References: <485055@nixpkgs.nixlore.dev> <485055.rc2741861619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484935#issuecomment-3818024149
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485055#discussion_r2741938571
+X-GitHub-Login: mbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tested, but I don't see why KBUILD_CFLAGS+=... or whatever wouldn't work.
+> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+> @@ -417,7 +417,10 @@ in
+>        ./1.1/nix-ssl-cert-file.patch
+>  
+>        (
+> -        if stdenv.hostPlatform.isDarwin then ./use-etc-ssl-certs-darwin.patch else ./use-etc-ssl-certs.patch
+> +        if stdenv.hostPlatform.isDarwin then
+
+It seems so, yes. I had to make a correction for master, but not 25.11.
