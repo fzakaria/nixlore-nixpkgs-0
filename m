@@ -1,17 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
-Date: Thu, 29 Jan 2026 15:09:30 +0000
-Message-ID: <484742.c3818300705@nixpkgs.nixlore.dev>
-In-Reply-To: <484742@nixpkgs.nixlore.dev>
-References: <484742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: optimizing build
+Date: Thu, 29 Jan 2026 15:09:36 +0000
+Message-ID: <484904.c3818301331@nixpkgs.nixlore.dev>
+In-Reply-To: <484904@nixpkgs.nixlore.dev>
+References: <484904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#issuecomment-3818300705
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484904#issuecomment-3818301331
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fair points. 
-If we move on to a manual declaration, can you implement it in  pkgs/top-level/lua-packages.nix as `image-nvim = callPackage ../development/lua-modules/image.nvim { };` like luv does  ? overrides.nix should remain overrides (we have readline manually defined there but it should probably be moved as well).
-Also could you replace me as a maintainer since I moved on to snacks.nvim seeing the issues I had with image.nvim ?
+Successfully created backport PR for `release-25.11`:
+- #485069
