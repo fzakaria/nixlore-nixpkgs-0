@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.13.0 -> 1.14.3
-Date: Thu, 29 Jan 2026 13:21:03 +0000
-Message-ID: <485042.patch.3c22b7491c28@nixpkgs.nixlore.dev>
-In-Reply-To: <485042@nixpkgs.nixlore.dev>
-References: <485042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: 1.8.4 -> 1.8.5
+Date: Thu, 29 Jan 2026 13:22:22 +0000
+Message-ID: <485010.c3817668707@nixpkgs.nixlore.dev>
+In-Reply-To: <485010@nixpkgs.nixlore.dev>
+References: <485010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485042/commits/3c22b7491c281cb8a516af5f542d90a7abfbaf23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485010#issuecomment-3817668707
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qx/qxmpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/qx/qxmpp/package.nix b/pkgs/by-name/qx/qxmpp/package.nix
-index 78f41a800696..1e3a0bea5966 100644
---- a/pkgs/by-name/qx/qxmpp/package.nix
-+++ b/pkgs/by-name/qx/qxmpp/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qxmpp";
--  version = "1.13.0";
-+  version = "1.14.3";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = "qxmpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2gZiQmjxvgBp0DqP7apUnbHeVRk0hd5XoCPLgh3zAho=";
-+    hash = "sha256-vrTPlrT+sLg4coQ0EdYLCS36LlkruJqQPhxK0dYlLL4=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
