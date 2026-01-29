@@ -1,35 +1,64 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "takeokunn" <takeokunn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: fix failing dependency (ffmpeg)
-Date: Thu, 29 Jan 2026 20:10:53 +0000
-Message-ID: <485120.rc2743333010@nixpkgs.nixlore.dev>
-In-Reply-To: <485120.patch.ba813f8704dd@nixpkgs.nixlore.dev>
-References: <485120@nixpkgs.nixlore.dev> <485120.patch.ba813f8704dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] textlint-rule-preset-japanese: init at 10.0.4
+Date: Thu, 29 Jan 2026 20:14:37 +0000
+Message-ID: <485125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485120#discussion_r2743333010
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485125
+X-GitHub-Login: takeokunn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handbrake/package.nix b/pkgs/by-name/ha/handbrake/package.nix
-> @@ -141,6 +141,11 @@ let
->            "${src}/contrib/ffmpeg/A30-qsv-fixed-BT2020-BT709-conversion.patch"
->            "${src}/contrib/ffmpeg/A31-Parse-EAC3-Atmos-ComplexityIndex-for-MP4-remuxing.patch"
->          ];
-> +        postPatch = (old.postPatch or "") + ''
-> +          # Apply this fix: https://github.com/FFmpeg/FFmpeg/commit/d8ffec5bf9a2803f55cc0822a97b7815f24bee83
-> +          substituteInPlace libavcodec/vlc.c \
-> +            --replace-fail 'av_malloc(sizeof(*multi->table) << nb_bits);' 'av_mallocz(sizeof(*multi->table) << nb_bits);'
-> +        '';
+Add [textlint-rule-preset-japanese](https://github.com/textlint-ja/textlint-rule-preset-japanese), a textlint rule preset for Japanese text linting.
 
-Use fetchpatch instead of trying to manually recreate the patch.
+This preset includes 12 rules for general Japanese document writing:
+- max-ten (comma limit)
+- no-doubled-conjunctive-particle-ga
+- no-doubled-conjunction
+- no-double-negative-ja
+- no-doubled-joshi
+- sentence-length
+- no-dropping-the-ra
+- no-mix-dearu-desumasu
+- no-nfd
+- no-invalid-control-character
+- no-zero-width-spaces
+- no-kangxi-radicals
 
-```suggestion
-"${src}/contrib/ffmpeg/A31-Parse-EAC3-Atmos-ComplexityIndex-for-MP4-remuxing.patch"
-(fetchpatch2 {(
-  url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/d8ffec5bf9a2803f55cc0822a97b7815f24bee83";
-  hash = "";
-})
-];
-```
+cc: @natsukium
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485125
+base-commit: 80a18658b880a7a4351d32b2fc71261e2f23cf34
