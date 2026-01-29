@@ -1,47 +1,19 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] check-meta: remove support for meta.tests
-Date: Thu, 29 Jan 2026 20:50:29 +0000
-Message-ID: <485131.patch.d2e3007a3813@nixpkgs.nixlore.dev>
-In-Reply-To: <485131@nixpkgs.nixlore.dev>
-References: <485131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add sheeeng
+Date: Thu, 29 Jan 2026 20:52:00 +0000
+Message-ID: <485129.r3724997410@nixpkgs.nixlore.dev>
+In-Reply-To: <485129@nixpkgs.nixlore.dev>
+References: <485129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485131/commits/d2e3007a38133da260ecbe28bf383bdf9cbe0751
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485129#pullrequestreview-3724997410
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this nerver worked as meta can not contain derivations
-and this required the tests to be derivations
-lets just not allow this.
+Changes requested.
 
-Also tests now days are set in passthru.tests,
-so even if it would work, we are already using a diffrent convention.
+Hey there.
 
-This was introduced in https://github.com/NixOS/nixpkgs/pull/44439
-Allowing derivations in meta issue https://github.com/NixOS/nix/issues/2532
----
- pkgs/stdenv/generic/check-meta.nix | 9 ---------
- 1 file changed, 9 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index ae868ab14ac1..4f314801a749 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -373,15 +373,6 @@ let
-       unfree = bool;
-       unsupported = bool;
-       insecure = bool;
--      tests = {
--        name = "test";
--        verify =
--          x:
--          x == { }
--          ||
--            # Accept {} for tests that are unsupported
--            (isDerivation x && x ? meta.timeout);
--      };
-       timeout = int;
-       knownVulnerabilities = listOf str;
-       badPlatforms = platforms;
+It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
