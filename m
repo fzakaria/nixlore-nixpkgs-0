@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "rszyma" <rszyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] matrix-continuwuity: 0.5.1 -> 0.5.3
-Date: Thu, 29 Jan 2026 14:18:37 +0000
-Message-ID: <484085.r3723020363@nixpkgs.nixlore.dev>
-In-Reply-To: <484085@nixpkgs.nixlore.dev>
-References: <484085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: fix meta.mainProgram
+Date: Thu, 29 Jan 2026 14:26:27 +0000
+Message-ID: <484235.rc2741927336@nixpkgs.nixlore.dev>
+In-Reply-To: <484235.rc2733729194@nixpkgs.nixlore.dev>
+References: <484235@nixpkgs.nixlore.dev> <484235.rc2733729194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484085#pullrequestreview-3723020363
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484235#discussion_r2741927336
+X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
 
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+This has to stay as is, or generally be "bolt-launcher-0.20.0", otherwise the build errors.
