@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.4.4 -> 2.4.6
-Date: Thu, 29 Jan 2026 22:48:38 +0000
-Message-ID: <484604.merged.1769726918@nixpkgs.nixlore.dev>
-In-Reply-To: <484604@nixpkgs.nixlore.dev>
-References: <484604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.23.6 -> 1.24.0
+Date: Thu, 29 Jan 2026 22:58:11 +0000
+Message-ID: <484648.c3820841959@nixpkgs.nixlore.dev>
+In-Reply-To: <484648@nixpkgs.nixlore.dev>
+References: <484648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484604
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484648#issuecomment-3820841959
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 611c3b6bd68be3bb02d17703c9e59cc5531ec264.
+@NixOS/nixpkgs-merge-bot merge
