@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.3.7 -> 1.3.8
-Date: Thu, 29 Jan 2026 22:26:17 +0000
-Message-ID: <485025.merged.1769725577@nixpkgs.nixlore.dev>
-In-Reply-To: <485025@nixpkgs.nixlore.dev>
-References: <485025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.24.0 -> 2.25.0
+Date: Thu, 29 Jan 2026 22:27:51 +0000
+Message-ID: <485053.merged.1769725671@nixpkgs.nixlore.dev>
+In-Reply-To: <485053@nixpkgs.nixlore.dev>
+References: <485053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485025
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485053
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b251c6f2923762592651ec8cc04ab8b0be0340c1.
+Merged into master as 25eac9f7163904599fd3dba5b438a87190f18509.
