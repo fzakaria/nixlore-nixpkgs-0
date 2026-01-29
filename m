@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fsspec-xrootd: 0.5.1 -> 0.5.2
-Date: Thu, 29 Jan 2026 04:17:43 +0000
-Message-ID: <484842.merged.1769660263@nixpkgs.nixlore.dev>
-In-Reply-To: <484842@nixpkgs.nixlore.dev>
-References: <484842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: 1.3.9 -> 1.3.10
+Date: Thu, 29 Jan 2026 04:18:14 +0000
+Message-ID: <484777.c3815410700@nixpkgs.nixlore.dev>
+In-Reply-To: <484777@nixpkgs.nixlore.dev>
+References: <484777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484842
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484777#issuecomment-3815410700
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64008032e64112619c3452d941291539a08943df.
+aarch64-darwin didnt fail, it timed out because it seemingly had to build a bunch of dependencies as well.
