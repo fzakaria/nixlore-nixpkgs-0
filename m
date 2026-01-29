@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangayomi: 0.6.85 -> 0.7.0
-Date: Tue, 27 Jan 2026 18:07:12 +0000
-Message-ID: <474040.merged.1769537232@nixpkgs.nixlore.dev>
-In-Reply-To: <474040@nixpkgs.nixlore.dev>
-References: <474040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] railway-wallet: 5.22.4 -> 5.24.4
+Date: Thu, 29 Jan 2026 09:04:26 +0000
+Message-ID: <473621.c3816386781@nixpkgs.nixlore.dev>
+In-Reply-To: <473621@nixpkgs.nixlore.dev>
+References: <473621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474040
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473621#issuecomment-3816386781
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 885dfe39606cb048546c4b91421d6765ca9d2d36.
+What is the reason for closing this PR?
