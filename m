@@ -1,27 +1,46 @@
-From: "rkuklik" <rkuklik@users.noreply.github.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: refactor option organization and integrate ssh
-Date: Thu, 29 Jan 2026 17:26:20 +0000
-Message-ID: <485079.rc2742739321@nixpkgs.nixlore.dev>
-In-Reply-To: <485079.rc2742706809@nixpkgs.nixlore.dev>
-References: <485079@nixpkgs.nixlore.dev> <485079.rc2742706809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.kanagawa: 0-unstable-2025-12-17 -> 0-unstable-2026-01-29
+Date: Thu, 29 Jan 2026 17:27:28 +0000
+Message-ID: <485092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#discussion_r2742739321
-X-GitHub-Login: rkuklik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485092
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -44,9 +45,9 @@ let
-> [...]
->    # Remove null values, so we can document optional values that don't end up in the generated TOML file.
->    filterConfig = converge (filterAttrsRecursive (_: v: v != null));
-> -  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.serverSettings);
-> -  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.clientSettings);
-> -  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unixSettings);
-> +  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.server.settings);
-> +  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.client.settings);
-> +  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unix.settings);
+## Things done
 
-One of the reasons I changed the module structure was to more cleanly separate each part, as you can see in `unix`, where the `sshIntegration` option appeared. I am unsure about how that would look otherwise.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485092
+base-commit: 413a3b119ac8ce71318f4a7a440f1abf4aacb120
