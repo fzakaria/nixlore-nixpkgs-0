@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.reason-native.src: set pname and version
-Date: Thu, 29 Jan 2026 12:49:45 +0000
-Message-ID: <484544.c3817491556@nixpkgs.nixlore.dev>
-In-Reply-To: <484544@nixpkgs.nixlore.dev>
-References: <484544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: disable tests on Darwin
+Date: Thu, 29 Jan 2026 13:09:39 +0000
+Message-ID: <484427.merged.1769692179@nixpkgs.nixlore.dev>
+In-Reply-To: <484427@nixpkgs.nixlore.dev>
+References: <484427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484544#issuecomment-3817491556
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484427
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i think the `xxx-source` name wont really affect anything? since the src seems only be used in the packages in this scope
+Merged into staging as 8b7318dc55b46838466f1230cdcaab3f376c7b29.
