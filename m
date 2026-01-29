@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: disable tests on Darwin
-Date: Thu, 29 Jan 2026 13:09:39 +0000
-Message-ID: <484427.merged.1769692179@nixpkgs.nixlore.dev>
-In-Reply-To: <484427@nixpkgs.nixlore.dev>
-References: <484427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr-bin-unwrapped: 140.7.0esr -> 140.7.1esr
+Date: Thu, 29 Jan 2026 13:14:23 +0000
+Message-ID: <484550.merged.1769692463@nixpkgs.nixlore.dev>
+In-Reply-To: <484550@nixpkgs.nixlore.dev>
+References: <484550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484427
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484550
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8b7318dc55b46838466f1230cdcaab3f376c7b29.
+Merged into master as ac99b8a30134a6f741f0cebb0d3244b18ce56f66.
