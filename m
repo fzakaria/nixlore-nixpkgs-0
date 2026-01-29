@@ -1,46 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] imagemagick: run versionCheckHook
-Date: Thu, 29 Jan 2026 21:29:04 +0000
-Message-ID: <485143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] imagemagick: run versionCheckHook
+Date: Thu, 29 Jan 2026 21:29:05 +0000
+Message-ID: <485143.patch.0391b580a48a@nixpkgs.nixlore.dev>
+In-Reply-To: <485143@nixpkgs.nixlore.dev>
+References: <485143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485143/commits/0391b580a48a3dbc2afad54221bf840c94249199
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485143
-base-commit: a53140457f9558ac1b0e42830bc4854a8f0ded3e
+ pkgs/applications/graphics/ImageMagick/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 33dd080943a1..0f4fef3d4a76 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -54,6 +54,7 @@
+   potrace,
+   coreutils,
+   curl,
++  versionCheckHook,
+   testers,
+   nixos-icons,
+   perlPackages,
+@@ -183,8 +184,13 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   '';
+ 
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
+   passthru.tests = {
+-    version = testers.testVersion { package = finalAttrs.finalPackage; };
+     inherit nixos-icons;
+     inherit (perlPackages) ImageMagick;
+     inherit (python3.pkgs) img2pdf willow;
