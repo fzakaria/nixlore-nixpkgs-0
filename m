@@ -1,17 +1,21 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: allow to explicitly close firewall without a warning
-Date: Thu, 29 Jan 2026 11:29:44 +0000
-Message-ID: <484995.c3817069348@nixpkgs.nixlore.dev>
-In-Reply-To: <484995@nixpkgs.nixlore.dev>
-References: <484995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hockeypuck: add NGI team
+Date: Thu, 29 Jan 2026 11:33:17 +0000
+Message-ID: <485003.r3722158370@nixpkgs.nixlore.dev>
+In-Reply-To: <485003@nixpkgs.nixlore.dev>
+References: <485003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484995#issuecomment-3817069348
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485003#pullrequestreview-3722158370
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please test this with your config, I really want to make sure it works for you with those non-trivial network interfaces.
+Approved.
 
-I tested it with an ipv6 `bind_to_address`.
+LGTM.
+
+I would like to see `hockeypuck-web` to be moved to `hockeypuck.passthru.frontend` and live alongside `hockeypuck/package.nix` as it is not used by anyone else (even in that case `hockeypuck.passthru.frontend` would suffice), but its not related to this pr in anyway.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
