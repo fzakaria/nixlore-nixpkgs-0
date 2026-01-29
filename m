@@ -1,15 +1,15 @@
 From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] httptoolkit: 1.22.1 -> 1.24.4; httptoolkit-server: 1.24.0 -> 1.24.2
-Date: Thu, 29 Jan 2026 08:49:03 +0000
-Message-ID: <484069.merged.1769676543@nixpkgs.nixlore.dev>
-In-Reply-To: <484069@nixpkgs.nixlore.dev>
-References: <484069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] heroic{,-unwrapped}: 2.18.1 -> 2.19.1, adopt
+Date: Thu, 29 Jan 2026 08:57:28 +0000
+Message-ID: <484137.merged.1769677048@nixpkgs.nixlore.dev>
+In-Reply-To: <484137@nixpkgs.nixlore.dev>
+References: <484137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484137
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8a5fdd7ef076dc3e4564b8442f8438f45b71c64.
+Merged into master as 5bf6b0ad8a0d1925f7ad1efdb9ac54f117bd70b4.
