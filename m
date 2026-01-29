@@ -1,17 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyarrow: disable test_timezone_absent on Darwin
-Date: Thu, 29 Jan 2026 09:39:16 +0000
-Message-ID: <485004.r3721629382@nixpkgs.nixlore.dev>
-In-Reply-To: <485004@nixpkgs.nixlore.dev>
-References: <485004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.fzy: simplify checkPhase
+Date: Thu, 29 Jan 2026 09:39:38 +0000
+Message-ID: <484846.c3816540891@nixpkgs.nixlore.dev>
+In-Reply-To: <484846@nixpkgs.nixlore.dev>
+References: <484846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485004#pullrequestreview-3721629382
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484846#issuecomment-3816540891
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1853 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> We can wait for the staging merge and I can add the bustedCheckHook instead then ?
+
+Sounds good.
