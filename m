@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga: 1.11.2 -> 1.11.3
-Date: Thu, 29 Jan 2026 07:31:26 +0000
-Message-ID: <484954.c3815961810@nixpkgs.nixlore.dev>
-In-Reply-To: <484954@nixpkgs.nixlore.dev>
-References: <484954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libks: 2.0.9 -> 2.0.10
+Date: Thu, 29 Jan 2026 07:32:44 +0000
+Message-ID: <484865.merged.1769671964@nixpkgs.nixlore.dev>
+In-Reply-To: <484865@nixpkgs.nixlore.dev>
+References: <484865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484954#issuecomment-3815961810
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484865
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 15777de05c24be6142f4c89e111bfddd4c59177e.
