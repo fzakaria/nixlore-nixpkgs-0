@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qgis-ltr: 3.40.14 -> 3.40.15
-Date: Thu, 29 Jan 2026 23:25:56 +0000
-Message-ID: <485093.closed.1769729156@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 23:26:00 +0000
+Message-ID: <485093.reopened.1769729160@nixpkgs.nixlore.dev>
 In-Reply-To: <485093@nixpkgs.nixlore.dev>
 References: <485093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
