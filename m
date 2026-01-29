@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cnspec: 12.19.2 -> 12.20.1
-Date: Thu, 29 Jan 2026 22:36:48 +0000
-Message-ID: <485161.patch.7b7ddc737012@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cnspec: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 22:36:49 +0000
+Message-ID: <485161.patch.e2fbaacb283f@nixpkgs.nixlore.dev>
 In-Reply-To: <485161@nixpkgs.nixlore.dev>
 References: <485161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485161/commits/7b7ddc7370129ddddf1298d4fe0297cbcd0fb0bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485161/commits/e2fbaacb283f6101c961a64c9c691b18d336a0fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/cn/cnspec/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index 8989e0347d04..3bf1badb3a51 100644
+index 3bf1badb3a51..4e8a271f62c4 100644
 --- a/pkgs/by-name/cn/cnspec/package.nix
 +++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -6,18 +6,18 @@
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
+ }:
  
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "cnspec";
--  version = "12.19.2";
-+  version = "12.20.1";
+   version = "12.20.1";
  
    src = fetchFromGitHub {
      owner = "mondoohq";
      repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-tP3JtuiQJeLmN5YbRgUiuzCvtE690n3O2jHCWbxcBLE=";
-+    hash = "sha256-tckUExRppqjpO2yS4J/+8w8SE4b6zKWjFY6xlpVFcKE=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tckUExRppqjpO2yS4J/+8w8SE4b6zKWjFY6xlpVFcKE=";
    };
  
-   proxyVendor = true;
+@@ -24,17 +24,17 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X=go.mondoo.com/cnspec.Version=${version}"
++    "-X=go.mondoo.com/cnspec.Version=${finalAttrs.version}"
+   ];
  
--  vendorHash = "sha256-AyhnFjUzbT54JhmUEX045EiTCLuMTqXiA/ofl7HpJQM=";
-+  vendorHash = "sha256-z6Y4d76TaormYbtstm1uytfXGfoHQ+9/6bw6uyRYsP8=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+   meta = {
+     description = "Open source, cloud-native security and policy project";
+     homepage = "https://github.com/mondoohq/cnspec";
+-    changelog = "https://github.com/mondoohq/cnspec/releases/tag/v${version}";
++    changelog = "https://github.com/mondoohq/cnspec/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsl11;
+     maintainers = with lib.maintainers; [
+       fab
+       mariuskimmina
+     ];
+   };
+-}
++})
