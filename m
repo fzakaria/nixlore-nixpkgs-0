@@ -1,17 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanidm: refactor option organization and integrate ssh
-Date: Thu, 29 Jan 2026 17:08:26 +0000
-Message-ID: <485079.c3819045621@nixpkgs.nixlore.dev>
-In-Reply-To: <485079@nixpkgs.nixlore.dev>
-References: <485079@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 17:17:49 +0000
+Message-ID: <485079.rc2742706809@nixpkgs.nixlore.dev>
+In-Reply-To: <485079.patch.7ae6c9bf88b3@nixpkgs.nixlore.dev>
+References: <485079@nixpkgs.nixlore.dev> <485079.patch.7ae6c9bf88b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#issuecomment-3819045621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#discussion_r2742706809
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the PR! A couple of things to get started:
-1. Click [PR / Build / x86_64-linux: shell, docs, lib, tarball (pull_request_target)](https://github.com/NixOS/nixpkgs/actions/runs/21487121552/job/61899375203?pr=485079), scroll to the end, and notice there's a build error in the manual. You'll need to fix that, squash the change, and push the change.
-2. The title should be "kanidm: refactor option organization and integrate ssh" (you can drop "nixos/").
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -44,9 +45,9 @@ let
+> [...]
+>    # Remove null values, so we can document optional values that don't end up in the generated TOML file.
+>    filterConfig = converge (filterAttrsRecursive (_: v: v != null));
+> -  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.serverSettings);
+> -  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.clientSettings);
+> -  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unixSettings);
+> +  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.server.settings);
+> +  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.client.settings);
+> +  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unix.settings);
+
+What if you made these `settings.{client,server,unix}`? That creates a much cleaner user experience.
