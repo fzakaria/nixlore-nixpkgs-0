@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jplephem: 2.23 -> 2.24
-Date: Thu, 29 Jan 2026 06:49:20 +0000
-Message-ID: <484976.patch.708bd0714287@nixpkgs.nixlore.dev>
-In-Reply-To: <484976@nixpkgs.nixlore.dev>
-References: <484976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.1.36 -> 1.1.41
+Date: Thu, 29 Jan 2026 06:52:01 +0000
+Message-ID: <484965.c3815821455@nixpkgs.nixlore.dev>
+In-Reply-To: <484965@nixpkgs.nixlore.dev>
+References: <484965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484976/commits/708bd071428792239ae9ccbb17d1ad9d5f771106
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484965#issuecomment-3815821455
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jplephem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jplephem/default.nix b/pkgs/development/python-modules/jplephem/default.nix
-index b3c8d5c24fe5..3c7de9e15ad4 100644
---- a/pkgs/development/python-modules/jplephem/default.nix
-+++ b/pkgs/development/python-modules/jplephem/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "jplephem";
--  version = "2.23";
-+  version = "2.24";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0/uUd+S/TDnRBJfU/xXlJxt6wD+hAeGCGqxSfWRuzPk=";
-+    hash = "sha256-NU/hra4CImSrRvGK+2ryYhEnfP17PvkEAHVfyr6TvBE=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484965`
+Commit: [`6375202eea2dd8301740c50c09845d625b64d5a5`](https://github.com/NixOS/nixpkgs/commit/6375202eea2dd8301740c50c09845d625b64d5a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6375202eea2dd8301740c50c09845d625b64d5a5..pull/484965/head))
+Merge: [`7d48990154affd6e207a55f15eb22908e580babe`](https://github.com/NixOS/nixpkgs/commit/7d48990154affd6e207a55f15eb22908e580babe)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21468418231
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencode
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opencode
