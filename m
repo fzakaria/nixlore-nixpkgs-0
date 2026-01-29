@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code: 0.6.49 -> 0.6.53
-Date: Thu, 29 Jan 2026 04:40:49 +0000
-Message-ID: <484908.merged.1769661649@nixpkgs.nixlore.dev>
-In-Reply-To: <484908@nixpkgs.nixlore.dev>
-References: <484908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.6.4 -> 3.6.7
+Date: Thu, 29 Jan 2026 04:41:01 +0000
+Message-ID: <484940.r3720656906@nixpkgs.nixlore.dev>
+In-Reply-To: <484940@nixpkgs.nixlore.dev>
+References: <484940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484908
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484940#pullrequestreview-3720656906
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 640da2aa539ac85ccebda6d013cfefadd0d40c5e.
+The PR's base branch is set to `master`, but this PR causes 3603 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
