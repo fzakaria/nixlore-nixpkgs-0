@@ -1,48 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.mozart-api: migrate to finalAttrs
-Date: Thu, 29 Jan 2026 21:51:00 +0000
-Message-ID: <485150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.mozart-api: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 21:51:01 +0000
+Message-ID: <485150.patch.0e9e7de81eed@nixpkgs.nixlore.dev>
+In-Reply-To: <485150@nixpkgs.nixlore.dev>
+References: <485150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485150/commits/0e9e7de81eedaab584de143f4d200c4829f0b9a2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bang-olufsen/mozart-open-api/releases/tag/5.3.1.108.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485150
-base-commit: 30dc477046130eb14cb5220a3a809b14f6d7fec0
+ pkgs/development/python-modules/mozart-api/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
+index 0e5cdee4e574..105d1a22ac13 100644
+--- a/pkgs/development/python-modules/mozart-api/default.nix
++++ b/pkgs/development/python-modules/mozart-api/default.nix
+@@ -16,14 +16,14 @@
+   zeroconf,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "mozart-api";
+   version = "5.3.1.108.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "mozart_api";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-ilUSGgc4m6iMBUuSI7qt7c4DAE8cOPTzLGeQ4JQAB8U=";
+   };
+ 
+@@ -50,8 +50,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "REST API for the Bang & Olufsen Mozart platform";
+     homepage = "https://github.com/bang-olufsen/mozart-open-api";
+-    changelog = "https://github.com/bang-olufsen/mozart-open-api/releases/tag/${version}";
++    changelog = "https://github.com/bang-olufsen/mozart-open-api/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
