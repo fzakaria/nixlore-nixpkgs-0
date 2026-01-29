@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] net-snmp: fix darwin build
-Date: Thu, 29 Jan 2026 23:11:49 +0000
-Message-ID: <485167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] net-snmp: fix darwin build
+Date: Thu, 29 Jan 2026 23:11:50 +0000
+Message-ID: <485167.patch.0ee659508daa@nixpkgs.nixlore.dev>
+In-Reply-To: <485167@nixpkgs.nixlore.dev>
+References: <485167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485167/commits/0ee659508daa757b954279f78c43ce329182841b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484297.
+Fixes #484253
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1858025ca34e16f5b4dc0baeb05eb9af555fa350)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485167
-base-commit: 8ec59ed5093c2a742d7744e9ecf58f358aa4a87d
+ pkgs/by-name/ne/net-snmp/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ne/net-snmp/package.nix b/pkgs/by-name/ne/net-snmp/package.nix
+index d7d759cf7943..01c92cb8c8a3 100644
+--- a/pkgs/by-name/ne/net-snmp/package.nix
++++ b/pkgs/by-name/ne/net-snmp/package.nix
+@@ -68,6 +68,13 @@ stdenv.mkDerivation rec {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux "--with-mnttab=/proc/mounts";
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      # https://github.com/net-snmp/net-snmp/pull/1053
++      "-Wno-declaration-after-statement"
++    ]
++  );
++
+   postPatch = ''
+     substituteInPlace testing/fulltests/support/simple_TESTCONF.sh --replace "/bin/netstat" "${net-tools}/bin/netstat"
+   '';
