@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python314Packages.freebox-api: 1.2.2 -> 1.3.0
-Date: Thu, 29 Jan 2026 22:33:41 +0000
-Message-ID: <485148.closed.1769726021@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 22:33:45 +0000
+Message-ID: <485148.reopened.1769726025@nixpkgs.nixlore.dev>
 In-Reply-To: <485148@nixpkgs.nixlore.dev>
 References: <485148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
