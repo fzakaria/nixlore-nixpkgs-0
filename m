@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dima" <dgoldin+github@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] librewolf: optimizing build
-Date: Thu, 29 Jan 2026 15:09:35 +0000
-Message-ID: <485069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf: optimizing build
+Date: Thu, 29 Jan 2026 15:09:36 +0000
+Message-ID: <485069.patch.9510e38a206b@nixpkgs.nixlore.dev>
+In-Reply-To: <485069@nixpkgs.nixlore.dev>
+References: <485069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485069/commits/9510e38a206b7228dd94da26f5302cc628b3e7e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484904.
+Based on linked conversations, removing debug symbols and
+switching to thinlto. The purpose is to make the build more
+manageable for the nix build infrastructure without sacrificing
+too much.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+For more details see https://github.com/NixOS/nixpkgs/issues/482250
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0379eb58b548780c9816b431f3a8c154d0e57adc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485069
-base-commit: 2dec2e26d39ab96d707533d15089b5e3dd25feb8
+ pkgs/applications/networking/browsers/librewolf/librewolf.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/librewolf.nix b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+index a87745795204..2a964bb1ab76 100644
+--- a/pkgs/applications/networking/browsers/librewolf/librewolf.nix
++++ b/pkgs/applications/networking/browsers/librewolf/librewolf.nix
+@@ -11,6 +11,10 @@ rec {
+   extraConfigureFlags = [
+     "--with-unsigned-addon-scopes=app,system"
+     "--disable-default-browser-agent"
++    # Flags based on discussion in https://github.com/NixOS/nixpkgs/issues/482250
++    "--disable-debug"
++    "--disable-debug-symbols"
++    "--enable-lto=thin,cross"
+   ];
+ 
+   extraPostPatch = ''
