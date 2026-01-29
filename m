@@ -1,33 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.geequlim.godot-tools: 2.5.1 -> 2.6.0
-Date: Thu, 29 Jan 2026 09:22:43 +0000
-Message-ID: <485001.patch.75533690130a@nixpkgs.nixlore.dev>
-In-Reply-To: <485001@nixpkgs.nixlore.dev>
-References: <485001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
+Date: Thu, 29 Jan 2026 09:23:47 +0000
+Message-ID: <485002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485001/commits/75533690130a9a3a25acb8ad8ffbadefac698a96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/RTimothyEdwards/magic/releases/tag/8.3.597
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 581caea33f36..b893fa17ade2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1851,8 +1851,8 @@ let
-         mktplcRef = {
-           name = "godot-tools";
-           publisher = "geequlim";
--          version = "2.5.1";
--          hash = "sha256-kAzRSNZw1zaECblJv7NzXnE2JXSy9hzdT2cGX+uwleY=";
-+          version = "2.6.0";
-+          hash = "sha256-b6aH4LAqXjwRp2dFa7+hhQL3ac9K7Zmat5ncaRLooD0=";
-         };
-         meta = {
-           description = "VS Code extension for game development with Godot Engine and GDScript";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485002
+base-commit: 39306371dbcfdb79a18936aab8c32923e43af252
