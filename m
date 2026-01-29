@@ -1,60 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.mozart-api: migrate to finalAttrs
-Date: Thu, 29 Jan 2026 22:05:57 +0000
-Message-ID: <485150.c3820678017@nixpkgs.nixlore.dev>
-In-Reply-To: <485150@nixpkgs.nixlore.dev>
-References: <485150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.5.0 -> 0.5.1
+Date: Thu, 29 Jan 2026 22:06:17 +0000
+Message-ID: <485119.r3725291449@nixpkgs.nixlore.dev>
+In-Reply-To: <485119@nixpkgs.nixlore.dev>
+References: <485119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485150#issuecomment-3820678017
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485119#pullrequestreview-3725291449
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485150`
-Commit: `8955f2e2d9ab6e7b534bb7ed0ee34a7eebbff252`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-component-tests.bang_olufsen
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.mozart-api
-- python313Packages.mozart-api.dist
-- python314Packages.mozart-api
-- python314Packages.mozart-api.dist
-
----
-
-Error logs: `x86_64-linux`
-
-tests.home-assistant-component-tests.bang_olufsen
-<pre>ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_join_invalid[service_parameters2-expected_result2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[all_discovered-True-None-log_messages0-3] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[all_discovered-True-expand_side_effect1-log_messages1-3] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[beolink_jids-parameter_value2-None-log_messages2-2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[beolink_jids-parameter_value3-expand_side_effect3-log_messages3-2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_unexpand - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_allstandby - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[all] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[one] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[off] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_shuffle[True] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_shuffle[False] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_connection - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_connection_lost - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_on_software_update_state - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_already_added - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_paired - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_unpaired - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-ERROR tests/components/bang_olufsen/test_websocket.py::test_on_all_notifications_raw - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
-======================== 3 passed, 95 errors in 20.64s =========================</pre>
+Reviewed-by: siph <siph@users.noreply.github.com>
