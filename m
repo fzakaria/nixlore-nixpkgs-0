@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
-Date: Thu, 29 Jan 2026 23:31:55 +0000
-Message-ID: <485157.merged.1769729515@nixpkgs.nixlore.dev>
-In-Reply-To: <485157@nixpkgs.nixlore.dev>
-References: <485157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Thu, 29 Jan 2026 23:32:11 +0000
+Message-ID: <485074.c3820929916@nixpkgs.nixlore.dev>
+In-Reply-To: <485074@nixpkgs.nixlore.dev>
+References: <485074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485157
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485074#issuecomment-3820929916
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 210274b8921bb9ce53879e901839fef480fbeabb.
+Requires #484451 to be merged before this can be backported again :)
