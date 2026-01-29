@@ -1,48 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mistral-rs: add gpuCheck
-Date: Thu, 29 Jan 2026 08:22:20 +0000
-Message-ID: <484991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mistral-rs: add gpuCheck
+Date: Thu, 29 Jan 2026 08:22:21 +0000
+Message-ID: <484991.patch.987b8f46d79d@nixpkgs.nixlore.dev>
+In-Reply-To: <484991@nixpkgs.nixlore.dev>
+References: <484991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484991/commits/987b8f46d79d4717101445c816b59c138d418819
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Allow to partially test mistral-rs on a physical GPU.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Allow to partially test mistral-rs on a physical GPU
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484991
-base-commit: af2eab4685d1120c205cff48a1b088c00aa12b27
+ pkgs/by-name/mi/mistral-rs/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
+index fb562cfe9ac5..326297d37361 100644
+--- a/pkgs/by-name/mi/mistral-rs/package.nix
++++ b/pkgs/by-name/mi/mistral-rs/package.nix
+@@ -20,7 +20,6 @@
+ 
+   versionCheckHook,
+ 
+-  testers,
+   mistral-rs,
+   nix-update-script,
+ 
+@@ -204,6 +203,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         mistral-rs.override { acceleration = "metal"; }
+       );
+     };
++
++    gpuCheck = finalAttrs.passthru.tests.withCuda.overrideAttrs {
++      requiredSystemFeatures = [ "cuda" ];
++
++      # Run GPU tests
++      cargoCheckFeatures = [ "cuda" ];
++
++      # Ensure that `mistralrs --version` succeeds
++      doInstallCheck = true;
++    };
++
+     updateScript = nix-update-script { };
+   };
+ 
