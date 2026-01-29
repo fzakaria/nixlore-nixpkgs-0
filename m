@@ -1,33 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.google.colab: 0.1.7 -> 0.2.0
-Date: Thu, 29 Jan 2026 07:25:36 +0000
-Message-ID: <484980.patch.0b05a1f312e2@nixpkgs.nixlore.dev>
-In-Reply-To: <484980@nixpkgs.nixlore.dev>
-References: <484980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libks: 2.0.9 -> 2.0.10
+Date: Thu, 29 Jan 2026 07:26:04 +0000
+Message-ID: <484865.c3815944184@nixpkgs.nixlore.dev>
+In-Reply-To: <484865@nixpkgs.nixlore.dev>
+References: <484865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484980/commits/0b05a1f312e2d800a54e938425ebe41d43f4bf6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484865#issuecomment-3815944184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/google.colab/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/google.colab/default.nix b/pkgs/applications/editors/vscode/extensions/google.colab/default.nix
-index e49838ccbeba..4eebfda679c3 100644
---- a/pkgs/applications/editors/vscode/extensions/google.colab/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/google.colab/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "google";
-     name = "colab";
--    version = "0.1.7";
--    hash = "sha256-wAvmXccgIEfw9Q84F/ozJwvzo26OvehdrTy3DqKu5e8=";
-+    version = "0.2.0";
-+    hash = "sha256-2kib32Dt1d6FADO/z8HEux+x1Mig4Hso3KTwCR5IjR0=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
