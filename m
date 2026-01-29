@@ -1,49 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.deebot-client: 17.0.1 -> 17.1.0
-Date: Thu, 29 Jan 2026 00:24:29 +0000
-Message-ID: <484914.patch.0f37903352a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.deebot-client: modernize
+Date: Thu, 29 Jan 2026 00:24:30 +0000
+Message-ID: <484914.patch.343cfe4bc68d@nixpkgs.nixlore.dev>
 In-Reply-To: <484914@nixpkgs.nixlore.dev>
 References: <484914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484914/commits/0f37903352a3f5de0e36bdfacf3ed8efc5c9622d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484914/commits/343cfe4bc68df64902dbb5f00c4844437b6683bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/17.0.1...17.1.0
-
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/17.1.0
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/deebot-client/default.nix       | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 90dc97a34259..83ad5ab6af16 100644
+index 83ad5ab6af16..e683487ff1ed 100644
 --- a/pkgs/development/python-modules/deebot-client/default.nix
 +++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
+@@ -20,7 +20,7 @@
+   xz,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "deebot-client";
--  version = "17.0.1";
-+  version = "17.1.0";
+   version = "17.1.0";
    pyproject = true;
- 
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage rec {
+@@ -30,19 +30,15 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "DeebotUniverse";
      repo = "client.py";
-     tag = version;
--    hash = "sha256-evd0wqID9kEBzhJgRSpcd95ALp9LPSb5RM3wEIKuY0Y=";
-+    hash = "sha256-0gKjps5KqbicYYyN3VTO9diF11zR1UYsTyIwZG34doI=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-0gKjps5KqbicYYyN3VTO9diF11zR1UYsTyIwZG34doI=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-cLNFUDT74NrBgUL6vGC6lbFy2A2W1jYF7A8H3BQ/s8A=";
-+    hash = "sha256-h1iSXoVv9J6u30VCudIhGBuJsWCKUJyXhVaM/5f5NqI=";
+-    inherit pname version src;
++    inherit (finalAttrs) pname version src;
+     hash = "sha256-h1iSXoVv9J6u30VCudIhGBuJsWCKUJyXhVaM/5f5NqI=";
    };
  
-   pythonRelaxDeps = [
+-  pythonRelaxDeps = [
+-    "aiohttp"
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.cargoSetupHook
+@@ -93,8 +89,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Deebot client library";
+     homepage = "https://github.com/DeebotUniverse/client.py";
+-    changelog = "https://github.com/DeebotUniverse/client.py/releases/tag/${version}";
++    changelog = "https://github.com/DeebotUniverse/client.py/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
