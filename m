@@ -1,19 +1,25 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mpd: allow to explicitly close firewall without a warning
-Date: Thu, 29 Jan 2026 11:36:09 +0000
-Message-ID: <484995.c3817105229@nixpkgs.nixlore.dev>
-In-Reply-To: <484995@nixpkgs.nixlore.dev>
-References: <484995@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 11:36:18 +0000
+Message-ID: <484995.rc2741212194@nixpkgs.nixlore.dev>
+In-Reply-To: <484995.rc2741156695@nixpkgs.nixlore.dev>
+References: <484995@nixpkgs.nixlore.dev> <484995.rc2741156695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484995#issuecomment-3817105229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484995#discussion_r2741212194
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could you please test this with your config, I really want to make sure it works for you with those non-trivial network interfaces.
-> 
-> I tested it with an ipv6 `bind_to_address`.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -143,8 +143,8 @@ in
+>        };
+>  
+>        openFirewall = lib.mkOption {
+> -        type = lib.types.bool;
+> -        default = false;
 
-Just out of curiosity, with `bind_to_address = "::"`?
+> Whatever is easiest for you seems good to me.
+
+Done.
