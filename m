@@ -1,12 +1,12 @@
 From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wildergarden-maim: init at 0-unstable-2025-12-17
-Date: Thu, 29 Jan 2026 10:15:26 +0000
-Message-ID: <461467.rc2740911246@nixpkgs.nixlore.dev>
-In-Reply-To: <461467.rc2740168165@nixpkgs.nixlore.dev>
-References: <461467@nixpkgs.nixlore.dev> <461467.rc2740168165@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 10:18:25 +0000
+Message-ID: <461467.rc2740924276@nixpkgs.nixlore.dev>
+In-Reply-To: <461467.patch.ea14011c4371@nixpkgs.nixlore.dev>
+References: <461467@nixpkgs.nixlore.dev> <461467.patch.ea14011c4371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461467#discussion_r2740911246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461467#discussion_r2740924276
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/wi/wildergarden-maim/package.nix b/pkgs/by-name/wi/wildergarden-maim/package.nix
 
-Hmm, odd. :thinking:
+If you set platforms to all, you should probably also build and install the AU versions.
