@@ -1,47 +1,30 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 3.6.4 -> 3.6.7
-Date: Thu, 29 Jan 2026 02:03:52 +0000
-Message-ID: <484940.patch.664add046651@nixpkgs.nixlore.dev>
-In-Reply-To: <484940@nixpkgs.nixlore.dev>
-References: <484940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalker: 2.2.1 -> 2.2.2
+Date: Thu, 29 Jan 2026 02:06:46 +0000
+Message-ID: <484939.c3814964311@nixpkgs.nixlore.dev>
+In-Reply-To: <484939@nixpkgs.nixlore.dev>
+References: <484939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484940/commits/664add04665134bfe370b48fd74600962a20c8c0
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484939#issuecomment-3814964311
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/traefik/traefik/releases/tag/v3.6.7
 
-Fixes: CVE-2026-22045
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484939`
+Commit: `20a46ceec91b6d13d90d5ec4061d35f0c8b0c773`
+
 ---
- pkgs/by-name/tr/traefik/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 2ae0fd2ad55e..433edb817268 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -8,16 +8,18 @@
- 
- buildGo124Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.6.4";
-+  version = "3.6.7";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-gvKOQloDiRlBMxQ8x9eUSO6zs/IMdbHQsu4uwForrrY=";
-+    hash = "sha256-tfCVNfY2qqhTBv6nhHqcoZ5GP7xoCBJNBkEfoMFH5vI=";
-     stripRoot = false;
-   };
- 
--  vendorHash = "sha256-pK6KUXPnbHeCXS+DGoNIoCfoPkBqaMZwOLW8Y4F3eOI=";
-+  vendorHash = "sha256-B6H188VR9A4SSyMDh95Z3KqhtyWTo81f0ORxdXeCZu0=";
-+
-+  proxyVendor = true;
- 
-   subPackages = [ "cmd/traefik" ];
- 
+  :white_check_mark: 3 packages built:
+
+- kalker
+- kalker.lib
+- nixpkgs-manual
