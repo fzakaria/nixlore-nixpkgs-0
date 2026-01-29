@@ -1,27 +1,32 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nushell, nushellPlugins: 0.109.1 -> 0.110.0, move from `pkgs/shells` to `pkgs/by-name`
-Date: Thu, 29 Jan 2026 13:02:23 +0000
-Message-ID: <482961.rc2741541210@nixpkgs.nixlore.dev>
-In-Reply-To: <482961.patch.2c0617ed829b@nixpkgs.nixlore.dev>
-References: <482961@nixpkgs.nixlore.dev> <482961.patch.2c0617ed829b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5_2: init at 2.2.0
+Date: Thu, 29 Jan 2026 13:38:59 +0000
+Message-ID: <482818.rc2741705070@nixpkgs.nixlore.dev>
+In-Reply-To: <482818.r3722792409@nixpkgs.nixlore.dev>
+References: <482818@nixpkgs.nixlore.dev> <482818.r3722792409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482961#discussion_r2741541210
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482818#discussion_r2741705070
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
-> @@ -1,67 +0,0 @@
+> diff --git a/pkgs/by-name/hd/hdf5_2_0/package.nix b/pkgs/by-name/hd/hdf5_2_0/package.nix
+> @@ -0,0 +1,150 @@
 > [...]
-> -                touch $out
-> -                ${nu} -n -c "plugin add --plugin-config $out ${plugin}"
-> -                ${nu} -n -c "plugin use --plugin-config $out ${plugin}"
-> -              '';
-> -          }
-> -        );
-> -      in
-> -      withChecks
+> +    "-DHDF5_INSTALL_CMAKE_DIR=${placeholder "dev"}/lib/cmake"
+> +    "-DBUILD_STATIC_LIBS=${lib.boolToString enableStatic}"
+> +  ]
+> +  ++ lib.optional stdenv.hostPlatform.isDarwin "-DHDF5_BUILD_WITH_INSTALL_NAME=ON"
+> +  ++ lib.optional cppSupport "-DHDF5_BUILD_CPP_LIB=ON"
+> +  ++ lib.optional fortranSupport "-DHDF5_PROVIDES_FORTRAN=ON"
+> +  ++ lib.optional szipSupport "-DHDF5_PROVIDES_SZIP_SUPPORT=ON"
+> +  ++ lib.optional zlibSupport "-DHDF5_PROVIDES_ZLIB_SUPPORT=ON"
 
-Where would we move this checks? Would we even want to keep them?
+```suggestion
+  ++ lib.optional fortranSupport "-DHDF5_BUILD_FORTRAN=ON"
+  ++ lib.optional szipSupport "-DHDF5_ENABLE_SZIP_SUPPORT=ON"
+  ++ lib.optional zlibSupport "-DHDF5_ENABLE_ZLIB_SUPPORT=ON"
+```
+HDF5_PROVIDES* are set by HDF5_ENABLE* options, we cannot override them in cmake configure options
