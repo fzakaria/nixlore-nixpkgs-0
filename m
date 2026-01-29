@@ -1,23 +1,27 @@
-From: "rkuklik" <rkuklik@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanidm: refactor option organization and integrate ssh
-Date: Thu, 29 Jan 2026 17:30:47 +0000
-Message-ID: <485079.c3819178322@nixpkgs.nixlore.dev>
-In-Reply-To: <485079@nixpkgs.nixlore.dev>
-References: <485079@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 17:32:11 +0000
+Message-ID: <485079.rc2742762502@nixpkgs.nixlore.dev>
+In-Reply-To: <485079.rc2742706809@nixpkgs.nixlore.dev>
+References: <485079@nixpkgs.nixlore.dev> <485079.rc2742706809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#issuecomment-3819178322
-X-GitHub-Login: rkuklik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#discussion_r2742762502
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for the feedback
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -44,9 +45,9 @@ let
+> [...]
+>    # Remove null values, so we can document optional values that don't end up in the generated TOML file.
+>    filterConfig = converge (filterAttrsRecursive (_: v: v != null));
+> -  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.serverSettings);
+> -  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.clientSettings);
+> -  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unixSettings);
+> +  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.server.settings);
+> +  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.client.settings);
+> +  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unix.settings);
 
-> 1. Click [PR / Build / x86_64-linux: shell, docs, lib, tarball (pull_request_target)](https://github.com/NixOS/nixpkgs/actions/runs/21487121552/job/61899375203?pr=485079), scroll to the end, and notice there's a build error in the manual. You'll need to fix that, squash the change, and push the change.
-
-I couldn't find it in the manual, how should I handle this error? Old release notes complain about nonexistent (renamed) option and I think this change needs to appear in new release notes. Any hints?
-
-> 2. The title should be "kanidm: refactor option organization and integrate ssh" (you can drop "nixos/").
-
-Will do.
+`settings.unix.ssh.enabled` and whatever else you need? It's idiomatic.
