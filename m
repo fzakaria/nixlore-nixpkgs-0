@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.google.colab: 0.1.7 -> 0.2.0
-Date: Thu, 29 Jan 2026 21:51:46 +0000
-Message-ID: <484980.r3725239370@nixpkgs.nixlore.dev>
-In-Reply-To: <484980@nixpkgs.nixlore.dev>
-References: <484980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.firsttris.vscode-jest-runner: 0.4.98 -> 0.4.112
+Date: Thu, 29 Jan 2026 21:51:59 +0000
+Message-ID: <484979.r3725240320@nixpkgs.nixlore.dev>
+In-Reply-To: <484979@nixpkgs.nixlore.dev>
+References: <484979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484980#pullrequestreview-3725239370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484979#pullrequestreview-3725240320
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
