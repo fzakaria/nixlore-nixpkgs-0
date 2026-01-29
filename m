@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.24.0 -> 2.25.0
-Date: Thu, 29 Jan 2026 19:48:12 +0000
-Message-ID: <485053.c3819922782@nixpkgs.nixlore.dev>
-In-Reply-To: <485053@nixpkgs.nixlore.dev>
-References: <485053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] super-productivity: 16.6.1 -> 17.0.2
+Date: Thu, 29 Jan 2026 19:51:57 +0000
+Message-ID: <484951.r3724698007@nixpkgs.nixlore.dev>
+In-Reply-To: <484951@nixpkgs.nixlore.dev>
+References: <484951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485053#issuecomment-3819922782
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484951#pullrequestreview-3724698007
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
