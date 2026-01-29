@@ -1,28 +1,17 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-25.11] forgejo: 14.0.1 -> 14.0.2
-Date: Thu, 29 Jan 2026 20:03:53 +0000
-Message-ID: <485073.c3820017878@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 20:04:17 +0000
+Message-ID: <485073.r3724762280@nixpkgs.nixlore.dev>
 In-Reply-To: <485073@nixpkgs.nixlore.dev>
 References: <485073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485073#issuecomment-3820017878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485073#pullrequestreview-3724762280
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485073`
-Commit: `f10a81f11d4429992c348e55e9c37ab3e1006105`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- forgejo
-- forgejo.data
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
