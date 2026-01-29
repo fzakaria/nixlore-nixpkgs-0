@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuglimon" <kuglimon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victorialogs: 1.43.1 -> 1.44.0
-Date: Thu, 29 Jan 2026 14:59:19 +0000
-Message-ID: <485068.patch.56870ee3706e@nixpkgs.nixlore.dev>
-In-Reply-To: <485068@nixpkgs.nixlore.dev>
-References: <485068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtsls: 0.2.9 -> 0.3.0
+Date: Thu, 29 Jan 2026 15:01:20 +0000
+Message-ID: <485067.c3818255467@nixpkgs.nixlore.dev>
+In-Reply-To: <485067@nixpkgs.nixlore.dev>
+References: <485067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485068/commits/56870ee3706e833434dbf4df88b89552d8e26f3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485067#issuecomment-3818255467
+X-GitHub-Login: kuglimon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/victorialogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/victorialogs/package.nix b/pkgs/by-name/vi/victorialogs/package.nix
-index 57a006c5e957..8c158f4bc105 100644
---- a/pkgs/by-name/vi/victorialogs/package.nix
-+++ b/pkgs/by-name/vi/victorialogs/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaLogs";
--  version = "1.43.1";
-+  version = "1.44.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaLogs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Tez8XTOLcuuOOVXt3cgOfRyXldP1b9ox9N9Ddm28E7I=";
-+    hash = "sha256-Ud5jGiQd75RIM+xTpWXULRe34ThssxcazKQ0HKsbgYM=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `79ca82af60bb1a7f5ae296e0971270732e551c55`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.nvim-vtsls
+- vtsls
