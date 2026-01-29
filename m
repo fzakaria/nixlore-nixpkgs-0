@@ -1,42 +1,45 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "vicgeentor" <vicgeentor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cocom-tool-set: fix build on darwin
-Date: Thu, 29 Jan 2026 19:47:54 +0000
-Message-ID: <485121.patch.ae69d9e24ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <485121@nixpkgs.nixlore.dev>
-References: <485121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: fix failing dependency (ffmpeg)
+Date: Thu, 29 Jan 2026 19:49:56 +0000
+Message-ID: <485120.c3819931540@nixpkgs.nixlore.dev>
+In-Reply-To: <485120@nixpkgs.nixlore.dev>
+References: <485120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485121/commits/ae69d9e24ff86abf9514572a3e2e3be24b61820d
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485120#issuecomment-3819931540
+X-GitHub-Login: vicgeentor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using -std=gnu17 on clang++ is fatal, but only a warning on g++.
----
- pkgs/by-name/co/cocom-tool-set/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cocom-tool-set/package.nix b/pkgs/by-name/co/cocom-tool-set/package.nix
-index 9ab545e01c4f..757d74a37ba6 100644
---- a/pkgs/by-name/co/cocom-tool-set/package.nix
-+++ b/pkgs/by-name/co/cocom-tool-set/package.nix
-@@ -16,11 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env = {
-     RANLIB = "${stdenv.cc.targetPrefix}gcc-ranlib";
--    NIX_CFLAGS_COMPILE = toString [
--      "-Wno-error=implicit-int"
--      "-Wno-error=implicit-function-declaration"
--      "-std=gnu17"
--    ];
-+    NIX_CFLAGS_COMPILE = toString (
-+      [
-+        "-Wno-error=implicit-int"
-+        "-Wno-error=implicit-function-declaration"
-+      ]
-+      ++ lib.optional stdenv.cc.isGNU "-std=gnu17"
-+    );
-   };
- 
-   autoreconfFlags = "REGEX";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485120`
+Commit: [`6e1003ab10ed71e40dca67d2ab9741887a6f3742`](https://github.com/NixOS/nixpkgs/commit/6e1003ab10ed71e40dca67d2ab9741887a6f3742) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e1003ab10ed71e40dca67d2ab9741887a6f3742..pull/485120/head))
+Merge: [`76b51f4549f68bdb57407ee2723a94aae2749b5c`](https://github.com/NixOS/nixpkgs/commit/76b51f4549f68bdb57407ee2723a94aae2749b5c)
+
+Logs: https://github.com/vicgeentor/nixpkgs-review-gha/actions/runs/21492019234
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handbrake
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- handbrake
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
