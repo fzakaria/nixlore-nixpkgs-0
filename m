@@ -1,33 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
-Date: Thu, 29 Jan 2026 20:25:44 +0000
-Message-ID: <484507.c3820129227@nixpkgs.nixlore.dev>
-In-Reply-To: <484507@nixpkgs.nixlore.dev>
-References: <484507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: Fix broken symlink that crashes nix-index
+Date: Thu, 29 Jan 2026 20:38:46 +0000
+Message-ID: <484242.c3820189918@nixpkgs.nixlore.dev>
+In-Reply-To: <484242@nixpkgs.nixlore.dev>
+References: <484242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#issuecomment-3820129227
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484242#issuecomment-3820189918
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484507 --additional-package immich.tests`
-Commit: `0fae8571ee7bac277c8a593027ea457600ae7a91`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-migration
-- immich.tests.immich-vectorchord-reindex
+Can you run a nixpkgs-preview?
+But it seems good enough to me. I am not able to merge it sadly, but when the next auto update is triggered, I will notify you here!
