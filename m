@@ -1,15 +1,17 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_{38,39,40}: updates
-Date: Thu, 29 Jan 2026 10:18:57 +0000
-Message-ID: <484961.merged.1769681937@nixpkgs.nixlore.dev>
-In-Reply-To: <484961@nixpkgs.nixlore.dev>
-References: <484961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.37.0 -> 1.38.0
+Date: Thu, 29 Jan 2026 10:20:25 +0000
+Message-ID: <484985.r3721834767@nixpkgs.nixlore.dev>
+In-Reply-To: <484985@nixpkgs.nixlore.dev>
+References: <484985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484961
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484985#pullrequestreview-3721834767
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00366f53314d935a8320e638148664028032da33.
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
