@@ -1,88 +1,37 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] libglycin-gtk4: init (split out of libglycin)
-Date: Thu, 29 Jan 2026 23:35:33 +0000
-Message-ID: <481377.c3820937702@nixpkgs.nixlore.dev>
-In-Reply-To: <481377@nixpkgs.nixlore.dev>
-References: <481377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] psc: init at 0.3.2
+Date: Thu, 29 Jan 2026 23:57:53 +0000
+Message-ID: <481141.rc2744017370@nixpkgs.nixlore.dev>
+In-Reply-To: <481141.patch.b4ab48516a01@nixpkgs.nixlore.dev>
+References: <481141@nixpkgs.nixlore.dev> <481141.patch.b4ab48516a01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377#issuecomment-3820937702
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141#discussion_r2744017370
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/psc/default.nix b/pkgs/os-specific/linux/psc/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  # eBPF compilation doesn't support -fzero-call-used-regs
+> +  hardeningDisable = [ "zerocallusedregs" ];
+> +
+> +  postPatch = ''
+> +    # Generate vmlinux.h from kernel BTF
+> +    bpftool btf dump file ${kernel.dev}/vmlinux format c > bpf/vmlinux.h
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@philiptaron Just to make it explicit, the "request", as it were, is for packages to stop forcing us to depend on the kernel build like this, by stopping using `vmlinux.h`.
 
-Command: `nixpkgs-review pr 481377`
-Commit: `8f65f5245db43d135a65b5db5cd649f205ad9ed0`
+The principle that is depending on a specific kernel for BPF purposes like this is a *lie*, because no one (certainly not those with*out* NixOS) is going to be religious about remembering to recompiler all their `vmlinux.h`-affected userland software just because their kernel build changed. BPF already has a mechanism to do a runtime check that the data definitions match, and that single line of defense alone is sufficient.
 
----
-### `x86_64-linux`
+Given that, programs that use `vmlinux.h` should instead just include verbatim the struct definitions they depend on  --- depending on an arbitrary `vmlinux.h` is another like the upstream software would make, because the BPF program is in practice going to make certain assumptions about what the contents of `vmlinux.h` looks like regardless, just as every program does with every header.
 
-  :white_check_mark: 62 packages built:
+If the BPF program instead includes the structs it depends on (probably just a very small part of `vmlinux.h`) then the lying stops: the BPF program is fully explicit about the interfaces it expects from the kernel, and the "CO-RE"--supporting runtime ABI checking will ensure that those assumptions are in fact valid when the rubber meets the road, i.e. the BPF program is loaded into some running kernel.
 
-- adapta-gtk-theme
-- authenticator
-- bazaar
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-control-center.debug
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-desktop.dev
-- budgie-desktop.man
-- budgie-gsettings-overrides
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- constrict
-- fractal
-- gelly
-- glycin-loaders
-- gnome-browser-connector
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-session
-- gnome-session.debug
-- gnome-session.sessions
-- gnome-shell
-- gnome-shell.debug
-- gnome-shell.devdoc
-- gnome-tweaks
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- gst-thumbnailers
-- highscore
-- highscore-unwrapped
-- komikku
-- libglycin
-- libglycin-gtk4
-- libglycin-gtk4.dev
-- libglycin-gtk4.devdoc
-- libglycin.dev
-- libglycin.devdoc
-- loupe
-- marble-shell-theme
-- matrix-gtk-theme
-- mojave-gtk-theme
-- mutter
-- mutter.debug
-- mutter.dev
-- mutter.devdoc
-- mutter.man
-- nixpkgs-manual
-- pantheon.elementary-session-settings
-- phoc
-- phosh
-- phosh-mobile-settings
-- recordbox
-- snapshot
-- themechanger
-- tokyonight-gtk-theme
-- turntable
-- valent
-- vimix-gtk-themes
+In https://github.com/systemd/systemd/pull/40482 you can see the systemd developers have yet to see the light, but hopefully that will change, and hopefully the PSC developer(s) can likewise be convinced.
+
+Hope that helps explain things.
