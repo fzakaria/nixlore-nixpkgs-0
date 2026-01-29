@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secretspec: 0.6.1 -> 0.6.2
-Date: Thu, 29 Jan 2026 02:20:10 +0000
-Message-ID: <484943.patch.50c0accb7f60@nixpkgs.nixlore.dev>
-In-Reply-To: <484943@nixpkgs.nixlore.dev>
-References: <484943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.30.3 -> 0.30.4
+Date: Thu, 29 Jan 2026 02:26:35 +0000
+Message-ID: <484629.c3815048798@nixpkgs.nixlore.dev>
+In-Reply-To: <484629@nixpkgs.nixlore.dev>
+References: <484629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484943/commits/50c0accb7f60fba769dc28cf7fb20ce733c55740
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484629#issuecomment-3815048798
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/secretspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@booxter wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/secretspec/package.nix b/pkgs/by-name/se/secretspec/package.nix
-index 3c4ed11d30b0..9d7e85329716 100644
---- a/pkgs/by-name/se/secretspec/package.nix
-+++ b/pkgs/by-name/se/secretspec/package.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "secretspec";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-OBIIKoF0WDkLQDVmEQJ8+EyVhFCq1dESgIbAVfNuyBU=";
-+    hash = "sha256-ZbyeYol8TaQz4ljTHTIHIlQwxmi/fr/ReILIOtilfEY=";
-   };
- 
--  cargoHash = "sha256-y6ayj6FcqZI9VR6bXIKdDKrJTFDxF49ZFXXPnWLG6tQ=";
-+  cargoHash = "sha256-UcSHFf9afU+2gl6K7XkYNEkJvslTkEO9u7qkNOKSNxg=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
