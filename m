@@ -1,25 +1,27 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.27.0 -> 0.27.1
-Date: Thu, 29 Jan 2026 20:35:23 +0000
-Message-ID: <485103.r3724906466@nixpkgs.nixlore.dev>
-In-Reply-To: <485103@nixpkgs.nixlore.dev>
-References: <485103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.1.10 -> 3.1.12
+Date: Thu, 29 Jan 2026 20:37:09 +0000
+Message-ID: <485081.c3820182080@nixpkgs.nixlore.dev>
+In-Reply-To: <485081@nixpkgs.nixlore.dev>
+References: <485081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485103#pullrequestreview-3724906466
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485081#issuecomment-3820182080
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Built successfully on x86_64-linux:
-- buildkit ✅
-- nerdctl ✅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-LGTM - patch release with panic fix.
+Command: `nixpkgs-review pr 485081`
+Commit: `14b69af68a7095642534fc085842add8cd8d0944`
 
-@NixOS/nixpkgs-merge-bot merge
+---
+### `x86_64-linux`
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- ed-odyssey-materials-helper
