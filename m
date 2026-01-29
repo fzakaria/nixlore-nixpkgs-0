@@ -1,33 +1,21 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "GamerBene19" <GamerBene19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-otcextensions: init at 0.32.29
-Date: Thu, 29 Jan 2026 10:45:16 +0000
-Message-ID: <484546.rc2741030983@nixpkgs.nixlore.dev>
-In-Reply-To: <484546.rc2734042887@nixpkgs.nixlore.dev>
-References: <484546@nixpkgs.nixlore.dev> <484546.rc2734042887@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/console:_Unable_to_type_=E2=82=AC_in_TTY?=
+Date: Thu, 29 Jan 2026 10:51:00 +0000
+Message-ID: <484191.c3816900251@nixpkgs.nixlore.dev>
+In-Reply-To: <484191@nixpkgs.nixlore.dev>
+References: <484191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484546#discussion_r2741030983
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484191#issuecomment-3816900251
+X-GitHub-Login: GamerBene19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-otcextensions/default.nix b/pkgs/development/python-modules/python-otcextensions/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    description = "OpenStack SDK and client extensions for Open Telekom Cloud services";
-> +    homepage = "https://github.com/opentelekomcloud/python-otcextensions";
-> +    changelog = "https://github.com/opentelekomcloud/python-otcextensions/releases/tag/${version}";
-> +    license = lib.licenses.asl20;
-> +    teams = [ lib.teams.openstack ];
+> It doesn't really make your system depend on any xorg library.
 
-Hey !
+Isn't xkb itself an X.Org library? Do you know if it is still maintained? And if so by who?
 
-I'm happy to help maintain this component, even though it's not a core OpenStack project.
+I think I'm fine with xkb as it seems to be the de-facto standard even for Wayland. 
 
-I’m not an user myself, but since it's tightly tied to the OpenStack ecosystem, I’m onboard!
-
-If there are more requests for projects like this one, we might create a special team one day :smile:
+Though I still think that a proper (UTF8) german console keymap would be nice so that there is no need to depend on xkb, but it's not really relevant for this issue.
