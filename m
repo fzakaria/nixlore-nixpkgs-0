@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "m0gg" <m0gg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aks-mcp-server: set meta.mainProgram
-Date: Thu, 29 Jan 2026 21:27:22 +0000
-Message-ID: <485107.c3820450908@nixpkgs.nixlore.dev>
-In-Reply-To: <485107@nixpkgs.nixlore.dev>
-References: <485107@nixpkgs.nixlore.dev>
+Subject: Re: nixos/libvirtd: restarting/stopping libvirtd triggers `libvirt-guests.sh stop`
+Date: Thu, 29 Jan 2026 21:27:41 +0000
+Message-ID: <485136.c3820452178@nixpkgs.nixlore.dev>
+In-Reply-To: <485136@nixpkgs.nixlore.dev>
+References: <485136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485107#issuecomment-3820450908
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485136#issuecomment-3820452178
+X-GitHub-Login: m0gg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheeeng I changed your commit title to follow our nixpkgs convention. However, you are using signed commit which make it unverified after my modification.
-Can you resign the commit please? Thanks!
+I'll have to correct myself. We need to just drop the `Requires=` dependency of `libvirt-guests.service` to not cause domains to be stopped and keep the order of shutdown intact.
