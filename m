@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Godot: crashes when opening a project on aarch64-darwin
-Date: Thu, 29 Jan 2026 18:17:10 +0000
-Message-ID: <485083.c3819394909@nixpkgs.nixlore.dev>
-In-Reply-To: <485083@nixpkgs.nixlore.dev>
-References: <485083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.86.0 -> 7.87.0
+Date: Thu, 29 Jan 2026 18:21:06 +0000
+Message-ID: <485064.c3819410593@nixpkgs.nixlore.dev>
+In-Reply-To: <485064@nixpkgs.nixlore.dev>
+References: <485064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485083#issuecomment-3819394909
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485064#issuecomment-3819410593
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just mean launching the executable  in bin/ directly, rather than using the app bundle, which contains another copy of the executable.  If that's what you already did then all good.
+Why is this drafted?
