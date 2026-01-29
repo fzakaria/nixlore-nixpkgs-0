@@ -1,23 +1,39 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: allow to explicitly close firewall without a warning
-Date: Thu, 29 Jan 2026 11:25:57 +0000
-Message-ID: <484995.rc2741176870@nixpkgs.nixlore.dev>
-In-Reply-To: <484995.rc2741156695@nixpkgs.nixlore.dev>
-References: <484995@nixpkgs.nixlore.dev> <484995.rc2741156695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hockeypuck: add NGI team
+Date: Thu, 29 Jan 2026 11:27:06 +0000
+Message-ID: <485003.c3817057158@nixpkgs.nixlore.dev>
+In-Reply-To: <485003@nixpkgs.nixlore.dev>
+References: <485003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484995#discussion_r2741176870
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485003#issuecomment-3817057158
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -143,8 +143,8 @@ in
->        };
->  
->        openFirewall = lib.mkOption {
-> -        type = lib.types.bool;
-> -        default = false;
+## `nixpkgs-review` result
 
-Whatever is easiest for you seems good to me.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485003 --package hockeypuck --package hockeypuck.passthru.tests`
+Commit: [`c8152610bce966ef8206d216c09dee1a920f83ce`](https://github.com/NixOS/nixpkgs/commit/c8152610bce966ef8206d216c09dee1a920f83ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c8152610bce966ef8206d216c09dee1a920f83ce..pull/485003/head))
+Merge: [`fbec0a8f020afaea0ff86ef4f010b706fafe06fc`](https://github.com/NixOS/nixpkgs/commit/fbec0a8f020afaea0ff86ef4f010b706fafe06fc)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/21476130520
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hockeypuck
+- hockeypuck.passthru.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- hockeypuck
+- hockeypuck.passthru.tests
