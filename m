@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.busypie: 0.5.1 -> 0.5.2
-Date: Thu, 29 Jan 2026 23:13:46 +0000
-Message-ID: <485168.patch.cccf0f6be315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.busypie: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 23:13:47 +0000
+Message-ID: <485168.patch.e38263844e36@nixpkgs.nixlore.dev>
 In-Reply-To: <485168@nixpkgs.nixlore.dev>
 References: <485168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485168/commits/cccf0f6be315a594d9c6abba0a36d4748f2af576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485168/commits/e38263844e3603fc5798a4f229424086097ff15d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/busypie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/busypie/default.nix           | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/busypie/default.nix b/pkgs/development/python-modules/busypie/default.nix
-index 2659c8b86424..366ecdfa9b38 100644
+index 366ecdfa9b38..788d833dd7c8 100644
 --- a/pkgs/development/python-modules/busypie/default.nix
 +++ b/pkgs/development/python-modules/busypie/default.nix
-@@ -11,14 +11,14 @@
+@@ -6,10 +6,9 @@
+   pytest-timeout,
+   pytestCheckHook,
+   setuptools,
+-  wheel,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "busypie";
--  version = "0.5.1";
-+  version = "0.5.2";
+   version = "0.5.2";
    pyproject = true;
- 
+@@ -17,19 +16,16 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "rockem";
      repo = "busypie";
-     tag = "v${version}";
--    hash = "sha256-dw0Sc/a27/EYY7LVMQqDkYuxrUFYK+N6XLk6A7A/eS8=";
-+    hash = "sha256-LaPgK36ieHKAbm9btx6t//dMdSGdzcaDJVou96D6J3U=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-LaPgK36ieHKAbm9btx6t//dMdSGdzcaDJVou96D6J3U=";
    };
  
    postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "pytest-runner" ""
++      --replace-fail "pytest-runner" ""
+   '';
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-    wheel
+-  ];
++  build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -42,8 +38,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Expressive busy wait for Python";
+     homepage = "https://github.com/rockem/busypie";
+-    changelog = "https://github.com/rockem/busypie/releases/tag/v${version}";
++    changelog = "https://github.com/rockem/busypie/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
