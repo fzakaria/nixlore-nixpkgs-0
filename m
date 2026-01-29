@@ -1,21 +1,32 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshutdown: 0-unstable-2026-01-27 -> 0.1.0
-Date: Thu, 29 Jan 2026 22:14:42 +0000
-Message-ID: <485153.rc2743773166@nixpkgs.nixlore.dev>
-In-Reply-To: <485153.patch.055b5a79e4ff@nixpkgs.nixlore.dev>
-References: <485153@nixpkgs.nixlore.dev> <485153.patch.055b5a79e4ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-01-19 -> 2026-01-26
+Date: Thu, 29 Jan 2026 22:15:51 +0000
+Message-ID: <485154.c3820712971@nixpkgs.nixlore.dev>
+In-Reply-To: <485154@nixpkgs.nixlore.dev>
+References: <485154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485153#discussion_r2743773166
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485154#issuecomment-3820712971
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprshutdown/package.nix b/pkgs/by-name/hy/hyprshutdown/package.nix
+## `nixpkgs-review` result
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Meh, you get the idea.
+Command: `nixpkgs-review pr 485154`
+Commit: `8a3efa4d8bfc6e694b1918646a04c11cedda7508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nixpkgs-manual
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vimPlugins.YouCompleteMe
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
