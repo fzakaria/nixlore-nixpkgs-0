@@ -1,48 +1,28 @@
-From: "Tom van Dijk" <18gatenmaker6@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] jj-pre-push: add pre-commit to $PATH by default
-Date: Thu, 29 Jan 2026 21:52:46 +0000
-Message-ID: <485151.patch.79730099ef07@nixpkgs.nixlore.dev>
-In-Reply-To: <485151@nixpkgs.nixlore.dev>
-References: <485151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thc-ipv6: `fix gcc-15` build
+Date: Thu, 29 Jan 2026 21:54:26 +0000
+Message-ID: <485149.c3820619880@nixpkgs.nixlore.dev>
+In-Reply-To: <485149@nixpkgs.nixlore.dev>
+References: <485149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485151/commits/79730099ef07b92c71d03372dddcd7cbbee3383d
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485149#issuecomment-3820619880
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-pre-push/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jj/jj-pre-push/package.nix b/pkgs/by-name/jj/jj-pre-push/package.nix
-index 628a905620b3..9b5d9c11c3a7 100644
---- a/pkgs/by-name/jj/jj-pre-push/package.nix
-+++ b/pkgs/by-name/jj/jj-pre-push/package.nix
-@@ -4,6 +4,9 @@
-   python3Packages,
-   fetchFromGitHub,
-   installShellFiles,
-+
-+  withPrecommit ? true,
-+  pre-commit,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -22,9 +25,12 @@ python3Packages.buildPythonApplication rec {
-     python3Packages.uv-build
-   ];
- 
--  dependencies = with python3Packages; [
--    typer-slim
--  ];
-+  dependencies =
-+    with python3Packages;
-+    [
-+      typer-slim
-+    ]
-+    ++ lib.optionals withPrecommit [ pre-commit ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485149`
+Commit: `3dd9c8312643fd46b033822bd7b72a198f79967b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- thc-ipv6
