@@ -1,27 +1,28 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "corps-fini" <corps-fini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: refactor option organization and integrate ssh
-Date: Thu, 29 Jan 2026 17:32:11 +0000
-Message-ID: <485079.rc2742762502@nixpkgs.nixlore.dev>
-In-Reply-To: <485079.rc2742706809@nixpkgs.nixlore.dev>
-References: <485079@nixpkgs.nixlore.dev> <485079.rc2742706809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: add texinfoFull with Archive::Zip
+Date: Thu, 29 Jan 2026 17:33:23 +0000
+Message-ID: <485091.rc2742766448@nixpkgs.nixlore.dev>
+In-Reply-To: <485091.patch.4a711479e0c6@nixpkgs.nixlore.dev>
+References: <485091@nixpkgs.nixlore.dev> <485091.patch.4a711479e0c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485079#discussion_r2742762502
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485091#discussion_r2742766448
+X-GitHub-Login: corps-fini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -44,9 +45,9 @@ let
+> diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+> @@ -42,10 +45,16 @@ let
 > [...]
->    # Remove null values, so we can document optional values that don't end up in the generated TOML file.
->    filterConfig = converge (filterAttrsRecursive (_: v: v != null));
-> -  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.serverSettings);
-> -  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.clientSettings);
-> -  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unixSettings);
-> +  serverConfigFile = settingsFormat.generate "server.toml" (filterConfig cfg.server.settings);
-> +  clientConfigFile = settingsFormat.generate "kanidm-config.toml" (filterConfig cfg.client.settings);
-> +  unixConfigFile = settingsFormat.generate "kanidm-unixd.toml" (filterConfig cfg.unix.settings);
+> -  pname = "texinfo${optionalString interactive "-interactive"}";
+> +  pname =
+> +    if full then
+> +      "texinfo-full"
+> +    else if interactive then
+> +      "texinfo-interactive"
+> +    else
+> +      "texinfo";
 
-`settings.unix.ssh.enabled` and whatever else you need? It's idiomatic.
+`texinfo` and `texinfoInteractive` are referenced multiple times in nixpkgs.
+To avoid mass rebuild, adding `texinfoFull` was suggested here: https://github.com/NixOS/nixpkgs/pull/235203#issuecomment-1570816476.
