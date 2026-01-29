@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-emoji-font: 2.25.9.78-2 -> 2.25.9.78-3
-Date: Thu, 29 Jan 2026 00:36:11 +0000
-Message-ID: <484919.patch.9e29449cd2ff@nixpkgs.nixlore.dev>
-In-Reply-To: <484919@nixpkgs.nixlore.dev>
-References: <484919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpsoffice-cn: fix update script, update version
+Date: Thu, 29 Jan 2026 00:36:49 +0000
+Message-ID: <484789.rc2739231517@nixpkgs.nixlore.dev>
+In-Reply-To: <484789.patch.88e38124f7fe@nixpkgs.nixlore.dev>
+References: <484789@nixpkgs.nixlore.dev> <484789.patch.88e38124f7fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484919/commits/9e29449cd2ff1ee5f339e88294e1b6f572953316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484789#discussion_r2739231517
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whatsapp-emoji-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wp/wpsoffice-cn/update.sh b/pkgs/by-name/wp/wpsoffice-cn/update.sh
+> @@ -29,7 +29,8 @@ linux_amd64_hash=$(nix --extra-experimental-features nix-command hash convert --
+>  darwin_amd64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_amd64_hash")
+>  darwin_arm64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_arm64_hash")
+> 
+> -cat > sources.nix << EOF
+> +script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
-diff --git a/pkgs/by-name/wh/whatsapp-emoji-font/package.nix b/pkgs/by-name/wh/whatsapp-emoji-font/package.nix
-index b39911d45682..877bba8f7c6d 100644
---- a/pkgs/by-name/wh/whatsapp-emoji-font/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-emoji-font/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "whatsapp-emoji-linux";
--  version = "2.25.9.78-2";
-+  version = "2.25.9.78-3";
- 
-   src = fetchFromGitHub {
-     tag = version;
-     owner = "dmlls";
-     repo = "whatsapp-emoji-linux";
--    hash = "sha256-qWI8aSqgwaCMgg97huwICT3Hsgke2Wgj5mQCcUuK6OQ=";
-+    hash = "sha256-IP8zWFttr7Osy8rrTLL0bTrdEMLvTNjuadZ2ksfTViw=";
-   };
- 
-   makeFlags = [
+I suggest entering the working directory at the beginning, for your information, https://github.com/NixOS/nixpkgs/blob/nixos-25.11/pkgs/by-name/qq/qq/update.sh#L6
