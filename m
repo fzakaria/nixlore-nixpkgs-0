@@ -1,15 +1,17 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdelay: add build options, add mrtnvgr to maintainers
-Date: Thu, 29 Jan 2026 07:07:40 +0000
-Message-ID: <484721.c3815876075@nixpkgs.nixlore.dev>
-In-Reply-To: <484721@nixpkgs.nixlore.dev>
-References: <484721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 2.4.21 -> 2.4.22
+Date: Thu, 29 Jan 2026 07:11:19 +0000
+Message-ID: <484941.r3721053470@nixpkgs.nixlore.dev>
+In-Reply-To: <484941@nixpkgs.nixlore.dev>
+References: <484941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484721#issuecomment-3815876075
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484941#pullrequestreview-3721053470
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--lx11 needs to be only for linux systems, gotcha
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
