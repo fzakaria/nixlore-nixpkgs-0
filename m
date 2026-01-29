@@ -1,37 +1,28 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkmark: fix build with vulkan-headers >= 1.4.333
-Date: Thu, 29 Jan 2026 14:02:31 +0000
-Message-ID: <485052.c3817885227@nixpkgs.nixlore.dev>
-In-Reply-To: <485052@nixpkgs.nixlore.dev>
-References: <485052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: optimizing build
+Date: Thu, 29 Jan 2026 14:03:16 +0000
+Message-ID: <484904.c3817889094@nixpkgs.nixlore.dev>
+In-Reply-To: <484904@nixpkgs.nixlore.dev>
+References: <484904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485052#issuecomment-3817885227
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484904#issuecomment-3817889094
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#485052](https://github.com/NixOS/nixpkgs/pull/485052)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 485052`
-Commit: [`4378c5f4714de90c0f3f18f9f23fcbc44fb4c442`](https://github.com/NixOS/nixpkgs/commit/4378c5f4714de90c0f3f18f9f23fcbc44fb4c442) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4378c5f4714de90c0f3f18f9f23fcbc44fb4c442..pull/485052/head))
-Merge: [`25f871ff4f621edf11c15702df349d76fb8dd186`](https://github.com/NixOS/nixpkgs/commit/25f871ff4f621edf11c15702df349d76fb8dd186)
-
-Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/21480951954
+Command: `nixpkgs-review pr 484904`
+Commit: `0379eb58b548780c9816b431f3a8c154d0e57adc`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- vkmark
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vkmark
+- librewolf-unwrapped
+- librewolf-unwrapped.debug
