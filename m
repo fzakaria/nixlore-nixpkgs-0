@@ -1,17 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.573 -> 8.3.593
-Date: Thu, 29 Jan 2026 00:53:37 +0000
-Message-ID: <482628.c3814728755@nixpkgs.nixlore.dev>
-In-Reply-To: <482628@nixpkgs.nixlore.dev>
-References: <482628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.webstorm: 2025.3.1.1 -> 2025.3.2
+Date: Thu, 29 Jan 2026 01:18:20 +0000
+Message-ID: <482933.r3719987567@nixpkgs.nixlore.dev>
+In-Reply-To: <482933@nixpkgs.nixlore.dev>
+References: <482933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482628#issuecomment-3814728755
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482933#pullrequestreview-3719987567
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First #483019 and #483150 have to be merged.
+Approved.
 
-They are merged now, nix review is green, @saltrocks @drupol @GaetanLepage.
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
