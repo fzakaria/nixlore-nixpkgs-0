@@ -1,13 +1,13 @@
-From: "kuglimon" <kuglimon@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtsls: 0.2.9 -> 0.3.0
-Date: Thu, 29 Jan 2026 15:01:20 +0000
-Message-ID: <485067.c3818255467@nixpkgs.nixlore.dev>
-In-Reply-To: <485067@nixpkgs.nixlore.dev>
-References: <485067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanidm: remove unversioned alias and old versions
+Date: Thu, 29 Jan 2026 15:07:44 +0000
+Message-ID: <485066.c3818290595@nixpkgs.nixlore.dev>
+In-Reply-To: <485066@nixpkgs.nixlore.dev>
+References: <485066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485067#issuecomment-3818255467
-X-GitHub-Login: kuglimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485066#issuecomment-3818290595
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
-Commit: `79ca82af60bb1a7f5ae296e0971270732e551c55`
+Command: `nixpkgs-review pr 485066 --additional-package kanidm_1_8.tests`
+Commit: `4e4dd876a94c53cf145fecec44577ea99173a268`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
   :white_check_mark: 2 packages built:
 
-- vimPlugins.nvim-vtsls
-- vtsls
+- kanidm_1_8.tests.kanidm
+- kanidm_1_8.tests.kanidm-provisioning
