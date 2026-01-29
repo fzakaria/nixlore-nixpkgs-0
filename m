@@ -1,38 +1,65 @@
-From: "emilylange" <git@emilylange.de>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo: 14.0.1 -> 14.0.2
-Date: Thu, 29 Jan 2026 15:28:01 +0000
-Message-ID: <485073.patch.f10a81f11d44@nixpkgs.nixlore.dev>
-In-Reply-To: <485073@nixpkgs.nixlore.dev>
-References: <485073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turbo-unwrapped: 2.7.6 -> 2.8.12
+Date: Thu, 29 Jan 2026 15:31:06 +0000
+Message-ID: <485074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485073/commits/f10a81f11d4429992c348e55e9c37ab3e1006105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485074
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v14.0.2
+Closes: #494026
 
-https://codeberg.org/forgejo/forgejo/milestone/47805
-(cherry picked from commit 80cd3adab00437b69c03feeabb22b868ab75acbc)
+Changelogs:
+- https://github.com/vercel/turborepo/releases/tag/v2.8.0
+- https://github.com/vercel/turborepo/releases/tag/v2.8.1
+- https://github.com/vercel/turborepo/releases/tag/v2.8.2
+- https://github.com/vercel/turborepo/releases/tag/v2.8.3
+- https://github.com/vercel/turborepo/releases/tag/v2.8.4
+- https://github.com/vercel/turborepo/releases/tag/v2.8.5
+- https://github.com/vercel/turborepo/releases/tag/v2.8.6
+- https://github.com/vercel/turborepo/releases/tag/v2.8.7
+- https://github.com/vercel/turborepo/releases/tag/v2.8.8
+- https://github.com/vercel/turborepo/releases/tag/v2.8.9
+- https://github.com/vercel/turborepo/releases/tag/v2.8.10
+- https://github.com/vercel/turborepo/releases/tag/v2.8.11
+- https://github.com/vercel/turborepo/releases/tag/v2.8.12
+
+Diff: https://github.com/vercel/turborepo/compare/v2.7.6...v2.8.12
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fo/forgejo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 71c18e592348..c3b6888f0a83 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -1,8 +1,8 @@
- import ./generic.nix {
--  version = "14.0.1";
--  hash = "sha256-nnHpi2mb+QziEtahRVMUt7t+xKiylzLCalh+6ywcP7w=";
-+  version = "14.0.2";
-+  hash = "sha256-jgRyFfbzJ0Camotkn7f/tvSi7jKIhqEpGVZV8xw5uDQ=";
-   npmDepsHash = "sha256-gyEr5uNZfBELxbvQeZ48xqtay7ObQL4dQaFO9yPC2Hg=";
--  vendorHash = "sha256-7xgm57IqsFOh3CPwGybPHLLlckGLplJpU7M5upYKBl8=";
-+  vendorHash = "sha256-RusaQJXToLGL0pdJtCZBQvlTQfDXoaD6dhHNmHQ5Ozk=";
-   lts = false;
-   nixUpdateExtraArgs = [
-     "--override-filename"
+GitHub: https://github.com/NixOS/nixpkgs/pull/485074
+base-commit: 1b73d1cde34b2e3e86cfac00e401044ea4fcb35a
