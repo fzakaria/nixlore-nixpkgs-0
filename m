@@ -1,36 +1,48 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bbedit: 15.5.3 -> 15.5.4
-Date: Thu, 29 Jan 2026 19:14:13 +0000
-Message-ID: <485115.patch.7793bfc0b8ac@nixpkgs.nixlore.dev>
-In-Reply-To: <485115@nixpkgs.nixlore.dev>
-References: <485115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter341: 3.41.0-0.1.pre -> 3.41.0-0.2.pre
+Date: Thu, 29 Jan 2026 19:15:20 +0000
+Message-ID: <485116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485115/commits/7793bfc0b8ac6d1c2a33f825653aca8f74fd7d6a
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485116
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bb/bbedit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/flutter/flutter/releases/tag/3.41.0-0.2.pre
 
-diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
-index 2c39f1e6ca57..4609b860fbef 100644
---- a/pkgs/by-name/bb/bbedit/package.nix
-+++ b/pkgs/by-name/bb/bbedit/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "bbedit";
--  version = "15.5.3";
-+  version = "15.5.4";
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/BBSW-download/BBEdit_${finalAttrs.version}.dmg";
--    hash = "sha256-8TSn0+mbvv+55Jh1VCvTfl+rNSzG9TjlQq5vA71wVmw=";
-+    hash = "sha256-GMPgnT14L7bTQ8XlUlV8syrspW1mzUs8yyqr148NLq8=";
-   };
- 
-   sourceRoot = ".";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485116
+base-commit: 6ef0a899b4b47fc3378e7fef5700155227bde4f7
