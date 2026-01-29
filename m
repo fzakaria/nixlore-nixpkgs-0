@@ -1,27 +1,52 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 7.36.0 -> 8.3.3
-Date: Thu, 29 Jan 2026 00:07:45 +0000
-Message-ID: <484895.c3814587140@nixpkgs.nixlore.dev>
-In-Reply-To: <484895@nixpkgs.nixlore.dev>
-References: <484895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.{lrexlib-posix,luasystem}: fix musl build
+Date: Thu, 29 Jan 2026 00:08:59 +0000
+Message-ID: <484906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484895#issuecomment-3814587140
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484906
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+fixes:
+- `nix-build -A pkgsMusl.luaPackages.lrexlib-posix`
+- `nix-build -A pkgsMusl.luaPackages.luasystem`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`pkgs.libc` is the implementation-agnostic way to refer to `pkgs.glibc` when building for glibc, and `pkgs.musl` when building for musl (etc).
 
-Command: `nixpkgs-review pr 484895`
-Commit: `ca96ebc75e5d79041861015b4ee1ae59614a6f47`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alt-tab-macos
+GitHub: https://github.com/NixOS/nixpkgs/pull/484906
+base-commit: 71b1eea8b5b204eb5c85da37d988403818beeb99
