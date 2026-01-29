@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] local-content-share: 36 -> 37
-Date: Thu, 29 Jan 2026 03:01:39 +0000
-Message-ID: <484952.patch.94a943eb7a50@nixpkgs.nixlore.dev>
-In-Reply-To: <484952@nixpkgs.nixlore.dev>
-References: <484952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tkinter: fix nix-shell usage
+Date: Thu, 29 Jan 2026 03:01:59 +0000
+Message-ID: <484950.r3720326975@nixpkgs.nixlore.dev>
+In-Reply-To: <484950@nixpkgs.nixlore.dev>
+References: <484950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484952/commits/94a943eb7a50ed08c713947f81fdb28506679b5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484950#pullrequestreview-3720326975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/local-content-share/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lo/local-content-share/package.nix b/pkgs/by-name/lo/local-content-share/package.nix
-index 92e62d0a4025..04c6dbb67249 100644
---- a/pkgs/by-name/lo/local-content-share/package.nix
-+++ b/pkgs/by-name/lo/local-content-share/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "local-content-share";
--  version = "36";
-+  version = "37";
- 
-   src = fetchFromGitHub {
-     owner = "Tanq16";
-     repo = "local-content-share";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FINKuRzpAwFV2F5FFrM0B3z7sx3PG+Ql8dETwykgyu4=";
-+    hash = "sha256-M7C95scyTBcmfH96BEWSK3wQFzv491ADw1SH9IvmwiY=";
-   };
- 
-   vendorHash = null;
+The PR's base branch is set to `master`, but this PR causes 9497 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
