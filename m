@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] oaknut: 1.2.2-unstable-2024-03-01 -> 2.0.3
-Date: Thu, 29 Jan 2026 17:50:10 +0000
-Message-ID: <485097.patch.b3403eaf4f37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] dynarmic.mcl: move to by-name
+Date: Thu, 29 Jan 2026 17:50:11 +0000
+Message-ID: <485097.patch.eaca38d333e9@nixpkgs.nixlore.dev>
 In-Reply-To: <485097@nixpkgs.nixlore.dev>
 References: <485097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485097/commits/b3403eaf4f373974907d831cefa67f3601f47e56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485097/commits/eaca38d333e951285a7b4139a1fa1db5674e4371
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,122 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/by-name/oa/oaknut/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/dy/dynarmic/package.nix          | 36 +--------------
+ .../mc/mcl-cpp-utility-lib/package.nix        | 46 +++++++++++++++++++
+ 2 files changed, 48 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/by-name/mc/mcl-cpp-utility-lib/package.nix
 
-diff --git a/pkgs/by-name/oa/oaknut/package.nix b/pkgs/by-name/oa/oaknut/package.nix
-index 06985384b415..cb8d5305101b 100644
---- a/pkgs/by-name/oa/oaknut/package.nix
-+++ b/pkgs/by-name/oa/oaknut/package.nix
-@@ -5,15 +5,15 @@
-   cmake,
-   ninja,
+diff --git a/pkgs/by-name/dy/dynarmic/package.nix b/pkgs/by-name/dy/dynarmic/package.nix
+index 73829a7669cb..29594ac450db 100644
+--- a/pkgs/by-name/dy/dynarmic/package.nix
++++ b/pkgs/by-name/dy/dynarmic/package.nix
+@@ -14,38 +14,8 @@
+   azahar,
+   darwin,
+   oaknut,
++  mcl-cpp-utility-lib,
  }:
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "oaknut";
--  version = "1.2.2-unstable-2024-03-01";
-+  version = "2.0.3";
+-let
+-  mcl = stdenv.mkDerivation {
+-    pname = "mcl";
+-    version = "0.1.13-unstable-2025-03-16";
+-
+-    src = fetchFromGitHub {
+-      owner = "azahar-emu";
+-      repo = "mcl";
+-      rev = "7b08d83418f628b800dfac1c9a16c3f59036fbad";
+-      hash = "sha256-uTOiOlMzKbZSjKjtVSqFU+9m8v8horoCq3wL0O2E8sI=";
+-    };
+-
+-    nativeBuildInputs = [
+-      cmake
+-      ninja
+-    ];
+-
+-    buildInputs = [
+-      fmt
+-    ];
+-
+-    checkInputs = [
+-      catch2_3
+-    ];
+-
+-    doCheck = true;
+-    checkPhase = ''
+-      tests/mcl-tests
+-    '';
+-  };
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dynarmic";
+   version = "6.7.0-unstable-2025-03-16";
+@@ -78,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     boost
+     robin-map
+-    mcl
++    mcl-cpp-utility-lib
+     fmt
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+@@ -107,8 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
  
-   src = fetchFromGitHub {
--    owner = "merryhime";
-+    owner = "eden-emulator";
-     repo = "oaknut";
--    rev = "94c726ce0338b054eb8cb5ea91de8fe6c19f4392";
--    hash = "sha256-IhP/110NGN42/FvpGIEm9MgsSiPYdtD8kNxL0cAWbqM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NWJMottKMiG6Rk2/ACNtBiYfWDsCeSGznPTqVO809P0=";
+   passthru = {
+-    inherit mcl;
+-
+     updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+     tests = { inherit azahar; };
    };
- 
-   nativeBuildInputs = [
-@@ -23,9 +23,9 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "Header-only library that allows one to dynamically assemble code in-memory at runtime";
--    homepage = "https://github.com/merryhime/oaknut";
-+    homepage = "https://github.com/eden-emulator/oaknut";
-     maintainers = with lib.maintainers; [ marcin-serwin ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-   };
--}
-+})
+diff --git a/pkgs/by-name/mc/mcl-cpp-utility-lib/package.nix b/pkgs/by-name/mc/mcl-cpp-utility-lib/package.nix
+new file mode 100644
+index 000000000000..20976f2c3e2b
+--- /dev/null
++++ b/pkgs/by-name/mc/mcl-cpp-utility-lib/package.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  fmt,
++  catch2_3,
++}:
++stdenv.mkDerivation {
++  pname = "mcl";
++  version = "0.1.13-unstable-2025-03-16";
++
++  src = fetchFromGitHub {
++    owner = "azahar-emu";
++    repo = "mcl";
++    rev = "7b08d83418f628b800dfac1c9a16c3f59036fbad";
++    hash = "sha256-uTOiOlMzKbZSjKjtVSqFU+9m8v8horoCq3wL0O2E8sI=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    fmt
++  ];
++
++  checkInputs = [
++    catch2_3
++  ];
++
++  doCheck = true;
++  checkPhase = ''
++    tests/mcl-tests
++  '';
++
++  meta = {
++    description = "Collection of C++20 utilities which is common to a number of merry's projects";
++    homepage = "https://github.com/azahar-emu/mcl";
++    maintainers = with lib.maintainers; [ marcin-serwin ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++  };
++}
