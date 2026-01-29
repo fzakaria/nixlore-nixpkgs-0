@@ -1,21 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hockeypuck: add NGI team
-Date: Thu, 29 Jan 2026 11:33:17 +0000
-Message-ID: <485003.r3722158370@nixpkgs.nixlore.dev>
-In-Reply-To: <485003@nixpkgs.nixlore.dev>
-References: <485003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 2.1.4 -> 2.1.7
+Date: Thu, 29 Jan 2026 11:35:32 +0000
+Message-ID: <484996.merged.1769686532@nixpkgs.nixlore.dev>
+In-Reply-To: <484996@nixpkgs.nixlore.dev>
+References: <484996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485003#pullrequestreview-3722158370
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484996
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-I would like to see `hockeypuck-web` to be moved to `hockeypuck.passthru.frontend` and live alongside `hockeypuck/package.nix` as it is not used by anyone else (even in that case `hockeypuck.passthru.frontend` would suffice), but its not related to this pr in anyway.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into master as 5189800f093e1b435866b693b32bff2b32fc744f.
