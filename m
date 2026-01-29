@@ -1,15 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazaar: 0.7.5 -> 0.7.6
-Date: Thu, 29 Jan 2026 09:38:20 +0000
-Message-ID: <484997.c3816535397@nixpkgs.nixlore.dev>
-In-Reply-To: <484997@nixpkgs.nixlore.dev>
-References: <484997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyarrow: disable test_timezone_absent on Darwin
+Date: Thu, 29 Jan 2026 09:39:16 +0000
+Message-ID: <485004.r3721629382@nixpkgs.nixlore.dev>
+In-Reply-To: <485004@nixpkgs.nixlore.dev>
+References: <485004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484997#issuecomment-3816535397
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485004#pullrequestreview-3721629382
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 1853 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
