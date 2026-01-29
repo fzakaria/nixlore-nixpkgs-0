@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
-Date: Thu, 29 Jan 2026 16:48:27 +0000
-Message-ID: <484655.c3818932166@nixpkgs.nixlore.dev>
-In-Reply-To: <484655@nixpkgs.nixlore.dev>
-References: <484655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
+Date: Thu, 29 Jan 2026 16:54:49 +0000
+Message-ID: <484805.c3818961661@nixpkgs.nixlore.dev>
+In-Reply-To: <484805@nixpkgs.nixlore.dev>
+References: <484805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#issuecomment-3818932166
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3818961661
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> instead of `{ cmdliner_1 }:` in package definitions, do `xxx = callPackage .../ { cmdliner = cmdliner_1; }` at call site
+> looks like a lot of packages getting out dated... I will try to build from the leaf packages I install, including echidna/slither, while addressing these.
 
-Done, for those packages that only accept one version of `cmdliner` as argument.
+Thank you. IIRC, `py-evm` had a test failure that caused the other builds to fail, so maybe start there.
