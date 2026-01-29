@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.49.0 -> 0.50.0
-Date: Thu, 29 Jan 2026 06:56:34 +0000
-Message-ID: <484617.c3815836211@nixpkgs.nixlore.dev>
-In-Reply-To: <484617@nixpkgs.nixlore.dev>
-References: <484617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixtamal: fix build on darwin
+Date: Thu, 29 Jan 2026 06:58:54 +0000
+Message-ID: <484796.c3815843385@nixpkgs.nixlore.dev>
+In-Reply-To: <484796@nixpkgs.nixlore.dev>
+References: <484796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484617#issuecomment-3815836211
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484796#issuecomment-3815843385
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cybardev wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cybardev is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+@stepbrobd could you merge this one as well?
