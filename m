@@ -1,27 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "neon-mmd" <neon-mmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dragonfly-reverb: cleanup; add build options; disable vst2; add mrtnvgr to maintainers
-Date: Thu, 29 Jan 2026 11:15:06 +0000
-Message-ID: <471715.rc2741138741@nixpkgs.nixlore.dev>
-In-Reply-To: <471715.rc2739662902@nixpkgs.nixlore.dev>
-References: <471715@nixpkgs.nixlore.dev> <471715.rc2739662902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: init module
+Date: Thu, 29 Jan 2026 12:42:24 +0000
+Message-ID: <471684.r3722464263@nixpkgs.nixlore.dev>
+In-Reply-To: <471684@nixpkgs.nixlore.dev>
+References: <471684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471715#discussion_r2741138741
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#pullrequestreview-3722464263
+X-GitHub-Login: neon-mmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragonfly-reverb/package.nix b/pkgs/by-name/dr/dragonfly-reverb/package.nix
-> @@ -33,27 +52,50 @@ stdenv.mkDerivation rec {
-> [...]
-> -    maintainers = [ lib.maintainers.magnetophon ];
-> +    maintainers = with lib.maintainers; [
-> +      magnetophon
-> +      mrtnvgr
-> +    ];
->      license = lib.licenses.gpl3Plus;
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = lib.platforms.linux;
+Approved.
 
-Just update the platforms or test in aarch64 and this seems good to merge
+It looks all good. 👍 
+Also, great work 🚀 , keep it up!! 👍 
+
+@theobori 
+Sorry for the ping, I think it is ready to be merged, what do you think? :sweat_smile:
+
+Reviewed-by: neon-mmd <neon-mmd@users.noreply.github.com>
