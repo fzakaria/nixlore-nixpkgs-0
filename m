@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kagglehub: 0.4.0 -> 0.4.2
-Date: Thu, 29 Jan 2026 22:16:28 +0000
-Message-ID: <482901.merged.1769724988@nixpkgs.nixlore.dev>
-In-Reply-To: <482901@nixpkgs.nixlore.dev>
-References: <482901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dom-toml: 2.2.0 -> 2.3.0
+Date: Thu, 29 Jan 2026 23:23:20 +0000
+Message-ID: <483051.r3725497335@nixpkgs.nixlore.dev>
+In-Reply-To: <483051@nixpkgs.nixlore.dev>
+References: <483051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482901
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483051#pullrequestreview-3725497335
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ff54eb3d3d89236d83a2c6670f1bdd4adc274bf.
+Approved.
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
