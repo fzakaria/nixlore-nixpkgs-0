@@ -1,42 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.python-roborock: 4.2.1 -> 4.8.0
-Date: Thu, 29 Jan 2026 21:39:11 +0000
-Message-ID: <485147.patch.f242842c0e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.python-roborock: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 21:39:12 +0000
+Message-ID: <485147.patch.07ae92ff3dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <485147@nixpkgs.nixlore.dev>
 References: <485147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485147/commits/f242842c0e7b4e0fcbd627e2033ba26b3d41c19e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485147/commits/07ae92ff3dc3a4136603e4e6982d12c55d06c50b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Python-roborock/python-roborock/compare/v4.2.1...v4.8.0
-
-Changelog: https://github.com/Python-roborock/python-roborock/blob/v4.8.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-roborock/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 7aaf322d74c3..54d37383620d 100644
+index 54d37383620d..20821b5d597c 100644
 --- a/pkgs/development/python-modules/python-roborock/default.nix
 +++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -23,14 +23,14 @@
+@@ -21,7 +21,7 @@
+   syrupy,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "python-roborock";
--  version = "4.2.1";
-+  version = "4.8.0";
+   version = "4.8.0";
    pyproject = true;
- 
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Python-roborock";
      repo = "python-roborock";
-     tag = "v${version}";
--    hash = "sha256-DdygXq2AZz/W1NoM0wjqJ+ftrvM+D1PnQc+nzpWicxE=";
-+    hash = "sha256-eOvadiJ0zLwCJDK22qb/ZPsNi+d6lI5+lzn05EHWB7I=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-eOvadiJ0zLwCJDK22qb/ZPsNi+d6lI5+lzn05EHWB7I=";
    };
  
-   pythonRelaxDeps = [ "pycryptodome" ];
+@@ -65,9 +65,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library & console tool for controlling Roborock vacuum";
+     homepage = "https://github.com/Python-roborock/python-roborock";
+-    changelog = "https://github.com/Python-roborock/python-roborock/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Python-roborock/python-roborock/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "roborock";
+   };
+-}
++})
