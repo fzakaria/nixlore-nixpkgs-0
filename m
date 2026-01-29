@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.reason-native.src: set pname and version
-Date: Thu, 29 Jan 2026 21:52:20 +0000
-Message-ID: <484544.c3820607336@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 21:54:52 +0000
+Message-ID: <484544.merged.1769723692@nixpkgs.nixlore.dev>
 In-Reply-To: <484544@nixpkgs.nixlore.dev>
 References: <484544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484544#issuecomment-3820607336
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484544
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI will be fixed with #485118
+Merged into master as e36c5bc78e4f9d1695f1c10a046b193a6192a5c9.
