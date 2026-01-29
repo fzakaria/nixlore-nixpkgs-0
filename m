@@ -1,46 +1,53 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "claymorwan" <claymorwan@fembois.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joycond: unstable-2021-07-30 -> 0-unstable-2026-03-02
-Date: Thu, 29 Jan 2026 23:16:13 +0000
-Message-ID: <485170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] joycond: unstable-2021-07-30 -> unstable-2026-03-02
+Date: Thu, 29 Jan 2026 23:16:14 +0000
+Message-ID: <485170.patch.aded58b8ef40@nixpkgs.nixlore.dev>
+In-Reply-To: <485170@nixpkgs.nixlore.dev>
+References: <485170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485170/commits/aded58b8ef40cf0e786bfbccde07e544164b3163
 X-GitHub-Login: claymorwan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485170
-base-commit: f6b299f7bdbb5507e4d326d939fa74bfc91454bc
+ pkgs/by-name/jo/joycond/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/jo/joycond/package.nix b/pkgs/by-name/jo/joycond/package.nix
+index 97a938012d4d..dc09c32a8c59 100644
+--- a/pkgs/by-name/jo/joycond/package.nix
++++ b/pkgs/by-name/jo/joycond/package.nix
+@@ -8,17 +8,18 @@
+   udev,
+   udevCheckHook,
+   acl,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "joycond";
+-  version = "unstable-2021-07-30";
++  version = "0-unstable-2026-03-02";
+ 
+   src = fetchFromGitHub {
+     owner = "DanielOgorchock";
+     repo = "joycond";
+-    rev = "f9a66914622514c13997c2bf7ec20fa98e9dfc1d";
+-    sha256 = "sha256-quw7yBHDDZk1+6uHthsfMCej7g5uP0nIAqzvI6436B8=";
++    rev = "0df025ac5dc284b1f31172b6b252321ba788c4de";
++    sha256 = "sha256-2rHSQFQvpNZWZJQenZxPEVkbUFQvhRz1Om1AnnIio4M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,6 +50,8 @@ stdenv.mkDerivation {
+       "/bin/setfacl"  "${acl}/bin/setfacl"
+   '';
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
+   meta = {
+     homepage = "https://github.com/DanielOgorchock/joycond";
+     description = "Userspace daemon to combine joy-cons from the hid-nintendo kernel driver";
