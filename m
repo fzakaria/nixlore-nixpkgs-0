@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: 3.0.0.dev47-unstable-2026-01-12 -> 3.0.0.dev49
-Date: Thu, 29 Jan 2026 08:07:10 +0000
-Message-ID: <483605.merged.1769674030@nixpkgs.nixlore.dev>
-In-Reply-To: <483605@nixpkgs.nixlore.dev>
-References: <483605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tensordict: 0.10.0 -> 0.11.0
+Date: Thu, 29 Jan 2026 09:00:47 +0000
+Message-ID: <484032.r3721462870@nixpkgs.nixlore.dev>
+In-Reply-To: <484032@nixpkgs.nixlore.dev>
+References: <484032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483605
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484032#pullrequestreview-3721462870
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b675c4d07098d1a3e3fb051e579c66d049ab07fd.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
