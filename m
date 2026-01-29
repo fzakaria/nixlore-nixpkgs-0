@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clickable: Skip test that expects /tmp to never be symlink
-Date: Thu, 29 Jan 2026 22:31:03 +0000
-Message-ID: <484245.merged.1769725863@nixpkgs.nixlore.dev>
-In-Reply-To: <484245@nixpkgs.nixlore.dev>
-References: <484245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] net-snmp: fix darwin build
+Date: Thu, 29 Jan 2026 23:11:15 +0000
+Message-ID: <484297.merged.1769728275@nixpkgs.nixlore.dev>
+In-Reply-To: <484297@nixpkgs.nixlore.dev>
+References: <484297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484245
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484297
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a40843070213c6798c419db013b3a4e1f2c91689.
+Merged into master as 919f49067e126612fc990b6e0c71f5eccd3deb40.
