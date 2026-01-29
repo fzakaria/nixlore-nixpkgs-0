@@ -1,15 +1,16 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
-Date: Thu, 29 Jan 2026 01:05:31 +0000
-Message-ID: <483705.c3814762561@nixpkgs.nixlore.dev>
-In-Reply-To: <483705@nixpkgs.nixlore.dev>
-References: <483705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: switch to finalAttrs pattern
+Date: Thu, 29 Jan 2026 01:08:03 +0000
+Message-ID: <483882.c3814769277@nixpkgs.nixlore.dev>
+In-Reply-To: <483882@nixpkgs.nixlore.dev>
+References: <483882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#issuecomment-3814762561
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483882#issuecomment-3814769277
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hii, looks like `v0.92.0` was released while this PR was open. Would you prefer updating this PR to `v0.92.0`, or should I open a follow-up PR after this one merges?
+resolved merge conflicts by restoring all files that caused conflicts
+(so the "compare" button actually works for seeing what changed)
