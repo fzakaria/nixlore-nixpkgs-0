@@ -1,42 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "saltrocks" <saltrocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.tencentcloud-sdk-python: 3.1.39 -> 3.1.40
-Date: Thu, 29 Jan 2026 09:01:16 +0000
-Message-ID: <484999.patch.262bf3f89eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <484999@nixpkgs.nixlore.dev>
-References: <484999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poezio: 0.14 -> 0.15.1
+Date: Thu, 29 Jan 2026 09:03:01 +0000
+Message-ID: <484918.c3816381024@nixpkgs.nixlore.dev>
+In-Reply-To: <484918@nixpkgs.nixlore.dev>
+References: <484918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484999/commits/262bf3f89eb61118d9bc6f31e46377cf2e72f8bc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484918#issuecomment-3816381024
+X-GitHub-Login: saltrocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.39...3.1.40
+## `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.40/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484918`
+Commit: `e6c3e3c0b799564fb0f686d830b77f1030dab86d`
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 5bf037937635..9cbf67d7a86c 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.39";
-+  version = "3.1.40";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-4C9icsmK8wpFUGTLXD4Lvt88iJT3HzFG0FX8YMKRlKA=";
-+    hash = "sha256-3040m7RGQDcVRR6x03+bKCmbBNXtbBmu208k8ADjZ24=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 2 packages built:
+
+- poezio
+- poezio.dist
