@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pypy3Packages.matplotlib: fix failing dependencies
-Date: Thu, 29 Jan 2026 17:58:32 +0000
-Message-ID: <481375.merged.1769709512@nixpkgs.nixlore.dev>
-In-Reply-To: <481375@nixpkgs.nixlore.dev>
-References: <481375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages: fix some pkgsCross.ucrt64 packages
+Date: Thu, 29 Jan 2026 18:13:28 +0000
+Message-ID: <481185.rc2742917582@nixpkgs.nixlore.dev>
+In-Reply-To: <481185.rc2736059503@nixpkgs.nixlore.dev>
+References: <481185@nixpkgs.nixlore.dev> <481185.rc2736059503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481185#discussion_r2742917582
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29d6c423c57d9248df768f5ad7b35d103305f259.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -509,15 +509,19 @@ with haskellLib;
+> [...]
+>        name = "basement-i686-ghc-9.4.patch";
+>        url = "https://github.com/haskell-foundation/foundation/pull/573/commits/38be2c93acb6f459d24ed6c626981c35ccf44095.patch";
+>        sha256 = "17kz8glfim29vyhj8idw8bdh3id5sl9zaq18zzih3schfvyjppj7";
+>        stripLen = 1;
+>      })
+> +
+> +    # Fixes compilation on windows
+> +    ./patches/basement-add-cast.patch
+
+Right, let's add that info as a comment then.
