@@ -1,19 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrapPythonPrograms: support structuredAttrs, modify gi-docgen and freecell-solver to verify
-Date: Wed, 28 Jan 2026 11:01:24 +0000
-Message-ID: <471986.r3716066576@nixpkgs.nixlore.dev>
-In-Reply-To: <471986@nixpkgs.nixlore.dev>
-References: <471986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.google-generativeai: 0.8.5 -> 0.8.6
+Date: Thu, 29 Jan 2026 00:52:48 +0000
+Message-ID: <471979.closed.1769647968@nixpkgs.nixlore.dev>
+In-Reply-To: <471979@nixpkgs.nixlore.dev>
+References: <471979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471986#pullrequestreview-3716066576
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM; did not build.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Closed without merging.
