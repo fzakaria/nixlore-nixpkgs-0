@@ -1,45 +1,50 @@
-From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] super-productivity: pin nodejs version to nodejs_22
-Date: Thu, 29 Jan 2026 02:59:22 +0000
-Message-ID: <484951.patch.c12297420e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] super-productivity: 16.7.3 -> 16.9.4
+Date: Thu, 29 Jan 2026 02:59:23 +0000
+Message-ID: <484951.patch.9267e8dafebd@nixpkgs.nixlore.dev>
 In-Reply-To: <484951@nixpkgs.nixlore.dev>
 References: <484951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484951/commits/c12297420e1566d61fafd5c25f26bd6d0813c1b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484951/commits/9267e8dafebda8a34821c55b54ad092196c835e9
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update to nodejs_24 was causing npm ci to fail on this package.
-This patch pins the node version to 22.
-
-(cherry picked from commit 413af61a0a1052968265df26b56c0936737797a2)
+(cherry picked from commit 8d911888c6a52e899b1dc7a5f760cdfa28fe9cb2)
 ---
- pkgs/by-name/su/super-productivity/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/su/super-productivity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 36849cc31709..7195efe492ff 100644
+index 7195efe492ff..0255ab6d3dbd 100644
 --- a/pkgs/by-name/su/super-productivity/package.nix
 +++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -10,14 +10,18 @@
-   prefetch-npm-deps,
-   rsync,
-   stdenv,
-+  nodejs_22,
- }:
- let
-   electron = electron_37;
-+  nodejs = nodejs_22;
+@@ -18,7 +18,7 @@ let
  in
  buildNpmPackage rec {
    pname = "super-productivity";
-   version = "16.7.3";
+-  version = "16.7.3";
++  version = "16.9.4";
  
-+  inherit nodejs;
-+
-   src = fetchFromGitHub {
+   inherit nodejs;
+ 
+@@ -26,7 +26,7 @@ buildNpmPackage rec {
      owner = "johannesjo";
      repo = "super-productivity";
+     tag = "v${version}";
+-    hash = "sha256-nr1umVoOQ9uzswgU16hpcTpaM6W8C3CZMG/O44WFtnw=";
++    hash = "sha256-XCpExMXWLvRFagi453T9g00hsNZtOKGQ9Qmp+KHE5aQ=";
+ 
+     postFetch = ''
+       find $out -name package-lock.json -exec ${lib.getExe npm-lockfile-fix} -r {} \;
+@@ -69,7 +69,7 @@ buildNpmPackage rec {
+       dontInstall = true;
+ 
+       outputHashMode = "recursive";
+-      hash = "sha256-t22mdvx1rJFzXKFscnweggFCqTKheTAzElA4ksUQQ5k=";
++      hash = "sha256-s/TfHMAol3rfq/4mSMQLDaukL1HHHAdc/1rkuj7s8+A=";
+     }
+   );
+ 
