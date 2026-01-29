@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.meteofrance-api: 1.4.0 -> 1.5.0
+Subject: [PATCH 1/1] gpxsee: 15.8 -> 15.10
 Date: Thu, 29 Jan 2026 00:17:08 +0000
-Message-ID: <484909.patch.7f879bfb3fda@nixpkgs.nixlore.dev>
-In-Reply-To: <484909@nixpkgs.nixlore.dev>
-References: <484909@nixpkgs.nixlore.dev>
+Message-ID: <484910.patch.2144a67e6ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <484910@nixpkgs.nixlore.dev>
+References: <484910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484909/commits/7f879bfb3fda4ea62338bb6164dc96ae3bd2ed15
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484910/commits/2144a67e6ff284471d8c5211c9a4465d6ec06650
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacf-fr/meteofrance-api/compare/v1.4.0...v1.5.0
-
-Changelog: https://github.com/hacf-fr/meteofrance-api/releases/tag/v1.5.0
 ---
- pkgs/development/python-modules/meteofrance-api/default.nix | 4 ++--
+ pkgs/by-name/gp/gpxsee/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meteofrance-api/default.nix b/pkgs/development/python-modules/meteofrance-api/default.nix
-index ed506fc4d49d..fe4e141b9c15 100644
---- a/pkgs/development/python-modules/meteofrance-api/default.nix
-+++ b/pkgs/development/python-modules/meteofrance-api/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/gp/gpxsee/package.nix b/pkgs/by-name/gp/gpxsee/package.nix
+index 094d7b1ca5a9..dce926e9d271 100644
+--- a/pkgs/by-name/gp/gpxsee/package.nix
++++ b/pkgs/by-name/gp/gpxsee/package.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage rec {
-   pname = "meteofrance-api";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpxsee";
+-  version = "15.8";
++  version = "15.10";
  
-   disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "hacf-fr";
-     repo = "meteofrance-api";
-     tag = "v${version}";
--    hash = "sha256-5zqmzPbzC9IUZ+y1FRh+u1gds/ZdGeRm5/ajQf8UKTQ=";
-+    hash = "sha256-zvfFMxXbCul14OXaoRdjMWKW3FYyTUcYGklHgb04nvA=";
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     tag = finalAttrs.version;
+-    hash = "sha256-Q2vwoKutwx46dvSGk54FPHeIN45dWuB1xypbw1AtnKQ=";
++    hash = "sha256-lXyxArPctaS9q+xeSpYBWPd9fdTffGNIBO39bMxZBCE=";
    };
  
-   build-system = [ poetry-core ];
+   buildInputs = [
