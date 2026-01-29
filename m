@@ -1,17 +1,15 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidraw: 1.4.5 -> 1.4.11
-Date: Thu, 29 Jan 2026 03:03:36 +0000
-Message-ID: <482780.r3720335060@nixpkgs.nixlore.dev>
-In-Reply-To: <482780@nixpkgs.nixlore.dev>
-References: <482780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
+Date: Thu, 29 Jan 2026 03:19:50 +0000
+Message-ID: <482821.c3815225491@nixpkgs.nixlore.dev>
+In-Reply-To: <482821@nixpkgs.nixlore.dev>
+References: <482821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482780#pullrequestreview-3720335060
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#issuecomment-3815225491
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: taciturnaxolotl <taciturnaxolotl@users.noreply.github.com>
+Squash the formatting commit into the prior one. See: [https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/8b3eae2b799f50c8d6f6eeb4e1fa5d57c9e23473/CONTRIBUTING.md#commit-conventions)
