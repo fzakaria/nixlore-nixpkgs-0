@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.18.3 -> 0.19.2
-Date: Thu, 29 Jan 2026 01:22:28 +0000
-Message-ID: <483508.c3814815265@nixpkgs.nixlore.dev>
-In-Reply-To: <483508@nixpkgs.nixlore.dev>
-References: <483508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia-shell: 4.1.1 -> 4.2.5
+Date: Thu, 29 Jan 2026 07:58:35 +0000
+Message-ID: <483293.r3721217746@nixpkgs.nixlore.dev>
+In-Reply-To: <483293@nixpkgs.nixlore.dev>
+References: <483293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483508#issuecomment-3814815265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483293#pullrequestreview-3721217746
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-483508-to-release-25.11 origin/release-25.11
-cd .worktree/backport-483508-to-release-25.11
-git switch --create backport-483508-to-release-25.11
-git cherry-pick -x 447c407daa9fc9bd3446056f7249a57891bf5efb
-```
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
