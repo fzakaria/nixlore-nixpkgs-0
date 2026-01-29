@@ -1,13 +1,13 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs: withEmacsPlus, patches for darwin
-Date: Thu, 29 Jan 2026 11:16:29 +0000
-Message-ID: <481563.rc2741143787@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 15:16:59 +0000
+Message-ID: <481563.rc2742164081@nixpkgs.nixlore.dev>
 In-Reply-To: <481563.rc2728793210@nixpkgs.nixlore.dev>
 References: <481563@nixpkgs.nixlore.dev> <481563.rc2728793210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563#discussion_r2741143787
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563#discussion_r2742164081
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      done
 > +    '';
 
-one downside to this is you have to replicate it for every version, while the parameter on the derivation builder is major version agnostic.
+> one downside to this is you have to replicate it for every version
 
-otoh does this mean hydra would build emacs plus?
+Most of the time, we only have one version of Emacs in Nixpkgs. Supporting more versions in Nixpkgs, mainly for downstream override usage, is good to have when it won't increase the maintenance burden.  In this case, I find it is more important to show clearly which patches are added.
+
+> does this mean hydra would build emacs plus
+
+Yes, the goal is to build `emacs-plus` on hydra.
