@@ -1,19 +1,19 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
-Date: Thu, 29 Jan 2026 14:14:25 +0000
-Message-ID: <485046.r3722999460@nixpkgs.nixlore.dev>
-In-Reply-To: <485046@nixpkgs.nixlore.dev>
-References: <485046@nixpkgs.nixlore.dev>
+Subject: Re: Using `kernelModuleMakeFlags` breaks use of `NIX_CFLAGS_COMPILE`
+Date: Thu, 29 Jan 2026 14:19:06 +0000
+Message-ID: <484935.c3817985965@nixpkgs.nixlore.dev>
+In-Reply-To: <484935@nixpkgs.nixlore.dev>
+References: <484935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485046#pullrequestreview-3722999460
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484935#issuecomment-3817985965
+X-GitHub-Login: samueldr-at-cyberus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> the kernel's build system gives us plenty of ways to override flags without going behind its back
 
-Same as #485055
+When considering the kernel build itself, that is totally fair.
 
-Reviewed-by: osnyx <osnyx@users.noreply.github.com>
+With that said, I haven't taken the time to look deeply, but does that apply to using the `make -C $KDIR M=$PWD` out-of-tree modules build tooling? Especially thinking about how it has to compose on top of the flags that were used for the particular kernel build.
