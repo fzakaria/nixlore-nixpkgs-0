@@ -1,17 +1,17 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: optimizing build
-Date: Thu, 29 Jan 2026 07:34:57 +0000
-Message-ID: <484904.r3721129793@nixpkgs.nixlore.dev>
-In-Reply-To: <484904@nixpkgs.nixlore.dev>
-References: <484904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.20 -> 2.1.23
+Date: Thu, 29 Jan 2026 07:35:25 +0000
+Message-ID: <484977.r3721131227@nixpkgs.nixlore.dev>
+In-Reply-To: <484977@nixpkgs.nixlore.dev>
+References: <484977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484904#pullrequestreview-3721129793
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484977#pullrequestreview-3721131227
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: DominicWrege <DominicWrege@users.noreply.github.com>
+Reviewed-by: mirkolenz <mirkolenz@users.noreply.github.com>
