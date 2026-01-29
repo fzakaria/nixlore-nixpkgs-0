@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-enter: fix PATH for commands inside chroot
-Date: Thu, 29 Jan 2026 21:32:52 +0000
-Message-ID: <484931.closed.1769722372@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 21:32:54 +0000
+Message-ID: <484931.reopened.1769722374@nixpkgs.nixlore.dev>
 In-Reply-To: <484931@nixpkgs.nixlore.dev>
 References: <484931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
