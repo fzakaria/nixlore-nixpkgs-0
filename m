@@ -1,48 +1,41 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] azure-mcp: init at 2.0.0-beta.14
-Date: Thu, 29 Jan 2026 20:45:27 +0000
-Message-ID: <485128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sheeeng
+Date: Thu, 29 Jan 2026 20:45:28 +0000
+Message-ID: <485128.patch.1539e45f4bbb@nixpkgs.nixlore.dev>
+In-Reply-To: <485128@nixpkgs.nixlore.dev>
+References: <485128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485128/commits/1539e45f4bbbe716eb9acb57554a842b7229347a
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] ~Add sheeeng as maintainer in a separate PR. See https://github.com/NixOS/nixpkgs/pull/485129.~ Add maintainer as a separate commit, not a separate PR. 🤦
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485128
-base-commit: 392d0c6c88fb01618f684500b9d9fa04ebee6068
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1b2fcb922bec..a4cdc5a485cc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24158,6 +24158,17 @@
+     githubId = 6292;
+     name = "Andrey Petrov";
+   };
++  sheeeng = {
++    email = "leonard.sheng.sheng.lee@gmail.com";
++    github = "sheeeng";
++    githubId = 305414;
++    keys = [
++      { fingerprint = "444E 47CF 8B37 E775 83B2  4F15 0CDB E529 04CA 3543"; }
++      { fingerprint = "B4C7 C8B9 F60F 1C8D B9F4  7E63 F104 C3F6 5943 8426"; }
++    ];
++    matrix = "@sheeeng:matrix.org";
++    name = "Leonard Sheng Sheng Lee";
++  };
+   sheepforce = {
+     email = "phillip.seeber@googlemail.com";
+     github = "sheepforce";
