@@ -1,57 +1,48 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-25.11] heroic{,-unwrapped}: 2.18.1 -> 2.19.1, adopt
-Date: Thu, 29 Jan 2026 19:22:21 +0000
-Message-ID: <485082.c3819791177@nixpkgs.nixlore.dev>
-In-Reply-To: <485082@nixpkgs.nixlore.dev>
-References: <485082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci: pin @actions/artifact to 5.0.3
+Date: Thu, 29 Jan 2026 19:25:33 +0000
+Message-ID: <485118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485082#issuecomment-3819791177
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485118
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## srcbot: Full Evaluation Results for PR #485082
+6.0.0 seems to be incompatible with our script
 
-compared base commit `a458f9da` against head of PR commit `ea6bdb09`
+## Things done
 
-Command
-```bash
-target/release/srcbot verify \
-  --full-eval \
-  --prs 485082 \
-  --aggressively-check-fods true \
-  --nixpkgs /home/jrestivo/dev/nixpkgs \
-  --remote-builder jrestivo@100.104.74.94 \
-  --remote-system aarch64-linux \
-  --remote-build-jobs 2 \
-  --build-jobs 2 \
-  --eval-workers 1 \
-  --false-positive \
-  --verify-full-drvs \
-  --save-location /srv/srcbot \
-  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
-  --remote-gc-threshold 180G \
-  --remote-gc-keep-days 1
-```
-**Status**: 6/6 packages passed, 0 failed across 2 architectures
-**Tests**: 2/2 passed
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-### x86_64-linux
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-4 packages passed (1 with tests)
-| Package | Steps Built | Tests |
-|---------|-------------|-------|
-| gogdl | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.gogdl.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.gogdl.package.log) | - |
-| heroic | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.heroic.package.log) | - |
-| heroic-unwrapped | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.heroic-unwrapped.src.log), [pnpmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.heroic-unwrapped.pnpmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.heroic-unwrapped.package.log) | - |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/x86_64-linux.nixpkgs-manual.test.manpage-urls.log) |
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-### aarch64-linux
-
-2 packages passed (1 with tests)
-| Package | Steps Built | Tests |
-|---------|-------------|-------|
-| gogdl | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/aarch64-linux.gogdl.src.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/aarch64-linux.gogdl.package.log) | - |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/aarch64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/485082_1/aarch64-linux.nixpkgs-manual.test.manpage-urls.log) |
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485118
+base-commit: ec80ea750adcfbd3a20e9fa623096135b3f5194e
