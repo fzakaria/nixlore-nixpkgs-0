@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python-updates] haskell.compiler.*: fix user's guide build with Sphinx 9
-Date: Thu, 29 Jan 2026 00:54:26 +0000
-Message-ID: <484745.c3814731530@nixpkgs.nixlore.dev>
-In-Reply-To: <484745@nixpkgs.nixlore.dev>
-References: <484745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-emoji-font: 2.25.9.78-2 -> 2.25.9.78-3
+Date: Thu, 29 Jan 2026 00:56:13 +0000
+Message-ID: <484919.merged.1769648173@nixpkgs.nixlore.dev>
+In-Reply-To: <484919@nixpkgs.nixlore.dev>
+References: <484919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484745#issuecomment-3814731530
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Figured that out 5 minutes faster than me :)
-
-It's fixed on latest staging.
+Merged into master as 5accc02c894b324f9cd713b662bf14f2a7a3833c.
