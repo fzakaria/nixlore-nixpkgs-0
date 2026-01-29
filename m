@@ -1,15 +1,17 @@
-From: "cavebatsofware" <cavebatsofware@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
-Date: Thu, 29 Jan 2026 21:18:11 +0000
-Message-ID: <482821.c3820394243@nixpkgs.nixlore.dev>
-In-Reply-To: <482821@nixpkgs.nixlore.dev>
-References: <482821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nushell, nushellPlugins: 0.109.1 -> 0.110.0, move from `pkgs/shells` to `pkgs/by-name`
+Date: Thu, 29 Jan 2026 21:27:56 +0000
+Message-ID: <482961.rc2743630119@nixpkgs.nixlore.dev>
+In-Reply-To: <482961.patch.4bf45c17dbc9@nixpkgs.nixlore.dev>
+References: <482961@nixpkgs.nixlore.dev> <482961.patch.4bf45c17dbc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#issuecomment-3820394243
-X-GitHub-Login: cavebatsofware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482961#discussion_r2743630119
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These  action failures are unexpected and the errors look CI / workflow related rather than code related.
+> diff --git a/pkgs/by-name/nu/nushell-plugin-semver/package.nix b/pkgs/by-name/nu/nushell-plugin-semver/package.nix
+
+these hashes need to be updated, i believe https://github.com/NixOS/nixpkgs/pull/466499 has the correct ones
