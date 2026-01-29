@@ -1,17 +1,15 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasquatch: 4.5.1-5 -> 4.5.1-6
-Date: Thu, 29 Jan 2026 15:17:45 +0000
-Message-ID: <484387.r3723366952@nixpkgs.nixlore.dev>
-In-Reply-To: <484387@nixpkgs.nixlore.dev>
-References: <484387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uucp: modernize
+Date: Thu, 29 Jan 2026 15:35:00 +0000
+Message-ID: <484536.c3818449197@nixpkgs.nixlore.dev>
+In-Reply-To: <484536@nixpkgs.nixlore.dev>
+References: <484536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484387#pullrequestreview-3723366952
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484536#issuecomment-3818449197
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vlaci <vlaci@users.noreply.github.com>
+We can move this trough staging if you feel this is too many rebuilds.
