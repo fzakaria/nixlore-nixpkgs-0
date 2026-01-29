@@ -1,15 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdpgw: init at 2.2.0
-Date: Thu, 29 Jan 2026 22:48:54 +0000
-Message-ID: <485122.reopened.1769726934@nixpkgs.nixlore.dev>
-In-Reply-To: <485122@nixpkgs.nixlore.dev>
-References: <485122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] immich: 2.4.1 -> 2.5.2
+Date: Thu, 29 Jan 2026 22:49:08 +0000
+Message-ID: <485142.r3725408026@nixpkgs.nixlore.dev>
+In-Reply-To: <485142@nixpkgs.nixlore.dev>
+References: <485142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485122
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485142#pullrequestreview-3725408026
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485142 --additional-package immich.tests`
+Commit: `e33521f3fce20c03a63b6672bdd7dc63b8fb9e70`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-migration
+- immich.tests.immich-vectorchord-reindex
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
