@@ -1,19 +1,19 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "corydolphin" <corydolphin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp, stable-diffusion-cpp: split outputs to avoid conflict
-Date: Thu, 29 Jan 2026 20:00:30 +0000
-Message-ID: <485076.r3724744089@nixpkgs.nixlore.dev>
-In-Reply-To: <485076@nixpkgs.nixlore.dev>
-References: <485076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memtier-benchmark: adds Darwin/macOS support
+Date: Thu, 29 Jan 2026 20:03:27 +0000
+Message-ID: <485124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485076#pullrequestreview-3724744089
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485124
+X-GitHub-Login: corydolphin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The upstream github repo for memtier-benchmark supports building for Darwin/macOS and all of the dependencies included in this flake also support it.
 
-@NixOS/nixpkgs-merge-bot merge
+Example link to prebuilt binaries in the upstream repo: https://github.com/redis/memtier_benchmark/releases/tag/2.2.1
 
-Reviewed-by: yuannan <yuannan@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485124
+base-commit: ec80ea750adcfbd3a20e9fa623096135b3f5194e
