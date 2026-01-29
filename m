@@ -1,83 +1,48 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] styx-cli: init at 1.0.1
+Subject: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
 Date: Thu, 29 Jan 2026 20:55:34 +0000
-Message-ID: <485133.patch.945cb78e3ac6@nixpkgs.nixlore.dev>
-In-Reply-To: <485133@nixpkgs.nixlore.dev>
-References: <485133@nixpkgs.nixlore.dev>
+Message-ID: <485134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485133/commits/945cb78e3ac606386ebc8c0160d667306de82368
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/styx-cli/package.nix | 58 ++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/st/styx-cli/package.nix
+[papra](https://papra.app/) is an open-source document management platform, similar to Paperless Ngx but simpler and more lightweight.
 
-diff --git a/pkgs/by-name/st/styx-cli/package.nix b/pkgs/by-name/st/styx-cli/package.nix
-new file mode 100644
-index 000000000000..495714be7e3f
---- /dev/null
-+++ b/pkgs/by-name/st/styx-cli/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "styx-cli";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "bearcove";
-+    repo = "styx";
-+    tag = "styx-cli-v${finalAttrs.version}";
-+    hash = "sha256-1XS1voPdqr2GJSsOdm93alknS5vwdoFi1WF9bzMCf0o=";
-+  };
-+
-+  cargoHash = "sha256-7eqw0Qjj2VV2KYGSOVoLl8nyuMCTMpLte2lVL7MQPpI=";
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "styx-cli"
-+  ];
-+
-+  checkFlags = [
-+    # These tests don't like nix's build environment
-+    "--skip=error::tests::test_missing_field_diagnostic"
-+    "--skip=error::tests::test_unknown_field_diagnostic"
-+    "--skip=error::tests::test_ariadne_config_respects_no_color_env"
-+    "--skip=error::tests::test_invalid_scalar_diagnostic"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex"
-+      "styx-cli-v(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    changelog = "https://github.com/bearcove/styx/releases/tag/styx-cli-v${finalAttrs.version}";
-+    description = "Document language for mortals";
-+    downloadPage = "https://github.com/bearcove/styx";
-+    homepage = "https://styx.bearcove.eu/";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = [ lib.maintainers.pyrox0 ];
-+    mainProgram = "styx";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485134
+base-commit: 0d9bc7684aafd3f858d3eaf0198790b371e62185
