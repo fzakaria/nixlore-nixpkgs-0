@@ -1,43 +1,50 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "AucaCoyan" <AucaCoyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.8.21 -> 0.4.8.22
-Date: Thu, 29 Jan 2026 10:56:16 +0000
-Message-ID: <485014.patch.a625ab9d50b8@nixpkgs.nixlore.dev>
-In-Reply-To: <485014@nixpkgs.nixlore.dev>
-References: <485014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
+Date: Thu, 29 Jan 2026 10:57:07 +0000
+Message-ID: <485015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485014/commits/a625ab9d50b8140b6a02b4aff4765342057eac35
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015
+X-GitHub-Login: AucaCoyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.8.22/ReleaseNotes
+Update the beekeeper-studio [5.5.5 package.json here](https://github.com/beekeeper-studio/beekeeper-studio/blob/8838cdc539bc3109d0c857da1e9d4e18a9a84983/apps/studio/package.json)
 
-This release contains one security fix, which has a corresponding low
-severity TROVE entry:
-https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
+~~I changed the sha of linux x64 but not the others. Do you know how can i get them?~~. Done!
 
-(cherry picked from commit 3696d101eb7ee5588f14c5c6654c4d06c2d50453)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/to/tor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-index e3691a0467b6..82718e963824 100644
---- a/pkgs/by-name/to/tor/package.nix
-+++ b/pkgs/by-name/to/tor/package.nix
-@@ -46,11 +46,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tor";
--  version = "0.4.8.21";
-+  version = "0.4.8.22";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
--    hash = "sha256-6vb1tzCRuVV2lF6t6YgW3f980AW+/k2UcYpvdmuECQM=";
-+    hash = "sha256-yIYg2SeKJ549In/2CXW4SqQTWSEfjs/2hgGZI7mSkzI=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/485015
+base-commit: b48f6e2e83fd0dd01f94d3200ca2236f70b08b7e
