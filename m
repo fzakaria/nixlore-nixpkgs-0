@@ -1,40 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 3.44.6 -> 3.44.7
-Date: Thu, 29 Jan 2026 22:05:37 +0000
-Message-ID: <485156.patch.71c144048279@nixpkgs.nixlore.dev>
-In-Reply-To: <485156@nixpkgs.nixlore.dev>
-References: <485156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.mozart-api: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 22:05:57 +0000
+Message-ID: <485150.c3820678017@nixpkgs.nixlore.dev>
+In-Reply-To: <485150@nixpkgs.nixlore.dev>
+References: <485150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485156/commits/71c1440482795a9098de2f492793b913ea03abce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485150#issuecomment-3820678017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 33b9068361b4..37f6a659b13d 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -81,7 +81,7 @@ let
-   ];
- in
- mkDerivation rec {
--  version = "3.44.6";
-+  version = "3.44.7";
-   pname = "qgis-unwrapped";
-   outputs = [
-     "out"
-@@ -92,7 +92,7 @@ mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-gC7luJpGSrKHRmgOetrLDE8zegbE/4QjM+aHaew5pGM=";
-+    hash = "sha256-ewYTl6tR1K7Q/AMA3BDlcSaj4mN3yt+1Kfa4a1JSXL0=";
-   };
- 
-   passthru = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485150`
+Commit: `8955f2e2d9ab6e7b534bb7ed0ee34a7eebbff252`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-component-tests.bang_olufsen
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.mozart-api
+- python313Packages.mozart-api.dist
+- python314Packages.mozart-api
+- python314Packages.mozart-api.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+tests.home-assistant-component-tests.bang_olufsen
+<pre>ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_join_invalid[service_parameters2-expected_result2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[all_discovered-True-None-log_messages0-3] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[all_discovered-True-expand_side_effect1-log_messages1-3] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[beolink_jids-parameter_value2-None-log_messages2-2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_expand[beolink_jids-parameter_value3-expand_side_effect3-log_messages3-2] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_unexpand - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_beolink_allstandby - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[all] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[one] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_repeat[off] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_shuffle[True] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_media_player.py::test_async_set_shuffle[False] - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_connection - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_connection_lost - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_on_software_update_state - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_already_added - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_paired - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_on_remote_control_unpaired - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+ERROR tests/components/bang_olufsen/test_websocket.py::test_on_all_notifications_raw - pydantic_core._pydantic_core.ValidationError: 1 validation error for Listen...
+======================== 3 passed, 95 errors in 20.64s =========================</pre>
