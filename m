@@ -1,55 +1,31 @@
-From: "wasdhjklxyz" <wasdhjklxyz@users.noreply.github.com>
+From: "uiop" <uiop@wasdhjkl.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-enter: fix PATH for commands inside chroot
-Date: Thu, 29 Jan 2026 01:17:30 +0000
-Message-ID: <484931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-enter: fix PATH for commands inside chroot
+Date: Thu, 29 Jan 2026 01:17:31 +0000
+Message-ID: <484931.patch.62818fd31544@nixpkgs.nixlore.dev>
+In-Reply-To: <484931@nixpkgs.nixlore.dev>
+References: <484931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484931/commits/62818fd315449f8938f81f66e0623b8c896a4041
 X-GitHub-Login: wasdhjklxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commands inherit PATH from installer, which may contain store paths that don't exist in the target system if built with different nixpkgs. Prepend the target system's PATH before exec'ing into chroot.
-
-## Reproduction
-
-1. Build installer ISO with nixpkgs rev X
-2. Install system with nixpkgs rev Y (where e.g. util-linux hash differs)
-3. `nixos-enter --root /mnt -c "mount ..."`
-4. `mount: command not found`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Commands inherit PATH from installer, which may contain store paths that
+don't exist in the target system if built with different nixpkgs.
+Prepend the target system's PATH before exec'ing into chroot.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484931
-base-commit: a53140457f9558ac1b0e42830bc4854a8f0ded3e
+ pkgs/by-name/ni/nixos-enter/nixos-enter.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
+index c57a7858110a..f02202bc2a6a 100755
+--- a/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
++++ b/pkgs/by-name/ni/nixos-enter/nixos-enter.sh
+@@ -110,4 +110,4 @@ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf"
+ 
+ unset TMPDIR
+ 
+-exec chroot "$mountPoint" "${command[@]}"
++exec chroot "$mountPoint" /usr/bin/env PATH="$system/sw/bin:/run/wrappers/bin:$PATH" "${command[@]}"
