@@ -1,48 +1,128 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "Mario" <191101255+wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
-Date: Thu, 29 Jan 2026 20:55:34 +0000
-Message-ID: <485134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] papra: init at 26.2.2
+Date: Thu, 29 Jan 2026 20:55:35 +0000
+Message-ID: <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
+In-Reply-To: <485134@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134/commits/189afacd24afc35ab8e9ce821a7b512be6d912e9
 X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[papra](https://papra.app/) is an open-source document management platform, similar to Paperless Ngx but simpler and more lightweight.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: bitbloxhub <45184892+bitbloxhub@users.noreply.github.com>
+Co-Authored-By: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485134
-base-commit: 0d9bc7684aafd3f858d3eaf0198790b371e62185
+ pkgs/by-name/pa/papra/package.nix | 101 ++++++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/pa/papra/package.nix
+
+diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+new file mode 100644
+index 000000000000..2853e4f2cf82
+--- /dev/null
++++ b/pkgs/by-name/pa/papra/package.nix
+@@ -0,0 +1,101 @@
++{
++  makeBinaryWrapper,
++  nodejs,
++  node-gyp,
++  fetchPnpmDeps,
++  fetchFromGitHub,
++  pnpm_10,
++  pnpmConfigHook,
++  stdenv,
++  lib,
++  vips,
++  pkg-config,
++  python3,
++}:
++let
++  pnpm = pnpm_10;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "papra";
++  version = "26.2.2";
++  src = fetchFromGitHub {
++    owner = "papra-hq";
++    repo = "papra";
++    tag = "@papra/app@${finalAttrs.version}";
++    hash = "sha256-0MIar+fBwXRE8LlVLZDx/C0GOYVpobDTqFwkMs2k06Y=";
++  };
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    nodejs
++    node-gyp
++    python3
++    pkg-config
++    pnpmConfigHook
++    pnpm
++  ];
++
++  buildInputs = [
++    vips
++  ];
++
++  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
++  env.npm_config_nodedir = nodejs;
++
++  postPatch = ''
++    substituteInPlace apps/papra-server/src/modules/app/static-assets/static-assets.routes.ts \
++      --replace-fail "./public" "$out/lib/public" \
++      --replace-fail "public/index.html" "$out/lib/public/index.html"
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm config set inject-workspace-packages true
++
++    pushd node_modules/sharp
++    pnpm run install
++    popd
++
++    pnpm --filter "@papra/app-client..." run build
++    pnpm --filter "@papra/app-server..." run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib}
++
++    pnpm deploy --filter=@papra/app-server --prod $out/lib/
++
++    mkdir -p $out/lib/public
++    cp -r apps/papra-client/dist/* $out/lib/public/
++
++    makeWrapper "${lib.getExe nodejs}" $out/bin/papra \
++      --add-flags "$out/lib/dist/index.js" \
++      --set "NODE_PATH" $out/lib/node_modules
++
++    runHook postInstall
++  '';
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm;
++    fetcherVersion = 3;
++    hash = "sha256-NQakyRlL6deG13yt+FlmVcVvEkNWHW0Lhf/3NecfwaE=";
++    pnpmWorkspaces = [
++      "@papra/app-client..."
++      "@papra/app-server..."
++    ];
++  };
++
++  meta = {
++    description = "Open-source document management platform designed to help you organize, secure, and archive your files effortlessly.";
++    homepage = "https://papra.app/";
++    changelog = "https://github.com/papra-hq/papra/releases";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ wariuccio ];
++  };
++})
