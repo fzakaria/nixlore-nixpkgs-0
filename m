@@ -1,104 +1,34 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/osquery: add `package` option
-Date: Thu, 29 Jan 2026 22:58:18 +0000
-Message-ID: <485164.patch.c5aee3bc28a6@nixpkgs.nixlore.dev>
-In-Reply-To: <485164@nixpkgs.nixlore.dev>
-References: <485164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-bin: 7.86.0 -> 7.88.0
+Date: Thu, 29 Jan 2026 22:58:37 +0000
+Message-ID: <485099.c3820843250@nixpkgs.nixlore.dev>
+In-Reply-To: <485099@nixpkgs.nixlore.dev>
+References: <485099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485164/commits/c5aee3bc28a673121a3157669224e8a02b785b8d
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485099#issuecomment-3820843250
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/osquery.nix | 11 ++++++----
- nixos/tests/osquery.nix                       | 22 +++++++++----------
- 2 files changed, 17 insertions(+), 16 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
-index a54f4f4ecbbf..5f9638ce8992 100644
---- a/nixos/modules/services/monitoring/osquery.nix
-+++ b/nixos/modules/services/monitoring/osquery.nix
-@@ -25,17 +25,20 @@ let
-         ({ config_path = conf; } // cfg.flags)
-     )
-   );
--
-+  osquery = cfg.package;
-   osqueryi = pkgs.runCommand "osqueryi" { nativeBuildInputs = [ pkgs.makeWrapper ]; } ''
-     mkdir -p $out/bin
--    makeWrapper ${pkgs.osquery}/bin/osqueryi $out/bin/osqueryi \
-+    makeWrapper ${osquery}/bin/osqueryi $out/bin/osqueryi \
-       --add-flags "--flagfile ${flagfile} --disable-database"
-   '';
-+
- in
- {
-   options.services.osquery = {
-     enable = lib.mkEnableOption "osqueryd daemon";
- 
-+    package = lib.mkPackageOption pkgs "osquery" { };
-+
-     settings = lib.mkOption {
-       default = { };
-       description = ''
-@@ -108,7 +111,7 @@ in
-       ];
-       description = "The osquery daemon";
-       serviceConfig = {
--        ExecStart = "${pkgs.osquery}/bin/osqueryd --flagfile ${flagfile}";
-+        ExecStart = "${osquery}/bin/osqueryd --flagfile ${flagfile}";
-         PIDFile = cfg.flags.pidfile;
-         LogsDirectory = lib.mkIf (cfg.flags.logger_path == "/var/log/osquery") [ "osquery" ];
-         StateDirectory = lib.mkIf (cfg.flags.database_path == "/var/lib/osquery/osquery.db") [ "osquery" ];
-@@ -116,7 +119,7 @@ in
-       };
-       wantedBy = [ "multi-user.target" ];
-     };
--    systemd.tmpfiles.settings."10-osquery".${dirname (cfg.flags.pidfile)}.d = {
-+    systemd.tmpfiles.settings."10-osquery".${dirname cfg.flags.pidfile}.d = {
-       user = "root";
-       group = "root";
-       mode = "0755";
-diff --git a/nixos/tests/osquery.nix b/nixos/tests/osquery.nix
-index 5faf2f343740..e0ac28e68e90 100644
---- a/nixos/tests/osquery.nix
-+++ b/nixos/tests/osquery.nix
-@@ -1,5 +1,5 @@
- import ./make-test-python.nix (
--  { lib, pkgs, ... }:
-+  { lib, ... }:
- 
-   let
-     config_refresh = "10";
-@@ -13,19 +13,17 @@ import ./make-test-python.nix (
-       lewo
-     ];
- 
--    nodes.machine =
--      { config, pkgs, ... }:
--      {
--        services.osquery = {
--          enable = true;
--
--          settings.options = { inherit nullvalue utc; };
--          flags = {
--            inherit config_refresh;
--            nullvalue = "IGNORED";
--          };
-+    nodes.machine = _: {
-+      services.osquery = {
-+        enable = true;
-+
-+        settings.options = { inherit nullvalue utc; };
-+        flags = {
-+          inherit config_refresh;
-+          nullvalue = "IGNORED";
-         };
-       };
-+    };
- 
-     testScript =
-       { nodes, ... }:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485099`
+Commit: `b79e02a3fc4f1dd404810de892a743e18dc0886d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop-bin
