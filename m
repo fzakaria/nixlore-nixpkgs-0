@@ -1,15 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] dragonfly-reverb: cleanup; add build options; disable vst2; add mrtnvgr to maintainers
-Date: Thu, 29 Jan 2026 05:04:07 +0000
-Message-ID: <471715.r3720378842@nixpkgs.nixlore.dev>
-In-Reply-To: <471715@nixpkgs.nixlore.dev>
-References: <471715@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jan 2026 05:17:14 +0000
+Message-ID: <471715.rc2739992517@nixpkgs.nixlore.dev>
+In-Reply-To: <471715.rc2739662902@nixpkgs.nixlore.dev>
+References: <471715@nixpkgs.nixlore.dev> <471715.rc2739662902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471715#pullrequestreview-3720378842
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471715#discussion_r2739992517
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/dr/dragonfly-reverb/package.nix b/pkgs/by-name/dr/dragonfly-reverb/package.nix
+> @@ -33,27 +52,50 @@ stdenv.mkDerivation rec {
+> [...]
+> -    maintainers = [ lib.maintainers.magnetophon ];
+> +    maintainers = with lib.maintainers; [
+> +      magnetophon
+> +      mrtnvgr
+> +    ];
+>      license = lib.licenses.gpl3Plus;
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = lib.platforms.linux;
+
+no
