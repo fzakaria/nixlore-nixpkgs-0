@@ -1,19 +1,15 @@
-From: "samueldr-at-cyberus" <samueldr-at-cyberus@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linuxPackages.*: Drop unneeded NIX_CFLAGS_COMPILE usage
-Date: Thu, 29 Jan 2026 14:23:43 +0000
-Message-ID: <484933.c3818013839@nixpkgs.nixlore.dev>
-In-Reply-To: <484933@nixpkgs.nixlore.dev>
-References: <484933@nixpkgs.nixlore.dev>
+Subject: Re: Using `kernelModuleMakeFlags` breaks use of `NIX_CFLAGS_COMPILE`
+Date: Thu, 29 Jan 2026 14:25:14 +0000
+Message-ID: <484935.c3818024149@nixpkgs.nixlore.dev>
+In-Reply-To: <484935@nixpkgs.nixlore.dev>
+References: <484935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484933#issuecomment-3818013839
-X-GitHub-Login: samueldr-at-cyberus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484935#issuecomment-3818024149
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record, the `_latest` and other misc. non-mainline failure with `digimend` is not a regression from this change.
-
-Similarly, `_lqx` failure with `lttng-modules` is not a regression from this change.
-
-All checked on `nixos-unstable` @ bfc1b8a4574108ceef22f02bafcf6611380c100d.
+I haven't tested, but I don't see why KBUILD_CFLAGS+=... or whatever wouldn't work.
