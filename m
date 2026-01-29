@@ -1,48 +1,19 @@
-From: "Varun Narravula" <varun@snare.dev>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: 1.1.6 -> 1.2.1
-Date: Thu, 29 Jan 2026 23:56:37 +0000
-Message-ID: <485178.patch.e30a43384059@nixpkgs.nixlore.dev>
-In-Reply-To: <485178@nixpkgs.nixlore.dev>
-References: <485178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshutdown: 0-unstable-2026-01-27 -> 0.1.0
+Date: Thu, 29 Jan 2026 23:57:43 +0000
+Message-ID: <485153.rc2744016957@nixpkgs.nixlore.dev>
+In-Reply-To: <485153.rc2743938785@nixpkgs.nixlore.dev>
+References: <485153@nixpkgs.nixlore.dev> <485153.rc2743938785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485178/commits/e30a43384059dc113a6593bba0440eb9dd2a9689
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485153#discussion_r2744016957
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Legcord/Legcord/compare/v1.1.6...v1.2.1
----
- pkgs/by-name/le/legcord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/hy/hyprshutdown/package.nix b/pkgs/by-name/hy/hyprshutdown/package.nix
+> @@ -44,10 +44,7 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
+>    ];
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 2e8e83411832..498f4253c9ef 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "legcord";
--  version = "1.1.6";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AHqaC0N+5grBDixP+wXAzKdOTgohgwP4HbAPEZEVXKQ=";
-+    hash = "sha256-196AE244jEZNfhkC+vouNq9M7DOd3kk/1JLW1XRLOHA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 1;
--    hash = "sha256-D+GPJn3qpIax+YNcLqLX71bobDdfQXyGiJ6b5PiJqC4=";
-+    hash = "sha256-ksClxW8dIV72Hky5RFJ6cpPAteL29Cx8Me0aG5V/Y4k=";
-   };
- 
-   buildPhase = ''
+Added. ~~I'm not entirely sure whether it's working though, as I don't see anything in the logs.~~ Fixed.
