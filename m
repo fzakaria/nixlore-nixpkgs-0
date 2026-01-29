@@ -1,15 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions: add optional Marketplace signature verification
-Date: Thu, 29 Jan 2026 03:19:50 +0000
-Message-ID: <482821.c3815225491@nixpkgs.nixlore.dev>
-In-Reply-To: <482821@nixpkgs.nixlore.dev>
-References: <482821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.573 -> 8.3.593
+Date: Thu, 29 Jan 2026 05:16:30 +0000
+Message-ID: <482628.r3720742357@nixpkgs.nixlore.dev>
+In-Reply-To: <482628@nixpkgs.nixlore.dev>
+References: <482628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482821#issuecomment-3815225491
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482628#pullrequestreview-3720742357
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squash the formatting commit into the prior one. See: [https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/8b3eae2b799f50c8d6f6eeb4e1fa5d57c9e23473/CONTRIBUTING.md#commit-conventions)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
