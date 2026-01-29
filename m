@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] do-agent: 3.18.7 -> 3.18.8
-Date: Thu, 29 Jan 2026 00:50:43 +0000
-Message-ID: <484925.patch.ffd7bae1bbe8@nixpkgs.nixlore.dev>
-In-Reply-To: <484925@nixpkgs.nixlore.dev>
-References: <484925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-emoji-font: 2.25.9.78-2 -> 2.25.9.78-3
+Date: Thu, 29 Jan 2026 00:51:22 +0000
+Message-ID: <484919.c3814721992@nixpkgs.nixlore.dev>
+In-Reply-To: <484919@nixpkgs.nixlore.dev>
+References: <484919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484925/commits/ffd7bae1bbe8c7dbdc9a2f1b953fe5038a6c20a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484919#issuecomment-3814721992
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/do-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lucasew wants to merge this PR.
 
-diff --git a/pkgs/by-name/do/do-agent/package.nix b/pkgs/by-name/do/do-agent/package.nix
-index 654b06b152c2..7d393ad531bd 100644
---- a/pkgs/by-name/do/do-agent/package.nix
-+++ b/pkgs/by-name/do/do-agent/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "do-agent";
--  version = "3.18.7";
-+  version = "3.18.8";
- 
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "do-agent";
-     rev = version;
--    sha256 = "sha256-0subv3u+iO409GiHA9HaWUAo21F2hgmQnNaOPbPXKiU=";
-+    sha256 = "sha256-uOZTiP+2r5wTPuYXcPc3bShfTIlQMkcfwiuBqUeLxPA=";
-   };
- 
-   ldflags = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lucasew is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lucasew is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
