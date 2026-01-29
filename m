@@ -1,28 +1,25 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ladybugdb, python3Packages.real-ladybug: init at 0.14.1
-Date: Thu, 29 Jan 2026 14:09:14 +0000
-Message-ID: <484447.rc2741844784@nixpkgs.nixlore.dev>
-In-Reply-To: <484447.rc2737281594@nixpkgs.nixlore.dev>
-References: <484447@nixpkgs.nixlore.dev> <484447.rc2737281594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openxr-loader: enable darwin build
+Date: Thu, 29 Jan 2026 14:11:34 +0000
+Message-ID: <484459.rc2741855493@nixpkgs.nixlore.dev>
+In-Reply-To: <484459.rc2734795213@nixpkgs.nixlore.dev>
+References: <484459@nixpkgs.nixlore.dev> <484459.rc2734795213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484447#discussion_r2741844784
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484459#discussion_r2741855493
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/real-ladybug/default.nix b/pkgs/development/python-modules/real-ladybug/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  cmake,
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "real-ladybug";
-> +  version = "0.14.1";
-> +
-> +  src = fetchPypi {
+> diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
+> @@ -45,16 +47,16 @@ stdenv.mkDerivation rec {
+>    outputs = [
+>      "out"
+>      "dev"
+> -    "layers"
+> -  ];
+> +  ]
+> +  ++ lib.optional (!stdenv.hostPlatform.isDarwin) "layers";
 
-You should also make the python api tests work: https://github.com/LadybugDB/ladybug/tree/master/tools/python_api/test
-See: https://nixos.org/manual/nixpkgs/stable/#using-pytestcheckhook
+I created https://github.com/KhronosGroup/OpenXR-SDK-Source/issues/582 and referenced it in a comment
