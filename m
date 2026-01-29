@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 2.4.21 -> 2.4.22
-Date: Thu, 29 Jan 2026 07:26:05 +0000
-Message-ID: <484941.c3815944230@nixpkgs.nixlore.dev>
-In-Reply-To: <484941@nixpkgs.nixlore.dev>
-References: <484941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-enter: fix PATH for commands inside chroot
+Date: Thu, 29 Jan 2026 07:29:19 +0000
+Message-ID: <484931.c3815954738@nixpkgs.nixlore.dev>
+In-Reply-To: <484931@nixpkgs.nixlore.dev>
+References: <484931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484941#issuecomment-3815944230
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484931#issuecomment-3815954738
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: qweered is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Shouldn't this target `staging-nixos` instead? Since this rebuilds all NixOS tests.
