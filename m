@@ -1,16 +1,15 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shiru: init at 6.6.0
-Date: Thu, 29 Jan 2026 11:37:02 +0000
-Message-ID: <467929.c3817110982@nixpkgs.nixlore.dev>
-In-Reply-To: <467929@nixpkgs.nixlore.dev>
-References: <467929@nixpkgs.nixlore.dev>
+Subject: Re: docker: nvidia container runtime (--gpus all) broken on NixOS 25.11 and master
+Date: Thu, 29 Jan 2026 16:42:06 +0000
+Message-ID: <467809.c3818898757@nixpkgs.nixlore.dev>
+In-Reply-To: <467809@nixpkgs.nixlore.dev>
+References: <467809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467929#issuecomment-3817110982
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467809#issuecomment-3818898757
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just two things, first shiru is currently on version [6.4.8](https://github.com/RockinChaos/Shiru/releases/tag/v6.4.8), so maybe the package should be updated to that
-secondly, is this gonna get merged ? i've been using the package locally and it works so idk why it's still not merged yet
+I tried reverting nvidia-container-toolkit to 1.17.9 on NixOS 25.11 and it works! Should we downgrade until the issue is solved upstream, maybe?
