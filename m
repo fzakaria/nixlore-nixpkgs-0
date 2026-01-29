@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] silver-platter: provide binary and 0.8.1 -> 0.8.2
-Date: Thu, 29 Jan 2026 21:18:22 +0000
-Message-ID: <484609.merged.1769721502@nixpkgs.nixlore.dev>
-In-Reply-To: <484609@nixpkgs.nixlore.dev>
-References: <484609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.{lrexlib-posix,luasystem}: fix musl build
+Date: Thu, 29 Jan 2026 21:25:57 +0000
+Message-ID: <484906.merged.1769721957@nixpkgs.nixlore.dev>
+In-Reply-To: <484906@nixpkgs.nixlore.dev>
+References: <484906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484609
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484906
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 332ed114efcf99d73edbf6da01be07dba719ade3.
+Merged into master as 94d083f08f5674c4ed6b862fb887957cccd988e3.
