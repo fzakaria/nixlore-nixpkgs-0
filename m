@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 5.4.0 -> 5.4.2
-Date: Thu, 29 Jan 2026 04:17:11 +0000
-Message-ID: <484962.patch.dee34ff5eceb@nixpkgs.nixlore.dev>
-In-Reply-To: <484962@nixpkgs.nixlore.dev>
-References: <484962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: 1.3.9 -> 1.3.10
+Date: Thu, 29 Jan 2026 04:17:17 +0000
+Message-ID: <484777.c3815408900@nixpkgs.nixlore.dev>
+In-Reply-To: <484777@nixpkgs.nixlore.dev>
+References: <484777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484962/commits/dee34ff5eceb2bd417a9d8e01fb37bba79a65e1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484777#issuecomment-3815408900
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mob/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mob/package.nix b/pkgs/by-name/mo/mob/package.nix
-index fb86b4e7db9d..09ffdc666534 100644
---- a/pkgs/by-name/mo/mob/package.nix
-+++ b/pkgs/by-name/mo/mob/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "5.4.0";
-+  version = "5.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = "mob";
-     rev = "v${version}";
--    hash = "sha256-OTKlasXswrZPfhdHD6tJt8z/e+BbgWa9LrKYhMbG/N4=";
-+    hash = "sha256-zb2/uTFlzaR0AFElsYSjwYP2H4p05fDLK02A3awzIFY=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 484777`
+Commit: [`499d9047f3c995a2c25453f1397526f4174d424f`](https://github.com/NixOS/nixpkgs/commit/499d9047f3c995a2c25453f1397526f4174d424f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/499d9047f3c995a2c25453f1397526f4174d424f..pull/484777/head))
+Merge: [`8733ccc6f238ee6f92d3f72b3a520aee9f54ceab`](https://github.com/NixOS/nixpkgs/commit/8733ccc6f238ee6f92d3f72b3a520aee9f54ceab)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/21463073964
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- assetripper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- assetripper
