@@ -1,19 +1,34 @@
-From: "borisbabic" <borisbabic@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
-Date: Thu, 29 Jan 2026 17:36:54 +0000
-Message-ID: <460557.c3819206854@nixpkgs.nixlore.dev>
-In-Reply-To: <460557@nixpkgs.nixlore.dev>
-References: <460557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: 0.5.3 -> 1.0.0
+Date: Thu, 29 Jan 2026 22:23:34 +0000
+Message-ID: <460915.c3820736828@nixpkgs.nixlore.dev>
+In-Reply-To: <460915@nixpkgs.nixlore.dev>
+References: <460915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#issuecomment-3819206854
-X-GitHub-Login: borisbabic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460915#issuecomment-3820736828
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Shouldn't this define a systemd user service?
-> 
-> Looking into this a bit, it doesnt appear any of the other methods of installation provide a systemd service, I could do it, but isnt this app more of a once off while you are using Stremio?
+## `nixpkgs-review` result
 
-I don't get this argument that you haven't seen it elsewhere. Why does it matter if others haven't packaged a systemd service if that makes sense for it? It's a service. It can also be connected to from other devices. Seems like a no brainer to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 460915 --additional-package immich.passthru.tests`
+Commit: `d350aeeb1a02cefbd889be42e1f7faa2742ab1cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- immich.passthru.tests.immich
+- immich.passthru.tests.immich-vectorchord-migration
+- immich.passthru.tests.immich-vectorchord-reindex
+- postgresql14Packages.vectorchord
+- postgresql15Packages.vectorchord
+- postgresql16Packages.vectorchord
+- postgresqlPackages.vectorchord (postgresql17Packages.vectorchord)
+- postgresql18Packages.vectorchord
