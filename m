@@ -1,24 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
-Date: Thu, 29 Jan 2026 18:29:26 +0000
-Message-ID: <484742.rc2742970625@nixpkgs.nixlore.dev>
-In-Reply-To: <484742.patch.6fda86789fdf@nixpkgs.nixlore.dev>
-References: <484742@nixpkgs.nixlore.dev> <484742.patch.6fda86789fdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud32Packages.apps.memories: 7.8.1 -> 7.8.2
+Date: Thu, 29 Jan 2026 18:36:39 +0000
+Message-ID: <484651.r3724387370@nixpkgs.nixlore.dev>
+In-Reply-To: <484651@nixpkgs.nixlore.dev>
+References: <484651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#discussion_r2742970625
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484651#pullrequestreview-3724387370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -110,6 +110,8 @@ rec {
->      }
->    ) { };
->  
-> +  image-nvim = callPackage ../development/lua-modules/image.nvim { };
+Approved.
 
-```suggestion
-  image-nvim = callPackage ../development/lua-modules/image-nvim { };
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
