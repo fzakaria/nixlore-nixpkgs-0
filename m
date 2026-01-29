@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.0.2 -> 6.1.6
-Date: Sun, 25 Jan 2026 22:01:27 +0000
-Message-ID: <457205.merged.1769378487@nixpkgs.nixlore.dev>
-In-Reply-To: <457205@nixpkgs.nixlore.dev>
-References: <457205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft: fix pname
+Date: Thu, 29 Jan 2026 14:00:02 +0000
+Message-ID: <457452.r3722921121@nixpkgs.nixlore.dev>
+In-Reply-To: <457452@nixpkgs.nixlore.dev>
+References: <457452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457205
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457452#pullrequestreview-3722921121
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f2864c6d5ce46c04eb678a435c89e34d2f1f83.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
