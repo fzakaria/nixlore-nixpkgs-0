@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofimoji: Allow usage on Darwin platforms
-Date: Wed, 28 Jan 2026 23:00:01 +0000
-Message-ID: <480317.merged.1769641201@nixpkgs.nixlore.dev>
-In-Reply-To: <480317@nixpkgs.nixlore.dev>
-References: <480317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.14.2 -> 1.15.1
+Date: Thu, 29 Jan 2026 01:06:59 +0000
+Message-ID: <480438.c3814766233@nixpkgs.nixlore.dev>
+In-Reply-To: <480438@nixpkgs.nixlore.dev>
+References: <480438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480317
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480438#issuecomment-3814766233
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c81fc23464f3f825c67df83e3668968f451b0dc.
+I'm having trouble getting the test to run locally, but not because of any IPP issues, I'm just getting OOM errors or the test hanging forever. Not sure why, but maybe that's why the test failed.
