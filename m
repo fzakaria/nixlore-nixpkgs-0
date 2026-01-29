@@ -1,19 +1,33 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iplotx: 0.9.0 -> 1.6.0
-Date: Wed, 28 Jan 2026 22:59:32 +0000
-Message-ID: <482842.r3719564339@nixpkgs.nixlore.dev>
-In-Reply-To: <482842@nixpkgs.nixlore.dev>
-References: <482842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.040 -> 5.044
+Date: Thu, 29 Jan 2026 00:48:40 +0000
+Message-ID: <482634.c3814712003@nixpkgs.nixlore.dev>
+In-Reply-To: <482634@nixpkgs.nixlore.dev>
+References: <482634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482842#pullrequestreview-3719564339
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482634#issuecomment-3814712003
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Command: `nixpkgs-review pr 482634`
+Commit: `de2ba4fbed6a17c341741e054a61590a36666c8a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fusesoc
+- fusesoc.dist
+- hal-hardware-analyzer
+- librelane
+- librelane.dist
+- veridian
+- verilator
