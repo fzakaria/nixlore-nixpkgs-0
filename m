@@ -1,15 +1,27 @@
-From: "vicgeentor" <vicgeentor@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: handbrake
-Date: Thu, 29 Jan 2026 19:34:41 +0000
-Message-ID: <484121.c3819859198@nixpkgs.nixlore.dev>
-In-Reply-To: <484121@nixpkgs.nixlore.dev>
-References: <484121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
+Date: Thu, 29 Jan 2026 19:51:45 +0000
+Message-ID: <484501.rc2743257025@nixpkgs.nixlore.dev>
+In-Reply-To: <484501.rc2733769132@nixpkgs.nixlore.dev>
+References: <484501@nixpkgs.nixlore.dev> <484501.rc2733769132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484121#issuecomment-3819859198
-X-GitHub-Login: vicgeentor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#discussion_r2743257025
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the issue. @Anton-Latukha or @wmertens, please review PR https://github.com/NixOS/nixpkgs/pull/485120 so this can be resolved.
+> diff --git a/nixos/modules/programs/mpv.nix b/nixos/modules/programs/mpv.nix
+> @@ -0,0 +1,257 @@
+> [...]
+> +
+> +  mpvPackage =
+> +    if cfg.scripts == [ ] then cfg.package else pkgs.mpv.override { inherit (cfg) scripts; };
+> +
+> +in
+> +{
+> +  meta.maintainers = [
+> +    # TODO (cc thiagokokada chuangzhu)
+
+I've set the maintainer to myself for now (but I've asked chuangzhu for a review).
