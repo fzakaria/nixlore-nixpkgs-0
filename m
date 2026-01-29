@@ -1,23 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "MatthiasVervaet" <MatthiasVervaet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: allow to explicitly close firewall without a warning
-Date: Thu, 29 Jan 2026 11:20:07 +0000
-Message-ID: <484995.rc2741156695@nixpkgs.nixlore.dev>
-In-Reply-To: <484995.patch.9638294b1d27@nixpkgs.nixlore.dev>
-References: <484995@nixpkgs.nixlore.dev> <484995.patch.9638294b1d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-task: 3.45.5 -> 3.48.0
+Date: Thu, 29 Jan 2026 11:21:07 +0000
+Message-ID: <485020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484995#discussion_r2741156695
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485020
+X-GitHub-Login: MatthiasVervaet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -143,8 +143,8 @@ in
->        };
->  
->        openFirewall = lib.mkOption {
-> -        type = lib.types.bool;
-> -        default = false;
+## Summary
+Updates go-task from version 3.45.5 to 3.48.0
 
-It might be more ergonomic if we set the type to be either Boolean or some special string that disabled the warning. null is meaningless, especially since its behaviour is not defined in the option description.
+## Changes
+- Updated version to 3.48.0
+- Updated source hash
+- Updated vendorHash for Go dependencies
+
+## Test plan
+- Built package successfully with `nix-build -A go-task`
+- Verified version output: `3.48.0`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485020
+base-commit: 8f08a0e2d7b25aabe1c10b0dc5e3ecdcbd5f0b73
