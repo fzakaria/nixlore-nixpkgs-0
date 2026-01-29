@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgrc: 0.6.6 -> 0.6.7
-Date: Thu, 29 Jan 2026 13:29:03 +0000
-Message-ID: <485013.merged.1769693343@nixpkgs.nixlore.dev>
-In-Reply-To: <485013@nixpkgs.nixlore.dev>
-References: <485013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
+Date: Thu, 29 Jan 2026 13:36:28 +0000
+Message-ID: <484655.rc2741691508@nixpkgs.nixlore.dev>
+In-Reply-To: <484655.rc2736425585@nixpkgs.nixlore.dev>
+References: <484655@nixpkgs.nixlore.dev> <484655.rc2736425585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485013
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2741691508
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b555ba96dc26dfe9dbb530b6df4cb861e551e237.
+> diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+> @@ -6,7 +6,7 @@
+>    curly,
+>    fmt,
+>    bos,
+> -  cmdliner,
+> +  cmdliner_1,
+
+Thanks. I’ve thus amended this PR to update dune-release to 2.2.0.
