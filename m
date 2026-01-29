@@ -1,42 +1,20 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] veilid: 0.5.0 -> 0.5.2
-Date: Thu, 29 Jan 2026 05:06:25 +0000
-Message-ID: <484968.patch.e99859df4617@nixpkgs.nixlore.dev>
-In-Reply-To: <484968@nixpkgs.nixlore.dev>
-References: <484968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qsyncthingtray: remove
+Date: Thu, 29 Jan 2026 05:08:39 +0000
+Message-ID: <484956.c3815517362@nixpkgs.nixlore.dev>
+In-Reply-To: <484956@nixpkgs.nixlore.dev>
+References: <484956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484968/commits/e99859df46179bfe3bff65788940d003a9cea5cb
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484956#issuecomment-3815517362
+X-GitHub-Login: Dietr1ch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/veilid/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've been using that too, it's home-manager's default, but went looking for alternatives only to realise there's virtually none.
 
-diff --git a/pkgs/by-name/ve/veilid/package.nix b/pkgs/by-name/ve/veilid/package.nix
-index eedeccc69ebe..a9487d032dab 100644
---- a/pkgs/by-name/ve/veilid/package.nix
-+++ b/pkgs/by-name/ve/veilid/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "veilid";
--  version = "0.5.0";
-+  version = "0.5.2";
- 
-   src = fetchFromGitLab {
-     owner = "veilid";
-     repo = "veilid";
-     rev = "v${version}";
--    hash = "sha256-cdFC5KgdLxykXtB2YG/HKJCrEBnw1lYJ3IJkRwMC49s=";
-+    hash = "sha256-BND2Io3V5GtSqh9cTJ9SJ4jgfv6TZQGpYebO4f2YdMA=";
-   };
- 
--  cargoHash = "sha256-TtGXCxEEb8PngN3tzybY5P0LgeAMQoxvUp1qSLfj830=";
-+  cargoHash = "sha256-glbrjue0d2bG1P3U5+nqfxvz2qlDd16bpvyQYpGuiyI=";
- 
-   nativeBuildInputs = [
-     capnproto
+
+---
+
+I wanted to switch to switch syncthing to use unix sockets to avoid picking per-user ports, but the tray doesn't support them yet (https://github.com/Martchus/syncthingtray/issues/338).
