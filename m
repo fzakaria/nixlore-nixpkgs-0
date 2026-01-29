@@ -1,15 +1,26 @@
-From: "l-raider" <l-raider@users.noreply.github.com>
+From: "Guilvareux" <Guilvareux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tigervnc: 1.15.0 -> 1.16.0
-Date: Thu, 29 Jan 2026 18:38:35 +0000
-Message-ID: <483228.c3819584239@nixpkgs.nixlore.dev>
-In-Reply-To: <483228@nixpkgs.nixlore.dev>
-References: <483228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] groovy-language-server: init at 0-unstable-2025-12-03
+Date: Thu, 29 Jan 2026 22:45:17 +0000
+Message-ID: <483523.c3820804993@nixpkgs.nixlore.dev>
+In-Reply-To: <483523@nixpkgs.nixlore.dev>
+References: <483523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483228#issuecomment-3819584239
-X-GitHub-Login: l-raider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483523#issuecomment-3820804993
+X-GitHub-Login: Guilvareux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking forward to this merge to test the new wayland vnc server in 1.16: "Added a new server called w0vncserver for sharing Wayland desktops"
+> ## `nixpkgs-review` result
+> 
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 483523` Commit: `f570163a0ae2234c940e15cf3d5bc904975741fe`
+> ### `x86_64-linux`
+> ❌ 1 package failed to build:
+> 
+> 
+> Error logs: `x86_64-linux`
+
+Apologies, my first commit depended on having a local cache available. Rookie error.
