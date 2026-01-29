@@ -1,48 +1,31 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lix: 2.93.3 -> 2.94.0
-Date: Thu, 29 Jan 2026 07:42:00 +0000
-Message-ID: <484981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: 2.93.3 -> 2.94.0
+Date: Thu, 29 Jan 2026 07:42:01 +0000
+Message-ID: <484981.patch.d3cff21762c7@nixpkgs.nixlore.dev>
+In-Reply-To: <484981@nixpkgs.nixlore.dev>
+References: <484981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484981/commits/d3cff21762c7e5ee02d64625ba8e45546bc87904
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the discussion in https://zulip.lix.systems/#narrow/channel/12-Packaging/topic/2.2E94.20in.20pkgs.2ElixPackageSets.2Estable.2Elix.20.2F.20pkgs.2Elix
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/484981
-base-commit: 2c972b884047d482f37bb46c006523bd822a65b4
+ pkgs/tools/package-management/lix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+index 747b76175641..5aaeeacb082b 100644
+--- a/pkgs/tools/package-management/lix/default.nix
++++ b/pkgs/tools/package-management/lix/default.nix
+@@ -271,7 +271,7 @@ lib.makeExtensible (
+ 
+     latest = self.lix_2_94;
+ 
+-    stable = self.lix_2_93;
++    stable = self.lix_2_94;
+ 
+     # Previously, `nix-eval-jobs` was not packaged here, so we export an
+     # attribute with the previously-expected structure for compatibility. This
