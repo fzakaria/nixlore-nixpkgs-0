@@ -1,27 +1,27 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] candy-icons: Fix broken symlink that crashes nix-index
-Date: Thu, 29 Jan 2026 21:40:13 +0000
-Message-ID: <484242.c3820526800@nixpkgs.nixlore.dev>
-In-Reply-To: <484242@nixpkgs.nixlore.dev>
-References: <484242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/transmission: convert test to runTest and replace activationScript by systemd service
+Date: Thu, 29 Jan 2026 21:48:23 +0000
+Message-ID: <484412.rc2743696677@nixpkgs.nixlore.dev>
+In-Reply-To: <484412.patch.314c91281134@nixpkgs.nixlore.dev>
+References: <484412@nixpkgs.nixlore.dev> <484412.patch.314c91281134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484242#issuecomment-3820526800
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484412#discussion_r2743696677
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -357,19 +357,30 @@ in
+> [...]
+> -      install -d -m 700 -o '${cfg.user}' -g '${cfg.group}' '${cfg.home}/${settingsDir}'
+> -    ''
+> -    + optionalString (cfg.downloadDirPermissions != null) ''
+> -      install -d -m '${cfg.downloadDirPermissions}' -o '${cfg.user}' -g '${cfg.group}' '${cfg.settings.download-dir}'
+> +    systemd.services.transmission-setup = {
+> +      enable = false;
+> +      before = [ "transmission.service" ];
+> +      partOf = [ "transmission.service" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484242`
-Commit: `a95fcb6301c05de8aa4ef612b29372923107e5e5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- candy-icons
+I would have expected `wantedBy=`, but that does not harm to also stop/restart with `transmission.service`.
