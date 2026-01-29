@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sheeeng
-Date: Thu, 29 Jan 2026 21:13:44 +0000
-Message-ID: <485129.c3820371451@nixpkgs.nixlore.dev>
-In-Reply-To: <485129@nixpkgs.nixlore.dev>
-References: <485129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] tomcat9: 9.0.113 -> 9.0.115
+Date: Thu, 29 Jan 2026 21:15:57 +0000
+Message-ID: <485139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485129#issuecomment-3820371451
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheeeng You can add yourself within a first commit, and then add your package. Both can be shipped within the same pr
+Bot-based backport to `release-25.11`, triggered by a label in #484992.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485139
+base-commit: 809d16bdf5ab8e32905292678373f497db75ffd0
