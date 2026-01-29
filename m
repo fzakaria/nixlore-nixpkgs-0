@@ -1,22 +1,155 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf: Fix ignore-missing for dlopen with multiple sonames
-Date: Thu, 29 Jan 2026 10:58:16 +0000
-Message-ID: <485011.r3722010625@nixpkgs.nixlore.dev>
-In-Reply-To: <485011@nixpkgs.nixlore.dev>
-References: <485011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] electron-source.electron_37: remove, electron_37-bin: mark as insecure
+Date: Thu, 29 Jan 2026 10:58:30 +0000
+Message-ID: <485007.rc2741079827@nixpkgs.nixlore.dev>
+In-Reply-To: <485007.patch.6a1e96ddafdb@nixpkgs.nixlore.dev>
+References: <485007@nixpkgs.nixlore.dev> <485007.patch.6a1e96ddafdb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485011#pullrequestreview-3722010625
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485007#discussion_r2741079827
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 62 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto e1ce03f389c5f0e57188dfe0cec7ed422ad6e5cb aea86a71ccb9c1c0003507988271015397953833
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+
+There are a few more unused conditionals mostly unrelated to electron:
+```diff
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 9a3e82ae5e16..1aa99547d16e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -543,28 +543,6 @@ let
+         hash = "sha256-xf1Jq5v3InXkiVH0uT7+h1HPwZse5MDcHKuJNjSLR6k=";
+       })
+     ]
+-    ++ lib.optionals (versionRange "141" "142") [
+-      (fetchpatch {
+-        # Fix "invalid application of 'sizeof' to an incomplete type 'blink::CSSStyleSheet'"
+-        # by reverting https://chromium-review.googlesource.com/c/chromium/src/+/6892157
+-        name = "chromium-141-Revert-Remove-unnecessary-include-in-tree_scope.h.patch";
+-        url = "https://chromium.googlesource.com/chromium/src/+/0fc0e71aa1ca0419fae6d14255025543980d2cba^!?format=TEXT";
+-        decode = "base64 -d";
+-        revert = true;
+-        hash = "sha256-pnEus2NHpNWZ6ZSXLgdTn+it7oy1MPZPbD8SOAKLWbw=";
+-      })
+-    ]
+-    ++ lib.optionals (chromiumVersionAtLeast "142" && lib.versionOlder rustcVersion "1.90") [
+-      (fetchpatch {
+-        # Fix "ld.lld: error: undefined symbol: __rustc::__rust_alloc_error_handler_should_panic'"
+-        # with Rust < 1.90 by reverting https://chromium-review.googlesource.com/c/chromium/src/+/6935385
+-        name = "chromium-142-Revert-rust-Remove-the-old-__rust_alloc_error_handler_should_panic-symbol.patch";
+-        url = "https://chromium.googlesource.com/chromium/src/+/e33287758f2234d6aabfc5d4e011c4e81e3a47cf^!?format=TEXT";
+-        decode = "base64 -d";
+-        revert = true;
+-        hash = "sha256-0vRDz7wwGCsqm38fVvkLLzOOtEtd8CnqyjDLgGofh/o=";
+-      })
+-    ]
+     ++ lib.optionals (versionRange "142" "143") [
+       (fetchpatch {
+         # Fix https://issues.chromium.org/issues/450752866 by backporting
+@@ -575,28 +553,6 @@ let
+         hash = "sha256-0ueOCHYheSFHRFzEat3TDhnU3Avf0TcNBBBpTkz+saw=";
+       })
+     ]
+-    ++ lib.optionals (chromiumVersionAtLeast "142" && lib.versionOlder rustcVersion "1.91") [
+-      # Fix the following error when compiling CrabbyAvif with Rust < 1.91 due to
+-      # https://github.com/rust-lang/rust/pull/142681 by reverting
+-      # https://github.com/webmproject/CrabbyAvif/pull/663 and
+-      # https://github.com/webmproject/CrabbyAvif/pull/654 and
+-      # https://chromium-review.googlesource.com/c/chromium/src/+/6960510
+-      #
+-      #  error: cannot find attribute `sanitize` in this scope
+-      #    --> ../../third_party/crabbyavif/src/src/capi/io.rs:210:41
+-      #      |
+-      #  210 |     #[cfg_attr(feature = "disable_cfi", sanitize(cfi = "off"))]
+-      #      |                                         ^^^^^^^^
+-      #
+-      ./patches/chromium-142-crabbyavif-rust-no_sanitize.patch
+-      (fetchpatch {
+-        name = "chromium-142-crabbyavif-Revert-Enable-disable_cfi-feature.patch";
+-        url = "https://chromium.googlesource.com/chromium/src/+/9415f40bc6f853547f791e633be638c71368ce56^!?format=TEXT";
+-        decode = "base64 -d";
+-        revert = true;
+-        hash = "sha256-bYcJqPMbE7hMvhZVnzqHok1crUAdqrzqxr+4IHNzAtg=";
+-      })
+-    ]
+     ++ lib.optionals (chromiumVersionAtLeast "144") [
+       # Patch rustc_nightly_capability to eval to false instead of true.
+       # https://chromium-review.googlesource.com/c/chromium/src/+/7022369
+@@ -630,9 +586,7 @@ let
+         /* Generated by lastchange.py, do not edit.*/
+         #ifndef SKIA_EXT_SKIA_COMMIT_HASH_H_
+         #define SKIA_EXT_SKIA_COMMIT_HASH_H_
+-        #define SKIA_COMMIT_HASH "${upstream-info.DEPS."src/third_party/skia".rev}${
+-          lib.optionalString (!chromiumVersionAtLeast "142") "-"
+-        }"
++        #define SKIA_COMMIT_HASH "${upstream-info.DEPS."src/third_party/skia".rev}"
+         #endif  // SKIA_EXT_SKIA_COMMIT_HASH_H_
+         EOF
+ 
+@@ -640,7 +594,7 @@ let
+ 
+         mkdir -p third_party/jdk/current/bin
+       ''
+-      + lib.optionalString (!isElectron && chromiumVersionAtLeast "142") ''
++      + lib.optionalString (!isElectron) ''
+         cat << EOF > gpu/webgpu/dawn_commit_hash.h
+         /* Generated by lastchange.py, do not edit.*/
+         #ifndef GPU_WEBGPU_DAWN_COMMIT_HASH_H_
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/chromium-142-crabbyavif-rust-no_sanitize.patch b/pkgs/applications/networking/browsers/chromium/patches/chromium-142-crabbyavif-rust-no_sanitize.patch
+deleted file mode 100644
+index 0dd08dbb41b9..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/chromium-142-crabbyavif-rust-no_sanitize.patch
++++ /dev/null
+@@ -1,48 +0,0 @@
+-diff --git a/third_party/crabbyavif/src/src/capi/io.rs b/third_party/crabbyavif/src/src/capi/io.rs
+-index e7994ce3129c4d7f46553f527bf8f10376ff9ed8..60a3c13b788a560e9669db013e3b8e88e5f9947b 100644
+---- a/third_party/crabbyavif/src/src/capi/io.rs
+-+++ b/third_party/crabbyavif/src/src/capi/io.rs
+-@@ -207,7 +207,7 @@ impl Drop for avifIOWrapper {
+- }
+- 
+- impl crate::decoder::IO for avifIOWrapper {
+--    #[cfg_attr(feature = "disable_cfi", sanitize(cfi = "off"))]
+-+    #[cfg_attr(feature = "disable_cfi", no_sanitize(cfi))]
+-     fn read(&mut self, offset: u64, size: usize) -> AvifResult<&[u8]> {
+-         // SAFETY: Calling into a C function.
+-         let res = unsafe {
+-diff --git a/third_party/crabbyavif/src/src/lib.rs b/third_party/crabbyavif/src/src/lib.rs
+-index 90fa41188905a8aaf7b74594937b3a335ceed18d..a05f0a5e8b6cbffbf6e1a0f5fefc8a1e1480273f 100644
+---- a/third_party/crabbyavif/src/src/lib.rs
+-+++ b/third_party/crabbyavif/src/src/lib.rs
+-@@ -13,7 +13,7 @@
+- // limitations under the License.
+- 
+- #![deny(unsafe_op_in_unsafe_fn)]
+--#![cfg_attr(feature = "disable_cfi", feature(sanitize))]
+-+#![cfg_attr(feature = "disable_cfi", feature(no_sanitize))]
+- 
+- #[macro_use]
+- mod internal_utils;
+-diff --git a/third_party/crabbyavif/src/src/reformat/libyuv.rs b/third_party/crabbyavif/src/src/reformat/libyuv.rs
+-index 9df874ccf7b6a943c6dcebe495ce15b7a7e9cd66..3f68c16f2b2e8e22b3edfd0dcedbb95fe34887f9 100644
+---- a/third_party/crabbyavif/src/src/reformat/libyuv.rs
+-+++ b/third_party/crabbyavif/src/src/reformat/libyuv.rs
+-@@ -372,7 +372,7 @@ fn find_conversion_function(
+- // Returns Ok(Some(false)) if only YUV was converted and alpha
+- // needs to be imported separately.
+- // Returns Ok(None) if the conversion is not implemented.
+--#[cfg_attr(feature = "disable_cfi", sanitize(cfi = "off"))]
+-+#[cfg_attr(feature = "disable_cfi", no_sanitize(cfi))]
+- pub(crate) fn yuv_to_rgb(image: &image::Image, rgb: &mut rgb::Image) -> AvifResult<Option<bool>> {
+-     if (rgb.depth != 8 && rgb.depth != 10) || !image.depth_valid() {
+-         return Ok(None); // Not implemented.
+-@@ -833,7 +833,7 @@ fn rgb_to_yuv_conversion_function(
+-     }
+- }
+- 
+--#[cfg_attr(feature = "disable_cfi", sanitize(cfi = "off"))]
+-+#[cfg_attr(feature = "disable_cfi", no_sanitize(cfi))]
+- pub(crate) fn rgb_to_yuv(rgb: &rgb::Image, image: &mut image::Image) -> AvifResult<Option<()>> {
+-     let conversion_function = match rgb_to_yuv_conversion_function(rgb, image) {
+-         Some(conversion_function) => conversion_function,
+```
