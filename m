@@ -1,17 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sheeeng
-Date: Thu, 29 Jan 2026 21:00:07 +0000
-Message-ID: <485129.c3820310417@nixpkgs.nixlore.dev>
-In-Reply-To: <485129@nixpkgs.nixlore.dev>
-References: <485129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp, stable-diffusion-cpp: split outputs to avoid conflict
+Date: Thu, 29 Jan 2026 21:03:42 +0000
+Message-ID: <485076.c3820322723@nixpkgs.nixlore.dev>
+In-Reply-To: <485076@nixpkgs.nixlore.dev>
+References: <485076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485129#issuecomment-3820310417
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485076#issuecomment-3820322723
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
-
-@Sigmanificient, I cannot add myself yet as it will make the PR checks fail as I am not found in the maintainer list. See https://github.com/NixOS/nixpkgs/pull/485128. Please correct me if I misunderstood the guidelines.
+I can't merge it as I'm not a maintainer of stable-diffusion. If you split them up I can, or you can wait for someone else to do it.
