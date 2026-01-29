@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wakapi: streamline password salt & smtp password config
-Date: Tue, 27 Jan 2026 19:16:58 +0000
-Message-ID: <461261.merged.1769541418@nixpkgs.nixlore.dev>
-In-Reply-To: <461261@nixpkgs.nixlore.dev>
-References: <461261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wildergarden-maim: init at 0-unstable-2025-12-17
+Date: Thu, 29 Jan 2026 05:35:54 +0000
+Message-ID: <461467.c3815581747@nixpkgs.nixlore.dev>
+In-Reply-To: <461467@nixpkgs.nixlore.dev>
+References: <461467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461467#issuecomment-3815581747
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09795bc5895336c9e9ae51e2dd4460eb816ed6d6.
+@magnetophon 👋
