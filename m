@@ -1,33 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
-Date: Thu, 29 Jan 2026 21:16:55 +0000
-Message-ID: <484507.c3820384970@nixpkgs.nixlore.dev>
-In-Reply-To: <484507@nixpkgs.nixlore.dev>
-References: <484507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/transmission: convert test to runTest and replace activationScript by systemd service
+Date: Thu, 29 Jan 2026 21:20:25 +0000
+Message-ID: <484412.rc2743596758@nixpkgs.nixlore.dev>
+In-Reply-To: <484412.patch.314c91281134@nixpkgs.nixlore.dev>
+References: <484412@nixpkgs.nixlore.dev> <484412.patch.314c91281134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#issuecomment-3820384970
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484412#discussion_r2743596758
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -357,19 +357,30 @@ in
+> [...]
+>      # because BindPaths= needs these directories before.
+> -    system.activationScripts.transmission-daemon = ''
+> -      install -d -m 700 -o '${cfg.user}' -g '${cfg.group}' '${cfg.home}/${settingsDir}'
+> -    ''
+> -    + optionalString (cfg.downloadDirPermissions != null) ''
+> -      install -d -m '${cfg.downloadDirPermissions}' -o '${cfg.user}' -g '${cfg.group}' '${cfg.settings.download-dir}'
+> +    systemd.services.transmission-setup = {
+> +      enable = false;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 484507 --additional-package immich.passthru.tests`
-Commit: `e447f6c2393f2bb0ea1cccb0499b0132ea46caa2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.passthru.tests.immich
-- immich.passthru.tests.immich-vectorchord-migration
-- immich.passthru.tests.immich-vectorchord-reindex
+This looks wrong, is it on purpose?
