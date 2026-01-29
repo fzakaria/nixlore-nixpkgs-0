@@ -1,15 +1,33 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.2.30 -> 0.3.0
-Date: Thu, 29 Jan 2026 20:03:48 +0000
-Message-ID: <484192.c3820017499@nixpkgs.nixlore.dev>
-In-Reply-To: <484192@nixpkgs.nixlore.dev>
-References: <484192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 2.4.1 -> 2.5.2
+Date: Thu, 29 Jan 2026 20:25:44 +0000
+Message-ID: <484507.c3820129227@nixpkgs.nixlore.dev>
+In-Reply-To: <484507@nixpkgs.nixlore.dev>
+References: <484507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484192#issuecomment-3820017499
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484507#issuecomment-3820129227
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the merge conflict (CI failure looks unrelated)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484507 --additional-package immich.tests`
+Commit: `0fae8571ee7bac277c8a593027ea457600ae7a91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+- immich.tests.immich
+- immich.tests.immich-vectorchord-migration
+- immich.tests.immich-vectorchord-reindex
