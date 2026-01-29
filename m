@@ -1,19 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.18.1 -> 1.18.2
-Date: Thu, 29 Jan 2026 22:48:37 +0000
-Message-ID: <483078.r3725406869@nixpkgs.nixlore.dev>
-In-Reply-To: <483078@nixpkgs.nixlore.dev>
-References: <483078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaderc: 2025.5 -> 2026.1
+Date: Thu, 29 Jan 2026 23:20:12 +0000
+Message-ID: <483161.r3725489540@nixpkgs.nixlore.dev>
+In-Reply-To: <483161@nixpkgs.nixlore.dev>
+References: <483161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483078#pullrequestreview-3725406869
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483161#pullrequestreview-3725489540
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
