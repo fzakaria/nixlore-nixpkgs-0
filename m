@@ -1,15 +1,19 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "olillin" <olillin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymitsubishi: 0.4.2 -> 0.5.0, home-assistant-custom-components.mitsubishi: 0.4.3 -> 0.5.3
-Date: Thu, 29 Jan 2026 09:07:59 +0000
-Message-ID: <484673.c3816401396@nixpkgs.nixlore.dev>
-In-Reply-To: <484673@nixpkgs.nixlore.dev>
-References: <484673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 29.0.2 -> 29.1.0
+Date: Thu, 29 Jan 2026 09:09:12 +0000
+Message-ID: <484993.r3721496662@nixpkgs.nixlore.dev>
+In-Reply-To: <484993@nixpkgs.nixlore.dev>
+References: <484993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484673#issuecomment-3816401396
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484993#pullrequestreview-3721496662
+X-GitHub-Login: olillin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt done
+Approved.
+
+Looks good to me, will merge when checks pass
+
+Reviewed-by: olillin <olillin@users.noreply.github.com>
