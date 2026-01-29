@@ -1,48 +1,863 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yabridge,yabridgectl: migrate to by-name, migrate overrides
-Date: Thu, 29 Jan 2026 19:12:46 +0000
-Message-ID: <485114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yabridge: migrate to by-name, remove override from top-level
+Date: Thu, 29 Jan 2026 19:12:47 +0000
+Message-ID: <485114.patch.d64930633989@nixpkgs.nixlore.dev>
+In-Reply-To: <485114@nixpkgs.nixlore.dev>
+References: <485114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485114/commits/d649306339899bcbb610969402338c413ffd332c
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate yabridge and yabridgectl package and overrides to by-name
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485114
-base-commit: 64d8fd4939cc7effa27a42370c639a68004ebe28
+ .../ya/yabridge/hardcode-dependencies.patch   |  41 ++++
+ .../libyabridge-drop-32-bit-support.patch     |  97 ++++++++++
+ .../libyabridge-from-nix-profiles.patch       |  71 +++++++
+ pkgs/by-name/ya/yabridge/package.nix          | 175 ++++++++++++++++++
+ pkgs/tools/audio/yabridge/default.nix         | 173 -----------------
+ .../yabridge/hardcode-dependencies.patch      |  41 ----
+ .../libyabridge-drop-32-bit-support.patch     |  97 ----------
+ .../libyabridge-from-nix-profiles.patch       |  71 -------
+ pkgs/top-level/all-packages.nix               |   4 -
+ 9 files changed, 384 insertions(+), 386 deletions(-)
+ create mode 100644 pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
+ create mode 100644 pkgs/by-name/ya/yabridge/libyabridge-drop-32-bit-support.patch
+ create mode 100644 pkgs/by-name/ya/yabridge/libyabridge-from-nix-profiles.patch
+ create mode 100644 pkgs/by-name/ya/yabridge/package.nix
+ delete mode 100644 pkgs/tools/audio/yabridge/default.nix
+ delete mode 100644 pkgs/tools/audio/yabridge/hardcode-dependencies.patch
+ delete mode 100644 pkgs/tools/audio/yabridge/libyabridge-drop-32-bit-support.patch
+ delete mode 100644 pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
+
+diff --git a/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch b/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
+new file mode 100644
+index 000000000000..beb4766c8561
+--- /dev/null
++++ b/pkgs/by-name/ya/yabridge/hardcode-dependencies.patch
+@@ -0,0 +1,41 @@
++diff --git a/meson.build b/meson.build
++index 9e69128d..8c53ac88 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -226,7 +226,7 @@ if is_64bit_system
++   xcb_64bit_dep = dependency('xcb')
++ endif
++ if with_bitbridge
++-  xcb_32bit_dep = winegcc.find_library('xcb')
+++  xcb_32bit_dep = winegcc.find_library('xcb', dirs: ['@libxcb32@/lib'])
++ endif
++ 
++ # These are all headers-only libraries, and thus won't require separate 32-bit
++diff --git a/src/common/notifications.cpp b/src/common/notifications.cpp
++index 654b6c83..78ba2fe7 100644
++--- a/src/common/notifications.cpp
+++++ b/src/common/notifications.cpp
++@@ -29,8 +29,8 @@
++ #include "process.h"
++ #include "utils.h"
++ 
++-constexpr char libdbus_library_name[] = "libdbus-1.so.3";
++-constexpr char libdbus_library_fallback_name[] = "libdbus-1.so";
+++constexpr char libdbus_library_name[] = "@libdbus@/lib/libdbus-1.so.3";
+++constexpr char libdbus_library_fallback_name[] = "@libdbus@/lib/libdbus-1.so";
++ 
++ std::atomic<void*> libdbus_handle = nullptr;
++ std::mutex libdbus_mutex;
++diff --git a/src/plugin/utils.cpp b/src/plugin/utils.cpp
++index 441345c6..f3e51cff 100644
++--- a/src/plugin/utils.cpp
+++++ b/src/plugin/utils.cpp
++@@ -103,7 +103,7 @@ std::string PluginInfo::wine_version() const {
++     // The '*.exe' scripts generated by winegcc allow you to override the binary
++     // used to run Wine, so will will handle this in the same way for our Wine
++     // version detection. We'll be using `execvpe`
++-    std::string wine_path = "wine";
+++    std::string wine_path = "@wine@/bin/wine";
++     // NOLINTNEXTLINE(concurrency-mt-unsafe)
++     if (const char* wineloader_path = getenv("WINELOADER");
++         wineloader_path && access(wineloader_path, X_OK) == 0) {
+diff --git a/pkgs/by-name/ya/yabridge/libyabridge-drop-32-bit-support.patch b/pkgs/by-name/ya/yabridge/libyabridge-drop-32-bit-support.patch
+new file mode 100644
+index 000000000000..c1fb0d47763a
+--- /dev/null
++++ b/pkgs/by-name/ya/yabridge/libyabridge-drop-32-bit-support.patch
+@@ -0,0 +1,97 @@
++From 0002273e4df7c9448b52ce54ef38a93cf753fbfd Mon Sep 17 00:00:00 2001
++From: Robbert van der Helm <mail@robbertvanderhelm.nl>
++Date: Sun, 1 Jun 2025 22:22:20 +0200
++Subject: [PATCH] Drop the 32-bit libyabridge support for EnergyXT
++
++I don't think anyone is using this, and it's triggering a bug in recent
++Meson versions so just removing it for now should be fine.
++---
++ CHANGELOG.md |  9 +++++++++
++ README.md    | 20 --------------------
++ meson.build  | 12 +-----------
++ 3 files changed, 10 insertions(+), 31 deletions(-)
++
++diff --git a/CHANGELOG.md b/CHANGELOG.md
++index 687e73b3..262ee298 100644
++--- a/CHANGELOG.md
+++++ b/CHANGELOG.md
++@@ -15,6 +15,15 @@ Versioning](https://semver.org/spec/v2.0.0.html).
++   consuming too much memory. This only affected the prebuilt binaries from the
++   releases page.
++ 
+++### Removed
+++
+++- Out of the box support for building a 32-bit version of yabridge for use in
+++  64-bit machines has been dropped as part of solving a compatibility issue with
+++  newer Meson versions
+++  ([#431](https://github.com/robbert-vdh/yabridge/issues/431)). This was only
+++  relevant for using 64-bit Windows plugins in the old 32-bit Linux version of
+++  **EnergyXT**, and should not affect most users.
+++
++ ### yabridgectl
++ 
++ - Fixed a regression that caused `yabridgectl set --path-auto` to no longer
++diff --git a/README.md b/README.md
++index 55155705..6019b67a 100644
++--- a/README.md
+++++ b/README.md
++@@ -886,26 +886,6 @@ Yabridge will detect whether the plugin you're trying to load is 32-bit or
++ 64-bit, and will run either the regular version or the `*-32.exe` variant
++ accordingly.
++ 
++-### 32-bit libraries
++-
++-It also possible to build 32-bit versions of yabridge's libraries, which would
++-let you use both 32-bit and 64-bit Windows VST2, VST3, and CLAP plugins from a
++-32-bit Linux plugin host. This is mostly untested since 32-bit only Linux
++-applications don't really exist anymore, but it should work! The build system
++-will still assume you're compiling from a 64-bit system, so if you're compiling
++-on an actual 32-bit system you would need to comment out the 64-bit
++-`yabridge-host` and `yabridge-group` binaries in `meson.build`:
++-
++-```shell
++-meson setup build --buildtype=release --cross-file=cross-wine.conf --unity=on --unity-size=1000 -Dbitbridge=true -Dbuild.cpp_args='-m32' -Dbuild.cpp_link_args='-m32'
++-ninja -C build
++-```
++-
++-Like the above commands, you might need to tweak the unity size based on the
++-amount of system memory available. See the CI build definitions for some
++-examples on how to add static linking in the mix if you're going to run this
++-version of yabridge on some other machine.
++-
++ ## Debugging
++ 
++ Wine's error messages and warning are usually very helpful whenever a plugin
++diff --git a/meson.build b/meson.build
++index 9e69128d..98bf607e 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -20,19 +17,12 @@ project(
++ # need to pass `-Dbitbridge=true`. We just make sure that we won't build
++ # any 64-bit binaries in that situation.
++ is_64bit_system = build_machine.cpu_family() not in ['x86', 'arm']
++-with_32bit_libraries = (not is_64bit_system) or get_option('build.cpp_args').contains('-m32')
++ with_bitbridge = get_option('bitbridge')
++ with_clap = get_option('clap')
++ with_system_asio = get_option('system-asio')
++ with_winedbg = get_option('winedbg')
++ with_vst3 = get_option('vst3')
++ 
++-# Cookies can't be stored correctly when the native host is 32-bit and the
++-# bridged plugin is 64-bit
++-if with_clap and with_32bit_libraries and is_64bit_system
++-  error('CLAP support will not work correctly when using 32-bit yabridge libraries together with 64-bit host binaries.')
++-endif
++-
++ #
++ # Compiler flags
++ #
++@@ -225,7 +215,7 @@ winegcc = meson.get_compiler('cpp', native : false)
++ if is_64bit_system
++   xcb_64bit_dep = dependency('xcb')
++ endif
++-if with_32bit_libraries or with_bitbridge
+++if with_bitbridge
++   xcb_32bit_dep = winegcc.find_library('xcb')
++ endif
++ 
+diff --git a/pkgs/by-name/ya/yabridge/libyabridge-from-nix-profiles.patch b/pkgs/by-name/ya/yabridge/libyabridge-from-nix-profiles.patch
+new file mode 100644
+index 000000000000..bcc55d48f0aa
+--- /dev/null
++++ b/pkgs/by-name/ya/yabridge/libyabridge-from-nix-profiles.patch
+@@ -0,0 +1,71 @@
++diff --git a/src/chainloader/utils.cpp b/src/chainloader/utils.cpp
++index fa90b8f7..bd44d0ea 100644
++--- a/src/chainloader/utils.cpp
+++++ b/src/chainloader/utils.cpp
++@@ -29,8 +29,10 @@
++ namespace fs = ghc::filesystem;
++ 
++ void* find_plugin_library(const std::string& name) {
+++    Logger logger = Logger::create_exception_logger();
+++
++     // Just using a goto for this would probably be cleaner, but yeah...
++-    const auto impl = [&name]() -> void* {
+++    const auto impl = [&name, &logger]() -> void* {
++         // If `name` exists right next to the Wine plugin host binary, then
++         // we'll try loading that. Otherwise we'll fall back to regular
++         // `dlopen()` for distro packaged versions of yabridge
++@@ -52,27 +54,28 @@ void* find_plugin_library(const std::string& name) {
++             }
++         }
++ 
++-        if (void* handle = dlopen(name.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
++-            return handle;
+++        auto nix_profiles = getenv("NIX_PROFILES");
+++        if (!nix_profiles || nix_profiles[0] == '\0') {
+++            logger.log("");
+++            logger.log("ERROR: 'NIX_PROFILES' environment variable is not set");
+++            logger.log("");
+++            return nullptr;
++         }
++ 
++-        // One last Hail Mary, in case ldconfig was not set up correctly. This
++-        // might be relevant for some of the `/usr/local/*` locations (although
++-        // you really, really shouldn't install yabridge there, please, thank
++-        // you). Yabridgectl searches through these same directories.
++-        for (const auto& lib_dir : {
++-                 "/usr/lib",
++-                 "/usr/lib/x86_64-linux-gnu",
++-                 "/usr/lib64",
++-                 "/usr/local/lib",
++-                 "/usr/local/lib/x86_64-linux-gnu",
++-                 "/usr/local/lib64",
++-             }) {
++-            const fs::path candidate = fs::path(lib_dir) / name;
++-            if (void* handle =
++-                    dlopen(candidate.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
+++        // NIX_PROFILES is iterated in reverse from the most specific (the
+++        // user profile) to the least specific (the system profile).
+++        const std::string_view nix_profiles_view = nix_profiles;
+++        auto segment_end = nix_profiles_view.size();
+++        while (segment_end != std::string::npos) {
+++            const auto next_segment_end = nix_profiles_view.rfind(' ', segment_end - 1);
+++            const auto segment_begin = next_segment_end + 1;
+++            const auto profile = nix_profiles_view.substr(segment_begin, segment_end - segment_begin);
+++            const auto candidate = fs::path(profile) / "lib" / name;
+++            if (auto handle = dlopen(candidate.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
++                 return handle;
++             }
+++
+++            segment_end = next_segment_end;
++         }
++ 
++         return nullptr;
++@@ -82,8 +85,6 @@ void* find_plugin_library(const std::string& name) {
++     if (!handle) {
++         const fs::path this_plugin_path = get_this_file_location();
++ 
++-        Logger logger = Logger::create_exception_logger();
++-
++         logger.log("");
++         logger.log("Could not find '" + name + "'");
++         logger.log("");
+diff --git a/pkgs/by-name/ya/yabridge/package.nix b/pkgs/by-name/ya/yabridge/package.nix
+new file mode 100644
+index 000000000000..9fd869021df7
+--- /dev/null
++++ b/pkgs/by-name/ya/yabridge/package.nix
+@@ -0,0 +1,175 @@
++{
++  lib,
++  multiStdenv,
++  fetchFromGitHub,
++  replaceVars,
++  pkgsi686Linux,
++  dbus,
++  meson,
++  ninja,
++  pkg-config,
++  libxcb,
++  nix-update-script,
++  wineWowPackages,
++}:
++
++let
++  # Derived from subprojects/asio.wrap
++  asio = fetchFromGitHub {
++    owner = "chriskohlhoff";
++    repo = "asio";
++    tag = "asio-1-28-2";
++    hash = "sha256-8Sw0LuAqZFw+dxlsTstlwz5oaz3+ZnKBuvSdLW6/DKQ=";
++  };
++
++  # Derived from subprojects/bitsery.wrap
++  bitsery = fetchFromGitHub {
++    owner = "fraillt";
++    repo = "bitsery";
++    tag = "v5.2.3";
++    hash = "sha256-rmfcIYCrANycFuLtibQ5wOPwpMVhpTMpdGsUfpR3YsM=";
++  };
++
++  # Derived from subprojects/clap.wrap
++  clap = fetchFromGitHub {
++    owner = "free-audio";
++    repo = "clap";
++    tag = "1.1.9";
++    hash = "sha256-z2P0U2NkDK1/5oDV35jn/pTXCcspuM1y2RgZyYVVO3w=";
++  };
++
++  # Derived from subprojects/function2.wrap
++  function2 = fetchFromGitHub {
++    owner = "Naios";
++    repo = "function2";
++    tag = "4.2.3";
++    hash = "sha256-+fzntJn1fRifOgJhh5yiv+sWR9pyaeeEi2c1+lqX3X8=";
++  };
++
++  # Derived from subprojects/ghc_filesystem.wrap
++  ghc_filesystem = fetchFromGitHub {
++    owner = "gulrak";
++    repo = "filesystem";
++    tag = "v1.5.14";
++    hash = "sha256-XZ0IxyNIAs2tegktOGQevkLPbWHam/AOFT+M6wAWPFg=";
++  };
++
++  # Derived from subprojects/tomlplusplus.wrap
++  tomlplusplus = fetchFromGitHub {
++    owner = "marzer";
++    repo = "tomlplusplus";
++    tag = "v3.4.0";
++    hash = "sha256-h5tbO0Rv2tZezY58yUbyRVpsfRjY3i+5TPkkxr6La8M=";
++  };
++
++  # Derived from vst3.wrap
++  vst3 = fetchFromGitHub {
++    owner = "robbert-vdh";
++    repo = "vst3sdk";
++    tag = "v3.7.7_build_19-patched";
++    fetchSubmodules = true;
++    hash = "sha256-LsPHPoAL21XOKmF1Wl/tvLJGzjaCLjaDAcUtDvXdXSU=";
++  };
++
++  wine = wineWowPackages.yabridge;
++in
++multiStdenv.mkDerivation (finalAttrs: {
++  pname = "yabridge";
++  version = "5.1.1";
++
++  # NOTE: Also update yabridgectl's cargoHash when this is updated
++  src = fetchFromGitHub {
++    owner = "robbert-vdh";
++    repo = "yabridge";
++    tag = finalAttrs.version;
++    hash = "sha256-4eA3vQFklIWkhtbd3Nw39bnJT6gPcni79ZyQVqU4+GQ=";
++  };
++
++  # Unpack subproject sources
++  postUnpack = ''
++    (
++      cd "$sourceRoot/subprojects"
++      cp -R --no-preserve=mode,ownership ${asio} asio
++      cp -R --no-preserve=mode,ownership ${bitsery} bitsery
++      cp -R --no-preserve=mode,ownership ${clap} clap
++      cp -R --no-preserve=mode,ownership ${function2} function2
++      cp -R --no-preserve=mode,ownership ${ghc_filesystem} ghc_filesystem
++      cp -R --no-preserve=mode,ownership ${tomlplusplus} tomlplusplus
++      cp -R --no-preserve=mode,ownership ${vst3} vst3
++    )
++  '';
++
++  patches = [
++    ./libyabridge-drop-32-bit-support.patch
++
++    # Hard code bitbridge & runtime dependencies
++    (replaceVars ./hardcode-dependencies.patch {
++      libdbus = dbus.lib;
++      libxcb32 = pkgsi686Linux.libxcb;
++      inherit wine;
++    })
++
++    # Patch the chainloader to search for libyabridge through NIX_PROFILES
++    ./libyabridge-from-nix-profiles.patch
++  ];
++
++  postPatch = ''
++    patchShebangs .
++    (
++      cd subprojects
++      cp packagefiles/asio/* asio
++      cp packagefiles/bitsery/* bitsery
++      cp packagefiles/clap/* clap
++      cp packagefiles/function2/* function2
++      cp packagefiles/ghc_filesystem/* ghc_filesystem
++    )
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wine
++  ];
++
++  buildInputs = [
++    libxcb
++    dbus
++  ];
++
++  mesonFlags = [
++    "--cross-file"
++    "cross-wine.conf"
++    "-Dbitbridge=true"
++
++    # Requires CMake and is unnecessary
++    "-Dtomlplusplus:generate_cmake_config=false"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/bin" "$out/lib"
++    cp yabridge-host{,-32}.exe{,.so} "$out/bin"
++    cp libyabridge{,-chainloader}-{vst2,vst3,clap}.so "$out/lib"
++    runHook postInstall
++  '';
++
++  # Hard code wine path in wrapper scripts generated by winegcc
++  postFixup = ''
++    for exe in "$out"/bin/*.exe; do
++      substituteInPlace "$exe" \
++        --replace-fail 'WINELOADER="wine"' 'WINELOADER="${wine}/bin/wine"'
++    done
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Modern and transparent way to use Windows VST2 and VST3 plugins on Linux";
++    homepage = "https://github.com/robbert-vdh/yabridge";
++    changelog = "https://github.com/robbert-vdh/yabridge/blob/${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ kira-bruneau ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
+deleted file mode 100644
+index 553712f2222b..000000000000
+--- a/pkgs/tools/audio/yabridge/default.nix
++++ /dev/null
+@@ -1,173 +0,0 @@
+-{
+-  lib,
+-  multiStdenv,
+-  fetchFromGitHub,
+-  replaceVars,
+-  pkgsi686Linux,
+-  dbus,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  wine,
+-  libxcb,
+-  nix-update-script,
+-}:
+-
+-let
+-  # Derived from subprojects/asio.wrap
+-  asio = fetchFromGitHub {
+-    owner = "chriskohlhoff";
+-    repo = "asio";
+-    tag = "asio-1-28-2";
+-    hash = "sha256-8Sw0LuAqZFw+dxlsTstlwz5oaz3+ZnKBuvSdLW6/DKQ=";
+-  };
+-
+-  # Derived from subprojects/bitsery.wrap
+-  bitsery = fetchFromGitHub {
+-    owner = "fraillt";
+-    repo = "bitsery";
+-    tag = "v5.2.3";
+-    hash = "sha256-rmfcIYCrANycFuLtibQ5wOPwpMVhpTMpdGsUfpR3YsM=";
+-  };
+-
+-  # Derived from subprojects/clap.wrap
+-  clap = fetchFromGitHub {
+-    owner = "free-audio";
+-    repo = "clap";
+-    tag = "1.1.9";
+-    hash = "sha256-z2P0U2NkDK1/5oDV35jn/pTXCcspuM1y2RgZyYVVO3w=";
+-  };
+-
+-  # Derived from subprojects/function2.wrap
+-  function2 = fetchFromGitHub {
+-    owner = "Naios";
+-    repo = "function2";
+-    tag = "4.2.3";
+-    hash = "sha256-+fzntJn1fRifOgJhh5yiv+sWR9pyaeeEi2c1+lqX3X8=";
+-  };
+-
+-  # Derived from subprojects/ghc_filesystem.wrap
+-  ghc_filesystem = fetchFromGitHub {
+-    owner = "gulrak";
+-    repo = "filesystem";
+-    tag = "v1.5.14";
+-    hash = "sha256-XZ0IxyNIAs2tegktOGQevkLPbWHam/AOFT+M6wAWPFg=";
+-  };
+-
+-  # Derived from subprojects/tomlplusplus.wrap
+-  tomlplusplus = fetchFromGitHub {
+-    owner = "marzer";
+-    repo = "tomlplusplus";
+-    tag = "v3.4.0";
+-    hash = "sha256-h5tbO0Rv2tZezY58yUbyRVpsfRjY3i+5TPkkxr6La8M=";
+-  };
+-
+-  # Derived from vst3.wrap
+-  vst3 = fetchFromGitHub {
+-    owner = "robbert-vdh";
+-    repo = "vst3sdk";
+-    tag = "v3.7.7_build_19-patched";
+-    fetchSubmodules = true;
+-    hash = "sha256-LsPHPoAL21XOKmF1Wl/tvLJGzjaCLjaDAcUtDvXdXSU=";
+-  };
+-in
+-multiStdenv.mkDerivation (finalAttrs: {
+-  pname = "yabridge";
+-  version = "5.1.1";
+-
+-  # NOTE: Also update yabridgectl's cargoHash when this is updated
+-  src = fetchFromGitHub {
+-    owner = "robbert-vdh";
+-    repo = "yabridge";
+-    tag = finalAttrs.version;
+-    hash = "sha256-4eA3vQFklIWkhtbd3Nw39bnJT6gPcni79ZyQVqU4+GQ=";
+-  };
+-
+-  # Unpack subproject sources
+-  postUnpack = ''
+-    (
+-      cd "$sourceRoot/subprojects"
+-      cp -R --no-preserve=mode,ownership ${asio} asio
+-      cp -R --no-preserve=mode,ownership ${bitsery} bitsery
+-      cp -R --no-preserve=mode,ownership ${clap} clap
+-      cp -R --no-preserve=mode,ownership ${function2} function2
+-      cp -R --no-preserve=mode,ownership ${ghc_filesystem} ghc_filesystem
+-      cp -R --no-preserve=mode,ownership ${tomlplusplus} tomlplusplus
+-      cp -R --no-preserve=mode,ownership ${vst3} vst3
+-    )
+-  '';
+-
+-  patches = [
+-    ./libyabridge-drop-32-bit-support.patch
+-
+-    # Hard code bitbridge & runtime dependencies
+-    (replaceVars ./hardcode-dependencies.patch {
+-      libdbus = dbus.lib;
+-      libxcb32 = pkgsi686Linux.libxcb;
+-      inherit wine;
+-    })
+-
+-    # Patch the chainloader to search for libyabridge through NIX_PROFILES
+-    ./libyabridge-from-nix-profiles.patch
+-  ];
+-
+-  postPatch = ''
+-    patchShebangs .
+-    (
+-      cd subprojects
+-      cp packagefiles/asio/* asio
+-      cp packagefiles/bitsery/* bitsery
+-      cp packagefiles/clap/* clap
+-      cp packagefiles/function2/* function2
+-      cp packagefiles/ghc_filesystem/* ghc_filesystem
+-    )
+-  '';
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    wine
+-  ];
+-
+-  buildInputs = [
+-    libxcb
+-    dbus
+-  ];
+-
+-  mesonFlags = [
+-    "--cross-file"
+-    "cross-wine.conf"
+-    "-Dbitbridge=true"
+-
+-    # Requires CMake and is unnecessary
+-    "-Dtomlplusplus:generate_cmake_config=false"
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p "$out/bin" "$out/lib"
+-    cp yabridge-host{,-32}.exe{,.so} "$out/bin"
+-    cp libyabridge{,-chainloader}-{vst2,vst3,clap}.so "$out/lib"
+-    runHook postInstall
+-  '';
+-
+-  # Hard code wine path in wrapper scripts generated by winegcc
+-  postFixup = ''
+-    for exe in "$out"/bin/*.exe; do
+-      substituteInPlace "$exe" \
+-        --replace-fail 'WINELOADER="wine"' 'WINELOADER="${wine}/bin/wine"'
+-    done
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Modern and transparent way to use Windows VST2 and VST3 plugins on Linux";
+-    homepage = "https://github.com/robbert-vdh/yabridge";
+-    changelog = "https://github.com/robbert-vdh/yabridge/blob/${finalAttrs.version}/CHANGELOG.md";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ kira-bruneau ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-})
+diff --git a/pkgs/tools/audio/yabridge/hardcode-dependencies.patch b/pkgs/tools/audio/yabridge/hardcode-dependencies.patch
+deleted file mode 100644
+index beb4766c8561..000000000000
+--- a/pkgs/tools/audio/yabridge/hardcode-dependencies.patch
++++ /dev/null
+@@ -1,41 +0,0 @@
+-diff --git a/meson.build b/meson.build
+-index 9e69128d..8c53ac88 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -226,7 +226,7 @@ if is_64bit_system
+-   xcb_64bit_dep = dependency('xcb')
+- endif
+- if with_bitbridge
+--  xcb_32bit_dep = winegcc.find_library('xcb')
+-+  xcb_32bit_dep = winegcc.find_library('xcb', dirs: ['@libxcb32@/lib'])
+- endif
+- 
+- # These are all headers-only libraries, and thus won't require separate 32-bit
+-diff --git a/src/common/notifications.cpp b/src/common/notifications.cpp
+-index 654b6c83..78ba2fe7 100644
+---- a/src/common/notifications.cpp
+-+++ b/src/common/notifications.cpp
+-@@ -29,8 +29,8 @@
+- #include "process.h"
+- #include "utils.h"
+- 
+--constexpr char libdbus_library_name[] = "libdbus-1.so.3";
+--constexpr char libdbus_library_fallback_name[] = "libdbus-1.so";
+-+constexpr char libdbus_library_name[] = "@libdbus@/lib/libdbus-1.so.3";
+-+constexpr char libdbus_library_fallback_name[] = "@libdbus@/lib/libdbus-1.so";
+- 
+- std::atomic<void*> libdbus_handle = nullptr;
+- std::mutex libdbus_mutex;
+-diff --git a/src/plugin/utils.cpp b/src/plugin/utils.cpp
+-index 441345c6..f3e51cff 100644
+---- a/src/plugin/utils.cpp
+-+++ b/src/plugin/utils.cpp
+-@@ -103,7 +103,7 @@ std::string PluginInfo::wine_version() const {
+-     // The '*.exe' scripts generated by winegcc allow you to override the binary
+-     // used to run Wine, so will will handle this in the same way for our Wine
+-     // version detection. We'll be using `execvpe`
+--    std::string wine_path = "wine";
+-+    std::string wine_path = "@wine@/bin/wine";
+-     // NOLINTNEXTLINE(concurrency-mt-unsafe)
+-     if (const char* wineloader_path = getenv("WINELOADER");
+-         wineloader_path && access(wineloader_path, X_OK) == 0) {
+diff --git a/pkgs/tools/audio/yabridge/libyabridge-drop-32-bit-support.patch b/pkgs/tools/audio/yabridge/libyabridge-drop-32-bit-support.patch
+deleted file mode 100644
+index c1fb0d47763a..000000000000
+--- a/pkgs/tools/audio/yabridge/libyabridge-drop-32-bit-support.patch
++++ /dev/null
+@@ -1,97 +0,0 @@
+-From 0002273e4df7c9448b52ce54ef38a93cf753fbfd Mon Sep 17 00:00:00 2001
+-From: Robbert van der Helm <mail@robbertvanderhelm.nl>
+-Date: Sun, 1 Jun 2025 22:22:20 +0200
+-Subject: [PATCH] Drop the 32-bit libyabridge support for EnergyXT
+-
+-I don't think anyone is using this, and it's triggering a bug in recent
+-Meson versions so just removing it for now should be fine.
+----
+- CHANGELOG.md |  9 +++++++++
+- README.md    | 20 --------------------
+- meson.build  | 12 +-----------
+- 3 files changed, 10 insertions(+), 31 deletions(-)
+-
+-diff --git a/CHANGELOG.md b/CHANGELOG.md
+-index 687e73b3..262ee298 100644
+---- a/CHANGELOG.md
+-+++ b/CHANGELOG.md
+-@@ -15,6 +15,15 @@ Versioning](https://semver.org/spec/v2.0.0.html).
+-   consuming too much memory. This only affected the prebuilt binaries from the
+-   releases page.
+- 
+-+### Removed
+-+
+-+- Out of the box support for building a 32-bit version of yabridge for use in
+-+  64-bit machines has been dropped as part of solving a compatibility issue with
+-+  newer Meson versions
+-+  ([#431](https://github.com/robbert-vdh/yabridge/issues/431)). This was only
+-+  relevant for using 64-bit Windows plugins in the old 32-bit Linux version of
+-+  **EnergyXT**, and should not affect most users.
+-+
+- ### yabridgectl
+- 
+- - Fixed a regression that caused `yabridgectl set --path-auto` to no longer
+-diff --git a/README.md b/README.md
+-index 55155705..6019b67a 100644
+---- a/README.md
+-+++ b/README.md
+-@@ -886,26 +886,6 @@ Yabridge will detect whether the plugin you're trying to load is 32-bit or
+- 64-bit, and will run either the regular version or the `*-32.exe` variant
+- accordingly.
+- 
+--### 32-bit libraries
+--
+--It also possible to build 32-bit versions of yabridge's libraries, which would
+--let you use both 32-bit and 64-bit Windows VST2, VST3, and CLAP plugins from a
+--32-bit Linux plugin host. This is mostly untested since 32-bit only Linux
+--applications don't really exist anymore, but it should work! The build system
+--will still assume you're compiling from a 64-bit system, so if you're compiling
+--on an actual 32-bit system you would need to comment out the 64-bit
+--`yabridge-host` and `yabridge-group` binaries in `meson.build`:
+--
+--```shell
+--meson setup build --buildtype=release --cross-file=cross-wine.conf --unity=on --unity-size=1000 -Dbitbridge=true -Dbuild.cpp_args='-m32' -Dbuild.cpp_link_args='-m32'
+--ninja -C build
+--```
+--
+--Like the above commands, you might need to tweak the unity size based on the
+--amount of system memory available. See the CI build definitions for some
+--examples on how to add static linking in the mix if you're going to run this
+--version of yabridge on some other machine.
+--
+- ## Debugging
+- 
+- Wine's error messages and warning are usually very helpful whenever a plugin
+-diff --git a/meson.build b/meson.build
+-index 9e69128d..98bf607e 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -20,19 +17,12 @@ project(
+- # need to pass `-Dbitbridge=true`. We just make sure that we won't build
+- # any 64-bit binaries in that situation.
+- is_64bit_system = build_machine.cpu_family() not in ['x86', 'arm']
+--with_32bit_libraries = (not is_64bit_system) or get_option('build.cpp_args').contains('-m32')
+- with_bitbridge = get_option('bitbridge')
+- with_clap = get_option('clap')
+- with_system_asio = get_option('system-asio')
+- with_winedbg = get_option('winedbg')
+- with_vst3 = get_option('vst3')
+- 
+--# Cookies can't be stored correctly when the native host is 32-bit and the
+--# bridged plugin is 64-bit
+--if with_clap and with_32bit_libraries and is_64bit_system
+--  error('CLAP support will not work correctly when using 32-bit yabridge libraries together with 64-bit host binaries.')
+--endif
+--
+- #
+- # Compiler flags
+- #
+-@@ -225,7 +215,7 @@ winegcc = meson.get_compiler('cpp', native : false)
+- if is_64bit_system
+-   xcb_64bit_dep = dependency('xcb')
+- endif
+--if with_32bit_libraries or with_bitbridge
+-+if with_bitbridge
+-   xcb_32bit_dep = winegcc.find_library('xcb')
+- endif
+- 
+diff --git a/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch b/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
+deleted file mode 100644
+index bcc55d48f0aa..000000000000
+--- a/pkgs/tools/audio/yabridge/libyabridge-from-nix-profiles.patch
++++ /dev/null
+@@ -1,71 +0,0 @@
+-diff --git a/src/chainloader/utils.cpp b/src/chainloader/utils.cpp
+-index fa90b8f7..bd44d0ea 100644
+---- a/src/chainloader/utils.cpp
+-+++ b/src/chainloader/utils.cpp
+-@@ -29,8 +29,10 @@
+- namespace fs = ghc::filesystem;
+- 
+- void* find_plugin_library(const std::string& name) {
+-+    Logger logger = Logger::create_exception_logger();
+-+
+-     // Just using a goto for this would probably be cleaner, but yeah...
+--    const auto impl = [&name]() -> void* {
+-+    const auto impl = [&name, &logger]() -> void* {
+-         // If `name` exists right next to the Wine plugin host binary, then
+-         // we'll try loading that. Otherwise we'll fall back to regular
+-         // `dlopen()` for distro packaged versions of yabridge
+-@@ -52,27 +54,28 @@ void* find_plugin_library(const std::string& name) {
+-             }
+-         }
+- 
+--        if (void* handle = dlopen(name.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
+--            return handle;
+-+        auto nix_profiles = getenv("NIX_PROFILES");
+-+        if (!nix_profiles || nix_profiles[0] == '\0') {
+-+            logger.log("");
+-+            logger.log("ERROR: 'NIX_PROFILES' environment variable is not set");
+-+            logger.log("");
+-+            return nullptr;
+-         }
+- 
+--        // One last Hail Mary, in case ldconfig was not set up correctly. This
+--        // might be relevant for some of the `/usr/local/*` locations (although
+--        // you really, really shouldn't install yabridge there, please, thank
+--        // you). Yabridgectl searches through these same directories.
+--        for (const auto& lib_dir : {
+--                 "/usr/lib",
+--                 "/usr/lib/x86_64-linux-gnu",
+--                 "/usr/lib64",
+--                 "/usr/local/lib",
+--                 "/usr/local/lib/x86_64-linux-gnu",
+--                 "/usr/local/lib64",
+--             }) {
+--            const fs::path candidate = fs::path(lib_dir) / name;
+--            if (void* handle =
+--                    dlopen(candidate.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
+-+        // NIX_PROFILES is iterated in reverse from the most specific (the
+-+        // user profile) to the least specific (the system profile).
+-+        const std::string_view nix_profiles_view = nix_profiles;
+-+        auto segment_end = nix_profiles_view.size();
+-+        while (segment_end != std::string::npos) {
+-+            const auto next_segment_end = nix_profiles_view.rfind(' ', segment_end - 1);
+-+            const auto segment_begin = next_segment_end + 1;
+-+            const auto profile = nix_profiles_view.substr(segment_begin, segment_end - segment_begin);
+-+            const auto candidate = fs::path(profile) / "lib" / name;
+-+            if (auto handle = dlopen(candidate.c_str(), RTLD_LAZY | RTLD_LOCAL)) {
+-                 return handle;
+-             }
+-+
+-+            segment_end = next_segment_end;
+-         }
+- 
+-         return nullptr;
+-@@ -82,8 +85,6 @@ void* find_plugin_library(const std::string& name) {
+-     if (!handle) {
+-         const fs::path this_plugin_path = get_this_file_location();
+- 
+--        Logger logger = Logger::create_exception_logger();
+--
+-         logger.log("");
+-         logger.log("Could not find '" + name + "'");
+-         logger.log("");
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e8478037ee8..852ce9e6ce50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1081,10 +1081,6 @@ with pkgs;
+     };
+   };
+ 
+-  yabridge = callPackage ../tools/audio/yabridge {
+-    wine = wineWowPackages.yabridge;
+-  };
+-
+   yabridgectl = callPackage ../tools/audio/yabridgectl {
+     wine = wineWowPackages.yabridge;
+   };
