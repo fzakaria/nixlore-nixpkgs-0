@@ -1,17 +1,35 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xla: init at unstable-2025-01-21
-Date: Thu, 29 Jan 2026 22:46:23 +0000
-Message-ID: <483141.c3820808203@nixpkgs.nixlore.dev>
-In-Reply-To: <483141@nixpkgs.nixlore.dev>
-References: <483141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.18.1 -> 1.18.2
+Date: Thu, 29 Jan 2026 22:48:36 +0000
+Message-ID: <483078.c3820814917@nixpkgs.nixlore.dev>
+In-Reply-To: <483078@nixpkgs.nixlore.dev>
+References: <483078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483141#issuecomment-3820808203
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483078#issuecomment-3820814917
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok i believe this is fixed in https://github.com/NixOS/nixpkgs/pull/483141/commits/f49a46259de6db4ccbec900ac7f43bb38b4be944. @GaetanLepage would you mind taking another look? 
+## `nixpkgs-review` result
 
-AFAICT the issue was that nix store paths for bash, python3, and others were ending up in the `xla.deps` output through the `local_*` rules. Differences in these hashes resulted in differences in `fetchAttrs.sha256`. Deleting the directories is sufficient to solve the problem since bazel will simply recreate them (or work around not having them?) at build time anyways. Not 100% sure this is the issue, but i suspect it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483078`
+Commit: `fde984aa51aca24dc9b06516f678ee8a3262115e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- nvidia-container-toolkit (nvidiaCtkPackages.nvidia-container-toolkit-docker)
+- nvidia-container-toolkit.tools (nvidiaCtkPackages.nvidia-container-toolkit-docker.tools)
+- nvidia-docker (nvidiaCtkPackages.nvidia-docker)
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
