@@ -1,24 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift on darwin
-Date: Thu, 29 Jan 2026 13:29:52 +0000
-Message-ID: <483584.c3817706692@nixpkgs.nixlore.dev>
-In-Reply-To: <483584@nixpkgs.nixlore.dev>
-References: <483584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
+Date: Thu, 29 Jan 2026 13:30:34 +0000
+Message-ID: <483749.c3817710007@nixpkgs.nixlore.dev>
+In-Reply-To: <483749@nixpkgs.nixlore.dev>
+References: <483749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483584#issuecomment-3817706692
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749#issuecomment-3817710007
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > `strictflexarrays3`
-> > 
-> > 
-> > Just starting a build with this disabled now.
-> 
-> Tried both, disabling `strictflexarrays3` or `strictflexarrays1` seemed to not work for me when building `swiftPackages.swift-unwrapped`.
-
-So not a hardening issue at all? I would say it could be caused of how we bootstrap swift (we are not doing, but something upsteam is doing issue).
-
-EDIT: would it be best as of right now me (as a helping hand) and @reckenrode, to wait for swift 6 which we are working on, but [mark swift broken in the meantime](https://github.com/NixOS/nixpkgs/pull/484305)?
+@diorman indeed bun-v1.3.7 fixed the issue. Please rebase unto latest master, format the commit messages according to the [contributing guideline](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and remove commit 1bafd08e992c5167a9466050100091f4aa6c3daa.
