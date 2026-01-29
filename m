@@ -1,27 +1,48 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
-Date: Thu, 29 Jan 2026 21:48:25 +0000
-Message-ID: <485134.rc2743696766@nixpkgs.nixlore.dev>
-In-Reply-To: <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
-References: <485134@nixpkgs.nixlore.dev> <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.mozart-api: migrate to finalAttrs
+Date: Thu, 29 Jan 2026 21:51:00 +0000
+Message-ID: <485150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2743696766
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    makeBinaryWrapper
-> +    nodejs
-> +    node-gyp
-> +    pkg-config
-> +    pnpmConfigHook
-> +    pnpm
-> +    vips
-> +    python3
+Changelog: https://github.com/bang-olufsen/mozart-open-api/releases/tag/5.3.1.108.2
 
-Minor stylistic nitpick: May want to move this up after node-gyp.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485150
+base-commit: 30dc477046130eb14cb5220a3a809b14f6d7fec0
