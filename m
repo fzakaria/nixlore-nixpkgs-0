@@ -1,17 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemctl-tui: 0.4.1 -> 0.5.0
-Date: Thu, 29 Jan 2026 08:38:49 +0000
-Message-ID: <484984.r3721369452@nixpkgs.nixlore.dev>
-In-Reply-To: <484984@nixpkgs.nixlore.dev>
-References: <484984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.gateway: 2025.3.1 -> 2025.3.2
+Date: Thu, 29 Jan 2026 08:47:41 +0000
+Message-ID: <484892.r3721406817@nixpkgs.nixlore.dev>
+In-Reply-To: <484892@nixpkgs.nixlore.dev>
+References: <484892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484984#pullrequestreview-3721369452
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484892#pullrequestreview-3721406817
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
