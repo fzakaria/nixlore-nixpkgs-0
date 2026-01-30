@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] openssl_1_1: fix build after 3.0.19 patch update
-Date: Fri, 30 Jan 2026 23:28:07 +0000
-Message-ID: <485501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkrun: 1.15.1 -> 1.17.0
+Date: Fri, 30 Jan 2026 23:28:08 +0000
+Message-ID: <485411.c3826411333@nixpkgs.nixlore.dev>
+In-Reply-To: <485411@nixpkgs.nixlore.dev>
+References: <485411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485411#issuecomment-3826411333
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485055.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 485411`
+Commit: `8c46221c61c3b7c5c40546ae243ca900540fc351`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485501
-base-commit: 2c74787ec779f4c82cab7bd233bd6b7987c15594
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- krunvm
+- libkrun
+- libkrun.dev
+- libkrunfw
+- muvm
