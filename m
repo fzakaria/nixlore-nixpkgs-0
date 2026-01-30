@@ -1,47 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnav: split man output
-Date: Fri, 30 Jan 2026 13:09:43 +0000
-Message-ID: <485316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnav: split man output
+Date: Fri, 30 Jan 2026 13:09:44 +0000
+Message-ID: <485316.patch.df57a97f9b16@nixpkgs.nixlore.dev>
+In-Reply-To: <485316@nixpkgs.nixlore.dev>
+References: <485316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485316/commits/df57a97f9b16d354ec2b9e0b678f96ecbdaed8cf
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485316
-base-commit: ada38b9dfd3783d5ba6724cacc24a310cf62ee7a
+ pkgs/by-name/ln/lnav/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
+index d69ed07aaa3e..b59d8ea3c0ae 100644
+--- a/pkgs/by-name/ln/lnav/package.nix
++++ b/pkgs/by-name/ln/lnav/package.nix
+@@ -82,6 +82,11 @@ stdenv.mkDerivation (finalAttrs: {
+     extraArgs = [ "--version-regex=^v(\\d+(?:\\.\\d+)*)$" ];
+   };
+ 
++  outputs = [
++    "out"
++    "man"
++  ];
++
+   meta = {
+     homepage = "https://github.com/tstack/lnav";
+     description = "Logfile Navigator";
