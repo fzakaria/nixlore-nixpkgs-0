@@ -1,34 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] time: split info output
-Date: Fri, 30 Jan 2026 13:43:29 +0000
-Message-ID: <485332.patch.72162ec353c4@nixpkgs.nixlore.dev>
-In-Reply-To: <485332@nixpkgs.nixlore.dev>
-References: <485332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kernel updates for 2026-01-30
+Date: Fri, 30 Jan 2026 13:46:52 +0000
+Message-ID: <485272.c3823849648@nixpkgs.nixlore.dev>
+In-Reply-To: <485272@nixpkgs.nixlore.dev>
+References: <485272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485332/commits/72162ec353c4570eddd781551fbd479ac90ed585
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485272#issuecomment-3823849648
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/time/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+IIRC the plan was waiting for 6.19 first and then change the default to 6.18. 
 
-diff --git a/pkgs/by-name/ti/time/package.nix b/pkgs/by-name/ti/time/package.nix
-index 6f444565df0b..79b78c261fd9 100644
---- a/pkgs/by-name/ti/time/package.nix
-+++ b/pkgs/by-name/ti/time/package.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ./time-1.9-fix-sighandler-prototype-for-c23.patch
-   ];
- 
-+  outputs = [
-+    "out"
-+    "info"
-+  ];
-+
-   meta = {
-     description = "Tool that runs programs and summarizes the system resources they use";
-     longDescription = ''
+~~Probably need to change the zfs default (2.3 -> 2.4) as well, currently 2.3 doesn't support 6.18.~~ Was done in https://github.com/NixOS/nixpkgs/commit/65b1a2fcbcaa40a5be1839e89bf7675bd86ee735
