@@ -1,56 +1,39 @@
-From: "TheK0tYaRa" <TheK0tYaRa@users.noreply.github.com>
+From: "TheK0tYaRa" <thek0tyara.alod123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yt-dlp updated since it got 403 issues on youtube
-Date: Fri, 30 Jan 2026 00:17:44 +0000
-Message-ID: <485183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Bump yt-dlp-ejs version to 0.4.0 for yt-dlp 2026.01.29
+Date: Fri, 30 Jan 2026 00:17:45 +0000
+Message-ID: <485183.patch.037d4e9984a2@nixpkgs.nixlore.dev>
+In-Reply-To: <485183@nixpkgs.nixlore.dev>
+References: <485183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183/commits/037d4e9984a21079d46c7915168613a7440669f1
 X-GitHub-Login: TheK0tYaRa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Bumped:
-yt-dlp to 2026.01.29
-yt-dlp.ejs to 0.4.0
-
-Reason:
-https://github.com/yt-dlp/yt-dlp/issues/15712
-
-Changelog:
-https://github.com/yt-dlp/yt-dlp/releases/tag/2026.01.29
-https://github.com/yt-dlp/ejs/releases/tag/0.4.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485183
-base-commit: 29cbd6421005072afcbc7185031ff704c6804957
+ pkgs/development/python-modules/yt-dlp-ejs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+index 156b6cd48f8b..ad015a8fbcf3 100644
+--- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
++++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "yt-dlp-ejs";
+-  version = "0.3.2";
++  version = "0.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "yt-dlp";
+     repo = "ejs";
+     tag = version;
+-    hash = "sha256-o6qf4rfj42mCyvCBb+wyJmZKg3Q+ojsqbCcBfIJnTPg=";
++    hash = "sha256-/qq069SD7ESg+7pK4PC1EGLLI8zqjWUse7cArN4YuXE=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
