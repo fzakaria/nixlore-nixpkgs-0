@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2124.1 -> 2124.3
-Date: Fri, 30 Jan 2026 18:04:16 +0000
-Message-ID: <485414.c3824979524@nixpkgs.nixlore.dev>
-In-Reply-To: <485414@nixpkgs.nixlore.dev>
-References: <485414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] electron_{38,39,40}: updates
+Date: Fri, 30 Jan 2026 18:05:22 +0000
+Message-ID: <485186.r3729702562@nixpkgs.nixlore.dev>
+In-Reply-To: <485186@nixpkgs.nixlore.dev>
+References: <485186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485414#issuecomment-3824979524
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485186#pullrequestreview-3729702562
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
