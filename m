@@ -1,61 +1,29 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
-Date: Fri, 30 Jan 2026 21:56:30 +0000
-Message-ID: <482926.c3825959387@nixpkgs.nixlore.dev>
-In-Reply-To: <482926@nixpkgs.nixlore.dev>
-References: <482926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Fri, 30 Jan 2026 21:57:00 +0000
+Message-ID: <482846.rc2748126498@nixpkgs.nixlore.dev>
+In-Reply-To: <482846.patch.0422085da960@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev> <482846.patch.0422085da960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#issuecomment-3825959387
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2748126498
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#482926](https://github.com/NixOS/nixpkgs/pull/482926)
+> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
+> @@ -0,0 +1,218 @@
+> [...]
+> +    (lib.cmakeBool "CITRON_ENABLE_COMPATIBILITY_REPORTING" false)
+> +    (lib.cmakeBool "CITRON_USE_AUTO_UPDATER" false)
+> +    (lib.cmakeFeature "TITLE_BAR_FORMAT_IDLE" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) {}")
+> +    (lib.cmakeFeature "TITLE_BAR_FORMAT_RUNNING" "${finalAttrs.pname} | ${finalAttrs.version} (nixpkgs) | {}")
+> +  ]
+> +  ++ lib.optionals withOptimisation [
+> +    (lib.cmakeFeature "CMAKE_C_FLAGS" "-march=x86-64-v3")
+> +    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-march=x86-64-v3")
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482926`
-Commit: [`d9e911c831dc5912a010dd5855b3ebd1ff626118`](https://github.com/NixOS/nixpkgs/commit/d9e911c831dc5912a010dd5855b3ebd1ff626118) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9e911c831dc5912a010dd5855b3ebd1ff626118..pull/482926/head))
-Merge: [`c73b1c7ee8b7d0078d975974cf68def4b585363c`](https://github.com/NixOS/nixpkgs/commit/c73b1c7ee8b7d0078d975974cf68def4b585363c)
-
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21531541689
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.gpiodevice
-- python313Packages.gpiodevice.dist
-- python313Packages.inky
-- python313Packages.inky.dist
-- python314Packages.gpiodevice
-- python314Packages.gpiodevice.dist
-- python314Packages.inky
-- python314Packages.inky.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.gpiodevice
-- python313Packages.gpiodevice.dist
-- python313Packages.inky
-- python313Packages.inky.dist
-- python314Packages.gpiodevice
-- python314Packages.gpiodevice.dist
-- python314Packages.inky
-- python314Packages.inky.dist
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
-
-dependency: [libgpiod](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/li/libgpiod/package.nix#L39) is linux only
+This is a less flexible version of [build flags](https://wiki.nixos.org/wiki/Build_flags), I'd delete it. 
+```suggestion
+```
