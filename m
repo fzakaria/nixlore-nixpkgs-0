@@ -1,65 +1,43 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [Backport to release-25.11] gemini-cli: 0.17.1 -> 0.25.2
-Date: Fri, 30 Jan 2026 17:09:07 +0000
-Message-ID: <485405@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] gemini-cli: 0.17.1 -> 0.18.4
+Date: Fri, 30 Jan 2026 17:09:08 +0000
+Message-ID: <485405.patch.fc40cfbcc1d3@nixpkgs.nixlore.dev>
+In-Reply-To: <485405@nixpkgs.nixlore.dev>
+References: <485405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405/commits/fc40cfbcc1d3149719ec19e471958c34d4ea7617
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes:
-https://github.com/NixOS/nixpkgs/issues/485368
-
-Backports of:
-https://github.com/NixOS/nixpkgs/pull/466152
-https://github.com/NixOS/nixpkgs/pull/468089
-https://github.com/NixOS/nixpkgs/pull/470095
-https://github.com/NixOS/nixpkgs/pull/471774
-https://github.com/NixOS/nixpkgs/pull/472079
-https://github.com/NixOS/nixpkgs/pull/474041
-https://github.com/NixOS/nixpkgs/pull/474579
-https://github.com/NixOS/nixpkgs/pull/475393
-https://github.com/NixOS/nixpkgs/pull/475559
-https://github.com/NixOS/nixpkgs/pull/477740
-https://github.com/NixOS/nixpkgs/pull/478302
-https://github.com/NixOS/nixpkgs/pull/477740
-https://github.com/NixOS/nixpkgs/pull/484014
-https://github.com/NixOS/nixpkgs/pull/484014
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 2f9a06030f2a2529db8c6a954185e85e3c543362)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485405
-base-commit: 143b2bfbab688f6eccea71a798467b90eb53d970
+ pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index 882412fc204c..74e6dda39b29 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -13,16 +13,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "gemini-cli";
+-  version = "0.17.1";
++  version = "0.18.4";
+ 
+   src = fetchFromGitHub {
+     owner = "google-gemini";
+     repo = "gemini-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zfORrAMVozHiUawWiy3TMT+pjEaRJ/DrHeDFPJiCp38=";
++    hash = "sha256-TSHL3X+p74yFGTNFk9r4r+nnul2etgVdXxy8x9BjsRg=";
+   };
+ 
+-  npmDepsHash = "sha256-dKaKRuHzvNJgi8LP4kKsb68O5k2MTqblQ+7cjYqLqs0=";
++  npmDepsHash = "sha256-2Z6YrmUHlYKRU3pR0ZGwQbBgzNFqakBB6LYZqf66nSs=";
+ 
+   nativeBuildInputs = [
+     jq
