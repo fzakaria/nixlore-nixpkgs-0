@@ -1,29 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pyotgw: 2.2.2 -> 2.2.3
-Date: Fri, 30 Jan 2026 20:36:06 +0000
-Message-ID: <485459.c3825630247@nixpkgs.nixlore.dev>
-In-Reply-To: <485459@nixpkgs.nixlore.dev>
-References: <485459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sydbox: 3.48.5 -> 3.48.7
+Date: Fri, 30 Jan 2026 20:36:12 +0000
+Message-ID: <485401.r3730316385@nixpkgs.nixlore.dev>
+In-Reply-To: <485401@nixpkgs.nixlore.dev>
+References: <485401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485459#issuecomment-3825630247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485401#pullrequestreview-3730316385
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- No obvious breaking changes in [changelog](https://gitlab.exherbo.org/sydbox/sydbox/-/blob/v3.48.7/ChangeLog.md),
+- package outputs look reasonable,
+- binaries can be run on `aarch64-linux` and `x86_64-linux`.
 
-Command: `nixpkgs-review pr 485459`
-Commit: `15abea17acf3c96cccf904d11292e6183b429d38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyotgw
-- python313Packages.pyotgw.dist
-- tests.home-assistant-component-tests.opentherm_gw
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>
