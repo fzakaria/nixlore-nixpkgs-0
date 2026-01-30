@@ -1,45 +1,52 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] gemini-cli: 0.20.0 -> 0.21.1
-Date: Fri, 30 Jan 2026 17:09:11 +0000
-Message-ID: <485405.patch.6f28b64b43b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] gemini-cli: remove python dependency
+Date: Fri, 30 Jan 2026 17:09:12 +0000
+Message-ID: <485405.patch.810a90cd5722@nixpkgs.nixlore.dev>
 In-Reply-To: <485405@nixpkgs.nixlore.dev>
 References: <485405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405/commits/6f28b64b43b4c778c55832b9c4ceac0e04e7abf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405/commits/810a90cd57229c4bd657986c082978154c53668e
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/google-gemini/gemini-cli/releases/tag/v0.21.1
-
-(cherry picked from commit 0d3904782242850e86edc5eae05e0908dde19372)
+(cherry picked from commit e83c053e58f479bf6278f512b2dd6cad9dd031d8)
 ---
- pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ge/gemini-cli/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 68997fe175bf..478e668c85a2 100644
+index 478e668c85a2..2bbc6b8c46df 100644
 --- a/pkgs/by-name/ge/gemini-cli/package.nix
 +++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -13,16 +13,16 @@
+@@ -8,6 +8,7 @@
+   clang_20,
+   libsecret,
+   ripgrep,
++  nodejs,
+   nix-update-script,
+ }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "gemini-cli";
--  version = "0.20.0";
-+  version = "0.21.1";
+@@ -59,14 +60,18 @@ buildNpmPackage (finalAttrs: {
+       --replace-fail "settings.merged.general?.disableUpdateNag" "(settings.merged.general?.disableUpdateNag ?? true)"
+   '';
  
-   src = fetchFromGitHub {
-     owner = "google-gemini";
-     repo = "gemini-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6+fT9/npYrngAPeAP7pA6DYNuCVWm1lKpSVP4Ux4ddw=";
-+    hash = "sha256-WhQbEgr1NhReexVbCxOv11mcP+gftl1J7/FJVdiADXA=";
-   };
+-  # Prevent npmDeps from getting into the closure
+-  disallowedReferences = [ finalAttrs.npmDeps ];
++  # Prevent npmDeps and python from getting into the closure
++  disallowedReferences = [
++    finalAttrs.npmDeps
++    nodejs.python
++  ];
  
--  npmDepsHash = "sha256-wbr/9IitwQxBVFskCyGZfWy6FmIGZAVYLbF/sMJ2X+s=";
-+  npmDepsHash = "sha256-Q6mtA+Y3k4VoazJ4+uKIFbaC/lUTQFSpXxfXoP7i6Lc=";
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/{bin,share/gemini-cli}
  
-   nativeBuildInputs = [
-     jq
+     npm prune --omit=dev
++    rm node_modules/shell-quote/print.py # remove python demo to prevent python from getting into the closure
+     cp -r node_modules $out/share/gemini-cli/
+ 
+     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli
