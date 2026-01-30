@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.internetarchive: 5.7.1 -> 5.7.2
-Date: Fri, 30 Jan 2026 00:40:22 +0000
-Message-ID: <485193.patch.695559fe4113@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.internetarchive: migrate to finalAttrs
+Date: Fri, 30 Jan 2026 00:40:23 +0000
+Message-ID: <485193.patch.27df4de99420@nixpkgs.nixlore.dev>
 In-Reply-To: <485193@nixpkgs.nixlore.dev>
 References: <485193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485193/commits/695559fe41136ed91033b91423e981e7789c9535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485193/commits/27df4de994207b9d62eb339f5be97351b50e383d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/internetarchive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/internetarchive/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index 9b4170f3045c..80189868d51c 100644
+index 80189868d51c..28f7828f9fa3 100644
 --- a/pkgs/development/python-modules/internetarchive/default.nix
 +++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   urllib3,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "internetarchive";
--  version = "5.7.1";
-+  version = "5.7.2";
+   version = "5.7.2";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "jjjake";
      repo = "internetarchive";
-     tag = "v${version}";
--    hash = "sha256-SNzscVFFuvRyG976lWtktPobcIvfQgk4tAQ8+NXu4yw=";
-+    hash = "sha256-eBTUKJs3j8LmQJSIBKAlDOjUglLHrjwtGx5O9Wn5C8Y=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-eBTUKJs3j8LmQJSIBKAlDOjUglLHrjwtGx5O9Wn5C8Y=";
    };
  
-   build-system = [ setuptools ];
+@@ -60,9 +60,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python and Command-Line Interface to Archive.org";
+     homepage = "https://github.com/jjjake/internetarchive";
+-    changelog = "https://github.com/jjjake/internetarchive/blob/${src.tag}/HISTORY.rst";
++    changelog = "https://github.com/jjjake/internetarchive/blob/${finalAttrs.src.tag}/HISTORY.rst";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ pyrox0 ];
+     mainProgram = "ia";
+   };
+-}
++})
