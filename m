@@ -1,38 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.pysiaalarm: 3.1.1 -> 3.2.2
-Date: Fri, 30 Jan 2026 00:32:56 +0000
-Message-ID: <485189.patch.aa20e16a9c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.pysiaalarm: modernize
+Date: Fri, 30 Jan 2026 00:32:57 +0000
+Message-ID: <485189.patch.f2ce847ca57c@nixpkgs.nixlore.dev>
 In-Reply-To: <485189@nixpkgs.nixlore.dev>
 References: <485189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485189/commits/aa20e16a9c223fba8f0eade4f486ec31ed4cbb2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485189/commits/f2ce847ca57c5645452b316c6d6803b237638833
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/eavanvalkenburg/pysiaalarm/releases/tag/v3.2.2
 ---
- pkgs/development/python-modules/pysiaalarm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pysiaalarm/default.nix     | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysiaalarm/default.nix b/pkgs/development/python-modules/pysiaalarm/default.nix
-index 64053f27e3e0..54d8d569008b 100644
+index 54d8d569008b..21b9368f103d 100644
 --- a/pkgs/development/python-modules/pysiaalarm/default.nix
 +++ b/pkgs/development/python-modules/pysiaalarm/default.nix
-@@ -14,12 +14,12 @@
+@@ -5,38 +5,33 @@
+   dataclasses-json,
+   pycryptodome,
+   setuptools-scm,
+-  pytest-asyncio_0,
++  pytest-asyncio,
+   pytest-cases,
+   pytest-cov-stub,
+   pytestCheckHook,
+   pytz,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pysiaalarm";
--  version = "3.1.1";
-+  version = "3.2.2";
+   version = "3.2.2";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-q42bsBeAwU9lt7wtYGFJv23UBND+aMXZJlSWyTfZDQE=";
-+    hash = "sha256-9icZnEpSaezVj9EH5s1u2mB2h9jP/oZcpkVE0WFM4W8=";
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-9icZnEpSaezVj9EH5s1u2mB2h9jP/oZcpkVE0WFM4W8=";
    };
  
-   postPatch = ''
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "==" ">="
+-  '';
+-
+   build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     dataclasses-json
+     pycryptodome
+     pytz
+   ];
+ 
+   nativeCheckInputs = [
+-    pytest-asyncio_0
++    pytest-asyncio
+     pytest-cases
+     pytest-cov-stub
+     pytestCheckHook
+@@ -50,8 +45,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python package for creating a client that talks with SIA-based alarm systems";
+     homepage = "https://github.com/eavanvalkenburg/pysiaalarm";
+-    changelog = "https://github.com/eavanvalkenburg/pysiaalarm/releases/tag/v${version}";
++    changelog = "https://github.com/eavanvalkenburg/pysiaalarm/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
