@@ -1,18 +1,16 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] transmission_4: 4.0.6 -> 4.1.0
+Subject: [PATCH 0/1] lux-cli: 0.22.4 -> 0.25.0
 Date: Fri, 30 Jan 2026 13:10:25 +0000
-Message-ID: <485318@nixpkgs.nixlore.dev>
+Message-ID: <485319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485318
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485319
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Things done
-
-Applied patch allowing the use of system libraries, patches are already in main branch and can be removed in next release.
 
 - Built on platform:
   - [x] x86_64-linux
@@ -23,8 +21,8 @@ Applied patch allowing the use of system libraries, patches are already in main 
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -44,5 +42,5 @@ Applied patch allowing the use of system libraries, patches are already in main 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485318
+GitHub: https://github.com/NixOS/nixpkgs/pull/485319
 base-commit: ada38b9dfd3783d5ba6724cacc24a310cf62ee7a
