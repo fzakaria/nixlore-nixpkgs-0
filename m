@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mapnik: 4.2.0 -> 4.2.1
-Date: Fri, 30 Jan 2026 16:18:37 +0000
-Message-ID: <485390.patch.05ff12cde149@nixpkgs.nixlore.dev>
-In-Reply-To: <485390@nixpkgs.nixlore.dev>
-References: <485390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: drop squalus
+Date: Fri, 30 Jan 2026 16:19:23 +0000
+Message-ID: <485391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485390/commits/05ff12cde1499caeb7c8df00160e8578193c6716
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485391
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mapnik/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Reasons
 
-diff --git a/pkgs/by-name/ma/mapnik/package.nix b/pkgs/by-name/ma/mapnik/package.nix
-index 55a8ffaa4275..92701d101898 100644
---- a/pkgs/by-name/ma/mapnik/package.nix
-+++ b/pkgs/by-name/ma/mapnik/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mapnik";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "mapnik";
-     repo = "mapnik";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hlPH0gvEURidPeEnDgpDfp89haMSBoZahoW/xNNZ5XA=";
-+    hash = "sha256-olAM49kcYlhtQUwPk+YjQrLc+ChU+rl3f/A2DDbDLf4=";
-     fetchSubmodules = true;
-   };
- 
+- Last commented in [March 2025](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Asqualus)
+- Hasn't created any PRs / Issues since [March 2025](https://github.com/NixOS/nixpkgs/issues?q=author%3Asqualus)
+- About 369 [unanswered ](https://github.com/NixOS/nixpkgs/issues?q=involves%3Asqualus%20-commenter%3Asqualus%20-author%3Asqualus%20-reviewed-by%3Asqualus) PRs / Issues
+
+See [lossing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this.
+
+## Packages 
+
+Those packages / tests only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] nixos/tests/systemd-coredump.nix
+- [ ] osquery/toolchain-bin
+- [ ] scarlett2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485391
+base-commit: 1355eef222435b307ef72668d4d965c1277e5de9
