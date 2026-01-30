@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli: 0.23.0 -> 0.25.2
-Date: Fri, 30 Jan 2026 09:57:39 +0000
-Message-ID: <484014.r3727366451@nixpkgs.nixlore.dev>
-In-Reply-To: <484014@nixpkgs.nixlore.dev>
-References: <484014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
+Date: Fri, 30 Jan 2026 10:29:50 +0000
+Message-ID: <483705.c3823000566@nixpkgs.nixlore.dev>
+In-Reply-To: <483705@nixpkgs.nixlore.dev>
+References: <483705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484014#pullrequestreview-3727366451
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#issuecomment-3823000566
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Sorry, I actually didn't mean to make a PR for https://github.com/NixOS/nixpkgs/pull/485283 , as I really didn't look at it closely, but I was able to get this to work (for me) with some pretty simple changes. I'll leave it up for now in case its useful, but feel free to close.
