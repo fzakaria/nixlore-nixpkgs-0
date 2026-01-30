@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convertx: init at 0.17.0
-Date: Fri, 30 Jan 2026 15:51:28 +0000
-Message-ID: <483429.rc2746895247@nixpkgs.nixlore.dev>
-In-Reply-To: <483429.patch.9d6f8f204dc1@nixpkgs.nixlore.dev>
-References: <483429@nixpkgs.nixlore.dev> <483429.patch.9d6f8f204dc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] librewolf-bin-unwrapped: 146.0.1-1 -> 147.0.1-3, fix update script
+Date: Fri, 30 Jan 2026 15:51:47 +0000
+Message-ID: <483430.r3729063801@nixpkgs.nixlore.dev>
+In-Reply-To: <483430@nixpkgs.nixlore.dev>
+References: <483430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483429#discussion_r2746895247
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483430#pullrequestreview-3729063801
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/convertx/package.nix b/pkgs/by-name/co/convertx/package.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +  bun,
-> +  makeBinaryWrapper,
-> +
-> +  # Runtime binary deps
-> +  assimp,
-> +  calibre,
-> +  dasel,
-> +  # dcraw, # Insecure
+Approved.
 
-```suggestion
-```
+Tested changes, works 👍
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
