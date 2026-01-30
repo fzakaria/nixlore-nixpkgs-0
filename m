@@ -1,48 +1,40 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "Yethal" <26117918+Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roon-server: 2.57.1598 -> 2.62.1641
-Date: Fri, 30 Jan 2026 12:06:21 +0000
-Message-ID: <485304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roon-server: 2.57.1598 -> 2.62.1641
+Date: Fri, 30 Jan 2026 12:06:22 +0000
+Message-ID: <485304.patch.c414f9c59237@nixpkgs.nixlore.dev>
+In-Reply-To: <485304@nixpkgs.nixlore.dev>
+References: <485304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485304/commits/c414f9c592376124cd1a421262f23ef3cd29a732
 X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://community.roonlabs.com/t/roon-2-62-is-live/316634
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485304
-base-commit: c7224437b246f13a650afb4c2a3648a154e39e8e
+ pkgs/by-name/ro/roon-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
+index 106eb6c1f555..dbc8b2dd81b9 100644
+--- a/pkgs/by-name/ro/roon-server/package.nix
++++ b/pkgs/by-name/ro/roon-server/package.nix
+@@ -16,7 +16,7 @@
+   stdenv,
+ }:
+ let
+-  version = "2.60.1629";
++  version = "2.62.1641";
+   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
+ in
+ stdenv.mkDerivation {
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
+-    hash = "sha256-s+rM9jzkL+m1GW2+seI/OnBHMbfeijNJ4CoXOaWJmi8=";
++    hash = "sha256-DX05i4bgTar2d2xHyEqFXNlQ86FladX/xoEC4YLIxnI=";
+   };
+ 
+   dontConfigure = true;
