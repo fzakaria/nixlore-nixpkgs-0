@@ -1,15 +1,17 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: add eap tests
-Date: Fri, 30 Jan 2026 10:59:05 +0000
-Message-ID: <484773.c3823116896@nixpkgs.nixlore.dev>
-In-Reply-To: <484773@nixpkgs.nixlore.dev>
-References: <484773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
+Date: Fri, 30 Jan 2026 11:02:19 +0000
+Message-ID: <485002.c3823128741@nixpkgs.nixlore.dev>
+In-Reply-To: <485002@nixpkgs.nixlore.dev>
+References: <485002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484773#issuecomment-3823116896
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002#issuecomment-3823128741
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the unneeded `tmux` that I used to debug the tests.
+> Please rebase.
+
+Done. Right now I'm looking into how to fix the build on Darwin.
