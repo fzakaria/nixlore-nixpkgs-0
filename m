@@ -1,40 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python314Packages.virt-firmware: 25.7.3 -> 25.12
-Date: Fri, 30 Jan 2026 23:47:54 +0000
-Message-ID: <485504.patch.a5eab065313f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python314Packages.virt-firmware: migrate to finalAttrs
+Date: Fri, 30 Jan 2026 23:47:55 +0000
+Message-ID: <485504.patch.27232a93a15e@nixpkgs.nixlore.dev>
 In-Reply-To: <485504@nixpkgs.nixlore.dev>
 References: <485504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485504/commits/a5eab065313f76d63bccdb4c6beebd9b7a72137a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485504/commits/27232a93a15edacd85214a9351814b5e805510fb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/kraxel/virt-firmware/-/compare/v25.7.3...v25.12
 ---
- pkgs/development/python-modules/virt-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/virt-firmware/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/virt-firmware/default.nix b/pkgs/development/python-modules/virt-firmware/default.nix
-index 976530e29fd6..7d59dfbe65b4 100644
+index 7d59dfbe65b4..8f7da3cde22a 100644
 --- a/pkgs/development/python-modules/virt-firmware/default.nix
 +++ b/pkgs/development/python-modules/virt-firmware/default.nix
-@@ -12,14 +12,14 @@
+@@ -10,7 +10,7 @@
+   pefile,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "virt-firmware";
--  version = "25.7.3";
-+  version = "25.12";
+   version = "25.12";
    pyproject = true;
- 
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchFromGitLab {
      owner = "kraxel";
      repo = "virt-firmware";
-     tag = "v${version}";
--    hash = "sha256-kuFTKMhBVlgCBYLTO23IUz/tRLoMRHxjWPIaauu/PWw=";
-+    hash = "sha256-sopmWZ8CdLuc0R+QN7MSoqT9kURzOyh9CgbreKuvANw=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-sopmWZ8CdLuc0R+QN7MSoqT9kURzOyh9CgbreKuvANw=";
    };
  
-   build-system = [ setuptools ];
+@@ -45,9 +45,10 @@ buildPythonPackage rec {
+   meta = {
+     description = "Tools for virtual machine firmware volumes";
+     homepage = "https://gitlab.com/kraxel/virt-firmware";
++    changelog = "https://gitlab.com/kraxel/virt-firmware/-/tags/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Only;
+     maintainers = with lib.maintainers; [
+       raitobezarius
+     ];
+   };
+-}
++})
