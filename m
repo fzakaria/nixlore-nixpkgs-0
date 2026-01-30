@@ -1,46 +1,63 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] diffnav: 0.6.0 -> 0.8.2
-Date: Fri, 30 Jan 2026 15:57:13 +0000
-Message-ID: <485382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.6 -> 8.4.9
+Date: Fri, 30 Jan 2026 15:57:14 +0000
+Message-ID: <485276.c3824439987@nixpkgs.nixlore.dev>
+In-Reply-To: <485276@nixpkgs.nixlore.dev>
+References: <485276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485382
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485276#issuecomment-3824439987
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+## `nixpkgs-review` result for [#485276](https://github.com/NixOS/nixpkgs/pull/485276)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Command: `nixpkgs-review pr 485276`
+Commit: [`fe8a068ac2512f029e7b3bfecc6bff020e3e67e1`](https://github.com/NixOS/nixpkgs/commit/fe8a068ac2512f029e7b3bfecc6bff020e3e67e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe8a068ac2512f029e7b3bfecc6bff020e3e67e1..pull/485276/head))
+Merge: [`41e4b99c4cb749fc0821a1935f7954b2ffc87875`](https://github.com/NixOS/nixpkgs/commit/41e4b99c4cb749fc0821a1935f7954b2ffc87875)
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21520870507
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485382
-base-commit: a6c887c421ce549831bfcbfdc1c16c3a33094c3b
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- python314Packages.ultralytics
+- python314Packages.ultralytics.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- python314Packages.ultralytics
+- python314Packages.ultralytics.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- python314Packages.ultralytics
+- python314Packages.ultralytics.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.ultralytics
+- python313Packages.ultralytics.dist
+- python314Packages.ultralytics
+- python314Packages.ultralytics.dist
