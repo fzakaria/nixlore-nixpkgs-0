@@ -1,52 +1,35 @@
-From: "mreichardt95" <mreichardt95@users.noreply.github.com>
+From: "mreichardt95" <mreichardt95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] awakened-poe-trade: init at 3.27.106
-Date: Fri, 30 Jan 2026 23:47:00 +0000
-Message-ID: <485503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mreichardt95
+Date: Fri, 30 Jan 2026 23:47:01 +0000
+Message-ID: <485503.patch.e3d32a945483@nixpkgs.nixlore.dev>
+In-Reply-To: <485503@nixpkgs.nixlore.dev>
+References: <485503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485503/commits/e3d32a945483d6354f79f4e4fdd869ec576eee0a
 X-GitHub-Login: mreichardt95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Awakened PoE Trade](https://github.com/SnosMe/awakened-poe-trade) is a cross-platform desktop tool designed for the action RPG [Path of Exile](https://www.pathofexile.com/).
-It provides an in-game overlay that allows players to quickly check and filter item prices using the official trade API.
-
-The overlay is opened via a configurable keybind (default: Ctrl + Space), displaying contextual price and market data directly within the game.
-On Wayland, overlay rendering is not supported, but the same functionality can be accessed by launching the interface in a standalone browser tab.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485503
-base-commit: 042b6bbe6c2656a1588f00b318e93e783378f1a4
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b3e0562793d7..42f284531007 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18055,6 +18055,12 @@
+     githubId = 3073833;
+     name = "Massimo Redaelli";
+   };
++  mreichardt95 = {
++    email = "mreichardt95@gmail.com";
++    github = "mreichardt95";
++    githubId = 18323490;
++    name = "Milian Reichardt";
++  };
+   mrene = {
+     email = "mathieu.rene@gmail.com";
+     github = "mrene";
