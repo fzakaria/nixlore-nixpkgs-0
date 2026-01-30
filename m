@@ -1,48 +1,38 @@
-From: "fenhl" <fenhl@users.noreply.github.com>
+From: "Fenhl" <fenhl@fenhl.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mpd: add player permission setting
-Date: Fri, 30 Jan 2026 00:19:22 +0000
-Message-ID: <485184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mpd: add player permission setting
+Date: Fri, 30 Jan 2026 00:19:23 +0000
+Message-ID: <485184.patch.c24f637cdf31@nixpkgs.nixlore.dev>
+In-Reply-To: <485184@nixpkgs.nixlore.dev>
+References: <485184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485184/commits/c24f637cdf31fb09a054f1df0899e5b6c867a01d
 X-GitHub-Login: fenhl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `player` permission to the MPD options, as documented at <https://mpd.readthedocs.io/en/stable/user.html#permissions-and-passwords>. This permission was split from `control` in MPD 0.23 ([ref](https://raw.githubusercontent.com/MusicPlayerDaemon/MPD/v0.24.8/NEWS)) and is now required to play/pause/stop.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485184
-base-commit: 29cbd6421005072afcbc7185031ff704c6804957
+ nixos/modules/services/audio/mpd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+index 909f78d9a04e..5def496a2faf 100644
+--- a/nixos/modules/services/audio/mpd.nix
++++ b/nixos/modules/services/audio/mpd.nix
+@@ -293,6 +293,7 @@ in
+                   perms = [
+                     "read"
+                     "add"
++                    "player"
+                     "control"
+                     "admin"
+                   ];
+@@ -322,6 +323,7 @@ in
+             permissions = [
+               "read"
+               "add"
++              "player"
+               "control"
+               "admin"
+             ];
