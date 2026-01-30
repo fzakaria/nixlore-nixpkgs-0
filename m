@@ -1,39 +1,26 @@
-From: "AucaCoyan" <AucaCoyan@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
-Date: Fri, 30 Jan 2026 15:02:38 +0000
-Message-ID: <485015.rc2746704179@nixpkgs.nixlore.dev>
-In-Reply-To: <485015.rc2746437026@nixpkgs.nixlore.dev>
-References: <485015@nixpkgs.nixlore.dev> <485015.rc2746437026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Fri, 30 Jan 2026 15:06:05 +0000
+Message-ID: <484635.rc2746716850@nixpkgs.nixlore.dev>
+In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015#discussion_r2746704179
-X-GitHub-Login: AucaCoyan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2746716850
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-> @@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
->      fetchurl {
->        url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${finalAttrs.version}/${asset}";
->        hash = selectSystem {
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -444,6 +444,12 @@ in
+>      '';
+>    };
+>  
+> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
+> +    postConfigure = ''
+> +      rockspecFilename=rockspec/''${rockspecFilename}
 
-I tried to run that and it resulted:
-
-```
-error: flake 'flake:nixpkgs' does not provide attribute 'apps.x86_64-linux.nixpkgs-update', 'packages.x86_64-linux.nixpkgs-update', 'legacyPackages.x86_64-linux.nixpkgs-update' or 'nixpkgs-update'
-```
-Am I missing something in my configuration? I'm using nixos on unstable, with flakes enabled.
-
-Tried also: 
-```
-nix-shell -p nixpkgs-update --run "nixpkgs-update -u beekeeper-studio"
-```
-
-and
-
-```
-nixpkgs-update -u beekeeper-studio
-```
-
-also unsuccessfully
+by default, `luarocks` looks for packages valid for its interpreter version (`No results matching query were found for Lua 5.2.`), but you can see https://luarocks.org/modules/jkeys089/lua-resty-hmac-ffi it's valid only for lua 5.1. 
+Add 5.1 in the column before last to the csv file.
+You can test this by running `nix-shell -p luarocks-nix --command  `luarocks nix --lua-version=5.1 lua-resty-hmac-ffi ` (not tested).
