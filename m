@@ -1,34 +1,39 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/62] libcpuid: add dev output
-Date: Fri, 30 Jan 2026 10:46:28 +0000
-Message-ID: <485288.patch.a8bf33039daa@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/62] bind: 9.20.17 -> 9.20.18
+Date: Fri, 30 Jan 2026 10:46:29 +0000
+Message-ID: <485288.patch.6bd98c02c5f7@nixpkgs.nixlore.dev>
 In-Reply-To: <485288@nixpkgs.nixlore.dev>
 References: <485288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485288/commits/a8bf33039daa205d69dad0bfb79f635c2b5540b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485288/commits/6bd98c02c5f7e322ac5e32dfd8ab2eb3c722faab
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcpuid/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Fixes CVE-2025-13878.
 
-diff --git a/pkgs/by-name/li/libcpuid/package.nix b/pkgs/by-name/li/libcpuid/package.nix
-index 68402de9a104..65594be60476 100644
---- a/pkgs/by-name/li/libcpuid/package.nix
-+++ b/pkgs/by-name/li/libcpuid/package.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
+https://downloads.isc.org/isc/bind9/9.20.18/doc/arm/html/notes.html#notes-for-bind-9-20-18
+---
+ pkgs/by-name/bi/bind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index 6eb8f91e4c1d..c49ae029d7fa 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -29,11 +29,11 @@
  
-   nativeBuildInputs = [ autoreconfHook ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.20.17";
++  version = "9.20.18";
  
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   meta = {
-     homepage = "https://libcpuid.sourceforge.net/";
-     description = "Small C library for x86 CPU detection and feature extraction";
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XMiaCdoJF+sd32QMwHwXL/RPqbvzo0raS2ovfucP8cg=";
++    hash = "sha256-38VGyZCsRRVSnNRcTdmVhisYrootDLKSCOiJal0yUzE=";
+   };
+ 
+   outputs = [
