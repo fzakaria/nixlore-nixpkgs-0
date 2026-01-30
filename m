@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] pyradio: 0.9.3.11.22 -> 0.9.3.11.25
-Date: Fri, 30 Jan 2026 18:12:02 +0000
-Message-ID: <485420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyradio: 0.9.3.11.22 -> 0.9.3.11.25
+Date: Fri, 30 Jan 2026 18:12:03 +0000
+Message-ID: <485420.patch.b0708ddc66ff@nixpkgs.nixlore.dev>
+In-Reply-To: <485420@nixpkgs.nixlore.dev>
+References: <485420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485420/commits/b0708ddc66ffaaca11da0fef84e86f949800665d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #482231.
+Diff: https://github.com/coderholic/pyradio/compare/0.9.3.11.22...0.9.3.11.25
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/coderholic/pyradio/releases/tag/0.9.3.11.25
+(cherry picked from commit adcadd12517bed73488818560c1505882fd6ed80)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485420
-base-commit: 0cc1e7250519ddddb27293c87b0dca6d1a560ebb
+ pkgs/by-name/py/pyradio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyradio/package.nix b/pkgs/by-name/py/pyradio/package.nix
+index 01d038ea440f..1336a849cd8c 100644
+--- a/pkgs/by-name/py/pyradio/package.nix
++++ b/pkgs/by-name/py/pyradio/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "pyradio";
+-  version = "0.9.3.11.22";
++  version = "0.9.3.11.25";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "coderholic";
+     repo = "pyradio";
+     tag = version;
+-    hash = "sha256-JUVlaKKprgnGiZzZ0J6VSePrSdCWuWQzhuTTiCeB12U=";
++    hash = "sha256-+0anoFhbADIMAMBQUqDfI7liui+7sDgUtG9+ZwFg+nI=";
+   };
+ 
+   nativeBuildInputs = [
