@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "elezar" <elezar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everest: 6129 -> 6157
-Date: Fri, 30 Jan 2026 15:52:05 +0000
-Message-ID: <485284.c3824419179@nixpkgs.nixlore.dev>
-In-Reply-To: <485284@nixpkgs.nixlore.dev>
-References: <485284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker: Revert nvidia container runtime to fix broken `--gpus all` support on NixOS 25.11
+Date: Fri, 30 Jan 2026 15:52:07 +0000
+Message-ID: <485166.c3824419274@nixpkgs.nixlore.dev>
+In-Reply-To: <485166@nixpkgs.nixlore.dev>
+References: <485166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485284#issuecomment-3824419179
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485166#issuecomment-3824419274
+X-GitHub-Login: elezar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@UlyssesZh wants to merge this PR.
+Maybe as a comment: The primary change when moving from v1.17.x to v1.18.x of the NVIDIA Container Toolkit is that the DEFAULT mode for the `nvidia` runtime is now to generate an in-memory CDI spec for requested device and apply these modifications to the container.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
+We also added a systemd service to generate CDI specs on package installation (which is probably out of scope for nixos).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Given that NixOS already has support for GENERATING CDI specs (see https://github.com/NixOS/nixpkgs/pull/461949/changes#diff-59f3c892b7c6e666280fb65c0da14db54bf0ea142068fc64cd9313e7556bd292) it may be better to update the `nvidia-container-runtime` config to use the `cdi` runtime mode -- or switch to `legacy` mode which would be equivalent to the v1.17.9 mode.
