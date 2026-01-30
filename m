@@ -1,84 +1,64 @@
 From: "Jasper Chan" <jasperchan515@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.cutie: init at 0.3.2
-Date: Fri, 30 Jan 2026 22:04:17 +0000
-Message-ID: <485482.patch.529c164eab95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.error-helper: init at 1.5
+Date: Fri, 30 Jan 2026 22:04:18 +0000
+Message-ID: <485482.patch.0cb26dfee792@nixpkgs.nixlore.dev>
 In-Reply-To: <485482@nixpkgs.nixlore.dev>
 References: <485482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482/commits/529c164eab959438d68274645b5e399ecd71fe26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482/commits/0cb26dfee7928c2645a4955ce8d9530fcf91fe9f
 X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cutie/default.nix          | 61 +++++++++++++++++++
+ .../python-modules/error-helper/default.nix   | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/cutie/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/error-helper/default.nix
 
-diff --git a/pkgs/development/python-modules/cutie/default.nix b/pkgs/development/python-modules/cutie/default.nix
+diff --git a/pkgs/development/python-modules/error-helper/default.nix b/pkgs/development/python-modules/error-helper/default.nix
 new file mode 100644
-index 000000000000..60025fa60a4c
+index 000000000000..4a93a3df9655
 --- /dev/null
-+++ b/pkgs/development/python-modules/cutie/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/error-helper/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +
 +  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  readchar,
-+  colorama,
-+
-+  # tests
-+  pytestCheckHook,
++  hatchling,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "cutie";
-+  version = "0.3.2";
++  pname = "error-helper";
++  version = "1.5";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "kamik423";
-+    repo = "cutie";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Z9GNvTrCgb+EDqlhHcOjn78Pli0Uc1HuVN2FrjTQobs=";
++  # GitHub source doesn't build correctly (fails imports check)
++  src = fetchPypi {
++    inherit (finalAttrs) version;
++    pname = "error_helper";
++    hash = "sha256-7kbzGmidsZzhoE5p9Ddjn6oDc+HUzkN02ykS0e0JodY=";
 +  };
 +
-+  # https://docs.python.org/3/whatsnew/3.12.html#whatsnew312-removed-imp
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "import imp" "import types" \
-+      --replace-fail \
-+        'cutie = imp.new_module("cutie")' \
-+        'cutie = types.ModuleType("cutie")'
-+  '';
-+
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
 +
-+  dependencies = [
-+    colorama
-+    readchar
-+  ];
++  # No tests in the Pypi archive.
++  doCheck = false;
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "cutie" ];
++  pythonImportsCheck = [ "error_helper" ];
 +
 +  meta = {
-+    description = "Command line User Tools for Input Easification";
-+    homepage = "https://github.com/kamik423/cutie";
-+    changelog = "https://github.com/kamik423/cutie/releases/tag/${finalAttrs.src.tag}";
++    description = "Minimalistic python module to print colorful messages";
++    homepage = "https://github.com/30350n/error_helper";
++    changelog = "https://github.com/30350n/error_helper/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      gigahawk
@@ -86,15 +66,15 @@ index 000000000000..60025fa60a4c
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33eb3cf94660..de72f0a01754 100644
+index de72f0a01754..d7a7653893cc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3452,6 +3452,8 @@ self: super: with self; {
+@@ -5122,6 +5122,8 @@ self: super: with self; {
  
-   cut-cross-entropy = callPackage ../development/python-modules/cut-cross-entropy { };
+   eradicate = callPackage ../development/python-modules/eradicate { };
  
-+  cutie = callPackage ../development/python-modules/cutie { };
++  error-helper = callPackage ../development/python-modules/error-helper { };
 +
-   cv2-enumerate-cameras = callPackage ../development/python-modules/cv2-enumerate-cameras { };
+   es-client = callPackage ../development/python-modules/es-client { };
  
-   cvelib = callPackage ../development/python-modules/cvelib { };
+   escapism = callPackage ../development/python-modules/escapism { };
