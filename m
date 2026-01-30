@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau-lsp: 1.60.1 -> 1.61.0
-Date: Fri, 30 Jan 2026 20:50:00 +0000
-Message-ID: <485464.patch.9b5184736230@nixpkgs.nixlore.dev>
-In-Reply-To: <485464@nixpkgs.nixlore.dev>
-References: <485464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.dvc-webdav: 3.0.0 -> 3.0.1
+Date: Fri, 30 Jan 2026 20:50:14 +0000
+Message-ID: <485463.c3825676134@nixpkgs.nixlore.dev>
+In-Reply-To: <485463@nixpkgs.nixlore.dev>
+References: <485463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485464/commits/9b518473623006615551078141b10a35739bda37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485463#issuecomment-3825676134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau-lsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-index a604a4d3ac20..7d1cef370770 100644
---- a/pkgs/by-name/lu/luau-lsp/package.nix
-+++ b/pkgs/by-name/lu/luau-lsp/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luau-lsp";
--  version = "1.60.1";
-+  version = "1.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "JohnnyMorganz";
-     repo = "luau-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-UoitFmn+1bHhQ2oqt1z50iU0Hx7pS4nact+3C8V8WzE=";
-+    hash = "sha256-v3ouLDsJkOc1WsgH39HsPTMxhIYjKfLDY78RWtF6Zrg=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485463`
+Commit: `260446fdd7965e065cd216751c6f48df48a5a434`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.dvc-webdav
+- python313Packages.dvc-webdav.dist
+- python314Packages.dvc-webdav
+- python314Packages.dvc-webdav.dist
