@@ -1,17 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh: fails to build with dynamic dhcp hostname
-Date: Fri, 30 Jan 2026 06:31:30 +0000
-Message-ID: <484623.c3822102153@nixpkgs.nixlore.dev>
-In-Reply-To: <484623@nixpkgs.nixlore.dev>
-References: <484623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lispPackages: update to Quicklisp 2026 01 01
+Date: Fri, 30 Jan 2026 06:35:57 +0000
+Message-ID: <484607.merged.1769754957@nixpkgs.nixlore.dev>
+In-Reply-To: <484607@nixpkgs.nixlore.dev>
+References: <484607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484623#issuecomment-3822102153
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484607
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my proposal, evals fqdn hostname at run-time, should keep the initial intention of https://github.com/NixOS/nixpkgs/pull/223214 but not static at build-time, results in dynamic runtime correct value 
-
-https://github.com/NixOS/nixpkgs/pull/485244
+Merged into staging as 9dabc53ad556a52672af5a499186c93fa00b1dff.
