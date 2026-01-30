@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-30
+Subject: Re: [PATCH 0/1] lazarus: 4.0-0 -> 4.4-0
 Date: Fri, 30 Jan 2026 19:30:47 +0000
-Message-ID: <485381.c3825368715@nixpkgs.nixlore.dev>
-In-Reply-To: <485381@nixpkgs.nixlore.dev>
-References: <485381@nixpkgs.nixlore.dev>
+Message-ID: <485409.c3825368693@nixpkgs.nixlore.dev>
+In-Reply-To: <485409@nixpkgs.nixlore.dev>
+References: <485409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485381#issuecomment-3825368715
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485409#issuecomment-3825368693
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review --package linux_xanmod_latest --package linux_xanmod`
-Commit: `ee4fd6f530f3c700420b80714776fc619da82ab3`
+Command: `nixpkgs-review pr 485409`
+Commit: `eeb1bdb73fd7e470b3e57beb0834f982c1694c06`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 17 packages built:
 
-- linux_xanmod
-- linux_xanmod.dev (linux_xanmod.dev.dev, linux_xanmod.dev.modules)
-- linux_xanmod.modules (linux_xanmod.modules.dev, linux_xanmod.modules.modules)
-- linux_xanmod_latest
-- linux_xanmod_latest.dev (linux_xanmod_latest.dev.dev, linux_xanmod_latest.dev.modules)
-- linux_xanmod_latest.modules (linux_xanmod_latest.modules.dev, linux_xanmod_latest.modules.modules)
+- cqrlog
+- cudatext (cudatext-qt)
+- cudatext-gtk
+- ddrescueview
+- doublecmd
+- goverlay
+- goverlay.man
+- kdePackages.libqtpas (qt6Packages.libqtpas)
+- lazarus
+- lazarus-qt5
+- lazarus-qt6
+- lazpaint
+- libsForQt5.libqtpas (plasma5Packages.libqtpas)
+- pascube
+- peazip
+- tomboy-ng
+- transgui
