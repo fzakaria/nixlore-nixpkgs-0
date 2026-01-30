@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: Support Community Nodes in the n8n Module
-Date: Thu, 29 Jan 2026 22:24:10 +0000
-Message-ID: <435198.closed.1769725450@nixpkgs.nixlore.dev>
-In-Reply-To: <435198@nixpkgs.nixlore.dev>
-References: <435198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kiesel: init (try 2)
+Date: Fri, 30 Jan 2026 20:39:00 +0000
+Message-ID: <435324.closed.1769805540@nixpkgs.nixlore.dev>
+In-Reply-To: <435324@nixpkgs.nixlore.dev>
+References: <435324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/435198
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435324
+X-GitHub-Login: MultisampledNight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
