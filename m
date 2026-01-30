@@ -1,17 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: assetripper: opening files not possible
-Date: Fri, 30 Jan 2026 15:56:11 +0000
-Message-ID: <484171.c3824435618@nixpkgs.nixlore.dev>
-In-Reply-To: <484171@nixpkgs.nixlore.dev>
-References: <484171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_or-tools:_9.14_=E2=86=92_9.15?=
+Date: Fri, 30 Jan 2026 16:41:43 +0000
+Message-ID: <484249.closed.1769791303@nixpkgs.nixlore.dev>
+In-Reply-To: <484249@nixpkgs.nixlore.dev>
+References: <484249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484171#issuecomment-3824435618
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@YoshiRulz since stable was reverted, we need to backport the unstable update that fixed this, but the bot very likely wont be able to do that itself. 
-
-If you can make the PR that would be awesome, im kinda busy for the next few days. I can review and test, but have no time to setup the PR and respond to feedback
+Closed without merging.
