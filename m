@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "davidkern" <davidkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crowdsec-firewall-bouncer: use cscli from the nix store instead of /run/current-system/sw/bin
-Date: Thu, 29 Jan 2026 20:00:46 +0000
-Message-ID: <476312.c3819999833@nixpkgs.nixlore.dev>
-In-Reply-To: <476312@nixpkgs.nixlore.dev>
-References: <476312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracy: 0.11.1 -> {0.11.1, 0.12.2, 0.13.1}
+Date: Fri, 30 Jan 2026 02:29:43 +0000
+Message-ID: <476455.c3821430063@nixpkgs.nixlore.dev>
+In-Reply-To: <476455@nixpkgs.nixlore.dev>
+References: <476455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476312#issuecomment-3819999833
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476455#issuecomment-3821430063
+X-GitHub-Login: davidkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> If latest compiles ok I would leave it unpinned.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2756
+It did. supercell-wx tracks latest tracy.
+
+No other blockers remain on this PR as far as I am aware.
