@@ -1,49 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkrun: 1.15.1 -> 1.17.0
-Date: Fri, 30 Jan 2026 23:22:15 +0000
-Message-ID: <485411.c3826388413@nixpkgs.nixlore.dev>
-In-Reply-To: <485411@nixpkgs.nixlore.dev>
-References: <485411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/oci-containers:_set_Restart_to_on-failure?= =?utf-8?q?_when_autoStart_is_dis=E2=80=A6?=
+Date: Fri, 30 Jan 2026 23:22:43 +0000
+Message-ID: <485421.rc2748353537@nixpkgs.nixlore.dev>
+In-Reply-To: <485421.patch.f32dc452c8f2@nixpkgs.nixlore.dev>
+References: <485421@nixpkgs.nixlore.dev> <485421.patch.f32dc452c8f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485411#issuecomment-3826388413
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485421#discussion_r2748353537
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#485411](https://github.com/NixOS/nixpkgs/pull/485411)
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -536,7 +536,7 @@ let
+>          ExecStartPre = [ "${preStartScript}/bin/pre-start" ];
+>          TimeoutStartSec = 0;
+>          TimeoutStopSec = 120;
+> -        Restart = "always";
+> +        Restart = if container.autoStart then "always" else "on-failure";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Is setting this to "always" actually necessary for `autoStart` to do its job? If yes, then this needs a comment explaining why. If not, then I'd suggest just simplifying the code:
 
-Command: `nixpkgs-review pr 485411`
-Commit: [`8c46221c61c3b7c5c40546ae243ca900540fc351`](https://github.com/NixOS/nixpkgs/commit/8c46221c61c3b7c5c40546ae243ca900540fc351) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c46221c61c3b7c5c40546ae243ca900540fc351..pull/485411/head))
-Merge: [`d5c3db4c5158702e688a7b2964c0a09822ca4467`](https://github.com/NixOS/nixpkgs/commit/d5c3db4c5158702e688a7b2964c0a09822ca4467)
 
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/21533241468
+```suggestion
+        Restart = "on-failure";
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- krunvm
-- libkrun
-- libkrun-sev
-- libkrun-sev.dev
-- libkrun-tdx
-- libkrun-tdx.dev
-- libkrun.dev
-- libkrunfw
-- muvm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- krunvm
-- libkrun
-- libkrun.dev
-- libkrunfw
-- muvm
+IMHO, "on-failure" seems like a more sane default anyways.
