@@ -1,12 +1,12 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve networking.wireless chapter
-Date: Fri, 30 Jan 2026 23:01:11 +0000
-Message-ID: <483534.rc2748312233@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 23:24:04 +0000
+Message-ID: <483534.rc2748358902@nixpkgs.nixlore.dev>
 In-Reply-To: <483534.rc2746152639@nixpkgs.nixlore.dev>
 References: <483534@nixpkgs.nixlore.dev> <483534.rc2746152639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483534#discussion_r2748312233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483534#discussion_r2748358902
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +or
 > +```ShellSession
 
-It's the same thing [apparently](https://github.com/highlightjs/highlight.js/blob/5697ae5187746c24732e62cd625f3f83004a44ce/src/languages/shell.js#L15). Both are in use in the manual.
+I've switched to console which is more common.
