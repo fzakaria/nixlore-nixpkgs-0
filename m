@@ -1,15 +1,19 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "argosnothing" <argosnothing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.1.90 -> 0.1.97
-Date: Fri, 30 Jan 2026 02:23:07 +0000
-Message-ID: <484812.c3821412132@nixpkgs.nixlore.dev>
-In-Reply-To: <484812@nixpkgs.nixlore.dev>
-References: <484812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mangowc: import module
+Date: Fri, 30 Jan 2026 02:56:19 +0000
+Message-ID: <484963.r3726077938@nixpkgs.nixlore.dev>
+In-Reply-To: <484963@nixpkgs.nixlore.dev>
+References: <484963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484812#issuecomment-3821412132
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484963#pullrequestreview-3726077938
+X-GitHub-Login: argosnothing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fresh-editor v0.1.97 is released, can you update to it directly?
+Approved.
+
+Original pr for mango module never actually included this file. looks good to me now.
+
+Reviewed-by: argosnothing <argosnothing@users.noreply.github.com>
