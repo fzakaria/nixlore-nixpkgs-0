@@ -1,33 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/49] libkrunfw: move NIX_CFLAGS_COMPILE into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:11:15 +0000
-Message-ID: <485484.patch.58b3b39d3a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/49] libnop: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:11:16 +0000
+Message-ID: <485484.patch.56cab98ac716@nixpkgs.nixlore.dev>
 In-Reply-To: <485484@nixpkgs.nixlore.dev>
 References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/58b3b39d3a04232b49122a8defcf930e53d57664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/56cab98ac7166693cacf6707bdd338f7489ff9f5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libkrunfw/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libnop/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libkrunfw/package.nix b/pkgs/by-name/li/libkrunfw/package.nix
-index 2977487ee116..a9b1bcf73e2c 100644
---- a/pkgs/by-name/li/libkrunfw/package.nix
-+++ b/pkgs/by-name/li/libkrunfw/package.nix
-@@ -65,7 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/li/libnop/package.nix b/pkgs/by-name/li/libnop/package.nix
+index fab806cb10d8..c626e0833fc8 100644
+--- a/pkgs/by-name/li/libnop/package.nix
++++ b/pkgs/by-name/li/libnop/package.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ gtest ];
+ 
+   # Add optimization flags to address _FORTIFY_SOURCE warning
+-  NIX_CFLAGS_COMPILE = [
++  env.NIX_CFLAGS_COMPILE = toString [
+     "-O1"
+     "-std=c++17"
    ];
- 
-   # Fixes https://github.com/containers/libkrunfw/issues/55
--  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.targetPlatform.isAarch64 "-march=armv8-a+crypto";
-+  env = lib.optionalAttrs stdenv.targetPlatform.isAarch64 {
-+    NIX_CFLAGS_COMPILE = "-march=armv8-a+crypto";
-+  };
- 
-   enableParallelBuilding = true;
- 
