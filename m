@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 2.3.5 -> 2.4.0
-Date: Fri, 30 Jan 2026 20:53:22 +0000
-Message-ID: <485460.c3825685661@nixpkgs.nixlore.dev>
-In-Reply-To: <485460@nixpkgs.nixlore.dev>
-References: <485460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numbat: 1.19.0 -> 1.20.0
+Date: Fri, 30 Jan 2026 20:55:50 +0000
+Message-ID: <485286.merged.1769806550@nixpkgs.nixlore.dev>
+In-Reply-To: <485286@nixpkgs.nixlore.dev>
+References: <485286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485460#issuecomment-3825685661
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like the commit message should be something more about this updating the _default_ zfs. e.g. `zfs: update default to zfs_2_4`
+Merged into master as 9808d48a55fba40f2f615400803943334287a98b.
