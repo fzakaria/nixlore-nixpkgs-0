@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Fri, 30 Jan 2026 21:08:20 +0000
-Message-ID: <485407.rc2747989464@nixpkgs.nixlore.dev>
-In-Reply-To: <485407.rc2747842308@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev> <485407.rc2747842308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: fix single plugin update message
+Date: Fri, 30 Jan 2026 21:08:55 +0000
+Message-ID: <485387.merged.1769807335@nixpkgs.nixlore.dev>
+In-Reply-To: <485387@nixpkgs.nixlore.dev>
+References: <485387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2747989464
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485387
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      "sha256-PCzuuPWqJW7FfGOTcFi0TKFV6TlPcwjyIQz88tsBgtM="
-> +    else
-> +      "sha256-P7iHHbnuOMS8dV72FdrZVI7X9yCAYjvuRaCWPqu/Qvs=";
-> +
-> +  pnpmDeps = fetchPnpmDeps {
-> +    inherit (finalAttrs) pname version src;
-> +    pnpm = pnpm_10;
-> +    fetcherVersion = 1;
-
-You should always use the latest version.
+Merged into master as 23368875d3cc823e22e530ec1fd4c94d09b4d029.
