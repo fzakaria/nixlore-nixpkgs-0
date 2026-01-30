@@ -1,49 +1,44 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.anyio: Disable load-sensitive tests on all platforms
-Date: Fri, 30 Jan 2026 14:37:42 +0000
-Message-ID: <485354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.anyio: Disable load-sensitive tests on all platforms
+Date: Fri, 30 Jan 2026 14:37:43 +0000
+Message-ID: <485354.patch.189c58dba0fc@nixpkgs.nixlore.dev>
+In-Reply-To: <485354@nixpkgs.nixlore.dev>
+References: <485354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485354/commits/189c58dba0fcbae82da63df955fd3b9aee3b4e46
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were initially disabled only on Darwin in #401877, but based on the :+1:s on https://github.com/NixOS/nixpkgs/pull/401877#issuecomment-3070193710, ppl were running into these outside of Darwin too. Personally, I'm running into these on my powerpc64 machine, where pretty much everything can be considered a heavy load.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] powerpc64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485354
-base-commit: 79424fc2c33ff651771697ab2e7625751ce9c7d1
+ pkgs/development/python-modules/anyio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index a7ac1fd494ce..d595b88e80e7 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -98,10 +98,6 @@ buildPythonPackage rec {
+     "test_keyboardinterrupt_during_test"
+     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
+     "test_multiple_threads"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
+-    "test_is_block_device"
+ 
+     # These tests become flaky under heavy load
+     "test_asyncio_run_sync_called"
+@@ -109,6 +105,10 @@ buildPythonPackage rec {
+     "test_run_in_custom_limiter"
+     "test_cancel_from_shielded_scope"
+     "test_start_task_soon_cancel_later"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
++    "test_is_block_device"
+ 
+     # AssertionError: assert 'wheel' == 'nixbld'
+     "test_group"
