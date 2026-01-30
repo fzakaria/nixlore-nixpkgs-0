@@ -1,18 +1,19 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aspell: No modes
-Date: Fri, 30 Jan 2026 16:12:39 +0000
-Message-ID: <476684.c3824514050@nixpkgs.nixlore.dev>
-In-Reply-To: <476684@nixpkgs.nixlore.dev>
-References: <476684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mstpd: 0.0.8 -> 0.1.0 (fixes nixosTests.containers-restart_networking)
+Date: Fri, 30 Jan 2026 16:31:50 +0000
+Message-ID: <476636.c3824615959@nixpkgs.nixlore.dev>
+In-Reply-To: <476636@nixpkgs.nixlore.dev>
+References: <476636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476684#issuecomment-3824514050
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476636#issuecomment-3824615959
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/411500
-This might be the pr caused the breakage of aspellWithDicts
+> I believe we do, but I think we should get it from here [...]
 
-`WARNING: Unable to enter Nroff mode: Unknown mode: "nroff".)`
+Hmm, but that can't work, can it? 🤔 -- it seems the kernel is hard-coded to look at `/sbin`:
+
+https://github.com/torvalds/linux/blob/928990631327cf00a9195e30fa22f7ae5f8d7e67/net/bridge/br_private.h#L51
