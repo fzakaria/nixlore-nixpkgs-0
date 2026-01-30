@@ -1,17 +1,56 @@
-From: "vicgeentor" <vicgeentor@users.noreply.github.com>
+From: "TheK0tYaRa" <TheK0tYaRa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: fix failing dependency (ffmpeg)
-Date: Fri, 30 Jan 2026 00:16:48 +0000
-Message-ID: <485120.c3821072868@nixpkgs.nixlore.dev>
-In-Reply-To: <485120@nixpkgs.nixlore.dev>
-References: <485120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yt-dlp updated since it got 403 issues on youtube
+Date: Fri, 30 Jan 2026 00:17:44 +0000
+Message-ID: <485183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485120#issuecomment-3821072868
-X-GitHub-Login: vicgeentor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183
+X-GitHub-Login: TheK0tYaRa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could we apply it directly to the ffmpeg package?
+## Things done
+Bumped:
+yt-dlp to 2026.01.29
+yt-dlp.ejs to 0.4.0
 
-I think this is the best way, yes. If you look at the package definition of ffmpeg they do a lot of patching based on the version. That approach would be perfect here. I can do that tomorrow and make a different PR. The affected packages that use ffmpeg_7-full might need to change their ffmpeg version override hash. I'll take a look at that as well, if nobody has done it by the time I can work on this.
+Reason:
+https://github.com/yt-dlp/yt-dlp/issues/15712
+
+Changelog:
+https://github.com/yt-dlp/yt-dlp/releases/tag/2026.01.29
+https://github.com/yt-dlp/ejs/releases/tag/0.4.0
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485183
+base-commit: 29cbd6421005072afcbc7185031ff704c6804957
