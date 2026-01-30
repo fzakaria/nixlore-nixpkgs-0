@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/odoo: disable the database manager by default
-Date: Fri, 30 Jan 2026 23:54:14 +0000
-Message-ID: <485454.merged.1769817254@nixpkgs.nixlore.dev>
-In-Reply-To: <485454@nixpkgs.nixlore.dev>
-References: <485454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.4.2 -> 0.4.3
+Date: Fri, 30 Jan 2026 23:54:30 +0000
+Message-ID: <485500.merged.1769817270@nixpkgs.nixlore.dev>
+In-Reply-To: <485500@nixpkgs.nixlore.dev>
+References: <485500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485454
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485500
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 614bf183bad0e7297b5ed0692d589b5b4613f210.
+Merged into master as 0091658db4252cf27a7422bb4b9045d84fb2698c.
