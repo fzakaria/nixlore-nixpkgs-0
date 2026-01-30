@@ -1,133 +1,138 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] contract for secrets: init
-Date: Fri, 30 Jan 2026 20:04:48 +0000
-Message-ID: <485453.patch.ab72ed6346c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] hardcoded-secret: new contract for secrets consumer
+Date: Fri, 30 Jan 2026 20:04:49 +0000
+Message-ID: <485453.patch.45bcadf48203@nixpkgs.nixlore.dev>
 In-Reply-To: <485453@nixpkgs.nixlore.dev>
 References: <485453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/ab72ed6346c7b94dbac587208c6b5f803bece4ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/45bcadf48203f122e04be3a2ae54da66d78b2d61
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/contracts/default.nix |  1 +
- lib/contracts/secrets.nix | 97 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 98 insertions(+)
- create mode 100644 lib/contracts/secrets.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/testing/hardcoded-secret.nix | 100 +++++++++++++++++++++
+ 2 files changed, 101 insertions(+)
+ create mode 100644 nixos/modules/testing/hardcoded-secret.nix
 
-diff --git a/lib/contracts/default.nix b/lib/contracts/default.nix
-index 62413651c69c..8760cdce2e48 100644
---- a/lib/contracts/default.nix
-+++ b/lib/contracts/default.nix
-@@ -43,4 +43,5 @@ let
-     };
- in
- {
-+  secrets = importContract ./secrets.nix;
- }
-diff --git a/lib/contracts/secrets.nix b/lib/contracts/secrets.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f0beafd77364..b81c5ed28956 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1941,6 +1941,7 @@
+   ./tasks/stratis.nix
+   ./tasks/swraid.nix
+   ./tasks/trackpoint.nix
++  ./testing/hardcoded-secret.nix
+   ./testing/service-runner.nix
+   ./virtualisation/amazon-options.nix
+   ./virtualisation/appvm.nix
+diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
 new file mode 100644
-index 000000000000..eebc77f95255
+index 000000000000..6ce4acd099e8
 --- /dev/null
-+++ b/lib/contracts/secrets.nix
-@@ -0,0 +1,97 @@
-+{ lib }:
++++ b/nixos/modules/testing/hardcoded-secret.nix
+@@ -0,0 +1,100 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
 +let
-+  inherit (lib) mkOption;
-+  inherit (lib.types) listOf submodule str;
++  cfg = config.testing.hardcoded-secret;
++
++  inherit (lib) mapAttrs' mkOption nameValuePair;
++  inherit (lib.types)
++    attrsOf
++    nullOr
++    str
++    submodule
++    ;
++  inherit (pkgs) writeText;
 +in
 +{
-+  mkConsumerOptions =
-+    {
-+      mode ? "0400",
-+      owner ? "root",
-+      group ? "root",
-+      restartUnits ? [ ],
-+    }:
-+    mkOption {
-+      description = ''
-+        Consumer part of the contract for secrets.
-+      '';
-+
-+      default = { };
-+
-+      type = submodule {
-+        options = {
-+          mode = mkOption {
-+            description = ''
-+              Mode the secret file must have.
-+            '';
-+            type = str;
-+            default = mode;
++  options.testing.hardcoded-secret = mkOption {
++    default = { };
++    description = ''
++      Hardcoded secrets. These should only be used in tests.
++    '';
++    example = lib.literalExpression ''
++      {
++        mySecret = {
++          input = {
++            user = "me";
++            mode = "0400";
++            restartUnits = [ "myservice.service" ];
 +          };
-+
-+          owner = mkOption {
-+            description = ''
-+              Linux user that must own the secret file.
-+            '';
-+            type = str;
-+            default = owner;
-+          };
-+
-+          group = mkOption {
-+            description = ''
-+              Linux group that must own the secret file.
-+            '';
-+            type = str;
-+            default = group;
-+          };
-+
-+          restartUnits = mkOption {
-+            description = ''
-+              Systemd units to restart after the secret is updated.
-+            '';
-+            type = listOf str;
-+            default = restartUnits;
-+          };
++          settings.content = "My Secret";
 +        };
-+      };
-+    };
-+
-+  mkProviderOptions =
-+    {
-+      path ? null,
-+    }:
-+    mkOption {
-+      description = ''
-+        Providers part of the contract for secrets.
-+      '';
-+
-+      default = { };
-+
-+      type = submodule {
-+        options = {
-+          path = mkOption (
-+            {
-+              type = lib.types.str;
++      }
++    '';
++    type = attrsOf (
++      submodule (
++        { name, ... }:
++        {
++          options = lib.contracts.secrets.mkProvider {
++            providerOptions = mkOption {
 +              description = ''
-+                Path to the file containing the secret generated out of band.
++                Settings specific to the hardcoded secrets module.
 +
-+                This path will exist after deploying to a target host,
-+                it is not available through the nix store.
++                Define either `content` or `source`.
 +              '';
-+            }
-+            // (
-+              if (path != null) then
-+                {
-+                  default = path;
-+                }
-+              else
-+                {
-+                  example = "/run/secrets/secret";
-+                }
-+            )
-+          );
-+        };
-+      };
-+    };
 +
-+  behaviorTest = import ./secrets/test.nix { inherit lib; };
++              type = submodule {
++                options = {
++                  content = mkOption {
++                    type = nullOr str;
++                    description = ''
++                      Content of the secret as a string.
++
++                      This will be stored in the nix store and should only be used for testing or maybe in dev.
++                    '';
++                    default = null;
++                  };
++
++                  source = mkOption {
++                    type = nullOr str;
++                    description = ''
++                      Source of the content of the secret as a path in the nix store.
++                    '';
++                    default = null;
++                  };
++                };
++              };
++            };
++
++            outputDefaults = {
++              path = "/run/hardcodedsecrets/hardcodedsecret_${name}";
++            };
++          };
++        }
++      )
++    );
++  };
++
++  config = {
++    system.activationScripts = mapAttrs' (
++      n: cfg':
++      let
++        source =
++          if cfg'.providerOptions.source != null then
++            cfg'.providerOptions.source
++          else
++            writeText "hardcodedsecret_${n}_content" cfg'.providerOptions.content;
++      in
++      nameValuePair "hardcodedsecret_${n}" ''
++        mkdir -p "$(dirname "${cfg'.output.path}")"
++        touch "${cfg'.output.path}"
++        chmod ${cfg'.input.mode} "${cfg'.output.path}"
++        chown ${cfg'.input.owner}:${cfg'.input.group} "${cfg'.output.path}"
++        cp ${source} "${cfg'.output.path}"
++      ''
++    ) cfg;
++  };
 +}
