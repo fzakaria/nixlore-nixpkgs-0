@@ -1,29 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AucaCoyan" <AucaCoyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
-Date: Fri, 30 Jan 2026 14:46:23 +0000
-Message-ID: <484635.rc2746642686@nixpkgs.nixlore.dev>
-In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
-References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
+Date: Fri, 30 Jan 2026 14:59:12 +0000
+Message-ID: <485015.rc2746691358@nixpkgs.nixlore.dev>
+In-Reply-To: <485015.rc2746438197@nixpkgs.nixlore.dev>
+References: <485015@nixpkgs.nixlore.dev> <485015.rc2746438197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2746642686
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015#discussion_r2746691358
+X-GitHub-Login: AucaCoyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -444,6 +444,12 @@ in
->      '';
->    };
->  
-> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
-> +    postConfigure = ''
-> +      rockspecFilename=rockspec/''${rockspecFilename}
+> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
+> @@ -160,6 +160,5 @@ stdenv.mkDerivation (finalAttrs: {
+>        "aarch64-darwin"
+>        "x86_64-darwin"
+>      ];
+> -    knownVulnerabilities = [ "Electron version 32 is EOL" ];
 
-we cant help if you withhold information:
-- what command did you run
-- how did it fail ?
-
-I ran the updater yesterday and it updated all lua packages just fine. There seems to be a problem when lix is in use though.
-the way you packaged maybe works now but it might break for the next person trying to update it.
+whoops, I didn't read that right!.
+Thanks, re added
