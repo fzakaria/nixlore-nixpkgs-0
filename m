@@ -1,30 +1,17 @@
-From: "Ignacio Perez" <ignacio@feuer.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cartero: add _0xErwin1 to maintainers
-Date: Fri, 30 Jan 2026 11:54:36 +0000
-Message-ID: <485300.patch.6c3c0d8107dc@nixpkgs.nixlore.dev>
-In-Reply-To: <485300@nixpkgs.nixlore.dev>
-References: <485300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grub2: pull in more xfs patches
+Date: Fri, 30 Jan 2026 11:55:47 +0000
+Message-ID: <485299.r3727866964@nixpkgs.nixlore.dev>
+In-Reply-To: <485299@nixpkgs.nixlore.dev>
+References: <485299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485300/commits/6c3c0d8107dc410e172723e716ca2c2bf1b05511
-X-GitHub-Login: 0xErwin1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485299#pullrequestreview-3727866964
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cartero/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/ca/cartero/package.nix b/pkgs/by-name/ca/cartero/package.nix
-index a80124417b7b..6eac5f87ae69 100644
---- a/pkgs/by-name/ca/cartero/package.nix
-+++ b/pkgs/by-name/ca/cartero/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       aleksana
-       amerino
-+      _0xErwin1
-     ];
-     platforms = lib.platforms.linux;
-   };
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
