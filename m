@@ -1,64 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: move environment variables into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:46:58 +0000
-Message-ID: <485492.patch.16e2b28230f0@nixpkgs.nixlore.dev>
-In-Reply-To: <485492@nixpkgs.nixlore.dev>
-References: <485492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] freenet: 1503 -> 1504
+Date: Fri, 30 Jan 2026 22:47:00 +0000
+Message-ID: <485472.r3730779730@nixpkgs.nixlore.dev>
+In-Reply-To: <485472@nixpkgs.nixlore.dev>
+References: <485472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485492/commits/16e2b28230f0af67043d67bedc54ff8728d651c9
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485472#pullrequestreview-3730779730
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 33 +++++++++++++++------------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index 998050399cda..7be6d4b54b5e 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -187,23 +187,26 @@ stdenv.mkDerivation (finalAttrs: {
-     && (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
-     && !stdenv.hostPlatform.isAarch32;
- 
--  # Prevents attempts of running 'help2man' on cross-built binaries.
--  PERL = if isCross then "missing" else null;
--
-   enableParallelBuilding = true;
- 
--  NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
--  FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
--  env.NIX_CFLAGS_COMPILE = toString (
--    [ ]
--    # Work around a bogus warning in conjunction with musl.
--    ++ optional stdenv.hostPlatform.isMusl "-Wno-error"
--    ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0"
--    # gnulib does not consider Clang-specific warnings to be bugs:
--    # https://lists.gnu.org/r/bug-gnulib/2025-06/msg00325.html
--    # TODO: find out why these are happening on cygwin, which is gcc
--    ++ optional (stdenv.cc.isClang || stdenv.hostPlatform.isCygwin) "-Wno-error=format-security"
--  );
-+  env = {
-+    NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
-+    FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
-+    NIX_CFLAGS_COMPILE = toString (
-+      [ ]
-+      # Work around a bogus warning in conjunction with musl.
-+      ++ optional stdenv.hostPlatform.isMusl "-Wno-error"
-+      ++ optional stdenv.hostPlatform.isAndroid "-D__USE_FORTIFY_LEVEL=0"
-+      # gnulib does not consider Clang-specific warnings to be bugs:
-+      # https://lists.gnu.org/r/bug-gnulib/2025-06/msg00325.html
-+      # TODO: find out why these are happening on cygwin, which is gcc
-+      ++ optional (stdenv.cc.isClang || stdenv.hostPlatform.isCygwin) "-Wno-error=format-security"
-+    );
-+  }
-+  // optionalAttrs isCross {
-+    # Prevents attempts of running 'help2man' on cross-built binaries.
-+    PERL = "missing";
-+  };
- 
-   # Works around a bug with 8.26:
-   # Makefile:3440: *** Recursive variable 'INSTALL' references itself (eventually).  Stop.
+Reviewed-by: nagy <nagy@users.noreply.github.com>
