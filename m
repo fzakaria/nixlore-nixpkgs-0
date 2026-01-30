@@ -1,51 +1,28 @@
-From: "nemonical" <admin@nemonical.art>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freenet: 1503 -> 1504
-Date: Fri, 30 Jan 2026 21:37:57 +0000
-Message-ID: <485472.patch.4c11bfeaacf0@nixpkgs.nixlore.dev>
-In-Reply-To: <485472@nixpkgs.nixlore.dev>
-References: <485472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 3.3.0 -> 3.4.0
+Date: Fri, 30 Jan 2026 21:38:20 +0000
+Message-ID: <485408.c3825886450@nixpkgs.nixlore.dev>
+In-Reply-To: <485408@nixpkgs.nixlore.dev>
+References: <485408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485472/commits/4c11bfeaacf0ed9b1d1930aa4238d2aabc375c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485408#issuecomment-3825886450
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49ca79d452c57fe18f4b03b04fecc17b4369c31e)
----
- pkgs/by-name/fr/freenet/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@wilhelmines wants to merge this PR.
 
-diff --git a/pkgs/by-name/fr/freenet/package.nix b/pkgs/by-name/fr/freenet/package.nix
-index 394a76eab253..0fd742f85905 100644
---- a/pkgs/by-name/fr/freenet/package.nix
-+++ b/pkgs/by-name/fr/freenet/package.nix
-@@ -26,8 +26,8 @@ let
-     name = "freenet-seednodes";
-     owner = "hyphanet";
-     repo = "seedrefs";
--    rev = "8e8b3574b63e649e03f67d23d3dfa461b7a0ba4a";
--    hash = "sha256-OCXBfhgheOH8XZjUhvJpNQ1I73rCwUfgyl/xkZt3JeM=";
-+    rev = "b34dbc4d021c58c4a108214a71a9e1ab986c4e14";
-+    hash = "sha256-c04gKNPZtiIdmKmPJ71iXIEXzOoBMw32I2rAsN1+a8Q=";
-     postFetch = ''
-       cat $out/* > $out/seednodes.fref
-     '';
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "freenet";
--  version = "01503";
-+  version = "01504";
- 
-   src = fetchFromGitHub {
--    owner = "freenet";
-+    owner = "hyphanet";
-     repo = "fred";
-     tag = "build${version}";
--    hash = "sha256-SjHQssCwPjSoaxsLmaov4bRoz+6XSlHfiOoxWxlRn60=";
-+    hash = "sha256-a+yRsJ4+gi2UiVeWLsbTgFbzekCSnOJO++9fLVWX0C0=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wilhelmines is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
