@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
-Date: Fri, 30 Jan 2026 23:24:42 +0000
-Message-ID: <484662.merged.1769815482@nixpkgs.nixlore.dev>
-In-Reply-To: <484662@nixpkgs.nixlore.dev>
-References: <484662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
+Date: Fri, 30 Jan 2026 23:27:33 +0000
+Message-ID: <485055.merged.1769815653@nixpkgs.nixlore.dev>
+In-Reply-To: <485055@nixpkgs.nixlore.dev>
+References: <485055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485055
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 67fa80da9252460b7fba9fa0b64227f5abfb5b87.
+Merged into master as 8564d174c3a78e0c784a8ecc4888aa5d8047acd3.
