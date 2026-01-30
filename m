@@ -1,15 +1,15 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
-Date: Fri, 30 Jan 2026 23:27:33 +0000
-Message-ID: <485055.merged.1769815653@nixpkgs.nixlore.dev>
-In-Reply-To: <485055@nixpkgs.nixlore.dev>
-References: <485055@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openssl_1_1 (for sublime4)
+Date: Fri, 30 Jan 2026 23:27:35 +0000
+Message-ID: <485027.closed.1769815655@nixpkgs.nixlore.dev>
+In-Reply-To: <485027@nixpkgs.nixlore.dev>
+References: <485027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485027
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8564d174c3a78e0c784a8ecc4888aa5d8047acd3.
+Closed.
