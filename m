@@ -1,17 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
-Date: Fri, 30 Jan 2026 14:43:31 +0000
-Message-ID: <484662.c3824123018@nixpkgs.nixlore.dev>
-In-Reply-To: <484662@nixpkgs.nixlore.dev>
-References: <484662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Fri, 30 Jan 2026 14:46:23 +0000
+Message-ID: <484635.rc2746642686@nixpkgs.nixlore.dev>
+In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3824123018
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2746642686
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've pulled out the Lua 5.5 fix into #485353, which targets `staging`, as it rebuilds all the Lua 5.5 packages. Marking this PR as draft for now. We can merge it when #485353 lands in `master`.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -444,6 +444,12 @@ in
+>      '';
+>    };
+>  
+> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
+> +    postConfigure = ''
+> +      rockspecFilename=rockspec/''${rockspecFilename}
 
-Another option for several of these "will merge in master when it lands" PRs would be just targeting `staging` so it happens automatically so they all just arrive together.
+we cant help if you withhold information:
+- what command did you run
+- how did it fail ?
+
+I ran the updater yesterday and it updated all lua packages just fine. There seems to be a problem when lix is in use though.
+the way you packaged maybe works now but it might break for the next person trying to update it.
