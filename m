@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] easyrpg-player: fix meta.mainProgram
-Date: Fri, 30 Jan 2026 13:20:55 +0000
-Message-ID: <485322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easyrpg-player: fix meta.mainProgram
+Date: Fri, 30 Jan 2026 13:20:56 +0000
+Message-ID: <485322.patch.8df5e0fabfaa@nixpkgs.nixlore.dev>
+In-Reply-To: <485322@nixpkgs.nixlore.dev>
+References: <485322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485322/commits/8df5e0fabfaa2b4c449fe4f011a9ed9988fb5f70
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #481539.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8251717ec76419c435f33732fa5b7e8e33dc995d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485322
-base-commit: ee19cd9893d4317475d420634f26305a4ac1139b
+ pkgs/by-name/ea/easyrpg-player/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ea/easyrpg-player/package.nix b/pkgs/by-name/ea/easyrpg-player/package.nix
+index 7174c5be81c5..7938b789d073 100644
+--- a/pkgs/by-name/ea/easyrpg-player/package.nix
++++ b/pkgs/by-name/ea/easyrpg-player/package.nix
+@@ -126,6 +126,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+-    mainProgram = lib.optionalString stdenv.hostPlatform.isDarwin "EasyRPG Player";
++    mainProgram = if stdenv.hostPlatform.isDarwin then "EasyRPG Player" else "easyrpg-player";
+   };
+ }
