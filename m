@@ -1,63 +1,43 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.6 -> 8.4.9
+Subject: [PATCH 1/3] diffnav: 0.6.0 -> 0.7.0
 Date: Fri, 30 Jan 2026 15:57:14 +0000
-Message-ID: <485276.c3824439987@nixpkgs.nixlore.dev>
-In-Reply-To: <485276@nixpkgs.nixlore.dev>
-References: <485276@nixpkgs.nixlore.dev>
+Message-ID: <485382.patch.d254c4a2922f@nixpkgs.nixlore.dev>
+In-Reply-To: <485382@nixpkgs.nixlore.dev>
+References: <485382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485276#issuecomment-3824439987
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485382/commits/d254c4a2922f5f0005d678e59a0b209ffe603601
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#485276](https://github.com/NixOS/nixpkgs/pull/485276)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485276`
-Commit: [`fe8a068ac2512f029e7b3bfecc6bff020e3e67e1`](https://github.com/NixOS/nixpkgs/commit/fe8a068ac2512f029e7b3bfecc6bff020e3e67e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe8a068ac2512f029e7b3bfecc6bff020e3e67e1..pull/485276/head))
-Merge: [`41e4b99c4cb749fc0821a1935f7954b2ffc87875`](https://github.com/NixOS/nixpkgs/commit/41e4b99c4cb749fc0821a1935f7954b2ffc87875)
-
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21520870507
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-### `x86_64-linux`
+ pkgs/by-name/di/diffnav/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python314Packages.ultralytics
-- python314Packages.ultralytics.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python314Packages.ultralytics
-- python314Packages.ultralytics.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python314Packages.ultralytics
-- python314Packages.ultralytics.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-- python314Packages.ultralytics
-- python314Packages.ultralytics.dist
+diff --git a/pkgs/by-name/di/diffnav/package.nix b/pkgs/by-name/di/diffnav/package.nix
+index 83e366326926..13db5f01d1a3 100644
+--- a/pkgs/by-name/di/diffnav/package.nix
++++ b/pkgs/by-name/di/diffnav/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "diffnav";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dlvhdr";
+     repo = "diffnav";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pak1R2BmL3A8YADwFw7QZk7JsGQzBBS/xHzRhYlMKGo=";
++    hash = "sha256-D+jUw6Y8378SmdgCgsIMSLTsGr/oN3As1JWRWMH77PI=";
+   };
+ 
+-  vendorHash = "sha256-cDA5qstTRApt4DXcakNLR5nsyh9i7z2Qrvp6q/OoYhY=";
++  vendorHash = "sha256-FA58Rd+tEiyArDCeKsekpxkM+i8z/KlO3GLzkonSKVM=";
+ 
+   ldflags = [
+     "-s"
