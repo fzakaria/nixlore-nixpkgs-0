@@ -1,17 +1,27 @@
-From: "dniku" <dniku@users.noreply.github.com>
+From: "Tukankamon" <Tukankamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-ucm-conf: 1.2.15.1 -> 1.2.15.3
-Date: Fri, 30 Jan 2026 20:27:57 +0000
-Message-ID: <483379.c3825596488@nixpkgs.nixlore.dev>
-In-Reply-To: <483379@nixpkgs.nixlore.dev>
-References: <483379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earlyoom: 1.8.2 -> 1.9.0
+Date: Fri, 30 Jan 2026 20:57:01 +0000
+Message-ID: <483412.rc2747961699@nixpkgs.nixlore.dev>
+In-Reply-To: <483412.rc2747394417@nixpkgs.nixlore.dev>
+References: <483412@nixpkgs.nixlore.dev> <483412.rc2747394417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483379#issuecomment-3825596488
-X-GitHub-Login: dniku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483412#discussion_r2747961699
+X-GitHub-Login: Tukankamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/485209 trivially LGTM; https://github.com/NixOS/nixpkgs/pull/392058 has a lot of moving parts and from a cursory glance does not appear obviously correct.
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -13,33 +12,28 @@
+> [...]
+> +  installPhase = ''
+> +    make install-man MANDIR=$man/share/man
+> +    make install-bin PREFIX=$out
+> +    mkdir -p $out/etc/default
+> +    cp earlyoom.default $out/etc/default/earlyoom
+> +    mkdir -p $out/lib/systemd/system
+> +    cp earlyoom.service $out/lib/systemd/system/
+> +  '';
 
-Thanks for looking into this!
+Seems good!
