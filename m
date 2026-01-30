@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxscript: disable flaky cuda tests
-Date: Thu, 29 Jan 2026 23:53:14 +0000
-Message-ID: <484764.merged.1769730794@nixpkgs.nixlore.dev>
-In-Reply-To: <484764@nixpkgs.nixlore.dev>
-References: <484764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron_{38,39,40}: updates
+Date: Fri, 30 Jan 2026 00:28:53 +0000
+Message-ID: <484961.c3821112123@nixpkgs.nixlore.dev>
+In-Reply-To: <484961@nixpkgs.nixlore.dev>
+References: <484961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484764
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484961#issuecomment-3821112123
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da6df9149789612b45a65a731d8b3f185d0b936.
+Successfully created backport PR for `release-25.11`:
+- #485186
