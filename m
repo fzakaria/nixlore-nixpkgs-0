@@ -1,40 +1,47 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyprpaper: enable version check
-Date: Fri, 30 Jan 2026 16:15:41 +0000
-Message-ID: <485388.patch.7563af48e83c@nixpkgs.nixlore.dev>
-In-Reply-To: <485388@nixpkgs.nixlore.dev>
-References: <485388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: fix build for structuredAttrs
+Date: Fri, 30 Jan 2026 16:17:16 +0000
+Message-ID: <485389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485388/commits/7563af48e83ca28f5ee88e14cc23a927bd3cc4bf
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485389
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprpaper/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hyprpaper/package.nix b/pkgs/by-name/hy/hyprpaper/package.nix
-index 4d858ca753da..63c80826c05b 100644
---- a/pkgs/by-name/hy/hyprpaper/package.nix
-+++ b/pkgs/by-name/hy/hyprpaper/package.nix
-@@ -32,6 +32,7 @@
-   wayland,
-   wayland-protocols,
-   util-linux,
-+  versionCheckHook,
- }:
- 
- gcc15Stdenv.mkDerivation (finalAttrs: {
-@@ -86,6 +87,9 @@ gcc15Stdenv.mkDerivation (finalAttrs: {
-     util-linux
-   ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = {
-     inherit (finalAttrs.src.meta) homepage;
-     description = "Blazing fast wayland wallpaper utility";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485389
+base-commit: 62c8382960464ceb98ea593cb8321a2cf8f9e3e5
