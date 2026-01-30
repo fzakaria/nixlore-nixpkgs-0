@@ -1,15 +1,15 @@
-From: "rupurt" <rupurt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimi-cli: init at 1.25.0
-Date: Tue, 27 Jan 2026 22:10:00 +0000
-Message-ID: <459934.c3807776049@nixpkgs.nixlore.dev>
-In-Reply-To: <459934@nixpkgs.nixlore.dev>
-References: <459934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dl-librescore: 0.35.32 -> 0.35.34
+Date: Fri, 30 Jan 2026 23:33:26 +0000
+Message-ID: <460005.c3826434083@nixpkgs.nixlore.dev>
+In-Reply-To: <460005@nixpkgs.nixlore.dev>
+References: <460005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459934#issuecomment-3807776049
-X-GitHub-Login: rupurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460005#issuecomment-3826434083
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would love to use this given the new release [K2.5](https://platform.moonshot.ai/docs/guide/kimi-k2-5-quickstart) today
+Done in #455742.
