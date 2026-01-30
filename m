@@ -1,50 +1,27 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swiftpm: fix linux build
-Date: Fri, 30 Jan 2026 15:53:37 +0000
-Message-ID: <485380.patch.20a48f24b407@nixpkgs.nixlore.dev>
-In-Reply-To: <485380@nixpkgs.nixlore.dev>
-References: <485380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swift: fix linux build
+Date: Fri, 30 Jan 2026 15:54:01 +0000
+Message-ID: <485380.rc2746904055@nixpkgs.nixlore.dev>
+In-Reply-To: <485380.patch.0650c7b31690@nixpkgs.nixlore.dev>
+References: <485380@nixpkgs.nixlore.dev> <485380.patch.0650c7b31690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380/commits/20a48f24b407903f5b094225447d303b1b867ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380#discussion_r2746904055
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/swift/swiftpm/default.nix |  1 +
- .../patches/llbuild-fix-missing-cstdint.patch        | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/swiftpm/patches/llbuild-fix-missing-cstdint.patch
+> diff --git a/pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch b/pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch
+> @@ -0,0 +1,34 @@
+> [...]
+> +effect of including SmallVector.h
+> +
+> +Although llvm compiles fine, the root-project would benefit from
+> +explicitly including it here, so we can backport the patch.
+> +
+> +Maybe interesting for @hahnjo and @vgvassilev
+> +
+> +(cherry picked from commit 7abf44069aec61eee147ca67a6333fc34583b524)
 
-diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
-index 1de77a55bdff..9d8e414b72c9 100644
---- a/pkgs/development/compilers/swift/swiftpm/default.nix
-+++ b/pkgs/development/compilers/swift/swiftpm/default.nix
-@@ -259,6 +259,7 @@ let
- 
-     patches = [
-       ./patches/llbuild-cmake-disable-rpath.patch
-+      ./patches/llbuild-fix-missing-cstdint.patch
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/development/compilers/swift/swiftpm/patches/llbuild-fix-missing-cstdint.patch b/pkgs/development/compilers/swift/swiftpm/patches/llbuild-fix-missing-cstdint.patch
-new file mode 100644
-index 000000000000..9dcbe6502356
---- /dev/null
-+++ b/pkgs/development/compilers/swift/swiftpm/patches/llbuild-fix-missing-cstdint.patch
-@@ -0,0 +1,12 @@
-+diff --git a/utils/unittest/googletest/src/gtest-death-test.cc b/utils/unittest/googletest/src/gtest-death-test.cc
-+index ede8378..bdef225 100644
-+--- a/utils/unittest/googletest/src/gtest-death-test.cc
-++++ b/utils/unittest/googletest/src/gtest-death-test.cc
-+@@ -33,6 +33,7 @@
-+ #include "gtest/gtest-death-test.h"
-+ 
-+ #include <utility>
-++#include <cstdint>
-+ 
-+ #include "gtest/internal/gtest-port.h"
-+ #include "gtest/internal/custom/gtest.h"
+This one had to be backported
