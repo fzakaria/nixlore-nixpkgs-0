@@ -1,15 +1,15 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.11 -> 0.0.12
-Date: Fri, 30 Jan 2026 19:44:31 +0000
-Message-ID: <483459.merged.1769802271@nixpkgs.nixlore.dev>
-In-Reply-To: <483459@nixpkgs.nixlore.dev>
-References: <483459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-protos: 1.0.421 -> 1.0.424
+Date: Fri, 30 Jan 2026 19:47:44 +0000
+Message-ID: <483435.merged.1769802464@nixpkgs.nixlore.dev>
+In-Reply-To: <483435@nixpkgs.nixlore.dev>
+References: <483435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483435
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44e352e4038b0f9a9f62d5bec33e740e6369f82.
+Merged into master as a74b65d8c89a50e28988eaeed3ba9e74c132605a.
