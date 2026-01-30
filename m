@@ -1,48 +1,58 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencc: 1.1.9 -> 1.2.0
-Date: Fri, 30 Jan 2026 19:16:38 +0000
-Message-ID: <485438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencc: 1.1.9 -> 1.2.0
+Date: Fri, 30 Jan 2026 19:16:39 +0000
+Message-ID: <485438.patch.b6f6ffd57591@nixpkgs.nixlore.dev>
+In-Reply-To: <485438@nixpkgs.nixlore.dev>
+References: <485438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485438/commits/b6f6ffd57591811625e27e436455b10b4754ceec
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches are now part of this new release
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485438
-base-commit: b9c921b9ed28cbef33ad6678e55876d41f548755
+ pkgs/by-name/op/opencc/package.nix | 23 +++--------------------
+ 1 file changed, 3 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencc/package.nix b/pkgs/by-name/op/opencc/package.nix
+index 16169635f95e..464d23507bff 100644
+--- a/pkgs/by-name/op/opencc/package.nix
++++ b/pkgs/by-name/op/opencc/package.nix
+@@ -12,32 +12,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencc";
+-  version = "1.1.9";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BYVoid";
+     repo = "OpenCC";
+-    rev = "ver.${finalAttrs.version}";
+-    sha256 = "sha256-JBTegQs9ALp4LdKKYMNp9GYEgqR9O8IkX6LqatvaTic=";
++    tag = "ver.${finalAttrs.version}";
++    hash = "sha256-T2bl4JVE04/64bLdBj5BB+2G09kDFyLnI+hx23h5q68=";
+   };
+ 
+-  patches = [
+-    # fix build with gcc15 by adding cstdint include
+-    (fetchpatch {
+-      url = "https://github.com/BYVoid/OpenCC/commit/3d3adca2dbee0da7d33eb3c3563299fcbd2255e3.patch";
+-      hash = "sha256-4ZQxVnEHnNBKtEu0IPnSC/ZX7gm2cJ1Ss00PvCZr5P8=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/BYVoid/OpenCC/commit/72cae18cfe4272f2b11c9ec1c44d6af7907abcab.patch";
+-      hash = "sha256-Cd95AsW/tLk2l8skxqfEfQUm0t23G4ocoirauwMbuwk=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2025-15536.patch";
+-      url = "https://github.com/BYVoid/OpenCC/commit/345c9a50ab07018f1b4439776bad78a0d40778ec.patch";
+-      hash = "sha256-lwzVRcCkMjHniaOQeoicO9fpEhyku2yhiPREk0WoXVM=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     python3
