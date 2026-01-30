@@ -1,53 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/49] swt: move NIX_CFLAGS_COMPILE and others into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:11:33 +0000
-Message-ID: <485484.patch.3c36e9732a1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/49] thttpd: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:11:34 +0000
+Message-ID: <485484.patch.6c3e41f9f389@nixpkgs.nixlore.dev>
 In-Reply-To: <485484@nixpkgs.nixlore.dev>
 References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/3c36e9732a1cb87c6ece430c5a81e4831101be68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/6c3e41f9f38991b0fcb386ec7cbaa3cb5a13426c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swt/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/by-name/th/thttpd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
-index b08b779814ff..db2f8ad1b41d 100644
---- a/pkgs/by-name/sw/swt/package.nix
-+++ b/pkgs/by-name/sw/swt/package.nix
-@@ -76,19 +76,24 @@ stdenv.mkDerivation (finalAttrs: {
-     libGLU
+diff --git a/pkgs/by-name/th/thttpd/package.nix b/pkgs/by-name/th/thttpd/package.nix
+index 0b41027b0926..d6cccdf080e1 100644
+--- a/pkgs/by-name/th/thttpd/package.nix
++++ b/pkgs/by-name/th/thttpd/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+ 
+   # Work around failures with GCC 14, upstream is inactive unfortunately
+   # https://gcc.gnu.org/gcc-14/porting_to.html#warnings-as-errors
+-  NIX_CFLAGS_COMPILE = [
++  env.NIX_CFLAGS_COMPILE = toString [
+     "-Wno-error=implicit-int"
+     "-Wno-error=implicit-function-declaration"
    ];
- 
--  SWT_JAVA_HOME = jdk;
--  AWT_LIB_PATH = "${jdk}/lib/openjdk/lib";
--  # Used by the makefile which is responsible for the shared objects only
--  OUTPUT_DIR = "${placeholder "out"}/lib";
-   # GTK4 is not supported yet. See:
-   # https://github.com/eclipse-platform/eclipse.platform.swt/issues/652
-   makeFlags = lib.optionals stdenv.hostPlatform.isLinux [ "gtk3" ];
- 
--  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isLinux "-std=gnu17";
-+  env = {
-+    SWT_JAVA_HOME = jdk;
-+    AWT_LIB_PATH = "${jdk}/lib/openjdk/lib";
-+    # Used by the makefile which is responsible for the shared objects only
-+    OUTPUT_DIR = "${placeholder "out"}/lib";
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-+    NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  };
-+
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux "substituteInPlace library/make_linux.mak --replace-fail 'CFLAGS += -Werror' ''";
-   preBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
-     cd library
--    mkdir -p ${finalAttrs.OUTPUT_DIR}
-+    mkdir -p $OUTPUT_DIR
-   '';
- 
-   # Build the jar (Linux only, Darwin uses prebuilt)
