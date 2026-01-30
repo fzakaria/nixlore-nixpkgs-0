@@ -1,27 +1,34 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "TheConcierge" <TheConcierge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
-Date: Fri, 30 Jan 2026 21:51:18 +0000
-Message-ID: <482846.rc2748102284@nixpkgs.nixlore.dev>
-In-Reply-To: <482846.patch.0422085da960@nixpkgs.nixlore.dev>
-References: <482846@nixpkgs.nixlore.dev> <482846.patch.0422085da960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
+Date: Fri, 30 Jan 2026 21:55:06 +0000
+Message-ID: <482926.c3825953839@nixpkgs.nixlore.dev>
+In-Reply-To: <482926@nixpkgs.nixlore.dev>
+References: <482926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2748102284
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#issuecomment-3825953839
+X-GitHub-Login: TheConcierge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
-> @@ -0,0 +1,218 @@
-> [...]
-> +    # vulkan-headers must come first, so the older propagated versions
-> +    # don't get picked up by accident
-> +    vulkan-headers
-> +    boost
-> +    catch2_3
-> +    cpp-jwt
-> +    cubeb
-> +    discord-rpc
+## `nixpkgs-review` result
 
-`discord-rpc` should be added to `buildInputs` conditionally on `withDiscordPresence`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482926`
+Commit: `d9e911c831dc5912a010dd5855b3ebd1ff626118`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.gpiodevice
+- python313Packages.gpiodevice.dist
+- python313Packages.inky
+- python313Packages.inky.dist
+- python314Packages.gpiodevice
+- python314Packages.gpiodevice.dist
+- python314Packages.inky
+- python314Packages.inky.dist
