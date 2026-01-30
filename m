@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazarus: 4.0-0 -> 4.4-0
-Date: Fri, 30 Jan 2026 19:30:48 +0000
-Message-ID: <485409.r3730018872@nixpkgs.nixlore.dev>
-In-Reply-To: <485409@nixpkgs.nixlore.dev>
-References: <485409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprpaper: 0.8.1-unstable-2026-01-08 -> 0.8.3
+Date: Fri, 30 Jan 2026 19:30:49 +0000
+Message-ID: <485388.r3730018948@nixpkgs.nixlore.dev>
+In-Reply-To: <485388@nixpkgs.nixlore.dev>
+References: <485388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485409#pullrequestreview-3730018872
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485388#pullrequestreview-3730018948
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
