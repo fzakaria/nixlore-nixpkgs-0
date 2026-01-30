@@ -1,15 +1,15 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "cdenihan" <cdenihan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.7.12 -> 0.7.25
-Date: Fri, 30 Jan 2026 15:16:08 +0000
-Message-ID: <485100.c3824266493@nixpkgs.nixlore.dev>
-In-Reply-To: <485100@nixpkgs.nixlore.dev>
-References: <485100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcove: 1.4.1 -> 1.5.1
+Date: Fri, 30 Jan 2026 15:16:19 +0000
+Message-ID: <485357.closed.1769786179@nixpkgs.nixlore.dev>
+In-Reply-To: <485357@nixpkgs.nixlore.dev>
+References: <485357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485100#issuecomment-3824266493
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485357
+X-GitHub-Login: cdenihan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
