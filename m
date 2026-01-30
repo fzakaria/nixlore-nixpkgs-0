@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oliverpool" <oliverpool@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: fix build for structuredAttrs
-Date: Fri, 30 Jan 2026 16:48:03 +0000
-Message-ID: <485389.r3729376629@nixpkgs.nixlore.dev>
-In-Reply-To: <485389@nixpkgs.nixlore.dev>
-References: <485389@nixpkgs.nixlore.dev>
+Subject: Re: jjui: jujutsu 0.36.0 is required for jjui 0.9.10, but stable provides only 0.35.0
+Date: Fri, 30 Jan 2026 16:49:41 +0000
+Message-ID: <485249.c3824689496@nixpkgs.nixlore.dev>
+In-Reply-To: <485249@nixpkgs.nixlore.dev>
+References: <485249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485389#pullrequestreview-3729376629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485249#issuecomment-3824689496
+X-GitHub-Login: oliverpool
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am using jujutsu from unstable in the meantime.
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Thank you for packaging jjui. Let me know if there is anything that I can propose upstream, which might make it easier for you !
