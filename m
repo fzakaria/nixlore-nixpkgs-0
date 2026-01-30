@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] staging-nixos merge for 2026-01-30
-Date: Fri, 30 Jan 2026 11:09:21 +0000
-Message-ID: <485288.merged.1769771361@nixpkgs.nixlore.dev>
-In-Reply-To: <485288@nixpkgs.nixlore.dev>
-References: <485288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-25.11] grub2: apply November security fixes
+Date: Fri, 30 Jan 2026 11:09:28 +0000
+Message-ID: <485292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485288
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0516fed960197b63a203b733275cea3eb55e6738.
+Bot-based backport to `staging-25.11`, triggered by a label in #463308.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485292
+base-commit: 610f414ac25332dcc3f03aa4476a897ae62e8872
