@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-your-shell: 1.4.7 -> 1.4.8
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.90.1 -> 1.91.0
 Date: Fri, 30 Jan 2026 20:38:24 +0000
-Message-ID: <485303.c3825638267@nixpkgs.nixlore.dev>
-In-Reply-To: <485303@nixpkgs.nixlore.dev>
-References: <485303@nixpkgs.nixlore.dev>
+Message-ID: <485349.merged.1769805504@nixpkgs.nixlore.dev>
+In-Reply-To: <485349@nixpkgs.nixlore.dev>
+References: <485349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485303#issuecomment-3825638267
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485349
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as a25ccdbc4801c9e5b039e5a327c77518ec685c2d.
