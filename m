@@ -1,26 +1,31 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_7-full: fix build failure on ffmpeg version 7.1.1
+Subject: [PATCH 2/4] models-dev: fix homepage link
 Date: Fri, 30 Jan 2026 15:31:39 +0000
-Message-ID: <485356.rc2746816757@nixpkgs.nixlore.dev>
-In-Reply-To: <485356.patch.c90394bd7b97@nixpkgs.nixlore.dev>
-References: <485356@nixpkgs.nixlore.dev> <485356.patch.c90394bd7b97@nixpkgs.nixlore.dev>
+Message-ID: <485371.patch.d086c9bfd4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <485371@nixpkgs.nixlore.dev>
+References: <485371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485356#discussion_r2746816757
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485371/commits/d086c9bfd4fa49e947d11c92b71e709250e803e2
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -497,6 +497,12 @@ stdenv.mkDerivation (
->            hash = "sha256-Ixkf1xzuDGk5t8J/apXKtghY0X9cfqSj/q987zrUuLQ=";
->          })
->        ]
-> +      ++ optionals (lib.versionAtLeast version "7.1.1" && lib.versionOlder version "7.1.2") [
+---
+ pkgs/by-name/mo/models-dev/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-```suggestion
-      ++ optionals (lib.versionAtLeast version "7.1.1" && lib.versionOlder version "7.1.3") [
-```
-
-The commit is not backported till 7.1.3 (in upstream as `e86132d237b3777cdf47b3a73d55a78621bd8dce`). I can’t comment on the appropriate lower-bound, though.
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index b09566f70418..f7cd8e8b3a42 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -109,7 +109,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Comprehensive open-source database of AI model specifications, pricing, and capabilities";
+-    homepage = "https://github.com/anomalyco/models-dev";
++    homepage = "https://github.com/anomalyco/models.dev";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ delafthi ];
