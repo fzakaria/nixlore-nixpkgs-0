@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable models-dev for x86_64-darwin
-Date: Fri, 30 Jan 2026 15:32:44 +0000
-Message-ID: <483749.closed.1769787164@nixpkgs.nixlore.dev>
-In-Reply-To: <483749@nixpkgs.nixlore.dev>
-References: <483749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
+Date: Fri, 30 Jan 2026 15:57:39 +0000
+Message-ID: <483705.c3824441750@nixpkgs.nixlore.dev>
+In-Reply-To: <483705@nixpkgs.nixlore.dev>
+References: <483705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483749
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#issuecomment-3824441750
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for your review! Glad I could help clarify it.
