@@ -1,86 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quodlibet: fix build for structuredAttrs
-Date: Fri, 30 Jan 2026 16:43:22 +0000
-Message-ID: <485397.patch.22c1cb381b00@nixpkgs.nixlore.dev>
-In-Reply-To: <485397@nixpkgs.nixlore.dev>
-References: <485397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] yt-dlp: 2025.12.08 -> 2026.01.29
+Date: Fri, 30 Jan 2026 16:43:30 +0000
+Message-ID: <485398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485397/commits/22c1cb381b0042c32b209c374117b7c1b9e1bd7c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485398
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/quodlibet/default.nix | 50 ++++++++++---------
- 1 file changed, 26 insertions(+), 24 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485127.
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index d1740db71df6..afade20b517c 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -140,21 +140,6 @@ python3.pkgs.buildPythonApplication rec {
-     pytest-xdist
-   ]);
- 
--  pytestFlags = [
--    # missing translation strings in potfiles
--    "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
--    # require networking
--    "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
--    "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
--    # upstream does actually not enforce source code linting
--    "--ignore=tests/quality"
--    # marked as flaky, breaks in sandbox
--    "--deselect=tests/test_library_file.py::TWatchedFileLibrary::test_watched_adding"
--  ]
--  ++ lib.optionals (withXineBackend || !withGstPlugins) [
--    "--ignore=tests/plugin/test_replaygain.py"
--  ];
--
-   env.LC_ALL = "en_US.UTF-8";
- 
-   preCheck = ''
-@@ -162,15 +147,32 @@ python3.pkgs.buildPythonApplication rec {
-     export XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_ICON_DIRS:$XDG_DATA_DIRS"
-   '';
- 
--  checkPhase = ''
--    runHook preCheck
--
--    xvfb-run -s '-screen 0 1920x1080x24' \
--      dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf \
--      pytest $pytestFlags
--
--    runHook postCheck
--  '';
-+  checkPhase =
-+    let
-+      pytestFlags = [
-+        # missing translation strings in potfiles
-+        "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
-+        # require networking
-+        "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
-+        "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
-+        # upstream does actually not enforce source code linting
-+        "--ignore=tests/quality"
-+        # marked as flaky, breaks in sandbox
-+        "--deselect=tests/test_library_file.py::TWatchedFileLibrary::test_watched_adding"
-+      ]
-+      ++ lib.optionals (withXineBackend || !withGstPlugins) [
-+        "--ignore=tests/plugin/test_replaygain.py"
-+      ];
-+    in
-+    ''
-+      runHook preCheck
-+
-+      xvfb-run -s '-screen 0 1920x1080x24' \
-+        dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf \
-+        pytest ${lib.concatStringsSep " " pytestFlags}
-+
-+      runHook postCheck
-+    '';
- 
-   preFixup = lib.optionalString (kakasi != null) ''
-     gappsWrapperArgs+=(--prefix PATH : ${lib.getBin kakasi})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485398
+base-commit: a0452f360f7947a14927923aab0e670cbe35c492
