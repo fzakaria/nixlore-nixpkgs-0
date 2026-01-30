@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rawtherapee: move to by-name, refactor, fix #475835
-Date: Fri, 30 Jan 2026 14:08:50 +0000
-Message-ID: <476711.rc2746496331@nixpkgs.nixlore.dev>
-In-Reply-To: <476711.patch.86e9f9795dff@nixpkgs.nixlore.dev>
-References: <476711@nixpkgs.nixlore.dev> <476711.patch.86e9f9795dff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 1.2.1 -> 1.4.2
+Date: Fri, 30 Jan 2026 14:29:13 +0000
+Message-ID: <476666.c3824062519@nixpkgs.nixlore.dev>
+In-Reply-To: <476666@nixpkgs.nixlore.dev>
+References: <476666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476711#discussion_r2746496331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476666#issuecomment-3824062519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rawtherapee/package.nix b/pkgs/by-name/ra/rawtherapee/package.nix
-> @@ -35,29 +35,33 @@
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "RawTherapee";
-> -    repo = "RawTherapee";
-> -    tag = version;
-> -    hash = "sha256-h8eWnw9I1R0l9WAI/DylsdA241qU9NhYGEPYz+JlE18=";
-> +  src = fetchurl {
->      # The developers ask not to use the tarball from Github releases, see
+@andershus wants to merge this PR.
 
-But why? They give us no reason. Do they pregenerate some files or bundle some deps?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: andershus is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
