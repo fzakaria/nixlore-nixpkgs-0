@@ -1,169 +1,100 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] contracts: add documentation
-Date: Fri, 30 Jan 2026 20:04:57 +0000
-Message-ID: <485453.patch.3e6a375d41e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] nextcloud: use file backup contract
+Date: Fri, 30 Jan 2026 20:04:58 +0000
+Message-ID: <485453.patch.68983f4f11a8@nixpkgs.nixlore.dev>
 In-Reply-To: <485453@nixpkgs.nixlore.dev>
 References: <485453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/3e6a375d41e930c169bff3759449446ac4312085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/68983f4f11a86ed225b93348c535c89688b466d1
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/contracts/default.nix                     | 16 +++-
- .../modules/misc/documentation/contracts.nix  | 82 +++++++++++++++++++
- nixos/modules/module-list.nix                 |  1 +
- 3 files changed, 96 insertions(+), 3 deletions(-)
- create mode 100644 nixos/modules/misc/documentation/contracts.nix
+ nixos/modules/services/web-apps/nextcloud.nix | 22 ++++++++++++++++++
+ nixos/tests/nextcloud/default.nix             | 23 +++++++++++++++++--
+ 2 files changed, 43 insertions(+), 2 deletions(-)
 
-diff --git a/lib/contracts/default.nix b/lib/contracts/default.nix
-index 25f2ea8e5ec2..9b6f51ebf70c 100644
---- a/lib/contracts/default.nix
-+++ b/lib/contracts/default.nix
-@@ -11,7 +11,9 @@ let
-       mkConsumer = inputDefaults: {
-         input = mkConsumerOptions inputDefaults;
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 6e50d5e517a1..c82cf0a10468 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -1188,6 +1188,28 @@ in
+     };
  
--        output = mkProviderOptions { };
-+        output = mkProviderOptions { } // {
-+          visible = "shallow";
-+        };
-       };
- 
-       mkProvider =
-@@ -20,7 +22,9 @@ let
-           providerOptions ? { },
-         }:
-         {
--          input = mkConsumerOptions { };
-+          input = mkConsumerOptions { } // {
-+            visible = "shallow";
-+          };
-         }
-         // optionalAttrs (outputDefaults != { }) {
-           output = mkProviderOptions outputDefaults;
-@@ -28,6 +32,12 @@ let
-         // optionalAttrs (providerOptions != { }) {
-           inherit providerOptions;
-         };
+     imaginary.enable = lib.mkEnableOption "Imaginary";
 +
-+      # Used for documentation
-+      allOptions = {
-+        input = mkConsumerOptions { };
-+        output = mkProviderOptions { };
-+      };
-     };
- 
-   importContract =
-@@ -39,7 +49,7 @@ let
-       inherit (importedModule) mkConsumerOptions mkProviderOptions;
-     }
-     // {
--      inherit (importedModule) behaviorTest;
-+      inherit (importedModule) description behaviorTest;
-     };
- in
- {
-diff --git a/nixos/modules/misc/documentation/contracts.nix b/nixos/modules/misc/documentation/contracts.nix
-new file mode 100644
-index 000000000000..e3869b788ae3
---- /dev/null
-+++ b/nixos/modules/misc/documentation/contracts.nix
-@@ -0,0 +1,82 @@
-+/**
-+  Renders documentation for contracts.
-+  For inclusion into documentation.nixos.extraModules.
-+*/
-+{ lib, pkgs, ... }:
-+let
-+  /**
-+    Causes a contracts docs to be rendered.
-+    This is an intermediate solution until we have "native" contracts docs in some nicer form.
-+  */
-+  fakeSubmodule =
-+    module:
-+    lib.mkOption {
++    fileBackup = lib.mkOption {
++      description = ''
++        Description of files to be backed up.
++
++        Is a consumer of the [filebackup](#opt-contracts.filebackup) contract.
++      '';
 +      type = lib.types.submodule {
-+        options = module.allOptions;
-+      };
-+      inherit (module) description;
-+    };
-+
-+  contractsModule = {
-+    _file = "${__curPos.file}:${toString __curPos.line}";
-+    options = {
-+      contracts = lib.mkOption {
-+        description = ''
-+          All [contracts](https://nixos.org/manual/nixos/unstable/#contracts) are found here.
-+
-+          Create a consumer for a contract `<contract>` with:
-+
-+          ```nix
-+          {
-+            options.<consumer>.<option> = lib.mkOption {
-+              type = lib.types.submodule {
-+                options = lib.contracts.<contracts>.mkConsumer {
-+                  // Fill out consumer option definitions
-+                };
-+              };
-+            };
-+          }
-+          ```
-+
-+          Create a provider for a contract `<contract>` with:
-+
-+          ```nix
-+          {
-+            options.<provider>.<option> = lib.mkOption {
-+              type = lib.types.submodule {
-+                options = lib.contracts.<contracts>.mkProvider {
-+                  // Fill out provider option definitions
-+                };
-+              };
-+            };
-+          }
-+          ```
-+
-+          Associate a consumer and a provider:
-+
-+          ```nix
-+          {
-+            <provider>.<option>.input = <consumer>.<option>.input;
-+            <consumer>.<option>.output = <provider>.<option>.output;
-+
-+            // Some provider require specific options too:
-+            <provider>.<option>.providerOptions = {
-+              // Fill out provider specific options.
-+            };
-+          }
-+          ```
-+        '';
-+        type = lib.types.submodule {
-+          options = {
-+            filebackup = fakeSubmodule lib.contracts.filebackup;
-+          };
++        options = lib.contracts.filebackup.mkConsumer {
++          user = "nextcloud";
++          sourceDirectories = [
++            cfg.datadir
++          ];
++          sourceDirectoriesText = [
++            "services.nextcloud.datadir"
++          ];
++          excludePatterns = [
++            ".rnd"
++          ];
 +        };
 +      };
 +    };
-+  };
-+in
-+{
-+  documentation.nixos.extraModules = [
-+    contractsModule
-+  ];
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b81c5ed28956..6291fc5d7866 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -143,6 +143,7 @@
-   ./misc/assertions.nix
-   ./misc/crashdump.nix
-   ./misc/documentation.nix
-+  ./misc/documentation/contracts.nix
-   ./misc/documentation/modular-services.nix
-   ./misc/extra-arguments.nix
-   ./misc/ids.nix
+   };
+ 
+   config = lib.mkIf cfg.enable (
+diff --git a/nixos/tests/nextcloud/default.nix b/nixos/tests/nextcloud/default.nix
+index 72f7a28070b5..7c1743ed9bbe 100644
+--- a/nixos/tests/nextcloud/default.nix
++++ b/nixos/tests/nextcloud/default.nix
+@@ -54,7 +54,10 @@ let
+       nodes = {
+         client = { ... }: { };
+         nextcloud =
+-          { lib, ... }:
++          let
++            topLevelConfig = config;
++          in
++          { lib, config, ... }:
+           {
+             networking.firewall.allowedTCPPorts = [ 80 ];
+             services.nextcloud = {
+@@ -63,7 +66,20 @@ let
+               https = false;
+               database.createLocally = lib.mkDefault true;
+               config = {
+-                adminpassFile = "${pkgs.writeText "adminpass" config.adminpass}"; # Don't try this at home!
++                adminpassFile = "${pkgs.writeText "adminpass" topLevelConfig.adminpass}"; # Don't try this at home!
++              };
++              fileBackup.output = config.services.restic.fileBackups.nextcloud.output;
++            };
++
++            systemd.tmpfiles.rules = [
++              "d '/var/lib/backups/nextcloud' 0750 nextcloud root - -"
++            ];
++            services.restic.fileBackups.nextcloud = {
++              input = config.services.nextcloud.fileBackup.input;
++              providerOptions = {
++                repository = "/var/lib/backups/nextcloud";
++                passwordFile = toString (pkgs.writeText "password" "password");
++                initialize = true;
+               };
+             };
+           };
+@@ -93,6 +109,9 @@ let
+                   "${test-helpers.rclone} ${test-helpers.check-sample}"
+               )
+ 
++          with subtest("Backup using file backup contract"):
++              nextcloud.succeed("systemctl start ${nodes.nextcloud.services.nextcloud.fileBackup.output.backupService}")
++
+           ${
+             if pkgs.lib.isFunction test-helpers.extraTests then
+               test-helpers.extraTests args
