@@ -1,48 +1,31 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "Yethal" <26117918+Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/oci-containers:_set_Restart_to_on-failure_whe?= =?utf-8?q?n_autoStart_is_dis=E2=80=A6?=
-Date: Fri, 30 Jan 2026 18:12:17 +0000
-Message-ID: <485421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oci-containers: set Restart to on-failure
+Date: Fri, 30 Jan 2026 18:12:18 +0000
+Message-ID: <485421.patch.f32dc452c8f2@nixpkgs.nixlore.dev>
+In-Reply-To: <485421@nixpkgs.nixlore.dev>
+References: <485421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485421/commits/f32dc452c8f2b3fc9925daabf9bf576a6174bda5
 X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves: https://github.com/NixOS/nixpkgs/issues/485417
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485421
-base-commit: 07fe0a83ccbb15a99c7dae9bc28c3cb09d6d9528
+ nixos/modules/virtualisation/oci-containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+index 664743157328..cf1076b4d99a 100644
+--- a/nixos/modules/virtualisation/oci-containers.nix
++++ b/nixos/modules/virtualisation/oci-containers.nix
+@@ -536,7 +536,7 @@ let
+         ExecStartPre = [ "${preStartScript}/bin/pre-start" ];
+         TimeoutStartSec = 0;
+         TimeoutStopSec = 120;
+-        Restart = "always";
++        Restart = "on-failure";
+       }
+       // optionalAttrs (cfg.backend == "podman") {
+         Environment = "PODMAN_SYSTEMD_UNIT=%n";
