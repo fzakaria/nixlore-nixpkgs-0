@@ -1,12 +1,12 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] psc: init at 0.3.2
-Date: Fri, 30 Jan 2026 06:41:34 +0000
-Message-ID: <481141.rc2744865311@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 06:43:10 +0000
+Message-ID: <481141.rc2744869538@nixpkgs.nixlore.dev>
 In-Reply-To: <481141.rc2744017370@nixpkgs.nixlore.dev>
 References: <481141@nixpkgs.nixlore.dev> <481141.rc2744017370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141#discussion_r2744865311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481141#discussion_r2744869538
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    bpftool btf dump file ${kernel.dev}/vmlinux format c > bpf/vmlinux.h
 > +  '';
 
-Oh hey, this one has a real case of kernel internal type incompatibility and fix (specifically, add support for older kernels), requiring the user to define the type they need anyway https://github.com/loresuso/psc/commit/2ec2889d920953f8fd7ff78c908e3611b2104cb5
+And to be more precise, yes, my preference is that they explicitly define the types with fields they need, like they do with `struct kernel_cap_struct___old`, but for *everything*.
