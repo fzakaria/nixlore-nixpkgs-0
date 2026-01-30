@@ -1,90 +1,94 @@
 From: "Jasper Chan" <jasperchan515@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.isocodes: init at 2025.8.25
-Date: Fri, 30 Jan 2026 22:04:20 +0000
-Message-ID: <485482.patch.650c9fe16538@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.mouser: init at 0.1.6
+Date: Fri, 30 Jan 2026 22:04:21 +0000
+Message-ID: <485482.patch.702e4ef699b2@nixpkgs.nixlore.dev>
 In-Reply-To: <485482@nixpkgs.nixlore.dev>
 References: <485482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482/commits/650c9fe16538bea9bb3cc0c22b72433332a5b862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485482/commits/702e4ef699b23624d06afa5a7d1987863cf4878c
 X-GitHub-Login: Gigahawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/isocodes/default.nix       | 51 +++++++++++++++++++
+ .../python-modules/mouser/default.nix         | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/isocodes/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mouser/default.nix
 
-diff --git a/pkgs/development/python-modules/isocodes/default.nix b/pkgs/development/python-modules/isocodes/default.nix
+diff --git a/pkgs/development/python-modules/mouser/default.nix b/pkgs/development/python-modules/mouser/default.nix
 new file mode 100644
-index 000000000000..0119cf53411e
+index 000000000000..52364f0fc7cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/isocodes/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/mouser/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
++  poetry-core,
++
++  # dependencies
++  click,
++  requests,
 +
 +  # tests
 +  pytestCheckHook,
-+  pyinstaller,
-+  busybox,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "isocodes";
-+  version = "2025.8.25";
++  pname = "mouser";
++  version = "0.1.6";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Atem18";
-+    repo = "isocodes";
++    owner = "sparkmicro";
++    repo = "mouser-api";
 +    tag = finalAttrs.version;
-+    hash = "sha256-rGARvUNaTZ8/CuQ2vhPRx4whYty8lJLSE+5AZTS3eQw=";
++    hash = "sha256-E8RYtuY4OONl9fI25I2utk3JfElVJHlpfCuOPvHo5Dg=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    poetry-core
 +  ];
 +
-+  nativeCheckInputs = [
-+    pyinstaller
-+    pytestCheckHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    busybox
++  dependencies = [
++    click
++    requests
 +  ];
-+  pythonImportsCheck = [ "isocodes" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "mouser" ];
++  disabledTests = [
++    # Search tests require an API key and network access
++    "search"
++  ];
 +
 +  meta = {
-+    description = "This project provides lists of various ISO standards (e.g. country, language, language scripts, and currency names) in one place";
-+    homepage = "https://github.com/Atem18/isocodes";
-+    changelog = "https://github.com/Atem18/isocodes/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.lgpl21Only;
++    description = "Mouser Python API";
++    homepage = "https://github.com/sparkmicro/mouser-api";
++    changelog = "https://github.com/sparkmicro/mouser-api/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      gigahawk
 +    ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e45d8406ace5..831ba3bd73be 100644
+index 831ba3bd73be..8097b5d9e8f8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7797,6 +7797,8 @@ self: super: with self; {
+@@ -10314,6 +10314,8 @@ self: super: with self; {
  
-   iso8601 = callPackage ../development/python-modules/iso8601 { };
+   mouseinfo = callPackage ../development/python-modules/mouseinfo { };
  
-+  isocodes = callPackage ../development/python-modules/isocodes { };
++  mouser = callPackage ../development/python-modules/mouser { };
 +
-   isodate = callPackage ../development/python-modules/isodate { };
+   moviepy = callPackage ../development/python-modules/moviepy { };
  
-   isoduration = callPackage ../development/python-modules/isoduration { };
+   moyopy = callPackage ../development/python-modules/moyopy { };
