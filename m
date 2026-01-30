@@ -1,27 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxdraw: init at 0.2.0
-Date: Fri, 30 Jan 2026 20:23:42 +0000
-Message-ID: <483951.rc2747874256@nixpkgs.nixlore.dev>
-In-Reply-To: <483951.patch.8546851bc2f8@nixpkgs.nixlore.dev>
-References: <483951@nixpkgs.nixlore.dev> <483951.patch.8546851bc2f8@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gamemode: programs.gamemode.enable = true doesn't build
+Date: Fri, 30 Jan 2026 20:57:47 +0000
+Message-ID: <483652.c3825698930@nixpkgs.nixlore.dev>
+In-Reply-To: <483652@nixpkgs.nixlore.dev>
+References: <483652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483951#discussion_r2747874256
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483652#issuecomment-3825698930
+X-GitHub-Login: WillemToorenburgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxdraw/package.nix b/pkgs/by-name/ox/oxdraw/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  nix-update-script,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (
-> +  finalAttrs:
-> +
-> +  let
-> +    frontend = buildNpmPackage {
-
-I think it's more common to move the `let in` outside of the `buildRustPackage` function, but I don't think there is a standard, so either options are fine :)
+How strange. Gamemode seems to compile on 25.11, and the `mpfr` library that is mentioned having a file being too short in the logs hasn't been modified since before that release. [This Unix Stack Exchange answer](https://unix.stackexchange.com/a/727342) remarks that they encountered an error like this when doing some Nix work, and had accidentally `sed`'d some binary files. Have you tried manually purging that copy of `mpfr-4.2.2` from your store and get Nix to re-download it?
