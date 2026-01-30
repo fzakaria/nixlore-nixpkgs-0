@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibm-watson: 11.1.0 -> 11.2.0
-Date: Fri, 30 Jan 2026 19:57:53 +0000
-Message-ID: <485227.merged.1769803073@nixpkgs.nixlore.dev>
-In-Reply-To: <485227@nixpkgs.nixlore.dev>
-References: <485227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.11.65 -> 0.11.69
+Date: Fri, 30 Jan 2026 19:58:19 +0000
+Message-ID: <485179.r3730159622@nixpkgs.nixlore.dev>
+In-Reply-To: <485179@nixpkgs.nixlore.dev>
+References: <485179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485179#pullrequestreview-3730159622
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 805bc304428fbc0cdf79d1a7aae5f90e76c4de7d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
