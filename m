@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] age-plugin-tpm: use finalAttrs
-Date: Fri, 30 Jan 2026 21:45:58 +0000
-Message-ID: <484132.c3825918379@nixpkgs.nixlore.dev>
-In-Reply-To: <484132@nixpkgs.nixlore.dev>
-References: <484132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-tpm: remove swtpm from nativeCheckInputs
+Date: Fri, 30 Jan 2026 21:45:59 +0000
+Message-ID: <484138.c3825918423@nixpkgs.nixlore.dev>
+In-Reply-To: <484138@nixpkgs.nixlore.dev>
+References: <484138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484132#issuecomment-3825918379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484138#issuecomment-3825918423
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
