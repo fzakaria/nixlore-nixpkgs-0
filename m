@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages.amdsmi: couldn't import 'amdsmi related scripts'
-Date: Mon, 26 Jan 2026 01:42:06 +0000
-Message-ID: <438188.closed.1769391726@nixpkgs.nixlore.dev>
-In-Reply-To: <438188@nixpkgs.nixlore.dev>
-References: <438188@nixpkgs.nixlore.dev>
+Subject: Re: vmware-workstation Segmentation fault
+Date: Fri, 30 Jan 2026 16:37:20 +0000
+Message-ID: <438338.c3824640107@nixpkgs.nixlore.dev>
+In-Reply-To: <438338@nixpkgs.nixlore.dev>
+References: <438338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438188
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438338#issuecomment-3824640107
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as duplicate of https://github.com/NixOS/nixpkgs/issues/433159
