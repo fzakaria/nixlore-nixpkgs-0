@@ -1,15 +1,15 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnucash: Documentation doesn't work
-Date: Fri, 30 Jan 2026 17:17:34 +0000
-Message-ID: <485355.c3824803053@nixpkgs.nixlore.dev>
-In-Reply-To: <485355@nixpkgs.nixlore.dev>
-References: <485355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.5.9 -> 2.5.10
+Date: Fri, 30 Jan 2026 17:19:40 +0000
+Message-ID: <485335.c3824810727@nixpkgs.nixlore.dev>
+In-Reply-To: <485335@nixpkgs.nixlore.dev>
+References: <485335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485355#issuecomment-3824803053
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485335#issuecomment-3824810727
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I didn't know I needed that. That's horrible
+The update bot was a bit quicker :) #485324
