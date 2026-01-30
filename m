@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azahar: 2124.1 -> 2124.3
-Date: Fri, 30 Jan 2026 17:46:09 +0000
-Message-ID: <485414.patch.14cd3294ee73@nixpkgs.nixlore.dev>
-In-Reply-To: <485414@nixpkgs.nixlore.dev>
-References: <485414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadcn: 2.0.3 -> 3.7.0
+Date: Fri, 30 Jan 2026 17:46:11 +0000
+Message-ID: <485385.c3824909373@nixpkgs.nixlore.dev>
+In-Reply-To: <485385@nixpkgs.nixlore.dev>
+References: <485385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485414/commits/14cd3294ee7384492d510376fd5a5098f2e3e978
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485385#issuecomment-3824909373
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azahar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#485385](https://github.com/NixOS/nixpkgs/pull/485385)
 
-diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-index 72e180febd7a..7dd39acc78fe 100644
---- a/pkgs/by-name/az/azahar/package.nix
-+++ b/pkgs/by-name/az/azahar/package.nix
-@@ -57,11 +57,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "azahar";
--  version = "2124.1";
-+  version = "2124.3";
- 
-   src = fetchzip {
-     url = "https://github.com/azahar-emu/azahar/releases/download/${finalAttrs.version}/azahar-unified-source-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ezgDELKw3Nb4EwJhD3+bMykoGdEzQpU4FSyIiEt7Lac=";
-+    hash = "sha256-JpqEJIKdmSJ5D9Q+a6YbHMJNTCK3+vDaSCSI23i60pk=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485385`
+Commit: [`da8a1d00b5d7a9a8d75ce242f5a8cb1d3e893037`](https://github.com/NixOS/nixpkgs/commit/da8a1d00b5d7a9a8d75ce242f5a8cb1d3e893037) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da8a1d00b5d7a9a8d75ce242f5a8cb1d3e893037..pull/485385/head))
+Merge: [`07538d3348d19460910101ed481006488ce85e46`](https://github.com/NixOS/nixpkgs/commit/07538d3348d19460910101ed481006488ce85e46)
+
+Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21524606816
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadcn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shadcn
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shadcn
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- shadcn
