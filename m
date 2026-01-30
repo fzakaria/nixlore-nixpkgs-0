@@ -1,74 +1,58 @@
 From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.nanoeigenpy: fix CUDA-enabled CHOLMOD builds
-Date: Fri, 30 Jan 2026 01:42:40 +0000
-Message-ID: <485208.patch.619d43708b4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] eigen: backport CUDA-enabled CHOLMOD include fix
+Date: Fri, 30 Jan 2026 01:42:41 +0000
+Message-ID: <485208.patch.797820d1206d@nixpkgs.nixlore.dev>
 In-Reply-To: <485208@nixpkgs.nixlore.dev>
 References: <485208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485208/commits/619d43708b4e0f6097ee65af6d6e85e1c9ae44e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485208/commits/797820d1206d73c891fc806df5b1510abee11402
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include cholmod.h before Eigen 3.4 wraps it in extern "C", preserving
-C++ linkage for the CUDA headers. CHOLMOD already provides its own C
-linkage guards.
+Fetch the upstream removal of the redundant extern "C" wrapper around
+cholmod.h. CHOLMOD provides its own C linkage guards, while its CUDA
+headers contain C++ declarations that must retain C++ linkage.
 
-Validated Python 3.13 and 3.14 with CUDA enabled and Python 3.14 on
-aarch64-linux without CUDA; all 30 package checks passed in each build.
+Normalize the older 3.4.1 include indentation before applying the patch.
+Upstream: https://gitlab.com/libeigen/eigen/-/merge_requests/1561
 
 Assisted-by: Codex (GPT-6)
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- .../nanoeigenpy/cholmod-cuda-include.patch    | 26 +++++++++++++++++++
- .../python-modules/nanoeigenpy/default.nix    |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/nanoeigenpy/cholmod-cuda-include.patch
+ pkgs/by-name/ei/eigen/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nanoeigenpy/cholmod-cuda-include.patch b/pkgs/development/python-modules/nanoeigenpy/cholmod-cuda-include.patch
-new file mode 100644
-index 000000000000..f41428ccf7ca
---- /dev/null
-+++ b/pkgs/development/python-modules/nanoeigenpy/cholmod-cuda-include.patch
-@@ -0,0 +1,26 @@
-+Load CHOLMOD before unpatched Eigen 3.4's extern "C" wrapper so that the CUDA
-+C++ declarations retain C++ linkage. CHOLMOD supplies its own C linkage
-+guards. Eigen removed the redundant wrapper upstream:
-+https://gitlab.com/libeigen/eigen/-/merge_requests/1561
-+
-+nanoeigenpy also uses this include order in its unmerged CMake refactor:
-+https://github.com/Simple-Robotics/nanoeigenpy/pull/40
-+https://github.com/Simple-Robotics/nanoeigenpy/commit/f61c95eb50937672c648822b517ba1bb99476ab8
-+That commit changes fwd.hpp and relies on feature definitions from the
-+refactor. This workaround applies the same include order at the CHOLMOD
-+binding header, retaining compatibility with nanoeigenpy 0.5.0.
-+
-+diff --git a/include/nanoeigenpy/decompositions/sparse/cholmod/cholmod-base.hpp b/include/nanoeigenpy/decompositions/sparse/cholmod/cholmod-base.hpp
-+--- a/include/nanoeigenpy/decompositions/sparse/cholmod/cholmod-base.hpp
-++++ b/include/nanoeigenpy/decompositions/sparse/cholmod/cholmod-base.hpp
-+@@ -4,6 +4,10 @@
-+ 
-+ #include "nanoeigenpy/fwd.hpp"
-+ #include "nanoeigenpy/decompositions/sparse/sparse-solver-base.hpp"
-++// Eigen 3.4 includes cholmod.h inside extern "C". Load its CUDA C++ headers
-++// before entering that block.
-++#include <cholmod.h>
-++
-+ #include <Eigen/CholmodSupport>
-+ 
-+ namespace nanoeigenpy {
-diff --git a/pkgs/development/python-modules/nanoeigenpy/default.nix b/pkgs/development/python-modules/nanoeigenpy/default.nix
-index 3c521499d5f5..f22c0e8943cf 100644
---- a/pkgs/development/python-modules/nanoeigenpy/default.nix
-+++ b/pkgs/development/python-modules/nanoeigenpy/default.nix
-@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-FWNIZFzY7BXC3vQKsIUFIJr3dQ8V1+OOmt5mKQP9/3M=";
+diff --git a/pkgs/by-name/ei/eigen/package.nix b/pkgs/by-name/ei/eigen/package.nix
+index 7700878c1122..537582ce0935 100644
+--- a/pkgs/by-name/ei/eigen/package.nix
++++ b/pkgs/by-name/ei/eigen/package.nix
+@@ -24,6 +24,13 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
-+  patches = [ ./cholmod-cuda-include.patch ];
+   patches = [
++    # Fix CUDA-enabled CHOLMOD headers being included inside extern "C".
++    # https://gitlab.com/libeigen/eigen/-/merge_requests/1561
++    (fetchpatch {
++      name = "eigen-cholmod-cuda.patch";
++      url = "https://gitlab.com/libeigen/eigen/-/commit/0b3df4a6e622e7ffbd17240ee6f245db27aadb12.patch";
++      hash = "sha256-JSJyPwWESZPfVJSWJXX9RIqS0eyS7hpH4SoXZMgfJcQ=";
++    })
+     # fix bug1213 test
+     # ref https://gitlab.com/libeigen/eigen/-/merge_requests/2005 merged upstream
+     (fetchpatch {
+@@ -32,6 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  prePatch = ''
++    # Match the include indentation used by the upstream CHOLMOD patch.
++    substituteInPlace Eigen/CholmodSupport \
++      --replace-fail '  #include <cholmod.h>' '#include <cholmod.h>'
++  '';
 +
-   # Fix:
-   # > PermissionError: [Errno 13] Permission denied:
-   # > '/nix/store/…-python3-3.12.9/lib/python3.12/site-packages/nanoeigenpy.pyi'
+   nativeBuildInputs = [
+     cmake
+   ];
