@@ -1,42 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/34] egoboo: move NIX_LDFLAGS into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:39:30 +0000
-Message-ID: <485489.patch.3158b577f3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/34] fileshelter: move NIX_LDFLAGS into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:39:31 +0000
+Message-ID: <485489.patch.813f0487158d@nixpkgs.nixlore.dev>
 In-Reply-To: <485489@nixpkgs.nixlore.dev>
 References: <485489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/3158b577f3cfa470717039df9cdf32694c53e025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/813f0487158d143bf76378acb1b230a92458da6a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eg/egoboo/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/fi/fileshelter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/eg/egoboo/package.nix b/pkgs/by-name/eg/egoboo/package.nix
-index 062188aa520f..65e54c85f8a9 100644
---- a/pkgs/by-name/eg/egoboo/package.nix
-+++ b/pkgs/by-name/eg/egoboo/package.nix
-@@ -62,12 +62,14 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-   */
+diff --git a/pkgs/by-name/fi/fileshelter/package.nix b/pkgs/by-name/fi/fileshelter/package.nix
+index efbe726d82c1..f14f43ec3f30 100644
+--- a/pkgs/by-name/fi/fileshelter/package.nix
++++ b/pkgs/by-name/fi/fileshelter/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libarchive
+   ];
  
--  # Workaround build failure on -fno-common toolchains like upstream
--  # gcc-10. Otherwise build fails as:
--  #   ld: mad.o:(.bss+0x233800): multiple definition of `tile_dict'; camera.o:(.bss+0x140): first defined here
--  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+  env = {
-+    # Workaround build failure on -fno-common toolchains like upstream
-+    # gcc-10. Otherwise build fails as:
-+    #   ld: mad.o:(.bss+0x233800): multiple definition of `tile_dict'; camera.o:(.bss+0x140): first defined here
-+    NIX_CFLAGS_COMPILE = "-fcommon";
+-  NIX_LDFLAGS = "-lpthread";
++  env.NIX_LDFLAGS = "-lpthread";
  
--  NIX_LDFLAGS = "-lm";
-+    NIX_LDFLAGS = "-lm";
-+  };
- 
-   meta = {
-     description = "3D dungeon crawling adventure";
+   postInstall = ''
+     ln -s ${wt}/share/Wt/resources $out/share/fileshelter/docroot/resources
