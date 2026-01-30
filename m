@@ -1,35 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] bitcoin*: move NIX_LDFLAGS into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:39:43 +0000
-Message-ID: <485489.patch.d27f6e447375@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] cudatext: move NIX_LDFLAGS into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:39:44 +0000
+Message-ID: <485489.patch.52f80264c58c@nixpkgs.nixlore.dev>
 In-Reply-To: <485489@nixpkgs.nixlore.dev>
 References: <485489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/d27f6e4473755341df4fd4d90f9dc4e5773e1055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/52f80264c58cbf25d0670c2521d4a01228f72091
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/bitcoin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/cudatext/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
-index b17fd18bdf30..858f21320109 100644
---- a/pkgs/applications/blockchains/bitcoin/default.nix
-+++ b/pkgs/applications/blockchains/bitcoin/default.nix
-@@ -165,9 +165,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_GUI" true)
-   ];
+diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
+index 15188aa9f1ac..4de19aba280e 100644
+--- a/pkgs/applications/editors/cudatext/default.nix
++++ b/pkgs/applications/editors/cudatext/default.nix
+@@ -81,7 +81,11 @@ stdenv.mkDerivation rec {
+   ++ lib.optional (widgetset == "gtk3") gtk3
+   ++ lib.optional (widgetset == "qt5") libsForQt5.libqtpas;
  
--  NIX_LDFLAGS = lib.optionals (
--    stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic
--  ) "-levent_core";
-+  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) {
-+    NIX_LDFLAGS = "-levent_core";
-+  };
+-  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
++  env.NIX_LDFLAGS = toString [
++    "--as-needed"
++    "-rpath"
++    (lib.makeLibraryPath buildInputs)
++  ];
  
-   nativeCheckInputs = [ python3 ];
- 
+   buildPhase =
+     lib.concatStringsSep "\n" (
