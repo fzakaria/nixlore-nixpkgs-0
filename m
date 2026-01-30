@@ -1,31 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs: 2.3.5 -> 2.4.0
-Date: Fri, 30 Jan 2026 20:27:29 +0000
-Message-ID: <485460.patch.65b1a2fcbcaa@nixpkgs.nixlore.dev>
-In-Reply-To: <485460@nixpkgs.nixlore.dev>
-References: <485460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibm-cloud-sdk-core: 3.24.2 -> 3.24.3
+Date: Fri, 30 Jan 2026 20:27:32 +0000
+Message-ID: <485238.r3730279249@nixpkgs.nixlore.dev>
+In-Reply-To: <485238@nixpkgs.nixlore.dev>
+References: <485238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485460/commits/65b1a2fcbcaa40a5be1839e89bf7675bd86ee735
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485238#pullrequestreview-3730279249
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e8478037ee8..d15b03b412c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9640,7 +9640,7 @@ with pkgs;
-     zfs_2_4
-     zfs_unstable
-     ;
--  zfs = zfs_2_3;
-+  zfs = zfs_2_4;
- 
-   ### DATA
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
