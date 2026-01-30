@@ -1,15 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: drop
-Date: Fri, 30 Jan 2026 13:49:32 +0000
-Message-ID: <462964.c3823862223@nixpkgs.nixlore.dev>
-In-Reply-To: <462964@nixpkgs.nixlore.dev>
-References: <462964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonoid: 0.3.10 -> 0.3.21
+Date: Fri, 30 Jan 2026 20:57:30 +0000
+Message-ID: <462748.closed.1769806650@nixpkgs.nixlore.dev>
+In-Reply-To: <462748@nixpkgs.nixlore.dev>
+References: <462748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462964#issuecomment-3823862223
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462748
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/360270#issuecomment-3823682521
+Closed without merging.
