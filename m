@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.44 -> 0.12.45
-Date: Fri, 30 Jan 2026 23:40:59 +0000
-Message-ID: <485204.r3730972974@nixpkgs.nixlore.dev>
-In-Reply-To: <485204@nixpkgs.nixlore.dev>
-References: <485204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-01-10 -> 0-unstable-2026-01-26
+Date: Fri, 30 Jan 2026 23:41:39 +0000
+Message-ID: <485466.r3730975868@nixpkgs.nixlore.dev>
+In-Reply-To: <485466@nixpkgs.nixlore.dev>
+References: <485466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485204#pullrequestreview-3730972974
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485466#pullrequestreview-3730975868
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
