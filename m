@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.yatline-githead: 0-unstable-2025-05-31 -> 0-unstable-2026-01-30
-Date: Fri, 30 Jan 2026 21:19:37 +0000
-Message-ID: <485352.merged.1769807977@nixpkgs.nixlore.dev>
-In-Reply-To: <485352@nixpkgs.nixlore.dev>
-References: <485352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Fri, 30 Jan 2026 21:21:32 +0000
+Message-ID: <485407.rc2748020925@nixpkgs.nixlore.dev>
+In-Reply-To: <485407.rc2747842308@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev> <485407.rc2747842308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485352
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2748020925
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aee6784b8a4273aabd0e3b28ae09cff366e150a8.
+> diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +      "sha256-PCzuuPWqJW7FfGOTcFi0TKFV6TlPcwjyIQz88tsBgtM="
+> +    else
+> +      "sha256-P7iHHbnuOMS8dV72FdrZVI7X9yCAYjvuRaCWPqu/Qvs=";
+> +
+> +  pnpmDeps = fetchPnpmDeps {
+> +    inherit (finalAttrs) pname version src;
+> +    pnpm = pnpm_10;
+> +    fetcherVersion = 1;
+
+Never mind, I just saw the comment in the fetch file.
