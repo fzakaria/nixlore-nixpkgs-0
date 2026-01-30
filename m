@@ -1,17 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kernel updates for 2026-01-30
-Date: Fri, 30 Jan 2026 13:46:52 +0000
-Message-ID: <485272.c3823849648@nixpkgs.nixlore.dev>
-In-Reply-To: <485272@nixpkgs.nixlore.dev>
-References: <485272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] time: split info output
+Date: Fri, 30 Jan 2026 13:48:07 +0000
+Message-ID: <485332.r3728453262@nixpkgs.nixlore.dev>
+In-Reply-To: <485332@nixpkgs.nixlore.dev>
+References: <485332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485272#issuecomment-3823849648
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485332#pullrequestreview-3728453262
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC the plan was waiting for 6.19 first and then change the default to 6.18. 
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-~~Probably need to change the zfs default (2.3 -> 2.4) as well, currently 2.3 doesn't support 6.18.~~ Was done in https://github.com/NixOS/nixpkgs/commit/65b1a2fcbcaa40a5be1839e89bf7675bd86ee735
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
