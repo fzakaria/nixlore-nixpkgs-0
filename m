@@ -1,81 +1,89 @@
-From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
+From: "smacz42" <smacz42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/misc/nixpkgs: add documentation for nixpkgs.config.allowUnfreePackages
-Date: Fri, 30 Jan 2026 15:23:32 +0000
-Message-ID: <485365.patch.f4f9faa5641e@nixpkgs.nixlore.dev>
-In-Reply-To: <485365@nixpkgs.nixlore.dev>
-References: <485365@nixpkgs.nixlore.dev>
+Subject: nixos/prometheus: enableAgent mode outdated
+Date: Fri, 30 Jan 2026 15:23:34 +0000
+Message-ID: <485366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485365/commits/f4f9faa5641ef92303fd67ab9351452181d526ab
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485366
+X-GitHub-Login: smacz42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/using/configuration.chapter.md | 41 ++++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 10 deletions(-)
+### Nixpkgs version
 
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index 98f5d76250d9..7317b5b198fd 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -105,27 +105,48 @@ There are several ways to tweak how Nix handles a package which has been marked
-     $ export NIXPKGS_ALLOW_UNFREE=1
-     ```
- 
---   It is possible to permanently allow individual unfree packages, while still blocking unfree packages by default using the `allowUnfreePredicate` configuration option in the user configuration file.
-+-   To allow specific unfree packages, add their names to your Nixpkgs configuration file:
- 
--    This option is a function which accepts a package as a parameter, and returns a boolean. The following example configuration accepts a package and always returns false:
-+    ```nix
-+    {
-+      allowUnfreePackages = [
-+        "fence"
-+        "roon-server"
-+        "vscode"
-+      ];
-+    }
-+    ```
-+
-+    `allowUnfreePackages` permits the listed unfree packages.
-+
-+    In NixOS modules, lists set through `nixpkgs.config.allowUnfreePackages` merge additively across modules. This allows you to declare your unfree exceptions in the same modules that triggered them.
-+
-+    To allow unfree packages programmatically:
- 
-     ```nix
--    { allowUnfreePredicate = (pkg: false); }
-+    { lib, ... }:
-+    {
-+      allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
-+    }
-     ```
- 
--    For a more useful example, try the following. This configuration only allows unfree packages named roon-server and Visual Studio Code:
-+    This permits packages such as `roon-bridge` and `roon-server`.
-+
-+    To combine the list and predicate, set both options:
- 
-     ```nix
-+    { lib, ... }:
-     {
--      allowUnfreePredicate =
--        pkg:
--        builtins.elem (lib.getName pkg) [
--          "roon-server"
--          "vscode"
--        ];
-+      allowUnfreePackages = [
-+        "fence"
-+        "vscode"
-+      ];
-+      allowUnfreePredicate = pkg: lib.hasPrefix "roon" (lib.getName pkg);
-     }
-     ```
- 
-+    This permits unfree packages that match either option.
-+
- -   It is also possible to allow and block licenses that are specifically acceptable or not acceptable, using `allowlistedLicenses` and `blocklistedLicenses`, respectively.
- 
-     The following example configuration allowlists the licenses `amd` and `wtfpl`:
+- Stable (25.11)
+
+### Describe the bug
+
+The enableAgent parameter should be `--agent` rather than `--enable-feature=agent` since Prometheus 3.0: https://github.com/prometheus-community/helm-charts/issues/6431 
+
+Otherwise, this error gets thrown at startup:
+
+```
+level=WARN source=main.go:300 msg="Unknown option for --enable-feature" option=agent
+```
+
+### Steps to reproduce
+
+pass `enableAgent = true` to prometheus and observe the error.
+
+### Expected behaviour
+
+The `enableAgent = true should set the required flag as described above.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+[root@hub-andrewcz-org-firefly-redis-ct1:~]# nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
+  /nix/store/lfwfj17y9fpjb73nsj2m35rmkh587a0x-stdenv-linux
+copying path '/nix/store/lfwfj17y9fpjb73nsj2m35rmkh587a0x-stdenv-linux' from 'http://hub-andrewcz-org-nixcache.andrewcz.net'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.12-2-pve, NixOS, 25.05 (Warbler), 25.05.813814.ac62194c3917`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.28.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/m5bkrlkiavks90qb741k4jwwykcisgmc-nixos/nixos`
+
+```
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485366
