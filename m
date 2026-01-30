@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-01-19 -> 2026-01-26
-Date: Fri, 30 Jan 2026 19:55:56 +0000
-Message-ID: <485154.r3730146906@nixpkgs.nixlore.dev>
-In-Reply-To: <485154@nixpkgs.nixlore.dev>
-References: <485154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.46.0 -> 2.47.0
+Date: Fri, 30 Jan 2026 19:56:27 +0000
+Message-ID: <485317.c3825468231@nixpkgs.nixlore.dev>
+In-Reply-To: <485317@nixpkgs.nixlore.dev>
+References: <485317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485154#pullrequestreview-3730146906
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485317#issuecomment-3825468231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@peat-psuwit wants to merge this PR.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: peat-psuwit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: peat-psuwit is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
