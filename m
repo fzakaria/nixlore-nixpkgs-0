@@ -1,15 +1,27 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
-Date: Fri, 30 Jan 2026 01:29:42 +0000
-Message-ID: <482846.c3821282749@nixpkgs.nixlore.dev>
-In-Reply-To: <482846@nixpkgs.nixlore.dev>
-References: <482846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-artwork.wallpapers.*: set pname and version
+Date: Fri, 30 Jan 2026 01:53:21 +0000
+Message-ID: <482982.rc2744282276@nixpkgs.nixlore.dev>
+In-Reply-To: <482982.patch.861cc1803338@nixpkgs.nixlore.dev>
+References: <482982@nixpkgs.nixlore.dev> <482982.patch.861cc1803338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#issuecomment-3821282749
-X-GitHub-Login: samemrecebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482982#discussion_r2744282276
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark for you is it acceptable that the package is distributed under MIT?
+> diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
+> @@ -7,15 +7,22 @@
+> [...]
+>  
+>      let
+>        pkg = stdenv.mkDerivation {
+> -        inherit name src;
+> +        inherit
+> +          pname
+> +          version
+> +          name
+
+why set name explicitly? shouldn't it be automatically derived from pname and version?
