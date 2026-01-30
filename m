@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.68.2 -> 0.69.0
-Date: Fri, 30 Jan 2026 15:30:04 +0000
-Message-ID: <485312.merged.1769787004@nixpkgs.nixlore.dev>
-In-Reply-To: <485312@nixpkgs.nixlore.dev>
-References: <485312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6129 -> 6157
+Date: Fri, 30 Jan 2026 15:31:25 +0000
+Message-ID: <485284.r3728966395@nixpkgs.nixlore.dev>
+In-Reply-To: <485284@nixpkgs.nixlore.dev>
+References: <485284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485284#pullrequestreview-3728966395
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 113bfcba152cbd57343d18f8dfcf31970a5990a6.
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
