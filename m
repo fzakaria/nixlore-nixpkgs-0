@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.binwalk3: init at 3.1.3
-Date: Fri, 30 Jan 2026 19:53:05 +0000
-Message-ID: <485448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.binwalk3: init at 3.1.3
+Date: Fri, 30 Jan 2026 19:53:06 +0000
+Message-ID: <485448.patch.8b9cf872b7a7@nixpkgs.nixlore.dev>
+In-Reply-To: <485448@nixpkgs.nixlore.dev>
+References: <485448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485448/commits/8b9cf872b7a7958b4b2883a10673e76445f289b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,61 @@ Content-Transfer-Encoding: 8bit
 Binwalk v3 with v2-compatible Python API
 
 https://pypi.org/project/binwalk3/
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485448
-base-commit: a74b65d8c89a50e28988eaeed3ba9e74c132605a
+ .../python-modules/binwalk3/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/binwalk3/default.nix
+
+diff --git a/pkgs/development/python-modules/binwalk3/default.nix b/pkgs/development/python-modules/binwalk3/default.nix
+new file mode 100644
+index 000000000000..7f7538d283dd
+--- /dev/null
++++ b/pkgs/development/python-modules/binwalk3/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "binwalk3";
++  version = "3.1.3";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-Ro1HkQGg6BBu2nm5IfpWiu8XESCCQI/XOsvWLeoonQI=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "binwalk" ];
++
++  # Tests are not available on PyPI
++  doCheck = false;
++
++  meta = {
++    description = "Binwalk v3 with v2-compatible Python API";
++    homepage = "https://pypi.org/project/binwalk3/";
++    changelog = "https://github.com/ZachFlint/Binwalk3/blob/master/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index abd85a81e1d8..1757abe677c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2012,6 +2012,8 @@ self: super: with self; {
+ 
+   binsync = callPackage ../development/python-modules/binsync { };
+ 
++  binwalk3 = callPackage ../development/python-modules/binwalk3 { };
++
+   biocframe = callPackage ../development/python-modules/biocframe { };
+ 
+   biocutils = callPackage ../development/python-modules/biocutils { };
