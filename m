@@ -1,31 +1,31 @@
 From: "Mohammed" <88824957+m7medVision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fix: correct grammer and spelling errors
-Date: Fri, 30 Jan 2026 15:32:25 +0000
-Message-ID: <485372.patch.a53dac458e02@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] chore: remove subPackages
+Date: Fri, 30 Jan 2026 15:32:26 +0000
+Message-ID: <485372.patch.bf11ee597009@nixpkgs.nixlore.dev>
 In-Reply-To: <485372@nixpkgs.nixlore.dev>
 References: <485372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372/commits/a53dac458e0278449cd956daf6ad5b6321a69f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372/commits/bf11ee597009371370008126e24532ace10eb706
 X-GitHub-Login: m7medVision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Bot_wxt1221 <3264117476@qq.com>
 ---
- pkgs/by-name/la/lazycommit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/la/lazycommit/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/la/lazycommit/package.nix b/pkgs/by-name/la/lazycommit/package.nix
-index b590d705fdd0..0b2527e7f3c8 100644
+index 0b2527e7f3c8..bc06056e8de5 100644
 --- a/pkgs/by-name/la/lazycommit/package.nix
 +++ b/pkgs/by-name/la/lazycommit/package.nix
-@@ -33,7 +33,7 @@ buildGoModule rec {
+@@ -16,7 +16,6 @@ buildGoModule rec {
    };
  
-   meta = {
--    description = "Simple cli for genrate git commits";
-+    description = "Simple cli for generating git commits";
-     homepage = "https://github.com/m7medvision/lazycommit";
-     changelog = "https://github.com/m7medvision/lazycommit/releases/tag/v${version}";
-     license = lib.licenses.mit;
+   vendorHash = "sha256-4OPCUWXxsAnzxsqZPHhjvhxQQf5Knm7nGqrdjH4I4YY=";
+-  subPackages = [ "." ];
+ 
+   ldflags = [
+     "-X main.version=${version}"
