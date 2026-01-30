@@ -1,52 +1,43 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] gemini-cli: remove python dependency
-Date: Fri, 30 Jan 2026 17:09:12 +0000
-Message-ID: <485405.patch.810a90cd5722@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] gemini-cli: 0.21.1 -> 0.22.2
+Date: Fri, 30 Jan 2026 17:09:13 +0000
+Message-ID: <485405.patch.39bd4cb30f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <485405@nixpkgs.nixlore.dev>
 References: <485405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405/commits/810a90cd57229c4bd657986c082978154c53668e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405/commits/39bd4cb30f5e2cb9dbef413c65c5d8d05b32b0c5
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e83c053e58f479bf6278f512b2dd6cad9dd031d8)
+(cherry picked from commit 5ec6f863c1c551004e1a5e7e2e8e4aa3afabeb40)
 ---
- pkgs/by-name/ge/gemini-cli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ge/gemini-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
-index 478e668c85a2..2bbc6b8c46df 100644
+index 2bbc6b8c46df..6840391be2ce 100644
 --- a/pkgs/by-name/ge/gemini-cli/package.nix
 +++ b/pkgs/by-name/ge/gemini-cli/package.nix
-@@ -8,6 +8,7 @@
-   clang_20,
-   libsecret,
-   ripgrep,
-+  nodejs,
-   nix-update-script,
- }:
+@@ -14,16 +14,16 @@
  
-@@ -59,14 +60,18 @@ buildNpmPackage (finalAttrs: {
-       --replace-fail "settings.merged.general?.disableUpdateNag" "(settings.merged.general?.disableUpdateNag ?? true)"
-   '';
+ buildNpmPackage (finalAttrs: {
+   pname = "gemini-cli";
+-  version = "0.21.1";
++  version = "0.22.2";
  
--  # Prevent npmDeps from getting into the closure
--  disallowedReferences = [ finalAttrs.npmDeps ];
-+  # Prevent npmDeps and python from getting into the closure
-+  disallowedReferences = [
-+    finalAttrs.npmDeps
-+    nodejs.python
-+  ];
+   src = fetchFromGitHub {
+     owner = "google-gemini";
+     repo = "gemini-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WhQbEgr1NhReexVbCxOv11mcP+gftl1J7/FJVdiADXA=";
++    hash = "sha256-wVIGMkft/hamsuyJH+Ku8vIAZ2ITMfH9LqmtUIP8xN0=";
+   };
  
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/{bin,share/gemini-cli}
+-  npmDepsHash = "sha256-Q6mtA+Y3k4VoazJ4+uKIFbaC/lUTQFSpXxfXoP7i6Lc=";
++  npmDepsHash = "sha256-gyv2yVTNPuwEiWDXfYr21wc+Sii5ac8nRE/04KkPmJg=";
  
-     npm prune --omit=dev
-+    rm node_modules/shell-quote/print.py # remove python demo to prevent python from getting into the closure
-     cp -r node_modules $out/share/gemini-cli/
- 
-     rm -f $out/share/gemini-cli/node_modules/@google/gemini-cli
+   nativeBuildInputs = [
+     jq
