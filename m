@@ -1,29 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Fri, 30 Jan 2026 20:14:24 +0000
-Message-ID: <485407.rc2747846054@nixpkgs.nixlore.dev>
-In-Reply-To: <485407.patch.adc9c1e8dcac@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev> <485407.patch.adc9c1e8dcac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.389 -> 1.4.396
+Date: Fri, 30 Jan 2026 20:14:47 +0000
+Message-ID: <485422.c3825542679@nixpkgs.nixlore.dev>
+In-Reply-To: <485422@nixpkgs.nixlore.dev>
+References: <485422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2747846054
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485422#issuecomment-3825542679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Your own personal AI assistant. Any OS. Any Platform. The lobster way";
-> +    homepage = "https://molt.bot";
-> +    changelog = "https://github.com/openclaw/openclaw/releases/tag/v${finalAttrs.version}";
+@jaredmontoya wants to merge this PR.
 
-```suggestion
-    changelog = "https://github.com/openclaw/openclaw/releases/tag/${finalAttrs.src.tag}";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
