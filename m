@@ -1,165 +1,113 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kazumi: 1.9.4 -> 1.9.6
-Date: Fri, 30 Jan 2026 02:33:34 +0000
-Message-ID: <485219.patch.b7327a97b2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <485219@nixpkgs.nixlore.dev>
-References: <485219@nixpkgs.nixlore.dev>
+Subject: OVMF (AAVMF): broken on nixos-unstable?
+Date: Fri, 30 Jan 2026 02:45:46 +0000
+Message-ID: <485220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485219/commits/b7327a97b2b71e75503131f0bcf703ce9925b59e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485220
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kazumi/git-hashes.json   | 16 +++++------
- pkgs/by-name/ka/kazumi/package.nix       |  4 +--
- pkgs/by-name/ka/kazumi/pubspec.lock.json | 34 ++++++++++++------------
- 3 files changed, 27 insertions(+), 27 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ka/kazumi/git-hashes.json b/pkgs/by-name/ka/kazumi/git-hashes.json
-index 025e0bb3141c..4c30eaaf5a27 100644
---- a/pkgs/by-name/ka/kazumi/git-hashes.json
-+++ b/pkgs/by-name/ka/kazumi/git-hashes.json
-@@ -1,12 +1,12 @@
- {
-   "desktop_webview_window": "sha256-kkBPJvPVAChzk9eDL5xwZvonWobChW0C5dGQYTlQ8qA=",
--  "media_kit": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_android_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_ios_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_linux": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_macos_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_libs_windows_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
--  "media_kit_video": "sha256-jMfpfakselaBaQ6wxoHObTvclVPJg1WF3hbup+WdzLE=",
-+  "media_kit": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_android_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_ios_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_linux": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_macos_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_libs_windows_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-+  "media_kit_video": "sha256-Az58j17UwEKYrxpJGlswhxMTEkO573xFsEijH0Od3v4=",
-   "webview_windows": "sha256-pDnCv8tkeeaodMcNggHOyvPPkoCfd0hvopTg1Uvx0sM="
- }
-diff --git a/pkgs/by-name/ka/kazumi/package.nix b/pkgs/by-name/ka/kazumi/package.nix
-index 9f857e55512c..4acbd37484ec 100644
---- a/pkgs/by-name/ka/kazumi/package.nix
-+++ b/pkgs/by-name/ka/kazumi/package.nix
-@@ -18,13 +18,13 @@
- }:
- 
- let
--  version = "1.9.4";
-+  version = "1.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "Predidit";
-     repo = "Kazumi";
-     tag = version;
--    hash = "sha256-xWbk81y+cA/iJCttZAKR1EfSkA7u9+aLFnty548Bv0g=";
-+    hash = "sha256-SNPG+k03RhNuveNaDSscPQeaqh0QXkpqZ2D1JvMtAYM=";
-   };
- in
- flutter338.buildFlutterApplication {
-diff --git a/pkgs/by-name/ka/kazumi/pubspec.lock.json b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-index 2de2076b8004..235c135f9b47 100644
---- a/pkgs/by-name/ka/kazumi/pubspec.lock.json
-+++ b/pkgs/by-name/ka/kazumi/pubspec.lock.json
-@@ -909,8 +909,8 @@
-       "dependency": "direct main",
-       "description": {
-         "path": "media_kit",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -920,8 +920,8 @@
-       "dependency": "direct overridden",
-       "description": {
-         "path": "libs/android/media_kit_libs_android_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -931,8 +931,8 @@
-       "dependency": "direct overridden",
-       "description": {
-         "path": "libs/ios/media_kit_libs_ios_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -942,8 +942,8 @@
-       "dependency": "direct overridden",
-       "description": {
-         "path": "libs/linux/media_kit_libs_linux",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -953,8 +953,8 @@
-       "dependency": "direct overridden",
-       "description": {
-         "path": "libs/macos/media_kit_libs_macos_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -964,8 +964,8 @@
-       "dependency": "direct main",
-       "description": {
-         "path": "libs/universal/media_kit_libs_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -975,8 +975,8 @@
-       "dependency": "direct overridden",
-       "description": {
-         "path": "libs/windows/media_kit_libs_windows_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -986,8 +986,8 @@
-       "dependency": "direct main",
-       "description": {
-         "path": "media_kit_video",
--        "ref": "7b248251fc274f986635876946130f2afc78c959",
--        "resolved-ref": "7b248251fc274f986635876946130f2afc78c959",
-+        "ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-+        "resolved-ref": "c04ddeead9ab468a3b5ddab0ee3789c77635841e",
-         "url": "https://github.com/Predidit/media-kit.git"
-       },
-       "source": "git",
-@@ -2133,6 +2133,6 @@
-   },
-   "sdks": {
-     "dart": ">=3.9.0 <4.0.0",
--    "flutter": ">=3.38.6"
-+    "flutter": ">=3.38.9"
-   }
- }
+- Unstable (26.05)
+
+### Describe the bug
+
+AAVMF seems rather broken. I cannot get any valid scenario to work with it on `nixos-unstable`.
+
+
+### Steps to reproduce
+
+EDIT: I've updated this script with a bit of a manual bisect, going off revs of OVMF derivation changes (obviously doesn't bisect through all of the dep drvs, etc)
+
+I have a repro script that shows it working as expected with `nixos-25.11` and failing on `nixos-unstable`:
+
+```bash
+#!/usr/bin/env bash
+set -x
+set -euo pipefail
+
+flakeref="github:nixos/nixpkgs/nixos-unstable" # NOTHING AFTER "UEFI firmware (version  built at 00:00:00 on Jan  1 1980)"
+flakeref="github:nixos/nixpkgs/nixos-25.11" # tries to PXE boot...
+flakeref="github:nixos/nixpkgs/0e74d2b64cdba83a5ffecc423c39d85f8c2036a1" # busted
+flakeref="github:nixos/nixpkgs/45788a75f5dbf0f449f6168b2fd647d49135e841" # busted
+# flakeref="github:nixos/nixpkgs/d41f19d0a8017b17cc4d527938bcf94a3e0b0a81" # tries to PXE boot...
+
+nix build "${flakeref}#legacyPackages.aarch64-linux.OVMFFull.fd" --print-out-paths
+rm -f ./AAVMF*
+cp ./result-fd/FV/AAVMF_CODE.fd ./AAVMF_CODE.fd
+cp ./result-fd/FV/AAVMF_VARS.fd ./AAVMF_VARS.fd
+chmod +w ./AAVMF_VARS.fd
+
+args=(
+  -smp cores=8
+  -m 8G
+  -serial mon:stdio
+  -drive "if=pflash,format=raw,unit=0,file=./AAVMF_CODE.fd,readonly=on"
+  -drive "if=pflash,format=raw,unit=1,file=./AAVMF_VARS.fd"
+  -nographic
+  -machine "type=virt,gic-version=max"
+  -cpu max
+)
+
+flakeref="github:nixos/nixpkgs/nixos-unstable"
+# flakeref="github:nixos/nixpkgs/nixos-25.11"
+
+nix shell "${flakeref}#legacyPackages.aarch64-darwin.qemu" -c \
+  qemu-system-aarch64 "${args[@]}"
+```
+
+### Expected behaviour
+
+It would work like on stable...
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.2.0, macOS 26.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Determinate Nix 3.15.2) 2.33.1`
+ - nixpkgs: `/nix/store/19n52d86cl95nj8jp5rgrh36sl762fba-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485220
