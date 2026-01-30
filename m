@@ -1,29 +1,15 @@
 From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
-Date: Fri, 30 Jan 2026 08:35:25 +0000
-Message-ID: <482926.rc2745202592@nixpkgs.nixlore.dev>
-In-Reply-To: <482926.patch.e0c1a77f1fc1@nixpkgs.nixlore.dev>
-References: <482926@nixpkgs.nixlore.dev> <482926.patch.e0c1a77f1fc1@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 08:35:35 +0000
+Message-ID: <482926.r3727017094@nixpkgs.nixlore.dev>
+In-Reply-To: <482926@nixpkgs.nixlore.dev>
+References: <482926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#discussion_r2745202592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#pullrequestreview-3727017094
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpiodevice/default.nix b/pkgs/development/python-modules/gpiodevice/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "gpiodevice";
-> +  version = "0.0.4";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pimoroni";
-> +    repo = "gpiodevice";
-
-```suggestion
-    repo = "gpiodevice-python";
-```
+Changes requested.
