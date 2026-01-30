@@ -1,42 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teams-for-linux: 2.7.0 -> 2.7.2
-Date: Fri, 30 Jan 2026 17:03:20 +0000
-Message-ID: <485403.patch.a9a7f0b2e293@nixpkgs.nixlore.dev>
-In-Reply-To: <485403@nixpkgs.nixlore.dev>
-References: <485403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: revert 0.9.9 -> 0.9.10
+Date: Fri, 30 Jan 2026 17:03:35 +0000
+Message-ID: <485399.c3824747799@nixpkgs.nixlore.dev>
+In-Reply-To: <485399@nixpkgs.nixlore.dev>
+References: <485399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485403/commits/a9a7f0b2e293861e409330d9419e5d8d46bfe361
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485399#issuecomment-3824747799
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 0ff28e5d6342..6a47d8fbad2a 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "teams-for-linux";
--  version = "2.7.0";
-+  version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-WGxbUekGJ8P5D0WrI6ZC1z5ZQneH+ruo6CDQWOmsKzM=";
-+    hash = "sha256-I9z61dbGBEw21WfU4oWFTbqHHMG634lKuO4UMm5+V+U=";
-   };
- 
--  npmDepsHash = "sha256-VBvQbAiZ7aOIQB6ab9zzIarPU8BVlIbZeKZdJ6vL+LQ=";
-+  npmDepsHash = "sha256-IVZmkBxbeVlQKNyXhbuUP1XMg/1chCTQK3wsKzwxXgA=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485399`
+Commit: [`399d77d6990b69feb6e183427c432c515e386b41`](https://github.com/NixOS/nixpkgs/commit/399d77d6990b69feb6e183427c432c515e386b41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/399d77d6990b69feb6e183427c432c515e386b41..pull/485399/head))
+Merge: [`0a8b2d3dfdba20c2478063fa6deec99593634699`](https://github.com/NixOS/nixpkgs/commit/0a8b2d3dfdba20c2478063fa6deec99593634699)
+
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/21523720875
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-485399-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/sgc3iidx6vxii9jmj7n3r8dmcysasnj6-jjui-0.9.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-485399-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/1s5fqj5ccqkgv41y2bjyi0n5fqw6hqfc-jjui-0.9.9
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-485399-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/yvxq7byhdzdfwpbcblnlspmixy167biz-jjui-0.9.9
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-485399-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/3vz98ldcnlac14bg8w5hks3n1fz25dk7-jjui-0.9.9
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jjui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jjui
