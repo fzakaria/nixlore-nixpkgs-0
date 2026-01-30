@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fuzzel: 1.13.1 -> 1.14.0
-Date: Fri, 30 Jan 2026 22:28:59 +0000
-Message-ID: <484922.r3730706215@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 22:29:05 +0000
+Message-ID: <484922.r3730706575@nixpkgs.nixlore.dev>
 In-Reply-To: <484922@nixpkgs.nixlore.dev>
 References: <484922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484922#pullrequestreview-3730706215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484922#pullrequestreview-3730706575
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
