@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcast-client: enable Darwin platform
-Date: Thu, 29 Jan 2026 19:03:16 +0000
-Message-ID: <474186.merged.1769713396@nixpkgs.nixlore.dev>
-In-Reply-To: <474186@nixpkgs.nixlore.dev>
-References: <474186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
+Date: Fri, 30 Jan 2026 00:44:05 +0000
+Message-ID: <474068.rc2744135606@nixpkgs.nixlore.dev>
+In-Reply-To: <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
+References: <474068@nixpkgs.nixlore.dev> <474068.patch.bfdb4e398ce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474186
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2744135606
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c6a27f370de2ce280930823904260a711d4d23.
+> diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      package = finalAttrs.finalPackage;
+> +      command = "HOME=$(mktemp -d) argonaut --version";
+> +      inherit (finalAttrs) version;
+> +    };
+> +  };
+
+Can we use the usual version check hook together with the temporary $HOME hook on `nativeInstallCheckInputs`?
