@@ -1,15 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua51Packages.orgmode: enable tests
-Date: Fri, 30 Jan 2026 22:35:00 +0000
-Message-ID: <483694.c3826124855@nixpkgs.nixlore.dev>
-In-Reply-To: <483694@nixpkgs.nixlore.dev>
-References: <483694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
+Date: Fri, 30 Jan 2026 22:40:37 +0000
+Message-ID: <483705.rc2748263616@nixpkgs.nixlore.dev>
+In-Reply-To: <483705.patch.cc4bd5f859cd@nixpkgs.nixlore.dev>
+References: <483705@nixpkgs.nixlore.dev> <483705.patch.cc4bd5f859cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483694#issuecomment-3826124855
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#discussion_r2748263616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/484662#issuecomment-3824123018 related opinion if you want to just target staging and get it in there
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -14,26 +18,48 @@
+> [...]
+>      installShellFiles
+>      makeBinaryWrapper
+>      pkg-config
+>    ];
+>  
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [
+> +    libclang.lib
+
+```suggestion
+    (lib.getLib libclang)
+```
+Although `libclang` might be enough here.
