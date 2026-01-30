@@ -1,19 +1,51 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jjui: jujutsu 0.36.0 is required for jjui 0.9.10, but stable provides only 0.35.0
-Date: Fri, 30 Jan 2026 19:23:55 +0000
-Message-ID: <485249.c3825335082@nixpkgs.nixlore.dev>
-In-Reply-To: <485249@nixpkgs.nixlore.dev>
-References: <485249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: migrate to by-name
+Date: Fri, 30 Jan 2026 19:24:16 +0000
+Message-ID: <485437.c3825337206@nixpkgs.nixlore.dev>
+In-Reply-To: <485437@nixpkgs.nixlore.dev>
+References: <485437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485249#issuecomment-3825335082
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485437#issuecomment-3825337206
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If the tests were actually run in nixpkgs and didn't detect the issue, maybe contact upstream to test this behavior ?
+## `nixpkgs-review` result
 
-I believe that the jjui tests do not need jujutsu. Do you suggest adding jujutsu as a test-dependency? But this would contradict the first part of your comment.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Could you clarify how jjui should test for the right jujutsu version without adding it as a dependency?
+Command: `nixpkgs-review pr 485437`
+Commit: [`c27a8c5a933dcb646671169cf198a447d98ff472`](https://github.com/NixOS/nixpkgs/commit/c27a8c5a933dcb646671169cf198a447d98ff472) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27a8c5a933dcb646671169cf198a447d98ff472..pull/485437/head))
+Merge: [`bf6ff1f858c2bbb6e8734e0ee7a99909a3dad627`](https://github.com/NixOS/nixpkgs/commit/bf6ff1f858c2bbb6e8734e0ee7a99909a3dad627)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21527637886
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devbox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devbox
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- devbox
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- devbox
