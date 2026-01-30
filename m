@@ -1,15 +1,24 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_agdaPackages.agda-prelude:_add_updateScript_and?= =?utf-8?q?_follow_version_conven=E2=80=A6?=
-Date: Fri, 30 Jan 2026 21:37:03 +0000
-Message-ID: <485469.merged.1769809023@nixpkgs.nixlore.dev>
-In-Reply-To: <485469@nixpkgs.nixlore.dev>
-References: <485469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] freenet: 1503 -> 1504
+Date: Fri, 30 Jan 2026 21:37:56 +0000
+Message-ID: <485472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485469
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 016e48a7c3159c68ca38d636f394c425c86e7d0b.
+Bot-based backport to `release-25.11`, triggered by a label in #483999.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485472
+base-commit: 2c1a242f334ce21482c3d29cf9cda6417768576f
