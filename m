@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencolorio: Use special gcc flag to avoid ub on march=native builds
-Date: Fri, 30 Jan 2026 16:42:46 +0000
-Message-ID: <452672.closed.1769791366@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 16:42:53 +0000
+Message-ID: <452672.reopened.1769791373@nixpkgs.nixlore.dev>
 In-Reply-To: <452672@nixpkgs.nixlore.dev>
 References: <452672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
