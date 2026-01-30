@@ -1,55 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [Backport to release-25.11] gemini-cli: 0.17.1 -> 0.25.2
-Date: Fri, 30 Jan 2026 17:34:22 +0000
-Message-ID: <485405.c3824864116@nixpkgs.nixlore.dev>
-In-Reply-To: <485405@nixpkgs.nixlore.dev>
-References: <485405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: 0.26 -> 1.0
+Date: Fri, 30 Jan 2026 17:35:10 +0000
+Message-ID: <485233.r3729575809@nixpkgs.nixlore.dev>
+In-Reply-To: <485233@nixpkgs.nixlore.dev>
+References: <485233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485405#issuecomment-3824864116
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485233#pullrequestreview-3729575809
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Built `gettext` on `aarch64-linux` and the diff LGTM.
 
-Command: `nixpkgs-review pr 485405`
-Commit: [`af6b29432a28bdad2334bdd2e278ac00aef489aa`](https://github.com/NixOS/nixpkgs/commit/af6b29432a28bdad2334bdd2e278ac00aef489aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/af6b29432a28bdad2334bdd2e278ac00aef489aa..pull/485405/head))
-Merge: [`364778db2f398def0b41ebcc308340c21952b5ea`](https://github.com/NixOS/nixpkgs/commit/364778db2f398def0b41ebcc308340c21952b5ea)
-
-Logs: https://github.com/FlameFlag/nixpkgs-review-gha/actions/runs/21524427899
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gemini-cli
-- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
