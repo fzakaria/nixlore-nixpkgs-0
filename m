@@ -1,56 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] cudaPackages: fix redistName for NVPL packages
-Date: Fri, 30 Jan 2026 14:14:22 +0000
-Message-ID: <485339.c3823993729@nixpkgs.nixlore.dev>
-In-Reply-To: <485339@nixpkgs.nixlore.dev>
-References: <485339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bichon: init at 0.3.7
+Date: Fri, 30 Jan 2026 14:15:38 +0000
+Message-ID: <485345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485339#issuecomment-3823993729
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485345
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Package bichon, a mail archiving server.
+https://github.com/rustmailer/bichon
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The subpackage design (bichon-web) is adapted from the qui package.
 
-Command: `nixpkgs-review pr 485339`
-Commit: `516f6e8d7995e813a962d8ac0698f7d8b303e439`
+I have Bichon running locally using a NixOS module that needs a bit more polishing.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- cudaPackages.nvpl_blas
-- cudaPackages.nvpl_blas.dev
-- cudaPackages.nvpl_blas.include
-- cudaPackages.nvpl_blas.lib
-- cudaPackages.nvpl_common
-- cudaPackages.nvpl_common.dev
-- cudaPackages.nvpl_fft
-- cudaPackages.nvpl_fft.dev
-- cudaPackages.nvpl_fft.include
-- cudaPackages.nvpl_fft.lib
-- cudaPackages.nvpl_lapack
-- cudaPackages.nvpl_lapack.dev
-- cudaPackages.nvpl_lapack.include
-- cudaPackages.nvpl_lapack.lib
-- cudaPackages.nvpl_rand
-- cudaPackages.nvpl_rand.dev
-- cudaPackages.nvpl_rand.include
-- cudaPackages.nvpl_rand.lib
-- cudaPackages.nvpl_scalapack
-- cudaPackages.nvpl_scalapack.dev
-- cudaPackages.nvpl_scalapack.include
-- cudaPackages.nvpl_scalapack.lib
-- cudaPackages.nvpl_sparse
-- cudaPackages.nvpl_sparse.dev
-- cudaPackages.nvpl_sparse.include
-- cudaPackages.nvpl_sparse.lib
-- cudaPackages.nvpl_tensor
-- cudaPackages.nvpl_tensor.dev
-- cudaPackages.nvpl_tensor.include
-- cudaPackages.nvpl_tensor.lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/485345
+base-commit: 4e7c73855a5d6e8302954be83de625a289cb0b8e
