@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: fix redistName for NVPL packages
-Date: Fri, 30 Jan 2026 13:54:41 +0000
-Message-ID: <485211.r3728493282@nixpkgs.nixlore.dev>
-In-Reply-To: <485211@nixpkgs.nixlore.dev>
-References: <485211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] most: split man output
+Date: Fri, 30 Jan 2026 13:54:45 +0000
+Message-ID: <485320.r3728493851@nixpkgs.nixlore.dev>
+In-Reply-To: <485320@nixpkgs.nixlore.dev>
+References: <485320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485211#pullrequestreview-3728493282
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485320#pullrequestreview-3728493851
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
