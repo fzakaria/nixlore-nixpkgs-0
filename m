@@ -1,44 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sydbox: 3.48.5 -> 3.48.7
-Date: Fri, 30 Jan 2026 16:58:30 +0000
-Message-ID: <485401.patch.7e1195202c7a@nixpkgs.nixlore.dev>
-In-Reply-To: <485401@nixpkgs.nixlore.dev>
-References: <485401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr: split man output
+Date: Fri, 30 Jan 2026 16:59:44 +0000
+Message-ID: <485343.c3824732247@nixpkgs.nixlore.dev>
+In-Reply-To: <485343@nixpkgs.nixlore.dev>
+References: <485343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485401/commits/7e1195202c7a3df59dd0578088525a63aebfe596
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485343#issuecomment-3824732247
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/sydbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index 7aa4e3bd243c..91c1c8be8a66 100644
---- a/pkgs/by-name/sy/sydbox/package.nix
-+++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sydbox";
--  version = "3.48.5";
-+  version = "3.48.7";
- 
-   outputs = [
-     "out"
-@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Sydbox";
-     repo = "sydbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G2vp1hSY29D+50vMQWsiAznwiLe/Gs9zRRBOkCPfOlw=";
-+    hash = "sha256-oNA0/1X0av/pd7e6lxDWidNdc+nu7fIclNwkH85Vdag=";
-   };
- 
--  cargoHash = "sha256-9GpmO5AqijlaLVRQAM+9r+caDGJYfzsG1zzYLlK8n1o=";
-+  cargoHash = "sha256-U8Q1OGHfM4o7QYSh7e0yuB7RdIN02z21ZnHfCMfrL74=";
- 
-   nativeBuildInputs = [
-     mandoc
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485343`
+Commit: [`7cf0c30000e81ca4039c2108eb136370eeee1466`](https://github.com/NixOS/nixpkgs/commit/7cf0c30000e81ca4039c2108eb136370eeee1466) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cf0c30000e81ca4039c2108eb136370eeee1466..pull/485343/head))
+Merge: [`e47227410db41b9eb06ce6c5d924b23483c113d2`](https://github.com/NixOS/nixpkgs/commit/e47227410db41b9eb06ce6c5d924b23483c113d2)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21523404176
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- asn
+- librenms
+- mtr
+- mtr-gui
+- mtr-gui.man
+- mtr.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- asn
+- librenms
+- mtr
+- mtr-gui
+- mtr-gui.man
+- mtr.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- asn
+- mtr
+- mtr-gui
+- mtr-gui.man
+- mtr.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- asn
+- mtr
+- mtr-gui
+- mtr-gui.man
+- mtr.man
