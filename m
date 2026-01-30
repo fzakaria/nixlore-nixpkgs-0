@@ -1,28 +1,19 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] zotero: 7.0.30 -> 8.0.2, build from source
-Date: Fri, 30 Jan 2026 10:03:53 +0000
-Message-ID: <483099.rc2745519211@nixpkgs.nixlore.dev>
-In-Reply-To: <483099.rc2745382215@nixpkgs.nixlore.dev>
-References: <483099@nixpkgs.nixlore.dev> <483099.rc2745382215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-ucm-conf: 1.2.15.1 -> 1.2.15.3
+Date: Fri, 30 Jan 2026 10:42:40 +0000
+Message-ID: <483379.c3823054424@nixpkgs.nixlore.dev>
+In-Reply-To: <483379@nixpkgs.nixlore.dev>
+References: <483379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483099#discussion_r2745519211
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483379#issuecomment-3823054424
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-> @@ -1,30 +1,328 @@
-> [...]
-> -    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
->      license = lib.licenses.agpl3Only;
-> -    platforms = [
-> -      "x86_64-linux"
-> -      "x86_64-darwin"
-> -      "aarch64-darwin"
-> -    ];
-> +    platforms = firefox-esr-140-unwrapped.meta.platforms;
+> > This update includes a fix for audio on Framework Laptop 16 ([alsa-project/alsa-ucm-conf#673](https://github.com/alsa-project/alsa-ucm-conf/issues/673); also related: [NixOS/nixos-hardware#1603](https://github.com/NixOS/nixos-hardware/issues/1603)). Would be good to get it (or the next tagged release, if the Universal Audio Volt 2 issue is blocking) in ASAP.
+> 
+> If this is urgent, I’ll gladly create a an alternate PR to address this.
 
-```suggestion
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;```
+Either #392058 or #485209 should solve the problem.
