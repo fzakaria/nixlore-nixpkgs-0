@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Contracts rfc functions
-Date: Fri, 30 Jan 2026 20:25:54 +0000
-Message-ID: <485453.c3825588897@nixpkgs.nixlore.dev>
-In-Reply-To: <485453@nixpkgs.nixlore.dev>
-References: <485453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.usernamehw.errorlens: 3.26.0 -> 3.28.0
+Date: Fri, 30 Jan 2026 20:25:56 +0000
+Message-ID: <485412.merged.1769804756@nixpkgs.nixlore.dev>
+In-Reply-To: <485412@nixpkgs.nixlore.dev>
+References: <485412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#issuecomment-3825588897
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485412
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/self-host-blocks-building-blocks-for-self-hosting-with-best-practices/26963/39
+Merged into master as c1cdde8429312cb530461e4b3a8614a1cee54137.
