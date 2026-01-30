@@ -1,21 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadcn: 2.0.3 -> 3.7.0
-Date: Fri, 30 Jan 2026 22:49:04 +0000
-Message-ID: <485385.rc2748283831@nixpkgs.nixlore.dev>
-In-Reply-To: <485385.patch.0db4ceb12cf5@nixpkgs.nixlore.dev>
-References: <485385@nixpkgs.nixlore.dev> <485385.patch.0db4ceb12cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] siyuan: 3.5.4-dev4 -> 3.5.4
+Date: Fri, 30 Jan 2026 22:49:27 +0000
+Message-ID: <485494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485385#discussion_r2748283831
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadcn/package.nix b/pkgs/by-name/sh/shadcn/package.nix
-> @@ -31,7 +31,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        ;
->      pnpm = pnpm_9;
->      fetcherVersion = 1;
+Bot-based backport to `release-25.11`, triggered by a label in #485248.
 
-Try to set the version to `2` here. I think it may prevent the hash from depending on the build platform.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485494
+base-commit: 8d11c749feb2f3381e833541302a364dd308a26a
