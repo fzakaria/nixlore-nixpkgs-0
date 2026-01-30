@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] alsa-tools: drop tools relying on gtk2; various: drop
-Date: Thu, 29 Jan 2026 00:56:50 +0000
-Message-ID: <467307.r3719925092@nixpkgs.nixlore.dev>
-In-Reply-To: <467307@nixpkgs.nixlore.dev>
-References: <467307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.108.0 -> 0.110.0
+Date: Fri, 30 Jan 2026 11:45:22 +0000
+Message-ID: <467479.c3823286433@nixpkgs.nixlore.dev>
+In-Reply-To: <467479@nixpkgs.nixlore.dev>
+References: <467479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467307#pullrequestreview-3719925092
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467479#issuecomment-3823286433
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-According to https://grep.app, no one uses these packages.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+superseded by #482961
