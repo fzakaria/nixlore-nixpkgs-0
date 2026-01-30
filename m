@@ -1,49 +1,63 @@
-From: "Tomuus" <Tomuus@users.noreply.github.com>
+From: "Tomuus" <tomasz1.mrozinski@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libkrun: 1.15.1 -> 1.17.0
-Date: Fri, 30 Jan 2026 17:35:32 +0000
-Message-ID: <485411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libkrun: 1.15.1 -> 1.17.0
+Date: Fri, 30 Jan 2026 17:35:33 +0000
+Message-ID: <485411.patch.87663eedf66d@nixpkgs.nixlore.dev>
+In-Reply-To: <485411@nixpkgs.nixlore.dev>
+References: <485411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485411/commits/87663eedf66d74599f90865ebf1001a9f3dd23ee
 X-GitHub-Login: Tomuus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated libkrun to 1.17.0 versions below this one cause muvm to stop working after updating to kernel 6.18 giving os error 22
-Changelog https://github.com/containers/libkrun/compare/v1.15.1...v1.17.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485411
-base-commit: 2e0b6e1ae4e7e0216deecf3f7527e07f019fb30c
+ pkgs/by-name/li/libkrun/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libkrun/package.nix b/pkgs/by-name/li/libkrun/package.nix
+index 11c96a659b8d..4630a6fb1926 100644
+--- a/pkgs/by-name/li/libkrun/package.nix
++++ b/pkgs/by-name/li/libkrun/package.nix
+@@ -17,6 +17,7 @@
+   withNet ? false,
+   withGpu ? false,
+   withSound ? false,
++  withInput ? false,
+   withTimesync ? false,
+   variant ? null,
+ }:
+@@ -32,13 +33,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libkrun" + lib.optionalString (variant != null) "-${variant}";
+-  version = "1.15.1";
++  version = "1.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "libkrun";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VhlFyYJ/TH12I3dUq0JTus60rQEJq5H4Pm1puCnJV5A=";
++    hash = "sha256-6HBSL5Zu29sDoEbZeQ6AsNIXUcqXVVGMk0AR2X6v1yU=";
+   };
+ 
+   outputs = [
+@@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-dK3V7HCCvTqmQhB5Op2zmBPa9FO3h9gednU9tpQk+1U=";
++    hash = "sha256-UIzbtBJH6aivoIxko1Wxdod/jUN44pERX9Hd+v7TC3Q=";
+   };
+ 
+   # Make sure libkrunfw can be found by dlopen()
+@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional withNet "NET=1"
+   ++ lib.optional withGpu "GPU=1"
+   ++ lib.optional withSound "SND=1"
++  ++ lib.optional withInput "INPUT=1"
+   ++ lib.optional withTimesync "TIMESYNC=1"
+   ++ lib.optional (variant == "sev") "SEV=1"
+   ++ lib.optional (variant == "tdx") "TDX=1";
