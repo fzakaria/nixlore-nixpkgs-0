@@ -1,28 +1,21 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] siesta: 5.2.2 -> 5.4.1; migrate to by-name
-Date: Fri, 30 Jan 2026 16:57:13 +0000
-Message-ID: <468008.c3824721704@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 16:57:41 +0000
+Message-ID: <468008.r3729417148@nixpkgs.nixlore.dev>
 In-Reply-To: <468008@nixpkgs.nixlore.dev>
 References: <468008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468008#issuecomment-3824721704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468008#pullrequestreview-3729417148
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 468008`
-Commit: `172a6157aa15891cfe306f33b6856381e03debf2`
+Diff looks good.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- siesta
-- siesta-mpi
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
