@@ -1,42 +1,27 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvr: fix build on darwin
-Date: Fri, 30 Jan 2026 18:57:57 +0000
-Message-ID: <485432.patch.0b8bc17133c9@nixpkgs.nixlore.dev>
-In-Reply-To: <485432@nixpkgs.nixlore.dev>
-References: <485432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-zpm: init at 6.0.0-rc.13
+Date: Fri, 30 Jan 2026 18:58:32 +0000
+Message-ID: <485402.rc2747568728@nixpkgs.nixlore.dev>
+In-Reply-To: <485402.patch.4fed08a424dc@nixpkgs.nixlore.dev>
+References: <485402@nixpkgs.nixlore.dev> <485402.patch.4fed08a424dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485432/commits/0b8bc17133c96f9dc34ac99eb03773ea3744b4bb
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485402#discussion_r2747568728
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvr/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ya/yarn-zpm/package.nix b/pkgs/by-name/ya/yarn-zpm/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Yarn is an open-source package manager for JavaScript and TypeScript projects";
+> +    homepage = "https://yarn6.netlify.app";
+> +    changelog = "https://github.com/yarnpkg/zpm/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = with lib.platforms; linux ++ darwin;
 
-diff --git a/pkgs/by-name/op/openvr/package.nix b/pkgs/by-name/op/openvr/package.nix
-index 8d2b2b094ec1..4e9a92544886 100644
---- a/pkgs/by-name/op/openvr/package.nix
-+++ b/pkgs/by-name/op/openvr/package.nix
-@@ -52,14 +52,16 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DUSE_SYSTEM_JSONCPP=ON"
--    "-DBUILD_SHARED=1"
-+    (lib.cmakeBool "BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "USE_SYSTEM_JSONCPP" true)
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    (lib.cmakeBool "BUILD_UNIVERSAL" false)
-   ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "API and runtime that allows access to VR hardware from multiple vendors without requiring that applications have specific knowledge of the hardware they are targeting";
-     homepage = "https://github.com/ValveSoftware/openvr";
-     license = lib.licenses.bsd3;
+Is this limitation documented somewhere upstream?
