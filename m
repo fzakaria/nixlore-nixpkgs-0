@@ -1,15 +1,27 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argonaut: init at 2.14.1
-Date: Fri, 30 Jan 2026 00:46:20 +0000
-Message-ID: <474068.r3725714894@nixpkgs.nixlore.dev>
-In-Reply-To: <474068@nixpkgs.nixlore.dev>
-References: <474068@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 00:49:34 +0000
+Message-ID: <474068.rc2744149619@nixpkgs.nixlore.dev>
+In-Reply-To: <474068.rc2713971831@nixpkgs.nixlore.dev>
+References: <474068@nixpkgs.nixlore.dev> <474068.rc2713971831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#pullrequestreview-3725714894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474068#discussion_r2744149619
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me overall, just a couple of comments:
+> diff --git a/pkgs/by-name/ar/argonaut/package.nix b/pkgs/by-name/ar/argonaut/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  vendorHash = "sha256-xln/WmZbi0+rHqMMHRgt0ar/EaBDNscCsd/NckJZnMw=";
+> +  proxyVendor = true;
+> +  subPackages = [ "cmd/app" ];
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.appVersion=${finalAttrs.version}"
+> +    "-X main.commit=${finalAttrs.src.rev}"
+
+I would like to know this as well. This seems to be a regression over `rev`?
