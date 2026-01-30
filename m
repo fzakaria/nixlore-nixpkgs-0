@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] easyrpg-player: fix meta.mainProgram
-Date: Fri, 30 Jan 2026 13:54:28 +0000
-Message-ID: <485322.r3728491856@nixpkgs.nixlore.dev>
-In-Reply-To: <485322@nixpkgs.nixlore.dev>
-References: <485322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: fix darwin build
+Date: Fri, 30 Jan 2026 13:54:39 +0000
+Message-ID: <485174.c3823884722@nixpkgs.nixlore.dev>
+In-Reply-To: <485174@nixpkgs.nixlore.dev>
+References: <485174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485322#pullrequestreview-3728491856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485174#issuecomment-3823884722
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> In the meantime, please change the title & commit message to say it only fixes Darwin unless there's plans to fix Linux right now.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done.  I'll try to find some time to look at linux, but there's no need to hold this PR up.
+
+My nixpkgs-review didn't complete, but I'm happy with the one above.  Thanks everyone for testing.
