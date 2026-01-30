@@ -1,31 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/49] freeipa: move NIX_CFLAGS_COMPILE into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:11:44 +0000
-Message-ID: <485484.patch.2f8c19ff4c31@nixpkgs.nixlore.dev>
-In-Reply-To: <485484@nixpkgs.nixlore.dev>
-References: <485484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prusa-slicer,super-slicer: migrate to by-name
+Date: Fri, 30 Jan 2026 22:14:21 +0000
+Message-ID: <485485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/2f8c19ff4c310c71daab55693017bf5057caba3d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485485
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/freeipa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Migrate super-slicer and prusa-slicer to by-name
 
-diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-index e2b10dc5df6c..d6a25e26aa24 100644
---- a/pkgs/os-specific/linux/freeipa/default.nix
-+++ b/pkgs/os-specific/linux/freeipa/default.nix
-@@ -141,7 +141,7 @@ stdenv.mkDerivation rec {
-       --subst-var-by kerberos ${kerberos}
-   '';
- 
--  NIX_CFLAGS_COMPILE = "-I${_389-ds-base}/include/dirsrv";
-+  env.NIX_CFLAGS_COMPILE = "-I${_389-ds-base}/include/dirsrv";
-   pythonPath = pythonInputs;
- 
-   # Building and installing the server fails with silent Rhino errors, skipping
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485485
+base-commit: 40a7eec56716c8848c98cc2e63416514e6abc573
