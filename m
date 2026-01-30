@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: boost187 -> boost189
-Date: Thu, 29 Jan 2026 16:22:46 +0000
-Message-ID: <460515.c3818756267@nixpkgs.nixlore.dev>
-In-Reply-To: <460515@nixpkgs.nixlore.dev>
-References: <460515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filtr: add build options, add mrtnvgr to maintainers
+Date: Fri, 30 Jan 2026 04:18:36 +0000
+Message-ID: <460273.c3821721435@nixpkgs.nixlore.dev>
+In-Reply-To: <460273@nixpkgs.nixlore.dev>
+References: <460273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460515#issuecomment-3818756267
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460273#issuecomment-3821721435
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron maybe we should pin those packages to use an older `boost`? As an example, I found that `srsran` (even with the update at https://github.com/NixOS/nixpkgs/pull/483942 applied), passes the `configurePhase` with `boost188`.
+Since standalone is disabled in upstream builds, maybe it's not worth building here it at all? It won't have official support by developers and usefulness of these fx plugins as a standalone software is questionable in my opinion.
