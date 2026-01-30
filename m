@@ -1,15 +1,15 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.108.0 -> 0.110.0
-Date: Fri, 30 Jan 2026 11:45:22 +0000
-Message-ID: <467479.closed.1769773522@nixpkgs.nixlore.dev>
-In-Reply-To: <467479@nixpkgs.nixlore.dev>
-References: <467479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] alsa-tools: drop tools relying on gtk2; various: drop
+Date: Fri, 30 Jan 2026 22:47:21 +0000
+Message-ID: <467307.merged.1769813241@nixpkgs.nixlore.dev>
+In-Reply-To: <467307@nixpkgs.nixlore.dev>
+References: <467307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467479
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467307
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 228f761eb3b749211bbe5e52996abd6a0f4f8624.
