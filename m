@@ -1,76 +1,64 @@
-From: "Mirko Lenz" <mirko@mirkolenz.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy-bin: refactor
-Date: Fri, 30 Jan 2026 13:54:19 +0000
-Message-ID: <485336.patch.a121a4754513@nixpkgs.nixlore.dev>
-In-Reply-To: <485336@nixpkgs.nixlore.dev>
-References: <485336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: fix redistName for NVPL packages
+Date: Fri, 30 Jan 2026 13:54:25 +0000
+Message-ID: <485211.c3823883737@nixpkgs.nixlore.dev>
+In-Reply-To: <485211@nixpkgs.nixlore.dev>
+References: <485211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485336/commits/a121a4754513b931d1c1b7c3c6e5dbead0de82c3
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485211#issuecomment-3823883737
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envoy-bin/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index 22e6d087b77f..9cd4f036a6cc 100644
---- a/pkgs/by-name/en/envoy-bin/package.nix
-+++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -1,15 +1,14 @@
- {
-   lib,
--  stdenv,
-+  stdenvNoCC,
-   autoPatchelfHook,
-   fetchurl,
--  makeWrapper,
-   nixosTests,
-   versionCheckHook,
- }:
- let
-   version = "1.37.0";
--  inherit (stdenv.hostPlatform) system;
-+  inherit (stdenvNoCC.hostPlatform) system;
-   throwSystem = throw "envoy-bin is not available for ${system}.";
- 
-   plat =
-@@ -26,7 +25,7 @@ let
-     }
-     .${system} or throwSystem;
- in
--stdenv.mkDerivation {
-+stdenvNoCC.mkDerivation {
-   pname = "envoy-bin";
-   inherit version;
- 
-@@ -36,21 +35,24 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
--  buildInputs = [ makeWrapper ];
-+
-+  strictDeps = true;
- 
-   dontUnpack = true;
-+  dontConfigure = true;
-   dontBuild = true;
- 
-   installPhase = ''
-     runHook preInstall
-+
-     mkdir -p $out/bin
-     install -m755 $src $out/bin/envoy
-+
-     runHook postInstall
-   '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
--  versionCheckProgram = "${placeholder "out"}/bin/envoy";
- 
-   passthru = {
-     tests.envoy-bin = nixosTests.envoy-bin;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485211 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `b04ad574cad638a3da6d9db788eb39779dad26d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- cudaPackages.nvpl_blas
+- cudaPackages.nvpl_blas.dev
+- cudaPackages.nvpl_blas.include
+- cudaPackages.nvpl_blas.lib
+- cudaPackages.nvpl_common
+- cudaPackages.nvpl_common.dev
+- cudaPackages.nvpl_fft
+- cudaPackages.nvpl_fft.dev
+- cudaPackages.nvpl_fft.include
+- cudaPackages.nvpl_fft.lib
+- cudaPackages.nvpl_lapack
+- cudaPackages.nvpl_lapack.dev
+- cudaPackages.nvpl_lapack.include
+- cudaPackages.nvpl_lapack.lib
+- cudaPackages.nvpl_rand
+- cudaPackages.nvpl_rand.dev
+- cudaPackages.nvpl_rand.include
+- cudaPackages.nvpl_rand.lib
+- cudaPackages.nvpl_scalapack
+- cudaPackages.nvpl_scalapack.dev
+- cudaPackages.nvpl_scalapack.include
+- cudaPackages.nvpl_scalapack.lib
+- cudaPackages.nvpl_sparse
+- cudaPackages.nvpl_sparse.dev
+- cudaPackages.nvpl_sparse.include
+- cudaPackages.nvpl_sparse.lib
+- cudaPackages.nvpl_tensor
+- cudaPackages.nvpl_tensor.dev
+- cudaPackages.nvpl_tensor.include
+- cudaPackages.nvpl_tensor.lib
+- nixpkgs-manual
