@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhighscore: 0-unstable-2025-12-06 -> 0-unstable-2026-01-28
-Date: Fri, 30 Jan 2026 09:18:31 +0000
-Message-ID: <485262.patch.5e3e762f5a48@nixpkgs.nixlore.dev>
-In-Reply-To: <485262@nixpkgs.nixlore.dev>
-References: <485262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: add brotli support
+Date: Fri, 30 Jan 2026 09:20:08 +0000
+Message-ID: <485263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485262/commits/5e3e762f5a482867fd8d8e4fde3f902b97130398
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485263
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libhighscore/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Currently if wireshark-qt is used, wireshark will have brotli support, as Qt propagated deps seems to be leaking. This changes so that brotli support is explicitly added, ie. it works in wireshark-cli as well.
 
-diff --git a/pkgs/by-name/li/libhighscore/package.nix b/pkgs/by-name/li/libhighscore/package.nix
-index 47a8c87eeb4a..75caaf940edf 100644
---- a/pkgs/by-name/li/libhighscore/package.nix
-+++ b/pkgs/by-name/li/libhighscore/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation {
-   pname = "libhighscore";
--  version = "0-unstable-2025-12-06";
-+  version = "0-unstable-2026-01-28";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "alicem";
-     repo = "libhighscore";
--    rev = "6920d96b440ccfc070fc87c39c51beab8ac053bd";
--    hash = "sha256-JXfPLPHA3HwXRG6sT/5TSMbtU+BqBh/+ZVrzJxW0xLg=";
-+    rev = "b22ff493501ba3b69529feadb91767a6a3dba050";
-+    hash = "sha256-4Ozy0kAzC+VpC+wlIVyvvOYYON7E/GZFw9uNXpq3O5I=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485263
+base-commit: 4b61cbd24f5f6235aa2a1e00fb759c9340e24f45
