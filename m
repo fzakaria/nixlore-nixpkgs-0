@@ -1,39 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.dvc-webdav: 3.0.0 -> 3.0.1
-Date: Fri, 30 Jan 2026 20:40:43 +0000
-Message-ID: <485463.patch.a1cab00f2f27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.dvc-webdav: migrate to finalAttrs
+Date: Fri, 30 Jan 2026 20:40:44 +0000
+Message-ID: <485463.patch.260446fdd796@nixpkgs.nixlore.dev>
 In-Reply-To: <485463@nixpkgs.nixlore.dev>
 References: <485463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485463/commits/a1cab00f2f27263ac35f610fea986b6016d942a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485463/commits/260446fdd7965e065cd216751c6f48df48a5a434
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dvc-webdav/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dvc-webdav/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dvc-webdav/default.nix b/pkgs/development/python-modules/dvc-webdav/default.nix
-index e6b3dcffcd43..1e6d5d8641bb 100644
+index 1e6d5d8641bb..2a727e8032c0 100644
 --- a/pkgs/development/python-modules/dvc-webdav/default.nix
 +++ b/pkgs/development/python-modules/dvc-webdav/default.nix
-@@ -10,12 +10,13 @@
+@@ -8,14 +8,14 @@
+   webdav4,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "dvc-webdav";
--  version = "3.0.0";
-+  version = "3.0.1";
+   version = "3.0.1";
    pyproject = true;
  
    src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Zefu8uvINBWo3b3LV5vyGaN5fGfnpi1FaMXILeK2pQg=";
-+    pname = "dvc_webdav";
-+    inherit version;
-+    hash = "sha256-PA0Er7CYWiwVbwtxn0uUN85KzTRmR9j2/uBDtekXx24";
+     pname = "dvc_webdav";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-PA0Er7CYWiwVbwtxn0uUN85KzTRmR9j2/uBDtekXx24";
    };
  
-   # Prevent circular dependency
+@@ -41,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
