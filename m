@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.throttler: 1.2.2 -> 1.2.3
+Subject: Re: [PATCH 0/1] kimai: 2.46.0 -> 2.47.0
 Date: Fri, 30 Jan 2026 20:09:24 +0000
-Message-ID: <485175.merged.1769803764@nixpkgs.nixlore.dev>
-In-Reply-To: <485175@nixpkgs.nixlore.dev>
-References: <485175@nixpkgs.nixlore.dev>
+Message-ID: <485317.merged.1769803764@nixpkgs.nixlore.dev>
+In-Reply-To: <485317@nixpkgs.nixlore.dev>
+References: <485317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485175
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec5b848714ff32a5b82cee5f88f92515fde211bf.
+Merged into master as 3e8219223504842425365dfd0ede56441a46db16.
