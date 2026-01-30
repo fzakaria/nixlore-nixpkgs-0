@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roquess" <roquess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.usernamehw.errorlens: 3.26.0 -> 3.28.0
-Date: Fri, 30 Jan 2026 17:41:07 +0000
-Message-ID: <485412.patch.b6d6d865eb3e@nixpkgs.nixlore.dev>
-In-Reply-To: <485412@nixpkgs.nixlore.dev>
-References: <485412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add TuringDB package
+Date: Fri, 30 Jan 2026 17:43:30 +0000
+Message-ID: <485413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485412/commits/b6d6d865eb3eef6f96db6ffd424a68132442f6e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485413
+X-GitHub-Login: roquess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7c8aab115196..40bc61250d7a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4892,8 +4892,8 @@ let
-         mktplcRef = {
-           name = "errorlens";
-           publisher = "usernamehw";
--          version = "3.26.0";
--          hash = "sha256-pAkk3QURnlLNMZ2cFBks2lAEl/Hk8Z2i/QgvjUv+u2Y=";
-+          version = "3.28.0";
-+          hash = "sha256-7eu7y9IR1uxSFZ0IplDieFt3iWbcmdwf1lAcXq+S4C8=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/usernamehw.errorlens/changelog";
+This PR adds a new package, **TuringDB**, to Nixpkgs. TuringDB is a graph database designed for high-performance and scalable data storage with vector support. The package is licensed under BSL-1.1, so `NIXPKGS_ALLOW_UNFREE=1` is required to build it.
+
+The PR includes:
+- `pkgs/applications/databases/turingdb/default.nix` — the package definition.
+- Update to `pkgs/top-level/all-packages.nix` to include TuringDB.
+- `.gitignore` update to exclude execution outputs (`turingdb.out/`).
+
+## Platforms tested
+
+- Built on `x86_64-linux` (NixOS)
+- Verified basic functionality: running `./result/bin/turingdb` starts the server and creates required directories under `$HOME/.turing`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485413
+base-commit: 0bf452395a05b5a3252006f089dc68d03b7b0306
