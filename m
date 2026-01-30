@@ -1,38 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freedroid: set `-std=gnu17` to fix `gcc-15` build
-Date: Fri, 30 Jan 2026 22:32:26 +0000
-Message-ID: <485487.patch.3638bf86745b@nixpkgs.nixlore.dev>
-In-Reply-To: <485487@nixpkgs.nixlore.dev>
-References: <485487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat10: 10.1.50 -> 10.1.52
+Date: Fri, 30 Jan 2026 22:33:59 +0000
+Message-ID: <485290.c3826120949@nixpkgs.nixlore.dev>
+In-Reply-To: <485290@nixpkgs.nixlore.dev>
+References: <485290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485487/commits/3638bf86745b9913da01fab14f1e9d6071660941
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485290#issuecomment-3826120949
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/319903242:
+## `nixpkgs-review` result
 
-    struct.h:40:14: error: 'bool' cannot be defined via 'typedef'
-       40 | typedef char bool;
-          |              ^~~~
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485290`
+Commit: [`6ae3664e0cf3af61727c7c09d22d8a1ccd922110`](https://github.com/NixOS/nixpkgs/commit/6ae3664e0cf3af61727c7c09d22d8a1ccd922110) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ae3664e0cf3af61727c7c09d22d8a1ccd922110..pull/485290/head))
+Merge: [`bc0ac3418a9babf55a25b05c505cdb657f3f5e08`](https://github.com/NixOS/nixpkgs/commit/bc0ac3418a9babf55a25b05c505cdb657f3f5e08)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21532855114
+
 ---
- pkgs/by-name/fr/freedroid/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/freedroid/package.nix b/pkgs/by-name/fr/freedroid/package.nix
-index 14b1da25bcba..e07476a0d96c 100644
---- a/pkgs/by-name/fr/freedroid/package.nix
-+++ b/pkgs/by-name/fr/freedroid/package.nix
-@@ -47,6 +47,9 @@ stdenv.mkDerivation rec {
-     touch NEWS
-   '';
- 
-+  # DOes not build on -std=c23 due to `bool` collision.
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
-+
-   postInstall = ''
-     mkdir -p $out/share/icons/hicolor/32x32/apps
-     convert graphics/paraicon.bmp $out/share/icons/hicolor/32x32/apps/freedroid.png
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- tomcat10
+- tomcat10.webapps
