@@ -1,58 +1,40 @@
-From: "Ming-Chuan" <ming@culpring.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencc: 1.1.9 -> 1.2.0
-Date: Fri, 30 Jan 2026 19:16:39 +0000
-Message-ID: <485438.patch.b6f6ffd57591@nixpkgs.nixlore.dev>
-In-Reply-To: <485438@nixpkgs.nixlore.dev>
-References: <485438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orpie: migrate to by-name
+Date: Fri, 30 Jan 2026 19:17:04 +0000
+Message-ID: <485436.c3825293138@nixpkgs.nixlore.dev>
+In-Reply-To: <485436@nixpkgs.nixlore.dev>
+References: <485436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485438/commits/b6f6ffd57591811625e27e436455b10b4754ceec
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485436#issuecomment-3825293138
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencc/package.nix | 23 +++--------------------
- 1 file changed, 3 insertions(+), 20 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencc/package.nix b/pkgs/by-name/op/opencc/package.nix
-index 16169635f95e..464d23507bff 100644
---- a/pkgs/by-name/op/opencc/package.nix
-+++ b/pkgs/by-name/op/opencc/package.nix
-@@ -12,32 +12,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencc";
--  version = "1.1.9";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "BYVoid";
-     repo = "OpenCC";
--    rev = "ver.${finalAttrs.version}";
--    sha256 = "sha256-JBTegQs9ALp4LdKKYMNp9GYEgqR9O8IkX6LqatvaTic=";
-+    tag = "ver.${finalAttrs.version}";
-+    hash = "sha256-T2bl4JVE04/64bLdBj5BB+2G09kDFyLnI+hx23h5q68=";
-   };
- 
--  patches = [
--    # fix build with gcc15 by adding cstdint include
--    (fetchpatch {
--      url = "https://github.com/BYVoid/OpenCC/commit/3d3adca2dbee0da7d33eb3c3563299fcbd2255e3.patch";
--      hash = "sha256-4ZQxVnEHnNBKtEu0IPnSC/ZX7gm2cJ1Ss00PvCZr5P8=";
--    })
--    (fetchpatch {
--      url = "https://github.com/BYVoid/OpenCC/commit/72cae18cfe4272f2b11c9ec1c44d6af7907abcab.patch";
--      hash = "sha256-Cd95AsW/tLk2l8skxqfEfQUm0t23G4ocoirauwMbuwk=";
--    })
--    (fetchpatch {
--      name = "CVE-2025-15536.patch";
--      url = "https://github.com/BYVoid/OpenCC/commit/345c9a50ab07018f1b4439776bad78a0d40778ec.patch";
--      hash = "sha256-lwzVRcCkMjHniaOQeoicO9fpEhyku2yhiPREk0WoXVM=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     python3
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485436`
+Commit: [`2b8a1864d8f55fdab4e2253576172cb97807d4b2`](https://github.com/NixOS/nixpkgs/commit/2b8a1864d8f55fdab4e2253576172cb97807d4b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b8a1864d8f55fdab4e2253576172cb97807d4b2..pull/485436/head))
+Merge: [`cdb9923b5d635bc67bff54c51dfaadc387b21616`](https://github.com/NixOS/nixpkgs/commit/cdb9923b5d635bc67bff54c51dfaadc387b21616)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21527539068
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
