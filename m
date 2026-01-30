@@ -1,27 +1,21 @@
-From: "TheConcierge" <TheConcierge@users.noreply.github.com>
+From: "samemrecebi" <samemrecebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
-Date: Fri, 30 Jan 2026 21:08:51 +0000
-Message-ID: <482926.rc2747990609@nixpkgs.nixlore.dev>
-In-Reply-To: <482926.rc2745137038@nixpkgs.nixlore.dev>
-References: <482926@nixpkgs.nixlore.dev> <482926.rc2745137038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Fri, 30 Jan 2026 21:40:00 +0000
+Message-ID: <482846.c3825894189@nixpkgs.nixlore.dev>
+In-Reply-To: <482846@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#discussion_r2747990609
-X-GitHub-Login: TheConcierge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#issuecomment-3825894189
+X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpiodevice/default.nix b/pkgs/development/python-modules/gpiodevice/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  python,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  hatchling,
-> +  hatch-fancy-pypi-readme,
-> +  libgpiod,
-> +}:
-> +buildPythonPackage rec {
+> > ok small question then, the torzu package I based by work on was in nixpkgs before and maintained by the same person, after the removal of torzu it was reuploaded under gpl3. In this case what license do we base the work on?
+> 
+> 
+> 
+> If you based the work on the removed nixpkgs code then it's under the MIT license. If the person just reuploaded the same file in their repo then it's still MIT. If the person made substantial changes to the recipe then those changes are released under the GPL license.
 
-huh, interesting. can do, thank you for providing an example!
+In my opinion it is very similar and some part nearly identical to the torzu package that was removed. At least based on that I think the package can fall under MIT then.
