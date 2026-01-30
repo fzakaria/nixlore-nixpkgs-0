@@ -1,15 +1,15 @@
-From: "WillemToorenburgh" <WillemToorenburgh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-desktop: WIndow doesn't open on KDE Wayland
-Date: Fri, 30 Jan 2026 21:03:38 +0000
-Message-ID: <483567.c3825718330@nixpkgs.nixlore.dev>
-In-Reply-To: <483567@nixpkgs.nixlore.dev>
-References: <483567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freenet: 1503 -> 1504
+Date: Fri, 30 Jan 2026 21:37:19 +0000
+Message-ID: <483999.merged.1769809039@nixpkgs.nixlore.dev>
+In-Reply-To: <483999@nixpkgs.nixlore.dev>
+References: <483999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483567#issuecomment-3825718330
-X-GitHub-Login: WillemToorenburgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483999
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested GitHub Desktop on my KDE 6 Wayland session on 25.11 and it's running fine, so this is likely due to a recent-ish change
+Merged into master as 76777993e774043ab1595d26a8748a9a8790889a.
