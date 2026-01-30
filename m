@@ -1,48 +1,79 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/headscale: default extra_records to null to fix using extra_records_path
-Date: Fri, 30 Jan 2026 14:02:13 +0000
-Message-ID: <485340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/headscale: default extra_records to null to fix using extra_records_path
+Date: Fri, 30 Jan 2026 14:02:14 +0000
+Message-ID: <485340.patch.9c61d38d5765@nixpkgs.nixlore.dev>
+In-Reply-To: <485340@nixpkgs.nixlore.dev>
+References: <485340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485340/commits/9c61d38d5765c240e9da9e9fedca90b20d5c3a2b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #485185
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485340
-base-commit: 4fd7e0ac1bf44532285d849445e189be6b60dc99
+ .../modules/services/networking/headscale.nix | 48 ++++++++++---------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+index a0296926699b..6c6827f74116 100644
+--- a/nixos/modules/services/networking/headscale.nix
++++ b/nixos/modules/services/networking/headscale.nix
+@@ -350,31 +350,33 @@ in
+               };
+ 
+               extra_records = lib.mkOption {
+-                type = lib.types.listOf (
+-                  lib.types.submodule {
+-                    options = {
+-                      name = lib.mkOption {
+-                        type = lib.types.str;
+-                        description = "DNS record name.";
+-                        example = "grafana.tailnet.example.com";
++                type = lib.types.nullOr (
++                  lib.types.listOf (
++                    lib.types.submodule {
++                      options = {
++                        name = lib.mkOption {
++                          type = lib.types.str;
++                          description = "DNS record name.";
++                          example = "grafana.tailnet.example.com";
++                        };
++                        type = lib.mkOption {
++                          type = lib.types.enum [
++                            "A"
++                            "AAAA"
++                          ];
++                          description = "DNS record type.";
++                          example = "A";
++                        };
++                        value = lib.mkOption {
++                          type = lib.types.str;
++                          description = "DNS record value (IP address).";
++                          example = "100.64.0.3";
++                        };
+                       };
+-                      type = lib.mkOption {
+-                        type = lib.types.enum [
+-                          "A"
+-                          "AAAA"
+-                        ];
+-                        description = "DNS record type.";
+-                        example = "A";
+-                      };
+-                      value = lib.mkOption {
+-                        type = lib.types.str;
+-                        description = "DNS record value (IP address).";
+-                        example = "100.64.0.3";
+-                      };
+-                    };
+-                  }
++                    }
++                  )
+                 );
+-                default = [ ];
++                default = null;
+                 description = ''
+                   Extra DNS records to expose to clients.
+                 '';
