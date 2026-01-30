@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] volatility3: 2.26.2 -> 2.27.0
-Date: Fri, 30 Jan 2026 19:58:52 +0000
-Message-ID: <485451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] volatility3: 2.26.2 -> 2.27.0
+Date: Fri, 30 Jan 2026 19:58:53 +0000
+Message-ID: <485451.patch.d512519afe50@nixpkgs.nixlore.dev>
+In-Reply-To: <485451@nixpkgs.nixlore.dev>
+References: <485451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485451/commits/d512519afe503c9adcecd26449695e3ccf974793
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/volatilityfoundation/volatility3/compare/v2.26.2...v2.27.0
 
 Changelog: https://github.com/volatilityfoundation/volatility3/releases/tag/v2.27.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485451
-base-commit: 805bc304428fbc0cdf79d1a7aae5f90e76c4de7d
+ pkgs/by-name/vo/volatility3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vo/volatility3/package.nix b/pkgs/by-name/vo/volatility3/package.nix
+index eed8f8d6f479..ecf9af3f95a1 100644
+--- a/pkgs/by-name/vo/volatility3/package.nix
++++ b/pkgs/by-name/vo/volatility3/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "volatility3";
+-  version = "2.26.2";
++  version = "2.27.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "volatilityfoundation";
+     repo = "volatility3";
+     tag = "v${version}";
+-    hash = "sha256-B7S66/HpXuMOXvKzrnQCskbDQ0kjwBXN85VLr90w+c4=";
++    hash = "sha256-TtkLxzZq7tmLDpCl1UpOqdCWM7t+dgiUmQMsIg3vUGs=";
+   };
+ 
+   build-system = with python3.pkgs; [
