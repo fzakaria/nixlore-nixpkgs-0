@@ -1,28 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "shgew" <shgew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] synology-drive-client: 4.0.1-17885 -> 4.0.2-17889
-Date: Fri, 30 Jan 2026 16:29:30 +0000
-Message-ID: <485379.c3824603119@nixpkgs.nixlore.dev>
-In-Reply-To: <485379@nixpkgs.nixlore.dev>
-References: <485379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
+Date: Fri, 30 Jan 2026 16:29:57 +0000
+Message-ID: <485395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485379#issuecomment-3824603119
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395
+X-GitHub-Login: shgew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nivalux wants to merge this PR.
+Changelog: https://github.com/Ranchero-Software/NetNewsWire/releases/tag/mac-7.0.5
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Nivalux is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Nivalux is a maintainer of all touched packages.
+Updates NetNewsWire to 7.0.5 and makes the patch semantic version component optional to fix the update script.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Adds backward incompatibility note: v7 requires macOS 15 (Sequoia) or newer, previously macOS 13+.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485395
+base-commit: 212df2b6d324b3913692b1dff40feb9c507a6257
