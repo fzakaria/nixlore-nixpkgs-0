@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wildergarden-maim: init at 0-unstable-2025-12-17
-Date: Fri, 30 Jan 2026 19:41:50 +0000
-Message-ID: <461467.r3730070023@nixpkgs.nixlore.dev>
-In-Reply-To: <461467@nixpkgs.nixlore.dev>
-References: <461467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.573 -> 8.3.590
+Date: Fri, 30 Jan 2026 23:37:00 +0000
+Message-ID: <461300.c3826450157@nixpkgs.nixlore.dev>
+In-Reply-To: <461300@nixpkgs.nixlore.dev>
+References: <461300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461467#pullrequestreview-3730070023
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461300#issuecomment-3826450157
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Done in #485002.
