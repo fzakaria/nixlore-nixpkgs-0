@@ -1,46 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchutils: enable and fix strictDeps
-Date: Fri, 30 Jan 2026 19:39:39 +0000
-Message-ID: <485444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchutils: enable and fix strictDeps
+Date: Fri, 30 Jan 2026 19:39:40 +0000
+Message-ID: <485444.patch.37c4a333546f@nixpkgs.nixlore.dev>
+In-Reply-To: <485444@nixpkgs.nixlore.dev>
+References: <485444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485444/commits/37c4a333546f795fa9e82250122348d9a13b7b07
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485444
-base-commit: 3930b2f55e2a62101a637c56c02a69024cc994ea
+ pkgs/tools/text/patchutils/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/text/patchutils/generic.nix b/pkgs/tools/text/patchutils/generic.nix
+index cd2882fc3849..da112a427ba3 100644
+--- a/pkgs/tools/text/patchutils/generic.nix
++++ b/pkgs/tools/text/patchutils/generic.nix
+@@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
+   # tests fail when building in parallel
+   enableParallelBuilding = false;
+ 
++  preConfigure = ''
++    export PERL=${perl.interpreter}
++  '';
++
+   postInstall = ''
+     for bin in $out/bin/{splitdiff,rediff,editdiff,dehtmldiff}; do
+       wrapProgram "$bin" \
+@@ -44,6 +48,8 @@ stdenv.mkDerivation rec {
+       -exec sed -i '{}' -e 's|/bin/echo|echo|g' \;
+   '';
+ 
++  strictDeps = true;
++
+   meta = {
+     description = "Tools to manipulate patch files";
+     homepage = "http://cyberelk.net/tim/software/patchutils";
