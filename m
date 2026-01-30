@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.86.0 -> 7.87.0
-Date: Fri, 30 Jan 2026 12:47:10 +0000
-Message-ID: <485309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 7.86.0 -> 7.87.0
+Date: Fri, 30 Jan 2026 12:47:11 +0000
+Message-ID: <485064.c3823589663@nixpkgs.nixlore.dev>
+In-Reply-To: <485064@nixpkgs.nixlore.dev>
+References: <485064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485064#issuecomment-3823589663
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485064.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/485309
-base-commit: ee19cd9893d4317475d420634f26305a4ac1139b
+Successfully created backport PR for `release-25.11`:
+- #485309
