@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: fix darwin build
-Date: Fri, 30 Jan 2026 14:00:06 +0000
-Message-ID: <485174.merged.1769781606@nixpkgs.nixlore.dev>
-In-Reply-To: <485174@nixpkgs.nixlore.dev>
-References: <485174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] cudaPackages: fix redistName for NVPL packages
+Date: Fri, 30 Jan 2026 14:00:25 +0000
+Message-ID: <485339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485174
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2175e5c537f60f156c45c67bee082c1cb33d833d.
+Bot-based backport to `release-25.11`, triggered by a label in #485211.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485339
+base-commit: b35fdc1b4fb2581e490bd0083f964253cdf0c7e1
