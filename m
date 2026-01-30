@@ -1,18 +1,25 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pika-backup
-Date: Fri, 30 Jan 2026 12:02:26 +0000
-Message-ID: <483933.c3823361616@nixpkgs.nixlore.dev>
-In-Reply-To: <483933@nixpkgs.nixlore.dev>
-References: <483933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: use stdenv.mkDerivation instead of qt5.mkDerivation
+Date: Fri, 30 Jan 2026 12:12:28 +0000
+Message-ID: <483875.rc2745983696@nixpkgs.nixlore.dev>
+In-Reply-To: <483875.patch.6c99841ac165@nixpkgs.nixlore.dev>
+References: <483875@nixpkgs.nixlore.dev> <483875.patch.6c99841ac165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483933#issuecomment-3823361616
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483875#discussion_r2745983696
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems the issue is back and something might have overwritten the changes, I might be wrong though:
-https://hydra.nixos.org/search?query=pika-backup
+> diff --git a/pkgs/applications/networking/instant-messengers/psi-plus/default.nix b/pkgs/applications/networking/instant-messengers/psi-plus/default.nix
+> @@ -66,7 +67,8 @@ mkDerivation rec {
+>    ]
+>    ++ lib.optionals enablePsiMedia [
+>      pkg-config
+> -  ];
+> +  ]
+> +  ++ [ wrapQtAppsHook ];
 
-Builds succeeded yesterday, but started failing just now
+Nit: this can be merged with the first list
+(Please mark this is as resolved if you don't want to deal with this)
