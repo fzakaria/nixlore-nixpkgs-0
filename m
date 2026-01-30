@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 144.0.3719.92 -> 144.0.3719.104
-Date: Fri, 30 Jan 2026 16:06:12 +0000
-Message-ID: <485367.c3824482577@nixpkgs.nixlore.dev>
-In-Reply-To: <485367@nixpkgs.nixlore.dev>
-References: <485367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.22.4 -> 0.25.0
+Date: Fri, 30 Jan 2026 16:06:57 +0000
+Message-ID: <485319.merged.1769789217@nixpkgs.nixlore.dev>
+In-Reply-To: <485319@nixpkgs.nixlore.dev>
+References: <485319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485367#issuecomment-3824482577
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485319
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 52b7128f8a1d1742c97569b2007181325f7c88fd.
