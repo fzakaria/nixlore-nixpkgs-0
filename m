@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.68.2 -> 0.69.0
-Date: Fri, 30 Jan 2026 15:25:06 +0000
-Message-ID: <485312.r3728940164@nixpkgs.nixlore.dev>
-In-Reply-To: <485312@nixpkgs.nixlore.dev>
-References: <485312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 144.0.3719.92 -> 144.0.3719.104
+Date: Fri, 30 Jan 2026 15:25:49 +0000
+Message-ID: <485367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485312#pullrequestreview-3728940164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #485274.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485367
+base-commit: 82cff5ee3c5742f27521e690cf8a6f43b6caa331
