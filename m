@@ -1,26 +1,23 @@
-From: "AdrienCos" <AdrienCos@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luciole: init at 2026-01-19
-Date: Thu, 29 Jan 2026 23:43:03 +0000
-Message-ID: <479390.rc2743988023@nixpkgs.nixlore.dev>
-In-Reply-To: <479390.rc2704430974@nixpkgs.nixlore.dev>
-References: <479390@nixpkgs.nixlore.dev> <479390.rc2704430974@nixpkgs.nixlore.dev>
+Subject: Re: Booting stuck at "Reached target graphical interface" after installing nvidia proprietary drivers (FIXED)
+Date: Fri, 30 Jan 2026 11:21:23 +0000
+Message-ID: <479245.c3823198508@nixpkgs.nixlore.dev>
+In-Reply-To: <479245@nixpkgs.nixlore.dev>
+References: <479245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479390#discussion_r2743988023
-X-GitHub-Login: AdrienCos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479245#issuecomment-3823198508
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luciole/package.nix b/pkgs/by-name/lu/luciole/package.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
-> +}:
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "luciole";
-> +  version = "1.0";
+I am having the same issue, but it is not as easy to solve.
 
-Done! If that's ok with you, I will ping you back once I have some concrete news from upstream :) thanks for the review and the help!
+I can get to TTY2 with ALT+F2. TTY1 is loaded but dead (no error).
+
+Now the interesting thing: I went back to an older version of my config that did work, and rebuilt the system. It worked (of course). But then I copied that flake.lock to my master branch and now my current configuration works again, so it must be one of my inputs that is messing up my system, but I don't know which (probably nixpkgs-unstable).
+
+Tested this on two systems, one with nvidia gpu (I suspected it was nvidias fault) and one thinkpad x220. Same results.
+
+Very weird.
