@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.90.1 -> 1.91.0
-Date: Fri, 30 Jan 2026 20:30:51 +0000
-Message-ID: <485349.r3730293781@nixpkgs.nixlore.dev>
-In-Reply-To: <485349@nixpkgs.nixlore.dev>
-References: <485349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-stack-client: 0.4.2 -> 0.4.3
+Date: Fri, 30 Jan 2026 20:31:45 +0000
+Message-ID: <485237.merged.1769805105@nixpkgs.nixlore.dev>
+In-Reply-To: <485237@nixpkgs.nixlore.dev>
+References: <485237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485349#pullrequestreview-3730293781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485237
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 729503f5784fd8604cdfc4a5d087bb436d3387e9.
