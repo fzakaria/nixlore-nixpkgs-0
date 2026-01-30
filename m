@@ -1,65 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fping: split man output
-Date: Fri, 30 Jan 2026 14:07:40 +0000
-Message-ID: <485333.c3823953874@nixpkgs.nixlore.dev>
-In-Reply-To: <485333@nixpkgs.nixlore.dev>
-References: <485333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rerun: 0.28.2 -> 0.29.0
+Date: Fri, 30 Jan 2026 14:07:53 +0000
+Message-ID: <485342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485333#issuecomment-3823953874
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485342
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Diff: https://github.com/rerun-io/rerun/compare/0.28.2...0.29.0
+Changelog: https://github.com/rerun-io/rerun/releases/tag/0.29.0
 
-Command: `nixpkgs-review pr 485333`
-Commit: [`daf90a747c47f2e9b321a06497b86f0ed3ff35fc`](https://github.com/NixOS/nixpkgs/commit/daf90a747c47f2e9b321a06497b86f0ed3ff35fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/daf90a747c47f2e9b321a06497b86f0ed3ff35fc..pull/485333/head))
-Merge: [`88108036e33b8a52577c808be3a3956bc2f172ca`](https://github.com/NixOS/nixpkgs/commit/88108036e33b8a52577c808be3a3956bc2f172ca)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21518275864
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- fping
-- fping.man
-- smokeping
-- zs-apc-spdu-ctl
-- zs-wait4host
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- fping
-- fping.man
-- smokeping
-- zs-apc-spdu-ctl
-- zs-wait4host
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- fping
-- fping.man
-- smokeping
-- zs-wait4host
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- fping
-- fping.man
-- smokeping
-- zs-wait4host
+GitHub: https://github.com/NixOS/nixpkgs/pull/485342
+base-commit: 16a3cae5c2487b1afa240e5f2c1811f172419558
