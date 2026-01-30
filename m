@@ -1,17 +1,19 @@
-From: "jeffutter" <jeffutter@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] happy-coder: 0.11.2 -> 0.13.0
-Date: Fri, 30 Jan 2026 13:06:49 +0000
-Message-ID: <477093.c3823658390@nixpkgs.nixlore.dev>
-In-Reply-To: <477093@nixpkgs.nixlore.dev>
-References: <477093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtkclient: 2.1.2 -> 2.1.4.1
+Date: Fri, 30 Jan 2026 16:31:42 +0000
+Message-ID: <477417.c3824615354@nixpkgs.nixlore.dev>
+In-Reply-To: <477417@nixpkgs.nixlore.dev>
+References: <477417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477093#issuecomment-3823658390
-X-GitHub-Login: jeffutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477417#issuecomment-3824615354
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like that issue has been fixed. But it also looks as though development has moved into a monorepo in the main `happy` repo: https://github.com/slopus/happy/tree/main/packages/happy-cli
+> > https://github.com/bkerler/mtkclient recently updated to 2.1.2
+> 
+> not tagged
 
-I took a few stabs at trying to get this to build in the monorepo with no luck.
+now tagged :)
