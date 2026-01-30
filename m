@@ -1,115 +1,55 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "metalmatze" <metalmatze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inetutils: split info & man outputs
-Date: Fri, 30 Jan 2026 18:49:22 +0000
-Message-ID: <485337.c3825157918@nixpkgs.nixlore.dev>
-In-Reply-To: <485337@nixpkgs.nixlore.dev>
-References: <485337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pyrra: init at 0.9.3
+Date: Fri, 30 Jan 2026 18:49:56 +0000
+Message-ID: <485430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485337#issuecomment-3825157918
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485430
+X-GitHub-Login: metalmatze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[Pyrra](https://github.com/pyrra-dev/pyrra) is a tool that makes Service Level Objectives (SLOs) with Prometheus manageable, accessible, and easy to use. It provides a web UI and API for managing SLO configurations and visualizing SLO performance.
+I am the co-creator and maintainer of Pyrra.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@numbleroot and I followed the same approach as the existing `parca` package, building a Go binary with an embedded React UI. The tech stack is super close and I'm familiar with Parca as I'm also a maintainer of Parca.
 
-Command: `nixpkgs-review pr 485337 -p inetutils`
-Commit: [`5b1d3bccf749767cf1d57b5f8c5a2f3d6d0ebf8c`](https://github.com/NixOS/nixpkgs/commit/5b1d3bccf749767cf1d57b5f8c5a2f3d6d0ebf8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5b1d3bccf749767cf1d57b5f8c5a2f3d6d0ebf8c..pull/485337/head))
-Merge: [`a065f4406416cef5a445d04e3714e3c7c1104094`](https://github.com/NixOS/nixpkgs/commit/a065f4406416cef5a445d04e3714e3c7c1104094)
+### Future Work
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21523437567
+We're also planning on bringing a module for both Pyrra and Parca for easier use and configuration in the near future. I want to use both of these on my NixOS based NAS. I therefore have some long lasting interest in improving both of these.
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 4 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-- inetutils
-- inetutils.apparmor (inetutils.apparmor.apparmor, inetutils.apparmor.info, inetutils.apparmor.man)
-- inetutils.info (inetutils.info.apparmor, inetutils.info.info, inetutils.info.man)
-- inetutils.man (inetutils.man.apparmor, inetutils.man.info, inetutils.man.man)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- inetutils
-- inetutils.apparmor (inetutils.apparmor.apparmor, inetutils.apparmor.info, inetutils.apparmor.man)
-- inetutils.info (inetutils.info.apparmor, inetutils.info.info, inetutils.info.man)
-- inetutils.man (inetutils.man.apparmor, inetutils.man.info, inetutils.man.man)
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- inetutils
-- inetutils.apparmor (inetutils.apparmor.apparmor, inetutils.apparmor.info, inetutils.apparmor.man)
-- inetutils.info (inetutils.info.apparmor, inetutils.info.info, inetutils.info.man)
-- inetutils.man (inetutils.man.apparmor, inetutils.man.info, inetutils.man.man)
-
----
-
-Error logs: `x86_64-darwin`
-
-inetutils
-<pre>      |                                       ^
-./error.h:506:39: note: expanded from macro &#x27;error&#x27;
-  506 |       __gl_error_call (error, status, __VA_ARGS__)
-      |                                       ^
-./error.h:446:51: note: expanded from macro &#x27;__gl_error_call&#x27;
-  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
-      |                                                   ^
-./error.h:431:26: note: expanded from macro &#x27;__gl_error_call1&#x27;
-  431 |     ((function) (status, __VA_ARGS__), \
-      |                          ^
-4 errors generated.
-make[4]: *** [Makefile:6332: libgnu_a-openat-die.o] Error 1
-make[4]: Leaving directory &#x27;/nix/build/nix-5443-3426082532/inetutils-2.7/lib&#x27;
-make[3]: *** [Makefile:8385: all-recursive] Error 1
-make[3]: Leaving directory &#x27;/nix/build/nix-5443-3426082532/inetutils-2.7/lib&#x27;
-make[2]: *** [Makefile:3747: all] Error 2
-make[2]: Leaving directory &#x27;/nix/build/nix-5443-3426082532/inetutils-2.7/lib&#x27;
-make[1]: *** [Makefile:2630: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-5443-3426082532/inetutils-2.7&#x27;
-make: *** [Makefile:2567: all] Error 2</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- inetutils
-- inetutils.apparmor (inetutils.apparmor.apparmor, inetutils.apparmor.info, inetutils.apparmor.man)
-- inetutils.info (inetutils.info.apparmor, inetutils.info.info, inetutils.info.man)
-- inetutils.man (inetutils.man.apparmor, inetutils.man.info, inetutils.man.man)
-
----
-
-Error logs: `aarch64-darwin`
-
-inetutils
-<pre>      |                                       ^
-./error.h:506:39: note: expanded from macro &#x27;error&#x27;
-  506 |       __gl_error_call (error, status, __VA_ARGS__)
-      |                                       ^
-./error.h:446:51: note: expanded from macro &#x27;__gl_error_call&#x27;
-  446 |          __gl_error_call1 (function, __errstatus, __VA_ARGS__); \
-      |                                                   ^
-./error.h:431:26: note: expanded from macro &#x27;__gl_error_call1&#x27;
-  431 |     ((function) (status, __VA_ARGS__), \
-      |                          ^
-4 errors generated.
-make[4]: *** [Makefile:6332: libgnu_a-openat-die.o] Error 1
-make[4]: Leaving directory &#x27;/nix/build/nix-10228-57807547/inetutils-2.7/lib&#x27;
-make[3]: *** [Makefile:8385: all-recursive] Error 1
-make[3]: Leaving directory &#x27;/nix/build/nix-10228-57807547/inetutils-2.7/lib&#x27;
-make[2]: *** [Makefile:3747: all] Error 2
-make[2]: Leaving directory &#x27;/nix/build/nix-10228-57807547/inetutils-2.7/lib&#x27;
-make[1]: *** [Makefile:2630: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-10228-57807547/inetutils-2.7&#x27;
-make: *** [Makefile:2567: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/485430
+base-commit: b9d393b842c0623e0a1bdb6c722466dc3e9fe0ce
