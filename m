@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
-Date: Fri, 30 Jan 2026 12:27:45 +0000
-Message-ID: <485002.merged.1769776065@nixpkgs.nixlore.dev>
-In-Reply-To: <485002@nixpkgs.nixlore.dev>
-References: <485002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assetripper: 1.3.9 -> 1.3.10
+Date: Fri, 30 Jan 2026 13:17:22 +0000
+Message-ID: <484777.r3728230547@nixpkgs.nixlore.dev>
+In-Reply-To: <484777@nixpkgs.nixlore.dev>
+References: <484777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484777#pullrequestreview-3728230547
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ab31ca5eacc426882b447457118de20642dd67.
+Approved.
+
+LGTM; fails to build on aarch64-darwin because swift does.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
