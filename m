@@ -1,38 +1,50 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "dillonfrederica" <dillonfrederica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] coqPackages.rewriter: 0.0.11 -> 0.0.15
-Date: Fri, 30 Jan 2026 14:56:14 +0000
-Message-ID: <485359.patch.9079f5a15eb4@nixpkgs.nixlore.dev>
-In-Reply-To: <485359@nixpkgs.nixlore.dev>
-References: <485359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tabby: 0.28.0 -> 0.32.0
+Date: Fri, 30 Jan 2026 14:58:34 +0000
+Message-ID: <485360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485359/commits/9079f5a15eb42c44ba8f31793d6d418fa8719fe6
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485360
+X-GitHub-Login: dillonfrederica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/rewriter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Description
+Update tabby from 0.28.0 to 0.32.0.
 
-diff --git a/pkgs/development/coq-modules/rewriter/default.nix b/pkgs/development/coq-modules/rewriter/default.nix
-index d7c4ff330e1f..42cc8f777125 100644
---- a/pkgs/development/coq-modules/rewriter/default.nix
-+++ b/pkgs/development/coq-modules/rewriter/default.nix
-@@ -16,12 +16,12 @@ mkCoqDerivation {
-     in
-     lib.switch coq.coq-version [
-       {
--        case = range "8.17" "8.19";
--        out = "0.0.11";
-+        case = range "8.17" "9.0";
-+        out = "0.0.15";
-       }
-     ] null;
-   release = {
--    "0.0.11".sha256 = "sha256-aYoO08nwItlOoE5BnKRGib2Zk4Fz4Ni/L4QaqkObPow=";
-+    "0.0.15".sha256 = "sha256-zxNIMppFXUKShOXLbdZphy0Je5ii6cjcWUUcQMTcaHk=";
-   };
-   releaseRev = v: "v${v}";
- 
+This update addresses several build issues and brings the package up to date with the latest features.
+
+Changes
+Update version and hashes: Bump to 0.32.0.
+
+Fix sandbox build: The utoipa-swagger-ui crate attempts to download assets during build, which fails in the Nix sandbox. I've added fetchurl for these assets and injected the path via SWAGGER_UI_DOWNLOAD_URL.
+
+Fix version metadata: Injected VERGEN_GIT_* environment variables to ensure tabby --version reports the correct version instead of a generic idempotent placeholder.
+
+Changelog: https://github.com/TabbyML/tabby/releases/tag/v0.32.0
+
+Hi @ghthor, I've updated the package and fixed the build issues in the sandbox environment. Could you please take a look when you have a moment? Thanks!
+
+Things done
+Built on platform:
+
+[x] x86_64-linux
+
+Tested, as applicable:
+
+[x] Tested basic functionality of all binary files, usually in ./result/bin/.
+
+Verified tabby --version returns 0.32.0.
+
+Verified tabby serve starts correctly with CUDA support.
+
+Nixpkgs Release Notes
+
+[x] Package update: when the change is major or breaking.
+
+[x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485360
+base-commit: 8ef9500973acef24016ff6f0ed3c028796b8b473
