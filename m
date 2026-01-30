@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] megacmd-bin: init at 2.4.0
-Date: Fri, 30 Jan 2026 23:21:01 +0000
-Message-ID: <463022.c3826382225@nixpkgs.nixlore.dev>
-In-Reply-To: <463022@nixpkgs.nixlore.dev>
-References: <463022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam-publish: 2.7.0 -> 2.7.1
+Date: Fri, 30 Jan 2026 23:35:05 +0000
+Message-ID: <462977.c3826441265@nixpkgs.nixlore.dev>
+In-Reply-To: <462977@nixpkgs.nixlore.dev>
+References: <462977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463022#issuecomment-3826382225
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462977#issuecomment-3826441265
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Though optional, maybe add a `versionCheckHook`.
+Done in https://github.com/NixOS/nixpkgs/commit/e832d8befd2bf56ebfb9850250a3e156c5d0c8ff.
