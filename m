@@ -1,35 +1,21 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "maxschipper" <maxschipper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] screen: split man & info outputs
-Date: Fri, 30 Jan 2026 13:36:28 +0000
-Message-ID: <485327.patch.d11b5674d6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <485327@nixpkgs.nixlore.dev>
-References: <485327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: fix systemd service executable path
+Date: Fri, 30 Jan 2026 13:36:34 +0000
+Message-ID: <485323.c3823796932@nixpkgs.nixlore.dev>
+In-Reply-To: <485323@nixpkgs.nixlore.dev>
+References: <485323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485327/commits/d11b5674d6ca3d6fa0061ee87b07302e394b1541
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485323#issuecomment-3823796932
+X-GitHub-Login: maxschipper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/screen/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/sc/screen/package.nix b/pkgs/by-name/sc/screen/package.nix
-index 07f832fccccb..8d77c5e6eac8 100644
---- a/pkgs/by-name/sc/screen/package.nix
-+++ b/pkgs/by-name/sc/screen/package.nix
-@@ -64,6 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
-     pam
-   ];
- 
-+  outputs = [
-+    "out"
-+    "info"
-+    "man"
-+  ];
-+
-   meta = {
-     homepage = "https://www.gnu.org/software/screen/";
-     description = "Window manager that multiplexes a physical terminal";
+Just for reference, this was the error:
+`Jan 30 13:36:53 yoga systemd[1440]: Started Vicinae Launcher Daemon.
+Jan 30 13:36:53 yoga (vicinae)[230009]: vicinae.service: Unable to locate executable 'vicinae': No such file or directory
+Jan 30 13:36:53 yoga (vicinae)[230009]: vicinae.service: Failed at step EXEC spawning vicinae: No such file or directory
+Jan 30 13:36:53 yoga systemd[1440]: vicinae.service: Main process exited, code=exited, status=203/EXEC
+Jan 30 13:36:53 yoga systemd[1440]: vicinae.service: Failed with result 'exit-code'.
+`
