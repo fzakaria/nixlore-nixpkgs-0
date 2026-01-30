@@ -1,15 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 144.0.3719.92 -> 144.0.3719.104
+Subject: Re: [PATCH 0/1] trivy: 0.68.2 -> 0.69.0
 Date: Fri, 30 Jan 2026 15:25:06 +0000
-Message-ID: <485274.merged.1769786706@nixpkgs.nixlore.dev>
-In-Reply-To: <485274@nixpkgs.nixlore.dev>
-References: <485274@nixpkgs.nixlore.dev>
+Message-ID: <485312.r3728940164@nixpkgs.nixlore.dev>
+In-Reply-To: <485312@nixpkgs.nixlore.dev>
+References: <485312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485274
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485312#pullrequestreview-3728940164
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 860f6dd321a401ce8115fd493931ae7f503effba.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
