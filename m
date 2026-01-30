@@ -1,34 +1,52 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fping: split man output
-Date: Fri, 30 Jan 2026 13:50:31 +0000
-Message-ID: <485333.patch.daf90a747c47@nixpkgs.nixlore.dev>
-In-Reply-To: <485333@nixpkgs.nixlore.dev>
-References: <485333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-vibe: 2.0.1 -> 2.0.2
+Date: Fri, 30 Jan 2026 13:51:14 +0000
+Message-ID: <485334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485333/commits/daf90a747c47f2e9b321a06497b86f0ed3ff35fc
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fp/fping/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/fp/fping/package.nix b/pkgs/by-name/fp/fping/package.nix
-index 4b89421fd401..2fe6932db5aa 100644
---- a/pkgs/by-name/fp/fping/package.nix
-+++ b/pkgs/by-name/fp/fping/package.nix
-@@ -18,6 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-ipv4"
-   ];
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   meta = {
-     description = "Send ICMP echo probes to network hosts";
-     homepage = "http://fping.org/";
+## Things done
+
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.0.1...v2.0.2
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.0.2/CHANGELOG.md
+
+cc @shikanime @mana-byte
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485334
+base-commit: 67c8eef36416a433c01ca15ee427522faca7892e
