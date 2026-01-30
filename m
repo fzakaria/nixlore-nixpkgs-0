@@ -1,15 +1,29 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-esr-bin-unwrapped: 140.7.0esr -> 140.7.1esr
-Date: Fri, 30 Jan 2026 11:12:32 +0000
-Message-ID: <485041.merged.1769771552@nixpkgs.nixlore.dev>
-In-Reply-To: <485041@nixpkgs.nixlore.dev>
-References: <485041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
+Date: Fri, 30 Jan 2026 11:14:46 +0000
+Message-ID: <485002.c3823174294@nixpkgs.nixlore.dev>
+In-Reply-To: <485002@nixpkgs.nixlore.dev>
+References: <485002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485041
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002#issuecomment-3823174294
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ee19cd9893d4317475d420634f26305a4ac1139b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485002`
+Commit: `593733674cc0f110c66b890e121acde87ce8acb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- librelane
+- librelane.dist
+- magic-vlsi
