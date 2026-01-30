@@ -1,28 +1,131 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtnbdbackup: 2.44 -> 2.45
-Date: Fri, 30 Jan 2026 15:28:44 +0000
-Message-ID: <485268.c3824319832@nixpkgs.nixlore.dev>
-In-Reply-To: <485268@nixpkgs.nixlore.dev>
-References: <485268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xeddsa: 1.1.1 -> 1.2.0
+Date: Fri, 30 Jan 2026 15:28:48 +0000
+Message-ID: <485321.r3728955699@nixpkgs.nixlore.dev>
+In-Reply-To: <485321@nixpkgs.nixlore.dev>
+References: <485321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485268#issuecomment-3824319832
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485321#pullrequestreview-3728955699
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
+## `nixpkgs-review` result for [#485321](https://github.com/NixOS/nixpkgs/pull/485321)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485321`
+Commit: [`675795f47d7bb4f086874e9b457e3076b8ea7a9a`](https://github.com/NixOS/nixpkgs/commit/675795f47d7bb4f086874e9b457e3076b8ea7a9a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/675795f47d7bb4f086874e9b457e3076b8ea7a9a..pull/485321/head))
+Merge: [`b19275af49b63c598d752913528f0bcf3e8ad02f`](https://github.com/NixOS/nixpkgs/commit/b19275af49b63c598d752913528f0bcf3e8ad02f)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21520266645
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.oldmemo
+- python313Packages.oldmemo.dist
+- python313Packages.omemo
+- python313Packages.omemo.dist
+- python313Packages.twomemo
+- python313Packages.twomemo.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+- python313Packages.xeddsa
+- python313Packages.xeddsa.dist
+- python314Packages.oldmemo
+- python314Packages.oldmemo.dist
+- python314Packages.omemo
+- python314Packages.omemo.dist
+- python314Packages.twomemo
+- python314Packages.twomemo.dist
+- python314Packages.x3dh
+- python314Packages.x3dh.dist
+- python314Packages.xeddsa
+- python314Packages.xeddsa.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.oldmemo
+- python313Packages.oldmemo.dist
+- python313Packages.omemo
+- python313Packages.omemo.dist
+- python313Packages.twomemo
+- python313Packages.twomemo.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+- python313Packages.xeddsa
+- python313Packages.xeddsa.dist
+- python314Packages.oldmemo
+- python314Packages.oldmemo.dist
+- python314Packages.omemo
+- python314Packages.omemo.dist
+- python314Packages.twomemo
+- python314Packages.twomemo.dist
+- python314Packages.x3dh
+- python314Packages.x3dh.dist
+- python314Packages.xeddsa
+- python314Packages.xeddsa.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.oldmemo
+- python313Packages.oldmemo.dist
+- python313Packages.omemo
+- python313Packages.omemo.dist
+- python313Packages.twomemo
+- python313Packages.twomemo.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+- python313Packages.xeddsa
+- python313Packages.xeddsa.dist
+- python314Packages.oldmemo
+- python314Packages.oldmemo.dist
+- python314Packages.omemo
+- python314Packages.omemo.dist
+- python314Packages.twomemo
+- python314Packages.twomemo.dist
+- python314Packages.x3dh
+- python314Packages.x3dh.dist
+- python314Packages.xeddsa
+- python314Packages.xeddsa.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 20 packages built:
+
+- python313Packages.oldmemo
+- python313Packages.oldmemo.dist
+- python313Packages.omemo
+- python313Packages.omemo.dist
+- python313Packages.twomemo
+- python313Packages.twomemo.dist
+- python313Packages.x3dh
+- python313Packages.x3dh.dist
+- python313Packages.xeddsa
+- python313Packages.xeddsa.dist
+- python314Packages.oldmemo
+- python314Packages.oldmemo.dist
+- python314Packages.omemo
+- python314Packages.omemo.dist
+- python314Packages.twomemo
+- python314Packages.twomemo.dist
+- python314Packages.x3dh
+- python314Packages.x3dh.dist
+- python314Packages.xeddsa
+- python314Packages.xeddsa.dist
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
