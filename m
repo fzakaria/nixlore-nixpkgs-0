@@ -1,60 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/49] grafana-alloy: move NIX_CFLAGS_COMPILE and others into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:11:08 +0000
-Message-ID: <485484.patch.507c5e3beccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/49] gravit: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:11:09 +0000
+Message-ID: <485484.patch.508223d4c39b@nixpkgs.nixlore.dev>
 In-Reply-To: <485484@nixpkgs.nixlore.dev>
 References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/507c5e3beccbf01063bac040c97cd12036e1183a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/508223d4c39b15bd6ee32933903376aa335b110c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also split checkFlags for structuredAttrs
 ---
- pkgs/by-name/gr/grafana-alloy/package.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/by-name/gr/gravit/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index b2b3f4a553a5..d380045183f0 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -55,7 +55,15 @@ buildGoModule (finalAttrs: rec {
-   ]
-   ++ lib.optionals useLLD [ lld ];
+diff --git a/pkgs/by-name/gr/gravit/package.nix b/pkgs/by-name/gr/gravit/package.nix
+index b763b0e74dc5..ea3216dba79a 100644
+--- a/pkgs/by-name/gr/gravit/package.nix
++++ b/pkgs/by-name/gr/gravit/package.nix
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  env = lib.optionalAttrs useLLD { NIX_CFLAGS_LINK = "-fuse-ld=lld"; };
-+  env =
-+    lib.optionalAttrs useLLD {
-+      NIX_CFLAGS_LINK = "-fuse-ld=lld";
-+    }
-+    // lib.optionalAttrs (stdenv.hostPlatform.isLinux) {
-+      # uses go-systemd, which uses libsystemd headers
-+      # https://github.com/coreos/go-systemd/issues/351
-+      NIX_CFLAGS_COMPILE = "-I${lib.getDev systemd}/include";
-+    };
+   enableParallelBuilding = true;
  
-   ldflags =
-     let
-@@ -87,15 +95,11 @@ buildGoModule (finalAttrs: rec {
-     "."
+-  NIX_CFLAGS_COMPILE = [
++  env.NIX_CFLAGS_COMPILE = toString [
+     "-DSDL_INCLUDE_GLU_H"
    ];
  
--  # uses go-systemd, which uses libsystemd headers
--  # https://github.com/coreos/go-systemd/issues/351
--  NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlatform.isLinux [
--    "-I${lib.getDev systemd}/include"
--  ];
--
-   checkFlags = [
--    "-tags nonetwork" # disable network tests
--    "-tags nodocker" # disable docker tests
-+    "-tags"
-+    "nonetwork" # disable network tests
-+    "-tags"
-+    "nodocker" # disable docker tests
-   ];
- 
-   # go-systemd uses libsystemd under the hood, which does dlopen(libsystemd) at
