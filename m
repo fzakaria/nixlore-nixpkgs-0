@@ -1,48 +1,127 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swift: fix linux build
-Date: Fri, 30 Jan 2026 15:53:35 +0000
-Message-ID: <485380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swift.swift: fix linux build
+Date: Fri, 30 Jan 2026 15:53:36 +0000
+Message-ID: <485380.patch.0650c7b31690@nixpkgs.nixlore.dev>
+In-Reply-To: <485380@nixpkgs.nixlore.dev>
+References: <485380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485380/commits/0650c7b316904fea07de0ec5f08274e9a465fe18
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #461474
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485380
-base-commit: ac06dc8017caea33ce2f3fff94c7b857f0d84b2e
+ .../compilers/swift/compiler/default.nix      | 17 ++++++++++
+ ...vm-fix-X86MCTargetDesc-compile-error.patch | 34 +++++++++++++++++++
+ .../patches/swift-linux-fix-libc-paths.patch  |  4 +--
+ .../compilers/swift/wrapper/wrapper.sh        |  2 +-
+ 4 files changed, 54 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch
+
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+index 8c1437f80a28..2f6fa2a9450f 100644
+--- a/pkgs/development/compilers/swift/compiler/default.nix
++++ b/pkgs/development/compilers/swift/compiler/default.nix
+@@ -348,6 +348,17 @@ stdenv.mkDerivation {
+     patch -p1 -d swift -i $TMPDIR/swift-separate-lib.patch
+ 
+     patch -p1 -d llvm-project/llvm -i ${./patches/llvm-module-cache.patch}
++    for root in llvm-project/llvm swift/stdlib; do
++      patch -p1 -d $root -i ${
++        (fetchpatch {
++          name = "fix-SmallVector-compile-error.patch";
++          url = "https://github.com/llvm/llvm-project/commit/7e44305041d96b064c197216b931ae3917a34ac1.patch";
++          stripLen = 1;
++          hash = "sha256-1htuzsaPHbYgravGc1vrR8sqpQ/NSQ8PUZeAU8ucCFk=";
++        })
++      }
++    done
++    patch -p2 -d llvm-project/llvm -i ${./patches/llvm-fix-X86MCTargetDesc-compile-error.patch}
+ 
+     for lldbPatch in ${
+       lib.escapeShellArgs [
+@@ -363,6 +374,12 @@ stdenv.mkDerivation {
+           stripLen = 1;
+           hash = "sha256-QCGhsL/mi7610ZNb5SqxjRGjwJeK2rwtsFVGeG3PUGc=";
+         })
++        (fetchpatch {
++          name = "LLDB-Add-cstdint-to-AddressableBits-102110.patch";
++          url = "https://github.com/llvm/llvm-project/commit/bb59f04e7e75dcbe39f1bf952304a157f0035314.patch";
++          stripLen = 1;
++          hash = "sha256-+CcmZRxCaozFe1Kuf2HX+kGKuh/PDuoFBEFA/t7tL9A=";
++        })
+       ]
+     }; do
+       patch -p1 -d llvm-project/lldb -i $lldbPatch
+diff --git a/pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch b/pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch
+new file mode 100644
+index 000000000000..3ced4d2c32b8
+--- /dev/null
++++ b/pkgs/development/compilers/swift/compiler/patches/llvm-fix-X86MCTargetDesc-compile-error.patch
+@@ -0,0 +1,34 @@
++From f03ab75680385b1ea62af3ab15c423a3bc0f3588 Mon Sep 17 00:00:00 2001
++From: Stephan Hageboeck <stephan.hageboeck@cern.ch>
++Date: Mon, 20 Jan 2025 17:52:47 +0100
++Subject: [PATCH] Add missing include to X86MCTargetDesc.h (#123320)
++
++In gcc-15, explicit includes of `<cstdint>` are required when fixed-size
++integers are used. In this file, this include only happened as a side
++effect of including SmallVector.h
++
++Although llvm compiles fine, the root-project would benefit from
++explicitly including it here, so we can backport the patch.
++
++Maybe interesting for @hahnjo and @vgvassilev
++
++(cherry picked from commit 7abf44069aec61eee147ca67a6333fc34583b524)
++---
++ llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h b/llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
++index d0530bd4d650..10b59462aebe 100644
++--- a/llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
+++++ b/llvm/lib/Target/X86/MCTargetDesc/X86MCTargetDesc.h
++@@ -13,6 +13,7 @@
++ #ifndef LLVM_LIB_TARGET_X86_MCTARGETDESC_X86MCTARGETDESC_H
++ #define LLVM_LIB_TARGET_X86_MCTARGETDESC_X86MCTARGETDESC_H
++ 
+++#include <cstdint>
++ #include <memory>
++ #include <string>
++ 
++-- 
++2.52.0
++
+diff --git a/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch b/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
+index a2e84a193dd4..61915c66f503 100644
+--- a/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
++++ b/pkgs/development/compilers/swift/compiler/patches/swift-linux-fix-libc-paths.patch
+@@ -21,10 +21,10 @@ patch it to also consider `-idirafter` and `-isystem` as added by cc-wrapper.
+ +  llvm::append_range(includeDirs,
+ +                     DriverArgs.getAllArgValues(
+ +                         clang::driver::options::OPT_idirafter));
+-+  // Nix adds the C++ stdlib include path using `-isystem`.
+++  // Nix adds the C++ stdlib include path using `-cxx-isystem`.
+ +  llvm::append_range(includeDirs,
+ +                     DriverArgs.getAllArgValues(
+-+                         clang::driver::options::OPT_isystem));
+++                         clang::driver::options::OPT_cxx_isystem));
+  
+    for (const auto &includeDir : includeDirs) {
+      Path dir(includeDir);
+diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+index 2017f580cef2..77f7c31d6812 100644
+--- a/pkgs/development/compilers/swift/wrapper/wrapper.sh
++++ b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+@@ -188,7 +188,7 @@ addCFlagsToList() {
+             # Pass through using -Xcc, but also convert to Swift -I.
+             # These have slightly different meaning for Clang, but Swift
+             # doesn't have exact equivalents.
+-            -isystem | -idirafter)
++            -isystem | -cxx-isystem | -idirafter)
+                 i=$((i + 1))
+                 list+=("-Xcc" "$val" "-Xcc" "${!i}" "-I" "${!i}")
+                 ;;
