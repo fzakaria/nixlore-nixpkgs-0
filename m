@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-artwork.wallpapers.*: set pname and version
-Date: Fri, 30 Jan 2026 15:45:51 +0000
-Message-ID: <482982.rc2746874727@nixpkgs.nixlore.dev>
-In-Reply-To: <482982.rc2744282276@nixpkgs.nixlore.dev>
-References: <482982@nixpkgs.nixlore.dev> <482982.rc2744282276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: init at 1.1.0
+Date: Fri, 30 Jan 2026 15:48:08 +0000
+Message-ID: <482825.rc2746882869@nixpkgs.nixlore.dev>
+In-Reply-To: <482825.patch.f7d667dde28a@nixpkgs.nixlore.dev>
+References: <482825@nixpkgs.nixlore.dev> <482825.patch.f7d667dde28a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482982#discussion_r2746874727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482825#discussion_r2746882869
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
-> @@ -7,15 +7,22 @@
+> diff --git a/pkgs/by-name/to/tonearm/package.nix b/pkgs/by-name/to/tonearm/package.nix
+> @@ -0,0 +1,121 @@
 > [...]
->  
->      let
->        pkg = stdenv.mkDerivation {
-> -        inherit name src;
-> +        inherit
-> +          pname
-> +          version
-> +          name
+> +  librsvg,
+> +  makeDesktopItem,
+> +  makeWrapper,
+> +  pango,
+> +  pkg-config,
+> +  symlinkJoin,
+> +  wrapGAppsHook4,
+> +  ...
 
 ```suggestion
 ```
