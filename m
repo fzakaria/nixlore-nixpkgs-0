@@ -1,35 +1,34 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/34] firestarter: move NIX_LDFLAGS into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:39:32 +0000
-Message-ID: <485489.patch.a751ac6d35ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/34] fuseiso: move NIX_LDFLAGS into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:39:33 +0000
+Message-ID: <485489.patch.cd22c1b4e771@nixpkgs.nixlore.dev>
 In-Reply-To: <485489@nixpkgs.nixlore.dev>
 References: <485489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/a751ac6d35ee929896c244b7897dcce15ca0d952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489/commits/cd22c1b4e771b28319e5bf028bb7d62744fda6f6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firestarter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fu/fuseiso/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/firestarter/package.nix b/pkgs/by-name/fi/firestarter/package.nix
-index 96574b71af6e..4ee154b6c3a2 100644
---- a/pkgs/by-name/fi/firestarter/package.nix
-+++ b/pkgs/by-name/fi/firestarter/package.nix
-@@ -98,9 +98,9 @@ stdenv.mkDerivation rec {
-       [ glibc.static ]
-   );
+diff --git a/pkgs/by-name/fu/fuseiso/package.nix b/pkgs/by-name/fu/fuseiso/package.nix
+index 3d44633beaef..5effa1a7520e 100644
+--- a/pkgs/by-name/fu/fuseiso/package.nix
++++ b/pkgs/by-name/fu/fuseiso/package.nix
+@@ -55,7 +55,10 @@ stdenv.mkDerivation rec {
  
--  NIX_LDFLAGS = lib.optionals withCuda [
--    "-L${cudatoolkit}/lib/stubs"
--  ];
-+  env = lib.optionalAttrs withCuda {
-+    NIX_LDFLAGS = "-L${cudatoolkit}/lib/stubs";
-+  };
+   # after autoreconfHook, glib and zlib are not found, so force link against
+   # them
+-  NIX_LDFLAGS = "-lglib-2.0 -lz";
++  env.NIX_LDFLAGS = toString [
++    "-lglib-2.0"
++    "-lz"
++  ];
  
-   cmakeFlags = [
-     "-DFIRESTARTER_BUILD_HWLOC=OFF"
+   enableParallelBuilding = true;
+ 
