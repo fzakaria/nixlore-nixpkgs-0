@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: NVPL packages have the wrong redistName
-Date: Fri, 30 Jan 2026 13:59:50 +0000
-Message-ID: <485205.closed.1769781590@nixpkgs.nixlore.dev>
-In-Reply-To: <485205@nixpkgs.nixlore.dev>
-References: <485205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: fix darwin build
+Date: Fri, 30 Jan 2026 14:00:06 +0000
+Message-ID: <485174.merged.1769781606@nixpkgs.nixlore.dev>
+In-Reply-To: <485174@nixpkgs.nixlore.dev>
+References: <485174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485174
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2175e5c537f60f156c45c67bee082c1cb33d833d.
