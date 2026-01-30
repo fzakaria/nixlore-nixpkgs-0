@@ -1,28 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.39.1 -> 0.4.0.17
-Date: Fri, 30 Jan 2026 08:05:34 +0000
-Message-ID: <484855.c3822398204@nixpkgs.nixlore.dev>
-In-Reply-To: <484855@nixpkgs.nixlore.dev>
-References: <484855@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cmdliner:_1.3.0_=E2=86=92_2.1.0?=
+Date: Fri, 30 Jan 2026 09:09:00 +0000
+Message-ID: <484655.rc2745319040@nixpkgs.nixlore.dev>
+In-Reply-To: <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
+References: <484655@nixpkgs.nixlore.dev> <484655.patch.9aa7cc01ab61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484855#issuecomment-3822398204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484655#discussion_r2745319040
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@crertel wants to merge this PR.
+> diff --git a/pkgs/development/ocaml-modules/smtml/default.nix b/pkgs/development/ocaml-modules/smtml/default.nix
+> @@ -73,7 +73,9 @@ buildDunePackage (finalAttrs: {
+>    ];
+>  
+>    doCheck =
+> -    !(
+> +    # Checks fail with cmdliner ≥ 2.0
+> +    false
+> +    && !(
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: crertel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: crertel is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+cc @filipeom, we should promote the tests while using cmdliner.2.0 on smtml to avoid this (I guess the display of manpages changed)
