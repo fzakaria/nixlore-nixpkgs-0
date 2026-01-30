@@ -1,17 +1,37 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
-Date: Fri, 30 Jan 2026 15:55:20 +0000
-Message-ID: <482846.c3824432287@nixpkgs.nixlore.dev>
-In-Reply-To: <482846@nixpkgs.nixlore.dev>
-References: <482846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tonearm: init at 1.1.0
+Date: Fri, 30 Jan 2026 17:44:40 +0000
+Message-ID: <482825.rc2747328522@nixpkgs.nixlore.dev>
+In-Reply-To: <482825.rc2746889002@nixpkgs.nixlore.dev>
+References: <482825@nixpkgs.nixlore.dev> <482825.rc2746889002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#issuecomment-3824432287
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482825#discussion_r2747328522
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ok small question then, the torzu package I based by work on was in nixpkgs before and maintained by the same person, after the removal of torzu it was reuploaded under gpl3. In this case what license do we base the work on?
+> diff --git a/pkgs/by-name/to/tonearm/package.nix b/pkgs/by-name/to/tonearm/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +      --prefix GST_PLUGIN_PATH : "$GST_PLUGIN_SYSTEM_PATH_1_0" \
+> +      --set-default PUREGOTK_LIB_FOLDER ${libraryPath}/lib \
+> +      ''${gappsWrapperArgs[@]}
+> +    install -Dm644 internal/icons/hicolor/scalable/apps/dev.dergs.Tonearm.svg -t $out/share/icons/hicolor/scalable/apps
+> +    install -Dm644 internal/icons/hicolor/128x128/apps/dev.dergs.Tonearm.png -t $out/share/icons/hicolor/128x128/apps
+> +    install -Dm644 internal/icons/hicolor/symbolic/apps/dev.dergs.Tonearm-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
+> +    install -Dm644 internal/settings/dev.dergs.Tonearm.gschema.xml -t $out/share/glib-2.0/schemas
+> +    glib-compile-schemas $out/share/glib-2.0/schemas
 
-If you based the work on the removed nixpkgs code then it's under the MIT license. If the person just reuploaded the same file in their repo then it's still MIT. If the person made substantial changes to the recipe then those changes are released under the GPL license.
+if i remove it, then run `nix build .#tonearm` then `./result/bin/tonearm`, I will get the following output:
+```
+(process:245038): GLib-GIO-ERROR **: 18:42:52.404: Settings schema 'dev.dergs.Tonearm.player' is not installed
+SIGTRAP: trace trap
+PC=0x7fee1c9db593 m=0 sigcode=128
+signal arrived during cgo execution
+```
+
+and indeed, by running `ls ./result/share/gsettings-schemas/tonearm-1.0.1/glib-2.0/schemas/`, I don't see `dev.dergs.Tonearm.gschema.xml` (which i do when the line is present)
+
+EDIT: Missed the gobject-introspection part. Will try with that
