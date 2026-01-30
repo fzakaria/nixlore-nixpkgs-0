@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] element-{web-unwrapped,desktop}: 1.12.8 -> 1.12.9
-Date: Fri, 30 Jan 2026 12:43:19 +0000
-Message-ID: <485187.c3823575930@nixpkgs.nixlore.dev>
-In-Reply-To: <485187@nixpkgs.nixlore.dev>
-References: <485187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.19.9 -> 4.19.10
+Date: Fri, 30 Jan 2026 12:45:07 +0000
+Message-ID: <485305.r3728102962@nixpkgs.nixlore.dev>
+In-Reply-To: <485305@nixpkgs.nixlore.dev>
+References: <485305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485187#issuecomment-3823575930
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485305#pullrequestreview-3728102962
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
