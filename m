@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-ansible: 25.12.0 -> 26.1.0
-Date: Fri, 30 Jan 2026 20:13:32 +0000
-Message-ID: <485072.merged.1769804012@nixpkgs.nixlore.dev>
-In-Reply-To: <485072@nixpkgs.nixlore.dev>
-References: <485072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.42.7 -> 2.42.8
+Date: Fri, 30 Jan 2026 20:13:36 +0000
+Message-ID: <485435.r3730223094@nixpkgs.nixlore.dev>
+In-Reply-To: <485435@nixpkgs.nixlore.dev>
+References: <485435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485435#pullrequestreview-3730223094
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cd874233e0b748ee93ed5bed8728d263326d7bd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
