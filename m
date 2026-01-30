@@ -1,31 +1,15 @@
-From: "Mohammed" <88824957+m7medVision@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] chore: remove subPackages
-Date: Fri, 30 Jan 2026 15:32:26 +0000
-Message-ID: <485372.patch.bf11ee597009@nixpkgs.nixlore.dev>
-In-Reply-To: <485372@nixpkgs.nixlore.dev>
-References: <485372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 0.7.12 -> 0.7.25
+Date: Fri, 30 Jan 2026 15:33:38 +0000
+Message-ID: <485100.merged.1769787218@nixpkgs.nixlore.dev>
+In-Reply-To: <485100@nixpkgs.nixlore.dev>
+References: <485100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372/commits/bf11ee597009371370008126e24532ace10eb706
-X-GitHub-Login: m7medVision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bot_wxt1221 <3264117476@qq.com>
----
- pkgs/by-name/la/lazycommit/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/la/lazycommit/package.nix b/pkgs/by-name/la/lazycommit/package.nix
-index 0b2527e7f3c8..bc06056e8de5 100644
---- a/pkgs/by-name/la/lazycommit/package.nix
-+++ b/pkgs/by-name/la/lazycommit/package.nix
-@@ -16,7 +16,6 @@ buildGoModule rec {
-   };
- 
-   vendorHash = "sha256-4OPCUWXxsAnzxsqZPHhjvhxQQf5Knm7nGqrdjH4I4YY=";
--  subPackages = [ "." ];
- 
-   ldflags = [
-     "-X main.version=${version}"
+Merged into master as 52fb339f2a44a9d724fea4f68f784d5f6e6a638b.
