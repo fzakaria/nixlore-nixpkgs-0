@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.29.3 -> 0.30.0
-Date: Fri, 30 Jan 2026 19:40:12 +0000
-Message-ID: <480402.rc2747706956@nixpkgs.nixlore.dev>
-In-Reply-To: <480402.rc2747617770@nixpkgs.nixlore.dev>
-References: <480402@nixpkgs.nixlore.dev> <480402.rc2747617770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerline-go: 1.25 -> 1.26
+Date: Fri, 30 Jan 2026 21:15:24 +0000
+Message-ID: <480264.r3730431225@nixpkgs.nixlore.dev>
+In-Reply-To: <480264@nixpkgs.nixlore.dev>
+References: <480264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480402#discussion_r2747706956
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480264#pullrequestreview-3730431225
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-> @@ -150,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
->          package = finalAttrs.finalPackage;
->          # remove hardcoded version if upstream syncs general version with cli
->          # version
-> -        version = "0.27.1";
-> +        version = "0.29.1";
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/485445
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
