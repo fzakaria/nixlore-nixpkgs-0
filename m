@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ada: build shared libs
-Date: Fri, 30 Jan 2026 23:27:31 +0000
-Message-ID: <484308.c3826408912@nixpkgs.nixlore.dev>
-In-Reply-To: <484308@nixpkgs.nixlore.dev>
-References: <484308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter338: 3.38.7 -> 3.38.9
+Date: Fri, 30 Jan 2026 23:36:17 +0000
+Message-ID: <484548.merged.1769816177@nixpkgs.nixlore.dev>
+In-Reply-To: <484548@nixpkgs.nixlore.dev>
+References: <484548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484308#issuecomment-3826408912
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484548
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I've tried on top of `staging-next`, it builds fine
+Merged into master as e1f2d8f381ea814172c8d3533d1cdb8e8edd9b67.
