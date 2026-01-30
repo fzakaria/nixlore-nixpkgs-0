@@ -1,16 +1,22 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "egorkonovalov" <egorkonovalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/keycloak: update with better systemd-creds support via ImportCredential
-Date: Fri, 30 Jan 2026 03:21:50 +0000
-Message-ID: <481753.c3821593567@nixpkgs.nixlore.dev>
-In-Reply-To: <481753@nixpkgs.nixlore.dev>
-References: <481753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] anki: fix importing file crash
+Date: Fri, 30 Jan 2026 12:33:58 +0000
+Message-ID: <481574.rc2746072419@nixpkgs.nixlore.dev>
+In-Reply-To: <481574.rc2728493401@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev> <481574.rc2728493401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481753#issuecomment-3821593567
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574#discussion_r2746072419
+X-GitHub-Login: egorkonovalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other thing (besides sharing credentials) than can be problematic in general (not necessarily for `keycloak`) when not having an option for setting the credential name, is that then there's may be no longer a proper place to document the credential, eg. its use or format. Possibly putting more burden on users to discover and understand the credential, like by going to the software's documentation (if any), or in the case of credentials specific to NixOS to find it, likely buried in some more general option.
-WDYT?
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+> @@ -150,6 +154,8 @@ python3Packages.buildPythonApplication rec {
+>    ]
+>    ++ lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland;
+>  
+> +  dontWrapGApps = true;
+
+Done
