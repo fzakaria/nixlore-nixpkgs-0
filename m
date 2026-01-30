@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.221.4 -> 0.221.5
-Date: Fri, 30 Jan 2026 23:14:38 +0000
-Message-ID: <485429.r3730876991@nixpkgs.nixlore.dev>
-In-Reply-To: <485429@nixpkgs.nixlore.dev>
-References: <485429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] siyuan: 3.5.4-dev4 -> 3.5.4
+Date: Fri, 30 Jan 2026 23:15:12 +0000
+Message-ID: <485494.merged.1769814912@nixpkgs.nixlore.dev>
+In-Reply-To: <485494@nixpkgs.nixlore.dev>
+References: <485494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485429#pullrequestreview-3730876991
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485494
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-25.11 as 2c74787ec779f4c82cab7bd233bd6b7987c15594.
