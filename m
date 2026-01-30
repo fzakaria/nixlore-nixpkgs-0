@@ -1,438 +1,170 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] restic: implement file backup contract provider
-Date: Fri, 30 Jan 2026 20:04:54 +0000
-Message-ID: <485453.patch.be3b731d050c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] filebackup contract: declare behavior test
+Date: Fri, 30 Jan 2026 20:04:55 +0000
+Message-ID: <485453.patch.328978e90654@nixpkgs.nixlore.dev>
 In-Reply-To: <485453@nixpkgs.nixlore.dev>
 References: <485453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/be3b731d050c91c6134bd6b6d02cfa893be6175e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/328978e90654bd2201153492973a4858bd3127ca
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix | 391 +++++++++++++----------
- 1 file changed, 229 insertions(+), 162 deletions(-)
+ lib/contracts/filebackup.nix      |   2 +
+ lib/contracts/filebackup/test.nix | 133 ++++++++++++++++++++++++++++++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 lib/contracts/filebackup/test.nix
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 85bb1cd0bf41..eb12a5e4c609 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -10,6 +10,37 @@ let
-   inherit (utils.systemdUtils.unitOptions) unitOption;
- in
- {
-+  options.services.restic.fileBackups = lib.mkOption {
-+    description = ''
-+      Periodic backups to create with Restic.
-+
-+      Each instance of the attrset is a provider for the [filebackup](#opt-contracts.filebackup) contract.
-+    '';
-+    type = lib.types.attrsOf (
-+      lib.types.submodule (
-+        { name, config, ... }:
-+        {
-+          options = lib.contracts.filebackup.mkProvider {
-+            outputDefaults = {
-+              backupService = "restic-backups-${name}.service";
-+              restoreScript = "restic-backups-${name}-restore";
-+            };
-+            providerOptions = lib.mkOption {
-+              # This should be more specific and use common submodule options
-+              # with the options.services.restic.backups option.
-+              description = ''
-+                Passthrough options to the restic instance.
-+              '';
-+              type = lib.types.anything;
-+              default = { };
-+            };
-+          };
-+        }
-+      )
-+    );
-+    default = { };
-+  };
-+
-   options.services.restic.backups = lib.mkOption {
-     description = ''
-       Periodic backups to create with Restic.
-@@ -255,7 +286,7 @@ in
-             runCheck = lib.mkOption {
-               type = lib.types.bool;
-               default = builtins.length config.services.restic.backups.${name}.checkOpts > 0;
--              defaultText = lib.literalExpression ''builtins.length config.services.backups.${name}.checkOpts > 0'';
-+              defaultText = lib.literalExpression "builtins.length config.services.backups.${name}.checkOpts > 0";
-               description = "Whether to run the `check` command with the provided `checkOpts` options.";
-               example = true;
-             };
-@@ -363,171 +394,207 @@ in
+diff --git a/lib/contracts/filebackup.nix b/lib/contracts/filebackup.nix
+index 4c93795289ad..6ae3e495a73e 100644
+--- a/lib/contracts/filebackup.nix
++++ b/lib/contracts/filebackup.nix
+@@ -172,4 +172,6 @@ in
+         };
+       };
      };
-   };
- 
--  config = {
--    assertions = lib.flatten (
--      lib.mapAttrsToList (name: backup: [
--        {
--          assertion =
--            ((backup.repository == null) != (backup.repositoryFile == null))
--            || (backup.environmentFile != null);
--          message = "services.restic.backups.${name}: exactly one of repository, repositoryFile or environmentFile should be set";
--        }
--        {
--          assertion =
--            let
--              fileBackup = (backup.paths != null && backup.paths != [ ]) || backup.dynamicFilesFrom != null;
--              commandBackup = backup.command != [ ];
--            in
--            !(fileBackup && commandBackup);
--          message = "services.restic.backups.${name}: cannot do both a command backup and a file backup at the same time.";
--        }
--        {
--          assertion = (backup.passwordFile != null) || (backup.environmentFile != null);
--          message = "services.restic.backups.${name}: passwordFile or environmentFile must be set";
--        }
--      ]) config.services.restic.backups
--    );
--    systemd.services = lib.mapAttrs' (
--      name: backup:
--      let
--        extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
--        inhibitCmd = lib.concatStringsSep " " [
--          "${pkgs.systemd}/bin/systemd-inhibit"
--          "--mode='block'"
--          "--who='restic'"
--          "--what='sleep'"
--          "--why=${lib.escapeShellArg "Scheduled backup ${name}"} "
--        ];
--        resticCmd = "${lib.optionalString backup.inhibitsSleep inhibitCmd}${lib.getExe backup.package}${extraOptions}";
--        excludeFlags = lib.optional (
--          backup.exclude != [ ]
--        ) "--exclude-file=${pkgs.writeText "exclude-patterns" (lib.concatStringsSep "\n" backup.exclude)}";
--        filesFromTmpFile = "/run/restic-backups-${name}/includes";
--        fileBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != [ ]);
--        commandBackup = backup.command != [ ];
--        doBackup = fileBackup || commandBackup;
--        pruneCmd = lib.optionals (builtins.length backup.pruneOpts > 0) [
--          (resticCmd + " unlock")
--          (resticCmd + " forget --prune " + (lib.concatStringsSep " " backup.pruneOpts))
--        ];
--        checkCmd = lib.optionals backup.runCheck [
--          (resticCmd + " check " + (lib.concatStringsSep " " backup.checkOpts))
--        ];
--        # Helper functions for rclone remotes
--        rcloneRemoteName = builtins.elemAt (lib.splitString ":" backup.repository) 1;
--        rcloneAttrToOpt = v: "RCLONE_" + lib.toUpper (builtins.replaceStrings [ "-" ] [ "_" ] v);
--        rcloneAttrToConf = v: "RCLONE_CONFIG_" + lib.toUpper (rcloneRemoteName + "_" + v);
--        toRcloneVal = v: if lib.isBool v then lib.boolToString v else v;
--      in
--      lib.nameValuePair "restic-backups-${name}" (
--        {
--          environment = {
--            # not %C, because that wouldn't work in the wrapper script
--            RESTIC_CACHE_DIR = "/var/cache/restic-backups-${name}";
--            RESTIC_PASSWORD_FILE = backup.passwordFile;
--            RESTIC_REPOSITORY = backup.repository;
--            RESTIC_REPOSITORY_FILE = backup.repositoryFile;
-+  config = lib.mkMerge [
-+    {
-+      assertions = lib.flatten (
-+        lib.mapAttrsToList (name: backup: [
-+          {
-+            assertion =
-+              ((backup.repository == null) != (backup.repositoryFile == null))
-+              || (backup.environmentFile != null);
-+            message = "services.restic.backups.${name}: exactly one of repository, repositoryFile or environmentFile should be set";
-           }
--          // lib.optionalAttrs (backup.rcloneOptions != null) (
--            lib.mapAttrs' (
--              name: value: lib.nameValuePair (rcloneAttrToOpt name) (toRcloneVal value)
--            ) backup.rcloneOptions
--          )
--          // lib.optionalAttrs (backup.rcloneConfigFile != null) {
--            RCLONE_CONFIG = backup.rcloneConfigFile;
-+          {
-+            assertion =
-+              let
-+                fileBackup = (backup.paths != null && backup.paths != [ ]) || backup.dynamicFilesFrom != null;
-+                commandBackup = backup.command != [ ];
-+              in
-+              !(fileBackup && commandBackup);
-+            message = "services.restic.backups.${name}: cannot do both a command backup and a file backup at the same time.";
-           }
--          // lib.optionalAttrs (backup.rcloneConfig != null) (
--            lib.mapAttrs' (
--              name: value: lib.nameValuePair (rcloneAttrToConf name) (toRcloneVal value)
--            ) backup.rcloneConfig
--          )
--          // lib.optionalAttrs (backup.progressFps != null) {
--            RESTIC_PROGRESS_FPS = toString backup.progressFps;
--          };
--          path = [ config.programs.ssh.package ];
--          restartIfChanged = false;
--          wants = [ "network-online.target" ];
--          after = [ "network-online.target" ];
--          serviceConfig = {
--            Type = "oneshot";
--            ExecStart =
--              lib.optionals doBackup [
--                "${resticCmd} backup ${
--                  lib.concatStringsSep " " (
--                    backup.extraBackupArgs
--                    ++ lib.optionals fileBackup (excludeFlags ++ [ "--files-from=${filesFromTmpFile}" ])
--                    ++ lib.optionals commandBackup ([ "--stdin-from-command=true --" ] ++ backup.command)
--                  )
--                }"
--              ]
--              ++ pruneCmd
--              ++ checkCmd;
--            User = backup.user;
--            RuntimeDirectory = "restic-backups-${name}";
--            CacheDirectory = "restic-backups-${name}";
--            CacheDirectoryMode = "0700";
--            PrivateTmp = true;
-+          {
-+            assertion = (backup.passwordFile != null) || (backup.environmentFile != null);
-+            message = "services.restic.backups.${name}: passwordFile or environmentFile must be set";
-           }
--          // lib.optionalAttrs (backup.environmentFile != null) {
--            EnvironmentFile = backup.environmentFile;
--          };
--        }
--        // lib.optionalAttrs (backup.initialize || doBackup || backup.backupPrepareCommand != null) {
--          preStart = ''
--            ${lib.optionalString (backup.backupPrepareCommand != null) ''
--              ${pkgs.writeScript "backupPrepareCommand" backup.backupPrepareCommand}
--            ''}
--            ${lib.optionalString backup.initialize ''
--              ${resticCmd} cat config > /dev/null || ${resticCmd} init
--            ''}
--            ${lib.optionalString (backup.paths != null && backup.paths != [ ]) ''
--              cat ${pkgs.writeText "staticPaths" (lib.concatLines backup.paths)} >> ${filesFromTmpFile}
--            ''}
--            ${lib.optionalString (backup.dynamicFilesFrom != null) ''
--              ${pkgs.writeScript "dynamicFilesFromScript" backup.dynamicFilesFrom} >> ${filesFromTmpFile}
--            ''}
--          '';
--        }
--        // lib.optionalAttrs (doBackup || backup.backupCleanupCommand != null) {
--          postStop = ''
--            ${lib.optionalString (backup.backupCleanupCommand != null) ''
--              ${pkgs.writeScript "backupCleanupCommand" backup.backupCleanupCommand}
--            ''}
--            ${lib.optionalString fileBackup ''
--              rm ${filesFromTmpFile}
--            ''}
--          '';
-+        ]) config.services.restic.backups
-+      );
-+      systemd.services = lib.mapAttrs' (
-+        name: backup:
-+        let
-+          extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
-+          inhibitCmd = lib.concatStringsSep " " [
-+            "${pkgs.systemd}/bin/systemd-inhibit"
-+            "--mode='block'"
-+            "--who='restic'"
-+            "--what='sleep'"
-+            "--why=${lib.escapeShellArg "Scheduled backup ${name}"} "
-+          ];
-+          resticCmd = "${lib.optionalString backup.inhibitsSleep inhibitCmd}${lib.getExe backup.package}${extraOptions}";
-+          excludeFlags = lib.optional (
-+            backup.exclude != [ ]
-+          ) "--exclude-file=${pkgs.writeText "exclude-patterns" (lib.concatStringsSep "\n" backup.exclude)}";
-+          filesFromTmpFile = "/run/restic-backups-${name}/includes";
-+          fileBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != [ ]);
-+          commandBackup = backup.command != [ ];
-+          doBackup = fileBackup || commandBackup;
-+          pruneCmd = lib.optionals (builtins.length backup.pruneOpts > 0) [
-+            (resticCmd + " unlock")
-+            (resticCmd + " forget --prune " + (lib.concatStringsSep " " backup.pruneOpts))
-+          ];
-+          checkCmd = lib.optionals backup.runCheck [
-+            (resticCmd + " check " + (lib.concatStringsSep " " backup.checkOpts))
-+          ];
-+          # Helper functions for rclone remotes
-+          rcloneRemoteName = builtins.elemAt (lib.splitString ":" backup.repository) 1;
-+          rcloneAttrToOpt = v: "RCLONE_" + lib.toUpper (builtins.replaceStrings [ "-" ] [ "_" ] v);
-+          rcloneAttrToConf = v: "RCLONE_CONFIG_" + lib.toUpper (rcloneRemoteName + "_" + v);
-+          toRcloneVal = v: if lib.isBool v then lib.boolToString v else v;
-+        in
-+        lib.nameValuePair "restic-backups-${name}" (
-+          {
-+            environment = {
-+              # not %C, because that wouldn't work in the wrapper script
-+              RESTIC_CACHE_DIR = "/var/cache/restic-backups-${name}";
-+              RESTIC_PASSWORD_FILE = backup.passwordFile;
-+              RESTIC_REPOSITORY = backup.repository;
-+              RESTIC_REPOSITORY_FILE = backup.repositoryFile;
-+            }
-+            // lib.optionalAttrs (backup.rcloneOptions != null) (
-+              lib.mapAttrs' (
-+                name: value: lib.nameValuePair (rcloneAttrToOpt name) (toRcloneVal value)
-+              ) backup.rcloneOptions
-+            )
-+            // lib.optionalAttrs (backup.rcloneConfigFile != null) {
-+              RCLONE_CONFIG = backup.rcloneConfigFile;
-+            }
-+            // lib.optionalAttrs (backup.rcloneConfig != null) (
-+              lib.mapAttrs' (
-+                name: value: lib.nameValuePair (rcloneAttrToConf name) (toRcloneVal value)
-+              ) backup.rcloneConfig
-+            )
-+            // lib.optionalAttrs (backup.progressFps != null) {
-+              RESTIC_PROGRESS_FPS = toString backup.progressFps;
-+            };
-+            path = [ config.programs.ssh.package ];
-+            restartIfChanged = false;
-+            wants = [ "network-online.target" ];
-+            after = [ "network-online.target" ];
-+            serviceConfig = {
-+              Type = "oneshot";
-+              ExecStart =
-+                lib.optionals doBackup [
-+                  "${resticCmd} backup ${
-+                    lib.concatStringsSep " " (
-+                      backup.extraBackupArgs
-+                      ++ lib.optionals fileBackup (excludeFlags ++ [ "--files-from=${filesFromTmpFile}" ])
-+                      ++ lib.optionals commandBackup ([ "--stdin-from-command=true --" ] ++ backup.command)
-+                    )
-+                  }"
-+                ]
-+                ++ pruneCmd
-+                ++ checkCmd;
-+              User = backup.user;
-+              RuntimeDirectory = "restic-backups-${name}";
-+              CacheDirectory = "restic-backups-${name}";
-+              CacheDirectoryMode = "0700";
-+              PrivateTmp = true;
-+            }
-+            // lib.optionalAttrs (backup.environmentFile != null) {
-+              EnvironmentFile = backup.environmentFile;
-+            };
-+          }
-+          // lib.optionalAttrs (backup.initialize || doBackup || backup.backupPrepareCommand != null) {
-+            preStart = ''
-+              ${lib.optionalString (backup.backupPrepareCommand != null) ''
-+                ${pkgs.writeScript "backupPrepareCommand" backup.backupPrepareCommand}
-+              ''}
-+              ${lib.optionalString backup.initialize ''
-+                ${resticCmd} cat config > /dev/null || ${resticCmd} init
-+              ''}
-+              ${lib.optionalString (backup.paths != null && backup.paths != [ ]) ''
-+                cat ${pkgs.writeText "staticPaths" (lib.concatLines backup.paths)} >> ${filesFromTmpFile}
-+              ''}
-+              ${lib.optionalString (backup.dynamicFilesFrom != null) ''
-+                ${pkgs.writeScript "dynamicFilesFromScript" backup.dynamicFilesFrom} >> ${filesFromTmpFile}
-+              ''}
-+            '';
-+          }
-+          // lib.optionalAttrs (doBackup || backup.backupCleanupCommand != null) {
-+            postStop = ''
-+              ${lib.optionalString (backup.backupCleanupCommand != null) ''
-+                ${pkgs.writeScript "backupCleanupCommand" backup.backupCleanupCommand}
-+              ''}
-+              ${lib.optionalString fileBackup ''
-+                rm ${filesFromTmpFile}
-+              ''}
-+            '';
-+          }
-+        )
-+      ) config.services.restic.backups;
-+      systemd.timers = lib.mapAttrs' (
-+        name: backup:
-+        lib.nameValuePair "restic-backups-${name}" {
-+          wantedBy = [ "timers.target" ];
-+          inherit (backup) timerConfig;
-         }
--      )
--    ) config.services.restic.backups;
--    systemd.timers = lib.mapAttrs' (
--      name: backup:
--      lib.nameValuePair "restic-backups-${name}" {
--        wantedBy = [ "timers.target" ];
--        inherit (backup) timerConfig;
--      }
--    ) (lib.filterAttrs (_: backup: backup.timerConfig != null) config.services.restic.backups);
-+      ) (lib.filterAttrs (_: backup: backup.timerConfig != null) config.services.restic.backups);
- 
--    # generate wrapper scripts, as described in the createWrapper option
--    environment.systemPackages = lib.mapAttrsToList (
--      name: backup:
--      let
--        extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
--        resticCmd = "${lib.getExe backup.package}${extraOptions}";
--      in
--      pkgs.writeShellScriptBin "restic-${name}" ''
--        set -a  # automatically export variables
--        ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
--        # set same environment variables as the systemd service
--        ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
--          (lib.filterAttrs (n: v: v != null && n != "PATH"))
--          (lib.mapAttrs (_: v: "${v}"))
--          lib.toShellVars
--        ]}
--        PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
-+      # generate wrapper scripts, as described in the createWrapper option
-+      environment.systemPackages = lib.mapAttrsToList (
-+        name: backup:
-+        let
-+          extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
-+          resticCmd = "${lib.getExe backup.package}${extraOptions}";
-+        in
-+        pkgs.writeShellScriptBin "restic-${name}" ''
-+          set -a  # automatically export variables
-+          ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
-+          # set same environment variables as the systemd service
-+          ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
-+            (lib.filterAttrs (n: v: v != null && n != "PATH"))
-+            (lib.mapAttrs (_: v: "${v}"))
-+            lib.toShellVars
-+          ]}
-+          PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
- 
--        exec ${resticCmd} "$@"
--      ''
--    ) (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
--  };
-+          exec ${resticCmd} "$@"
-+        ''
-+      ) (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
-+    }
-+    {
-+      services.restic.backups =
-+        let
-+          mkBackupConfig =
-+            name: cfg:
-+            {
-+              user = cfg.input.user;
-+              paths = cfg.input.sourceDirectories;
-+              backupPrepareCommand = lib.concatStringsSep "\n" cfg.input.beforeBackupHooks;
-+              backupCleanupCommand = lib.concatStringsSep "\n" cfg.input.afterBackupHooks;
-+              exclude = cfg.input.excludePatterns;
-+            }
-+            // cfg.providerOptions;
-+        in
-+        lib.mapAttrs mkBackupConfig config.services.restic.fileBackups;
 +
-+      environment.systemPackages =
-+        let
-+          mkRestoreScript =
-+            name: cfg:
-+            pkgs.writeShellApplication {
-+              name = "restic-backups-${name}-restore";
-+              text = ''
-+                if [ "$1" = "snapshots" ]; then
-+                  restic-${name} snapshots
-+                elif [ "$1" = "restore" ]; then
-+                  shift
-+                  restic-${name} restore "$1" --target /
-+                fi
-+              '';
-+            };
-+        in
-+        lib.mapAttrsToList mkRestoreScript config.services.restic.fileBackups;
-+    }
-+  ];
++  behaviorTest = import ./filebackup/test.nix { inherit lib; };
  }
+diff --git a/lib/contracts/filebackup/test.nix b/lib/contracts/filebackup/test.nix
+new file mode 100644
+index 000000000000..c05687a79cf6
+--- /dev/null
++++ b/lib/contracts/filebackup/test.nix
+@@ -0,0 +1,133 @@
++{
++  lib,
++}:
++let
++  inherit (lib) mkOption types;
++in
++{
++  name,
++  providerRoot,
++  extraModules ? [ ],
++}:
++{
++  name = "contracts_filebackup_${name}";
++
++  nodes.machine =
++    { config, ... }:
++    {
++      imports = extraModules;
++
++      options.test = {
++        repository = mkOption {
++          type = types.str;
++          default = "/opt/repository";
++        };
++        username = mkOption {
++          type = types.str;
++          default = "me";
++        };
++        sourceDirectories = mkOption {
++          type = types.listOf types.str;
++          default = [
++            "/opt/files/A"
++            "/opt/files/B"
++          ];
++        };
++      };
++
++      config = lib.mkMerge [
++        (lib.setAttrByPath providerRoot {
++          input = {
++            inherit (config.test) sourceDirectories;
++            user = config.test.username;
++          };
++        })
++        (lib.mkIf (config.test.username != "root") {
++          users.users.${config.test.username} = {
++            isSystemUser = true;
++            group = config.test.username;
++          };
++          users.groups.${config.test.username} = { };
++        })
++      ];
++    };
++
++  extraPythonPackages = p: [ p.dictdiffer ];
++
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine;
++      inherit (lib.getAttrFromPath providerRoot nodes.machine) output;
++    in
++    ''
++      from dictdiffer import diff # type: ignore
++
++      username = "${cfg.test.username}"
++      sourceDirectories = [ ${lib.concatMapStringsSep ", " (x: ''"${x}"'') cfg.test.sourceDirectories} ]
++
++      def list_files(dir):
++          files_and_content = {}
++
++          files = machine.succeed(f"""find {dir} -type f""").split("\n")[:-1]
++
++          for f in files:
++              content = machine.succeed(f"""cat {f}""").strip()
++              files_and_content[f] = content
++
++          return files_and_content
++
++      def assert_files(dir, files):
++          result = list(diff(list_files(dir), files))
++          if len(result) > 0:
++              raise Exception("Unexpected files:", result)
++
++      with subtest("Create initial content"):
++          for path in sourceDirectories:
++              machine.succeed(f"""
++                  mkdir -p {path}
++                  echo repo_fileA_1 > {path}/fileA
++                  echo repo_fileB_1 > {path}/fileB
++
++                  chown {username}: -R {path}
++                  chmod go-rwx -R {path}
++              """)
++
++          for path in sourceDirectories:
++              assert_files(path, {
++                  f'{path}/fileA': 'repo_fileA_1',
++                  f'{path}/fileB': 'repo_fileB_1',
++              })
++
++      with subtest("First backup in repo"):
++          print(machine.succeed("systemctl cat ${output.backupService}"))
++          machine.succeed("systemctl start ${output.backupService}")
++
++      with subtest("New content"):
++          for path in sourceDirectories:
++              machine.succeed(f"""
++                echo repo_fileA_2 > {path}/fileA
++                echo repo_fileB_2 > {path}/fileB
++                """)
++
++              assert_files(path, {
++                  f'{path}/fileA': 'repo_fileA_2',
++                  f'{path}/fileB': 'repo_fileB_2',
++              })
++
++      with subtest("Delete content"):
++          for path in sourceDirectories:
++              machine.succeed(f"""rm -r {path}/*""")
++
++              assert_files(path, {})
++
++      with subtest("Restore initial content from repo"):
++          machine.succeed("""${output.restoreScript} restore latest""")
++
++          for path in sourceDirectories:
++              assert_files(path, {
++                  f'{path}/fileA': 'repo_fileA_1',
++                  f'{path}/fileB': 'repo_fileB_1',
++              })
++    '';
++}
