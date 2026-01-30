@@ -1,36 +1,76 @@
-From: "m7medVision" <m7medVision@users.noreply.github.com>
+From: "Mohammed" <88824957+m7medVision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lazycommit: init at 1.4.0
-Date: Fri, 30 Jan 2026 15:32:20 +0000
-Message-ID: <485372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lazycommit: init at 1.4.0
+Date: Fri, 30 Jan 2026 15:32:21 +0000
+Message-ID: <485372.patch.9182c43b961d@nixpkgs.nixlore.dev>
+In-Reply-To: <485372@nixpkgs.nixlore.dev>
+References: <485372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372/commits/9182c43b961d2de67db3f7ad9d74e12407e60b4f
 X-GitHub-Login: m7medVision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-
-New package: `lazycommit` - [brief description of what lazycommit does and why it's useful]
-
-### Things done
-
-- [x] Built a runtime test using `nix-build -A lazycommit`
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
-#### Testing
-
-- [x] Tested using sandboxing ([nix.conf](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-sandbox) `sandbox = true`)
-- [x] Built on platform(s):
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485372
-base-commit: 4a2e02b5951a71446ca7cae808c8da098d9c9106
+ pkgs/by-name/la/lazycommit/package.nix | 51 ++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/la/lazycommit/package.nix
+
+diff --git a/pkgs/by-name/la/lazycommit/package.nix b/pkgs/by-name/la/lazycommit/package.nix
+new file mode 100644
+index 000000000000..14cdfb983115
+--- /dev/null
++++ b/pkgs/by-name/la/lazycommit/package.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  lazycommit,
++  testers,
++  nix-update-script,
++}:
++buildGoModule rec {
++  pname = "lazycommit";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "m7medvision";
++    repo = "lazycommit";
++    tag = "v${version}";
++    hash = "sha256-DD3DXTev8WHNkAYDrPY2PISuA8WwKuK0GCLebpn01Rg=";
++  };
++
++  vendorHash = "sha256-4OPCUWXxsAnzxsqZPHhjvhxQQf5Knm7nGqrdjH4I4YY=";
++  subPackages = [ "." ];
++
++  ldflags = [
++    "-X main.version=${version}"
++    "-X main.buildSource=nix"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "^v([0-9.]+)$"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Simple cli for genrate git commits";
++    homepage = "https://github.com/m7medvision/lazycommit";
++    changelog = "https://github.com/m7medvision/lazycommit/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      Br1ght0ne
++      equirosa
++      khaneliman
++      starsep
++      sigmasquadron
++    ];
++    mainProgram = "lazycommit";
++  };
++}
