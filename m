@@ -1,17 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.8.0 -> 1.9.0
-Date: Fri, 30 Jan 2026 16:06:34 +0000
-Message-ID: <484662.r3729138371@nixpkgs.nixlore.dev>
-In-Reply-To: <484662@nixpkgs.nixlore.dev>
-References: <484662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
+Date: Fri, 30 Jan 2026 16:22:35 +0000
+Message-ID: <485015.rc2747029602@nixpkgs.nixlore.dev>
+In-Reply-To: <485015.rc2746437026@nixpkgs.nixlore.dev>
+References: <485015@nixpkgs.nixlore.dev> <485015.rc2746437026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484662#pullrequestreview-3729138371
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015#discussion_r2747029602
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
+> @@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      fetchurl {
+>        url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${finalAttrs.version}/${asset}";
+>        hash = selectSystem {
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+oh, sorry, it is `nix-update` not nixpkgs-update
