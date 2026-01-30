@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: fix sshd.conf check referencing package's extra outputs
-Date: Thu, 29 Jan 2026 20:37:09 +0000
-Message-ID: <479779.c3820182081@nixpkgs.nixlore.dev>
-In-Reply-To: <479779@nixpkgs.nixlore.dev>
-References: <479779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.highlight: 1.4.10+0.108.0 -> 1.4.12+0.110.0
+Date: Fri, 30 Jan 2026 11:45:38 +0000
+Message-ID: <480011.c3823287545@nixpkgs.nixlore.dev>
+In-Reply-To: <480011@nixpkgs.nixlore.dev>
+References: <480011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479779#issuecomment-3820182081
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480011#issuecomment-3823287545
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6338
+superseded by #482961
