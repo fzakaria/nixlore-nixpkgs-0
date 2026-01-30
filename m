@@ -1,38 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ookla-speedtest: split man output
-Date: Fri, 30 Jan 2026 14:13:05 +0000
-Message-ID: <485344.patch.ce1481034ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <485344@nixpkgs.nixlore.dev>
-References: <485344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.0.1 -> 2.0.2
+Date: Fri, 30 Jan 2026 14:14:16 +0000
+Message-ID: <485334.r3728615235@nixpkgs.nixlore.dev>
+In-Reply-To: <485334@nixpkgs.nixlore.dev>
+References: <485334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485344/commits/ce1481034ad8ef96e919eb3e300c514baedc8ff1
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485334#pullrequestreview-3728615235
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oo/ookla-speedtest/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/oo/ookla-speedtest/package.nix b/pkgs/by-name/oo/ookla-speedtest/package.nix
-index 93685e244016..ca3019ec8232 100644
---- a/pkgs/by-name/oo/ookla-speedtest/package.nix
-+++ b/pkgs/by-name/oo/ookla-speedtest/package.nix
-@@ -48,9 +48,14 @@ stdenv.mkDerivation {
- 
-   installPhase = ''
-     install -D speedtest $out/bin/speedtest
--    install -D speedtest.5 $out/share/man/man5/speedtest.5
-+    install -D speedtest.5 $man/share/man/man5/speedtest.5
-   '';
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   meta = {
-     description = "Command line internet speedtest tool by Ookla";
-     homepage = "https://www.speedtest.net/apps/cli";
+Reviewed-by: mana-byte <mana-byte@users.noreply.github.com>
