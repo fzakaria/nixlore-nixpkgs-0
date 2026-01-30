@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.28.2 -> 0.29.0
-Date: Fri, 30 Jan 2026 23:59:35 +0000
-Message-ID: <485342.c3826557046@nixpkgs.nixlore.dev>
-In-Reply-To: <485342@nixpkgs.nixlore.dev>
-References: <485342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter341: 3.41.0-0.1.pre -> 3.41.0-0.2.pre
+Date: Fri, 30 Jan 2026 23:59:56 +0000
+Message-ID: <485116.c3826558374@nixpkgs.nixlore.dev>
+In-Reply-To: <485116@nixpkgs.nixlore.dev>
+References: <485116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485342#issuecomment-3826557046
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485116#issuecomment-3826558374
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,57 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 485342`
-Commit: `cc5413d4ce20fd031c8f3e842494f6d73d49a6a9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
+Command: `nixpkgs-review pr 485116`
+Commit: `e5d349cfd36020e53058159e3ae618e37e2ce9cb`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.rerun-sdk
-- python313Packages.rerun-sdk.dist
-- python314Packages.rerun-sdk
-- python314Packages.rerun-sdk.dist
-- rerun
-- rerun.dev
+- flutter341 (flutterPackages-bin.beta, flutterPackages-bin.v3_41, flutterPackages.beta, flutterPackages.v3_41)
+- flutterPackages-source.beta (flutterPackages-source.v3_41)
