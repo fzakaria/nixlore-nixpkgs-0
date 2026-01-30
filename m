@@ -1,48 +1,61 @@
-From: "NTBBloodbath" <NTBBloodbath@users.noreply.github.com>
+From: "NTBBloodbath" <bloodbathalchemist@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] penpot-desktop: 0.18.1 -> 0.23.0
-Date: Fri, 30 Jan 2026 00:11:18 +0000
-Message-ID: <485182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] penpot-desktop: 0.18.1 -> 0.23.0
+Date: Fri, 30 Jan 2026 00:11:19 +0000
+Message-ID: <485182.patch.a626eb9e465d@nixpkgs.nixlore.dev>
+In-Reply-To: <485182@nixpkgs.nixlore.dev>
+References: <485182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485182/commits/a626eb9e465dd1de6884275fd539c1023cd1284e
 X-GitHub-Login: NTBBloodbath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump version to the latest available version, pin electron version to 39. See #483957
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485182
-base-commit: 29cbd6421005072afcbc7185031ff704c6804957
+ pkgs/by-name/pe/penpot-desktop/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pe/penpot-desktop/package.nix b/pkgs/by-name/pe/penpot-desktop/package.nix
+index c2a9a1d8ae82..d0ef0a17bc81 100644
+--- a/pkgs/by-name/pe/penpot-desktop/package.nix
++++ b/pkgs/by-name/pe/penpot-desktop/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildNpmPackage,
+   copyDesktopItems,
+-  electron_37,
++  electron_39,
+   fetchFromGitHub,
+   jq,
+   makeDesktopItem,
+@@ -15,17 +15,17 @@ let
+   description = "Unofficial desktop application for the open-source design tool, Penpot";
+   icon = "penpot";
+   nodejs = nodejs_24;
+-  electron = electron_37;
++  electron = electron_39;
+ in
+ buildNpmPackage rec {
+   pname = "penpot-desktop";
+-  version = "0.18.1";
++  version = "0.23.0";
+ 
+   src = fetchFromGitHub {
+     owner = "author-more";
+     repo = "penpot-desktop";
+     tag = "v${version}";
+-    hash = "sha256-MxkdGifPaakhX/tLHiD7Y6xCe3cZ7ELiAhD7GSmdtvk=";
++    hash = "sha256-2thLD8ECfHZMD3Yw/lQgnCqqEGxCE1AXsHGP9JKof+Q=";
+   };
+ 
+   makeCacheWritable = true;
+@@ -33,7 +33,7 @@ buildNpmPackage rec {
+     "--engine-strict"
+     "--legacy-peer-deps"
+   ];
+-  npmDepsHash = "sha256-zOoED2WKfiDgfWQDgRrr7Gf09GbSFK+8rOsNr8VQpgY=";
++  npmDepsHash = "sha256-uyt9gmmytDwSCnXk9HUBwJoPMcqMt2wLwHHmY2Kx0yk=";
+   # Do not run the default build script as it leads to errors caused by the electron-builder configuration
+   dontNpmBuild = true;
+ 
