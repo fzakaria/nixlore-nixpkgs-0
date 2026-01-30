@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlfmt: 1.2.0 -> 1.3.0
-Date: Mon, 26 Jan 2026 14:36:19 +0000
-Message-ID: <476101.merged.1769438179@nixpkgs.nixlore.dev>
-In-Reply-To: <476101@nixpkgs.nixlore.dev>
-References: <476101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.commoncode: 32.4.0 -> 32.4.2
+Date: Fri, 30 Jan 2026 19:39:37 +0000
+Message-ID: <476077.closed.1769801977@nixpkgs.nixlore.dev>
+In-Reply-To: <476077@nixpkgs.nixlore.dev>
+References: <476077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476101
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476077
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd6f34b744b42d7c3ffc8dc41982d49f246b866e.
+Closed without merging.
