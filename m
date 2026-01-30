@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/49] thttpd: move NIX_CFLAGS_COMPILE into env for structuredAttrs
-Date: Fri, 30 Jan 2026 22:11:34 +0000
-Message-ID: <485484.patch.6c3e41f9f389@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/49] uhhyou-plugins-juce: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Fri, 30 Jan 2026 22:11:35 +0000
+Message-ID: <485484.patch.8c1768eab2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <485484@nixpkgs.nixlore.dev>
 References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/6c3e41f9f38991b0fcb386ec7cbaa3cb5a13426c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484/commits/8c1768eab2cc4274cfe4803c1fd45cab79762337
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thttpd/package.nix | 2 +-
+ pkgs/by-name/uh/uhhyou-plugins-juce/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/th/thttpd/package.nix b/pkgs/by-name/th/thttpd/package.nix
-index 0b41027b0926..d6cccdf080e1 100644
---- a/pkgs/by-name/th/thttpd/package.nix
-+++ b/pkgs/by-name/th/thttpd/package.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix b/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
+index 71cb46c212b2..57539ddbc467 100644
+--- a/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
++++ b/pkgs/by-name/uh/uhhyou-plugins-juce/package.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   # Work around failures with GCC 14, upstream is inactive unfortunately
-   # https://gcc.gnu.org/gcc-14/porting_to.html#warnings-as-errors
+   # Disable LTO to avoid optimization mismatch issues
 -  NIX_CFLAGS_COMPILE = [
 +  env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=implicit-int"
-     "-Wno-error=implicit-function-declaration"
+     "-fno-lto"
    ];
+ 
