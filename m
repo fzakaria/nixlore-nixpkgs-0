@@ -1,39 +1,48 @@
 From: "TheK0tYaRa" <thek0tyara.alod123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Bump yt-dlp-ejs version to 0.4.0 for yt-dlp 2026.01.29
-Date: Fri, 30 Jan 2026 00:17:45 +0000
-Message-ID: <485183.patch.037d4e9984a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Bump yt-dlp version to 2026.01.29
+Date: Fri, 30 Jan 2026 00:17:46 +0000
+Message-ID: <485183.patch.7366ae8f75e8@nixpkgs.nixlore.dev>
 In-Reply-To: <485183@nixpkgs.nixlore.dev>
 References: <485183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183/commits/037d4e9984a21079d46c7915168613a7440669f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183/commits/7366ae8f75e8909498cf43166fff4f44a6b7b3a1
 X-GitHub-Login: TheK0tYaRa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/yt-dlp-ejs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yt-dlp-ejs/default.nix b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-index 156b6cd48f8b..ad015a8fbcf3 100644
---- a/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-+++ b/pkgs/development/python-modules/yt-dlp-ejs/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "yt-dlp-ejs";
--  version = "0.3.2";
-+  version = "0.4.0";
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index 1dc56dd327cb..b8c13eaf480d 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -21,23 +21,19 @@ python3Packages.buildPythonApplication rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2025.12.08";
++  version = "2026.01.29";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "yt-dlp";
-     repo = "ejs";
+     repo = "yt-dlp";
      tag = version;
--    hash = "sha256-o6qf4rfj42mCyvCBb+wyJmZKg3Q+ojsqbCcBfIJnTPg=";
-+    hash = "sha256-/qq069SD7ESg+7pK4PC1EGLLI8zqjWUse7cArN4YuXE=";
+-    hash = "sha256-y06MDP+CrlHGrell9hcLOGlHp/gU2OOxs7can4hbj+g=";
++    hash = "sha256-nw/L71aoAJSCbW1y8ir8obrFPSbVlBA0UtlrxL6YtCQ=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
+   postPatch = ''
+     substituteInPlace yt_dlp/version.py \
+       --replace-fail "UPDATE_HINT = None" 'UPDATE_HINT = "Nixpkgs/NixOS likely already contain an updated version.\n       To get it run nix-channel --update or nix flake update in your config directory."'
+-    # Until yt-dlp supports curl-cffi 0.14.x, this patch is needed:
+-    substituteInPlace yt_dlp/networking/_curlcffi.py \
+-      --replace-fail "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version < (0, 14)" \
+-      "if curl_cffi_version != (0, 5, 10) and not (0, 10) <= curl_cffi_version"
+     ${lib.optionalString javascriptSupport ''
+       # deno is required for full YouTube support (since 2025.11.12).
+       # This makes yt-dlp find deno even if it is used as a python dependency, i.e. in kodiPackages.sendtokodi.
