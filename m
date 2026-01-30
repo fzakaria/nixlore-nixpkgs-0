@@ -1,44 +1,81 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.anyio: Disable load-sensitive tests on all platforms
-Date: Fri, 30 Jan 2026 14:37:43 +0000
-Message-ID: <485354.patch.189c58dba0fc@nixpkgs.nixlore.dev>
-In-Reply-To: <485354@nixpkgs.nixlore.dev>
-References: <485354@nixpkgs.nixlore.dev>
+Subject: gnucash: Documentation doesn't work
+Date: Fri, 30 Jan 2026 14:38:36 +0000
+Message-ID: <485355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485354/commits/189c58dba0fcbae82da63df955fd3b9aee3b4e46
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485355
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anyio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index a7ac1fd494ce..d595b88e80e7 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -98,10 +98,6 @@ buildPythonPackage rec {
-     "test_keyboardinterrupt_during_test"
-     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
-     "test_multiple_threads"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
--    "test_is_block_device"
- 
-     # These tests become flaky under heavy load
-     "test_asyncio_run_sync_called"
-@@ -109,6 +105,10 @@ buildPythonPackage rec {
-     "test_run_in_custom_limiter"
-     "test_cancel_from_shielded_scope"
-     "test_start_task_soon_cancel_later"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
-+    "test_is_block_device"
- 
-     # AssertionError: assert 'wheel' == 'nixbld'
-     "test_group"
+- Stable (25.11)
+
+### Describe the bug
+
+Launching `Contents` or the `Tutorial and Concepts Guide` from the `Help` menu returns the following error message
+
+> GnuCash could not find the files of the help documentation.
+> This is likely because the "gnucash-docs" package is not properly installed.
+
+There is no `gnucash-docs` package in the repo.
+
+### Steps to reproduce
+
+Launc `Contents` or the `Tutorial and Concepts Guide` from the `Help` menu
+
+### Expected behaviour
+
+Documentation should open
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.67, NixOS, 25.11 (Xantusia), 25.11.4882.fa83fd837f30`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11, nixos-unstable"`
+ - nixpkgs: `/nix/store/92whgkr8m3fgxwkymhxkwf134kvk53ca-nixos-25.11/nixos`
+
+### Notify maintainers
+
+@nevivurn @ryand56
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485355
