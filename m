@@ -1,823 +1,689 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] super-slicer: migrate to by-name
-Date: Fri, 30 Jan 2026 22:14:22 +0000
-Message-ID: <485485.patch.1522cd9e1132@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prusa-slicer: migrate to by-name
+Date: Fri, 30 Jan 2026 22:14:23 +0000
+Message-ID: <485485.patch.20ef199331d8@nixpkgs.nixlore.dev>
 In-Reply-To: <485485@nixpkgs.nixlore.dev>
 References: <485485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485485/commits/1522cd9e1132aba154a754980c9d4f014d5dab08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485485/commits/20ef199331d8d00821b850b98376d26a0825c325
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../super-slicer-allow-wayland.patch          |  47 ------
- .../super-slicer-fix-cereal-1.3.1.patch       |  80 ---------
- .../super-slicer-use-boost186.patch           |  60 -------
- .../misc/prusa-slicer/super-slicer.nix        | 152 ------------------
- ...-fix-assertion-using-hide-in-destroy.patch |  43 +++++
- pkgs/by-name/su/super-slicer/package.nix      | 152 ++++++++++++++++++
- .../super-slicer-allow-wayland.patch          |  47 ++++++
- .../super-slicer-fix-cereal-1.3.1.patch       |  80 +++++++++
- .../super-slicer-use-boost186.patch           |  60 +++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 10 files changed, 382 insertions(+), 341 deletions(-)
- delete mode 100644 pkgs/applications/misc/prusa-slicer/super-slicer-allow-wayland.patch
- delete mode 100644 pkgs/applications/misc/prusa-slicer/super-slicer-fix-cereal-1.3.1.patch
- delete mode 100644 pkgs/applications/misc/prusa-slicer/super-slicer-use-boost186.patch
- delete mode 100644 pkgs/applications/misc/prusa-slicer/super-slicer.nix
- create mode 100644 pkgs/by-name/su/super-slicer/0001-fix-assertion-using-hide-in-destroy.patch
- create mode 100644 pkgs/by-name/su/super-slicer/package.nix
- create mode 100644 pkgs/by-name/su/super-slicer/super-slicer-allow-wayland.patch
- create mode 100644 pkgs/by-name/su/super-slicer/super-slicer-fix-cereal-1.3.1.patch
- create mode 100644 pkgs/by-name/su/super-slicer/super-slicer-use-boost186.patch
+ .../misc/prusa-slicer/allow_wayland.patch     |  54 ----
+ .../misc/prusa-slicer/default.nix             | 256 -----------------
+ .../pr/prusa-slicer/allow_wayland.patch       |  54 ++++
+ pkgs/by-name/pr/prusa-slicer/package.nix      | 258 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   7 -
+ 5 files changed, 312 insertions(+), 317 deletions(-)
+ delete mode 100644 pkgs/applications/misc/prusa-slicer/allow_wayland.patch
+ delete mode 100644 pkgs/applications/misc/prusa-slicer/default.nix
+ create mode 100644 pkgs/by-name/pr/prusa-slicer/allow_wayland.patch
+ create mode 100644 pkgs/by-name/pr/prusa-slicer/package.nix
 
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer-allow-wayland.patch b/pkgs/applications/misc/prusa-slicer/super-slicer-allow-wayland.patch
+diff --git a/pkgs/applications/misc/prusa-slicer/allow_wayland.patch b/pkgs/applications/misc/prusa-slicer/allow_wayland.patch
 deleted file mode 100644
-index bb945f7c477b..000000000000
---- a/pkgs/applications/misc/prusa-slicer/super-slicer-allow-wayland.patch
+index e780335d00f0..000000000000
+--- a/pkgs/applications/misc/prusa-slicer/allow_wayland.patch
 +++ /dev/null
-@@ -1,47 +0,0 @@
--From e60fc934dd48613d2fa2128e962fdc4955c91cad Mon Sep 17 00:00:00 2001
--From: Nathan Regner <nathanregner@gmail.com>
--Date: Wed, 21 May 2025 08:12:55 -0600
--Subject: [PATCH] Remove forced GDK_BACKEND to x11
+@@ -1,54 +0,0 @@
+-commit c9282b73f3d09daff23a2603addd94605596ebe7
+-Author: Robert Schiele <rschiele@gmail.com>
+-Date:   Thu May 8 19:16:46 2025 +0200
 -
--Fixes black platter preview with NVIDIA hardware on Wayland
+-    remove forcing GDK_BACKEND to x11
+-    
+-    It seems the problems on Wayland from the past are removed meanwhile.
 -
--Original patch: https://gitlab.archlinux.org/schiele/prusa-slicer/-/blob/d839bb84345c0f3ab3eb151a5777f0ca85b5f318/allow_wayland.patch
--Discussion: https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/issues/3
-----
-- src/PrusaSlicer.cpp | 13 +++----------
-- 1 file changed, 3 insertions(+), 10 deletions(-)
--
--diff --git a/src/PrusaSlicer.cpp b/src/PrusaSlicer.cpp
--index 2111308..ccb1a34 100644
----- a/src/PrusaSlicer.cpp
--+++ b/src/PrusaSlicer.cpp
--@@ -80,13 +80,6 @@ int CLI::run(int argc, char **argv)
--     //init random generator
--     std::srand((unsigned int)std::time(nullptr));
+-diff --git a/src/CLI/GuiParams.cpp b/src/CLI/GuiParams.cpp
+-index f44b91651f..41b42ff368 100644
+---- a/src/CLI/GuiParams.cpp
+-+++ b/src/CLI/GuiParams.cpp
+-@@ -107,9 +107,8 @@ int start_gui_with_params(GUI::GUI_InitParams& params)
+- #if !defined(_WIN32) && !defined(__APPLE__)
+-     // likely some linux / unix system
+-     const char* display = boost::nowide::getenv("DISPLAY");
+--    // const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
+--    //if (! ((display && *display) || (wayland_display && *wayland_display))) {
+--    if (!(display && *display)) {
+-+    const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
+-+    if (! ((display && *display) || (wayland_display && *wayland_display))) {
+-         // DISPLAY not set.
+-         boost::nowide::cerr << "DISPLAY not set, GUI mode not available." << std::endl << std::endl;
+-         print_help(false);
+-@@ -141,4 +140,4 @@ int start_as_gcode_viewer(GUI::GUI_InitParams& gui_params)
+- }
+- #else // SLIC3R_GUI
+-     // If there is no GUI, we shall ignore the parameters. Remove them from the list.
+--#endif // SLIC3R_GUI
+-\ No newline at end of file
+-+#endif // SLIC3R_GUI
+-diff --git a/src/CLI/Setup.cpp b/src/CLI/Setup.cpp
+-index 82e03d466d..95acdf3477 100644
+---- a/src/CLI/Setup.cpp
+-+++ b/src/CLI/Setup.cpp
+-@@ -212,11 +212,6 @@ static bool setup_common()
+-     save_main_thread_id();
 - 
---#ifdef __WXGTK__
+- #ifdef __WXGTK__
 --    // On Linux, wxGTK has no support for Wayland, and the app crashes on
 --    // startup if gtk3 is used. This env var has to be set explicitly to
 --    // instruct the window manager to fall back to X server mode.
 --    ::setenv("GDK_BACKEND", "x11", /* replace */ true);
---#endif
 --
-- 	// Switch boost::filesystem to utf8.
--     try {
--         boost::nowide::nowide_filesystem();
--@@ -710,9 +703,9 @@ int CLI::run(int argc, char **argv)
--     #if !defined(_WIN32) && !defined(__APPLE__)
--         // likely some linux / unix system
--         const char *display = boost::nowide::getenv("DISPLAY");
---        // const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
---        //if (! ((display && *display) || (wayland_display && *wayland_display))) {
---        if (! (display && *display)) {
--+        const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
--+        if (! ((display && *display) || (wayland_display && *wayland_display))) {
--+        // if (! (display && *display)) {
--             // DISPLAY not set.
--             boost::nowide::cerr << "DISPLAY not set, GUI mode not available." << std::endl << std::endl;
--             this->print_help(false);
---- 
--2.49.0
--
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer-fix-cereal-1.3.1.patch b/pkgs/applications/misc/prusa-slicer/super-slicer-fix-cereal-1.3.1.patch
-deleted file mode 100644
-index ce719360cce5..000000000000
---- a/pkgs/applications/misc/prusa-slicer/super-slicer-fix-cereal-1.3.1.patch
-+++ /dev/null
-@@ -1,80 +0,0 @@
--From cbb17366904c97bb5db40644c277be41219261da Mon Sep 17 00:00:00 2001
--From: Emily <hello@emily.moe>
--Date: Tue, 9 Sep 2025 20:42:11 +0100
--Subject: [PATCH] =?UTF-8?q?Fix=20the=20build=20with=20cereal=20=E2=89=A5?=
-- =?UTF-8?q?=201.3.1?=
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--Based on <https://github.com/prusa3d/PrusaSlicer/pull/7809>.
--
--Co-authored-by: Yuri D'Elia <wavexx@thregr.org>
--Co-authored-by: tamasmeszaros <meszaros.q@gmail.com>
-----
-- CMakeLists.txt               | 6 ++++++
-- src/CMakeLists.txt           | 3 +--
-- src/libslic3r/CMakeLists.txt | 2 +-
-- src/slic3r/CMakeLists.txt    | 2 +-
-- 4 files changed, 9 insertions(+), 4 deletions(-)
--
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index a112949bba..81b0a4244f 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -469,6 +469,12 @@ endif ()
-- 
-- # Find the Cereal serialization library
-- find_package(cereal REQUIRED)
--+add_library(libcereal INTERFACE)
--+if (NOT TARGET cereal::cereal)
--+    target_link_libraries(libcereal INTERFACE cereal)
--+else()
--+    target_link_libraries(libcereal INTERFACE cereal::cereal)
--+endif()
-- 
-- # l10n
-- set(L10N_DIR "${SLIC3R_RESOURCES_DIR}/localization")
--diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index bf721a7635..71a62a9024 100644
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -144,8 +144,7 @@ if (NOT WIN32)
--     set_target_properties(Slic3r PROPERTIES OUTPUT_NAME "${SLIC3R_APP_CMD}")
-- endif ()
-- 
---target_link_libraries(Slic3r libslic3r cereal)
---
--+target_link_libraries(Slic3r libslic3r libcereal)
-- if (APPLE)
-- #    add_compile_options(-stdlib=libc++)
-- #    add_definitions(-DBOOST_THREAD_DONT_USE_CHRONO -DBOOST_NO_CXX11_RVALUE_REFERENCES -DBOOST_THREAD_USES_MOVE)
--diff --git a/src/libslic3r/CMakeLists.txt b/src/libslic3r/CMakeLists.txt
--index 84be9c12e5..4940549134 100644
----- a/src/libslic3r/CMakeLists.txt
--+++ b/src/libslic3r/CMakeLists.txt
--@@ -420,7 +420,7 @@ find_package(JPEG REQUIRED)
-- target_link_libraries(libslic3r
--     libnest2d
--     admesh
---    cereal
--+    libcereal
--     libigl
--     miniz
--     boost_libs
--diff --git a/src/slic3r/CMakeLists.txt b/src/slic3r/CMakeLists.txt
--index c11f860c59..c1eb966de1 100644
----- a/src/slic3r/CMakeLists.txt
--+++ b/src/slic3r/CMakeLists.txt
--@@ -302,7 +302,7 @@ target_compile_definitions(libslic3r_gui PRIVATE $<$<BOOL:${SLIC3R_ALPHA}>:SLIC3
-- 
-- encoding_check(libslic3r_gui)
-- 
---target_link_libraries(libslic3r_gui libslic3r avrdude cereal imgui GLEW::GLEW OpenGL::GL hidapi exif angelscript libcurl ${wxWidgets_LIBRARIES})
--+target_link_libraries(libslic3r_gui libslic3r avrdude libcereal imgui GLEW::GLEW OpenGL::GL hidapi exif angelscript libcurl ${wxWidgets_LIBRARIES})
-- 
-- if (MSVC)
--     target_link_libraries(libslic3r_gui Setupapi.lib)
---- 
--2.50.1
--
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer-use-boost186.patch b/pkgs/applications/misc/prusa-slicer/super-slicer-use-boost186.patch
-deleted file mode 100644
-index 9a8c84e141cf..000000000000
---- a/pkgs/applications/misc/prusa-slicer/super-slicer-use-boost186.patch
-+++ /dev/null
-@@ -1,60 +0,0 @@
--diff --git a/src/hints/HintsToPot.cpp b/src/hints/HintsToPot.cpp
--index 7c8029cdeb..4791f0612f 100644
----- a/src/hints/HintsToPot.cpp
--+++ b/src/hints/HintsToPot.cpp
--@@ -9,7 +9,7 @@
-- 
-- bool write_to_pot(boost::filesystem::path path, const std::vector<std::pair<std::string, std::string>>& data)
-- {
---	boost::filesystem::ofstream file(std::move(path), std::ios_base::app);
--+	boost::nowide::ofstream file(path.string(), std::ios_base::app);
-- 	for (const auto& element : data)
-- 	{
-- 		//Example of .pot element 
--diff --git a/src/slic3r/GUI/RemovableDriveManager.cpp b/src/slic3r/GUI/RemovableDriveManager.cpp
--index 2f8ac96a1a..f0f95c9459 100644
----- a/src/slic3r/GUI/RemovableDriveManager.cpp
--+++ b/src/slic3r/GUI/RemovableDriveManager.cpp
--@@ -22,7 +22,8 @@
-- #include <pwd.h>
-- #include <boost/filesystem.hpp>
-- #include <boost/system/error_code.hpp>
---#include <boost/filesystem/convenience.hpp>
--+#include <boost/filesystem/path.hpp>
--+#include <boost/filesystem/operations.hpp>
-- #include <boost/process.hpp>
-- #endif
-- 
--diff --git a/src/slic3r/GUI/ScriptExecutor.cpp b/src/slic3r/GUI/ScriptExecutor.cpp
--index 3e10680e46..374915ee34 100644
----- a/src/slic3r/GUI/ScriptExecutor.cpp
--+++ b/src/slic3r/GUI/ScriptExecutor.cpp
--@@ -825,6 +825,19 @@ void as_back_custom_initial_value(int preset_type, std::string& key) {
--     set_custom_option(preset_type, serialized_vars);
+-     // https://github.com/prusa3d/PrusaSlicer/issues/12969
+-     ::setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", /* replace */ false);
+-     ::setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", /* replace */ false);
+-@@ -338,4 +333,4 @@ bool setup(Data& cli, int argc, char** argv)
+-     return true;
 - }
 - 
--+inline void load_string_file(boost::filesystem::path const& p, std::string& str)
--+{
--+    boost::filesystem::ifstream file;
--+    file.exceptions(std::ios_base::failbit | std::ios_base::badbit);
--+    file.open(p, std::ios_base::binary);
--+    const boost::uintmax_t sz = boost::filesystem::file_size(p);
--+    if (BOOST_UNLIKELY(sz > static_cast< boost::uintmax_t >((std::numeric_limits< std::streamsize >::max)())))
--+        BOOST_FILESYSTEM_THROW(std::length_error("File size exceeds max read size"));
--+    str.resize(static_cast< std::size_t >(sz), '\0');
--+    if (sz > 0u)
--+        file.read(&str[0], static_cast< std::streamsize >(sz));
+--}
+-\ No newline at end of file
 -+}
--+
-- /////// main script fucntions //////
-- 
-- //TODO: add "unset" function, that revert to last value (befoer a scripted set) if a set has been made since last not-scripted change.
--@@ -960,7 +973,7 @@ void ScriptContainer::init(const std::string& tab_key, Tab* tab)
--         //res = builder.AddSectionFromFile(ui_script_file.string().c_str()); //seems to be problematic on cyrillic locale
--         {
--             std::string all_file;
---            boost::filesystem::load_string_file(ui_script_file, all_file);
--+            load_string_file(ui_script_file, all_file);
--             res = builder.AddSectionFromMemory(ui_script_file.string().c_str(), all_file.c_str(), (unsigned int)(all_file.length()), 0);
--         }
--         if (res < 0) throw CompileErrorException("Error, can't build the script for tab " + tab_key);
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
 deleted file mode 100644
-index 092803f44dbe..000000000000
---- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index 6309889d9d91..000000000000
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
 +++ /dev/null
-@@ -1,152 +0,0 @@
+@@ -1,256 +0,0 @@
 -{
+-  stdenv,
 -  lib,
+-  binutils,
 -  fetchFromGitHub,
--  fetchpatch,
--  makeDesktopItem,
--  wxGTK31,
--  prusa-slicer,
--  libspnav,
--  opencascade-occt_7_6,
+-  cmake,
+-  pkg-config,
+-  wrapGAppsHook3,
+-  boost186,
+-  cereal,
+-  cgal_5,
+-  curl,
+-  dbus,
+-  eigen,
+-  expat,
+-  glew,
+-  glib,
+-  glib-networking,
+-  gmp,
+-  gtk3,
+-  hicolor-icon-theme,
+-  ilmbase,
+-  libpng,
+-  mpfr,
+-  nanosvg,
+-  nlopt,
+-  nlohmann_json,
+-  opencascade-occt_7_6_1,
+-  openvdb,
+-  qhull,
+-  onetbb,
+-  wxGTK32,
+-  libx11,
+-  libbgcode,
+-  heatshrink,
+-  catch2_3,
+-  webkitgtk_4_1,
+-  ctestCheckHook,
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
+-  udevCheckHook,
+-  z3,
+-  nix-update-script,
+-  wxGTK-override ? null,
+-  opencascade-override ? null,
 -}:
 -let
--  appname = "SuperSlicer";
--  pname = "super-slicer";
--  description = "PrusaSlicer fork with more features and faster development cycle";
+-  nanosvg-fltk = nanosvg.overrideAttrs (old: {
+-    pname = "nanosvg-fltk";
+-    version = "unstable-2022-12-22";
 -
+-    src = fetchFromGitHub {
+-      owner = "fltk";
+-      repo = "nanosvg";
+-      rev = "abcd277ea45e9098bed752cf9c6875b533c0892f";
+-      hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
+-    };
+-  });
+-  wxGTK-override' = if wxGTK-override == null then wxGTK32 else wxGTK-override;
+-  opencascade-override' =
+-    if opencascade-override == null then opencascade-occt_7_6_1 else opencascade-override;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "prusa-slicer";
+-  version = "2.9.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "prusa3d";
+-    repo = "PrusaSlicer";
+-    hash = "sha256-1ilgr9RaIoWvj0TDVc20XjjUUcNtnicR7KlE0ii3GQE=";
+-    rev = "version_${finalAttrs.version}";
+-  };
+-
+-  # only applies to prusa slicer because super-slicer overrides *all* patches
 -  patches = [
--    # Drop if this fix gets merged upstream
--    (fetchpatch {
--      url = "https://github.com/supermerill/SuperSlicer/commit/fa7c545efa5d1880cf24af32083094fc872d3692.patch";
--      hash = "sha256-fh31qrqjQiRQL03pQl4KJAEtbKMwG8/nJroqIDOIePw=";
--    })
--    ./super-slicer-use-boost186.patch
--    ./super-slicer-fix-cereal-1.3.1.patch
+-    # https://github.com/NixOS/nixpkgs/issues/415703
+-    # https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/merge_requests/5
+-    ./allow_wayland.patch
 -  ];
 -
--  wxGTK31-prusa = wxGTK31.overrideAttrs (old: {
--    pname = "wxwidgets-prusa3d-patched";
--    version = "3.1.4";
--    src = fetchFromGitHub {
--      owner = "prusa3d";
--      repo = "wxWidgets";
--      rev = "489f6118256853cf5b299d595868641938566cdb";
--      hash = "sha256-xGL5I2+bPjmZGSTYe1L7VAmvLHbwd934o/cxg9baEvQ=";
--      fetchSubmodules = true;
--    };
--    patches = [
--      ../../../by-name/wx/wxGTK31/0001-fix-assertion-using-hide-in-destroy.patch
+-  # (not applicable to super-slicer fork)
+-  postPatch = lib.optionalString (finalAttrs.pname == "prusa-slicer") (
+-    # Patch required for GCC 14, but breaks on clang
+-    lib.optionalString stdenv.cc.isGNU ''
+-      substituteInPlace src/slic3r-arrange/include/arrange/DataStoreTraits.hpp \
+-        --replace-fail \
+-        "WritableDataStoreTraits<ArrItem>::template set" \
+-        "WritableDataStoreTraits<ArrItem>::set"
+-    ''
+-    # Make Gcode viewer open newer bgcode files.
+-    + ''
+-      substituteInPlace src/platform/unix/PrusaGcodeviewer.desktop \
+-        --replace-fail 'MimeType=text/x.gcode;' 'MimeType=application/x-bgcode;text/x.gcode;'
+-    ''
+-  );
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapGAppsHook3
+-    wxGTK-override'
+-    udevCheckHook
+-  ];
+-
+-  buildInputs = [
+-    binutils
+-    boost186 # does not build with 1.87, see https://github.com/prusa3d/PrusaSlicer/issues/13799
+-    cereal
+-    cgal_5
+-    curl
+-    dbus
+-    eigen
+-    expat
+-    glew
+-    glib
+-    glib-networking
+-    gmp
+-    gtk3
+-    hicolor-icon-theme
+-    ilmbase
+-    libpng
+-    mpfr
+-    nanosvg-fltk
+-    nlopt
+-    opencascade-override'
+-    openvdb
+-    qhull
+-    onetbb
+-    wxGTK-override'
+-    libx11
+-    libbgcode
+-    heatshrink
+-    catch2_3
+-    webkitgtk_4_1
+-    z3
+-    nlohmann_json
+-  ]
+-  ++ lib.optionals withSystemd [
+-    systemd
+-  ];
+-
+-  strictDeps = true;
+-
+-  separateDebugInfo = true;
+-
+-  doInstallCheck = true;
+-
+-  env = {
+-    # The build system uses custom logic - defined in
+-    # cmake/modules/FindNLopt.cmake in the package source - for finding the nlopt
+-    # library, which doesn't pick up the package in the nix store.  We
+-    # additionally need to set the path via the NLOPT environment variable.
+-    NLOPT = nlopt;
+-  }
+-  // lib.optionalAttrs withSystemd {
+-    # prusa-slicer uses dlopen on `libudev.so` at runtime
+-    NIX_LDFLAGS = "-ludev";
+-  };
+-
+-  prePatch = ''
+-    # Since version 2.5.0 of nlopt we need to link to libnlopt, as libnlopt_cxx
+-    # now seems to be integrated into the main lib.
+-    sed -i 's|nlopt_cxx|nlopt|g' cmake/modules/FindNLopt.cmake
+-
+-    # Disable slic3r_jobs_tests.cpp as the test fails sometimes
+-    sed -i 's|slic3r_jobs_tests.cpp||g' tests/slic3rutils/CMakeLists.txt
+-
+-    # prusa-slicer expects the OCCTWrapper shared library in the same folder as
+-    # the executable when loading STEP files. We force the loader to find it in
+-    # the usual locations (i.e. LD_LIBRARY_PATH) instead. See the manpage
+-    # dlopen(3) for context.
+-    if [ -f "src/libslic3r/Format/STEP.cpp" ]; then
+-      substituteInPlace src/libslic3r/Format/STEP.cpp \
+-        --replace-fail 'libpath /= "OCCTWrapper.so";' 'libpath = "OCCTWrapper.so";'
+-    fi
+-    # https://github.com/prusa3d/PrusaSlicer/issues/9581
+-    if [ -f "cmake/modules/FindEXPAT.cmake" ]; then
+-      rm cmake/modules/FindEXPAT.cmake
+-    fi
+-
+-    # Fix resources folder location on macOS
+-    substituteInPlace src/${
+-      if finalAttrs.pname == "prusa-slicer" then "CLI/Setup.cpp" else "PrusaSlicer.cpp"
+-    } \
+-      --replace-fail "#ifdef __APPLE__" "#if 0"
+-  '';
+-
+-  cmakeFlags = [
+-    "-DSLIC3R_STATIC=0"
+-    "-DSLIC3R_FHS=1"
+-    "-DSLIC3R_GTK=3"
+-    "-DCMAKE_CXX_FLAGS=-DBOOST_LOG_DYN_LINK"
+-    # there is many different min versions set accross different
+-    # Find*.cmake files, substituting them all is not viable
+-    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
+-  ];
+-
+-  postInstall = ''
+-    ln -s "$out/bin/prusa-slicer" "$out/bin/prusa-gcodeviewer"
+-
+-    mkdir -p "$out/lib"
+-    mv -v $out/bin/*.* $out/lib/
+-
+-    mkdir -p "$out/share/pixmaps/"
+-    ln -s "$out/share/PrusaSlicer/icons/PrusaSlicer.png" "$out/share/pixmaps/PrusaSlicer.png"
+-    ln -s "$out/share/PrusaSlicer/icons/PrusaSlicer-gcodeviewer_192px.png" "$out/share/pixmaps/PrusaSlicer-gcodeviewer.png"
+-
+-    mkdir -p "$out"/share/mime/packages
+-    cat << EOF > "$out"/share/mime/packages/prusa-gcode-viewer.xml
+-    <?xml version="1.0" encoding="UTF-8"?>
+-    <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+-      <mime-type type="application/x-bgcode">
+-        <comment xml:lang="en">Binary G-code file</comment>
+-        <glob pattern="*.bgcode"/>
+-      </mime-type>
+-    </mime-info>
+-    EOF
+-  '';
+-
+-  preFixup = ''
+-    gappsWrapperArgs+=(
+-      --prefix LD_LIBRARY_PATH : "$out/lib"
+-    )
+-  '';
+-
+-  doCheck = true;
+-  nativeCheckInputs = [ ctestCheckHook ];
+-  checkFlags = [
+-    "--force-new-ctest-process"
+-    "-E"
+-    "libslic3r_tests|sla_print_tests"
+-  ];
+-
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "^version_(.+)$"
 -    ];
--  });
--
--  versions = {
--    stable = {
--      version = "2.5.59.13";
--      hash = "sha256-FkoGcgVoBeHSZC3W5y30TBPmPrWnZSlO66TgwskgqAU=";
--      inherit patches;
--      overrides = {
--        wxGTK-override = wxGTK31-prusa;
--      };
--    };
--    latest = {
--      version = "2.5.59.13";
--      hash = "sha256-FkoGcgVoBeHSZC3W5y30TBPmPrWnZSlO66TgwskgqAU=";
--      inherit patches;
--      overrides = {
--        wxGTK-override = wxGTK31-prusa;
--      };
--    };
--    beta = {
--      version = "2.7.61.6";
--      hash = "sha256-j9er2/z4jl04HI6aOMJ6YCXwhZ6qEhgMJjW117cLnz0=";
--      # this can be removed once prusa-slicer natively supports WayLand
--      # https://github.com/prusa3d/PrusaSlicer/issues/8284
--      # https://github.com/prusa3d/PrusaSlicer/pull/13307
--      # https://gitlab.archlinux.org/schiele/prusa-slicer/-/blob/d839bb84345c0f3ab3eb151a5777f0ca85b5f318/allow_wayland.patch
--      # https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/issues/3
--      patches = [ ./super-slicer-allow-wayland.patch ];
--    };
 -  };
 -
--  override =
--    {
--      version,
--      hash,
--      patches ? [ ],
--      ...
--    }:
--    super: {
--      inherit version pname patches;
--
--      src = fetchFromGitHub {
--        owner = "supermerill";
--        repo = "SuperSlicer";
--        inherit hash;
--        rev = version;
--        fetchSubmodules = true;
--      };
--
--      # - wxScintilla is not used on macOS
--      # - Partially applied upstream changes cause a bug when trying to link against a nonexistent libexpat
--      postPatch = (super.postPatch or "") + ''
--        substituteInPlace src/CMakeLists.txt \
--          --replace "scintilla" "" \
--          --replace "list(APPEND wxWidgets_LIBRARIES libexpat)" "list(APPEND wxWidgets_LIBRARIES EXPAT::EXPAT)"
--
--        substituteInPlace src/libslic3r/CMakeLists.txt \
--          --replace "libexpat" "EXPAT::EXPAT"
--
--        # fixes GCC 14 error
--        substituteInPlace src/libslic3r/MeshBoolean.cpp \
--          --replace-fail 'auto &face' 'auto face' \
--          --replace-fail 'auto &vi' 'auto vi'
--      '';
--
--      # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary
--      # but we do still need to move OCCTWrapper.so to the lib directory
--      postInstall = ''
--        if [[ -f $out/bin/OCCTWrapper.so ]]; then
--          mkdir -p "$out/lib"
--          mv -v $out/bin/*.* $out/lib/
--        fi
--      '';
--      separateDebugInfo = true;
--
--      buildInputs = super.buildInputs ++ [
--        libspnav
--      ];
--
--      desktopItems = [
--        (makeDesktopItem {
--          name = "superslicer";
--          exec = "superslicer";
--          icon = appname;
--          comment = description;
--          desktopName = appname;
--          genericName = "3D printer tool";
--          categories = [ "Development" ];
--        })
--      ];
--
--      meta = {
--        inherit description;
--        homepage = "https://github.com/supermerill/SuperSlicer";
--        license = lib.licenses.agpl3Plus;
--        maintainers = with lib.maintainers; [
--          cab404
--          tmarkus
--        ];
--        mainProgram = "superslicer";
--      };
--
--      passthru = allVersions;
--
--    };
--  prusa-slicer-deps-override = prusa-slicer.override {
--    opencascade-override = opencascade-occt_7_6;
+-  meta = {
+-    description = "G-code generator for 3D printer";
+-    homepage = "https://github.com/prusa3d/PrusaSlicer";
+-    changelog = "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${finalAttrs.version}";
+-    license = lib.licenses.agpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      tweber
+-      tmarkus
+-      fliegendewurst
+-    ];
+-    platforms = lib.platforms.unix;
+-  }
+-  // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
+-    mainProgram = "PrusaSlicer";
 -  };
--  allVersions = builtins.mapAttrs (
--    _name: version:
--    (prusa-slicer-deps-override.override (version.overrides or { })).overrideAttrs (override version)
--  ) versions;
--in
--allVersions.stable
-diff --git a/pkgs/by-name/su/super-slicer/0001-fix-assertion-using-hide-in-destroy.patch b/pkgs/by-name/su/super-slicer/0001-fix-assertion-using-hide-in-destroy.patch
+-})
+diff --git a/pkgs/by-name/pr/prusa-slicer/allow_wayland.patch b/pkgs/by-name/pr/prusa-slicer/allow_wayland.patch
 new file mode 100644
-index 000000000000..ca9eb8bf612a
+index 000000000000..e780335d00f0
 --- /dev/null
-+++ b/pkgs/by-name/su/super-slicer/0001-fix-assertion-using-hide-in-destroy.patch
-@@ -0,0 +1,43 @@
-+commit 56a60ee50122613d3a356ce74b4bd77b5e7be235
-+Author: Tim Kosse <tim.kosse@filezilla-project.org>
-+Date:   Sat Aug 26 15:37:30 2017 +0200
++++ b/pkgs/by-name/pr/prusa-slicer/allow_wayland.patch
+@@ -0,0 +1,54 @@
++commit c9282b73f3d09daff23a2603addd94605596ebe7
++Author: Robert Schiele <rschiele@gmail.com>
++Date:   Thu May 8 19:16:46 2025 +0200
 +
-+    If a wxTopLevelWindow has been instanced, but Create has not been called, calling Destroy on the window results in an assertion in Show(false), at least under wxGTK. Fix this by only hiding a top level window during destruction if it is actually shown.
++    remove forcing GDK_BACKEND to x11
++    
++    It seems the problems on Wayland from the past are removed meanwhile.
 +
-+diff --git a/src/common/toplvcmn.cpp b/src/common/toplvcmn.cpp
-+index ef693690c5..8d07812031 100644
-+--- a/src/common/toplvcmn.cpp
-++++ b/src/common/toplvcmn.cpp
-+@@ -122,19 +122,21 @@ bool wxTopLevelWindowBase::Destroy()
-+     // any more as no events will be sent to the hidden window and without idle
-+     // events we won't prune wxPendingDelete list and the application won't
-+     // terminate
-+-    for ( wxWindowList::const_iterator i = wxTopLevelWindows.begin(),
-+-                                     end = wxTopLevelWindows.end();
-+-          i != end;
-+-          ++i )
-+-    {
-+-        wxTopLevelWindow * const win = static_cast<wxTopLevelWindow *>(*i);
-+-        if ( win != this && win->IsShown() )
-++    if ( IsShown() ) {
-++        for ( wxWindowList::const_iterator i = wxTopLevelWindows.begin(),
-++                                         end = wxTopLevelWindows.end();
-++              i != end;
-++              ++i )
-+         {
-+-            // there remains at least one other visible TLW, we can hide this
-+-            // one
-+-            Hide();
-++            wxTopLevelWindow * const win = static_cast<wxTopLevelWindow *>(*i);
-++            if ( win != this && win->IsShown() )
-++            {
-++                // there remains at least one other visible TLW, we can hide this
-++                // one
-++                Hide();
++diff --git a/src/CLI/GuiParams.cpp b/src/CLI/GuiParams.cpp
++index f44b91651f..41b42ff368 100644
++--- a/src/CLI/GuiParams.cpp
+++++ b/src/CLI/GuiParams.cpp
++@@ -107,9 +107,8 @@ int start_gui_with_params(GUI::GUI_InitParams& params)
++ #if !defined(_WIN32) && !defined(__APPLE__)
++     // likely some linux / unix system
++     const char* display = boost::nowide::getenv("DISPLAY");
++-    // const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
++-    //if (! ((display && *display) || (wayland_display && *wayland_display))) {
++-    if (!(display && *display)) {
+++    const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
+++    if (! ((display && *display) || (wayland_display && *wayland_display))) {
++         // DISPLAY not set.
++         boost::nowide::cerr << "DISPLAY not set, GUI mode not available." << std::endl << std::endl;
++         print_help(false);
++@@ -141,4 +140,4 @@ int start_as_gcode_viewer(GUI::GUI_InitParams& gui_params)
++ }
++ #else // SLIC3R_GUI
++     // If there is no GUI, we shall ignore the parameters. Remove them from the list.
++-#endif // SLIC3R_GUI
++\ No newline at end of file
+++#endif // SLIC3R_GUI
++diff --git a/src/CLI/Setup.cpp b/src/CLI/Setup.cpp
++index 82e03d466d..95acdf3477 100644
++--- a/src/CLI/Setup.cpp
+++++ b/src/CLI/Setup.cpp
++@@ -212,11 +212,6 @@ static bool setup_common()
++     save_main_thread_id();
 + 
-+-            break;
-++                break;
-++            }
-+         }
-+     }
-+ 
-diff --git a/pkgs/by-name/su/super-slicer/package.nix b/pkgs/by-name/su/super-slicer/package.nix
-new file mode 100644
-index 000000000000..d5207b2cfe36
---- /dev/null
-+++ b/pkgs/by-name/su/super-slicer/package.nix
-@@ -0,0 +1,152 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  makeDesktopItem,
-+  wxGTK31,
-+  prusa-slicer,
-+  libspnav,
-+  opencascade-occt_7_6,
-+}:
-+let
-+  appname = "SuperSlicer";
-+  pname = "super-slicer";
-+  description = "PrusaSlicer fork with more features and faster development cycle";
-+
-+  patches = [
-+    # Drop if this fix gets merged upstream
-+    (fetchpatch {
-+      url = "https://github.com/supermerill/SuperSlicer/commit/fa7c545efa5d1880cf24af32083094fc872d3692.patch";
-+      hash = "sha256-fh31qrqjQiRQL03pQl4KJAEtbKMwG8/nJroqIDOIePw=";
-+    })
-+    ./super-slicer-use-boost186.patch
-+    ./super-slicer-fix-cereal-1.3.1.patch
-+  ];
-+
-+  wxGTK31-prusa = wxGTK31.overrideAttrs (old: {
-+    pname = "wxwidgets-prusa3d-patched";
-+    version = "3.1.4";
-+    src = fetchFromGitHub {
-+      owner = "prusa3d";
-+      repo = "wxWidgets";
-+      rev = "489f6118256853cf5b299d595868641938566cdb";
-+      hash = "sha256-xGL5I2+bPjmZGSTYe1L7VAmvLHbwd934o/cxg9baEvQ=";
-+      fetchSubmodules = true;
-+    };
-+    patches = [
-+      ./0001-fix-assertion-using-hide-in-destroy.patch
-+    ];
-+  });
-+
-+  versions = {
-+    stable = {
-+      version = "2.5.59.13";
-+      hash = "sha256-FkoGcgVoBeHSZC3W5y30TBPmPrWnZSlO66TgwskgqAU=";
-+      inherit patches;
-+      overrides = {
-+        wxGTK-override = wxGTK31-prusa;
-+      };
-+    };
-+    latest = {
-+      version = "2.5.59.13";
-+      hash = "sha256-FkoGcgVoBeHSZC3W5y30TBPmPrWnZSlO66TgwskgqAU=";
-+      inherit patches;
-+      overrides = {
-+        wxGTK-override = wxGTK31-prusa;
-+      };
-+    };
-+    beta = {
-+      version = "2.7.61.6";
-+      hash = "sha256-j9er2/z4jl04HI6aOMJ6YCXwhZ6qEhgMJjW117cLnz0=";
-+      # this can be removed once prusa-slicer natively supports WayLand
-+      # https://github.com/prusa3d/PrusaSlicer/issues/8284
-+      # https://github.com/prusa3d/PrusaSlicer/pull/13307
-+      # https://gitlab.archlinux.org/schiele/prusa-slicer/-/blob/d839bb84345c0f3ab3eb151a5777f0ca85b5f318/allow_wayland.patch
-+      # https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/issues/3
-+      patches = [ ./super-slicer-allow-wayland.patch ];
-+    };
-+  };
-+
-+  override =
-+    {
-+      version,
-+      hash,
-+      patches ? [ ],
-+      ...
-+    }:
-+    super: {
-+      inherit version pname patches;
-+
-+      src = fetchFromGitHub {
-+        owner = "supermerill";
-+        repo = "SuperSlicer";
-+        inherit hash;
-+        rev = version;
-+        fetchSubmodules = true;
-+      };
-+
-+      # - wxScintilla is not used on macOS
-+      # - Partially applied upstream changes cause a bug when trying to link against a nonexistent libexpat
-+      postPatch = (super.postPatch or "") + ''
-+        substituteInPlace src/CMakeLists.txt \
-+          --replace "scintilla" "" \
-+          --replace "list(APPEND wxWidgets_LIBRARIES libexpat)" "list(APPEND wxWidgets_LIBRARIES EXPAT::EXPAT)"
-+
-+        substituteInPlace src/libslic3r/CMakeLists.txt \
-+          --replace "libexpat" "EXPAT::EXPAT"
-+
-+        # fixes GCC 14 error
-+        substituteInPlace src/libslic3r/MeshBoolean.cpp \
-+          --replace-fail 'auto &face' 'auto face' \
-+          --replace-fail 'auto &vi' 'auto vi'
-+      '';
-+
-+      # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary
-+      # but we do still need to move OCCTWrapper.so to the lib directory
-+      postInstall = ''
-+        if [[ -f $out/bin/OCCTWrapper.so ]]; then
-+          mkdir -p "$out/lib"
-+          mv -v $out/bin/*.* $out/lib/
-+        fi
-+      '';
-+      separateDebugInfo = true;
-+
-+      buildInputs = super.buildInputs ++ [
-+        libspnav
-+      ];
-+
-+      desktopItems = [
-+        (makeDesktopItem {
-+          name = "superslicer";
-+          exec = "superslicer";
-+          icon = appname;
-+          comment = description;
-+          desktopName = appname;
-+          genericName = "3D printer tool";
-+          categories = [ "Development" ];
-+        })
-+      ];
-+
-+      meta = {
-+        inherit description;
-+        homepage = "https://github.com/supermerill/SuperSlicer";
-+        license = lib.licenses.agpl3Plus;
-+        maintainers = with lib.maintainers; [
-+          cab404
-+          tmarkus
-+        ];
-+        mainProgram = "superslicer";
-+      };
-+
-+      passthru = allVersions;
-+
-+    };
-+  prusa-slicer-deps-override = prusa-slicer.override {
-+    opencascade-override = opencascade-occt_7_6;
-+  };
-+  allVersions = builtins.mapAttrs (
-+    _name: version:
-+    (prusa-slicer-deps-override.override (version.overrides or { })).overrideAttrs (override version)
-+  ) versions;
-+in
-+allVersions.stable
-diff --git a/pkgs/by-name/su/super-slicer/super-slicer-allow-wayland.patch b/pkgs/by-name/su/super-slicer/super-slicer-allow-wayland.patch
-new file mode 100644
-index 000000000000..bb945f7c477b
---- /dev/null
-+++ b/pkgs/by-name/su/super-slicer/super-slicer-allow-wayland.patch
-@@ -0,0 +1,47 @@
-+From e60fc934dd48613d2fa2128e962fdc4955c91cad Mon Sep 17 00:00:00 2001
-+From: Nathan Regner <nathanregner@gmail.com>
-+Date: Wed, 21 May 2025 08:12:55 -0600
-+Subject: [PATCH] Remove forced GDK_BACKEND to x11
-+
-+Fixes black platter preview with NVIDIA hardware on Wayland
-+
-+Original patch: https://gitlab.archlinux.org/schiele/prusa-slicer/-/blob/d839bb84345c0f3ab3eb151a5777f0ca85b5f318/allow_wayland.patch
-+Discussion: https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/issues/3
-+---
-+ src/PrusaSlicer.cpp | 13 +++----------
-+ 1 file changed, 3 insertions(+), 10 deletions(-)
-+
-+diff --git a/src/PrusaSlicer.cpp b/src/PrusaSlicer.cpp
-+index 2111308..ccb1a34 100644
-+--- a/src/PrusaSlicer.cpp
-++++ b/src/PrusaSlicer.cpp
-+@@ -80,13 +80,6 @@ int CLI::run(int argc, char **argv)
-+     //init random generator
-+     std::srand((unsigned int)std::time(nullptr));
-+ 
-+-#ifdef __WXGTK__
++ #ifdef __WXGTK__
 +-    // On Linux, wxGTK has no support for Wayland, and the app crashes on
 +-    // startup if gtk3 is used. This env var has to be set explicitly to
 +-    // instruct the window manager to fall back to X server mode.
 +-    ::setenv("GDK_BACKEND", "x11", /* replace */ true);
-+-#endif
 +-
-+ 	// Switch boost::filesystem to utf8.
-+     try {
-+         boost::nowide::nowide_filesystem();
-+@@ -710,9 +703,9 @@ int CLI::run(int argc, char **argv)
-+     #if !defined(_WIN32) && !defined(__APPLE__)
-+         // likely some linux / unix system
-+         const char *display = boost::nowide::getenv("DISPLAY");
-+-        // const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
-+-        //if (! ((display && *display) || (wayland_display && *wayland_display))) {
-+-        if (! (display && *display)) {
-++        const char *wayland_display = boost::nowide::getenv("WAYLAND_DISPLAY");
-++        if (! ((display && *display) || (wayland_display && *wayland_display))) {
-++        // if (! (display && *display)) {
-+             // DISPLAY not set.
-+             boost::nowide::cerr << "DISPLAY not set, GUI mode not available." << std::endl << std::endl;
-+             this->print_help(false);
-+-- 
-+2.49.0
-+
-diff --git a/pkgs/by-name/su/super-slicer/super-slicer-fix-cereal-1.3.1.patch b/pkgs/by-name/su/super-slicer/super-slicer-fix-cereal-1.3.1.patch
-new file mode 100644
-index 000000000000..ce719360cce5
---- /dev/null
-+++ b/pkgs/by-name/su/super-slicer/super-slicer-fix-cereal-1.3.1.patch
-@@ -0,0 +1,80 @@
-+From cbb17366904c97bb5db40644c277be41219261da Mon Sep 17 00:00:00 2001
-+From: Emily <hello@emily.moe>
-+Date: Tue, 9 Sep 2025 20:42:11 +0100
-+Subject: [PATCH] =?UTF-8?q?Fix=20the=20build=20with=20cereal=20=E2=89=A5?=
-+ =?UTF-8?q?=201.3.1?=
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Based on <https://github.com/prusa3d/PrusaSlicer/pull/7809>.
-+
-+Co-authored-by: Yuri D'Elia <wavexx@thregr.org>
-+Co-authored-by: tamasmeszaros <meszaros.q@gmail.com>
-+---
-+ CMakeLists.txt               | 6 ++++++
-+ src/CMakeLists.txt           | 3 +--
-+ src/libslic3r/CMakeLists.txt | 2 +-
-+ src/slic3r/CMakeLists.txt    | 2 +-
-+ 4 files changed, 9 insertions(+), 4 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index a112949bba..81b0a4244f 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -469,6 +469,12 @@ endif ()
-+ 
-+ # Find the Cereal serialization library
-+ find_package(cereal REQUIRED)
-++add_library(libcereal INTERFACE)
-++if (NOT TARGET cereal::cereal)
-++    target_link_libraries(libcereal INTERFACE cereal)
-++else()
-++    target_link_libraries(libcereal INTERFACE cereal::cereal)
-++endif()
-+ 
-+ # l10n
-+ set(L10N_DIR "${SLIC3R_RESOURCES_DIR}/localization")
-+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-+index bf721a7635..71a62a9024 100644
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -144,8 +144,7 @@ if (NOT WIN32)
-+     set_target_properties(Slic3r PROPERTIES OUTPUT_NAME "${SLIC3R_APP_CMD}")
-+ endif ()
-+ 
-+-target_link_libraries(Slic3r libslic3r cereal)
-+-
-++target_link_libraries(Slic3r libslic3r libcereal)
-+ if (APPLE)
-+ #    add_compile_options(-stdlib=libc++)
-+ #    add_definitions(-DBOOST_THREAD_DONT_USE_CHRONO -DBOOST_NO_CXX11_RVALUE_REFERENCES -DBOOST_THREAD_USES_MOVE)
-+diff --git a/src/libslic3r/CMakeLists.txt b/src/libslic3r/CMakeLists.txt
-+index 84be9c12e5..4940549134 100644
-+--- a/src/libslic3r/CMakeLists.txt
-++++ b/src/libslic3r/CMakeLists.txt
-+@@ -420,7 +420,7 @@ find_package(JPEG REQUIRED)
-+ target_link_libraries(libslic3r
-+     libnest2d
-+     admesh
-+-    cereal
-++    libcereal
-+     libigl
-+     miniz
-+     boost_libs
-+diff --git a/src/slic3r/CMakeLists.txt b/src/slic3r/CMakeLists.txt
-+index c11f860c59..c1eb966de1 100644
-+--- a/src/slic3r/CMakeLists.txt
-++++ b/src/slic3r/CMakeLists.txt
-+@@ -302,7 +302,7 @@ target_compile_definitions(libslic3r_gui PRIVATE $<$<BOOL:${SLIC3R_ALPHA}>:SLIC3
-+ 
-+ encoding_check(libslic3r_gui)
-+ 
-+-target_link_libraries(libslic3r_gui libslic3r avrdude cereal imgui GLEW::GLEW OpenGL::GL hidapi exif angelscript libcurl ${wxWidgets_LIBRARIES})
-++target_link_libraries(libslic3r_gui libslic3r avrdude libcereal imgui GLEW::GLEW OpenGL::GL hidapi exif angelscript libcurl ${wxWidgets_LIBRARIES})
-+ 
-+ if (MSVC)
-+     target_link_libraries(libslic3r_gui Setupapi.lib)
-+-- 
-+2.50.1
-+
-diff --git a/pkgs/by-name/su/super-slicer/super-slicer-use-boost186.patch b/pkgs/by-name/su/super-slicer/super-slicer-use-boost186.patch
-new file mode 100644
-index 000000000000..9a8c84e141cf
---- /dev/null
-+++ b/pkgs/by-name/su/super-slicer/super-slicer-use-boost186.patch
-@@ -0,0 +1,60 @@
-+diff --git a/src/hints/HintsToPot.cpp b/src/hints/HintsToPot.cpp
-+index 7c8029cdeb..4791f0612f 100644
-+--- a/src/hints/HintsToPot.cpp
-++++ b/src/hints/HintsToPot.cpp
-+@@ -9,7 +9,7 @@
-+ 
-+ bool write_to_pot(boost::filesystem::path path, const std::vector<std::pair<std::string, std::string>>& data)
-+ {
-+-	boost::filesystem::ofstream file(std::move(path), std::ios_base::app);
-++	boost::nowide::ofstream file(path.string(), std::ios_base::app);
-+ 	for (const auto& element : data)
-+ 	{
-+ 		//Example of .pot element 
-+diff --git a/src/slic3r/GUI/RemovableDriveManager.cpp b/src/slic3r/GUI/RemovableDriveManager.cpp
-+index 2f8ac96a1a..f0f95c9459 100644
-+--- a/src/slic3r/GUI/RemovableDriveManager.cpp
-++++ b/src/slic3r/GUI/RemovableDriveManager.cpp
-+@@ -22,7 +22,8 @@
-+ #include <pwd.h>
-+ #include <boost/filesystem.hpp>
-+ #include <boost/system/error_code.hpp>
-+-#include <boost/filesystem/convenience.hpp>
-++#include <boost/filesystem/path.hpp>
-++#include <boost/filesystem/operations.hpp>
-+ #include <boost/process.hpp>
-+ #endif
-+ 
-+diff --git a/src/slic3r/GUI/ScriptExecutor.cpp b/src/slic3r/GUI/ScriptExecutor.cpp
-+index 3e10680e46..374915ee34 100644
-+--- a/src/slic3r/GUI/ScriptExecutor.cpp
-++++ b/src/slic3r/GUI/ScriptExecutor.cpp
-+@@ -825,6 +825,19 @@ void as_back_custom_initial_value(int preset_type, std::string& key) {
-+     set_custom_option(preset_type, serialized_vars);
++     // https://github.com/prusa3d/PrusaSlicer/issues/12969
++     ::setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", /* replace */ false);
++     ::setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", /* replace */ false);
++@@ -338,4 +333,4 @@ bool setup(Data& cli, int argc, char** argv)
++     return true;
 + }
 + 
-++inline void load_string_file(boost::filesystem::path const& p, std::string& str)
-++{
-++    boost::filesystem::ifstream file;
-++    file.exceptions(std::ios_base::failbit | std::ios_base::badbit);
-++    file.open(p, std::ios_base::binary);
-++    const boost::uintmax_t sz = boost::filesystem::file_size(p);
-++    if (BOOST_UNLIKELY(sz > static_cast< boost::uintmax_t >((std::numeric_limits< std::streamsize >::max)())))
-++        BOOST_FILESYSTEM_THROW(std::length_error("File size exceeds max read size"));
-++    str.resize(static_cast< std::size_t >(sz), '\0');
-++    if (sz > 0u)
-++        file.read(&str[0], static_cast< std::streamsize >(sz));
++-}
++\ No newline at end of file
 ++}
-++
-+ /////// main script fucntions //////
-+ 
-+ //TODO: add "unset" function, that revert to last value (befoer a scripted set) if a set has been made since last not-scripted change.
-+@@ -960,7 +973,7 @@ void ScriptContainer::init(const std::string& tab_key, Tab* tab)
-+         //res = builder.AddSectionFromFile(ui_script_file.string().c_str()); //seems to be problematic on cyrillic locale
-+         {
-+             std::string all_file;
-+-            boost::filesystem::load_string_file(ui_script_file, all_file);
-++            load_string_file(ui_script_file, all_file);
-+             res = builder.AddSectionFromMemory(ui_script_file.string().c_str(), all_file.c_str(), (unsigned int)(all_file.length()), 0);
-+         }
-+         if (res < 0) throw CompileErrorException("Error, can't build the script for tab " + tab_key);
+diff --git a/pkgs/by-name/pr/prusa-slicer/package.nix b/pkgs/by-name/pr/prusa-slicer/package.nix
+new file mode 100644
+index 000000000000..7b3436da5be5
+--- /dev/null
++++ b/pkgs/by-name/pr/prusa-slicer/package.nix
+@@ -0,0 +1,258 @@
++{
++  clangStdenv,
++  lib,
++  binutils,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  wrapGAppsHook3,
++  boost186,
++  cereal,
++  cgal_5,
++  curl,
++  dbus,
++  eigen,
++  expat,
++  glew,
++  glib,
++  glib-networking,
++  gmp,
++  gtk3,
++  hicolor-icon-theme,
++  ilmbase,
++  libpng,
++  mpfr,
++  nanosvg,
++  nlopt,
++  nlohmann_json,
++  opencascade-occt_7_6_1,
++  openvdb,
++  qhull,
++  onetbb,
++  wxGTK32,
++  libx11,
++  libbgcode,
++  heatshrink,
++  catch2_3,
++  webkitgtk_4_1,
++  ctestCheckHook,
++  withSystemd ? lib.meta.availableOn clangStdenv.hostPlatform systemd,
++  systemd,
++  udevCheckHook,
++  z3,
++  nix-update-script,
++  wxGTK-override ? null,
++  opencascade-override ? null,
++}:
++let
++  nanosvg-fltk = nanosvg.overrideAttrs (old: {
++    pname = "nanosvg-fltk";
++    version = "unstable-2022-12-22";
++
++    src = fetchFromGitHub {
++      owner = "fltk";
++      repo = "nanosvg";
++      rev = "abcd277ea45e9098bed752cf9c6875b533c0892f";
++      hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
++    };
++  });
++  wxGTK-override' = if wxGTK-override == null then wxGTK32 else wxGTK-override;
++  opencascade-override' =
++    if opencascade-override == null then opencascade-occt_7_6_1 else opencascade-override;
++in
++clangStdenv.mkDerivation (finalAttrs: {
++  pname = "prusa-slicer";
++  version = "2.9.4";
++  # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
++  # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
++  # with --cores 32 on clang).
++  src = fetchFromGitHub {
++    owner = "prusa3d";
++    repo = "PrusaSlicer";
++    hash = "sha256-1ilgr9RaIoWvj0TDVc20XjjUUcNtnicR7KlE0ii3GQE=";
++    rev = "version_${finalAttrs.version}";
++  };
++
++  # only applies to prusa slicer because super-slicer overrides *all* patches
++  patches = [
++    # https://github.com/NixOS/nixpkgs/issues/415703
++    # https://gitlab.archlinux.org/archlinux/packaging/packages/prusa-slicer/-/merge_requests/5
++    ./allow_wayland.patch
++  ];
++
++  # (not applicable to super-slicer fork)
++  postPatch = lib.optionalString (finalAttrs.pname == "prusa-slicer") (
++    # Patch required for GCC 14, but breaks on clang
++    lib.optionalString clangStdenv.cc.isGNU ''
++      substituteInPlace src/slic3r-arrange/include/arrange/DataStoreTraits.hpp \
++        --replace-fail \
++        "WritableDataStoreTraits<ArrItem>::template set" \
++        "WritableDataStoreTraits<ArrItem>::set"
++    ''
++    # Make Gcode viewer open newer bgcode files.
++    + ''
++      substituteInPlace src/platform/unix/PrusaGcodeviewer.desktop \
++        --replace-fail 'MimeType=text/x.gcode;' 'MimeType=application/x-bgcode;text/x.gcode;'
++    ''
++  );
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++    wxGTK-override'
++    udevCheckHook
++  ];
++
++  buildInputs = [
++    binutils
++    boost186 # does not build with 1.87, see https://github.com/prusa3d/PrusaSlicer/issues/13799
++    cereal
++    cgal_5
++    curl
++    dbus
++    eigen
++    expat
++    glew
++    glib
++    glib-networking
++    gmp
++    gtk3
++    hicolor-icon-theme
++    ilmbase
++    libpng
++    mpfr
++    nanosvg-fltk
++    nlopt
++    opencascade-override'
++    openvdb
++    qhull
++    onetbb
++    wxGTK-override'
++    libx11
++    libbgcode
++    heatshrink
++    catch2_3
++    webkitgtk_4_1
++    z3
++    nlohmann_json
++  ]
++  ++ lib.optionals withSystemd [
++    systemd
++  ];
++
++  strictDeps = true;
++
++  separateDebugInfo = true;
++
++  doInstallCheck = true;
++
++  env = {
++    # The build system uses custom logic - defined in
++    # cmake/modules/FindNLopt.cmake in the package source - for finding the nlopt
++    # library, which doesn't pick up the package in the nix store.  We
++    # additionally need to set the path via the NLOPT environment variable.
++    NLOPT = nlopt;
++  }
++  // lib.optionalAttrs withSystemd {
++    # prusa-slicer uses dlopen on `libudev.so` at runtime
++    NIX_LDFLAGS = "-ludev";
++  };
++
++  prePatch = ''
++    # Since version 2.5.0 of nlopt we need to link to libnlopt, as libnlopt_cxx
++    # now seems to be integrated into the main lib.
++    sed -i 's|nlopt_cxx|nlopt|g' cmake/modules/FindNLopt.cmake
++
++    # Disable slic3r_jobs_tests.cpp as the test fails sometimes
++    sed -i 's|slic3r_jobs_tests.cpp||g' tests/slic3rutils/CMakeLists.txt
++
++    # prusa-slicer expects the OCCTWrapper shared library in the same folder as
++    # the executable when loading STEP files. We force the loader to find it in
++    # the usual locations (i.e. LD_LIBRARY_PATH) instead. See the manpage
++    # dlopen(3) for context.
++    if [ -f "src/libslic3r/Format/STEP.cpp" ]; then
++      substituteInPlace src/libslic3r/Format/STEP.cpp \
++        --replace-fail 'libpath /= "OCCTWrapper.so";' 'libpath = "OCCTWrapper.so";'
++    fi
++    # https://github.com/prusa3d/PrusaSlicer/issues/9581
++    if [ -f "cmake/modules/FindEXPAT.cmake" ]; then
++      rm cmake/modules/FindEXPAT.cmake
++    fi
++
++    # Fix resources folder location on macOS
++    substituteInPlace src/${
++      if finalAttrs.pname == "prusa-slicer" then "CLI/Setup.cpp" else "PrusaSlicer.cpp"
++    } \
++      --replace-fail "#ifdef __APPLE__" "#if 0"
++  '';
++
++  cmakeFlags = [
++    "-DSLIC3R_STATIC=0"
++    "-DSLIC3R_FHS=1"
++    "-DSLIC3R_GTK=3"
++    "-DCMAKE_CXX_FLAGS=-DBOOST_LOG_DYN_LINK"
++    # there is many different min versions set accross different
++    # Find*.cmake files, substituting them all is not viable
++    "-DCMAKE_POLICY_VERSION_MINIMUM=3.10"
++  ];
++
++  postInstall = ''
++    ln -s "$out/bin/prusa-slicer" "$out/bin/prusa-gcodeviewer"
++
++    mkdir -p "$out/lib"
++    mv -v $out/bin/*.* $out/lib/
++
++    mkdir -p "$out/share/pixmaps/"
++    ln -s "$out/share/PrusaSlicer/icons/PrusaSlicer.png" "$out/share/pixmaps/PrusaSlicer.png"
++    ln -s "$out/share/PrusaSlicer/icons/PrusaSlicer-gcodeviewer_192px.png" "$out/share/pixmaps/PrusaSlicer-gcodeviewer.png"
++
++    mkdir -p "$out"/share/mime/packages
++    cat << EOF > "$out"/share/mime/packages/prusa-gcode-viewer.xml
++    <?xml version="1.0" encoding="UTF-8"?>
++    <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
++      <mime-type type="application/x-bgcode">
++        <comment xml:lang="en">Binary G-code file</comment>
++        <glob pattern="*.bgcode"/>
++      </mime-type>
++    </mime-info>
++    EOF
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : "$out/lib"
++    )
++  '';
++
++  doCheck = true;
++  nativeCheckInputs = [ ctestCheckHook ];
++  checkFlags = [
++    "--force-new-ctest-process"
++    "-E"
++    "libslic3r_tests|sla_print_tests"
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^version_(.+)$"
++    ];
++  };
++
++  meta = {
++    description = "G-code generator for 3D printer";
++    homepage = "https://github.com/prusa3d/PrusaSlicer";
++    changelog = "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${finalAttrs.version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      tweber
++      tmarkus
++      fliegendewurst
++    ];
++    platforms = lib.platforms.unix;
++  }
++  // lib.optionalAttrs (clangStdenv.hostPlatform.isDarwin) {
++    mainProgram = "PrusaSlicer";
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e48ec77acdb..d91d01daf643 100644
+index d91d01daf643..cac51d6b6cac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10985,8 +10985,6 @@ with pkgs;
-     stdenv = clangStdenv;
-   };
+@@ -10978,13 +10978,6 @@ with pkgs;
  
--  super-slicer = callPackage ../applications/misc/prusa-slicer/super-slicer.nix { };
+   curaPlugins = recurseIntoAttrs (callPackage ../applications/misc/cura/plugins.nix { });
+ 
+-  prusa-slicer = callPackage ../applications/misc/prusa-slicer {
+-    # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
+-    # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
+-    # with --cores 32 on clang).
+-    stdenv = clangStdenv;
+-  };
 -
    super-slicer-beta = super-slicer.beta;
  
