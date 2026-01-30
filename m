@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
-Date: Fri, 30 Jan 2026 15:24:16 +0000
-Message-ID: <485283.closed.1769786656@nixpkgs.nixlore.dev>
-In-Reply-To: <485283@nixpkgs.nixlore.dev>
-References: <485283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 144.0.3719.92 -> 144.0.3719.104
+Date: Fri, 30 Jan 2026 15:25:06 +0000
+Message-ID: <485274.merged.1769786706@nixpkgs.nixlore.dev>
+In-Reply-To: <485274@nixpkgs.nixlore.dev>
+References: <485274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485283
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485274
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 860f6dd321a401ce8115fd493931ae7f503effba.
