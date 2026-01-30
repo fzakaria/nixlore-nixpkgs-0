@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yt-dlp: 2025.12.08 -> 2026.01.29
-Date: Fri, 30 Jan 2026 00:23:19 +0000
-Message-ID: <485127.closed.1769732599@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 00:23:25 +0000
+Message-ID: <485127.reopened.1769732605@nixpkgs.nixlore.dev>
 In-Reply-To: <485127@nixpkgs.nixlore.dev>
 References: <485127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
