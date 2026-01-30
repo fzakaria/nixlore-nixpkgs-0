@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Headscale: PR #467811 breaks `dns.extra_records_path` usage
-Date: Fri, 30 Jan 2026 19:50:49 +0000
-Message-ID: <485185.c3825447743@nixpkgs.nixlore.dev>
-In-Reply-To: <485185@nixpkgs.nixlore.dev>
-References: <485185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: 0.30.4 -> 0.30.5
+Date: Fri, 30 Jan 2026 19:51:44 +0000
+Message-ID: <485221.r3730124074@nixpkgs.nixlore.dev>
+In-Reply-To: <485221@nixpkgs.nixlore.dev>
+References: <485221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485185#issuecomment-3825447743
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485221#pullrequestreview-3730124074
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Stable (25.11)
+Approved.
 
-I don't understand. https://github.com/NixOS/nixpkgs/pull/467811 wasn't backported.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
