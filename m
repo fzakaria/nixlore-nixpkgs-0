@@ -1,27 +1,27 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
-Date: Fri, 30 Jan 2026 10:32:27 +0000
-Message-ID: <458083.rc2745626555@nixpkgs.nixlore.dev>
-In-Reply-To: <458083.rc2745259568@nixpkgs.nixlore.dev>
-References: <458083@nixpkgs.nixlore.dev> <458083.rc2745259568@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 12:45:09 +0000
+Message-ID: <458083.rc2746110834@nixpkgs.nixlore.dev>
+In-Reply-To: <458083.patch.f184341c7712@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev> <458083.patch.f184341c7712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2745626555
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2746110834
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-> @@ -1,70 +1,237 @@
+> @@ -1,70 +1,234 @@
 > [...]
-> +      fi
-> +    done
-> +
-> +    # Only install templates that should appear in "Create New" menu (not localized defaults) - workaround for https://github.com/helge17/tuxguitar/issues/961
-> +    mkdir -p $out/share/templates
-> +    cp $out/lib/tuxguitar/share/templates/template-1.tg $out/share/templates/
-> +    cp $out/lib/tuxguitar/share/templates/template-2.tg $out/share/templates/
-> +    cp $out/lib/tuxguitar/share/templates/templates.xml $out/share/templates/
+> +        -Dpackaging=jar \
+> +        -Dversion=4.36 \
+> +        -Dmaven.repo.local=$out/.m2
+> +    '';
+> +    postInstall = ''
+> +      rm -rf $out/.m2/repository/org/eclipse/swt
+> +      find $out -type f -name "maven-metadata-*.xml" -delete
+> +      find $out -exec touch -t 197001010000 {} +
 
-I applied proper fix for share/templates with this commit https://github.com/helge17/tuxguitar/commit/3dc828a9b92e932952c2b33d8ee41db734f2fcc0
+Are you sure this is needed? I am pretty sure Nix automatically does that.
