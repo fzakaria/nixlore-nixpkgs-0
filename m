@@ -1,15 +1,24 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
-Date: Fri, 30 Jan 2026 13:57:48 +0000
-Message-ID: <485015.r3728511418@nixpkgs.nixlore.dev>
-In-Reply-To: <485015@nixpkgs.nixlore.dev>
-References: <485015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Fri, 30 Jan 2026 14:25:54 +0000
+Message-ID: <484635.rc2746564769@nixpkgs.nixlore.dev>
+In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015#pullrequestreview-3728511418
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2746564769
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -444,6 +444,12 @@ in
+>      '';
+>    };
+>  
+> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
+> +    postConfigure = ''
+> +      rockspecFilename=rockspec/''${rockspecFilename}
+
+May I ask how did you come up with this code ? the nix code in generated-packages is generated as its name hints. And normally it's generated with a `knownRockspec` attribute.
