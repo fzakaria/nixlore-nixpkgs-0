@@ -1,28 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.2.2 -> 3.3.0
-Date: Fri, 30 Jan 2026 12:01:59 +0000
-Message-ID: <484667.c3823359846@nixpkgs.nixlore.dev>
-In-Reply-To: <484667@nixpkgs.nixlore.dev>
-References: <484667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.593 -> 8.3.597
+Date: Fri, 30 Jan 2026 12:02:54 +0000
+Message-ID: <485002.c3823363639@nixpkgs.nixlore.dev>
+In-Reply-To: <485002@nixpkgs.nixlore.dev>
+References: <485002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484667#issuecomment-3823359846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485002#issuecomment-3823363639
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: genga898 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: genga898 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 485002`
+Commit: [`221b5902b34d4fc2aac56cba8175e39bf296c70e`](https://github.com/NixOS/nixpkgs/commit/221b5902b34d4fc2aac56cba8175e39bf296c70e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/221b5902b34d4fc2aac56cba8175e39bf296c70e..pull/485002/head))
+Merge: [`8f58de333039095598a59fce89f706e58af83b9a`](https://github.com/NixOS/nixpkgs/commit/8f58de333039095598a59fce89f706e58af83b9a)
+
+Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/21514593225
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
