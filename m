@@ -1,15 +1,24 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpsoffice-cn: fix update script, update version
-Date: Fri, 30 Jan 2026 07:21:43 +0000
-Message-ID: <484789.merged.1769757703@nixpkgs.nixlore.dev>
-In-Reply-To: <484789@nixpkgs.nixlore.dev>
-References: <484789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Fri, 30 Jan 2026 07:35:24 +0000
+Message-ID: <484635.rc2745022657@nixpkgs.nixlore.dev>
+In-Reply-To: <484635.rc2737814360@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev> <484635.rc2737814360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484789
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2745022657
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16eb40954f5f5f3137e821187d3d1f7258000219.
+> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+> @@ -444,6 +444,12 @@ in
+>      '';
+>    };
+>  
+> +  lua-resty-hmac-ffi = prev.lua-resty-hmac-ffi.overrideAttrs {
+> +    postConfigure = ''
+> +      rockspecFilename=rockspec/''${rockspecFilename}
+
+What do you suggest doing?
