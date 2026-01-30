@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciscoPacketTracer9: init at 9.0.0
-Date: Wed, 28 Jan 2026 21:43:30 +0000
-Message-ID: <456650.merged.1769636610@nixpkgs.nixlore.dev>
-In-Reply-To: <456650@nixpkgs.nixlore.dev>
-References: <456650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jj-fzf: 0.33.0 -> 0.34.0, fix missing runtime dependencies
+Date: Fri, 30 Jan 2026 23:19:12 +0000
+Message-ID: <456681.c3826372854@nixpkgs.nixlore.dev>
+In-Reply-To: <456681@nixpkgs.nixlore.dev>
+References: <456681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456650
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456681#issuecomment-3826372854
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc6c9823d4c1f2ea0c2fe009aa7d7265b5045fa8.
+Done in https://github.com/NixOS/nixpkgs/commit/de6b516d5b473bebfb95f207d4835f66697880e0.
