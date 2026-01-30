@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audiosource: init at 1.4
-Date: Fri, 30 Jan 2026 22:45:31 +0000
-Message-ID: <473776.rc2748275532@nixpkgs.nixlore.dev>
-In-Reply-To: <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
-References: <473776@nixpkgs.nixlore.dev> <473776.patch.101cace000e1@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 22:47:30 +0000
+Message-ID: <473776.rc2748280023@nixpkgs.nixlore.dev>
+In-Reply-To: <473776.rc2748275532@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev> <473776.rc2748275532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2748275532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2748280023
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp audiosource $out/bin/audiosource
 > +    chmod +x $out/bin/audiosource
 
-```suggestion
-    installBin audiosource
-```
+https://nixos.org/manual/nixpkgs/unstable/#installshellfiles-installbin
