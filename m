@@ -1,138 +1,42 @@
-From: "Chris Portela" <chris@chrisportela.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openclaw: init at 2026.2.26
-Date: Fri, 30 Jan 2026 17:15:12 +0000
-Message-ID: <485407.patch.adc9c1e8dcac@nixpkgs.nixlore.dev>
-In-Reply-To: <485407@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcove: 1.4.1 -> 1.5.1
+Date: Fri, 30 Jan 2026 17:15:40 +0000
+Message-ID: <485362.c3824796046@nixpkgs.nixlore.dev>
+In-Reply-To: <485362@nixpkgs.nixlore.dev>
+References: <485362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407/commits/adc9c1e8dcac832422bdb19d229d08b79bf010d4
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485362#issuecomment-3824796046
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openclaw/package.nix | 113 +++++++++++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100644 pkgs/by-name/op/openclaw/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
-new file mode 100644
-index 000000000000..17a30cd8c2af
---- /dev/null
-+++ b/pkgs/by-name/op/openclaw/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm_10,
-+  nodejs_22,
-+  makeWrapper,
-+  versionCheckHook,
-+  nix-update-script,
-+  rolldown,
-+  version ? "2026.2.26",
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "openclaw";
-+  version = version;
-+
-+  src = fetchFromGitHub {
-+    owner = "openclaw";
-+    repo = "openclaw";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9kej1aK7j3/FU2X/bN983YqQClfnWfFPvByEkQKlQ4E=";
-+  };
-+
-+  pnpmDepsHash = "sha256-Jcj0i/2Mh8Z5lp909Fkotw/isfLTIVMxtJgWwAtctEw=";
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    pnpm = pnpm_10;
-+    fetcherVersion = 3;
-+    hash = finalAttrs.pnpmDepsHash;
-+  };
-+
-+  buildInputs = [ rolldown ];
-+
-+  nativeBuildInputs = [
-+    pnpmConfigHook
-+    pnpm_10
-+    nodejs_22
-+    makeWrapper
-+  ];
-+
-+  preBuild = ''
-+    rm -rf node_modules/rolldown node_modules/@rolldown/pluginutils
-+    mkdir -p node_modules/@rolldown
-+    cp -r ${rolldown}/lib/node_modules/rolldown node_modules/rolldown
-+    cp -r ${rolldown}/lib/node_modules/@rolldown/pluginutils node_modules/@rolldown/pluginutils
-+    chmod -R u+w node_modules/rolldown node_modules/@rolldown/pluginutils
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm install --frozen-lockfile
-+    pnpm build
-+    pnpm ui:build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    libdir=$out/lib/openclaw
-+    mkdir -p $libdir $out/bin
-+
-+
-+    cp --reflink=auto -r package.json dist node_modules $libdir/
-+    cp --reflink=auto -r assets docs skills patches extensions $libdir/ 2>/dev/null || true
-+
-+    rm -f $libdir/node_modules/.pnpm/node_modules/clawdbot \
-+      $libdir/node_modules/.pnpm/node_modules/moltbot \
-+      $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui
-+
-+    makeWrapper ${lib.getExe nodejs_22} $out/bin/openclaw \
-+      --add-flags "$libdir/dist/index.js" \
-+      --set NODE_PATH "$libdir/node_modules"
-+    ln -s $out/bin/openclaw $out/bin/moltbot
-+    ln -s $out/bin/openclaw $out/bin/clawdbot
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Self-hosted, open-source AI assistant/agent";
-+    longDescription = ''
-+      Self-hosted AI assistant/agent connected to all your apps on your Linux
-+      or macOS machine and controlled via your choice of chat app.
-+
-+      Note: Project is in early/rapid development and uses LLMs to parse untrusted
-+      content while having full access to system by default.
-+
-+      Parsing untrusted input with LLMs leaves them vulnerable to prompt injection.
-+
-+      (Originally known as Moltbot and ClawdBot)
-+    '';
-+    homepage = "https://openclaw.ai";
-+    changelog = "https://github.com/openclaw/openclaw/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    mainProgram = "openclaw";
-+    maintainers = with lib.maintainers; [ chrisportela ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+    knownVulnerabilities = [
-+      "Project uses LLMs to parse untrusted content, making it vulnerable to prompt injection, while having full access to system by default."
-+    ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485362`
+Commit: [`dccd096630b4f1c511e54302ebf05896894126d4`](https://github.com/NixOS/nixpkgs/commit/dccd096630b4f1c511e54302ebf05896894126d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dccd096630b4f1c511e54302ebf05896894126d4..pull/485362/head))
+Merge: [`b510a12091cd8c7f3f50467f3d076f3541bd4b13`](https://github.com/NixOS/nixpkgs/commit/b510a12091cd8c7f3f50467f3d076f3541bd4b13)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21524101458
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- alcove
