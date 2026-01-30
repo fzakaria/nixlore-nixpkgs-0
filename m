@@ -1,17 +1,17 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4_6: fix TLS handshake fail preventing assetlib use
-Date: Fri, 30 Jan 2026 17:45:57 +0000
-Message-ID: <484444.r3729622473@nixpkgs.nixlore.dev>
-In-Reply-To: <484444@nixpkgs.nixlore.dev>
-References: <484444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.trafilatura: disable failing test on python 3.14
+Date: Fri, 30 Jan 2026 17:53:13 +0000
+Message-ID: <484087.c3824934352@nixpkgs.nixlore.dev>
+In-Reply-To: <484087@nixpkgs.nixlore.dev>
+References: <484087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484444#pullrequestreview-3729622473
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484087#issuecomment-3824934352
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Nit: it's not flaky if it always fails.
 
-Reviewed-by: znaniye <znaniye@users.noreply.github.com>
+@NickCao nit fixed. Thank you.
