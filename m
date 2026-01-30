@@ -1,17 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grub2: pull in more xfs patches
-Date: Fri, 30 Jan 2026 11:55:47 +0000
-Message-ID: <485299.r3727866964@nixpkgs.nixlore.dev>
-In-Reply-To: <485299@nixpkgs.nixlore.dev>
-References: <485299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.12.0 -> 1.13.1
+Date: Fri, 30 Jan 2026 11:59:07 +0000
+Message-ID: <485159.c3823348860@nixpkgs.nixlore.dev>
+In-Reply-To: <485159@nixpkgs.nixlore.dev>
+References: <485159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485299#pullrequestreview-3727866964
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485159#issuecomment-3823348860
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485159`
+Commit: [`35e3a871b5a7f48dab1c42c6cab99e5d631b3035`](https://github.com/NixOS/nixpkgs/commit/35e3a871b5a7f48dab1c42c6cab99e5d631b3035) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35e3a871b5a7f48dab1c42c6cab99e5d631b3035..pull/485159/head))
+Merge: [`1f88d98f5ca0ace37e2a6b319f040db1c1d3ff56`](https://github.com/NixOS/nixpkgs/commit/1f88d98f5ca0ace37e2a6b319f040db1c1d3ff56)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/21514591335
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qui
