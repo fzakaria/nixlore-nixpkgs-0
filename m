@@ -1,138 +1,111 @@
 From: "ibizaman" <ibizaman@tiserbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] hardcoded-secret: new contract for secrets consumer
-Date: Fri, 30 Jan 2026 20:04:49 +0000
-Message-ID: <485453.patch.45bcadf48203@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] contract for secrets: declare behavior test
+Date: Fri, 30 Jan 2026 20:04:50 +0000
+Message-ID: <485453.patch.da39055b7b0c@nixpkgs.nixlore.dev>
 In-Reply-To: <485453@nixpkgs.nixlore.dev>
 References: <485453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/45bcadf48203f122e04be3a2ae54da66d78b2d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453/commits/da39055b7b0c512729fda89b26b2b5ec3a9eb9ee
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/testing/hardcoded-secret.nix | 100 +++++++++++++++++++++
- 2 files changed, 101 insertions(+)
- create mode 100644 nixos/modules/testing/hardcoded-secret.nix
+ lib/contracts/secrets/test.nix | 86 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 lib/contracts/secrets/test.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f0beafd77364..b81c5ed28956 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1941,6 +1941,7 @@
-   ./tasks/stratis.nix
-   ./tasks/swraid.nix
-   ./tasks/trackpoint.nix
-+  ./testing/hardcoded-secret.nix
-   ./testing/service-runner.nix
-   ./virtualisation/amazon-options.nix
-   ./virtualisation/appvm.nix
-diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+diff --git a/lib/contracts/secrets/test.nix b/lib/contracts/secrets/test.nix
 new file mode 100644
-index 000000000000..6ce4acd099e8
+index 000000000000..dc6d13d11224
 --- /dev/null
-+++ b/nixos/modules/testing/hardcoded-secret.nix
-@@ -0,0 +1,100 @@
++++ b/lib/contracts/secrets/test.nix
+@@ -0,0 +1,86 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
 +}:
 +let
-+  cfg = config.testing.hardcoded-secret;
-+
-+  inherit (lib) mapAttrs' mkOption nameValuePair;
-+  inherit (lib.types)
-+    attrsOf
-+    nullOr
-+    str
-+    submodule
-+    ;
-+  inherit (pkgs) writeText;
++  inherit (lib) getAttrFromPath setAttrByPath;
++  inherit (lib) mkOption types;
 +in
 +{
-+  options.testing.hardcoded-secret = mkOption {
-+    default = { };
-+    description = ''
-+      Hardcoded secrets. These should only be used in tests.
-+    '';
-+    example = lib.literalExpression ''
-+      {
-+        mySecret = {
-+          input = {
-+            user = "me";
-+            mode = "0400";
-+            restartUnits = [ "myservice.service" ];
-+          };
-+          settings.content = "My Secret";
++  name,
++  providerRoot,
++  extraModules ? [ ],
++}:
++{
++  name = "contracts_secrets_${name}";
++
++  nodes.machine =
++    { config, ... }:
++    {
++      imports = extraModules;
++
++      options.test = {
++        owner = mkOption {
++          type = types.str;
++          default = "root";
 +        };
-+      }
-+    '';
-+    type = attrsOf (
-+      submodule (
-+        { name, ... }:
-+        {
-+          options = lib.contracts.secrets.mkProvider {
-+            providerOptions = mkOption {
-+              description = ''
-+                Settings specific to the hardcoded secrets module.
 +
-+                Define either `content` or `source`.
-+              '';
++        group = mkOption {
++          type = types.str;
++          default = "root";
++        };
 +
-+              type = submodule {
-+                options = {
-+                  content = mkOption {
-+                    type = nullOr str;
-+                    description = ''
-+                      Content of the secret as a string.
++        mode = mkOption {
++          type = types.str;
++          default = "0400";
++        };
 +
-+                      This will be stored in the nix store and should only be used for testing or maybe in dev.
-+                    '';
-+                    default = null;
-+                  };
++        content = mkOption {
++          type = types.str;
++          default = "a super secret secret!";
++        };
++      };
 +
-+                  source = mkOption {
-+                    type = nullOr str;
-+                    description = ''
-+                      Source of the content of the secret as a path in the nix store.
-+                    '';
-+                    default = null;
-+                  };
-+                };
-+              };
-+            };
-+
-+            outputDefaults = {
-+              path = "/run/hardcodedsecrets/hardcodedsecret_${name}";
-+            };
++      config = lib.mkMerge [
++        (setAttrByPath providerRoot {
++          input = {
++            inherit (config.test) owner group mode;
 +          };
-+        }
-+      )
-+    );
-+  };
++        })
++        (lib.mkIf (config.test.owner != "root") {
++          users.users.${config.test.owner}.isNormalUser = true;
++        })
++        (lib.mkIf (config.test.group != "root") {
++          users.groups.${config.test.group} = { };
++        })
++      ];
++    };
 +
-+  config = {
-+    system.activationScripts = mapAttrs' (
-+      n: cfg':
-+      let
-+        source =
-+          if cfg'.providerOptions.source != null then
-+            cfg'.providerOptions.source
-+          else
-+            writeText "hardcodedsecret_${n}_content" cfg'.providerOptions.content;
-+      in
-+      nameValuePair "hardcodedsecret_${n}" ''
-+        mkdir -p "$(dirname "${cfg'.output.path}")"
-+        touch "${cfg'.output.path}"
-+        chmod ${cfg'.input.mode} "${cfg'.output.path}"
-+        chown ${cfg'.input.owner}:${cfg'.input.group} "${cfg'.output.path}"
-+        cp ${source} "${cfg'.output.path}"
-+      ''
-+    ) cfg;
-+  };
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine;
++      inherit (getAttrFromPath providerRoot nodes.machine) output;
++    in
++    ''
++      owner = machine.succeed("stat -c '%U' ${output.path}").strip()
++      print(f"Got owner {owner}")
++      if owner != "${cfg.test.owner}":
++          raise Exception(f"Owner should be '${cfg.test.owner}' but got '{owner}'")
++
++      group = machine.succeed("stat -c '%G' ${output.path}").strip()
++      print(f"Got group {group}")
++      if group != "${cfg.test.group}":
++          raise Exception(f"Group should be '${cfg.test.group}' but got '{group}'")
++
++      mode = str(int(machine.succeed("stat -c '%a' ${output.path}").strip()))
++      print(f"Got mode {mode}")
++      wantedMode = str(int("${cfg.test.mode}"))
++      if mode != wantedMode:
++          raise Exception(f"Mode should be '{wantedMode}' but got '{mode}'")
++
++      content = machine.succeed("cat ${output.path}").strip()
++      print(f"Got content {content}")
++      if content != "${cfg.test.content}":
++          raise Exception(f"Content should be '${cfg.test.content}' but got '{content}'")
++    '';
 +}
