@@ -1,38 +1,19 @@
-From: "Fenhl" <fenhl@fenhl.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mpd: add player permission setting
-Date: Fri, 30 Jan 2026 00:19:23 +0000
-Message-ID: <485184.patch.c24f637cdf31@nixpkgs.nixlore.dev>
-In-Reply-To: <485184@nixpkgs.nixlore.dev>
-References: <485184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.busypie: 0.5.1 -> 0.5.2
+Date: Fri, 30 Jan 2026 00:20:40 +0000
+Message-ID: <485168.r3725638917@nixpkgs.nixlore.dev>
+In-Reply-To: <485168@nixpkgs.nixlore.dev>
+References: <485168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485184/commits/c24f637cdf31fb09a054f1df0899e5b6c867a01d
-X-GitHub-Login: fenhl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485168#pullrequestreview-3725638917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/audio/mpd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-index 909f78d9a04e..5def496a2faf 100644
---- a/nixos/modules/services/audio/mpd.nix
-+++ b/nixos/modules/services/audio/mpd.nix
-@@ -293,6 +293,7 @@ in
-                   perms = [
-                     "read"
-                     "add"
-+                    "player"
-                     "control"
-                     "admin"
-                   ];
-@@ -322,6 +323,7 @@ in
-             permissions = [
-               "read"
-               "add"
-+              "player"
-               "control"
-               "admin"
-             ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
