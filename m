@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 3.3.1 -> 3.3.2
-Date: Fri, 30 Jan 2026 00:55:32 +0000
-Message-ID: <485198.patch.1913db004098@nixpkgs.nixlore.dev>
-In-Reply-To: <485198@nixpkgs.nixlore.dev>
-References: <485198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnspec: 12.19.2 -> 12.20.1
+Date: Fri, 30 Jan 2026 00:57:49 +0000
+Message-ID: <485161.merged.1769734669@nixpkgs.nixlore.dev>
+In-Reply-To: <485161@nixpkgs.nixlore.dev>
+References: <485161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485198/commits/1913db00409899ea075fc9311c38b7d6855c58f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/haproxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/haproxy/package.nix b/pkgs/by-name/ha/haproxy/package.nix
-index 8c0cf6428ad1..f506abf8df26 100644
---- a/pkgs/by-name/ha/haproxy/package.nix
-+++ b/pkgs/by-name/ha/haproxy/package.nix
-@@ -39,11 +39,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "haproxy";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
--    hash = "sha256-t3rNrop2ANuVdvx0kpJ0LBCRZ2SABVEwNd6nZ+RaAN8=";
-+    hash = "sha256-cpXLwmzOGUNElNVNmoEL6P3z01AUsu0yOLtIUaY3kss=";
-   };
- 
-   buildInputs = [
+Merged into master as 64d68d56784165e9bfbd6b449f7aa3d71b0d3d2d.
