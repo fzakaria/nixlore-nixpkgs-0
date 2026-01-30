@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TheK0tYaRa" <TheK0tYaRa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.busypie: 0.5.1 -> 0.5.2
-Date: Fri, 30 Jan 2026 00:26:00 +0000
-Message-ID: <485168.merged.1769732760@nixpkgs.nixlore.dev>
-In-Reply-To: <485168@nixpkgs.nixlore.dev>
-References: <485168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp updated since it got 403 issues on youtube
+Date: Fri, 30 Jan 2026 00:27:13 +0000
+Message-ID: <485183.c3821108071@nixpkgs.nixlore.dev>
+In-Reply-To: <485183@nixpkgs.nixlore.dev>
+References: <485183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485168
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485183#issuecomment-3821108071
+X-GitHub-Login: TheK0tYaRa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b2e02ec9c2dd6bdb211b7df424e1d734e6f91b3.
+Didn't notice it, my bad
