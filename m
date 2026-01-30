@@ -1,19 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reevr: add build options, add mrtnvgr to maintainers
-Date: Fri, 30 Jan 2026 13:35:17 +0000
-Message-ID: <460283.r3728358329@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jan 2026 13:43:36 +0000
+Message-ID: <460283.c3823833214@nixpkgs.nixlore.dev>
 In-Reply-To: <460283@nixpkgs.nixlore.dev>
 References: <460283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460283#pullrequestreview-3728358329
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460283#issuecomment-3823833214
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Thank you for testing!
