@@ -1,18 +1,27 @@
-From: "whoozy82" <whoozy82@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel 6.18.3: MT7925 WiFi driver missing (regression from 6.18.2)
-Date: Sat, 31 Jan 2026 11:23:11 +0000
-Message-ID: <477924.c3828175788@nixpkgs.nixlore.dev>
-In-Reply-To: <477924@nixpkgs.nixlore.dev>
-References: <477924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ego: 1.1.7 -> 1.2.0
+Date: Sat, 31 Jan 2026 12:30:09 +0000
+Message-ID: <478036.rc2749504126@nixpkgs.nixlore.dev>
+In-Reply-To: <478036.rc2746162399@nixpkgs.nixlore.dev>
+References: <478036@nixpkgs.nixlore.dev> <478036.rc2746162399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477924#issuecomment-3828175788
-X-GitHub-Login: whoozy82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478036#discussion_r2749504126
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HP ZBook Ultra G1a 
-Kernel 6.18.7
+> diff --git a/pkgs/by-name/eg/ego/package.nix b/pkgs/by-name/eg/ego/package.nix
+> @@ -4,33 +4,43 @@
+> [...]
+>    pname = "ego";
+> -  version = "1.1.7";
+> +  version = "1.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "intgr";
+>      repo = "ego";
+>      rev = version;
 
-Fails to load MT7925 randomly. Very frequently when on battey power. Seldom when on power supply. Tried some configs with modprobe, but did not help.
+changed to tag.
