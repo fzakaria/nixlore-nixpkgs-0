@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curv: 0.5-unstable-2026-01-23 -> 0.5-unstable-2026-01-30
-Date: Sat, 31 Jan 2026 17:39:34 +0000
-Message-ID: <485672.patch.b20e83a51f33@nixpkgs.nixlore.dev>
-In-Reply-To: <485672@nixpkgs.nixlore.dev>
-References: <485672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib: move glib-untested overrides into package.nix
+Date: Sat, 31 Jan 2026 17:39:51 +0000
+Message-ID: <485673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485672/commits/b20e83a51f337fe160f1cdeedbf9a836f71b48fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485673
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Split from #474456. Diff is not scary actually, please review without whitespaces difference enabled in github ui
 
-diff --git a/pkgs/by-name/cu/curv/package.nix b/pkgs/by-name/cu/curv/package.nix
-index f69186b22704..6e0fc26bccbb 100644
---- a/pkgs/by-name/cu/curv/package.nix
-+++ b/pkgs/by-name/cu/curv/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation {
-   pname = "curv";
--  version = "0.5-unstable-2026-01-23";
-+  version = "0.5-unstable-2026-01-30";
- 
-   src = fetchFromCodeberg {
-     owner = "doug-moen";
-     repo = "curv";
--    rev = "17d03b534c69976ed60936beb8b7cc38e8c12c13";
--    hash = "sha256-qQLcRCha01b6ClUSPO2jMBDJsN28EhqzakTLu1medAQ=";
-+    rev = "6a157d444e1d50628af6bb36b6c29bd4681451d5";
-+    hash = "sha256-y9cfJYhgQrrerU6r7DYHABkw4LQGqcaagVEbSK7AkOg=";
-     fetchSubmodules = true;
-   };
- 
+This is a step towards #454525, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
+
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485673
+base-commit: 4c597e732a61e8611302d957b190bcc8b104d5d5
