@@ -1,15 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchPnpmDeps: fetcherVersion 3 hash is not consistent on github actions runners
-Date: Sat, 31 Jan 2026 11:47:24 +0000
-Message-ID: <484013.c3828216990@nixpkgs.nixlore.dev>
-In-Reply-To: <484013@nixpkgs.nixlore.dev>
-References: <484013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: add meta.identifier.cpeParts to a batch of packages
+Date: Sat, 31 Jan 2026 11:47:44 +0000
+Message-ID: <484003.rc2749446165@nixpkgs.nixlore.dev>
+In-Reply-To: <484003.patch.196b38531751@nixpkgs.nixlore.dev>
+References: <484003@nixpkgs.nixlore.dev> <484003.patch.196b38531751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484013#issuecomment-3828216990
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484003#discussion_r2749446165
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix upstream has been merged, let's hope it gets backported to pnpm v10 soon: https://github.com/pnpm/pnpm/pull/10536
+> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+> @@ -290,5 +290,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);
+>      pkgConfigModules = [ "libcurl" ];
+>      mainProgram = "curl";
+> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "curl" finalAttrs.version;
+
+This appears to be incorrect, it should be
+
+
+```suggestion
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "haxx" finalAttrs.version;
+```
+
+See https://nvd.nist.gov/products/cpe/search/results?namingFormat=2.3&orderBy=2.3&keyword=cpe%3A2.3%3Aa%3Ahaxx%3Acurl&status=FINAL
