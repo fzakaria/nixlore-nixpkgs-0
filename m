@@ -1,46 +1,44 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] celf: fix version, update license, remove name
-Date: Sat, 31 Jan 2026 21:22:56 +0000
-Message-ID: <485733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] celf: fix version, update license, remove name
+Date: Sat, 31 Jan 2026 21:22:57 +0000
+Message-ID: <485733.patch.a6aa107ed6b5@nixpkgs.nixlore.dev>
+In-Reply-To: <485733@nixpkgs.nixlore.dev>
+References: <485733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485733/commits/a6aa107ed6b56103cbdfac4ce7f506d98489323f
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485733
-base-commit: b57299ca9f1e34d401c7b52921e30e2eddf875d8
+ pkgs/by-name/ce/celf/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ce/celf/package.nix b/pkgs/by-name/ce/celf/package.nix
+index 2d564f4bccb4..678993b613c9 100644
+--- a/pkgs/by-name/ce/celf/package.nix
++++ b/pkgs/by-name/ce/celf/package.nix
+@@ -5,10 +5,9 @@
+   smlnj,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "celf";
+-  pversion = "2013-07-25";
+-  name = "celf-${pversion}";
++  version = "2.9.3-unstable-2013-07-25";
+ 
+   src = fetchFromGitHub {
+     owner = "clf";
+@@ -35,7 +34,7 @@ stdenv.mkDerivation rec {
+     description = "Linear logic programming system";
+     mainProgram = "celf";
+     homepage = "https://github.com/clf/celf";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ bcdarwin ];
+     platforms = lib.platforms.unix;
+   };
