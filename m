@@ -1,17 +1,24 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-25.11] cryptsetup: 2.8.3 -> 2.8.4
-Date: Sat, 31 Jan 2026 07:07:28 +0000
-Message-ID: <485563.r3731886844@nixpkgs.nixlore.dev>
-In-Reply-To: <485563@nixpkgs.nixlore.dev>
-References: <485563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] immich-public-proxy: 1.14.2 -> 1.15.1
+Date: Sat, 31 Jan 2026 07:09:48 +0000
+Message-ID: <485571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485563#pullrequestreview-3731886844
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #480438.
 
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485571
+base-commit: f1aa52d0ce6c60c6c6643863c9a10121bf8f9d72
