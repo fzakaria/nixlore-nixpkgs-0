@@ -1,27 +1,15 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abra: init at 0.11.0-beta
-Date: Mon, 12 Jan 2026 20:45:35 +0000
-Message-ID: <441439.rc2683854586@nixpkgs.nixlore.dev>
-In-Reply-To: <441439.rc2658710233@nixpkgs.nixlore.dev>
-References: <441439@nixpkgs.nixlore.dev> <441439.rc2658710233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nushellPlugins.*: automatically patch dependencies to support current nushell version
+Date: Sat, 31 Jan 2026 17:14:38 +0000
+Message-ID: <441173.c3828857110@nixpkgs.nixlore.dev>
+In-Reply-To: <441173@nixpkgs.nixlore.dev>
+References: <441173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441439#discussion_r2683854586
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441173#issuecomment-3828857110
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/abra/package.nix b/pkgs/by-name/ab/abra/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  writeScript,
-> +}:
-> +
-> +buildGoModule (finalAttrs: {
-> +  pname = "abra";
-> +  version = "0.11.0-beta";
-> +
-> +  src = fetchgit {
-
-Updated, but there appear to be issues with upstreams Gitea instance so I could not test the changes.
+Is this patch still relevant after nushell plugins becoming merge-bot eligible through #482961?
