@@ -1,15 +1,21 @@
-From: "s0ssh" <s0ssh@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 319.260107.1 -> 325.260127.0
-Date: Sat, 31 Jan 2026 16:38:27 +0000
-Message-ID: <485555.c3828803238@nixpkgs.nixlore.dev>
-In-Reply-To: <485555@nixpkgs.nixlore.dev>
-References: <485555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] treewide: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Sat, 31 Jan 2026 16:40:17 +0000
+Message-ID: <485484.r3732999270@nixpkgs.nixlore.dev>
+In-Reply-To: <485484@nixpkgs.nixlore.dev>
+References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485555#issuecomment-3828803238
-X-GitHub-Login: s0ssh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484#pullrequestreview-3732999270
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Thanks!
+
+I went through the diff and it all looks good.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
