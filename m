@@ -1,33 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.databricks.databricks: 2.10.4 -> 2.10.5
-Date: Sat, 31 Jan 2026 00:07:22 +0000
-Message-ID: <485509.patch.d213ba368f37@nixpkgs.nixlore.dev>
-In-Reply-To: <485509@nixpkgs.nixlore.dev>
-References: <485509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.pytapo: 3.3.56 -> 3.4.1
+Date: Sat, 31 Jan 2026 00:08:20 +0000
+Message-ID: <485506.c3826599598@nixpkgs.nixlore.dev>
+In-Reply-To: <485506@nixpkgs.nixlore.dev>
+References: <485506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485509/commits/d213ba368f37c01a4a251be7006dd09e337f2beb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485506#issuecomment-3826599598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7c8aab115196..4d0b505129dd 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1208,8 +1208,8 @@ let
-         mktplcRef = {
-           name = "databricks";
-           publisher = "databricks";
--          version = "2.10.4";
--          hash = "sha256-/nH7y9w3sKKJXJfIyuXHbAVl0BWRafuhF/WIvBnrIXM=";
-+          version = "2.10.5";
-+          hash = "sha256-BOJP4yJXaVwojFlk12/eitqCdzeqghAzSdxJQZSr6yg=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/databricks.databricks/changelog";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485506`
+Commit: `fdabd4d87207dc7ff47231aae798bec63dc0d5c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pytapo
+- python313Packages.pytapo.dist
+- python314Packages.pytapo
+- python314Packages.pytapo.dist
