@@ -1,56 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/8]_gnome-user-docs:_49.1_=E2=86=92_49.4?=
-Date: Sat, 31 Jan 2026 14:17:12 +0000
-Message-ID: <485635.patch.d8ee86760b34@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/8]_evolution-data-server:_3.58.2_=E2=86=92_3.58.3?=
+Date: Sat, 31 Jan 2026 14:17:13 +0000
+Message-ID: <485635.patch.01bfa5855c95@nixpkgs.nixlore.dev>
 In-Reply-To: <485635@nixpkgs.nixlore.dev>
 References: <485635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485635/commits/d8ee86760b3456edcb3356222d69b6861f66a22b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485635/commits/01bfa5855c95c1a4efc9005f47411873c948f296
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-user-docs/-/compare/49.1...49.4
+https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.58.2...3.58.3
 ---
- pkgs/by-name/gn/gnome-user-docs/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ev/evolution-data-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-user-docs/package.nix b/pkgs/by-name/gn/gnome-user-docs/package.nix
-index 3ee2849e5d6a..e9fb9039747e 100644
---- a/pkgs/by-name/gn/gnome-user-docs/package.nix
-+++ b/pkgs/by-name/gn/gnome-user-docs/package.nix
-@@ -9,13 +9,13 @@
-   yelp-tools,
- }:
+diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
+index d28489fd0d18..7fa55c62c465 100644
+--- a/pkgs/by-name/ev/evolution-data-server/package.nix
++++ b/pkgs/by-name/ev/evolution-data-server/package.nix
+@@ -50,7 +50,7 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-user-docs";
--  version = "49.1";
-+  version = "49.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "evolution-data-server";
+-  version = "3.58.2";
++  version = "3.58.3";
+ 
+   outputs = [
+     "out"
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gnome-user-docs/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-DlC4u0/OqpEoNnzTRY5e24YclieMGqmnOm7AQCt7xhc=";
-+    url = "mirror://gnome/sources/gnome-user-docs/${lib.versions.major finalAttrs.version}/gnome-user-docs-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-BkRI6t1cHxW8j+tQQYpjRxFO+BXcjRXQCiDcX0iuioA=";
+     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor finalAttrs.version}/evolution-data-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-aULs/Dnrs2sLQ2Ot/wB3HBwt+jT1ToDsksO6o/6wIPs=";
++    hash = "sha256-2hNtEZDZ6LCUmUUvYFjiTu5rd/RBqMdp90pSRRvzefE=";
    };
  
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = pname;
-+      packageName = "gnome-user-docs";
-     };
-   };
- 
-@@ -40,4 +40,4 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.gnome ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   patches = [
