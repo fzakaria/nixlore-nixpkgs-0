@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zodb: 6.1 -> 6.2 (python 3.14)
-Date: Sat, 31 Jan 2026 12:39:25 +0000
-Message-ID: <483794.rc2749518931@nixpkgs.nixlore.dev>
-In-Reply-To: <483794.patch.bfee022a68a7@nixpkgs.nixlore.dev>
-References: <483794@nixpkgs.nixlore.dev> <483794.patch.bfee022a68a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: add meta.identifier.cpeParts to a batch of packages
+Date: Sat, 31 Jan 2026 12:54:14 +0000
+Message-ID: <484003.c3828440962@nixpkgs.nixlore.dev>
+In-Reply-To: <484003@nixpkgs.nixlore.dev>
+References: <484003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483794#discussion_r2749518931
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484003#issuecomment-3828440962
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-> @@ -3,49 +3,60 @@
->    fetchFromGitHub,
->    buildPythonPackage,
->    python,
-> +  pythonAtLeast,
-> +
-> +  # build system
-
-```suggestion
-  # build-system
-```
-Definitely not a big deal, but if you want to follow the same "style" as me, here's what to change.
+Also pr and commit title should be `various: add meta.identifier.cpeParts` cause its not a treewide change
