@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-workflows: 2.13.0 -> 2.13.1
-Date: Sat, 31 Jan 2026 03:29:12 +0000
-Message-ID: <485546.patch.f4bd96e9bedb@nixpkgs.nixlore.dev>
-In-Reply-To: <485546@nixpkgs.nixlore.dev>
-References: <485546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bazel: 0.8.0 -> 0.17.0
+Date: Sat, 31 Jan 2026 03:33:20 +0000
+Message-ID: <485537.c3827355218@nixpkgs.nixlore.dev>
+In-Reply-To: <485537@nixpkgs.nixlore.dev>
+References: <485537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485546/commits/f4bd96e9bedb6ec81d638de063e81fb4da767358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485537#issuecomment-3827355218
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-workflows/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-index-workflows/default.nix b/pkgs/development/python-modules/llama-index-workflows/default.nix
-index 0393c9a3d8f6..d1fe4c73f6e2 100644
---- a/pkgs/development/python-modules/llama-index-workflows/default.nix
-+++ b/pkgs/development/python-modules/llama-index-workflows/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-workflows";
--  version = "2.13.0";
-+  version = "2.13.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_workflows";
-     inherit (finalAttrs) version;
--    hash = "sha256-hIVNkT9GUEX6ZQOp18e1t4X7O8ul/pqWHDaxQD4fD1I=";
-+    hash = "sha256-Vc08/5ySo3Jyq4ZRrXUCiKvDORZbAJBm8TDLDFxlmUs=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485537`
+Commit: `658b0e2ecaa06ee44f912310f2b2c913f12f0439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bazel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bazel
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bazel
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-bazel
