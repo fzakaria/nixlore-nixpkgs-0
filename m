@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] linuxKernel.kernels.linux_xanmod_latest: 6.18.7 -> 6.18.8
-Date: Sat, 31 Jan 2026 15:10:57 +0000
-Message-ID: <485649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernel.kernels.linux_xanmod_latest: 6.18.7 -> 6.18.8
+Date: Sat, 31 Jan 2026 15:10:58 +0000
+Message-ID: <485649.patch.df80edb9cd17@nixpkgs.nixlore.dev>
+In-Reply-To: <485649@nixpkgs.nixlore.dev>
+References: <485649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485649/commits/df80edb9cd17736c7628ed3e37ee2df3701442f8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485499.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 808b3a13adb01997ab788d0fc91d8cf43b99cc69)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485649
-base-commit: cd9856a30b8c4c3bd603bc26b144e8ce76ac61c1
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 88d03556f63a..3b6b2369fe54 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -21,8 +21,8 @@ let
+     };
+     # ./update-xanmod.sh main
+     main = {
+-      version = "6.18.7";
+-      hash = "sha256-kMnJGI0GJ6Cgi5jqrLHRzHI2yE/KEOtBtvgevKnSDO8=";
++      version = "6.18.8";
++      hash = "sha256-BagAixl3Eo9vX6F/vpQv8OCw5vm8l7JtZBqvE0m5gAs=";
+     };
+   };
+ 
