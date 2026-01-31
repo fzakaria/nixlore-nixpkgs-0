@@ -1,13 +1,13 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.term-image: disable warnings
-Date: Sat, 31 Jan 2026 09:17:18 +0000
-Message-ID: <485392.c3827975033@nixpkgs.nixlore.dev>
-In-Reply-To: <485392@nixpkgs.nixlore.dev>
-References: <485392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: 0.2.28 -> 0.2.30
+Date: Sat, 31 Jan 2026 09:18:26 +0000
+Message-ID: <485535.c3827976290@nixpkgs.nixlore.dev>
+In-Reply-To: <485535@nixpkgs.nixlore.dev>
+References: <485535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485392#issuecomment-3827975033
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485535#issuecomment-3827976290
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 485392`
-Commit: `744cdd3a3a0417f83cf27f97a253fa20d016086b`
+Command: `nixpkgs-review pr 485535`
+Commit: `b31aefe50cd7952a83a1d48fb284660196691460`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.term-image
-- python313Packages.term-image.dist
-- python314Packages.term-image
-- python314Packages.term-image.dist
-- toot
-- toot.dist
-- upsies
-- upsies.dist
+- dash-mpd-cli
+- nixpkgs-manual
