@@ -1,48 +1,49 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rucio: move top-level override into package.nix
-Date: Sat, 31 Jan 2026 19:09:58 +0000
-Message-ID: <485702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rucio: move top-level override into package.nix
+Date: Sat, 31 Jan 2026 19:09:59 +0000
+Message-ID: <485702.patch.6c1a74cf269a@nixpkgs.nixlore.dev>
+In-Reply-To: <485702@nixpkgs.nixlore.dev>
+References: <485702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485702/commits/6c1a74cf269a590a97235cbecdb24c61a34a72cf
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a step towards #454525, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485702
-base-commit: a05303e9a352dcc76c551b49b47fd300e797c6e8
+ pkgs/by-name/ru/rucio/package.nix | 8 +++-----
+ pkgs/top-level/all-packages.nix   | 6 ------
+ 2 files changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rucio/package.nix b/pkgs/by-name/ru/rucio/package.nix
+index c50e22324b5c..f20e5cf3e5e6 100644
+--- a/pkgs/by-name/ru/rucio/package.nix
++++ b/pkgs/by-name/ru/rucio/package.nix
+@@ -1,5 +1,3 @@
+-{ python3Packages }:
+-
+-with python3Packages;
+-
+-toPythonApplication rucio
++# Pinned to python 3.12 while python313Packages.future does not evaluate and
++# until https://github.com/CZ-NIC/pyoidc/issues/649 is resolved
++{ python312Packages }: with python312Packages; toPythonApplication rucio
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa357ead5f9b..eebaab497105 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3541,12 +3541,6 @@ with pkgs;
+ 
+   rsibreak = libsForQt5.callPackage ../applications/misc/rsibreak { };
+ 
+-  rucio = callPackage ../by-name/ru/rucio/package.nix {
+-    # Pinned to python 3.12 while python313Packages.future does not evaluate and
+-    # until https://github.com/CZ-NIC/pyoidc/issues/649 is resolved
+-    python3Packages = python312Packages;
+-  };
+-
+   rubocop = rubyPackages.rubocop;
+ 
+   ruby-lsp = rubyPackages.ruby-lsp;
