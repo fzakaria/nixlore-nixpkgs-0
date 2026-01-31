@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: add brotli support
-Date: Sat, 31 Jan 2026 12:55:26 +0000
-Message-ID: <485263.merged.1769864126@nixpkgs.nixlore.dev>
-In-Reply-To: <485263@nixpkgs.nixlore.dev>
-References: <485263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par-lang: 0-unstable-2026-01-23 -> 0-unstable-2026-01-25
+Date: Sat, 31 Jan 2026 12:59:44 +0000
+Message-ID: <485542.r3732502596@nixpkgs.nixlore.dev>
+In-Reply-To: <485542@nixpkgs.nixlore.dev>
+References: <485542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485263
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485542#pullrequestreview-3732502596
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 331db6d0643e30e80e62e4a6431939c3b9fd2cc5.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>
