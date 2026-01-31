@@ -1,58 +1,30 @@
 From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: make-options-doc: builtins.toFile creates options.json without proper store path context
-Date: Sat, 31 Jan 2026 17:59:12 +0000
-Message-ID: <485682@nixpkgs.nixlore.dev>
+Subject: Re: make-options-doc: builtins.toFile creates options.json without proper store path context
+Date: Sat, 31 Jan 2026 18:05:27 +0000
+Message-ID: <485682.c3828942298@nixpkgs.nixlore.dev>
+In-Reply-To: <485682@nixpkgs.nixlore.dev>
+References: <485682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485682#issuecomment-3828942298
 X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+**Additional context:**
 
-`nixos/lib/make-options-doc/default.nix` uses `builtins.toFile` to create `options.json` in a way that loses store path context, triggering a warning:
-```
-warning: Using 'builtins.toFile' to create a file named 'options.json' that references the store path '/nix/store/...-source' without a proper context. The resulting file will not have a correct store reference, so this is unreliable and may stop working in the future.
-```
-## Location
+This warning appears to have been introduced around Nix 2.31.x (late September / early October 2025) based on user reports. The exact commit that added this warning is not documented in the release notes.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-options-doc/default.nix#L217
+Related issues:
+- [home-manager #7935](https://github.com/nix-community/home-manager/issues/7935) - Same warning affecting home-manager documentation
+- [NixOS/nix #14011](https://github.com/NixOS/nix/issues/14011) - Proposal for `builtin:write-file` which would be a proper solution
+
+The pattern in question:
 ```nix
 options = builtins.toFile "options.json" (
   builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix)
 );
 ```
-## Context
 
-The use of `builtins.toFile` with `builtins.unsafeDiscardStringContext` appears to be a deliberate performance optimization:
-
-- `builtins.toFile` runs at **evaluation time** and creates the file directly in the store without a derivation (faster)
-- `pkgs.writeText` creates a **derivation** that runs at build time (slower, but properly tracks dependencies)
-
-Since `builtins.toFile` cannot reference store paths, `unsafeDiscardStringContext` is used to strip the context. This works but loses dependency tracking, which Nix now warns about.
-
-## Impact
-
-- Currently a warning, but the message indicates this may break in future Nix versions
-- Affects any NixOS configuration that builds documentation
-- Triggered during `nixos-rebuild`, `nix build`, or `nix eval` of NixOS configurations
-
-## Suggested Fix
-
-Replace `builtins.toFile` with `pkgs.writeText` or similar derivation-based approach that properly tracks store path context. This may have a performance impact on documentation builds.
-
-## Reproduction
-
-Build any NixOS configuration:
-```bash
-nix build .#nixosConfigurations.<hostname>.config.system.build.toplevel
-```
-## Metadata
-
-- NixOS version: unstable (nixpkgs master)
-- Nix version: 2.33.1
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/485682
+Uses `unsafeDiscardStringContext` to strip store path context so `builtins.toFile` can accept the content, but this loses dependency tracking - which Nix now warns about.
