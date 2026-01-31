@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 319.260107.1 -> 325.260127.0
-Date: Sat, 31 Jan 2026 16:49:21 +0000
-Message-ID: <485555.c3828818797@nixpkgs.nixlore.dev>
-In-Reply-To: <485555@nixpkgs.nixlore.dev>
-References: <485555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-01-23 -> 0-unstable-2026-01-29
+Date: Sat, 31 Jan 2026 16:52:08 +0000
+Message-ID: <485550.c3828823053@nixpkgs.nixlore.dev>
+In-Reply-To: <485550@nixpkgs.nixlore.dev>
+References: <485550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485555#issuecomment-3828818797
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485550#issuecomment-3828823053
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s0ssh wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: s0ssh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: s0ssh is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 485550`
+Commit: `0d9894bac05fc8ac056f4170c9ba9bb0391cf59c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nu_scripts
