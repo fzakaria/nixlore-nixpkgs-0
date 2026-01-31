@@ -1,25 +1,28 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
-Date: Sat, 31 Jan 2026 11:37:14 +0000
-Message-ID: <485596.c3828199253@nixpkgs.nixlore.dev>
-In-Reply-To: <485596@nixpkgs.nixlore.dev>
-References: <485596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.4.8 -> 6.4.10
+Date: Sat, 31 Jan 2026 11:37:47 +0000
+Message-ID: <485600.c3828199853@nixpkgs.nixlore.dev>
+In-Reply-To: <485600@nixpkgs.nixlore.dev>
+References: <485600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#issuecomment-3828199253
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485600#issuecomment-3828199853
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah there might be better ways to implement this. Something else I tried first was to have something like this:
+@TerryGarcia wants to merge this PR.
 
-```nix
-{
-  options.services.forgejo-runner = magicFunctionThatRecursivelyChangesMentionsToGiteaToForgejoInDescriptionAttributes options.services.gitea-actions-runner;
-}
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages.
 
-but that turned out to be pretty complicated.
-
-A change that can help with the diff is to move the existing config to `mkMerge` first, which should make the diff highlight the actual changes instead of just the indentation.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
