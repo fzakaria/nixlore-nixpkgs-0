@@ -1,229 +1,47 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-openai: 1.1.6 -> 1.1.7
-Date: Sat, 31 Jan 2026 22:05:59 +0000
-Message-ID: <485697.r3733678491@nixpkgs.nixlore.dev>
-In-Reply-To: <485697@nixpkgs.nixlore.dev>
-References: <485697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] appstream: 1.0.4 -> 1.1.2
+Date: Sat, 31 Jan 2026 22:06:25 +0000
+Message-ID: <485750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485697#pullrequestreview-3733678491
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485750
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bump appstream to 1.1.2.
+Note that since version 1.1.1, qt5 support has been dropped.
 
-`x86_64-darwin` failures are due to arrow-cpp, i.e., unrelated.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-## `nixpkgs-review` result for [#485697](https://github.com/NixOS/nixpkgs/pull/485697)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485697`
-Commit: [`11617481e40c5789659b11f75fdea30354bb3e1a`](https://github.com/NixOS/nixpkgs/commit/11617481e40c5789659b11f75fdea30354bb3e1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11617481e40c5789659b11f75fdea30354bb3e1a..pull/485697/head))
-Merge: [`cac5d7158fdb2b1815a79fdcc4d56c0e5506388e`](https://github.com/NixOS/nixpkgs/commit/cac5d7158fdb2b1815a79fdcc4d56c0e5506388e)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/21551009390
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 62 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- open-webui
-- open-webui.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 60 packages failed to build:
-
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 60 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.databricks-sdk
-- python313Packages.databricks-sdk.dist
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-azure-dynamic-sessions.dist
-- python313Packages.langchain-classic
-- python313Packages.langchain-classic.dist
-- python313Packages.langchain-community
-- python313Packages.langchain-community.dist
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-deepseek.dist
-- python313Packages.langchain-experimental
-- python313Packages.langchain-experimental.dist
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-mongodb.dist
-- python313Packages.langchain-openai
-- python313Packages.langchain-openai.dist
-- python313Packages.langchain-xai
-- python313Packages.langchain-xai.dist
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-mongodb.dist
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langgraph-store-mongodb.dist
-- python313Packages.mlflow
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.databricks-sdk
-- python314Packages.databricks-sdk.dist
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-azure-dynamic-sessions.dist
-- python314Packages.langchain-classic
-- python314Packages.langchain-classic.dist
-- python314Packages.langchain-community
-- python314Packages.langchain-community.dist
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-deepseek.dist
-- python314Packages.langchain-experimental
-- python314Packages.langchain-experimental.dist
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-mongodb.dist
-- python314Packages.langchain-openai
-- python314Packages.langchain-openai.dist
-- python314Packages.langchain-xai
-- python314Packages.langchain-xai.dist
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-mongodb.dist
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langgraph-store-mongodb.dist
-- python314Packages.mlflow
-- python314Packages.mlflow.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/485750
+base-commit: 6b4c6077b4b44fced74632c4d750467a0fbbe873
