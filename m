@@ -1,57 +1,39 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandoor-recipes: 2.3.6 -> 2.5.3
-Date: Sat, 31 Jan 2026 09:42:02 +0000
-Message-ID: <485582.patch.547a1bee3a13@nixpkgs.nixlore.dev>
-In-Reply-To: <485582@nixpkgs.nixlore.dev>
-References: <485582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] zathura: 0.5.14 -> 2026.02.09
+Date: Sat, 31 Jan 2026 09:43:24 +0000
+Message-ID: <485577.c3828014676@nixpkgs.nixlore.dev>
+In-Reply-To: <485577@nixpkgs.nixlore.dev>
+References: <485577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485582/commits/547a1bee3a13716868842f13b5c84a0af234eb22
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485577#issuecomment-3828014676
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TandoorRecipes/recipes/releases/tag/2.5.3
-Diff: https://github.com/TandoorRecipes/recipes/compare/2.3.6...2.5.3
----
- pkgs/by-name/ta/tandoor-recipes/common.nix  | 6 +++---
- pkgs/by-name/ta/tandoor-recipes/package.nix | 2 ++
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tandoor-recipes/common.nix b/pkgs/by-name/ta/tandoor-recipes/common.nix
-index 68f172173c15..8044a2eb41cb 100644
---- a/pkgs/by-name/ta/tandoor-recipes/common.nix
-+++ b/pkgs/by-name/ta/tandoor-recipes/common.nix
-@@ -1,15 +1,15 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "2.3.6";
-+  version = "2.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "TandoorRecipes";
-     repo = "recipes";
-     tag = version;
--    hash = "sha256-DWPy4wse9sAr/xmZuNRXy4kYTD5elGx9QiXmJKrw860=";
-+    hash = "sha256-R8G6cuepHSrbB5rtyl6CunxD6dGI7kxEliLggIfPKlM=";
-   };
- 
--  yarnHash = "sha256-++Si9U9Ouz9LpeemtqzIiQIpuhbSJkruKlVR1WSgQfo=";
-+  yarnHash = "sha256-gwATGCCd1Am7gOcQiLlelwiZYyC3PKs8CGEFxQOePMo=";
- 
-   meta = {
-     homepage = "https://tandoor.dev/";
-diff --git a/pkgs/by-name/ta/tandoor-recipes/package.nix b/pkgs/by-name/ta/tandoor-recipes/package.nix
-index c226ab8ffd82..65ae059eb69e 100644
---- a/pkgs/by-name/ta/tandoor-recipes/package.nix
-+++ b/pkgs/by-name/ta/tandoor-recipes/package.nix
-@@ -96,6 +96,8 @@ python.pkgs.buildPythonPackage {
-     # Tests
-     fido2
-     litellm
-+    requests-hardened
-+    thefuzz
-   ];
- 
-   configurePhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485577`
+Commit: `b73af6f5c84353f7cacd2757ef3bf313fa1e3b6b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- girara
+- girara.dev
+- manga-cli
+- zathura (zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_core
+- zathuraPkgs.zathura_core.bin
+- zathuraPkgs.zathura_core.dev
+- zathuraPkgs.zathura_core.man
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
