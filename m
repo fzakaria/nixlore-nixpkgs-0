@@ -1,15 +1,28 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell-plugin-skim: 0.22.0 -> 0.23.0
-Date: Sat, 31 Jan 2026 16:48:11 +0000
-Message-ID: <485328.c3828817218@nixpkgs.nixlore.dev>
-In-Reply-To: <485328@nixpkgs.nixlore.dev>
-References: <485328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tutanota-desktop: 319.260107.1 -> 325.260127.0
+Date: Sat, 31 Jan 2026 16:49:21 +0000
+Message-ID: <485555.c3828818797@nixpkgs.nixlore.dev>
+In-Reply-To: <485555@nixpkgs.nixlore.dev>
+References: <485555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485328#issuecomment-3828817218
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485555#issuecomment-3828818797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice it got the `merge-bot eligible` flag, so @aftix you should be able to trigger the merge :partying_face:
+@s0ssh wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: s0ssh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: s0ssh is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
