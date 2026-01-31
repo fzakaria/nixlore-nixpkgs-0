@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.8 -> 6.4.10
-Date: Sat, 31 Jan 2026 11:26:09 +0000
-Message-ID: <485597.c3828183388@nixpkgs.nixlore.dev>
-In-Reply-To: <485597@nixpkgs.nixlore.dev>
-References: <485597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: fix build for structuredAttrs
+Date: Sat, 31 Jan 2026 11:26:40 +0000
+Message-ID: <485586.r3732318849@nixpkgs.nixlore.dev>
+In-Reply-To: <485586@nixpkgs.nixlore.dev>
+References: <485586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485597#issuecomment-3828183388
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485586#pullrequestreview-3732318849
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TerryGarcia wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TerryGarcia is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Can we use `toGNUCommandLine` instead, per [RFC 0166](https://github.com/NixOS/rfcs/blob/master/rfcs/0166-nix-formatting.md#cli-argument-flags)? This looks nigh-unreadable with the line breaks.
