@@ -1,15 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-mpd-cli: enable sandbox feature on Linux
-Date: Sat, 31 Jan 2026 02:57:09 +0000
-Message-ID: <474608.c3827263128@nixpkgs.nixlore.dev>
-In-Reply-To: <474608@nixpkgs.nixlore.dev>
-References: <474608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imagemagick: fix cross compile
+Date: Sat, 31 Jan 2026 08:05:43 +0000
+Message-ID: <474586.r3732013195@nixpkgs.nixlore.dev>
+In-Reply-To: <474586@nixpkgs.nixlore.dev>
+References: <474586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474608#issuecomment-3827263128
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474586#pullrequestreview-3732013195
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone take another look at this? I'd like to know if there's a better way to apply a patch to a dependent crate.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
