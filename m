@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] nixos/tests/forgejo: update runner tests
-Date: Sat, 31 Jan 2026 11:13:33 +0000
-Message-ID: <485596.patch.bca1eec39b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] nixos/doc/release-notes: document forgejo-runner migration path
+Date: Sat, 31 Jan 2026 11:13:34 +0000
+Message-ID: <485596.patch.e35bfdc50def@nixpkgs.nixlore.dev>
 In-Reply-To: <485596@nixpkgs.nixlore.dev>
 References: <485596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596/commits/bca1eec39b356c3112d88ef63f60d3ce4e2b1eea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596/commits/e35bfdc50def2e0b67bc447bde29321b98e6e934
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- nixos/tests/forgejo.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 3574b93edec5..85221a33c9ee 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -62,18 +62,15 @@ let
+diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+index a9385ccb445c..929c06fbb215 100644
+--- a/nixos/doc/manual/release-notes/rl-2605.section.md
++++ b/nixos/doc/manual/release-notes/rl-2605.section.md
+@@ -132,6 +132,8 @@ See <https://github.com/NixOS/nixpkgs/issues/481673>.
  
-             specialisation.runner = {
-               inheritParentConfig = true;
--              configuration.services.gitea-actions-runner = {
--                package = pkgs.forgejo-runner;
--                instances."test" = {
--                  enable = true;
--                  name = "ci";
--                  url = "http://localhost:3000";
--                  labels = [
--                    # type ":host" does not depend on docker/podman/lxc
--                    "native:host"
--                  ];
--                  tokenFile = "/var/lib/forgejo/runner_token";
--                };
-+              configuration.services.forgejo-runner.instances."test" = {
-+                enable = true;
-+                name = "ci";
-+                url = "http://localhost:3000";
-+                labels = [
-+                  # type ":host" does not depend on docker/podman/lxc
-+                  "native:host"
-+                ];
-+                tokenFile = "/var/lib/forgejo/runner_token";
-               };
-             };
-             specialisation.dump = {
-@@ -222,8 +219,8 @@ let
-                   "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo forgejo actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
-               )
-               server.succeed("${serverSystem}/specialisation/runner/bin/switch-to-configuration test")
--              server.wait_for_unit("gitea-runner-test.service")
--              server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
-+              server.wait_for_unit("forgejo-runner-test.service")
-+              server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'Runner registered successfully'")
+ - `hyphen` now supports over 40 language variants through `hyphenDicts` and now allows to enable all supported languages through `hyphenDicts.all`.
  
-               # enable actions feature for this repository, defaults to disabled
-               server.succeed(
++- The `services.forgejo-runner` module can now be used instead of `services.gitea-actions-runner`. It will set the `package` option to `pkgs.forgejo-runner` automatically, and use Forgejo's directories instead of Gitea's. No changes to the instance configurations are necessary.
++
+ - [services.resolved](#opt-services.resolved.enable) module was converted to RFC42-style settings. The moved options have also been renamed to match the upstream names. Aliases mean current configs will continue to function, but users should move to the new options as convenient.
+ 
+ - Support for Bluetooth audio based on `bluez-alsa` has been added to the `hardware.alsa` module. It can be enabled with the new [enableBluetooth](#opt-hardware.alsa.enableBluetooth) option.
