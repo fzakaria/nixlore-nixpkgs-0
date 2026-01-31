@@ -1,27 +1,27 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Sat, 31 Jan 2026 06:06:51 +0000
-Message-ID: <479902.rc2749037802@nixpkgs.nixlore.dev>
-In-Reply-To: <479902.rc2736017760@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev> <479902.rc2736017760@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 06:07:01 +0000
+Message-ID: <479902.rc2749038172@nixpkgs.nixlore.dev>
+In-Reply-To: <479902.rc2736026821@nixpkgs.nixlore.dev>
+References: <479902@nixpkgs.nixlore.dev> <479902.rc2736026821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2749037802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2749038172
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-> @@ -31,10 +31,10 @@ with haskellLib;
+> @@ -8,11 +8,19 @@ with haskellLib;
 > [...]
->      ;
->  
-> -  # https://github.com/fpco/streaming-commons/pull/84
-> -  streaming-commons = appendPatch (fetchpatch {
-> -    name = "fix-headers-case.patch";
-> -    url = "https://github.com/fpco/streaming-commons/commit/6da611f63e9e862523ce6ee53262ddbc9681ae24.patch";
-> -    sha256 = "sha256-giEQqXZfoiAvtCFohdgOoYna2Tnu5aSYAOUH8YVldi0=";
-> -  }) super.streaming-commons;
+>    # cabal2nix doesn't properly add dependencies conditional on os(windows)
+> -  network =
+> -    if pkgs.stdenv.hostPlatform.isWindows then
+> -      addBuildDepends [ self.temporary ] super.network
+> -    else
+> -      super.network;
+> +  http-client = addBuildDepends [ self.safe ] super.http-client;
+> +  unix-time = addBuildDepends [ pkgs.windows.pthreads ] super.unix-time;
 
-Oops, had messed up when splitting this from #481185
+Same as above
