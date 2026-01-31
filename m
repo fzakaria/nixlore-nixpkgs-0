@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] oxlint: 1.42.0 -> 1.43.0 (#487847)
-Date: Sat, 31 Jan 2026 00:38:54 +0000
-Message-ID: <485516.patch.1dc3d8597dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nixos/mpd: allow setting null db_file (#485884)
+Date: Sat, 31 Jan 2026 00:38:55 +0000
+Message-ID: <485516.patch.0c3dbea4863b@nixpkgs.nixlore.dev>
 In-Reply-To: <485516@nixpkgs.nixlore.dev>
 References: <485516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/1dc3d8597dcae671e1d9e6b6707f616b2d43029e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/0c3dbea4863b0babfd03c99f926ffb1ce106b30e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dc3d8597dcae671e1d9e6b6707f616b2d43029e is a merge and has no patch of its own.]
+[nixlore: commit 0c3dbea4863b0babfd03c99f926ffb1ce106b30e is a merge and has no patch of its own.]
