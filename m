@@ -1,15 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] templ: 0.3.960 -> 0.3.977
-Date: Sat, 31 Jan 2026 08:28:17 +0000
-Message-ID: <480784.merged.1769848097@nixpkgs.nixlore.dev>
-In-Reply-To: <480784@nixpkgs.nixlore.dev>
-References: <480784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 8.0.9 -> 8.1.1
+Date: Sat, 31 Jan 2026 13:04:39 +0000
+Message-ID: <480759.c3828472018@nixpkgs.nixlore.dev>
+In-Reply-To: <480759@nixpkgs.nixlore.dev>
+References: <480759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480759#issuecomment-3828472018
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376e62e79b23db89b1bc5d6ea8b9aa61856012a0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 480759`
+Commit: [`1404940536c7c888192bfe09124f6824f13fed9c`](https://github.com/NixOS/nixpkgs/commit/1404940536c7c888192bfe09124f6824f13fed9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1404940536c7c888192bfe09124f6824f13fed9c..pull/480759/head))
+Merge: [`bed7cea2b9c509d0b988ffacb0297feb3fbbc3c9`](https://github.com/NixOS/nixpkgs/commit/bed7cea2b9c509d0b988ffacb0297feb3fbbc3c9)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21544705388
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
