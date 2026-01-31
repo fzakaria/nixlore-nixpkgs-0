@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Anninzy" <Anninzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] models-dev: 0-unstable-2026-01-24 -> 0-unstable-2026-01-30
-Date: Sat, 31 Jan 2026 19:19:22 +0000
-Message-ID: <485371.c3829126117@nixpkgs.nixlore.dev>
-In-Reply-To: <485371@nixpkgs.nixlore.dev>
-References: <485371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau-lsp: 1.60.1 -> 1.61.0
+Date: Sat, 31 Jan 2026 19:20:36 +0000
+Message-ID: <485464.c3829128128@nixpkgs.nixlore.dev>
+In-Reply-To: <485464@nixpkgs.nixlore.dev>
+References: <485464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485371#issuecomment-3829126117
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485464#issuecomment-3829128128
+X-GitHub-Login: Anninzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes build succeeded, i think it may be related to https://github.com/anomalyco/opencode/pull/11384
+@NixOS/nixpkgs-merge-bot merge
