@@ -1,20 +1,51 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jameica_2.12.0_=E2=86=92_2.12.2?=
-Date: Sat, 31 Jan 2026 02:03:17 +0000
-Message-ID: <482204.c3827169292@nixpkgs.nixlore.dev>
-In-Reply-To: <482204@nixpkgs.nixlore.dev>
-References: <482204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.2.11 -> 3.2.13
+Date: Sat, 31 Jan 2026 11:29:18 +0000
+Message-ID: <482308.c3828190723@nixpkgs.nixlore.dev>
+In-Reply-To: <482308@nixpkgs.nixlore.dev>
+References: <482308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482204#issuecomment-3827169292
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482308#issuecomment-3828190723
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you link to where this upstream version is available?
+## `nixpkgs-review` result
 
-Neither on the Github nor their website is there a 2.12.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-https://github.com/willuhn/jameica/tags
-https://www.willuhn.de/products/jameica/download.php
+Command: `nixpkgs-review pr 482308`
+Commit: [`c3828266abd70fc976adad5297fb28866ea2cdfc`](https://github.com/NixOS/nixpkgs/commit/c3828266abd70fc976adad5297fb28866ea2cdfc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3828266abd70fc976adad5297fb28866ea2cdfc..pull/482308/head))
+Merge: [`e9b3b80b55b8fa2ba3f0b1cd074c88fae5a3f641`](https://github.com/NixOS/nixpkgs/commit/e9b3b80b55b8fa2ba3f0b1cd074c88fae5a3f641)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21543440642
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
