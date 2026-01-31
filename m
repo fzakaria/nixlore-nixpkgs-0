@@ -1,40 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchFrom{Forgejo,Codeberg}: init, treewide: fetchFromGitea -> fetchFromCodeberg, docs
-Date: Sat, 31 Jan 2026 10:08:23 +0000
-Message-ID: <483216.c3828079928@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 10:27:30 +0000
+Message-ID: <483216.r3732239249@nixpkgs.nixlore.dev>
 In-Reply-To: <483216@nixpkgs.nixlore.dev>
 References: <483216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483216#issuecomment-3828079928
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483216#pullrequestreview-3732239249
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! The individual comments were addressed, and the treewide was updated.
+Approved.
 
-> Grepped for `domain = "codeberg.org"`, can you also migrate these to `fetchFromCodeberg`? I think a new commit would be preferable:
+> > In your last commit, what is the reason for the second sed call, shouldn't the first one catch trivial instances?
 > 
->     * pkgs/by-name/xr/xrsh/package.nix
+> The reason is, as usual, because I'm bad at programming. I know I could probably have done it in a nicer way, but I couldn't be bothered for such a quick task.
+
+Now I realized: you wanted to replace the import at the top, in this case including the comma is safer:
+```fish
+    sed -i 's/fetchFromGitea,/fetchFromCodeberg,/g' $i
+```
+
 > 
->     * pkgs/applications/networking/browsers/librewolf/src.nix
+> > I wonder if it can introduce other issues: what if a package has a codeberg source AND non-codeberg gitea source (e.g. a subpackage in the same file)?
 > 
->     * pkgs/by-name/go/gotosocial/package.nix
-> 
->     * pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
-> 
+> Eval should catch edge cases like that, but I don't think we have any.
 
-I've updated the treewide commit, since it had a conflict and adding these wouldn't be too much of a hassle.
+I can never be too sure about that when working with FODs, just in case I quickly scrolled through the treewide.
+There was a file with 2 gitea sources, but both was hosted on codeberg. Overall no issues in the diff!
 
-> In your last commit, what is the reason for the second sed call, shouldn't the first one catch trivial instances?
-
-The reason is, as usual, because I'm bad at programming. I know I could probably have done it in a nicer way, but I couldn't be bothered for such a quick task.
-
-> I wonder if it can introduce other issues: what if a package has a codeberg source AND non-codeberg gitea source (e.g. a subpackage in the same file)?
-
-Eval should catch edge cases like that, but I don't think we have any.
-
-> (Slightly related: in another PR `programs.forgejo-actions-runner`module would be nice that acts as `programs.gitea-actions-runner` with `programs.gitea-actions-runner.package = pkgs.forgejo-runner`, what do you think?)
-
-I think it's a wonderful idea, and probably reasonably easy to implement given that options don't store their original path in their attributes. I'll attempt this in another PR.
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
