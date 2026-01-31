@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.disposable-email-domains: 0.0.156 -> 0.0.157
-Date: Sat, 31 Jan 2026 17:57:17 +0000
-Message-ID: <485681.patch.cb0c03bcd468@nixpkgs.nixlore.dev>
-In-Reply-To: <485681@nixpkgs.nixlore.dev>
-References: <485681@nixpkgs.nixlore.dev>
+Subject: make-options-doc: builtins.toFile creates options.json without proper store path context
+Date: Sat, 31 Jan 2026 17:59:12 +0000
+Message-ID: <485682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485681/commits/cb0c03bcd4684165df139335b489b94f826fe1ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485682
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index a894c457ef50..e3e6b16aaf7c 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "disposable-email-domains";
--  version = "0.0.156";
-+  version = "0.0.157";
-   pyproject = true;
- 
-   # No tags on GitHub
-   src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit (finalAttrs) version;
--    hash = "sha256-YoZI3nN8BeR/+zPnuJuHeWcoWeHX1mEDGrhhFvpj2/s=";
-+    hash = "sha256-TxB+NK9z21vqoyBRdTEHOZaxpg4w6LEtO6rJOkwwyiA=";
-   };
- 
-   build-system = [
+`nixos/lib/make-options-doc/default.nix` uses `builtins.toFile` to create `options.json` in a way that loses store path context, triggering a warning:
+```
+warning: Using 'builtins.toFile' to create a file named 'options.json' that references the store path '/nix/store/...-source' without a proper context. The resulting file will not have a correct store reference, so this is unreliable and may stop working in the future.
+```
+## Location
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/make-options-doc/default.nix#L217
+```nix
+options = builtins.toFile "options.json" (
+  builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix)
+);
+```
+## Context
+
+The use of `builtins.toFile` with `builtins.unsafeDiscardStringContext` appears to be a deliberate performance optimization:
+
+- `builtins.toFile` runs at **evaluation time** and creates the file directly in the store without a derivation (faster)
+- `pkgs.writeText` creates a **derivation** that runs at build time (slower, but properly tracks dependencies)
+
+Since `builtins.toFile` cannot reference store paths, `unsafeDiscardStringContext` is used to strip the context. This works but loses dependency tracking, which Nix now warns about.
+
+## Impact
+
+- Currently a warning, but the message indicates this may break in future Nix versions
+- Affects any NixOS configuration that builds documentation
+- Triggered during `nixos-rebuild`, `nix build`, or `nix eval` of NixOS configurations
+
+## Suggested Fix
+
+Replace `builtins.toFile` with `pkgs.writeText` or similar derivation-based approach that properly tracks store path context. This may have a performance impact on documentation builds.
+
+## Reproduction
+
+Build any NixOS configuration:
+```bash
+nix build .#nixosConfigurations.<hostname>.config.system.build.toplevel
+```
+## Metadata
+
+- NixOS version: unstable (nixpkgs master)
+- Nix version: 2.33.1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485682
