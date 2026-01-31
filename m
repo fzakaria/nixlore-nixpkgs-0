@@ -1,46 +1,27 @@
-From: "Victor Fuentes" <vlinkz@snowflakeos.org>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inja: include pkg-config pc file
-Date: Sat, 31 Jan 2026 22:39:06 +0000
-Message-ID: <485759.patch.1a8e0d654e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <485759@nixpkgs.nixlore.dev>
-References: <485759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangram: 3.3 -> 3.4
+Date: Sat, 31 Jan 2026 22:42:12 +0000
+Message-ID: <485757.c3829497070@nixpkgs.nixlore.dev>
+In-Reply-To: <485757@nixpkgs.nixlore.dev>
+References: <485757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485759/commits/1a8e0d654e9ef60ea167048295ac1a4156a877d1
-X-GitHub-Login: vlinkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485757#issuecomment-3829497070
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inja/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/inja/package.nix b/pkgs/by-name/in/inja/package.nix
-index db06c68ef254..df593010d5c6 100644
---- a/pkgs/by-name/in/inja/package.nix
-+++ b/pkgs/by-name/in/inja/package.nix
-@@ -6,6 +6,7 @@
-   nlohmann_json,
-   doctest,
-   callPackage,
-+  fetchpatch,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,6 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-P4XKz2FcMfP0HRMoEC2+RKE/ljZSpusUTDmF9Ao5txo=";
-   };
- 
-+  patches = [
-+    # https://github.com/pantor/inja/pull/317
-+    (fetchpatch {
-+      name = "cmake-install-pc.patch";
-+      url = "https://github.com/pantor/inja/commit/ebb7aeb3ae49ccb49a642aaecb0d41483078b8bd.patch";
-+      hash = "sha256-Cz0EbYwGwFcfhKd8lJzXDy2DpMAcHkz7EC/vVFV60c0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
-   propagatedBuildInputs = [ nlohmann_json ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485757`
+Commit: `33fab29f9489a58050b0afe383af27c99960d329`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tangram
