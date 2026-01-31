@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prusa-slicer,super-slicer: migrate to by-name
-Date: Sat, 31 Jan 2026 13:00:33 +0000
-Message-ID: <485485.r3732504578@nixpkgs.nixlore.dev>
-In-Reply-To: <485485@nixpkgs.nixlore.dev>
-References: <485485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.6 -> 8.4.9
+Date: Sat, 31 Jan 2026 13:02:12 +0000
+Message-ID: <485276.merged.1769864532@nixpkgs.nixlore.dev>
+In-Reply-To: <485276@nixpkgs.nixlore.dev>
+References: <485276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485485#pullrequestreview-3732504578
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485276
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Merged into master as 1cdbb5ff3ab18abae464a67f6a96b3d101d411f8.
