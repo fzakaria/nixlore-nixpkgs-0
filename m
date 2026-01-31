@@ -1,49 +1,49 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoxide: 0.9.8 -> 0.9.9
-Date: Sat, 31 Jan 2026 09:40:35 +0000
-Message-ID: <485581.patch.8955580b50ef@nixpkgs.nixlore.dev>
-In-Reply-To: <485581@nixpkgs.nixlore.dev>
-References: <485581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tandoor-recipes: 2.3.6 -> 2.5.3
+Date: Sat, 31 Jan 2026 09:42:01 +0000
+Message-ID: <485582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485581/commits/8955580b50eff56c5d8bf4591f9ea0ea435dc838
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485582
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ajeetdsouza/zoxide/releases/tag/v0.9.9
-Diff: https://github.com/ajeetdsouza/zoxide/compare/v0.9.8...v0.9.9
----
- pkgs/by-name/zo/zoxide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/TandoorRecipes/recipes/releases/tag/2.5.3
+Diff: https://github.com/TandoorRecipes/recipes/compare/2.3.6...2.5.3
 
-diff --git a/pkgs/by-name/zo/zoxide/package.nix b/pkgs/by-name/zo/zoxide/package.nix
-index 411b6082b225..1022fed3c33c 100644
---- a/pkgs/by-name/zo/zoxide/package.nix
-+++ b/pkgs/by-name/zo/zoxide/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "0.9.8";
-+  version = "0.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
-     tag = "v${version}";
--    hash = "sha256-8hXoC3vyR08hN8MMojnAO7yIskg4FsEm28GtFfh5liI=";
-+    hash = "sha256-2scJ5/+A3ZSpIdce5GLYqxjc0so9sVsYiXNULmjMzLY=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoHash = "sha256-Nonid/5Jh0WIQV0G3fpmkW0bql6bvlcNJBMZ+6MTTPQ=";
-+  cargoHash = "sha256-4BXZ5NnwY2izzJFkPkECKvpuyFWfZ2CguybDDk0GDU0=";
- 
-   postInstall = ''
-     installManPage man/man*/*
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485582
+base-commit: fe0360e3d2c6364bd9a3cba991d6e097b5a4b48d
