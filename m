@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tesla-fleet-api: 1.2.7 -> 1.4.0
-Date: Fri, 30 Jan 2026 23:43:55 +0000
-Message-ID: <474061.closed.1769816635@nixpkgs.nixlore.dev>
-In-Reply-To: <474061@nixpkgs.nixlore.dev>
-References: <474061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfx2: 0.13 -> 0.14
+Date: Sat, 31 Jan 2026 08:11:26 +0000
+Message-ID: <474387.c3827853368@nixpkgs.nixlore.dev>
+In-Reply-To: <474387@nixpkgs.nixlore.dev>
+References: <474387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474387#issuecomment-3827853368
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/83c0db25743cd3e43fa1164b7d4091eca6a6e539.
