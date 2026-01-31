@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pycparser: 2.23 -> 3.00
-Date: Sat, 31 Jan 2026 19:50:18 +0000
-Message-ID: <485709.closed.1769889018@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 19:50:19 +0000
+Message-ID: <485709.reopened.1769889019@nixpkgs.nixlore.dev>
 In-Reply-To: <485709@nixpkgs.nixlore.dev>
 References: <485709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
