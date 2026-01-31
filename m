@@ -1,15 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: assetripper: opening files not possible
-Date: Sat, 31 Jan 2026 03:40:26 +0000
-Message-ID: <484171.c3827367957@nixpkgs.nixlore.dev>
-In-Reply-To: <484171@nixpkgs.nixlore.dev>
-References: <484171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
+Date: Sat, 31 Jan 2026 06:33:13 +0000
+Message-ID: <484514.r3731808578@nixpkgs.nixlore.dev>
+In-Reply-To: <484514@nixpkgs.nixlore.dev>
+References: <484514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484171#issuecomment-3827367957
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484514#pullrequestreview-3731808578
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn, i just just the comment about it breaking filepickers, yeah nevermind then. First a PR to patch the software to fix this, and then backport it like that to get around this breaking change. The fix from upstream is not really a proper fix, more like a kinda bad workaround.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
