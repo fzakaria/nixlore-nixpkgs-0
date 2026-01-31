@@ -1,152 +1,196 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] web-eid-app: move to by-name
-Date: Sat, 31 Jan 2026 21:26:47 +0000
-Message-ID: <485734.patch.e6b1c1cd5b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] lenovo-legion: move to by-name
+Date: Sat, 31 Jan 2026 21:26:48 +0000
+Message-ID: <485734.patch.437fe2ff4802@nixpkgs.nixlore.dev>
 In-Reply-To: <485734@nixpkgs.nixlore.dev>
 References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/e6b1c1cd5b8afc84c4ecea2761253cabc47f4651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/437fe2ff4802258510e9df305bc69ce96f718da5
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/web-eid-app/package.nix     | 52 ++++++++++++++++++++
- pkgs/tools/security/web-eid-app/default.nix | 53 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 52 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/by-name/we/web-eid-app/package.nix
- delete mode 100644 pkgs/tools/security/web-eid-app/default.nix
+ pkgs/by-name/le/lenovo-legion/package.nix    | 74 +++++++++++++++++++
+ pkgs/os-specific/linux/lenovo-legion/app.nix | 75 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 74 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/by-name/le/lenovo-legion/package.nix
+ delete mode 100644 pkgs/os-specific/linux/lenovo-legion/app.nix
 
-diff --git a/pkgs/by-name/we/web-eid-app/package.nix b/pkgs/by-name/we/web-eid-app/package.nix
+diff --git a/pkgs/by-name/le/lenovo-legion/package.nix b/pkgs/by-name/le/lenovo-legion/package.nix
 new file mode 100644
-index 000000000000..26a7decaa51c
+index 000000000000..e712e5e11f47
 --- /dev/null
-+++ b/pkgs/by-name/we/web-eid-app/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/le/lenovo-legion/package.nix
+@@ -0,0 +1,74 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
-+  cmake,
-+  gtest,
-+  pcsclite,
-+  pkg-config,
++  libxcb,
++  python3,
++  nix-update-script,
 +  qt6,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "web-eid-app";
-+  version = "2.8.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "lenovo-legion-app";
++  version = "0.0.20-unstable-2025-07-11";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "web-eid";
-+    repo = "web-eid-app";
-+    rev = "v${version}";
-+    hash = "sha256-J0ZUE22zHAYST4GttfBMXQ4ibO7bGuO2ZMBJdO0GsMw=";
-+    fetchSubmodules = true;
++    owner = "johnfanv2";
++    repo = "LenovoLegionLinux";
++    rev = "f559df04cc0705b2b181dfd0404110a4d1d6e2a9";
++    hash = "sha256-WXGDlykH6aBUVotmDcGZ8Y/zC8iBAv57u3hXRnfTaSo=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.qttools
++  sourceRoot = "${src.name}/python/legion_linux";
++
++  build-system = with python3.pkgs; [
++    setuptools
 +    qt6.wrapQtAppsHook
 +  ];
 +
-+  buildInputs = [
-+    gtest # required during build of lib/libelectronic-id/lib/libpcsc-cpp
-+    pcsclite
++  dependencies = with python3.pkgs; [
++    pyqt6
++    qt6.qtbase
++    argcomplete
++    pillow
++    pyyaml
++    darkdetect
++    libxcb
 +  ];
 +
++  postPatch = ''
++    # only fixup application (legion-linux-gui), service (legiond) currently not installed so do not fixup
++    # version
++    substituteInPlace ./setup.cfg \
++      --replace-fail "_VERSION" "${builtins.head (lib.splitString "-" version)}"
++
++    # /etc
++    substituteInPlace ./legion_linux/legion.py \
++      --replace-fail "/etc/legion_linux" "$out/share/legion_linux"
++
++    # /usr
++    substituteInPlace ./legion_linux/legion_gui.desktop \
++      --replace-fail "Icon=/usr/share/pixmaps/legion_logo.png" "Icon=legion_logo"
++  '';
++
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
 +  meta = {
-+    description = "Signing and authentication operations with smart cards for the Web eID browser extension";
-+    mainProgram = "web-eid";
-+    longDescription = ''
-+      The Web eID application performs cryptographic digital signing and
-+      authentication operations with electronic ID smart cards for the Web eID
-+      browser extension (it is the [native messaging host](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging)
-+      for the extension). Also works standalone without the extension in command-line
-+      mode.
-+    '';
-+    homepage = "https://github.com/web-eid/web-eid-app";
-+    changelog = "https://github.com/web-eid/web-eid-app/releases/tag/${src.rev}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.flokli ];
-+    platforms = lib.platforms.linux;
++    description = "Utility to control Lenovo Legion laptop";
++    homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
++    license = lib.licenses.gpl2Only;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [
++      ulrikstrid
++      logger
++      chn
++    ];
++    mainProgram = "legion_gui";
 +  };
 +}
-diff --git a/pkgs/tools/security/web-eid-app/default.nix b/pkgs/tools/security/web-eid-app/default.nix
+diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
 deleted file mode 100644
-index dae430bbadb3..000000000000
---- a/pkgs/tools/security/web-eid-app/default.nix
+index ec001847516f..000000000000
+--- a/pkgs/os-specific/linux/lenovo-legion/app.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
+@@ -1,75 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  fetchFromGitHub,
--  cmake,
--  gtest,
--  pcsclite,
--  pkg-config,
--  qttools,
+-  libxcb,
 -  wrapQtAppsHook,
+-  python3,
+-  nix-update-script,
+-  qtbase,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "web-eid-app";
--  version = "2.8.0";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "lenovo-legion-app";
+-  version = "0.0.20-unstable-2025-07-11";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "web-eid";
--    repo = "web-eid-app";
--    rev = "v${version}";
--    hash = "sha256-J0ZUE22zHAYST4GttfBMXQ4ibO7bGuO2ZMBJdO0GsMw=";
--    fetchSubmodules = true;
+-    owner = "johnfanv2";
+-    repo = "LenovoLegionLinux";
+-    rev = "f559df04cc0705b2b181dfd0404110a4d1d6e2a9";
+-    hash = "sha256-WXGDlykH6aBUVotmDcGZ8Y/zC8iBAv57u3hXRnfTaSo=";
 -  };
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    qttools
+-  sourceRoot = "${src.name}/python/legion_linux";
+-
+-  build-system = with python3.pkgs; [
+-    setuptools
 -    wrapQtAppsHook
 -  ];
 -
--  buildInputs = [
--    gtest # required during build of lib/libelectronic-id/lib/libpcsc-cpp
--    pcsclite
+-  dependencies = with python3.pkgs; [
+-    pyqt6
+-    qtbase
+-    argcomplete
+-    pillow
+-    pyyaml
+-    darkdetect
+-    libxcb
 -  ];
 -
+-  postPatch = ''
+-    # only fixup application (legion-linux-gui), service (legiond) currently not installed so do not fixup
+-    # version
+-    substituteInPlace ./setup.cfg \
+-      --replace-fail "_VERSION" "${builtins.head (lib.splitString "-" version)}"
+-
+-    # /etc
+-    substituteInPlace ./legion_linux/legion.py \
+-      --replace-fail "/etc/legion_linux" "$out/share/legion_linux"
+-
+-    # /usr
+-    substituteInPlace ./legion_linux/legion_gui.desktop \
+-      --replace-fail "Icon=/usr/share/pixmaps/legion_logo.png" "Icon=legion_logo"
+-  '';
+-
+-  dontWrapQtApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+-
 -  meta = {
--    description = "Signing and authentication operations with smart cards for the Web eID browser extension";
--    mainProgram = "web-eid";
--    longDescription = ''
--      The Web eID application performs cryptographic digital signing and
--      authentication operations with electronic ID smart cards for the Web eID
--      browser extension (it is the [native messaging host](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging)
--      for the extension). Also works standalone without the extension in command-line
--      mode.
--    '';
--    homepage = "https://github.com/web-eid/web-eid-app";
--    changelog = "https://github.com/web-eid/web-eid-app/releases/tag/${src.rev}";
--    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.flokli ];
--    platforms = lib.platforms.linux;
+-    description = "Utility to control Lenovo Legion laptop";
+-    homepage = "https://github.com/johnfanv2/LenovoLegionLinux";
+-    license = lib.licenses.gpl2Only;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with lib.maintainers; [
+-      ulrikstrid
+-      logger
+-      chn
+-    ];
+-    mainProgram = "legion_gui";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c7317bc0497d..421c28bb7532 100644
+index 421c28bb7532..48d013b1fc56 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3696,8 +3696,6 @@ with pkgs;
-   # https://github.com/NixOS/nixpkgs/issues/227327
-   wafHook = waf.hook;
+@@ -10350,8 +10350,6 @@ with pkgs;
  
--  web-eid-app = qt6Packages.callPackage ../tools/security/web-eid-app { };
+   lemonbar-xft = callPackage ../applications/window-managers/lemonbar/xft.nix { };
+ 
+-  lenovo-legion = qt6Packages.callPackage ../os-specific/linux/lenovo-legion/app.nix { };
 -
-   wyrd = callPackage ../tools/misc/wyrd {
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-   };
+   libreoffice-bin = callPackage ../applications/office/libreoffice/darwin { };
+ 
+   libreoffice = hiPrio libreoffice-still;
