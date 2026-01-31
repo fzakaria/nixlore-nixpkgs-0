@@ -1,30 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs: drop
-Date: Sat, 31 Jan 2026 17:35:12 +0000
-Message-ID: <479934.c3828886038@nixpkgs.nixlore.dev>
-In-Reply-To: <479934@nixpkgs.nixlore.dev>
-References: <479934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
+Date: Sat, 31 Jan 2026 18:05:18 +0000
+Message-ID: <479797.c3828941973@nixpkgs.nixlore.dev>
+In-Reply-To: <479797@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479934#issuecomment-3828886038
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-3828941973
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll include my "quick migration to fscrypt guide" here in case it helps someone:
-
-1) Install fscrypt & pam_fscrypt (just `pam.enableFscrypt = true;` really)
-2) It should have been already when you were using ecryptfs, but make sure your password in `/etc/shadow` is hashed with a strong algorithm like yescrypt or argonid2 with many rounds (`loginDefs.settings.ENCRYPT_METHOD = "YESCRYPT"; loginDefs.settings.YESCRYPT_COST_FACTOR = "11";` and change your password. Need to check this actually works.)
-3) `sudo tune2fs -O encrypt /dev/...partition...`
-4) `sudo fscrypt setup`
-5) `sudo mkdir /home/$USER.future && sudo chown $USER:$USER /home/$USER.future && sudo chmod 700 /home/$USER.future`
-6) `sudo fscrypt encrypt /home/$USER.future --user=$USER`
-7) Close any and all apps which could prevent files from being moved such as browsers etc.
-8) `shopt -s dotglob`
-9) `mv -v /home/$USER/* /home/$USER.future # Reencrypts everything DESTRUCTIVELY.. Consider cp -av if you have the space`
-10) `shopt -u dotglob  # Undo 8..` 
-11) Log off, log in as root, pkill -u $USER, `mv -v /home/$USER /home/$USER.past && mv -v /home/$USER.future /home/$USER` (make sure to replace `$USER` since you are now root)
-12) Log back in, `rm -rvf /home/$USER.past`
-
-Help the next person by commenting back here with any tweaks that you needed.
+The change did not make it in as I misunderstood the automation on the KDE side. It should be in the next RC/final release.
