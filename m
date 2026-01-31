@@ -1,51 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parseable: 2.5.1 -> 2.5.10
-Date: Sat, 31 Jan 2026 15:00:44 +0000
-Message-ID: <483250.c3828677651@nixpkgs.nixlore.dev>
-In-Reply-To: <483250@nixpkgs.nixlore.dev>
-References: <483250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
+Date: Sat, 31 Jan 2026 15:03:52 +0000
+Message-ID: <483360.rc2749657720@nixpkgs.nixlore.dev>
+In-Reply-To: <483360.patch.5fd895741491@nixpkgs.nixlore.dev>
+References: <483360@nixpkgs.nixlore.dev> <483360.patch.5fd895741491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483250#issuecomment-3828677651
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#discussion_r2749657720
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
+> @@ -52,6 +48,8 @@
+>  
+>  - [Shoko](https://shokoanime.com), an anime management system. Available as [services.shoko](#opt-services.shoko.enable).
+>  
+> +- [services.scx_loader](https://github.com/sched-ext/scx/tree/main/tools/scx_loader), an alternative service for loading and configuring scx schedulers on boot.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```suggestion
+- [services.scx_loader](https://github.com/sched-ext/scx/tree/main/tools/scx_loader), an alternative service for loading and configuring scx schedulers on boot and dynamically.
+```
 
-Command: `nixpkgs-review pr 483250`
-Commit: [`518c7e80aba3df5dce5ac12308cf15f01a661b6b`](https://github.com/NixOS/nixpkgs/commit/518c7e80aba3df5dce5ac12308cf15f01a661b6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/518c7e80aba3df5dce5ac12308cf15f01a661b6b..pull/483250/head))
-Merge: [`d916bf1417b07be56ed4c74cfdde99bebc5dbf64`](https://github.com/NixOS/nixpkgs/commit/d916bf1417b07be56ed4c74cfdde99bebc5dbf64)
-
-Logs: https://github.com/gepbird/nixpkgs-review-gha/actions/runs/21545785044
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parseable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- parseable
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- parseable
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- parseable
+Feel free to word this differently, but we should convey the fact that it also allows for dynamic loading and configuration during runtime.
