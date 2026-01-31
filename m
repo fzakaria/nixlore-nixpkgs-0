@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gluonts: disable on python>=3.14
-Date: Sat, 31 Jan 2026 21:40:28 +0000
-Message-ID: <485730.merged.1769895628@nixpkgs.nixlore.dev>
-In-Reply-To: <485730@nixpkgs.nixlore.dev>
-References: <485730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celf: fix version, update license, remove name
+Date: Sat, 31 Jan 2026 21:40:59 +0000
+Message-ID: <485733.r3733547967@nixpkgs.nixlore.dev>
+In-Reply-To: <485733@nixpkgs.nixlore.dev>
+References: <485733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485730
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485733#pullrequestreview-3733547967
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 956ae9c6e23b75af0d3f3d1fdefe11527de31588.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
