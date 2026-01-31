@@ -1,42 +1,48 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: fix build for structuredAttrs
-Date: Sat, 31 Jan 2026 09:55:03 +0000
-Message-ID: <485586.patch.65aa52870e65@nixpkgs.nixlore.dev>
-In-Reply-To: <485586@nixpkgs.nixlore.dev>
-References: <485586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.LaTeXML: backport LaTeXML 0.9 fix for Unicode 16.0 change
+Date: Sat, 31 Jan 2026 09:56:15 +0000
+Message-ID: <485587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485586/commits/65aa52870e65defaee76c19a10ba6484627b948c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485587
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixpkgs-review/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index 74e03c8124a0..c47b880a1632 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -63,10 +63,16 @@ python3Packages.buildPythonApplication rec {
-       ++ lib.optional withGlow glow;
-     in
-     [
--      "--prefix PATH : ${lib.makeBinPath binPath}"
--      "--set-default NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
-+      "--prefix"
-+      "PATH"
-+      ":"
-+      (lib.makeBinPath binPath)
-+      "--set-default"
-+      "NIX_SSL_CERT_FILE"
-+      "${cacert}/etc/ssl/certs/ca-bundle.crt"
-       # we don't have any runtime deps but nixpkgs-review shells might inject unwanted dependencies
--      "--unset PYTHONPATH"
-+      "--unset"
-+      "PYTHONPATH"
-     ];
- 
-   postInstall = lib.optionalString withAutocomplete ''
+LaTeXML fails to build because Unicode 16.0 changed the meaning of certain categories, and once those have been included in Perl, tests started failing. I have included a small patch from the future LaTeXML 0.9 release that fixes the problem.
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485587
+base-commit: 5d302ecc408f68990d677e2f1fd09e75fed09818
