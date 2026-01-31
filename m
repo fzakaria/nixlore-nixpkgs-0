@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-30
-Date: Sat, 31 Jan 2026 15:26:59 +0000
-Message-ID: <485381.c3828711875@nixpkgs.nixlore.dev>
-In-Reply-To: <485381@nixpkgs.nixlore.dev>
-References: <485381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: 3.0.2 -> 4.0.0
+Date: Sat, 31 Jan 2026 15:34:47 +0000
+Message-ID: <485510.c3828723113@nixpkgs.nixlore.dev>
+In-Reply-To: <485510@nixpkgs.nixlore.dev>
+References: <485510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485381#issuecomment-3828711875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485510#issuecomment-3828723113
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-485381-to-release-25.11 origin/release-25.11
-cd .worktree/backport-485381-to-release-25.11
-git switch --create backport-485381-to-release-25.11
-git cherry-pick -x ea4dc72a026a0c27e50ea0007b4a08777566e8c6 ee4fd6f530f3c700420b80714776fc619da82ab3
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485510`
+Commit: `6ca6a4210f27143e0fdf365cb3595daaeb1ad362`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _2ship2harkinian
