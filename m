@@ -1,16 +1,23 @@
-From: "barracuda156" <barracuda156@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: xld 20250302: build from source
-Date: Sat, 31 Jan 2026 16:40:39 +0000
-Message-ID: <482898.c3828807030@nixpkgs.nixlore.dev>
-In-Reply-To: <482898@nixpkgs.nixlore.dev>
-References: <482898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-bisect: 0.4.1 -> 0.4.2
+Date: Sat, 31 Jan 2026 18:14:08 +0000
+Message-ID: <482718.r3733188081@nixpkgs.nixlore.dev>
+In-Reply-To: <482718@nixpkgs.nixlore.dev>
+References: <482718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482898#issuecomment-3828807030
-X-GitHub-Login: barracuda156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482718#pullrequestreview-3733188081
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@notfirecc Thank you for responding. I kinda fixed the build by now: https://github.com/macos-powerpc/powerpc-ports/commit/01f7ad6b03d67b49f6ce6fd6dd980f9498bf2adc (there are a few minor caveats, see comments in portfile, but the app works). But it would be nice if upstream or someone fixes it in a better way.
-P. S. The commit is outrageously huge simply because I had to pick an earlier upstream version of one xib, since it was broken recently. It’s not 22k LoC of my patching lol
+Approved.
+
+- Package builds and runs.
+- Upstream seemed to have abandoned the package (last commit is from Aug 9, 2024), so switching to a maintained fork seems reasonable.
+- Nothing particular stands out in [the diff](https://github.com/lheckemann/nix-bisect/compare/master...KiaraGrouwstra:nix-bisect:v0.4.2).
+
+Thanks for the fixed version!
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
