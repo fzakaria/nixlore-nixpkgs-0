@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kalker: 2.2.1 -> 2.2.2
-Date: Sat, 31 Jan 2026 02:11:22 +0000
-Message-ID: <484939.rc2748687925@nixpkgs.nixlore.dev>
-In-Reply-To: <484939.rc2743667725@nixpkgs.nixlore.dev>
-References: <484939@nixpkgs.nixlore.dev> <484939.rc2743667725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-buildtools: 8.2.1 -> 8.5.1
+Date: Sat, 31 Jan 2026 02:25:37 +0000
+Message-ID: <485034.c3827220934@nixpkgs.nixlore.dev>
+In-Reply-To: <485034@nixpkgs.nixlore.dev>
+References: <485034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484939#discussion_r2748687925
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485034#issuecomment-3827220934
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kalker/package.nix b/pkgs/by-name/ka/kalker/package.nix
-
-Oh yeah right, thanks for clarifying.
+Required for https://github.com/NixOS/nixpkgs/issues/484020
