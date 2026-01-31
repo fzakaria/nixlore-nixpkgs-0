@@ -1,140 +1,201 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] kiwix-tools: move to by-name
-Date: Sat, 31 Jan 2026 21:26:45 +0000
-Message-ID: <485734.patch.2e1ebd17be45@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] kiwix: move to by-name
+Date: Sat, 31 Jan 2026 21:26:46 +0000
+Message-ID: <485734.patch.8b8533f7c27f@nixpkgs.nixlore.dev>
 In-Reply-To: <485734@nixpkgs.nixlore.dev>
 References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/2e1ebd17be45ca4f514d9f8342a4e4fde481379a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/8b8533f7c27ff13e036d1b8ded7bed61523d3b67
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kiwix/tools.nix  | 47 -------------------------
- pkgs/by-name/ki/kiwix-tools/package.nix | 47 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 --
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/misc/kiwix/tools.nix
- create mode 100644 pkgs/by-name/ki/kiwix-tools/package.nix
+ pkgs/applications/misc/kiwix/default.nix      | 60 -------------------
+ .../misc/kiwix/remove-Werror.patch            | 12 ----
+ pkgs/by-name/ki/kiwix/package.nix             | 55 +++++++++++++++++
+ pkgs/by-name/ki/kiwix/remove-Werror.patch     | 12 ++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 67 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/misc/kiwix/default.nix
+ delete mode 100644 pkgs/applications/misc/kiwix/remove-Werror.patch
+ create mode 100644 pkgs/by-name/ki/kiwix/package.nix
+ create mode 100644 pkgs/by-name/ki/kiwix/remove-Werror.patch
 
-diff --git a/pkgs/applications/misc/kiwix/tools.nix b/pkgs/applications/misc/kiwix/tools.nix
+diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
 deleted file mode 100644
-index 9b384f0a8e1f..000000000000
---- a/pkgs/applications/misc/kiwix/tools.nix
+index 73e4fef2f132..000000000000
+--- a/pkgs/applications/misc/kiwix/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
 -  lib,
--  docopt_cpp,
--  fetchFromGitHub,
--  gitUpdater,
--  icu,
--  libkiwix,
--  meson,
--  ninja,
--  pkg-config,
 -  stdenv,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  libkiwix,
+-  pkg-config,
+-  qmake,
+-  qtbase,
+-  qtwebengine,
+-  qtsvg,
+-  qtimageformats,
+-  wrapQtAppsHook,
+-  aria2,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "kiwix-tools";
--  version = "3.7.0-unstable-2024-12-21";
+-stdenv.mkDerivation rec {
+-  pname = "kiwix";
+-  version = "2.4.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "kiwix";
--    repo = "kiwix-tools";
--    rev = "43b00419dd3f33eb644e1d83c2e802fc200b2de7";
--    hash = "sha256-Rctb6ZPTXjgSrLRB5VK4CEqYHuEPB7a+SQaNi47cxv0=";
+-    repo = "kiwix-desktop";
+-    rev = version;
+-    hash = "sha256-B3RcYr/b8pZTJV35BWuqmWbq+C2WkkcwBR0oNaUXPRw=";
 -  };
 -
+-  patches = [
+-    ./remove-Werror.patch
+-  ];
+-
 -  nativeBuildInputs = [
--    meson
--    ninja
+-    qmake
 -    pkg-config
+-    wrapQtAppsHook
 -  ];
 -
 -  buildInputs = [
--    docopt_cpp
--    icu
 -    libkiwix
+-    qtbase
+-    qtwebengine
+-    qtsvg
+-    qtimageformats
 -  ];
 -
--  passthru.updateScript = gitUpdater { };
+-  qtWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [ aria2 ]}"
+-  ];
+-
+-  passthru.updateScript = nix-update-script { };
 -
 -  meta = {
--    description = "Command line Kiwix tools";
+-    description = "Offline reader for Web content";
+-    mainProgram = "kiwix-desktop";
 -    homepage = "https://kiwix.org";
--    changelog = "https://github.com/kiwix/kiwix-tools/releases/tag/${finalAttrs.version}";
 -    license = lib.licenses.gpl3Plus;
 -    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ colinsane ];
+-    maintainers = with lib.maintainers; [ greg ];
 -  };
--})
-diff --git a/pkgs/by-name/ki/kiwix-tools/package.nix b/pkgs/by-name/ki/kiwix-tools/package.nix
+-}
+diff --git a/pkgs/applications/misc/kiwix/remove-Werror.patch b/pkgs/applications/misc/kiwix/remove-Werror.patch
+deleted file mode 100644
+index da035478b99f..000000000000
+--- a/pkgs/applications/misc/kiwix/remove-Werror.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/kiwix-desktop.pro b/kiwix-desktop.pro
+-index c1f4f93..bf10828 100644
+---- a/kiwix-desktop.pro
+-+++ b/kiwix-desktop.pro
+-@@ -27,7 +27,6 @@ QMAKE_CXXFLAGS += -std=c++17
+- QMAKE_LFLAGS +=  -std=c++17
+- 
+- !win32 {
+--    QMAKE_CXXFLAGS += -Werror
+-     equals(QT_MAJOR_VERSION, 6):equals(QT_MINOR_VERSION, 6) {
+-         # Fail the build on errors, except for 'template-id-cdtor' due to a problem with Qt headers.
+-         # This can be removed when the Ubuntu package is fixed.
+diff --git a/pkgs/by-name/ki/kiwix/package.nix b/pkgs/by-name/ki/kiwix/package.nix
 new file mode 100644
-index 000000000000..9b384f0a8e1f
+index 000000000000..4f533852df27
 --- /dev/null
-+++ b/pkgs/by-name/ki/kiwix-tools/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/ki/kiwix/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  docopt_cpp,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  icu,
-+  libkiwix,
-+  meson,
-+  ninja,
-+  pkg-config,
 +  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  libkiwix,
++  pkg-config,
++  qt6,
++  aria2,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kiwix-tools";
-+  version = "3.7.0-unstable-2024-12-21";
++stdenv.mkDerivation rec {
++  pname = "kiwix";
++  version = "2.4.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "kiwix";
-+    repo = "kiwix-tools";
-+    rev = "43b00419dd3f33eb644e1d83c2e802fc200b2de7";
-+    hash = "sha256-Rctb6ZPTXjgSrLRB5VK4CEqYHuEPB7a+SQaNi47cxv0=";
++    repo = "kiwix-desktop";
++    rev = version;
++    hash = "sha256-B3RcYr/b8pZTJV35BWuqmWbq+C2WkkcwBR0oNaUXPRw=";
 +  };
 +
++  patches = [
++    ./remove-Werror.patch
++  ];
++
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    qt6.qmake
 +    pkg-config
++    qt6.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = [
-+    docopt_cpp
-+    icu
 +    libkiwix
++    qt6.qtbase
++    qt6.qtwebengine
++    qt6.qtsvg
++    qt6.qtimageformats
 +  ];
 +
-+  passthru.updateScript = gitUpdater { };
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ aria2 ]}"
++  ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Command line Kiwix tools";
++    description = "Offline reader for Web content";
++    mainProgram = "kiwix-desktop";
 +    homepage = "https://kiwix.org";
-+    changelog = "https://github.com/kiwix/kiwix-tools/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.gpl3Plus;
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ colinsane ];
++    maintainers = with lib.maintainers; [ greg ];
 +  };
-+})
++}
+diff --git a/pkgs/by-name/ki/kiwix/remove-Werror.patch b/pkgs/by-name/ki/kiwix/remove-Werror.patch
+new file mode 100644
+index 000000000000..da035478b99f
+--- /dev/null
++++ b/pkgs/by-name/ki/kiwix/remove-Werror.patch
+@@ -0,0 +1,12 @@
++diff --git a/kiwix-desktop.pro b/kiwix-desktop.pro
++index c1f4f93..bf10828 100644
++--- a/kiwix-desktop.pro
+++++ b/kiwix-desktop.pro
++@@ -27,7 +27,6 @@ QMAKE_CXXFLAGS += -std=c++17
++ QMAKE_LFLAGS +=  -std=c++17
++ 
++ !win32 {
++-    QMAKE_CXXFLAGS += -Werror
++     equals(QT_MAJOR_VERSION, 6):equals(QT_MINOR_VERSION, 6) {
++         # Fail the build on errors, except for 'template-id-cdtor' due to a problem with Qt headers.
++         # This can be removed when the Ubuntu package is fixed.
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9afcb53fceb..c427377f8b1a 100644
+index c427377f8b1a..c7317bc0497d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10291,8 +10291,6 @@ with pkgs;
+@@ -10289,8 +10289,6 @@ with pkgs;
  
-   kiwix = qt6Packages.callPackage ../applications/misc/kiwix { };
+   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
  
--  kiwix-tools = callPackage ../applications/misc/kiwix/tools.nix { };
+-  kiwix = qt6Packages.callPackage ../applications/misc/kiwix { };
 -
    klayout = libsForQt5.callPackage ../applications/misc/klayout { };
  
