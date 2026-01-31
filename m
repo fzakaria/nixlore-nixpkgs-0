@@ -1,47 +1,35 @@
-From: "wiyba" <wiyba@users.noreply.github.com>
+From: "wiyba" <account@wiyba.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] musicpresence: init at 2.3.6
-Date: Sat, 31 Jan 2026 23:06:37 +0000
-Message-ID: <485766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add wiyba
+Date: Sat, 31 Jan 2026 23:06:38 +0000
+Message-ID: <485766.patch.d1858c5b2d60@nixpkgs.nixlore.dev>
+In-Reply-To: <485766@nixpkgs.nixlore.dev>
+References: <485766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485766/commits/d1858c5b2d607d7ce15352b26b0ab98fa49924ec
 X-GitHub-Login: wiyba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds [musicpresence](https://github.com/ungive/discord-music-presence) - Discord RPC music status, supporting 100+ media players with album art and playback progress display. Binary package using the official release tarball.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485766
-base-commit: 1f179f2f9bd43fb26ae6aa01fb1cc2785f465bca
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd46bd25461c..5a5b106c824f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30257,6 +30257,12 @@
+     githubId = 36118348;
+     keys = [ { fingerprint = "69C9 876B 5797 1B2E 11C5  7C39 80A1 F76F C9F9 54AE"; } ];
+   };
++  wiyba = {
++    name = "Dmitry Shmakov";
++    email = "contact@wiyba.org";
++    github = "wiyba";
++    githubId = 81859776;
++  };
+   wizardlink = {
+     name = "wizardlink";
+     email = "contact@thewizard.link";
