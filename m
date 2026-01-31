@@ -1,182 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.keras: 3.13.1 -> 3.13.2
-Date: Sat, 31 Jan 2026 19:20:31 +0000
-Message-ID: <485599.c3829127874@nixpkgs.nixlore.dev>
-In-Reply-To: <485599@nixpkgs.nixlore.dev>
-References: <485599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-patchelf: add --enforce-priority option
+Date: Sat, 31 Jan 2026 19:22:11 +0000
+Message-ID: <485705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485599#issuecomment-3829127874
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485705
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+With the issues I was having with the `terraria-server` and the [bugfix PR I made for auto-patchelf](https://github.com/NixOS/nixpkgs/pull/485011), I've been thinking about the core issue I was having, and came up with a potential feature for auto-patchelf that would simplify it significantly.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[The standard for the `.note.dlopen` section](https://uapi-group.org/specifications/specs/elf_dlopen_metadata/) specifies an optional priority field with three potential values: required, recommended, and suggested (with recommended being the assumed default if it isn't specified). Currently, the only way to ignore a missing library of any priority is to list it in the ignore list, but it's likely that all the libraries with the same priority will want to be required or ignored together. For example, a library with a bunch of suggested dependencies may simply want to be ignored for a "minimal" install.
 
-Command: `nixpkgs-review pr 485599`
-Commit: `451127f1b0712d20b6cc100c08aad94dc90f24d9`
+This PR adds a new command-line option for this tool I've named `--enforce-priority` (the name can be changed if someone comes up with a better one), which sets a minimum priority level that will cause auto-patchelf to error if it's missing. So `--enforce-priority=required` will only error for required dependencies, `--enforce-priority=recommended` will error for required or recommended dependencies, and `--enforce-priority=suggested` (the default) will error for any dependencies. All dependencies from the `.dynamic` section are treated as required dependencies, and this option does not provide a means of ignoring missing required dependencies (the ignore list can be used if that's somehow needed).
 
----
-### `x86_64-linux`
+This is intended to act as a simpler option for ignoring missing optional dependencies. For example, patching a pre-built SDL3 for a headless setup (with my bugfix PR) requires [all of these ignores](https://github.com/NixOS/nixpkgs/blob/0800dace4d65e2b9db2084dfc33c2aba9ecc29b5/pkgs/by-name/te/terraria-server/package.nix#L46-L78), whereas with this PR, the same thing can be achieved with `autoPatchelfFlags = [ "--enforce-priority=required" ];`. (Note, this doesn't *replace* my other PR, but will probably require a rebase of one if the other is merged.)
 
-  :white_check_mark: 78 packages built:
+## Things done
 
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.clu
-- python313Packages.clu.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.distrax
-- python313Packages.distrax.dist
-- python313Packages.dm-sonnet
-- python313Packages.dm-sonnet.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.rlax
-- python313Packages.rlax.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensorflow-probability
-- python313Packages.tensorflow-probability.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 72 packages built:
-
-- minari (python313Packages.minari)
-- minari.dist (python313Packages.minari.dist)
-- python313Packages.ale-py
-- python313Packages.ale-py.dist
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.dalle-mini
-- python313Packages.dalle-mini.dist
-- python313Packages.deepface
-- python313Packages.deepface.dist
-- python313Packages.distrax
-- python313Packages.distrax.dist
-- python313Packages.edward
-- python313Packages.edward.dist
-- python313Packages.evosax
-- python313Packages.evosax.dist
-- python313Packages.flax
-- python313Packages.flax.dist
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.gymnasium
-- python313Packages.gymnasium.dist
-- python313Packages.keras
-- python313Packages.keras.dist
-- python313Packages.lerobot
-- python313Packages.lerobot.dist
-- python313Packages.mhcflurry
-- python313Packages.mhcflurry.dist
-- python313Packages.mtcnn
-- python313Packages.mtcnn.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-- python313Packages.pettingzoo
-- python313Packages.pettingzoo.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-- python313Packages.pytensor
-- python313Packages.pytensor.dist
-- python313Packages.retinaface
-- python313Packages.retinaface.dist
-- python313Packages.rlax
-- python313Packages.rlax.dist
-- python313Packages.shimmy
-- python313Packages.shimmy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.stable-baselines3
-- python313Packages.stable-baselines3.dist
-- python313Packages.tensorflow-probability
-- python313Packages.tensorflow-probability.dist
-- python313Packages.tianshou
-- python313Packages.tianshou.dist
-- python313Packages.tyro
-- python313Packages.tyro.dist
-- python313Packages.unsloth
-- python313Packages.unsloth-zoo
-- python313Packages.unsloth-zoo.dist
-- python313Packages.unsloth.dist
-- python313Packages.vmas
-- python313Packages.vmas.dist
-- python313Packages.vqgan-jax
-- python313Packages.vqgan-jax.dist
-- python313Packages.waymax
-- python313Packages.waymax.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/485705
+base-commit: f87d02ce0c3e73e60305e95de2a7276bf2239650
