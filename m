@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] imagemagick: fix cross compile
-Date: Sat, 31 Jan 2026 08:05:43 +0000
-Message-ID: <474586.r3732013195@nixpkgs.nixlore.dev>
-In-Reply-To: <474586@nixpkgs.nixlore.dev>
-References: <474586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 0.14.1 -> 0.15.2; stalwart-mail.webadmin: 0.1.32 -> 0.1.35
+Date: Sat, 31 Jan 2026 08:31:18 +0000
+Message-ID: <474810.c3827877840@nixpkgs.nixlore.dev>
+In-Reply-To: <474810@nixpkgs.nixlore.dev>
+References: <474810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474586#pullrequestreview-3732013195
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474810#issuecomment-3827877840
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Done in #482422.
