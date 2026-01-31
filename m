@@ -1,36 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xmedcon: 0.25.3 -> 0.26.0
-Date: Sat, 31 Jan 2026 12:40:59 +0000
-Message-ID: <485613.patch.d36aaad7c4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xmedcon: fix cross
+Date: Sat, 31 Jan 2026 12:41:00 +0000
+Message-ID: <485613.patch.0b2880305ea7@nixpkgs.nixlore.dev>
 In-Reply-To: <485613@nixpkgs.nixlore.dev>
 References: <485613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485613/commits/d36aaad7c4fe3020ca3591072ab20058e58520dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485613/commits/0b2880305ea7dd06a48aa2f518bca75b85733223
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmedcon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xm/xmedcon/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/xm/xmedcon/package.nix b/pkgs/by-name/xm/xmedcon/package.nix
-index af94d8759138..792596c46fb8 100644
+index 792596c46fb8..638fb3b0dde3 100644
 --- a/pkgs/by-name/xm/xmedcon/package.nix
 +++ b/pkgs/by-name/xm/xmedcon/package.nix
-@@ -12,11 +12,11 @@
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  buildPackages,
+   fetchurl,
+   gtk3,
+   glib,
+@@ -31,6 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
+     wrapGAppsHook3
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xmedcon";
--  version = "0.25.3";
-+  version = "0.26.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/xmedcon/xmedcon-${finalAttrs.version}.tar.bz2";
--    sha256 = "sha256-9VrTQP614tIrmZRm9bSpmlXqCbMPzqvhv222eFiKS4M=";
-+    sha256 = "sha256-dtyNFAMoojblECXysuAKAhJw2ao6kdEke+DC8JBROws=";
-   };
- 
-   buildInputs = [
++  # xmedcon looks also for a host c compiler when cross-compiling
++  # otherwise you obtain following error message:
++  # "error: no acceptable C compiler found in $PATH"
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++  ];
++
+   meta = {
+     description = "Open source toolkit for medical image conversion";
+     homepage = "https://xmedcon.sourceforge.net/";
