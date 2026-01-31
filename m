@@ -1,71 +1,51 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] nixos/gitea-actions-runner: move helper functions to a scoped let-in statement in config
-Date: Sat, 31 Jan 2026 11:13:21 +0000
-Message-ID: <485596.patch.3f792e48e4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] nixos/gitea-actions-runner: use lib functions consistently
+Date: Sat, 31 Jan 2026 11:13:22 +0000
+Message-ID: <485596.patch.717e8437dbb0@nixpkgs.nixlore.dev>
 In-Reply-To: <485596@nixpkgs.nixlore.dev>
 References: <485596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596/commits/3f792e48e4dd2e0bc266c5e4de3d4ad8dfb60cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596/commits/717e8437dbb0d68c8808e576160da835907a2a6a
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This removes two functions called using `lib.*` instead of from the inherit header.
+
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../gitea-actions-runner.nix                  | 34 +++++++++----------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ .../services/continuous-integration/gitea-actions-runner.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-index 31051da35ec7..58bc2d6664c3 100644
+index 58bc2d6664c3..9adac752f224 100644
 --- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
 +++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-@@ -34,24 +34,6 @@ let
-   cfg = config.services.gitea-actions-runner;
- 
+@@ -15,6 +15,7 @@ let
+     hasInfix
+     hasSuffix
+     literalExpression
++    maintainers
+     mapAttrs'
+     mkEnableOption
+     mkIf
+@@ -36,7 +37,7 @@ let
    settingsFormat = pkgs.formats.yaml { };
--
--  # Check whether any runner instance label requires a container runtime
--  # Empty label strings result in the upstream defined defaultLabels, which require docker
--  # https://gitea.com/gitea/act_runner/src/tag/v0.1.5/internal/app/cmd/register.go#L93-L98
--  hasDockerScheme =
--    instance: instance.labels == [ ] || any (label: hasInfix ":docker:" label) instance.labels;
--  wantsContainerRuntime = any hasDockerScheme (attrValues cfg.instances);
--
--  hasHostScheme = instance: any (label: hasSuffix ":host" label) instance.labels;
--
--  # provide shorthands for whether container runtimes are enabled
--  hasDocker = config.virtualisation.docker.enable;
--  hasPodman = config.virtualisation.podman.enable;
--
--  tokenXorTokenFile =
--    instance:
--    (instance.token == null && instance.tokenFile != null)
--    || (instance.token != null && instance.tokenFile == null);
  in
  {
-   meta.maintainers = with lib.maintainers; [
-@@ -174,6 +156,22 @@ in
-   config = mkMerge [
-     (mkIf (cfg.instances != { }) (
-       let
-+        tokenXorTokenFile =
-+          instance:
-+          (instance.token == null && instance.tokenFile != null)
-+          || (instance.token != null && instance.tokenFile == null);
-+
-+        # Check whether any runner instance label requires a container runtime.
-+        # Empty label strings result in the upstream defined defaultLabels, which require docker.
-+        # https://gitea.com/gitea/act_runner/src/tag/v0.1.5/internal/app/cmd/register.go#L93-L98
-+        hasDockerScheme =
-+          instance: instance.labels == [ ] || any (label: hasInfix ":docker:" label) instance.labels;
-+        wantsContainerRuntime = any hasDockerScheme (attrValues cfg.instances);
-+
-+        # provide shorthands for whether container runtimes are enabled and whether host execution is possible.
-+        hasDocker = config.virtualisation.docker.enable;
-+        hasPodman = config.virtualisation.podman.enable;
-+        hasHostScheme = instance: any (label: hasSuffix ":host" label) instance.labels;
-       in
-       {
-         assertions = [
+-  meta.maintainers = with lib.maintainers; [
++  meta.maintainers = with maintainers; [
+     hexa
+   ];
+ 
+@@ -227,7 +228,7 @@ in
+                   [
+                     coreutils
+                   ]
+-                  ++ lib.optionals wantsHost instance.hostPackages;
++                  ++ optionals wantsHost instance.hostPackages;
+                 serviceConfig = {
+                   DynamicUser = true;
+                   User = "gitea-runner";
