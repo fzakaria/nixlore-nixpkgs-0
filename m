@@ -1,19 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{calysto-scheme,yasi}: drop
-Date: Sat, 31 Jan 2026 19:45:09 +0000
-Message-ID: <483801.c3829189285@nixpkgs.nixlore.dev>
-In-Reply-To: <483801@nixpkgs.nixlore.dev>
-References: <483801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
+Date: Sat, 31 Jan 2026 20:01:54 +0000
+Message-ID: <483705.rc2749947497@nixpkgs.nixlore.dev>
+In-Reply-To: <483705.rc2748263616@nixpkgs.nixlore.dev>
+References: <483705@nixpkgs.nixlore.dev> <483705.rc2748263616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483801#issuecomment-3829189285
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#discussion_r2749947497
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A handful of packages depend on it.
+> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+> @@ -14,26 +18,48 @@
+> [...]
+>      installShellFiles
+>      makeBinaryWrapper
+>      pkg-config
+>    ];
+>  
+> -  buildInputs = [ openssl ];
+> +  buildInputs = [
+> +    libclang.lib
 
-Isn't that only calysto-scheme?
-
-Looking at [upstream](https://github.com/Calysto/calysto_scheme) (no activity since May 2023), the fact that both packages are unmaintained, and calysto-scheme being a leaf package, I'd say we can probably drop both.
+In `buildInputs`, use `libclang`. In `env.LIBCLANG_PATH`, stick to `lib.getLib libclang`.
