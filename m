@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-quick-settings: 1.3.0 -> 1.4.0
-Date: Sat, 31 Jan 2026 06:04:41 +0000
-Message-ID: <485446.merged.1769839481@nixpkgs.nixlore.dev>
-In-Reply-To: <485446@nixpkgs.nixlore.dev>
-References: <485446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] suitesparse: 7.10.0 -> 7.14.1
+Date: Sat, 31 Jan 2026 06:35:05 +0000
+Message-ID: <485208.rc2749106161@nixpkgs.nixlore.dev>
+In-Reply-To: <485208.rc2748836903@nixpkgs.nixlore.dev>
+References: <485208@nixpkgs.nixlore.dev> <485208.rc2748836903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485446
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485208#discussion_r2749106161
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0a09f084e37c2b35779cb4d990cce0c6981eb2d.
+> diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+
+Why not let it search until it finds an available implementation? Why specify it directly?
