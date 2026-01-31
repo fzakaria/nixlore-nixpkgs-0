@@ -1,40 +1,38 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.cryptography: 46.0.3 -> 46.0.4
-Date: Sat, 31 Jan 2026 00:38:57 +0000
-Message-ID: <485516.patch.15a77549d27a@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] routedns: 0.1.131 -> 0.1.133
+Date: Sat, 31 Jan 2026 00:38:58 +0000
+Message-ID: <485516.patch.f02f94b8dc6a@nixpkgs.nixlore.dev>
 In-Reply-To: <485516@nixpkgs.nixlore.dev>
 References: <485516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/15a77549d27acf6ce7b86d3b4463094574e3100c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/f02f94b8dc6aac68ff74f317004f0b435627683e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v46-0-4
 ---
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
+ pkgs/by-name/ro/routedns/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 61a65b165fc5..debc1dc8cb5c 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/by-name/ro/routedns/package.nix b/pkgs/by-name/ro/routedns/package.nix
+index c4fb11df49b8..16c3a3d2b87c 100644
+--- a/pkgs/by-name/ro/routedns/package.nix
++++ b/pkgs/by-name/ro/routedns/package.nix
+@@ -7,13 +7,13 @@
  
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "46.0.3";
-+  version = "46.0.4";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "routedns";
+-  version = "0.1.131";
++  version = "0.1.133";
  
    src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-6t7f/BaMkA24MY05B7aYa0myxnCjrCsh1qk6RgAjeQc=";
-+    hash = "sha256-vT99F/wmd/ipgASmIcQITXNgng69Nn7cN66W2cXOzZY=";
+     owner = "folbricht";
+     repo = "routedns";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-KrRazsjNBsHWdkmJYeNmHDNAorAV5NuneumevChEuDQ=";
++    hash = "sha256-nibq+wHwwyFodNjWFLu5V/y4IFUAm/exWJ1nUjyHHdw=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+   vendorHash = "sha256-woInU618JPwVxGDJDZQ6+j9wY6qNSB5Xu8wXf7s2qvQ=";
