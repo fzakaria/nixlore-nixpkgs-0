@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: 02.03.01.51 -> 02.04.00.70
-Date: Sat, 31 Jan 2026 08:29:17 +0000
-Message-ID: <462930.closed.1769848157@nixpkgs.nixlore.dev>
-In-Reply-To: <462930@nixpkgs.nixlore.dev>
-References: <462930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okta-aws-cli: 2.5.0 -> 2.5.2
+Date: Sat, 31 Jan 2026 18:08:31 +0000
+Message-ID: <462826.merged.1769882911@nixpkgs.nixlore.dev>
+In-Reply-To: <462826@nixpkgs.nixlore.dev>
+References: <462826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462826
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3830840cf0e4b2a95127ea7d06ee5f30260e09ec.
