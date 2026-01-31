@@ -1,15 +1,24 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: 0.13.1 -> 0.13.2
-Date: Sat, 31 Jan 2026 14:23:48 +0000
-Message-ID: <485620.c3828615196@nixpkgs.nixlore.dev>
-In-Reply-To: <485620@nixpkgs.nixlore.dev>
-References: <485620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] kanboard: 1.2.48 -> 1.2.49
+Date: Sat, 31 Jan 2026 14:25:07 +0000
+Message-ID: <485638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485620#issuecomment-3828615196
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #479385.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485638
+base-commit: 183799a349485a1018c046a008fcd1234a296c94
