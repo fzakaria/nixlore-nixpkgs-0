@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] models-dev: 0-unstable-2026-01-24 -> 0-unstable-2026-01-30
-Date: Sat, 31 Jan 2026 19:21:37 +0000
-Message-ID: <485371.c3829130210@nixpkgs.nixlore.dev>
-In-Reply-To: <485371@nixpkgs.nixlore.dev>
-References: <485371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencode: 1.1.41 -> 1.1.47
+Date: Sat, 31 Jan 2026 19:22:32 +0000
+Message-ID: <485439.c3829132229@nixpkgs.nixlore.dev>
+In-Reply-To: <485439@nixpkgs.nixlore.dev>
+References: <485439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485371#issuecomment-3829130210
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485439#issuecomment-3829132229
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly 😄
+> @graham33 Mmh, weird that building worked for you.
+
+Did you try the latest commit (it has different hashes for Darwin vs Linux)?
