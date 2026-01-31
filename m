@@ -1,60 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxPackages: 6.12 -> 6.18
-Date: Sat, 31 Jan 2026 04:01:17 +0000
-Message-ID: <485549.patch.efcd42d1bd87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_hardened: pin to linux_6_12_hardened
+Date: Sat, 31 Jan 2026 04:01:18 +0000
+Message-ID: <485549.patch.c9ddb6dbcb69@nixpkgs.nixlore.dev>
 In-Reply-To: <485549@nixpkgs.nixlore.dev>
 References: <485549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485549/commits/efcd42d1bd8755589b48d3b7c24cad5384230b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485549/commits/c9ddb6dbcb69474e28cc80d14f057d00ef03ffb1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 +-
- nixos/modules/tasks/filesystems/bcachefs.nix      | 3 ---
- pkgs/top-level/linux-kernels.nix                  | 2 +-
- 3 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/top-level/linux-kernels.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 2396dcef6fa3..83e38523f57c 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -4,7 +4,7 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- The default kernel package has been updated from 6.12 to 6.18. All supported kernels remain available.
- 
- ## New Modules {#sec-release-26.05-new-modules}
- 
-diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-index d6d08f232738..481773991206 100644
---- a/nixos/modules/tasks/filesystems/bcachefs.nix
-+++ b/nixos/modules/tasks/filesystems/bcachefs.nix
-@@ -242,9 +242,6 @@ in
-           }
-         ];
- 
--        # Use LTS that bcachefs is compatible with.
--        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_18;
--
-         # needed for systemd-remount-fs
-         system.fsPackages = [ cfg.package ];
-         services.udev.packages = [ cfg.package ];
 diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 25903de56d17..553e76c88f98 100644
+index 553e76c88f98..ee208018b454 100644
 --- a/pkgs/top-level/linux-kernels.nix
 +++ b/pkgs/top-level/linux-kernels.nix
-@@ -812,7 +812,7 @@ in
-   );
+@@ -278,7 +278,7 @@ in
  
-   packageAliases = {
--    linux_default = packages.linux_6_12;
-+    linux_default = packages.linux_6_18;
-     # Update this when adding the newest kernel major version!
-     linux_latest = packages.linux_6_19;
-     linux_rt_default = packages.linux_rt_5_15;
+         linux_6_12_hardened = hardenedKernelFor kernels.linux_6_12 { };
+ 
+-        linux_hardened = hardenedKernelFor packageAliases.linux_default.kernel { };
++        linux_hardened = linux_6_12_hardened;
+       }
+       // lib.optionalAttrs config.allowAliases {
+         linux_libre = throw "linux_libre has been removed due to lack of maintenance";
