@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 5.0.2 -> 5.1.1
-Date: Fri, 30 Jan 2026 23:17:26 +0000
-Message-ID: <449308.closed.1769815046@nixpkgs.nixlore.dev>
-In-Reply-To: <449308@nixpkgs.nixlore.dev>
-References: <449308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] android-image-kitchen: init at 0-unstable-2025-10-17
+Date: Sat, 31 Jan 2026 05:55:14 +0000
+Message-ID: <449137.c3827596722@nixpkgs.nixlore.dev>
+In-Reply-To: <449137@nixpkgs.nixlore.dev>
+References: <449137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449308
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449137#issuecomment-3827596722
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Probably needs a rebase against master, currently failing eval (due to something unrelated).
