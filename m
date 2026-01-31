@@ -1,13 +1,13 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oxdraw: init at 0.2.0
-Date: Sat, 31 Jan 2026 14:24:43 +0000
-Message-ID: <483951.rc2749617357@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 14:33:54 +0000
+Message-ID: <483951.rc2749626231@nixpkgs.nixlore.dev>
 In-Reply-To: <483951.rc2747874256@nixpkgs.nixlore.dev>
 References: <483951@nixpkgs.nixlore.dev> <483951.rc2747874256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483951#discussion_r2749617357
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483951#discussion_r2749626231
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  let
 > +    frontend = buildNpmPackage {
 
-Hm... my only concern with having `let in` and `finalAttrs` is that it might not be the best thing to do as it could introduce infinite recursion problems in the future. I think someone else with more knowledge of this should comment on this but I'm saying this looks fine from my side for now.
+Hm, how do you suppose this could lead to recursion issues? At least right now the chain is `finalAttrs.src`/`version` -> `frontend` -> `finalAttrs.env.OXDRAW_BUNDLED_WEB_DIST` and I don't see how any normal changes would create cycles there
