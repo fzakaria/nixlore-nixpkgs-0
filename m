@@ -1,25 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
-Date: Sat, 31 Jan 2026 18:41:09 +0000
-Message-ID: <485596.r3733236533@nixpkgs.nixlore.dev>
-In-Reply-To: <485596@nixpkgs.nixlore.dev>
-References: <485596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noriskclient-launcher-unwrapped: 0.6.17 -> 0.6.19
+Date: Sat, 31 Jan 2026 18:41:26 +0000
+Message-ID: <485665.c3829033513@nixpkgs.nixlore.dev>
+In-Reply-To: <485665@nixpkgs.nixlore.dev>
+References: <485665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#pullrequestreview-3733236533
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485665#issuecomment-3829033513
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Not only does this PR so far bypass the existing module maintainer and parties involved, it also shows a complete lack of context, prior and ongoing discussions and work.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-I am thankful I somehow found this PR before merging, as otherwise this would have likely lead to an immediate revert.
+Command: `nixpkgs-review pr 485665`
+Commit: [`c1663a924aaf3a1c785a6e278171b2db75e4a10e`](https://github.com/NixOS/nixpkgs/commit/c1663a924aaf3a1c785a6e278171b2db75e4a10e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1663a924aaf3a1c785a6e278171b2db75e4a10e..pull/485665/head))
+Merge: [`a59daa7eda7d1721b0e64a5f7a4196e1c7ccb9b4`](https://github.com/NixOS/nixpkgs/commit/a59daa7eda7d1721b0e64a5f7a4196e1c7ccb9b4)
 
-I get that there are many different understandings of ownership in nixpkgs. But at an absolute minimum, please don't just ping pong PRs between you and your buddy without at least review requesting the existing `meta.maintainers`.
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21547493028
 
-Major parts of this actively conflict with ongoing work, I am sorry.
+---
+### `x86_64-linux`
 
-I am blocking this as quasi co-maintainer of `nixos/gitea-actions-runner` alongside @mweinelt and on behalf of the Forgejo team (@adamcstephens, @bendlas, @christoph-heiss, @NyCodeGHG, @pyrox0, @tebriel).
+  :white_check_mark: 2 packages built:
+
+- noriskclient-launcher
+- noriskclient-launcher-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- noriskclient-launcher
+- noriskclient-launcher-unwrapped
