@@ -1,49 +1,35 @@
-From: "kggx" <kggx@users.noreply.github.com>
+From: "kggx" <v36qpk0d@b-raum.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] databricks-cli: 0.278 -> 0.286
-Date: Sat, 31 Jan 2026 08:22:07 +0000
-Message-ID: <485576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add kggx
+Date: Sat, 31 Jan 2026 08:22:08 +0000
+Message-ID: <485576.patch.f1f97f83e1a8@nixpkgs.nixlore.dev>
+In-Reply-To: <485576@nixpkgs.nixlore.dev>
+References: <485576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485576/commits/f1f97f83e1a8f82a6ea5fe07b349e20b2321ed69
 X-GitHub-Login: kggx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- Updated databricks-cli to v0.286.0 (https://github.com/databricks/cli/releases/tag/v0.286.0)
-- Added module `tools/testmask` to `excludedPackages`
-- Added test `TestCacheDirEnvVar` to `checkFlags`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485576
-base-commit: 4c12df005d306500a5bf14af515afffce835c71c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1b2fcb922bec..91240710c2f9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13681,6 +13681,12 @@
+     githubId = 546087;
+     name = "Kristoffer K. Føllesdal";
+   };
++  kggx = {
++    email = "kggx@pm.me";
++    github = "kggx";
++    githubId = 31655619;
++    name = "kggx";
++  };
+   kgtkr = {
+     email = "contact@kgtkr.net";
+     github = "kgtkr";
