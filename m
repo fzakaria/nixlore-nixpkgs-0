@@ -1,50 +1,39 @@
-From: "villor" <villor@users.noreply.github.com>
+From: "villor" <villor94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/glance: wait for `network-online.target`
-Date: Sat, 31 Jan 2026 14:43:40 +0000
-Message-ID: <485644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/glance: wait for `network-online.target`
+Date: Sat, 31 Jan 2026 14:43:41 +0000
+Message-ID: <485644.patch.1cc7c5b06df7@nixpkgs.nixlore.dev>
+In-Reply-To: <485644@nixpkgs.nixlore.dev>
+References: <485644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485644/commits/1cc7c5b06df7fb83a398c069ef552ddc67df527e
 X-GitHub-Login: villor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The glance service fails to start if the network is not up. The current reliance on `network.target` is insufficient and may cause failure to start during boot. `network-online.target` is a better choice.
+The glance service fails to start if the network is not up. The current
+reliance on `network.target` is insufficient and may cause failure to
+start during boot. `network-online.target` is a better choice.
 
 See: https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485644
-base-commit: 0a4163f728e0509974ee9a672f6fab413760bb3c
+ nixos/modules/services/web-apps/glance.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
+index 016fb9f7d993..305d32c65967 100644
+--- a/nixos/modules/services/web-apps/glance.nix
++++ b/nixos/modules/services/web-apps/glance.nix
+@@ -162,9 +162,10 @@ in
+     systemd.services.glance = {
+       description = "Glance feed dashboard server";
+       wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
+       # adding nss-user-lookup.target is a fix for https://github.com/NixOS/nixpkgs/issues/409348
+       after = [
+-        "network.target"
++        "network-online.target"
+         "nss-user-lookup.target"
+       ];
+       requires = [
