@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-schema-diff: only build the pg-schema-diff binary
-Date: Sat, 31 Jan 2026 19:11:12 +0000
-Message-ID: <480117.c3829099602@nixpkgs.nixlore.dev>
-In-Reply-To: <480117@nixpkgs.nixlore.dev>
-References: <480117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: fix plugin module flags and update environment variable
+Date: Sat, 31 Jan 2026 19:27:11 +0000
+Message-ID: <480381.merged.1769887631@nixpkgs.nixlore.dev>
+In-Reply-To: <480381@nixpkgs.nixlore.dev>
+References: <480381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480117#issuecomment-3829099602
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480381
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6346
+Merged into master as d685b4f0d1f374d3f0a6c0fcb198be76011c3dc4.
