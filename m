@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-latex: 0-unstable-2025-04-04 -> firstrelease
-Date: Sat, 31 Jan 2026 15:43:47 +0000
-Message-ID: <485609.closed.1769874227@nixpkgs.nixlore.dev>
-In-Reply-To: <485609@nixpkgs.nixlore.dev>
-References: <485609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] electron-fiddle: unpin electron
+Date: Sat, 31 Jan 2026 15:44:41 +0000
+Message-ID: <485641.merged.1769874281@nixpkgs.nixlore.dev>
+In-Reply-To: <485641@nixpkgs.nixlore.dev>
+References: <485641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485609
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485641
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 96f24854554b1284b95de5ef038b69bc6fff3da6.
