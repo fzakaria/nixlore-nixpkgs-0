@@ -1,15 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] haskellPackages: stackage LTS 24.26 -> LTS 24.27
-Date: Fri, 30 Jan 2026 21:07:52 +0000
-Message-ID: <478767.merged.1769807272@nixpkgs.nixlore.dev>
-In-Reply-To: <478767@nixpkgs.nixlore.dev>
-References: <478767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yara-x: 1.10.0 -> 1.12.0
+Date: Sat, 31 Jan 2026 03:33:05 +0000
+Message-ID: <478742.c3827354798@nixpkgs.nixlore.dev>
+In-Reply-To: <478742@nixpkgs.nixlore.dev>
+References: <478742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478767
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478742#issuecomment-3827354798
+X-GitHub-Login: hexadecimalDinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 471bed913e1f374029394e31a5f7eaac1d2ab492.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 478742`
+Commit: `786d9ecd27d9e0875e96d2794427d58049652ec7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.yara-x
+- python313Packages.yara-x.dist
+- python314Packages.yara-x
+- python314Packages.yara-x.dist
