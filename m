@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: 0.9.27 -> 0.9.28
-Date: Sat, 31 Jan 2026 11:21:04 +0000
-Message-ID: <485280.c3828173928@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 11:22:14 +0000
+Message-ID: <485280.c3828174888@nixpkgs.nixlore.dev>
 In-Reply-To: <485280@nixpkgs.nixlore.dev>
 References: <485280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485280#issuecomment-3828173928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485280#issuecomment-3828174888
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
