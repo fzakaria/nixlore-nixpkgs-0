@@ -1,39 +1,50 @@
-From: "MCB-SMART-BOY" <mcb2720838051@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neve: format build flags
-Date: Sat, 31 Jan 2026 13:34:50 +0000
-Message-ID: <485624.patch.a95d28b98a67@nixpkgs.nixlore.dev>
-In-Reply-To: <485624@nixpkgs.nixlore.dev>
-References: <485624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wyoming-piper: 2.1.2 -> 2.2.1
+Date: Sat, 31 Jan 2026 13:37:19 +0000
+Message-ID: <485625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485624/commits/a95d28b98a672e4cb7a0f75b1e705596cd35de41
-X-GitHub-Login: MCB-SMART-BOY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485625
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neve/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+https://github.com/rhasspy/wyoming-piper/blob/refs/tags/v2.2.1/CHANGELOG.md
+https://github.com/OHF-Voice/piper1-gpl/releases/tag/v1.4.0
+https://github.com/OHF-Voice/sentence-stream/blob/v1.3.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ne/neve/package.nix b/pkgs/by-name/ne/neve/package.nix
-index bf687926d055..474e36a9e6ef 100644
---- a/pkgs/by-name/ne/neve/package.nix
-+++ b/pkgs/by-name/ne/neve/package.nix
-@@ -18,8 +18,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-c5SwgLMHEuXoR11QACUHnMy9paQsNFXLcoVQfXdrLQo=";
- 
--  cargoBuildFlags = [ "--package" "neve" ];
--  cargoTestFlags = [ "--package" "neve" ];
-+  cargoBuildFlags = [
-+    "--package"
-+    "neve"
-+  ];
-+  cargoTestFlags = [
-+    "--package"
-+    "neve"
-+  ];
-   doCheck = false;
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485625
+base-commit: 31db8921ae8b93f0f51b4aab3fe82304c4ffc53c
