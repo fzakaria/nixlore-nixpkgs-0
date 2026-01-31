@@ -1,76 +1,57 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.statsmodels: 0.14.5 -> 0.14.6
-Date: Sat, 31 Jan 2026 21:36:18 +0000
-Message-ID: <485739.patch.b2d7ee373163@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.plotnine: 0.15.2 -> 0.15.3
+Date: Sat, 31 Jan 2026 21:36:19 +0000
+Message-ID: <485739.patch.63f7956c0432@nixpkgs.nixlore.dev>
 In-Reply-To: <485739@nixpkgs.nixlore.dev>
 References: <485739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485739/commits/b2d7ee373163f1dc27eaf6137c141e59723a0d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485739/commits/63f7956c0432e592fdb4e4a2d3a92d419552ec24
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/statsmodels/statsmodels/releases/tag/v0.14.6
----
- .../python-modules/statsmodels/default.nix    | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+Diff: https://github.com/has2k1/plotnine/compare/v0.15.2...v0.15.3
 
-diff --git a/pkgs/development/python-modules/statsmodels/default.nix b/pkgs/development/python-modules/statsmodels/default.nix
-index c9111049f9ef..3caf52a419c9 100644
---- a/pkgs/development/python-modules/statsmodels/default.nix
-+++ b/pkgs/development/python-modules/statsmodels/default.nix
-@@ -1,26 +1,32 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-   cython,
--  fetchPypi,
-   numpy,
--  packaging,
--  pandas,
--  patsy,
-   scipy,
-   setuptools,
-   setuptools-scm,
--  stdenv,
-+
-+  # dependencies
-+  packaging,
-+  pandas,
-+  patsy,
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.15.3
+---
+ pkgs/development/python-modules/plotnine/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index 0a71ca5c0759..51d4ab2ed56c 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -21,16 +21,16 @@
+   writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "statsmodels";
--  version = "0.14.5";
-+  version = "0.14.6";
+   pname = "plotnine";
+-  version = "0.15.2";
++  version = "0.15.3";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3iYOWMzP0s7d+DW1WjVyM9bKhToapPkPdVOlLMccbd8=";
-+  src = fetchFromGitHub {
-+    owner = "statsmodels";
-+    repo = "statsmodels";
+   src = fetchFromGitHub {
+     owner = "has2k1";
+     repo = "plotnine";
+-    tag = "v${version}";
+-    hash = "sha256-JjSBcPRMmxAIoQsr8ESfgcf+EWBLsq1H+q56iyD3X84=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Rr+7vQ+nx8XihoQQECqHlDKvk7xRTdCpQTzs5pBbqmk=";
++    hash = "sha256-nhFod9jhadKfQ8SW2RPNc8u+4gkWNDZRcnDcN5xVk54=";
    };
  
-   postPatch = ''
-@@ -59,7 +65,7 @@ buildPythonPackage rec {
+   build-system = [ setuptools-scm ];
+@@ -114,8 +114,8 @@ buildPythonPackage rec {
    meta = {
-     description = "Statistical computations and models for use with SciPy";
-     homepage = "https://www.github.com/statsmodels/statsmodels";
--    changelog = "https://github.com/statsmodels/statsmodels/releases/tag/v${version}";
-+    changelog = "https://github.com/statsmodels/statsmodels/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
+     description = "Grammar of graphics for Python";
+     homepage = "https://plotnine.readthedocs.io/";
+-    changelog = "https://github.com/has2k1/plotnine/releases/tag/${src.tag}";
++    changelog = "https://github.com/has2k1/plotnine/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ onny ];
    };
 -}
 +})
