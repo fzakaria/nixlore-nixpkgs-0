@@ -1,31 +1,24 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] graphicsmagick: add ambossmann as maintainer
-Date: Sat, 31 Jan 2026 12:39:24 +0000
-Message-ID: <485611.patch.7b941e14e91e@nixpkgs.nixlore.dev>
-In-Reply-To: <485611@nixpkgs.nixlore.dev>
-References: <485611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] uv: 0.9.27 -> 0.9.28
+Date: Sat, 31 Jan 2026 12:39:30 +0000
+Message-ID: <485612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485611/commits/7b941e14e91e0bcae887de9e14e7f6d6606b6304
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphicsmagick/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485280.
 
-diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-index 319324bf65da..da94ae08da1d 100644
---- a/pkgs/by-name/gr/graphicsmagick/package.nix
-+++ b/pkgs/by-name/gr/graphicsmagick/package.nix
-@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
-       PNM, TIFF, and WebP.
-     '';
-     license = with lib.licenses; [ mit ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ ambossmann ];
-     mainProgram = "gm";
-     platforms = lib.platforms.all;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485612
+base-commit: dda1d48edd28bc74b58efdc89dd500fb23d66e29
