@@ -1,17 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 6.12 -> 6.18
-Date: Sat, 31 Jan 2026 04:18:02 +0000
-Message-ID: <485549.r3731474915@nixpkgs.nixlore.dev>
-In-Reply-To: <485549@nixpkgs.nixlore.dev>
-References: <485549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 319.260107.1 -> 325.260127.0
+Date: Sat, 31 Jan 2026 04:19:34 +0000
+Message-ID: <485529.merged.1769833174@nixpkgs.nixlore.dev>
+In-Reply-To: <485529@nixpkgs.nixlore.dev>
+References: <485529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485549#pullrequestreview-3731474915
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into master as a14a9d40728fabe121ffab09c1393b17c67d0abf.
