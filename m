@@ -1,32 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoxide: 0.9.8 -> 0.9.9
-Date: Sat, 31 Jan 2026 11:22:54 +0000
-Message-ID: <485581.c3828175513@nixpkgs.nixlore.dev>
-In-Reply-To: <485581@nixpkgs.nixlore.dev>
-References: <485581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 6.4.8 -> 6.4.10
+Date: Sat, 31 Jan 2026 11:24:30 +0000
+Message-ID: <485597.r3732316048@nixpkgs.nixlore.dev>
+In-Reply-To: <485597@nixpkgs.nixlore.dev>
+References: <485597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485581#issuecomment-3828175513
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485597#pullrequestreview-3732316048
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485581`
-Commit: `8955580b50eff56c5d8bf4591f9ea0ea435dc838`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- felix-fm
-- tmuxPlugins.session-wizard
-- tmuxPlugins.t-smart-tmux-session-manager
-- tmuxPlugins.tmux-sessionx
-- yazi
-- zoxide
+Reviewed-by: TerryGarcia <TerryGarcia@users.noreply.github.com>
