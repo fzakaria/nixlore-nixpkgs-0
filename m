@@ -1,39 +1,27 @@
-From: "villor" <villor94@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/glance: wait for `network-online.target`
-Date: Sat, 31 Jan 2026 14:43:41 +0000
-Message-ID: <485644.patch.1cc7c5b06df7@nixpkgs.nixlore.dev>
-In-Reply-To: <485644@nixpkgs.nixlore.dev>
-References: <485644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
+Date: Sat, 31 Jan 2026 14:45:58 +0000
+Message-ID: <485596.rc2749640042@nixpkgs.nixlore.dev>
+In-Reply-To: <485596.patch.16fd1c084d8e@nixpkgs.nixlore.dev>
+References: <485596@nixpkgs.nixlore.dev> <485596.patch.16fd1c084d8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485644/commits/1cc7c5b06df7fb83a398c069ef552ddc67df527e
-X-GitHub-Login: villor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#discussion_r2749640042
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The glance service fails to start if the network is not up. The current
-reliance on `network.target` is insufficient and may cause failure to
-start during boot. `network-online.target` is a better choice.
+> diff --git a/nixos/modules/services/continuous-integration/act-runner/forgejo-runner.nix b/nixos/modules/services/continuous-integration/act-runner/forgejo-runner.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +    (import ./generic.nix {
+> +      attributeName = "forgejo-runner";
+> +      name = "forgejo";
+> +      prettyName = "Forgejo";
+> +      runnerPrettyName = "Forgejo Runner";
+> +      srcUrl = "https://code.forgejo.org/forgejo/runner";
+> +      docsUrl = "https://forgejo.org/docs/latest/user/actions/overview";
+> +      labelsUrl = "https://forgejo.org/docs/latest/admin/actions";
 
-See: https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
----
- nixos/modules/services/web-apps/glance.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
-index 016fb9f7d993..305d32c65967 100644
---- a/nixos/modules/services/web-apps/glance.nix
-+++ b/nixos/modules/services/web-apps/glance.nix
-@@ -162,9 +162,10 @@ in
-     systemd.services.glance = {
-       description = "Glance feed dashboard server";
-       wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-       # adding nss-user-lookup.target is a fix for https://github.com/NixOS/nixpkgs/issues/409348
-       after = [
--        "network.target"
-+        "network-online.target"
-         "nss-user-lookup.target"
-       ];
-       requires = [
+Nit: preserve the same order of arguments as the gitea runner. This order seems more logical so I think the other should be changed.
