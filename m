@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yggdrasil: Fix test and replace activationScript by systemd service
-Date: Sat, 31 Jan 2026 20:12:06 +0000
-Message-ID: <484391.merged.1769890326@nixpkgs.nixlore.dev>
-In-Reply-To: <484391@nixpkgs.nixlore.dev>
-References: <484391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
+Date: Sat, 31 Jan 2026 22:21:58 +0000
+Message-ID: <484501.c3829469421@nixpkgs.nixlore.dev>
+In-Reply-To: <484501@nixpkgs.nixlore.dev>
+References: <484501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484391
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#issuecomment-3829469421
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 739606f3722891f4d9c49b5ea8b7e49d20a3e07e.
+Hey, I'd like to bring in @eclairevoyant from the previous PR #397410. I hope it is okay to ping you here.
