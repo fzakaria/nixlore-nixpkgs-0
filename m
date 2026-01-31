@@ -1,19 +1,15 @@
-From: "arunanshub" <arunanshub@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: preload: Not doing anything?
-Date: Sat, 31 Jan 2026 18:03:07 +0000
-Message-ID: <465407.c3828939203@nixpkgs.nixlore.dev>
-In-Reply-To: <465407@nixpkgs.nixlore.dev>
-References: <465407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 0.1.33721 -> 0.1.34038
+Date: Sat, 31 Jan 2026 20:58:17 +0000
+Message-ID: <465498.merged.1769893097@nixpkgs.nixlore.dev>
+In-Reply-To: <465498@nixpkgs.nixlore.dev>
+References: <465498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465407#issuecomment-3828939203
-X-GitHub-Login: arunanshub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465498
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry in advance for necrobumping. I had no idea preload-rs was added to nixpkgs. Anyway preload-rs has been rewritten. It does not aim to be bug-for-bug compatible with the original preload. Instead, it is built on the original thesis of preload. In other words, it is a brand new implementation with 0 reference from the original preload.
-
-> EDIT: also, the successor seems to be vibe-coded (e.g. [arunanshub/preload-rs#159](https://github.com/arunanshub/preload-rs/pull/159)) so I'm not sure even that will work well.
-
-it was just me experimenting with codex at that time since it was the hype. Wasn't going to merge it anyway.
+Merged into master as d32d9a3925740c4fa7802f28ba9e0c7964eb4e56.
