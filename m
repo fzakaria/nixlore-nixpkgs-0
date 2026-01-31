@@ -1,54 +1,64 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/mpd: correctly handle null valued cfg.settings
-Date: Sat, 31 Jan 2026 00:39:17 +0000
-Message-ID: <485516.patch.e1b4daab3665@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] cudaPackages.cuda_nvcc: patch math_functions.h signatures
+Date: Sat, 31 Jan 2026 00:39:18 +0000
+Message-ID: <485516.patch.eb6a294bd8a0@nixpkgs.nixlore.dev>
 In-Reply-To: <485516@nixpkgs.nixlore.dev>
 References: <485516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/e1b4daab36650f1ffa9583a4df8be4002aa9fab0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485516/commits/eb6a294bd8a0a292967214d1254debcc6e41220e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with:
-
-```diff
-diff --git a/nixos/tests/mpd.nix b/nixos/tests/mpd.nix
-index 36337bfbb4de..980dcca9048d 100644
---- a/nixos/tests/mpd.nix
-+++ b/nixos/tests/mpd.nix
-@@ -63,6 +63,7 @@ in
-           mpd = defaultMpdCfg // {
-             settings = {
-               bind_to_address = "any";
-+              db_file = null;
-               audio_output = [
-                 {
-                   type = "alsa";
-```
-
-Per https://github.com/NixOS/nixpkgs/pull/485884#issuecomment-3865647552
+Fix compatibility with glibc 2.42
 ---
- nixos/modules/services/audio/mpd.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../cuda-modules/packages/cuda_nvcc.nix       | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-index 1801bdc989d8..bc5c206f967b 100644
---- a/nixos/modules/services/audio/mpd.nix
-+++ b/nixos/modules/services/audio/mpd.nix
-@@ -26,10 +26,9 @@ let
-           "\"" + (toString v) + "\""
-       )
-     ) a;
--  nonBlockSettings = lib.filterAttrs (
--    n: v: !(builtins.isAttrs v || builtins.isList v || isNull v)
--  ) cfg.settings;
--  pureBlockSettings = removeAttrs cfg.settings (builtins.attrNames nonBlockSettings);
-+  settings = lib.filterAttrs (n: v: !(isNull v)) cfg.settings;
-+  nonBlockSettings = lib.filterAttrs (n: v: !(builtins.isAttrs v || builtins.isList v)) settings;
-+  pureBlockSettings = removeAttrs settings (builtins.attrNames nonBlockSettings);
-   blocks =
-     pureBlockSettings
-     // lib.optionalAttrs cfg.fluidsynth {
+diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+index dd2b85934b29..843736314013 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+@@ -6,6 +6,7 @@
+   cudaAtLeast,
+   cudaOlder,
+   cuda_cccl,
++  glibc,
+   lib,
+   libnvvm,
+   makeBinaryWrapper,
+@@ -163,6 +164,32 @@ buildRedist (finalAttrs: {
+           "''${!outputBin:?}/bin/nvcc" \
+           --prefix PATH : ${lib.makeBinPath [ backendStdenv.cc ]}
+       ''
++      # Fix compatibility with glibc 2.42:
++      # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
++      # glibc 2.42's.
++      # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
++      + lib.optionals (lib.versionAtLeast glibc.version "2.42") ''
++        nixLog "Patching math_functions.h signatures to match glibc's ones"
++        substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.h" \
++          --replace-fail \
++            "sinpi(double x);" \
++            "sinpi(double x) noexcept (true);" \
++          --replace-fail \
++            "sinpif(float x);" \
++            "sinpif(float x) noexcept (true);" \
++          --replace-fail \
++            "cospi(double x);" \
++            "cospi(double x) noexcept (true);" \
++          --replace-fail \
++            "cospif(float x);" \
++            "cospif(float x) noexcept (true);" \
++          --replace-fail \
++            "rsqrt(double x);" \
++            "rsqrt(double x) noexcept (true);" \
++          --replace-fail \
++            "rsqrtf(float x);" \
++            "rsqrtf(float x) noexcept (true);"
++      ''
+     );
+ 
+   brokenAssertions = [
