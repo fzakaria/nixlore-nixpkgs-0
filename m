@@ -1,23 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: doc: update references to `nixfmt-rfc-style` to simply `nixfmt`
-Date: Wed, 28 Jan 2026 21:29:17 +0000
-Message-ID: <425583.c3814029136@nixpkgs.nixlore.dev>
-In-Reply-To: <425583@nixpkgs.nixlore.dev>
-References: <425583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsepol: 3.8.1 -> 3.9
+Date: Sat, 31 Jan 2026 16:47:11 +0000
+Message-ID: <425793.r3733013049@nixpkgs.nixlore.dev>
+In-Reply-To: <425793@nixpkgs.nixlore.dev>
+References: <425793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425583#issuecomment-3814029136
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425793#pullrequestreview-3733013049
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `pkgs.nixfmt-rfc-style` alias will begin warning about its deprecation once 25.11 is marked as the "oldest supported version", i.e. after 26.05's release and 25.05 being marked "unmaintained".
+Approved.
 
-This happened a couple months ago.
+3.9 is the latest stable release (3.10 is still RC).
 
-> Personally, I'd propose the docs be updated _before_ the warning comes into force
+libsepol changes are minimal and non-breaking:
+- Add `netif_wildcard` policy capability
+- Support `genfs_seclabel_wildcard`
+- Allow multiple policycap statements
+- Introduce neveraudit types
+- Various bug fixes (info nodes, CIL declarations, deny rules)
 
-Too late, the warning is now active on unstable. We should now aim to have the docs updated well before 26.05 is released.
+No API breakages.
 
-We've had a couple PRs to update specific things (devcontainer and the nixfmt README), but still need to update docs in Nixpkgs.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
