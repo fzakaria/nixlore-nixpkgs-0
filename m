@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
-Date: Sat, 31 Jan 2026 09:15:58 +0000
-Message-ID: <484514.c3827973469@nixpkgs.nixlore.dev>
-In-Reply-To: <484514@nixpkgs.nixlore.dev>
-References: <484514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME update 2026-01-27
+Date: Sat, 31 Jan 2026 12:36:44 +0000
+Message-ID: <484316.merged.1769863004@nixpkgs.nixlore.dev>
+In-Reply-To: <484316@nixpkgs.nixlore.dev>
+References: <484316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484514#issuecomment-3827973469
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484316
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Security Vulnerabilities which this update fixes: https://www.mozilla.org/en-US/security/advisories/mfsa2026-06/
+Merged into master as 9601286d4bcbe3e52d79a5d71d1a62ef72ba2115.
