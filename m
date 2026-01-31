@@ -1,27 +1,15 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.89.0 -> 0.92.0
-Date: Fri, 30 Jan 2026 23:15:56 +0000
-Message-ID: <483705.rc2748342435@nixpkgs.nixlore.dev>
-In-Reply-To: <483705.rc2748263616@nixpkgs.nixlore.dev>
-References: <483705@nixpkgs.nixlore.dev> <483705.rc2748263616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua51Packages.orgmode: enable tests
+Date: Sat, 31 Jan 2026 00:42:23 +0000
+Message-ID: <483694.c3826833729@nixpkgs.nixlore.dev>
+In-Reply-To: <483694@nixpkgs.nixlore.dev>
+References: <483694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483705#discussion_r2748342435
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483694#issuecomment-3826833729
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-> @@ -14,26 +18,48 @@
-> [...]
->      installShellFiles
->      makeBinaryWrapper
->      pkg-config
->    ];
->  
-> -  buildInputs = [ openssl ];
-> +  buildInputs = [
-> +    libclang.lib
-
-I only tried `lib.getLib libclang`
+It's just tests, no hurry. I prefer to wait so I can (reasonably) run a nixpkgs-review. Thanks for suggestion ;)
