@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ikcii" <ikcii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koodo-reader: 2.2.3 -> 2.2.4
-Date: Sat, 31 Jan 2026 08:16:08 +0000
-Message-ID: <473685.closed.1769847368@nixpkgs.nixlore.dev>
-In-Reply-To: <473685@nixpkgs.nixlore.dev>
-References: <473685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiosource: init at 1.4
+Date: Sat, 31 Jan 2026 13:17:55 +0000
+Message-ID: <473776.rc2749555612@nixpkgs.nixlore.dev>
+In-Reply-To: <473776.rc2748275532@nixpkgs.nixlore.dev>
+References: <473776@nixpkgs.nixlore.dev> <473776.rc2748275532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473685
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473776#discussion_r2749555612
+X-GitHub-Login: ikcii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/au/audiosource/package.nix b/pkgs/by-name/au/audiosource/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin $out/share/audiosource
+> +    cp ${finalAttrs.passthru.apk} $out/share/audiosource/audiosource.apk
+> +    cp audiosource $out/bin/audiosource
+> +    chmod +x $out/bin/audiosource
+
+Done
