@@ -1,21 +1,18 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub2: 2.12 -> 2.14
-Date: Sat, 31 Jan 2026 15:51:15 +0000
-Message-ID: <481112.c3828743353@nixpkgs.nixlore.dev>
-In-Reply-To: <481112@nixpkgs.nixlore.dev>
-References: <481112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: allow configuring gmp when cross compiling
+Date: Sat, 31 Jan 2026 19:08:54 +0000
+Message-ID: <481162.c3829090910@nixpkgs.nixlore.dev>
+In-Reply-To: <481162@nixpkgs.nixlore.dev>
+References: <481162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481112#issuecomment-3828743353
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481162#issuecomment-3829090910
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Appended Signature Secure Boot Support for PowerPC.
+> LGTM, but unsure whether this could cause any regressions.
 
-Seeing probing for this while GRUB is starting, but I doubt my firmware supports this.
-
-https://github.com/user-attachments/assets/50026003-07ff-42d7-bca7-f4ec22715778
-
-Installer ISO using `grub2_ieee1275` builds & boots as well as 2.12 did on ppc64 hardware. (I messed up some theme-related stuff in installer changes on my end, ignore that)
+I've been cherry-picking this into my other local branches to avoid needing to use `native-bignum` and haven't spotted problems yet.
+Any particular host/target combinations you'd like tested?
