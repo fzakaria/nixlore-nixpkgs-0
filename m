@@ -1,45 +1,40 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: gstreamer plugin for asset protocol
-Date: Sat, 31 Jan 2026 10:05:21 +0000
-Message-ID: <483356.rc2749312872@nixpkgs.nixlore.dev>
-In-Reply-To: <483356.patch.8c38b9355c16@nixpkgs.nixlore.dev>
-References: <483356@nixpkgs.nixlore.dev> <483356.patch.8c38b9355c16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchFrom{Forgejo,Codeberg}: init, treewide: fetchFromGitea -> fetchFromCodeberg, docs
+Date: Sat, 31 Jan 2026 10:08:23 +0000
+Message-ID: <483216.c3828079928@nixpkgs.nixlore.dev>
+In-Reply-To: <483216@nixpkgs.nixlore.dev>
+References: <483216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483356#discussion_r2749312872
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483216#issuecomment-3828079928
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-> @@ -49,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    passthru = {
->      # See ./doc/hooks/tauri.section.md
->      hook = callPackage ./hook.nix { cargo-tauri = finalAttrs.finalPackage; };
-> +    gst-plugin = callPackage ./gst-plugin.nix { };
+Thanks for the review! The individual comments were addressed, and the treewide was updated.
 
-This broke:
-```console
-nixpkgs ❯ nix eval -f . cargo-tauri_1.hook
-error:
-       … while evaluating an expression to select 'drvPath' on it
-         at «internal»:1:552:
-       … while evaluating strict
-         at «internal»:1:552:
-       (stack trace truncated; use '--show-trace' to show the full trace)
+> Grepped for `domain = "codeberg.org"`, can you also migrate these to `fetchFromCodeberg`? I think a new commit would be preferable:
+> 
+>     * pkgs/by-name/xr/xrsh/package.nix
+> 
+>     * pkgs/applications/networking/browsers/librewolf/src.nix
+> 
+>     * pkgs/by-name/go/gotosocial/package.nix
+> 
+>     * pkgs/by-name/ka/katawa-shoujo-re-engineered/package.nix
+> 
 
-       error: attribute 'gst-plugin' missing
-       at /home/gep/nixpkgs/pkgs/by-name/ca/cargo-tauri/hook.nix:43:62:
-           42|         # Not picked up automatically by the wrappers from the propagatedBuildInputs.
-           43|         --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${cargo-tauri.gst-plugin}/lib/gstreamer-1.0/"
-             |                                                              ^
-           44|       )
+I've updated the treewide commit, since it had a conflict and adding these wouldn't be too much of a hassle.
 
-       note: trace involved the following derivations:
-       derivation 'tauri-hook'
-```
+> In your last commit, what is the reason for the second sed call, shouldn't the first one catch trivial instances?
 
-I noticed in https://nixpkgs-update-logs.nix-community.org/opentabletdriver/2026-01-31.log.
+The reason is, as usual, because I'm bad at programming. I know I could probably have done it in a nicer way, but I couldn't be bothered for such a quick task.
 
-Edit: breakage was in another line
+> I wonder if it can introduce other issues: what if a package has a codeberg source AND non-codeberg gitea source (e.g. a subpackage in the same file)?
+
+Eval should catch edge cases like that, but I don't think we have any.
+
+> (Slightly related: in another PR `programs.forgejo-actions-runner`module would be nice that acts as `programs.gitea-actions-runner` with `programs.gitea-actions-runner.package = pkgs.forgejo-runner`, what do you think?)
+
+I think it's a wonderful idea, and probably reasonably easy to implement given that options don't store their original path in their attributes. I'll attempt this in another PR.
