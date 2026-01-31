@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.findcrypt: 3.1.4 -> 3.1.5
-Date: Sat, 31 Jan 2026 20:11:17 +0000
-Message-ID: <485716.patch.a44e771d26ff@nixpkgs.nixlore.dev>
-In-Reply-To: <485716@nixpkgs.nixlore.dev>
-References: <485716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.org-notebook-nvim: init at 0-unstable-2025-12-18
+Date: Sat, 31 Jan 2026 20:17:18 +0000
+Message-ID: <485700.c3829269370@nixpkgs.nixlore.dev>
+In-Reply-To: <485700@nixpkgs.nixlore.dev>
+References: <485700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485716/commits/a44e771d26ff38a66b11ca70da5dac78809a2816
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485700#issuecomment-3829269370
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/findcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-index 4b61442abfe8..edb14c66c6b7 100644
---- a/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/findcrypt/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGhidraExtension (finalAttrs: {
-   pname = "findcrypt";
--  version = "3.1.4";
-+  version = "3.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "antoniovazquezblanco";
-     repo = "GhidraFindcrypt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZrPLAjdfqHVjnOSBMTrXWK9DDHyIwaUt0ZYCwGiGLBg=";
-+    hash = "sha256-Fi7YAbxnj+DmccFEbdnyaYM+r8HSmahOKt7zoZj3oWQ=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485700 --package vimPlugins.org-notebook-nvim`
+Commit: `388e1ca299b089f760c9845d080bcae99513aaa1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.org-notebook-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.org-notebook-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.org-notebook-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.org-notebook-nvim
