@@ -1,29 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: add meta.identifier.cpeParts to a batch of packages
-Date: Sat, 31 Jan 2026 11:47:44 +0000
-Message-ID: <484003.rc2749446165@nixpkgs.nixlore.dev>
-In-Reply-To: <484003.patch.196b38531751@nixpkgs.nixlore.dev>
-References: <484003@nixpkgs.nixlore.dev> <484003.patch.196b38531751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] various: use stdenv.mkDerivation instead of qt5.mkDerivation
+Date: Sat, 31 Jan 2026 11:47:56 +0000
+Message-ID: <483875.merged.1769860076@nixpkgs.nixlore.dev>
+In-Reply-To: <483875@nixpkgs.nixlore.dev>
+References: <483875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484003#discussion_r2749446165
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483875
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-> @@ -290,5 +290,6 @@ stdenv.mkDerivation (finalAttrs: {
->      broken = stdenv.hostPlatform.isStatic && (brotliSupport || gssSupport);
->      pkgConfigModules = [ "libcurl" ];
->      mainProgram = "curl";
-> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "curl" finalAttrs.version;
-
-This appears to be incorrect, it should be
-
-
-```suggestion
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "haxx" finalAttrs.version;
-```
-
-See https://nvd.nist.gov/products/cpe/search/results?namingFormat=2.3&orderBy=2.3&keyword=cpe%3A2.3%3Aa%3Ahaxx%3Acurl&status=FINAL
+Merged into master as 4552f7063ec440ad71683cc83669f213c3830d45.
