@@ -1,33 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.saoudrizwan.claude-dev: 3.53.1 -> 3.56.2
-Date: Sat, 31 Jan 2026 05:02:20 +0000
-Message-ID: <485559.patch.992c32b2b35a@nixpkgs.nixlore.dev>
-In-Reply-To: <485559@nixpkgs.nixlore.dev>
-References: <485559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whitesur-icon-theme: 2025-08-02 -> 2025-12-27
+Date: Sat, 31 Jan 2026 05:44:13 +0000
+Message-ID: <485560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485559/commits/992c32b2b35ab4065dbaf66f6b030473ad737434
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485560
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/saoudrizwan.claude-dev/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release: https://github.com/vinceliuice/WhiteSur-icon-theme/releases/tag/2025-12-27
 
-diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-index d977b990bc63..89fba2a4f119 100644
---- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-dev";
-     publisher = "saoudrizwan";
--    version = "3.53.1";
--    hash = "sha256-jMldzLsB4Wdwzzq0vyy1n89G6UaycGz+XReHrwfzpkc=";
-+    version = "3.56.2";
-+    hash = "sha256-CtRtOPrLI4KW6nsK/sTvbPN43jkcS5ZxkXw18ydTBpQ=";
-   };
- 
-   meta = {
+Additional changes: add `postFixup` to remove dangling symlinks so `noBrokenSymlinks` doesn’t fail later.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485560
+base-commit: 59f3863135279e0a50d12aebfdc8ad01999353d6
