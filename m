@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: add missing article to the `security.pam.enableUMask` docs
-Date: Sat, 31 Jan 2026 11:27:55 +0000
-Message-ID: <485594.r3732320442@nixpkgs.nixlore.dev>
-In-Reply-To: <485594@nixpkgs.nixlore.dev>
-References: <485594@nixpkgs.nixlore.dev>
+Subject: Re: CI: silent eval failures in staging for all architectures
+Date: Sat, 31 Jan 2026 11:29:20 +0000
+Message-ID: <485598.c3828190755@nixpkgs.nixlore.dev>
+In-Reply-To: <485598@nixpkgs.nixlore.dev>
+References: <485598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485594#pullrequestreview-3732320442
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485598#issuecomment-3828190755
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Not sure what severity to use here. This technically doesn't block the channels, I don't think, but it also shouldn't use the significant tag.
