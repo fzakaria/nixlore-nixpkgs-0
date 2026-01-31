@@ -1,21 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
-Date: Sat, 31 Jan 2026 14:36:14 +0000
-Message-ID: <485596.rc2749628552@nixpkgs.nixlore.dev>
-In-Reply-To: <485596.patch.5d3e1c817980@nixpkgs.nixlore.dev>
-References: <485596@nixpkgs.nixlore.dev> <485596.patch.5d3e1c817980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] electron-fiddle: unpin electron
+Date: Sat, 31 Jan 2026 14:36:53 +0000
+Message-ID: <485641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#discussion_r2749628552
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-> @@ -1,3 +1,11 @@
-> +let
-> +  attributeName = "gitea-actions-runner";
-> +  mainProgram = "act_runner";
+Bot-based backport to `release-25.11`, triggered by a label in #484260.
 
-Shouldn't this be retrieved from `pkgs.${attributeName}.meta.mainProgram`?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485641
+base-commit: cd9856a30b8c4c3bd603bc26b144e8ce76ac61c1
