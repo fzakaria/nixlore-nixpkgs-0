@@ -1,97 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "notfirecc" <notfirecc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbv: Add patch to fix build
-Date: Sat, 31 Jan 2026 16:20:46 +0000
-Message-ID: <482899.c3828781427@nixpkgs.nixlore.dev>
-In-Reply-To: <482899@nixpkgs.nixlore.dev>
-References: <482899@nixpkgs.nixlore.dev>
+Subject: Re: Update Request: xld 20250302: build from source
+Date: Sat, 31 Jan 2026 16:26:47 +0000
+Message-ID: <482898.c3828787861@nixpkgs.nixlore.dev>
+In-Reply-To: <482898@nixpkgs.nixlore.dev>
+References: <482898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482899#issuecomment-3828781427
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482898#issuecomment-3828787861
+X-GitHub-Login: notfirecc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 482899`
-Commit: [`4624d62e93ccbb39e35316149081b66c7a58f0da`](https://github.com/NixOS/nixpkgs/commit/4624d62e93ccbb39e35316149081b66c7a58f0da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4624d62e93ccbb39e35316149081b66c7a58f0da..pull/482899/head))
-Merge: [`dfc0333ab81b722c27eda18c602a49a086aed6b4`](https://github.com/NixOS/nixpkgs/commit/dfc0333ab81b722c27eda18c602a49a086aed6b4)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21547050308
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- pcb2gcode
-
-  :white_check_mark: 1 package built:
-
-- gerbv
-
----
-
-Error logs: `x86_64-darwin`
-
-pcb2gcode
-<pre>   67 |             return caster_type::try_convert(arg, result);
-      |                    ^
-/nix/store/9x24bz4hbbdg95g6bjylg0c4nk5l015k-boost-1.87.0-dev/include/boost/lexical_cast.hpp:42:41: note: in instantiation of function template specialization &#x27;boost::conversion::detail::try_lexical_convert&lt;std::string, MillFeedDirection::MillFeedDirection&gt;&#x27; requested here
-   42 |         if (!boost::conversion::detail::try_lexical_convert(arg, result)) {
-      |                                         ^
-/nix/store/9x24bz4hbbdg95g6bjylg0c4nk5l015k-boost-1.87.0-dev/include/boost/program_options/value_semantic.hpp:202:46: note: in instantiation of function template specialization &#x27;boost::lexical_cast&lt;std::string, MillFeedDirection::MillFeedDirection&gt;&#x27; requested here
-  202 |             m_default_value_as_text = boost::lexical_cast&lt;std::string&gt;(v);
-      |                                              ^
-options.cpp:259:83: note: in instantiation of member function &#x27;boost::program_options::typed_value&lt;MillFeedDirection::MillFeedDirection&gt;::default_value&#x27; requested here
-  259 |        (&quot;mill-feed-direction&quot;, po::value&lt;MillFeedDirection::MillFeedDirection&gt;()-&gt;default_value(MillFeedDirection::ANY),
-      |                                                                                   ^
-/nix/store/9x24bz4hbbdg95g6bjylg0c4nk5l015k-boost-1.87.0-dev/include/boost/type_traits/is_unsigned.hpp:38:38: note: integer value -1 is outside the valid range of values [0, 3] for the enumeration type &#x27;MillFeedDirection&#x27;
-   38 |    static const no_cv_t minus_one = (static_cast&lt;no_cv_t&gt;(-1));
-      |                                      ^
-4 errors generated.
-make[2]: *** [Makefile:1192: options.o] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-44219-689426032/source&#x27;
-make[1]: *** [Makefile:1350: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-44219-689426032/source&#x27;
-make: *** [Makefile:946: all] Error 2</pre>
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :x: 1 package failed to build:
-
-- pcb2gcode
-
-  :white_check_mark: 1 package built:
-
-- gerbv
-
----
-
-Error logs: `aarch64-darwin`
-
-pcb2gcode
-<pre>   67 |             return caster_type::try_convert(arg, result);
-      |                    ^
-/nix/store/0989pkymnf7b0g4gdyk55c35dn2czgwl-boost-1.87.0-dev/include/boost/lexical_cast.hpp:42:41: note: in instantiation of function template specialization &#x27;boost::conversion::detail::try_lexical_convert&lt;std::string, MillFeedDirection::MillFeedDirection&gt;&#x27; requested here
-   42 |         if (!boost::conversion::detail::try_lexical_convert(arg, result)) {
-      |                                         ^
-/nix/store/0989pkymnf7b0g4gdyk55c35dn2czgwl-boost-1.87.0-dev/include/boost/program_options/value_semantic.hpp:202:46: note: in instantiation of function template specialization &#x27;boost::lexical_cast&lt;std::string, MillFeedDirection::MillFeedDirection&gt;&#x27; requested here
-  202 |             m_default_value_as_text = boost::lexical_cast&lt;std::string&gt;(v);
-      |                                              ^
-options.cpp:259:83: note: in instantiation of member function &#x27;boost::program_options::typed_value&lt;MillFeedDirection::MillFeedDirection&gt;::default_value&#x27; requested here
-  259 |        (&quot;mill-feed-direction&quot;, po::value&lt;MillFeedDirection::MillFeedDirection&gt;()-&gt;default_value(MillFeedDirection::ANY),
-      |                                                                                   ^
-/nix/store/0989pkymnf7b0g4gdyk55c35dn2czgwl-boost-1.87.0-dev/include/boost/type_traits/is_unsigned.hpp:38:38: note: integer value -1 is outside the valid range of values [0, 3] for the enumeration type &#x27;MillFeedDirection&#x27;
-   38 |    static const no_cv_t minus_one = (static_cast&lt;no_cv_t&gt;(-1));
-      |                                      ^
-4 errors generated.
-make[2]: *** [Makefile:1192: options.o] Error 1
-make[2]: Leaving directory &#x27;/nix/build/nix-10091-4046099796/source&#x27;
-make[1]: *** [Makefile:1350: all-recursive] Error 1
-make[1]: Leaving directory &#x27;/nix/build/nix-10091-4046099796/source&#x27;
-make: *** [Makefile:946: all] Error 2</pre>
+saw your ticket on sourceforge and wanted to pop in to say that i've tried compiling it myself too but had no luck. i emailed the dev several months ago but never got a reply
