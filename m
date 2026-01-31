@@ -1,15 +1,15 @@
-From: "sparky3387" <sparky3387@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-service: init at 0.1.15
-Date: Fri, 30 Jan 2026 05:14:10 +0000
-Message-ID: <460557.c3821844236@nixpkgs.nixlore.dev>
-In-Reply-To: <460557@nixpkgs.nixlore.dev>
-References: <460557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.36.1 -> 1.37.0
+Date: Sat, 31 Jan 2026 08:27:34 +0000
+Message-ID: <460899.c3827871912@nixpkgs.nixlore.dev>
+In-Reply-To: <460899@nixpkgs.nixlore.dev>
+References: <460899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460557#issuecomment-3821844236
-X-GitHub-Login: sparky3387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460899#issuecomment-3827871912
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@griffi-gh Could you also approve changes so we have the maintainer tick? Not sure if it helps it get across the line
+Done in https://github.com/NixOS/nixpkgs/commit/50076c503162ad7b09ceb86eefbff7883f508168.
