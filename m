@@ -1,27 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
-Date: Sat, 31 Jan 2026 14:29:26 +0000
-Message-ID: <485596.rc2749621481@nixpkgs.nixlore.dev>
-In-Reply-To: <485596.patch.5d3e1c817980@nixpkgs.nixlore.dev>
-References: <485596@nixpkgs.nixlore.dev> <485596.patch.5d3e1c817980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanboard: 1.2.48 -> 1.2.49
+Date: Sat, 31 Jan 2026 14:29:49 +0000
+Message-ID: <485638.c3828625170@nixpkgs.nixlore.dev>
+In-Reply-To: <485638@nixpkgs.nixlore.dev>
+References: <485638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#discussion_r2749621481
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485638#issuecomment-3828625170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
-> @@ -191,11 +191,11 @@ in
-> [...]
->              assertion = any tokenXorTokenFile (attrValues cfg.instances);
-> -            message = "Instances of gitea-actions-runner can have `token` or `tokenFile`, not both.";
-> +            message = "Gitea Actions Runner instances may have either a `token` or a `tokenFile` configured, but not both simultaneously.";
->            }
->            {
->              assertion = anyWantsContainerRuntime -> hasDocker || hasPodman;
-> -            message = "Label configuration on gitea-actions-runner instance requires either docker or podman.";
-> +            message = "At least one of the configured Gitea Actions Runner instances require a container hypervisor, but neither Docker nor Podman are enabled.";
+@yzx9 wants to merge this PR.
 
-Grammar: require -> requires
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzx9 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
