@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "regzon" <regzon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libspecbleach: 0.1.6 -> 0.2.0
-Date: Sat, 31 Jan 2026 08:22:10 +0000
-Message-ID: <479905.closed.1769847730@nixpkgs.nixlore.dev>
-In-Reply-To: <479905@nixpkgs.nixlore.dev>
-References: <479905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] COSMIC stable 1.0.2
+Date: Sat, 31 Jan 2026 09:33:35 +0000
+Message-ID: <479925.c3827999741@nixpkgs.nixlore.dev>
+In-Reply-To: <479925@nixpkgs.nixlore.dev>
+References: <479925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479905
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925#issuecomment-3827999741
+X-GitHub-Login: regzon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@thefossguy 
+Hi! Has the week-long window for unstable users passed, and is this ready for backporting to 25.11 now? Thanks again for all the work on this.
