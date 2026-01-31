@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libproxy: 0.5.11 -> 0.5.12
-Date: Sat, 31 Jan 2026 16:31:18 +0000
-Message-ID: <468977.merged.1769877078@nixpkgs.nixlore.dev>
-In-Reply-To: <468977@nixpkgs.nixlore.dev>
-References: <468977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melange: 0.34.1 -> 0.40.0
+Date: Sat, 31 Jan 2026 18:37:05 +0000
+Message-ID: <468864.c3829026735@nixpkgs.nixlore.dev>
+In-Reply-To: <468864@nixpkgs.nixlore.dev>
+References: <468864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468977
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468864#issuecomment-3829026735
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2357356da4155384ffb85c75b598e0fc9a0004fc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 468864`
+Commit: `3357e71abf13c319e47d734e999fa8d9cfc92e15`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- melange
