@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2026-01-01 -> 0-unstable-2026-01-26
-Date: Sat, 31 Jan 2026 02:52:04 +0000
-Message-ID: <485538.patch.0030cd96adcf@nixpkgs.nixlore.dev>
-In-Reply-To: <485538@nixpkgs.nixlore.dev>
-References: <485538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zsv: remove perl deps; adopted
+Date: Sat, 31 Jan 2026 02:57:07 +0000
+Message-ID: <485539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485538/commits/0030cd96adcfaee98698457d3f4da56c192e11e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485539
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+perl has been removed from dependencies in https://github.com/liquidaty/zsv/pull/491
 
-diff --git a/pkgs/applications/emulators/libretro/cores/stella.nix b/pkgs/applications/emulators/libretro/cores/stella.nix
-index e36960b809c7..72de14e48126 100644
---- a/pkgs/applications/emulators/libretro/cores/stella.nix
-+++ b/pkgs/applications/emulators/libretro/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2026-01-01";
-+  version = "0-unstable-2026-01-26";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "6efad98f0058e803ac675ead6dbe33c054db1492";
--    hash = "sha256-iwGDxd+xrxGgLZF9896OaYMMCo573l9lbnSZgNstHOQ=";
-+    rev = "2da2e050d261f0f2df40eec3ca64f73e05bde5f6";
-+    hash = "sha256-CZrgahSdU6Ri0Cq/Z0iS3jjEfsW/TS1reuMzUb9yGNM=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485539
+base-commit: 4331394be33504280e60f73b8ca4546a15b18aef
