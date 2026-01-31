@@ -1,19 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notesnook: 3.3.5 -> 3.3.8
-Date: Sat, 31 Jan 2026 17:30:03 +0000
-Message-ID: <484759.r3733100481@nixpkgs.nixlore.dev>
-In-Reply-To: <484759@nixpkgs.nixlore.dev>
-References: <484759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crate2nix: 0.14.1 -> 0.15.0
+Date: Sat, 31 Jan 2026 18:15:43 +0000
+Message-ID: <484825.c3828964314@nixpkgs.nixlore.dev>
+In-Reply-To: <484825@nixpkgs.nixlore.dev>
+References: <484825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484759#pullrequestreview-3733100481
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484825#issuecomment-3828964314
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-sure, anything that'll get a working update script merged
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Any chance to review @Kranzes
