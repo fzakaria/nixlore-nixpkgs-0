@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages: eval and build
-Date: Fri, 30 Jan 2026 18:00:43 +0000
-Message-ID: <437199.closed.1769796043@nixpkgs.nixlore.dev>
-In-Reply-To: <437199@nixpkgs.nixlore.dev>
-References: <437199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0.3856 -> 0.0.4019
+Date: Sat, 31 Jan 2026 07:26:52 +0000
+Message-ID: <437430.c3827782567@nixpkgs.nixlore.dev>
+In-Reply-To: <437430@nixpkgs.nixlore.dev>
+References: <437430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437199
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437430#issuecomment-3827782567
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #445793.
