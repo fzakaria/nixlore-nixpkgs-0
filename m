@@ -1,15 +1,20 @@
-From: "m0gg" <m0gg@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libvirt-guests: remove unexpected service dependency on libvirtd.service
-Date: Sat, 31 Jan 2026 15:19:37 +0000
-Message-ID: <485146.c3828704213@nixpkgs.nixlore.dev>
-In-Reply-To: <485146@nixpkgs.nixlore.dev>
-References: <485146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] treewide: move NIX_CFLAGS_COMPILE into env for structuredAttrs
+Date: Sat, 31 Jan 2026 15:26:27 +0000
+Message-ID: <485484.r3732880031@nixpkgs.nixlore.dev>
+In-Reply-To: <485484@nixpkgs.nixlore.dev>
+References: <485484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485146#issuecomment-3828704213
-X-GitHub-Login: m0gg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485484#pullrequestreview-3732880031
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it did shutdown cleanly. Keeping "After=libvirtd.service" is sufficient to keep libvirtd running until the libvirt-guests.service is done.
+Approved.
+
+biglybt failure pre existing
+✖ (Failed)  biglybt.aarch64-darwin  biglybt-3.9.0.0  2026-01-25  https://hydra.nixos.org/build/319885045
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
