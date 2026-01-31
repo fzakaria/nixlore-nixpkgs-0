@@ -1,126 +1,195 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] tipp10: move to by-name
-Date: Sat, 31 Jan 2026 21:26:43 +0000
-Message-ID: <485734.patch.f072d6644f09@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] libkiwix: move to by-name
+Date: Sat, 31 Jan 2026 21:26:44 +0000
+Message-ID: <485734.patch.bee8301f287f@nixpkgs.nixlore.dev>
 In-Reply-To: <485734@nixpkgs.nixlore.dev>
 References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/f072d6644f090fae781f12397b5d3368964b171a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/bee8301f287f7c2b0eebe488cb26f8f3887384e2
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tipp10/default.nix | 41 -----------------------
- pkgs/by-name/ti/tipp10/package.nix        | 38 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 38 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/applications/misc/tipp10/default.nix
- create mode 100644 pkgs/by-name/ti/tipp10/package.nix
+ pkgs/applications/misc/kiwix/lib.nix | 74 ----------------------------
+ pkgs/by-name/li/libkiwix/package.nix | 74 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 74 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/applications/misc/kiwix/lib.nix
+ create mode 100644 pkgs/by-name/li/libkiwix/package.nix
 
-diff --git a/pkgs/applications/misc/tipp10/default.nix b/pkgs/applications/misc/tipp10/default.nix
+diff --git a/pkgs/applications/misc/kiwix/lib.nix b/pkgs/applications/misc/kiwix/lib.nix
 deleted file mode 100644
-index f48ea45a44b5..000000000000
---- a/pkgs/applications/misc/tipp10/default.nix
+index d6f02713b208..000000000000
+--- a/pkgs/applications/misc/kiwix/lib.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,74 +0,0 @@
 -{
--  stdenv,
--  cmake,
 -  lib,
--  fetchFromGitLab,
--  qtmultimedia,
--  qttools,
--  qtwayland,
--  wrapQtAppsHook,
+-  stdenv,
+-  fetchFromGitHub,
+-  nix-update-script,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  python3,
+-  curl,
+-  icu,
+-  libzim,
+-  pugixml,
+-  zlib,
+-  libmicrohttpd,
+-  mustache-hpp,
+-  gtest,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "tipp10";
--  version = "3.3.4";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libkiwix";
+-  version = "14.0.0";
 -
--  src = fetchFromGitLab {
--    owner = "tipp10";
--    repo = "tipp10";
--    rev = "v${version}";
--    hash = "sha256-q5D+8Z9dNpCXgRQtVC+0RBHK2szv7M+dwlmW4H7j2qg=";
+-  src = fetchFromGitHub {
+-    owner = "kiwix";
+-    repo = "libkiwix";
+-    rev = finalAttrs.version;
+-    hash = "sha256-QP23ZS0FJsMVtnWOofywaAPIU0GJ2L+hLP/x0LXMKiU=";
 -  };
 -
 -  nativeBuildInputs = [
--    cmake
--    qttools
--    wrapQtAppsHook
--  ];
--  buildInputs = [
--    qtmultimedia
--    qtwayland
+-    meson
+-    ninja
+-    pkg-config
+-    python3
 -  ];
 -
+-  buildInputs = [
+-    icu
+-    zlib
+-    mustache-hpp
+-  ];
+-
+-  propagatedBuildInputs = [
+-    curl
+-    libmicrohttpd
+-    libzim
+-    pugixml
+-  ];
+-
+-  nativeCheckInputs = [
+-    gtest
+-  ];
+-
+-  doCheck = true;
+-
+-  postPatch = ''
+-    patchShebangs scripts
+-    substituteInPlace meson.build \
+-        --replace-fail "libicu_dep = dependency('icu-i18n', static:static_deps)" \
+-                       "libicu_dep = [dependency('icu-i18n', static:static_deps), dependency('icu-uc', static:static_deps)]"
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
 -  meta = {
--    description = "Learn and train typing with the ten-finger system";
--    mainProgram = "tipp10";
--    homepage = "https://gitlab.com/tipp10/tipp10";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ sigmanificient ];
--    platforms = lib.platforms.all;
+-    description = "Common code base for all Kiwix ports";
+-    homepage = "https://kiwix.org";
+-    changelog = "https://github.com/kiwix/libkiwix/releases/tag/${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ colinsane ];
 -  };
--}
-diff --git a/pkgs/by-name/ti/tipp10/package.nix b/pkgs/by-name/ti/tipp10/package.nix
+-})
+diff --git a/pkgs/by-name/li/libkiwix/package.nix b/pkgs/by-name/li/libkiwix/package.nix
 new file mode 100644
-index 000000000000..258fd9aa992f
+index 000000000000..d6f02713b208
 --- /dev/null
-+++ b/pkgs/by-name/ti/tipp10/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/li/libkiwix/package.nix
+@@ -0,0 +1,74 @@
 +{
-+  stdenv,
-+  cmake,
 +  lib,
-+  fetchFromGitLab,
-+  qt6,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  curl,
++  icu,
++  libzim,
++  pugixml,
++  zlib,
++  libmicrohttpd,
++  mustache-hpp,
++  gtest,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "tipp10";
-+  version = "3.3.4";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libkiwix";
++  version = "14.0.0";
 +
-+  src = fetchFromGitLab {
-+    owner = "tipp10";
-+    repo = "tipp10";
-+    rev = "v${version}";
-+    hash = "sha256-q5D+8Z9dNpCXgRQtVC+0RBHK2szv7M+dwlmW4H7j2qg=";
++  src = fetchFromGitHub {
++    owner = "kiwix";
++    repo = "libkiwix";
++    rev = finalAttrs.version;
++    hash = "sha256-QP23ZS0FJsMVtnWOofywaAPIU0GJ2L+hLP/x0LXMKiU=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cmake
-+    qt6.qttools
-+    qt6.wrapQtAppsHook
-+  ];
-+  buildInputs = [
-+    qt6.qtmultimedia
-+    qt6.qtwayland
++    meson
++    ninja
++    pkg-config
++    python3
 +  ];
 +
++  buildInputs = [
++    icu
++    zlib
++    mustache-hpp
++  ];
++
++  propagatedBuildInputs = [
++    curl
++    libmicrohttpd
++    libzim
++    pugixml
++  ];
++
++  nativeCheckInputs = [
++    gtest
++  ];
++
++  doCheck = true;
++
++  postPatch = ''
++    patchShebangs scripts
++    substituteInPlace meson.build \
++        --replace-fail "libicu_dep = dependency('icu-i18n', static:static_deps)" \
++                       "libicu_dep = [dependency('icu-i18n', static:static_deps), dependency('icu-uc', static:static_deps)]"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    description = "Learn and train typing with the ten-finger system";
-+    mainProgram = "tipp10";
-+    homepage = "https://gitlab.com/tipp10/tipp10";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    platforms = lib.platforms.all;
++    description = "Common code base for all Kiwix ports";
++    homepage = "https://kiwix.org";
++    changelog = "https://github.com/kiwix/libkiwix/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ colinsane ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f11567f30c0a..53ae75068c91 100644
+index 53ae75068c91..f9afcb53fceb 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11124,8 +11124,6 @@ with pkgs;
-     timeshift-minimal
-     ;
+@@ -10358,8 +10358,6 @@ with pkgs;
  
--  tipp10 = qt6.callPackage ../applications/misc/tipp10 { };
+   lenovo-legion = qt6Packages.callPackage ../os-specific/linux/lenovo-legion/app.nix { };
+ 
+-  libkiwix = callPackage ../applications/misc/kiwix/lib.nix { };
 -
-   tlp = callPackage ../tools/misc/tlp {
-     inherit (linuxPackages) x86_energy_perf_policy;
-   };
+   libreoffice-bin = callPackage ../applications/office/libreoffice/darwin { };
+ 
+   libreoffice = hiPrio libreoffice-still;
