@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thc-ipv6: `fix gcc-15` build
-Date: Sat, 31 Jan 2026 16:58:39 +0000
-Message-ID: <485149.r3733043857@nixpkgs.nixlore.dev>
-In-Reply-To: <485149@nixpkgs.nixlore.dev>
-References: <485149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/odoo: disable the database manager by default
+Date: Sat, 31 Jan 2026 17:22:45 +0000
+Message-ID: <485310.c3828866714@nixpkgs.nixlore.dev>
+In-Reply-To: <485310@nixpkgs.nixlore.dev>
+References: <485310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485149#pullrequestreview-3733043857
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485310#issuecomment-3828866714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+https://discourse.nixos.org/t/security-advisory-database-and-filestore-publicly-accessible-with-default-odoo-configuration-cve-2026-25137/74894/1
