@@ -1,16 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri: gstreamer plugin for asset protocol
-Date: Sat, 31 Jan 2026 21:37:36 +0000
-Message-ID: <483356.c3829406142@nixpkgs.nixlore.dev>
-In-Reply-To: <483356@nixpkgs.nixlore.dev>
-References: <483356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigervnc: 1.15.0 -> 1.16.0
+Date: Sat, 31 Jan 2026 23:03:48 +0000
+Message-ID: <483228.c3829538133@nixpkgs.nixlore.dev>
+In-Reply-To: <483228@nixpkgs.nixlore.dev>
+References: <483228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483356#issuecomment-3829406142
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483228#issuecomment-3829538133
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a question regarding a build failure I am experiencing right now while testing my new derivation on darwin using GitHub Actions. It is the same as can be observed in https://github.com/NixOS/nixpkgs/pull/479590#issuecomment-3828329619.
-To my ignorant eye it looks like this PR could be the cause to the error, as it is the only recent one touching tauri hooks. Please excuse me if I am wrong, it just looks related to me so I figured..
+> Looking forward to this merge to test the new wayland vnc server in 1.16: "Added a new server called w0vncserver for sharing Wayland desktops"
+
+FYI, this PR in its current state will not make the `w0vncserver` binary available. The derivation will need to be updated to compile it.
