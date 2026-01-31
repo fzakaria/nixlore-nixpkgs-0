@@ -1,19 +1,23 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "JuneStepp" <JuneStepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coin3d: 4.0.6 -> 4.0.7
-Date: Sat, 31 Jan 2026 21:34:50 +0000
-Message-ID: <481968.r3733534045@nixpkgs.nixlore.dev>
-In-Reply-To: <481968@nixpkgs.nixlore.dev>
-References: <481968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] anki: fix importing file crash
+Date: Sat, 31 Jan 2026 23:00:34 +0000
+Message-ID: <481574.rc2750148720@nixpkgs.nixlore.dev>
+In-Reply-To: <481574.patch.195698b45cfd@nixpkgs.nixlore.dev>
+References: <481574@nixpkgs.nixlore.dev> <481574.patch.195698b45cfd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481968#pullrequestreview-3733534045
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481574#discussion_r2750148720
+X-GitHub-Login: JuneStepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
+> @@ -142,9 +144,11 @@ python3Packages.buildPythonApplication rec {
+>      rustPlatform.cargoSetupHook
+>      writableTmpDirAsHomeHook
+>      yarn-berry_4.yarnBerryConfigHook
+> +
 
-(phew, takes a moment to build!)
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+```suggestion
+```
