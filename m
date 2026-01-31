@@ -1,48 +1,82 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncrypto: init at 1.1.0
-Date: Sat, 31 Jan 2026 22:27:50 +0000
-Message-ID: <485755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncrypto: init at 1.1.0
+Date: Sat, 31 Jan 2026 22:27:51 +0000
+Message-ID: <485755.patch.5988053c141b@nixpkgs.nixlore.dev>
+In-Reply-To: <485755@nixpkgs.nixlore.dev>
+References: <485755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485755/commits/5988053c141b7c093d7132f3bfb5e3cd84e02a32
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Another nodejs dependency: https://github.com/nodejs/ncrypto
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485755
-base-commit: b3b92ddd6da32c5cbb8b3c2d7a66007eb0ccf3b4
+ pkgs/by-name/nc/ncrypto/package.nix | 57 +++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/nc/ncrypto/package.nix
+
+diff --git a/pkgs/by-name/nc/ncrypto/package.nix b/pkgs/by-name/nc/ncrypto/package.nix
+new file mode 100644
+index 000000000000..fc1549e4c348
+--- /dev/null
++++ b/pkgs/by-name/nc/ncrypto/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  gtest,
++  openssl,
++  nix-update-script,
++  stdenv,
++  testers,
++  validatePkgConfig,
++  static ? stdenv.hostPlatform.isStatic,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ncrypto";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "nodejs";
++    repo = "ncrypto";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9lAlIdY1gmzGR6+FldQQjj09e41mvl2V0Lf/iFmeQhU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    validatePkgConfig
++  ];
++  buildInputs = [ openssl ];
++
++  doCheck = true;
++  checkInputs = [ gtest ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
++    (lib.cmakeBool "NCRYPTO_SHARED_LIBS" true)
++    (lib.cmakeBool "NCRYPTO_TESTING" finalAttrs.finalPackage.doCheck)
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
++  };
++
++  meta = {
++    description = "Library of byte handling functions extracted from Node.js core";
++    homepage = "https://github.com/nodejs/ncrypto";
++    changelog = "https://github.com/nodejs/ncrypto/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aduh95 ];
++    platforms = lib.platforms.all;
++    pkgConfigModules = [ "ncrypto" ];
++  };
++})
