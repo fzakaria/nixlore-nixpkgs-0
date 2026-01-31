@@ -1,21 +1,60 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "j340m3" <j340m3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraria-server: 1.4.5.0 -> 1.4.5.3
-Date: Sat, 31 Jan 2026 15:26:08 +0000
-Message-ID: <485637.c3828711007@nixpkgs.nixlore.dev>
-In-Reply-To: <485637@nixpkgs.nixlore.dev>
-References: <485637@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_rclone_1.72.1_=E2=86=92_1.73.0?=
+Date: Sat, 31 Jan 2026 15:26:53 +0000
+Message-ID: <485653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485637#issuecomment-3828711007
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485653
+X-GitHub-Login: j340m3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably pedantic, but:
+### Nixpkgs version
 
-> the shared library started requiring X11, audio libs, etc..., like sdl3 does on nixpkgs.
+- Unstable (26.05)
 
-The actual dependencies for the build did not change. SDL3 both before and after this change has had soft dependencies on these, where they get loaded at runtime if they're available and the program requests the related functionality (eg. loading either X11 or Wayland if a window gets created). Since this is for a headless server, though, I don't believe any of these dependencies ever actually gets used. What changed was that the SDL3 build now includes the note section that lists all these soft dependencies, which `autoPatchelfHook` treats as if they're hard dependencies. That's not to say this solution is a bad option, just that these are more-or-less false dependencies.
+### Package name
 
-If we want to avoid pulling in dependencies on these extra libraries, we could disable [all the features of the SDL3 build](https://github.com/NixOS/nixpkgs/blob/45dbc7635f4da827ad84c014ef434389a4917349/pkgs/by-name/sd/sdl3/package.nix#L47-L61) (and verify the server package still works). It would have the trade-off of not using the binary cache, so it would only really be beneficial for people running it on truly headless systems.
+rclone
+
+### Upstream version
+
+1.73.0
+
+### Nixpkgs version
+
+1.72.1
+
+### Changelog
+
+https://rclone.org/changelog/#v1-73-0-2026-01-30
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@SuperSandro2000 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485653
