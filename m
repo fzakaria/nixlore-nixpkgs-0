@@ -1,56 +1,32 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noriskclient-launcher-unwrapped: 0.6.17 -> 0.6.19
-Date: Sat, 31 Jan 2026 16:35:08 +0000
-Message-ID: <485665.patch.c1663a924aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <485665@nixpkgs.nixlore.dev>
-References: <485665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jansson: 2.14.1 -> 2.15.0
+Date: Sat, 31 Jan 2026 16:36:52 +0000
+Message-ID: <485646.r3732992415@nixpkgs.nixlore.dev>
+In-Reply-To: <485646@nixpkgs.nixlore.dev>
+References: <485646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485665/commits/c1663a924aaf3a1c785a6e278171b2db75e4a10e
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485646#pullrequestreview-3732992415
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../no/noriskclient-launcher-unwrapped/package.nix    | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index 8ca4aa456618..6e75a16038e0 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -18,13 +18,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "noriskclient-launcher-unwrapped";
--  version = "0.6.17";
-+  version = "0.6.19";
- 
-   src = fetchFromGitHub {
-     owner = "NoRiskClient";
-     repo = "noriskclient-launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SihBoCh8QRU0UkgMyjm9fmiq+9GuUAhpvHC6UOjSkxA=";
-+    hash = "sha256-SHLYCpflIjslCuCPROyuVsIdNIkHWl2BVflgxAz3RYg=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-@@ -45,11 +45,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-   '';
- 
--  cargoHash = "sha256-mldZg4Y12o6Laf2RJSeLzKCcqBpFesUbHhmxRjT9MDI=";
-+  cargoHash = "sha256-j41whr62i0FlTe/fWoPsMS9kX5aPgCjM9TckeZpnwgw=";
- 
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
-+  checkFlags = [
-+    # test fails to find correct function
-+    "--skip=utils::string_utils::safe_truncate"
-+  ];
-+
-   nativeBuildInputs = [
-     cargo-tauri.hook
-     desktop-file-utils
+Upstream changes are minimal and non-breaking:
+
+**New features:**
+- Add realloc support via `json_set_alloc_funcs2`, `json_get_alloc_funcs2` (additive API)
+
+**Optimizations:**
+- Serialization performance improvements
+- Reuse key length in pack/unpack
+- Avoid duplicating string in json_dumps
+
+**Build:**
+- Use target-based cmake settings (PR #692 - this may allow removing the CMAKE_POLICY_VERSION_MINIMUM workaround)
+
+Also fixed `rev` → `tag`.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
