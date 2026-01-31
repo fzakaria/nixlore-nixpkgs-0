@@ -1,24 +1,72 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron-source.electron_37: remove, electron_37-bin: mark as insecure
-Date: Sat, 31 Jan 2026 22:02:27 +0000
-Message-ID: <485007.rc2750095102@nixpkgs.nixlore.dev>
-In-Reply-To: <485007.rc2741079827@nixpkgs.nixlore.dev>
-References: <485007@nixpkgs.nixlore.dev> <485007.rc2741079827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
+Date: Sat, 31 Jan 2026 23:55:24 +0000
+Message-ID: <484742.c3829679154@nixpkgs.nixlore.dev>
+In-Reply-To: <484742@nixpkgs.nixlore.dev>
+References: <484742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485007#discussion_r2750095102
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484742#issuecomment-3829679154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+## `nixpkgs-review` result
 
-Yeah, they can be removed because (in the order they appear in the patch):
-- `versionRange "141" "142"` only applies to M141 not M140 nor M142
-- `chromiumVersionAtLeast "142" && lib.versionOlder rustcVersion "1.90"` is always `false` because `rustc.version` is `1.92.0` on `unstable` and `1.91.1` on `release-25.11`
-- `chromiumVersionAtLeast "142" && lib.versionOlder rustcVersion "1.91"` is always `false` because `1.91` < `1.91.1`
-- `!chromiumVersionAtLeast "142"` is gated behind the `!isElectron` a few lines above
-- `!isElectron && chromiumVersionAtLeast "142"` is gated behind `!isElectron`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Hope that makes sense
+Command: `nixpkgs-review pr 484742`
+Commit: `6fda86789fdf1ea216fab0a80cb2e6f3f9769967`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.image-nvim
+- luaPackages.image-nvim (lua52Packages.image-nvim)
+- lua53Packages.image-nvim
+- lua54Packages.image-nvim
+- lua55Packages.image-nvim
+- luajitPackages.image-nvim
+- vimPlugins.image-nvim
