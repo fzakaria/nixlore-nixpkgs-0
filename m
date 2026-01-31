@@ -1,31 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alinnow" <alinnow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dita-ot: 4.3.5 -> 4.4
-Date: Sat, 31 Jan 2026 21:42:57 +0000
-Message-ID: <485724.c3829415085@nixpkgs.nixlore.dev>
-In-Reply-To: <485724@nixpkgs.nixlore.dev>
-References: <485724@nixpkgs.nixlore.dev>
+Subject: buildFishPlugin: checkInputs not part of checkPhase PATH when sandboxing disabled
+Date: Sat, 31 Jan 2026 21:47:45 +0000
+Message-ID: <485741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485724#issuecomment-3829415085
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485741
+X-GitHub-Login: alinnow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@judgeNotFound wants to merge this PR.
+Given a fish plugin with no source files:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: judgeNotFound is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: judgeNotFound is a maintainer of all touched packages.
+```nix
+{
+  lib,
+  buildFishPlugin,
+  hello,
+  fishtape_3,
+  writeScript,
+  ...
+}:
+buildFishPlugin {
+  pname = "fish-plugin-checkphase-missing-checkinputs";
+  version = "0.0.1";
+  src = ./.;
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+  nativeCheckInputs = [ hello ];
+  checkPlugins = [ fishtape_3 ];
+  checkPhase = ''
+      fishtape ${writeScript "test.fish" ''
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+        @test "git is not found outside the sandbox" -z (command --search git)
+
+        @test "we can find the hello package" "$(
+          command --search hello
+        )" = ${lib.getExe hello}
+
+      ''}
+  '';
+}
+```
+
+if built *without* sandboxing, my expectation was that:
+
+* test 1 would fail; `git` would be found (outside the sandbox)
+* test 2 would pass; `hello` would be found (since it’s in `nativeCheckInputs`)
+
+the reality is:
+
+* test 1 does fail as expected; `git` is found
+* test 2 also fails; `hello` is not found
+
+if built *with* sandboxing, then it works as expected and both tests pass:
+
+* `git` is not found
+* `hello` is found
+
+(I didn't find a bug report template that _clearly_ fits this kind of issue, apologies if I should have used a particular one)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485741
