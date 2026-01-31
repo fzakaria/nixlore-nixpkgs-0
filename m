@@ -1,32 +1,35 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gopro-tool: enable strictDeps and structuredAttrs
+Subject: [PATCH 0/1] mysql-workbench: move overrides to package.nix
 Date: Sat, 31 Jan 2026 17:39:58 +0000
-Message-ID: <485675.patch.eb955cdba598@nixpkgs.nixlore.dev>
-In-Reply-To: <485675@nixpkgs.nixlore.dev>
-References: <485675@nixpkgs.nixlore.dev>
+Message-ID: <485676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485675/commits/eb955cdba5981d6d121c4ed47f7a56080ab8c324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485676
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopro-tool/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Split from #474456.
 
-diff --git a/pkgs/by-name/go/gopro-tool/package.nix b/pkgs/by-name/go/gopro-tool/package.nix
-index 460b498dd2bc..e7b53ca984c9 100644
---- a/pkgs/by-name/go/gopro-tool/package.nix
-+++ b/pkgs/by-name/go/gopro-tool/package.nix
-@@ -25,6 +25,9 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     cp $src/gopro-tool $out/bin/gopro-tool
+This is a step towards #454525, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
+
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485676
+base-commit: 4e1534517c8e31933a0295f953027f2fe143a4ca
