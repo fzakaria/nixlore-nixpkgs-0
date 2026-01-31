@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3-credentials: 0.16.1 -> 0.17
-Date: Fri, 30 Jan 2026 23:41:40 +0000
-Message-ID: <471537.closed.1769816500@nixpkgs.nixlore.dev>
-In-Reply-To: <471537@nixpkgs.nixlore.dev>
-References: <471537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 1.0.0 -> 1.1.0
+Date: Sat, 31 Jan 2026 08:04:09 +0000
+Message-ID: <471413.c3827846541@nixpkgs.nixlore.dev>
+In-Reply-To: <471413@nixpkgs.nixlore.dev>
+References: <471413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471413#issuecomment-3827846541
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/11abca6ae3bd511075af749e9286340e48e2db22.
