@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alioth: 0.10.0 -> 0.11.0
-Date: Sat, 31 Jan 2026 15:55:03 +0000
-Message-ID: <485514.r3732924895@nixpkgs.nixlore.dev>
-In-Reply-To: <485514@nixpkgs.nixlore.dev>
-References: <485514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] models-dev: 0-unstable-2026-01-24 -> 0-unstable-2026-01-30
+Date: Sat, 31 Jan 2026 15:55:09 +0000
+Message-ID: <485371.c3828748046@nixpkgs.nixlore.dev>
+In-Reply-To: <485371@nixpkgs.nixlore.dev>
+References: <485371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485514#pullrequestreview-3732924895
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485371#issuecomment-3828748046
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+i am getting this when installing opencode:
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+opencode> ERROR 2026-01-31T15:51:54 +571ms service=models.dev error=Unable to connect. Is the computer able to access the url? Failed to fetch models.dev
