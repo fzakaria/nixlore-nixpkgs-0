@@ -1,27 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/transmission: convert test to runTest and replace activationScript by systemd service
-Date: Sat, 31 Jan 2026 16:52:37 +0000
-Message-ID: <484412.rc2749737765@nixpkgs.nixlore.dev>
-In-Reply-To: <484412.rc2743596758@nixpkgs.nixlore.dev>
-References: <484412@nixpkgs.nixlore.dev> <484412.rc2743596758@nixpkgs.nixlore.dev>
+Date: Sat, 31 Jan 2026 17:24:42 +0000
+Message-ID: <484412.r3733091310@nixpkgs.nixlore.dev>
+In-Reply-To: <484412@nixpkgs.nixlore.dev>
+References: <484412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484412#discussion_r2749737765
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484412#pullrequestreview-3733091310
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -357,19 +357,30 @@ in
-> [...]
->      # because BindPaths= needs these directories before.
-> -    system.activationScripts.transmission-daemon = ''
-> -      install -d -m 700 -o '${cfg.user}' -g '${cfg.group}' '${cfg.home}/${settingsDir}'
-> -    ''
-> -    + optionalString (cfg.downloadDirPermissions != null) ''
-> -      install -d -m '${cfg.downloadDirPermissions}' -o '${cfg.user}' -g '${cfg.group}' '${cfg.settings.download-dir}'
-> +    systemd.services.transmission-setup = {
-> +      enable = false;
+Approved.
 
-Done.
+LGTM. Thanks! Please merge if you are allowed to.
+
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
