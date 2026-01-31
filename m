@@ -1,48 +1,57 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: move override into package.nix
-Date: Sat, 31 Jan 2026 18:58:26 +0000
-Message-ID: <485693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: move override into package.nix
+Date: Sat, 31 Jan 2026 18:58:27 +0000
+Message-ID: <485693.patch.a7ad48d91a50@nixpkgs.nixlore.dev>
+In-Reply-To: <485693@nixpkgs.nixlore.dev>
+References: <485693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485693/commits/a7ad48d91a50307bc4f7ef3801f572f234808809
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a step towards #454525, which will help enable checking for additional by-name directories (e.g. Python) in nixpkgs-vet.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485693
-base-commit: 81c6590b9c338f5530dd6f95fadc894df1fc19e8
+ pkgs/by-name/au/audacity/package.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix      | 4 ----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+index 6d1b67a6dd2c..55c926e91fbe 100644
+--- a/pkgs/by-name/au/audacity/package.nix
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -31,7 +31,7 @@
+   libid3tag,
+   libopus,
+   libuuid,
+-  ffmpeg,
++  ffmpeg_7,
+   soundtouch,
+   portaudio, # given up fighting their portaudio.patch?
+   portmidi,
+@@ -58,6 +58,9 @@
+ # TODO
+ # 1. detach sbsms
+ 
++let
++  ffmpeg = ffmpeg_7;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audacity";
+   version = "3.7.7";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 734fce603364..a87346178166 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9864,10 +9864,6 @@ with pkgs;
+ 
+   audacious = audacious-bare.override { withPlugins = true; };
+ 
+-  audacity = callPackage ../by-name/au/audacity/package.nix {
+-    ffmpeg = ffmpeg_7;
+-  };
+-
+   bambootracker-qt6 = bambootracker.override { withQt6 = true; };
+ 
+   awesome = callPackage ../applications/window-managers/awesome {
