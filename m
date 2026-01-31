@@ -1,56 +1,51 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: move overrides to package.nix
-Date: Sat, 31 Jan 2026 17:40:09 +0000
-Message-ID: <485679.patch.0b78ec0f7b52@nixpkgs.nixlore.dev>
-In-Reply-To: <485679@nixpkgs.nixlore.dev>
-References: <485679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 3.53.1 -> 3.56.2
+Date: Sat, 31 Jan 2026 17:40:10 +0000
+Message-ID: <485559.c3828894121@nixpkgs.nixlore.dev>
+In-Reply-To: <485559@nixpkgs.nixlore.dev>
+References: <485559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485679/commits/0b78ec0f7b52d70bd0f9cf766fdd35993d6e7d6f
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485559#issuecomment-3828894121
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbitmq-server/package.nix | 5 ++++-
- pkgs/top-level/all-packages.nix             | 4 ----
- 2 files changed, 4 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
-index bebbcfa61ec6..3873771025ce 100644
---- a/pkgs/by-name/ra/rabbitmq-server/package.nix
-+++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
--  beamPackages,
-+  beam27Packages,
-+  elixir_1_18,
-   stdenv,
-   fetchurl,
-   python3,
-@@ -39,6 +40,8 @@ let
-       systemd # for systemd unit activation check
-     ]
-   );
-+
-+  beamPackages = beam27Packages.extend (self: super: { elixir = elixir_1_18; });
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa357ead5f9b..dd2d6c7d038d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8936,10 +8936,6 @@ with pkgs;
- 
-   qremotecontrol-server = libsForQt5.callPackage ../servers/misc/qremotecontrol-server { };
- 
--  rabbitmq-server = callPackage ../by-name/ra/rabbitmq-server/package.nix {
--    beamPackages = beam27Packages.extend (self: super: { elixir = elixir_1_18; });
--  };
--
-   rethinkdb = callPackage ../servers/nosql/rethinkdb {
-     stdenv = clangStdenv;
-     libtool = cctools;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485559`
+Commit: [`992c32b2b35ab4065dbaf66f6b030473ad737434`](https://github.com/NixOS/nixpkgs/commit/992c32b2b35ab4065dbaf66f6b030473ad737434) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/992c32b2b35ab4065dbaf66f6b030473ad737434..pull/485559/head))
+Merge: [`0711ad32040e7390a495c4831b461c83bc99b5be`](https://github.com/NixOS/nixpkgs/commit/0711ad32040e7390a495c4831b461c83bc99b5be)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/21548253817
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.saoudrizwan.claude-dev
