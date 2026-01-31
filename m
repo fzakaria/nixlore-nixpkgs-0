@@ -1,15 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_29: 29.1.5 -> 29.2.0
-Date: Sat, 31 Jan 2026 01:43:00 +0000
-Message-ID: <485195.c3827141897@nixpkgs.nixlore.dev>
-In-Reply-To: <485195@nixpkgs.nixlore.dev>
-References: <485195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyradio: 0.9.3.11.22 -> 0.9.3.11.25
+Date: Sat, 31 Jan 2026 01:44:28 +0000
+Message-ID: <485420.r3731269881@nixpkgs.nixlore.dev>
+In-Reply-To: <485420@nixpkgs.nixlore.dev>
+References: <485420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485195#issuecomment-3827141897
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485420#pullrequestreview-3731269881
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester please test this PR.
+Approved.
+
+Tested successfully on `25.11.20260128.fa83fd8 (Xantusia)`. Changelog and diff looks okay.
+
+Reviewed-by: magicquark <magicquark@users.noreply.github.com>
