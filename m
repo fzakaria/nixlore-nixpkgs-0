@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.influxdb3-python: 0.16.0 -> 0.17.0
-Date: Fri, 30 Jan 2026 23:50:25 +0000
-Message-ID: <479622.closed.1769817025@nixpkgs.nixlore.dev>
-In-Reply-To: <479622@nixpkgs.nixlore.dev>
-References: <479622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
+Date: Sat, 31 Jan 2026 06:06:51 +0000
+Message-ID: <479902.rc2749037802@nixpkgs.nixlore.dev>
+In-Reply-To: <479902.rc2736017760@nixpkgs.nixlore.dev>
+References: <479902@nixpkgs.nixlore.dev> <479902.rc2736017760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479622
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2749037802
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
+> @@ -31,10 +31,10 @@ with haskellLib;
+> [...]
+>      ;
+>  
+> -  # https://github.com/fpco/streaming-commons/pull/84
+> -  streaming-commons = appendPatch (fetchpatch {
+> -    name = "fix-headers-case.patch";
+> -    url = "https://github.com/fpco/streaming-commons/commit/6da611f63e9e862523ce6ee53262ddbc9681ae24.patch";
+> -    sha256 = "sha256-giEQqXZfoiAvtCFohdgOoYna2Tnu5aSYAOUH8YVldi0=";
+> -  }) super.streaming-commons;
+
+Oops, had messed up when splitting this from #481185
