@@ -1,17 +1,24 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swi-prolog: 9.2.9 -> 10.0.2
-Date: Sat, 31 Jan 2026 14:17:35 +0000
-Message-ID: <484079.c3828604941@nixpkgs.nixlore.dev>
-In-Reply-To: <484079@nixpkgs.nixlore.dev>
-References: <484079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] GNOME update 2026-01-27
+Date: Sat, 31 Jan 2026 14:22:58 +0000
+Message-ID: <484316.c3828613981@nixpkgs.nixlore.dev>
+In-Reply-To: <484316@nixpkgs.nixlore.dev>
+References: <484316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484079#issuecomment-3828604941
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484316#issuecomment-3828613981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matko I couldn't reproduce your error but there was a different issue with darwin that I fixed.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Regarding the `terminusdb` failure it seems to be a matter of applying https://github.com/terminusdb-labs/swipl-rs/pull/60, I'll try looking into it later.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-484316-to-release-25.11 origin/release-25.11
+cd .worktree/backport-484316-to-release-25.11
+git switch --create backport-484316-to-release-25.11
+git cherry-pick -x 0cca0feb094f3019b46c419b2c6d48d67beca233 33d49d89185c0cfd2ef7f66f7aae2c86ea5832da fb39dd05d6c973e9f9a4c7ef50c7b00379e76920 2e4265618bd6af7c1665b998e009bc9a4ed1b21a 808164c10c7308624b2505b791c535542f98c0d5
+```
