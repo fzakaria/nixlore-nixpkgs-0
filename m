@@ -1,48 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bazel: 0.8.0 -> 0.17.0
-Date: Sat, 31 Jan 2026 03:33:20 +0000
-Message-ID: <485537.c3827355218@nixpkgs.nixlore.dev>
-In-Reply-To: <485537@nixpkgs.nixlore.dev>
-References: <485537@nixpkgs.nixlore.dev>
+Subject: Re: jjui: jujutsu 0.36.0 is required for jjui 0.9.10, but stable provides only 0.35.0
+Date: Sat, 31 Jan 2026 03:39:40 +0000
+Message-ID: <485249.c3827366466@nixpkgs.nixlore.dev>
+In-Reply-To: <485249@nixpkgs.nixlore.dev>
+References: <485249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485537#issuecomment-3827355218
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485249#issuecomment-3827366466
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485537`
-Commit: `658b0e2ecaa06ee44f912310f2b2c913f12f0439`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-bazel
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-bazel
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-bazel
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cargo-bazel
+nixpkgs is able to provide jj during the tests only. I just wouldn't want for jjui to add jj as some sort of runtime dependency
