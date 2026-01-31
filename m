@@ -1,15 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: add missing gettext dependency
-Date: Sat, 31 Jan 2026 16:28:58 +0000
-Message-ID: <484456.merged.1769876938@nixpkgs.nixlore.dev>
-In-Reply-To: <484456@nixpkgs.nixlore.dev>
-References: <484456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/transmission: convert test to runTest and replace activationScript by systemd service
+Date: Sat, 31 Jan 2026 16:52:37 +0000
+Message-ID: <484412.rc2749737765@nixpkgs.nixlore.dev>
+In-Reply-To: <484412.rc2743596758@nixpkgs.nixlore.dev>
+References: <484412@nixpkgs.nixlore.dev> <484412.rc2743596758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484456
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484412#discussion_r2749737765
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a4b6bab88cb071ff5dd323eacc4fb672d45a8c5.
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -357,19 +357,30 @@ in
+> [...]
+>      # because BindPaths= needs these directories before.
+> -    system.activationScripts.transmission-daemon = ''
+> -      install -d -m 700 -o '${cfg.user}' -g '${cfg.group}' '${cfg.home}/${settingsDir}'
+> -    ''
+> -    + optionalString (cfg.downloadDirPermissions != null) ''
+> -      install -d -m '${cfg.downloadDirPermissions}' -o '${cfg.user}' -g '${cfg.group}' '${cfg.settings.download-dir}'
+> +    systemd.services.transmission-setup = {
+> +      enable = false;
+
+Done.
