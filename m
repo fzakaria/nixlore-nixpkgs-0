@@ -1,167 +1,210 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] xca: move to by-name
-Date: Sat, 31 Jan 2026 21:26:41 +0000
-Message-ID: <485734.patch.294a225c25a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] librepcb: move to by-name
+Date: Sat, 31 Jan 2026 21:26:42 +0000
+Message-ID: <485734.patch.83f0c0a1b9ec@nixpkgs.nixlore.dev>
 In-Reply-To: <485734@nixpkgs.nixlore.dev>
 References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/294a225c25a1210143d4d6181b45df1c6589e7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/83f0c0a1b9ec1b21a52c3b531cb7bf15a1047180
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xca/default.nix | 61 --------------------------
- pkgs/by-name/xc/xca/package.nix        | 59 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 59 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/applications/misc/xca/default.nix
- create mode 100644 pkgs/by-name/xc/xca/package.nix
+ .../science/electronics/librepcb/default.nix  | 83 -------------------
+ pkgs/by-name/li/librepcb/package.nix          | 80 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 80 insertions(+), 85 deletions(-)
+ delete mode 100644 pkgs/applications/science/electronics/librepcb/default.nix
+ create mode 100644 pkgs/by-name/li/librepcb/package.nix
 
-diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
+diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
 deleted file mode 100644
-index 5c01961ab18b..000000000000
---- a/pkgs/applications/misc/xca/default.nix
+index 90b8c759e5c7..000000000000
+--- a/pkgs/applications/science/electronics/librepcb/default.nix
 +++ /dev/null
-@@ -1,61 +0,0 @@
+@@ -1,83 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  wrapQtAppsHook,
--  cmake,
--  pkg-config,
--  openssl,
 -  qtbase,
 -  qttools,
--  sphinx,
+-  qtsvg,
+-  opencascade-occt,
+-  libGLU,
+-  cmake,
+-  wrapQtAppsHook,
+-  rustPlatform,
+-  cargo,
+-  rustc,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "xca";
--  version = "2.9.0";
+-stdenv.mkDerivation rec {
+-  pname = "librepcb";
+-  version = "2.0.0";
 -
 -  src = fetchFromGitHub {
--    owner = "chris2511";
--    repo = "xca";
--    rev = "RELEASE.${finalAttrs.version}";
--    hash = "sha256-28K6luMuYcDuNKd/aQG9HX9VN5YkKArl/GQn5spQ+Sg=";
+-    owner = "librepcb";
+-    repo = "librepcb";
+-    rev = version;
+-    hash = "sha256-8hMPrpqwGNYXUTJGL/CMSP+Sjv5F6ZTkJHqauuOxwTw=";
+-    fetchSubmodules = true;
 -  };
--
--  buildInputs = [
--    openssl
--    qtbase
--  ];
 -
 -  nativeBuildInputs = [
 -    cmake
--    pkg-config
 -    qttools
--    sphinx
+-    qtsvg
 -    wrapQtAppsHook
+-    opencascade-occt
+-    libGLU
+-    cargo
+-    rustc
 -  ];
+-  buildInputs = [ qtbase ];
 -
--  # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
--  QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
+-  cargoDeps1 = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    cargoRoot = "libs/librepcb/rust-core";
+-    hash = "sha256-1td3WjxbDq2lX7c0trpYRhO82ChNAG/ZABBRsekYtq4=";
+-  };
 -
--  enableParallelBuilding = true;
+-  cargoDeps2 = rustPlatform.fetchCargoVendor {
+-    inherit src;
+-    cargoRoot = "libs/slint";
+-    hash = "sha256-DYcKoaOXYFvAi5VyWdhli73s7qrypeXmzGJNhVzcWtY=";
+-  };
 -
--  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+-  postPatch = ''
+-    # Set up cargo config for the first Rust library
+-    mkdir -p libs/librepcb/rust-core/.cargo
+-    cat > libs/librepcb/rust-core/.cargo/config.toml <<EOF
+-    [source.crates-io]
+-    replace-with = "vendored-sources"
+-    [source.vendored-sources]
+-    directory = "${cargoDeps1}"
+-    EOF
 -
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p "$out/Applications"
--    mv "$out/xca.app" "$out/Applications/xca.app"
+-    # Set up cargo config for the second Rust library
+-    mkdir -p libs/slint/.cargo
+-    cat > libs/slint/.cargo/config.toml <<EOF
+-    [source.crates-io]
+-    replace-with = "vendored-sources"
+-    [source.vendored-sources]
+-    directory = "${cargoDeps2}"
+-    EOF
 -  '';
 -
 -  meta = {
--    description = "X509 certificate generation tool, handling RSA, DSA and EC keys, certificate signing requests (PKCS#10) and CRLs";
--    mainProgram = "xca";
--    homepage = "https://hohnstaedt.de/xca/";
--    license = lib.licenses.bsd3;
+-    description = "Free EDA software to develop printed circuit boards";
+-    homepage = "https://librepcb.org/";
 -    maintainers = with lib.maintainers; [
--      offline
--      peterhoeg
+-      luz
+-      thoughtpolice
 -    ];
--    inherit (qtbase.meta) platforms;
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.linux;
 -  };
--})
-diff --git a/pkgs/by-name/xc/xca/package.nix b/pkgs/by-name/xc/xca/package.nix
+-}
+diff --git a/pkgs/by-name/li/librepcb/package.nix b/pkgs/by-name/li/librepcb/package.nix
 new file mode 100644
-index 000000000000..1a80b02a34fd
+index 000000000000..7a371b701c5d
 --- /dev/null
-+++ b/pkgs/by-name/xc/xca/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/li/librepcb/package.nix
+@@ -0,0 +1,80 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  openssl,
 +  qt6,
-+  sphinx,
++  opencascade-occt,
++  libGLU,
++  cmake,
++  rustPlatform,
++  cargo,
++  rustc,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xca";
-+  version = "2.9.0";
++stdenv.mkDerivation rec {
++  pname = "librepcb";
++  version = "2.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "chris2511";
-+    repo = "xca";
-+    rev = "RELEASE.${finalAttrs.version}";
-+    hash = "sha256-28K6luMuYcDuNKd/aQG9HX9VN5YkKArl/GQn5spQ+Sg=";
++    owner = "librepcb";
++    repo = "librepcb";
++    rev = version;
++    hash = "sha256-8hMPrpqwGNYXUTJGL/CMSP+Sjv5F6ZTkJHqauuOxwTw=";
++    fetchSubmodules = true;
 +  };
-+
-+  buildInputs = [
-+    openssl
-+    qt6.qtbase
-+  ];
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
 +    qt6.qttools
-+    sphinx
++    qt6.qtsvg
 +    qt6.wrapQtAppsHook
++    opencascade-occt
++    libGLU
++    cargo
++    rustc
 +  ];
++  buildInputs = [ qt6.qtbase ];
 +
-+  # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
-+  QT_PLUGIN_PATH = "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}";
++  cargoDeps1 = rustPlatform.fetchCargoVendor {
++    inherit src;
++    cargoRoot = "libs/librepcb/rust-core";
++    hash = "sha256-1td3WjxbDq2lX7c0trpYRhO82ChNAG/ZABBRsekYtq4=";
++  };
 +
-+  enableParallelBuilding = true;
++  cargoDeps2 = rustPlatform.fetchCargoVendor {
++    inherit src;
++    cargoRoot = "libs/slint";
++    hash = "sha256-DYcKoaOXYFvAi5VyWdhli73s7qrypeXmzGJNhVzcWtY=";
++  };
 +
-+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
++  postPatch = ''
++    # Set up cargo config for the first Rust library
++    mkdir -p libs/librepcb/rust-core/.cargo
++    cat > libs/librepcb/rust-core/.cargo/config.toml <<EOF
++    [source.crates-io]
++    replace-with = "vendored-sources"
++    [source.vendored-sources]
++    directory = "${cargoDeps1}"
++    EOF
 +
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p "$out/Applications"
-+    mv "$out/xca.app" "$out/Applications/xca.app"
++    # Set up cargo config for the second Rust library
++    mkdir -p libs/slint/.cargo
++    cat > libs/slint/.cargo/config.toml <<EOF
++    [source.crates-io]
++    replace-with = "vendored-sources"
++    [source.vendored-sources]
++    directory = "${cargoDeps2}"
++    EOF
 +  '';
 +
 +  meta = {
-+    description = "X509 certificate generation tool, handling RSA, DSA and EC keys, certificate signing requests (PKCS#10) and CRLs";
-+    mainProgram = "xca";
-+    homepage = "https://hohnstaedt.de/xca/";
-+    license = lib.licenses.bsd3;
++    description = "Free EDA software to develop printed circuit boards";
++    homepage = "https://librepcb.org/";
 +    maintainers = with lib.maintainers; [
-+      offline
-+      peterhoeg
++      luz
++      thoughtpolice
 +    ];
-+    inherit (qt6.qtbase.meta) platforms;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2ba126c9ce6..c6c4e1832711 100644
+index c6c4e1832711..f11567f30c0a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11420,8 +11420,6 @@ with pkgs;
-     gbmSupport = true;
-   };
+@@ -12353,8 +12353,6 @@ with pkgs;
  
--  xca = qt6Packages.callPackage ../applications/misc/xca { };
+   kicadAddons = recurseIntoAttrs (callPackage ../by-name/ki/kicad/addons/package.nix { });
+ 
+-  librepcb = qt6Packages.callPackage ../applications/science/electronics/librepcb { };
 -
-   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
- 
-   xdg-desktop-portal-hyprland =
+   ngspice = libngspice.override {
+     withNgshared = false;
+   };
