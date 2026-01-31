@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-go: 0.23.4 -> 0.23.5
-Date: Sat, 31 Jan 2026 07:49:30 +0000
-Message-ID: <485574.patch.219486512a8b@nixpkgs.nixlore.dev>
-In-Reply-To: <485574@nixpkgs.nixlore.dev>
-References: <485574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add phanirithvij to ngi team
+Date: Sat, 31 Jan 2026 08:06:23 +0000
+Message-ID: <485575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485574/commits/219486512a8b78ea6ae76c9d1e462e2a61a7dde2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485575
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding self to ngi-nix team.
 
-diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
-index 9148647c7d02..8ec3c76768b9 100644
---- a/pkgs/by-name/va/vacuum-go/package.nix
-+++ b/pkgs/by-name/va/vacuum-go/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vacuum-go";
--  version = "0.23.4";
-+  version = "0.23.5";
- 
-   src = fetchFromGitHub {
-     owner = "daveshanley";
-     repo = "vacuum";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6Y41AHhvgYaUheeEjaKCslyni93BoG+WwvJgIuMp8lQ=";
-+    hash = "sha256-ZRMhnmhuTCr3ulWLh4+yu1oyuyAFFoyuNNFTrzSW15I=";
-   };
- 
-   vendorHash = "sha256-kpW1i6LJUFMJArSHYMI4taTfAcfDH+E39GOBOKZFu+c=";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485575
+base-commit: 5591ce5f98998e7196e3cfb0a5767e5952f257e7
