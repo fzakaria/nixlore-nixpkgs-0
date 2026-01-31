@@ -1,37 +1,24 @@
-From: "crertel" <chris@kedagital.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio: 0.4.0.17 -> 0.4.1.1
-Date: Sat, 31 Jan 2026 06:07:32 +0000
-Message-ID: <485565.patch.2a57b8f6855b@nixpkgs.nixlore.dev>
-In-Reply-To: <485565@nixpkgs.nixlore.dev>
-References: <485565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] lmstudio: 0.3.39.1 -> 0.4.0.17
+Date: Sat, 31 Jan 2026 06:10:40 +0000
+Message-ID: <485566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485565/commits/2a57b8f6855b172c8bf13827fb59ffbfedfa4f82
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484855.
 
-diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
-index 290aa01855dd..44f6ab2372f4 100644
---- a/pkgs/by-name/lm/lmstudio/package.nix
-+++ b/pkgs/by-name/lm/lmstudio/package.nix
-@@ -7,10 +7,10 @@
- let
-   pname = "lmstudio";
- 
--  version_aarch64-darwin = "0.4.0-17";
--  hash_aarch64-darwin = "sha256-76Sf1Ew/9IoP0jum64XDiqVnRJNnR99yGzTO3Ys+znU=";
--  version_x86_64-linux = "0.4.0-17";
--  hash_x86_64-linux = "sha256-Su6AalleuxKA9PJiONKZoinCbEaGqgJUwIMA5Bisebs=";
-+  version_aarch64-darwin = "0.4.1-1";
-+  hash_aarch64-darwin = "sha256-rVmBKDejuOYprHbQ/UhiAm8PfVgGoPTXbx1Qkdi4j+g=";
-+  version_x86_64-linux = "0.4.1-1";
-+  hash_x86_64-linux = "sha256-0Y4XjK3vfWeY8Z5tQfM6KX4modKFCRy8MNqCUtGKRvA=";
- 
-   meta = {
-     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485566
+base-commit: 961cd0a5c9900a0446a0025aae4a0e9d45572adb
