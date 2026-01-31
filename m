@@ -1,17 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "TheConcierge" <TheConcierge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-artwork.wallpapers.*: set pname and version
-Date: Sat, 31 Jan 2026 03:22:59 +0000
-Message-ID: <482982.r3731416349@nixpkgs.nixlore.dev>
-In-Reply-To: <482982@nixpkgs.nixlore.dev>
-References: <482982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
+Date: Sat, 31 Jan 2026 04:59:57 +0000
+Message-ID: <482926.c3827504740@nixpkgs.nixlore.dev>
+In-Reply-To: <482926@nixpkgs.nixlore.dev>
+References: <482926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482982#pullrequestreview-3731416349
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926#issuecomment-3827504740
+X-GitHub-Login: TheConcierge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Have you tried adding `pytestCheckHook` to `nativeCheckInputs`?
 
-Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
+I added it to both. I needed an extra dependency (`mock`) for `gpiodevice`, but both seemed to pass just fine. 
+
+I think I addressed everything, let me know if there was anything that I missed!
