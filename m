@@ -1,17 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] whoogle-search: 0.9.4 -> 1.2.2
-Date: Fri, 30 Jan 2026 23:07:55 +0000
-Message-ID: <471685.c3826307810@nixpkgs.nixlore.dev>
-In-Reply-To: <471685@nixpkgs.nixlore.dev>
-References: <471685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 6.3.4 -> 6.3.9, update forks
+Date: Sat, 31 Jan 2026 08:30:24 +0000
+Message-ID: <471719.c3827876750@nixpkgs.nixlore.dev>
+In-Reply-To: <471719@nixpkgs.nixlore.dev>
+References: <471719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471685#issuecomment-3826307810
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471719#issuecomment-3827876750
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/benbusby/whoogle-search/releases/tag/v1.2.2
-
-Updated to v1.2.2
+Done in #478162.
