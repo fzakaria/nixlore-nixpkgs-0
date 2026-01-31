@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.agate: 1.14.0 -> 1.14.1
-Date: Fri, 30 Jan 2026 23:47:54 +0000
-Message-ID: <482431.c3826505554@nixpkgs.nixlore.dev>
-In-Reply-To: <482431@nixpkgs.nixlore.dev>
-References: <482431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_jameica_2.12.0_=E2=86=92_2.12.2?=
+Date: Sat, 31 Jan 2026 02:03:17 +0000
+Message-ID: <482204.c3827169292@nixpkgs.nixlore.dev>
+In-Reply-To: <482204@nixpkgs.nixlore.dev>
+References: <482204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482431#issuecomment-3826505554
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482204#issuecomment-3827169292
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #481264?
+Can you link to where this upstream version is available?
+
+Neither on the Github nor their website is there a 2.12.2
+
+https://github.com/willuhn/jameica/tags
+https://www.willuhn.de/products/jameica/download.php
