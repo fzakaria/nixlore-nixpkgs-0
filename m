@@ -1,15 +1,15 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.auto-sync: init at version 1.1.2-unstable-2023-11-20
-Date: Sat, 31 Jan 2026 23:19:45 +0000
-Message-ID: <483786.r3733788784@nixpkgs.nixlore.dev>
-In-Reply-To: <483786@nixpkgs.nixlore.dev>
-References: <483786@nixpkgs.nixlore.dev>
+Subject: Re: networking.bridges is broken
+Date: Sat, 31 Jan 2026 23:42:29 +0000
+Message-ID: <483785.c3829634612@nixpkgs.nixlore.dev>
+In-Reply-To: <483785@nixpkgs.nixlore.dev>
+References: <483785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483786#pullrequestreview-3733788784
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483785#issuecomment-3829634612
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The bridge in `nixosTests.networking.scripted.gre` is actually working, but the GRE tunnel is broken.
