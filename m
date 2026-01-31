@@ -1,15 +1,18 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mpv: import from home-manager
-Date: Sat, 31 Jan 2026 00:36:29 +0000
-Message-ID: <484501.c3826792121@nixpkgs.nixlore.dev>
-In-Reply-To: <484501@nixpkgs.nixlore.dev>
-References: <484501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.1.5 -> 29.2.0
+Date: Sat, 31 Jan 2026 01:41:49 +0000
+Message-ID: <484378.r3731268098@nixpkgs.nixlore.dev>
+In-Reply-To: <484378@nixpkgs.nixlore.dev>
+References: <484378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484501#issuecomment-3826792121
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484378#pullrequestreview-3731268098
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also tacked on a commit to fix a broken test. I'm happy to break this into separate PRs if that's desired, I'm not sure how this community handles things.
+Changes requested.
+
+This PR only updates `cliHash`, `mobyHash` always needs to be updated, too.
+In general, PRs by the bot will not be acceptable until we add a updateScript that takes both hashes into account.
