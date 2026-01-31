@@ -1,79 +1,68 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opaline: remove top-level inherit, modernize
-Date: Sat, 31 Jan 2026 18:58:18 +0000
-Message-ID: <485689.patch.10d6e11f782b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dune: remove top-level inherit, modernize
+Date: Sat, 31 Jan 2026 18:58:19 +0000
+Message-ID: <485689.patch.acbf524b7a7c@nixpkgs.nixlore.dev>
 In-Reply-To: <485689@nixpkgs.nixlore.dev>
 References: <485689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689/commits/10d6e11f782b64a200f8c054ebec6675dd857cfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689/commits/acbf524b7a7cc135c431b85b4751cd0f87469352
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opaline/package.nix | 18 +++++++++++++-----
- pkgs/top-level/all-packages.nix     |  2 --
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ pkgs/by-name/du/dune/package.nix | 10 ++++++++--
+ pkgs/top-level/all-packages.nix  |  5 +----
+ 2 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/op/opaline/package.nix b/pkgs/by-name/op/opaline/package.nix
-index 2b57a5dd9fc5..858862355df1 100644
---- a/pkgs/by-name/op/opaline/package.nix
-+++ b/pkgs/by-name/op/opaline/package.nix
-@@ -1,10 +1,13 @@
- {
+diff --git a/pkgs/by-name/du/dune/package.nix b/pkgs/by-name/du/dune/package.nix
+index 9dfc90173f12..8885c89072ba 100644
+--- a/pkgs/by-name/du/dune/package.nix
++++ b/pkgs/by-name/du/dune/package.nix
+@@ -2,10 +2,13 @@
    lib,
    stdenv,
-+  buildPackages,
-   fetchFromGitHub,
+   fetchurl,
 -  ocamlPackages,
++  buildPackages,
+   version ? "3.20.2",
  }:
 -
 +let
 +  # needed for pkgsStatic
 +  inherit (buildPackages.buildPackages) ocamlPackages;
 +in
- stdenv.mkDerivation (finalAttrs: {
-   version = "0.3.3";
-   pname = "opaline";
-@@ -12,10 +15,15 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "jaapb";
-     repo = "opaline";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-6htaiFIcRMUYWn0U7zTNfCyDaTgDEvPch2q57qzvND4=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6htaiFIcRMUYWn0U7zTNfCyDaTgDEvPch2q57qzvND4=";
-   };
+ stdenv.mkDerivation {
+   pname = "dune";
+   inherit version;
+@@ -29,7 +32,10 @@ stdenv.mkDerivation {
+     findlib
+   ];
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
 +  depsBuildBuild = [ buildPackages.stdenv.cc ];
 +
-   nativeBuildInputs = with ocamlPackages; [
-     ocaml
-     findlib
-@@ -32,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "opaline";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.vbgl ];
--    inherit (finalAttrs.src.meta) homepage;
-+    homepage = "https://github.com/jaapb/opaline";
-     inherit (ocamlPackages.ocaml.meta) platforms;
-   };
- })
+   strictDeps = true;
++  __structuredAttrs = true;
+ 
+   buildFlags = [ "release" ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9ecbc592cf0..56710e0eb31d 100644
+index 56710e0eb31d..dc4e3eb62854 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1899,8 +1899,6 @@ with pkgs;
+@@ -1706,12 +1706,9 @@ with pkgs;
  
-   online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
+   dune_2 = callPackage ../by-name/du/dune/package.nix {
+     version = "2.9.3";
+-    inherit ocamlPackages;
+   };
  
--  opaline = callPackage ../by-name/op/opaline/package.nix { inherit ocamlPackages; };
--
-   inherit (ocamlPackages) patdiff;
+-  dune_3 = callPackage ../by-name/du/dune/package.nix {
+-    inherit ocamlPackages;
+-  };
++  dune_3 = callPackage ../by-name/du/dune/package.nix { };
  
-   patool = with python3Packages; toPythonApplication patool;
+   dvc = with python3.pkgs; toPythonApplication dvc;
+ 
