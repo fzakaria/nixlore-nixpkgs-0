@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] qt5.qtbase: prepare for structuredAttrs
-Date: Fri, 30 Jan 2026 17:29:41 +0000
-Message-ID: <472655.c3824846900@nixpkgs.nixlore.dev>
-In-Reply-To: <472655@nixpkgs.nixlore.dev>
-References: <472655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-pubsub: 2.33.0 -> 2.34.0
+Date: Sat, 31 Jan 2026 08:05:34 +0000
+Message-ID: <472895.c3827848148@nixpkgs.nixlore.dev>
+In-Reply-To: <472895@nixpkgs.nixlore.dev>
+References: <472895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472655#issuecomment-3824846900
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472895#issuecomment-3827848148
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting up `devTools` correctly seems to have been the problem on my previous round of testing. With this commit picked onto master I could build an example Qt5 program, and the cmake files look good now.
+Done in https://github.com/NixOS/nixpkgs/commit/0e3e5e1d3fe5528ffe1d92b219151d0d205a73b5.
