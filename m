@@ -1,48 +1,44 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkCoqDerivation: warn on superfluous enableParallelBuilding
-Date: Sat, 31 Jan 2026 20:29:53 +0000
-Message-ID: <485720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: remove superfluous enableParallelBuilding for mkCoqDerivation
+Date: Sat, 31 Jan 2026 20:29:54 +0000
+Message-ID: <485720.patch.1a366f9fc1f7@nixpkgs.nixlore.dev>
+In-Reply-To: <485720@nixpkgs.nixlore.dev>
+References: <485720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485720/commits/1a366f9fc1f7d23832a9a9c9ec34dced1a4b9b7d
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have plans to extend this to other builders in future
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485720
-base-commit: 5b2b3fa993bbab64b723988ef1f6bfc6a3784b91
+ pkgs/development/coq-modules/compcert/default.nix | 2 --
+ pkgs/development/coq-modules/interval/default.nix | 1 -
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+index cea8a38b575e..168c229c7fe5 100644
+--- a/pkgs/development/coq-modules/compcert/default.nix
++++ b/pkgs/development/coq-modules/compcert/default.nix
+@@ -91,8 +91,6 @@ let
+       MenhirLib
+     ];
+ 
+-    enableParallelBuilding = true;
+-
+     postPatch = ''
+       substituteInPlace ./configure \
+         --replace \$\{toolprefix\}ar 'ar' \
+diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
+index a0f65d94e37c..e7b4662f2c2b 100644
+--- a/pkgs/development/coq-modules/interval/default.nix
++++ b/pkgs/development/coq-modules/interval/default.nix
+@@ -68,7 +68,6 @@ mkCoqDerivation rec {
+     ++ lib.optionals (lib.versions.isGe "4.2.0" defaultVersion) [ gnuplot_qt ];
+   useMelquiondRemake.logpath = "Interval";
+   mlPlugin = true;
+-  enableParallelBuilding = true;
+ 
+   meta = {
+     description = "Tactics for simplifying the proofs of inequalities on expressions of real numbers for the Coq proof assistant";
