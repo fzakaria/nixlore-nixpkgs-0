@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "the-woker" <the-woker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx-rearmed: 0-unstable-2026-01-19 -> 0-unstable-2026-01-28
-Date: Sat, 31 Jan 2026 01:19:55 +0000
-Message-ID: <485523.patch.5612067e4bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <485523@nixpkgs.nixlore.dev>
-References: <485523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: added ashen.nvim
+Date: Sat, 31 Jan 2026 01:20:18 +0000
+Message-ID: <485518.c3827092597@nixpkgs.nixlore.dev>
+In-Reply-To: <485518@nixpkgs.nixlore.dev>
+References: <485518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485523/commits/5612067e4bbe00bcde6c76d6a68a9e183e6fdbd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485518#issuecomment-3827092597
+X-GitHub-Login: the-woker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> You actually don't need to run a full set wide update to add a single plugin. You can just use the updater with `add` option and the repo link to add it to the set.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-index b88fb46ea747..788d6a21f454 100644
---- a/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-+++ b/pkgs/applications/emulators/libretro/cores/pcsx-rearmed.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx-rearmed";
--  version = "0-unstable-2026-01-19";
-+  version = "0-unstable-2026-01-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "pcsx_rearmed";
--    rev = "3a7850fdc6ac4ed0c323ade851b462504a3cbb79";
--    hash = "sha256-D2+Vbs+EIZykQRJK8GxDyPSh+0DlObw6IfXBOq1JnAw=";
-+    rev = "94a7ee303c7852799caceb5af93cfd4f75c442e0";
-+    hash = "sha256-EaXFWS5rdslgf/++FsWfhX3B6HvPlEQWYmiYoWzqGXY=";
-   };
- 
-   dontConfigure = true;
+Okay, thanks I'll do that in the future, but is this way okay?
