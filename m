@@ -1,18 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 29.1.5 -> 29.2.0
-Date: Sat, 31 Jan 2026 01:41:49 +0000
-Message-ID: <484378.r3731268098@nixpkgs.nixlore.dev>
-In-Reply-To: <484378@nixpkgs.nixlore.dev>
-References: <484378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candy-icons: Fix broken symlink that crashes nix-index
+Date: Sat, 31 Jan 2026 02:59:01 +0000
+Message-ID: <484242.c3827265526@nixpkgs.nixlore.dev>
+In-Reply-To: <484242@nixpkgs.nixlore.dev>
+References: <484242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484378#pullrequestreview-3731268098
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484242#issuecomment-3827265526
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This PR only updates `cliHash`, `mobyHash` always needs to be updated, too.
-In general, PRs by the bot will not be acceptable until we add a updateScript that takes both hashes into account.
+Yeah, the only difference here is that I found a real version number at https://www.opendesktop.org/p/1305251/ but I’ll let you decide whether that’s important.
