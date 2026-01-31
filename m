@@ -1,109 +1,65 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gitlab: update update script to use SRI hashes
-Date: Sat, 31 Jan 2026 21:21:50 +0000
-Message-ID: <485732.patch.90a9a62d080f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gitlab: 18.7.2 -> 18.8.3
+Date: Sat, 31 Jan 2026 21:21:51 +0000
+Message-ID: <485732.patch.f345bd77f785@nixpkgs.nixlore.dev>
 In-Reply-To: <485732@nixpkgs.nixlore.dev>
 References: <485732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485732/commits/90a9a62d080fb98463984bf78b733e6f8d809c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485732/commits/f345bd77f7855b5eeb97fddc28b86bab1582478c
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab/data.json   |  6 +++---
- pkgs/by-name/gi/gitlab/package.nix |  6 +++---
- pkgs/by-name/gi/gitlab/update.py   | 16 +++++++++++++---
- 3 files changed, 19 insertions(+), 9 deletions(-)
+https://about.gitlab.com/releases/2026/01/15/gitlab-18-8-released/
+https://about.gitlab.com/releases/2026/02/04/gitlab-18-8-3-released/
 
+This update breaks the normal update.py flow partially.
+The frontend_islands hash doesn't update automatically, and as this seems
+to be fixed in GitLab master, I don't care to fix the update script for
+that short period.
+
+Gitaly's git build doesn't use tagged versions anymore, but commits.
+This lead to a change in the update script that finds out what the last
+major version is. Because nix-update can't be used (version has no relation
+with src.rev), the update script was extended with a manual updater.
+---
+ pkgs/by-name/gi/gitaly/git-data.json          |    5 +
+ pkgs/by-name/gi/gitaly/git.nix                |   17 +-
+ pkgs/by-name/gi/gitaly/package.nix            |    4 +-
+ .../gi/gitlab-container-registry/package.nix  |    6 +-
+ .../code-parser.nix                           |    6 +-
+ .../gitlab-elasticsearch-indexer/package.nix  |    6 +-
+ pkgs/by-name/gi/gitlab-pages/package.nix      |    4 +-
+ pkgs/by-name/gi/gitlab/data.json              |   20 +-
+ .../gi/gitlab/ee-frontend-islands-yarn.lock   | 5427 +++++++++++++++++
+ .../gi/gitlab/gitlab-workhorse/default.nix    |    2 +-
+ pkgs/by-name/gi/gitlab/package.nix            |   12 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/Gemfile        |   22 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock   |   76 +-
+ pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix     |  111 +-
+ pkgs/by-name/gi/gitlab/update.py              |   52 +-
+ 15 files changed, 5647 insertions(+), 123 deletions(-)
+ create mode 100644 pkgs/by-name/gi/gitaly/git-data.json
+ create mode 100644 pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock
+
+[nixlore: this patch is 300512 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/gi/gitaly/git-data.json b/pkgs/by-name/gi/gitaly/git-data.json
+diff --git a/pkgs/by-name/gi/gitaly/git.nix b/pkgs/by-name/gi/gitaly/git.nix
+diff --git a/pkgs/by-name/gi/gitaly/package.nix b/pkgs/by-name/gi/gitaly/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-container-registry/package.nix b/pkgs/by-name/gi/gitlab-container-registry/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix b/pkgs/by-name/gi/gitlab-elasticsearch-indexer/code-parser.nix
+diff --git a/pkgs/by-name/gi/gitlab-elasticsearch-indexer/package.nix b/pkgs/by-name/gi/gitlab-elasticsearch-indexer/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-pages/package.nix b/pkgs/by-name/gi/gitlab-pages/package.nix
 diff --git a/pkgs/by-name/gi/gitlab/data.json b/pkgs/by-name/gi/gitlab/data.json
-index f958dc4c46c0..6865203c3037 100644
---- a/pkgs/by-name/gi/gitlab/data.json
-+++ b/pkgs/by-name/gi/gitlab/data.json
-@@ -1,8 +1,8 @@
- {
-   "version": "18.7.2",
--  "repo_hash": "0jzmy892x0ghp9pdlan27w25s83zgk1dm4fzahsdll022zbfnmgl",
--  "yarn_hash": "1b4ahi47n0wy2jzlyqx71f4xndp1mbvmzcb1mx5ss40dfgiq560q",
--  "frontend_islands_yarn_hash": "1h9nggif6979s2vpsk0vx6ds1j33dgyd10gv0ya6avm68nljvni5",
-+  "repo_hash": "sha256-9FXr1hcCUNo0VN+R2sJ8fyBdBD/CKtpuuvCBLhLy9Us=",
-+  "yarn_hash": "sha256-GJiC43MNEK1Lr2GxX/eq4TbbiQunY0+/FJ4De0iEiqw=",
-+  "frontend_islands_yarn_hash": "sha256-JdotqUWmbmWUB/uB0PxrY8igm+kbTH230Okk4+J7NsE=",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
-   "rev": "v18.7.2-ee",
+diff --git a/pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock b/pkgs/by-name/gi/gitlab/ee-frontend-islands-yarn.lock
+diff --git a/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix b/pkgs/by-name/gi/gitlab/gitlab-workhorse/default.nix
 diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
-index 1659670260a7..2dd4d0a44641 100644
---- a/pkgs/by-name/gi/gitlab/package.nix
-+++ b/pkgs/by-name/gi/gitlab/package.nix
-@@ -47,7 +47,7 @@ let
-     owner = data.owner;
-     repo = data.repo;
-     rev = data.rev;
--    sha256 = data.repo_hash;
-+    hash = data.repo_hash;
-   };
- 
-   rubyEnv = bundlerEnv rec {
-@@ -191,11 +191,11 @@ let
- 
-     yarnOfflineCache = fetchYarnDeps {
-       yarnLock = src + "/yarn.lock";
--      sha256 = data.yarn_hash;
-+      hash = data.yarn_hash;
-     };
-     frontendIslandsYarnOfflineCache = fetchYarnDeps {
-       yarnLock = src + "/ee/frontend_islands/yarn.lock";
--      sha256 = data.frontend_islands_yarn_hash;
-+      hash = data.frontend_islands_yarn_hash;
-     };
- 
-     nativeBuildInputs = [
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock b/pkgs/by-name/gi/gitlab/rubyEnv/Gemfile.lock
+diff --git a/pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix b/pkgs/by-name/gi/gitlab/rubyEnv/gemset.nix
 diff --git a/pkgs/by-name/gi/gitlab/update.py b/pkgs/by-name/gi/gitlab/update.py
-index cb0de7ed1bec..b5771a73b6c0 100755
---- a/pkgs/by-name/gi/gitlab/update.py
-+++ b/pkgs/by-name/gi/gitlab/update.py
-@@ -49,28 +49,38 @@ class GitLabRepo:
-             reverse=True,
-         )
-         return versions
-+
-     def get_git_hash(self, rev: str):
--        return (
-+        prefetch_output = (
-             subprocess.check_output(
-                 [
--                    "nix-prefetch-url",
-+                    "nix",
-+                    "store",
-+                    "prefetch-file",
-                     "--unpack",
-+                    "--json",
-                     f"https://gitlab.com/{self.owner}/{self.repo}/-/archive/{rev}/{self.repo}-{rev}.tar.gz",
-                 ]
-             )
-             .decode("utf-8")
-             .strip()
-         )
-+        return json.loads(prefetch_output)["hash"]
- 
-     def get_yarn_hash(self, rev: str, yarn_lock_path="yarn.lock"):
-         with tempfile.TemporaryDirectory() as tmp_dir:
-             with open(tmp_dir + "/yarn.lock", "w") as f:
-                 f.write(self.get_file(yarn_lock_path, rev))
--            return (
-+            hash = (
-                 subprocess.check_output(["prefetch-yarn-deps", tmp_dir + "/yarn.lock"])
-                 .decode("utf-8")
-                 .strip()
-             )
-+            return (
-+                subprocess.check_output(["nix-hash", "--type", "sha256", "--to-sri", hash])
-+                .decode("utf-8")
-+                .strip()
-+            )
- 
-     @staticmethod
-     def rev2version(tag: str) -> str:
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f345bd77f7855b5eeb97fddc28b86bab1582478c.patch
