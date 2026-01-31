@@ -1,18 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fix pkgsStatic on aarch64-darwin
-Date: Sat, 31 Jan 2026 19:06:57 +0000
-Message-ID: <484571.c3829085044@nixpkgs.nixlore.dev>
-In-Reply-To: <484571@nixpkgs.nixlore.dev>
-References: <484571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_1_1: fix build after 3.0.19 patch update
+Date: Sat, 31 Jan 2026 19:12:42 +0000
+Message-ID: <485046.c3829106137@nixpkgs.nixlore.dev>
+In-Reply-To: <485046@nixpkgs.nixlore.dev>
+References: <485046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484571#issuecomment-3829085044
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485046#issuecomment-3829106137
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> we should really try to continue in this direction.
-
-Fair enough, but how? 
-Are you saying we should instead backport the terminfo patch and unconditionally enable the target prefix?
+Hi, I already merged essentially the same change as this with #485501. This was easier, as we typically use automatic backports `master` -> `release-xx.xx` and also because CI / treefmt failes here. Thank you for your effort!
