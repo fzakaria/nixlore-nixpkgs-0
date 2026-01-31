@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_xanmod_latest: 6.18.7 -> 6.18.8
-Date: Sat, 31 Jan 2026 15:10:21 +0000
-Message-ID: <485499.merged.1769872221@nixpkgs.nixlore.dev>
-In-Reply-To: <485499@nixpkgs.nixlore.dev>
-References: <485499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2ship2harkinian: 3.0.2 -> 4.0.0
+Date: Sat, 31 Jan 2026 15:10:34 +0000
+Message-ID: <485510.rc2749663873@nixpkgs.nixlore.dev>
+In-Reply-To: <485510.rc2749527681@nixpkgs.nixlore.dev>
+References: <485510@nixpkgs.nixlore.dev> <485510.rc2749527681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485499
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485510#discussion_r2749663873
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94a614b6fa27e302aa64d5c08f556940a14608c3.
+> diff --git a/pkgs/by-name/_2/_2ship2harkinian/package.nix b/pkgs/by-name/_2/_2ship2harkinian/package.nix
+
+Updated
