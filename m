@@ -1,164 +1,167 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] webcamoid: move to by-name
-Date: Sat, 31 Jan 2026 21:26:40 +0000
-Message-ID: <485734.patch.c5857e70ce20@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] xca: move to by-name
+Date: Sat, 31 Jan 2026 21:26:41 +0000
+Message-ID: <485734.patch.294a225c25a1@nixpkgs.nixlore.dev>
 In-Reply-To: <485734@nixpkgs.nixlore.dev>
 References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/c5857e70ce204d434cb63f3202d841709816133a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734/commits/294a225c25a1210143d4d6181b45df1c6589e7bd
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/webcamoid/default.nix | 60 -------------------
- pkgs/by-name/we/webcamoid/package.nix         | 57 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/applications/video/webcamoid/default.nix
- create mode 100644 pkgs/by-name/we/webcamoid/package.nix
+ pkgs/applications/misc/xca/default.nix | 61 --------------------------
+ pkgs/by-name/xc/xca/package.nix        | 59 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 59 insertions(+), 63 deletions(-)
+ delete mode 100644 pkgs/applications/misc/xca/default.nix
+ create mode 100644 pkgs/by-name/xc/xca/package.nix
 
-diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
+diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
 deleted file mode 100644
-index c6cdb9901948..000000000000
---- a/pkgs/applications/video/webcamoid/default.nix
+index 5c01961ab18b..000000000000
+--- a/pkgs/applications/misc/xca/default.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
--  lib,
 -  stdenv,
+-  lib,
 -  fetchFromGitHub,
--  pkg-config,
--  libxcb,
--  cmake,
--  qtbase,
--  qtdeclarative,
 -  wrapQtAppsHook,
--  qtsvg,
--  ffmpeg,
--  gst_all_1,
--  libpulseaudio,
--  alsa-lib,
--  jack2,
--  v4l-utils,
+-  cmake,
+-  pkg-config,
+-  openssl,
+-  qtbase,
+-  qttools,
+-  sphinx,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "webcamoid";
--  version = "9.3.0";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xca";
+-  version = "2.9.0";
 -
 -  src = fetchFromGitHub {
--    owner = "webcamoid";
--    repo = "webcamoid";
--    tag = version;
--    hash = "sha256-KU5iJqCGbqTZebP5yWb5VcxRGcRjQYQHn+GP6W57D9I=";
+-    owner = "chris2511";
+-    repo = "xca";
+-    rev = "RELEASE.${finalAttrs.version}";
+-    hash = "sha256-28K6luMuYcDuNKd/aQG9HX9VN5YkKArl/GQn5spQ+Sg=";
 -  };
 -
 -  buildInputs = [
--    libxcb
+-    openssl
 -    qtbase
--    qtdeclarative
--    qtsvg
--    ffmpeg
--    gst_all_1.gstreamer
--    gst_all_1.gst-plugins-base
--    alsa-lib
--    libpulseaudio
--    jack2
--    v4l-utils
 -  ];
 -
 -  nativeBuildInputs = [
--    pkg-config
 -    cmake
+-    pkg-config
+-    qttools
+-    sphinx
 -    wrapQtAppsHook
 -  ];
 -
+-  # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
+-  QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
+-
+-  enableParallelBuilding = true;
+-
+-  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p "$out/Applications"
+-    mv "$out/xca.app" "$out/Applications/xca.app"
+-  '';
+-
 -  meta = {
--    description = "Webcam Capture Software";
--    longDescription = "Webcamoid is a full featured and multiplatform webcam suite.";
--    homepage = "https://github.com/webcamoid/webcamoid/";
--    license = with lib.licenses; [ gpl3Plus ];
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ robaca ];
--    mainProgram = "webcamoid";
+-    description = "X509 certificate generation tool, handling RSA, DSA and EC keys, certificate signing requests (PKCS#10) and CRLs";
+-    mainProgram = "xca";
+-    homepage = "https://hohnstaedt.de/xca/";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [
+-      offline
+-      peterhoeg
+-    ];
+-    inherit (qtbase.meta) platforms;
 -  };
--}
-diff --git a/pkgs/by-name/we/webcamoid/package.nix b/pkgs/by-name/we/webcamoid/package.nix
+-})
+diff --git a/pkgs/by-name/xc/xca/package.nix b/pkgs/by-name/xc/xca/package.nix
 new file mode 100644
-index 000000000000..0af42d57267d
+index 000000000000..1a80b02a34fd
 --- /dev/null
-+++ b/pkgs/by-name/we/webcamoid/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/xc/xca/package.nix
+@@ -0,0 +1,59 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchFromGitHub,
-+  pkg-config,
-+  libxcb,
 +  cmake,
++  pkg-config,
++  openssl,
 +  qt6,
-+  ffmpeg,
-+  gst_all_1,
-+  libpulseaudio,
-+  alsa-lib,
-+  jack2,
-+  v4l-utils,
++  sphinx,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "webcamoid";
-+  version = "9.3.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xca";
++  version = "2.9.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "webcamoid";
-+    repo = "webcamoid";
-+    tag = version;
-+    hash = "sha256-KU5iJqCGbqTZebP5yWb5VcxRGcRjQYQHn+GP6W57D9I=";
++    owner = "chris2511";
++    repo = "xca";
++    rev = "RELEASE.${finalAttrs.version}";
++    hash = "sha256-28K6luMuYcDuNKd/aQG9HX9VN5YkKArl/GQn5spQ+Sg=";
 +  };
 +
 +  buildInputs = [
-+    libxcb
++    openssl
 +    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtsvg
-+    ffmpeg
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-plugins-base
-+    alsa-lib
-+    libpulseaudio
-+    jack2
-+    v4l-utils
 +  ];
 +
 +  nativeBuildInputs = [
-+    pkg-config
 +    cmake
++    pkg-config
++    qt6.qttools
++    sphinx
 +    qt6.wrapQtAppsHook
 +  ];
 +
++  # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
++  QT_PLUGIN_PATH = "${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}";
++
++  enableParallelBuilding = true;
++
++  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p "$out/Applications"
++    mv "$out/xca.app" "$out/Applications/xca.app"
++  '';
++
 +  meta = {
-+    description = "Webcam Capture Software";
-+    longDescription = "Webcamoid is a full featured and multiplatform webcam suite.";
-+    homepage = "https://github.com/webcamoid/webcamoid/";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ robaca ];
-+    mainProgram = "webcamoid";
++    description = "X509 certificate generation tool, handling RSA, DSA and EC keys, certificate signing requests (PKCS#10) and CRLs";
++    mainProgram = "xca";
++    homepage = "https://hohnstaedt.de/xca/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      offline
++      peterhoeg
++    ];
++    inherit (qt6.qtbase.meta) platforms;
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 905722874ae5..b2ba126c9ce6 100644
+index b2ba126c9ce6..c6c4e1832711 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11360,8 +11360,6 @@ with pkgs;
-     ];
+@@ -11420,8 +11420,6 @@ with pkgs;
+     gbmSupport = true;
    };
  
--  webcamoid = qt6Packages.callPackage ../applications/video/webcamoid { };
+-  xca = qt6Packages.callPackage ../applications/misc/xca { };
 -
-   webssh = with python3Packages; toPythonApplication webssh;
+   xdg-desktop-portal = callPackage ../development/libraries/xdg-desktop-portal { };
  
-   wrapWeechat = callPackage ../applications/networking/irc/weechat/wrapper.nix { };
+   xdg-desktop-portal-hyprland =
