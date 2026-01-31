@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.7.3851.67 -> 7.8.3925.56
-Date: Sat, 31 Jan 2026 13:16:25 +0000
-Message-ID: <485531.merged.1769865385@nixpkgs.nixlore.dev>
-In-Reply-To: <485531@nixpkgs.nixlore.dev>
-References: <485531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: 0.26 -> 1.0
+Date: Sat, 31 Jan 2026 13:17:45 +0000
+Message-ID: <485233.c3828499831@nixpkgs.nixlore.dev>
+In-Reply-To: <485233@nixpkgs.nixlore.dev>
+References: <485233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485531
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485233#issuecomment-3828499831
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 5e1f827a90c30773117879a9983ac5a0158dcfb2.
+Maybe we can bisect gettext by providing a overridden gettext to po4a.
