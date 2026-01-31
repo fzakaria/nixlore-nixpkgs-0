@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plant-it(-frontend): remove
-Date: Sat, 31 Jan 2026 08:59:08 +0000
-Message-ID: <485396.c3827956272@nixpkgs.nixlore.dev>
-In-Reply-To: <485396@nixpkgs.nixlore.dev>
-References: <485396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-mpd-cli: 0.2.28 -> 0.2.30
+Date: Sat, 31 Jan 2026 09:07:35 +0000
+Message-ID: <485535.r3732086789@nixpkgs.nixlore.dev>
+In-Reply-To: <485535@nixpkgs.nixlore.dev>
+References: <485535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485396#issuecomment-3827956272
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485535#pullrequestreview-3732086789
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-need format file
+Approved.
+
+Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>
