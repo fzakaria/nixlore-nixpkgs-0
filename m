@@ -1,48 +1,40 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.debugpy: 1.8.19 -> 1.8.20
-Date: Sat, 31 Jan 2026 15:25:58 +0000
-Message-ID: <485652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.debugpy: 1.8.19 -> 1.8.20
+Date: Sat, 31 Jan 2026 15:25:59 +0000
+Message-ID: <485652.patch.a0bfb61f2df9@nixpkgs.nixlore.dev>
+In-Reply-To: <485652@nixpkgs.nixlore.dev>
+References: <485652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485652/commits/a0bfb61f2df990421d60607e8c6dcffb7644b557
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/microsoft/debugpy/releases/tag/v1.8.20
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485652
-base-commit: dbdecfff424ac057d054e480df28ba72a63631a8
+ pkgs/development/python-modules/debugpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/debugpy/default.nix b/pkgs/development/python-modules/debugpy/default.nix
+index fd39445427b2..27255ab899cd 100644
+--- a/pkgs/development/python-modules/debugpy/default.nix
++++ b/pkgs/development/python-modules/debugpy/default.nix
+@@ -25,7 +25,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "debugpy";
+-  version = "1.8.19";
++  version = "1.8.20";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${src.tag})"/' "$out/src/debugpy/_version.py"
+     '';
+ 
+-    hash = "sha256-O9RHqyV7xMMnouCp4t18CNH/z2jBxZBUkybAw1c2gY0=";
++    hash = "sha256-0h2VQU5eYb0heXSFmKnwAFW0jcWc+bYllhwxfdzkGWc=";
+   };
+ 
+   patches = [
