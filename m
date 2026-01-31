@@ -1,49 +1,49 @@
-From: "Kylie McClain" <kylie@somas.is>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdotool: fix build using upstream patches
-Date: Sat, 31 Jan 2026 18:44:17 +0000
-Message-ID: <485686.patch.475ed21c8615@nixpkgs.nixlore.dev>
-In-Reply-To: <485686@nixpkgs.nixlore.dev>
-References: <485686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.py-slvs: add patch for CMake 4
+Date: Sat, 31 Jan 2026 18:45:04 +0000
+Message-ID: <485687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485686/commits/475ed21c86157799372c0558d971349599b69fb7
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485687
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kd/kdotool/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Upstream PR has been sitting for 2 weeks and no other activity on the repo in ~a year.
+https://github.com/realthunder/slvs_py/pull/11
 
-diff --git a/pkgs/by-name/kd/kdotool/package.nix b/pkgs/by-name/kd/kdotool/package.nix
-index a43d252b47d9..cfd67b179df5 100644
---- a/pkgs/by-name/kd/kdotool/package.nix
-+++ b/pkgs/by-name/kd/kdotool/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   rustPlatform,
-   pkg-config,
-   dbus,
-@@ -17,6 +18,18 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-qx4bWAFQcoLM/r4aNzmoZdjclw8ccAW8lKLda6ON1aQ=";
-   };
- 
-+  patches = [
-+    # Remove these two on next release.
-+    (fetchpatch {
-+      url = "https://github.com/jinliu/kdotool/commit/049e3f5620ad8c5484241d7d06d742bc17d423ed.patch";
-+      hash = "sha256-VTpHlT6XMVRgJIeLjxZPHkzaYFZCYtS8IAD0mKZ8rzs=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/jinliu/kdotool/commit/e0a3bff3b5d9882033dd72836e5fcff572b64135.patch";
-+      hash = "sha256-6IsV9O2h9N/FxGQRHS8qAbEqdr7282ziGza5K52vpPk=";
-+    })
-+  ];
-+
-   cargoHash = "sha256-ASR2zMwVCKeEZPYQNoO54J00eZyTn1i6FE0NBCJWSCs=";
- 
-   nativeBuildInputs = [ pkg-config ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485687
+base-commit: ce63b81ec65fafadfb6d75148978319103c18602
