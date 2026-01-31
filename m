@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.langchain-text-splitters: 1.0.0 -> 1.1.0
 Date: Sat, 31 Jan 2026 08:04:09 +0000
-Message-ID: <471413.c3827846541@nixpkgs.nixlore.dev>
+Message-ID: <471413.closed.1769846649@nixpkgs.nixlore.dev>
 In-Reply-To: <471413@nixpkgs.nixlore.dev>
 References: <471413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471413#issuecomment-3827846541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471413
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/commit/11abca6ae3bd511075af749e9286340e48e2db22.
+Closed without merging.
