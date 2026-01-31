@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 41.0.0 -> 41.0.1
-Date: Sat, 31 Jan 2026 22:10:47 +0000
-Message-ID: <485731.merged.1769897447@nixpkgs.nixlore.dev>
-In-Reply-To: <485731@nixpkgs.nixlore.dev>
-References: <485731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream: 1.0.4 -> 1.1.2
+Date: Sat, 31 Jan 2026 22:10:59 +0000
+Message-ID: <485750.r3733709619@nixpkgs.nixlore.dev>
+In-Reply-To: <485750@nixpkgs.nixlore.dev>
+References: <485750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485750#pullrequestreview-3733709619
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46a6b67a0f982674a8288c14ab40cd66c8cac498.
+The PR's base branch is set to `master`, but this PR causes 3911 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
