@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.inky: init at 2.3.0
-Date: Sat, 31 Jan 2026 11:49:02 +0000
-Message-ID: <482926.merged.1769860142@nixpkgs.nixlore.dev>
-In-Reply-To: <482926@nixpkgs.nixlore.dev>
-References: <482926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.30.4-1 -> 0.30.5
+Date: Sat, 31 Jan 2026 12:45:26 +0000
+Message-ID: <482630.rc2749527053@nixpkgs.nixlore.dev>
+In-Reply-To: <482630.rc2748455271@nixpkgs.nixlore.dev>
+References: <482630@nixpkgs.nixlore.dev> <482630.rc2748455271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482926
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482630#discussion_r2749527053
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4525a2af191cb89d829e0ca6dba4282a040e75a4.
+> diff --git a/pkgs/applications/misc/klayout/default.nix b/pkgs/applications/misc/klayout/default.nix
+> @@ -48,17 +50,29 @@ mkDerivation rec {
+> [...]
+> +            install -Dm444 etc/logo.png $out/share/icons/hicolor/256x256/apps/klayout.png
+>  
+> -      install -Dm444 etc/klayout.desktop -t $out/share/applications
+> -      install -Dm444 etc/logo.png $out/share/icons/hicolor/256x256/apps/klayout.png
+> -      mv $out/lib/klayout $out/bin/
+> +      # The build script puts the binary in the prefix ($out/lib).
+> +            # We move/copy it to $out/bin to make it available in the user's PATH.
+> +            cp $out/lib/klayout $out/bin/
+
+Done.
