@@ -1,17 +1,28 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-slvs: add patch for CMake 4
-Date: Sat, 31 Jan 2026 23:10:21 +0000
-Message-ID: <485687.r3733840396@nixpkgs.nixlore.dev>
-In-Reply-To: <485687@nixpkgs.nixlore.dev>
-References: <485687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerofs: 1.0.0 -> 1.0.1
+Date: Sat, 31 Jan 2026 23:13:44 +0000
+Message-ID: <485663.c3829558602@nixpkgs.nixlore.dev>
+In-Reply-To: <485663@nixpkgs.nixlore.dev>
+References: <485663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485687#pullrequestreview-3733840396
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485663#issuecomment-3829558602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@lblasc wants to merge this PR.
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lblasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lblasc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
