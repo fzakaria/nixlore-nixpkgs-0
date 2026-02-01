@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.13.13 -> 1.9544.26
-Date: Sun, 01 Feb 2026 19:06:57 +0000
-Message-ID: <485994.c3831776479@nixpkgs.nixlore.dev>
-In-Reply-To: <485994@nixpkgs.nixlore.dev>
-References: <485994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overskride: 0.6.5 -> 0.6.6
+Date: Sun, 01 Feb 2026 19:09:27 +0000
+Message-ID: <485963.c3831780764@nixpkgs.nixlore.dev>
+In-Reply-To: <485963@nixpkgs.nixlore.dev>
+References: <485963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485994#issuecomment-3831776479
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485963#issuecomment-3831780764
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485963`
+Commit: `7b07e7fe22259bd7cfa2bf4c8cae1a964fe572f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- overskride
