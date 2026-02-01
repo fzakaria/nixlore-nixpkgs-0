@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.154.5 -> 0.155.0
-Date: Sun, 01 Feb 2026 08:27:40 +0000
-Message-ID: <484814.merged.1769934460@nixpkgs.nixlore.dev>
-In-Reply-To: <484814@nixpkgs.nixlore.dev>
-References: <484814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 25.12.3.21-stable -> 25.12.4.35-stable
+Date: Sun, 01 Feb 2026 09:43:21 +0000
+Message-ID: <484973.r3735364178@nixpkgs.nixlore.dev>
+In-Reply-To: <484973@nixpkgs.nixlore.dev>
+References: <484973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484814
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484973#pullrequestreview-3735364178
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b243b484bb4f991d32d21e0009e26cb23ed61e8.
+Approved.
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
