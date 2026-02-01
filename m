@@ -1,52 +1,59 @@
-From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
+From: "Andrew Voynov" <andrewvoynov.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typst-ansi-hl: init at 0.4.0
-Date: Sun, 01 Feb 2026 08:46:24 +0000
-Message-ID: <485870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typst-ansi-hl: init at 0.4.0
+Date: Sun, 01 Feb 2026 08:46:25 +0000
+Message-ID: <485870.patch.224764d44b5c@nixpkgs.nixlore.dev>
+In-Reply-To: <485870@nixpkgs.nixlore.dev>
+References: <485870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485870/commits/224764d44b5c69fabe0a09a56996eaee2e0daf39
 X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frozolotl/typst-ansi-hl
-
 Useful tool to highlight Typst code in Discord code blocks and in terminal.
-
-I and some others constantly use it in Discord. Through a shell alias or a global shortcut that involves clipboard (for seamless experience).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485870
-base-commit: 557f48e5754a84062df4437ad7988cfe6c0dc4f3
+ pkgs/by-name/ty/typst-ansi-hl/package.nix | 33 +++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ty/typst-ansi-hl/package.nix
+
+diff --git a/pkgs/by-name/ty/typst-ansi-hl/package.nix b/pkgs/by-name/ty/typst-ansi-hl/package.nix
+new file mode 100644
+index 000000000000..3dab1e846ada
+--- /dev/null
++++ b/pkgs/by-name/ty/typst-ansi-hl/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "typst-ansi-hl";
++  version = "0.4.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "frozolotl";
++    repo = "typst-ansi-hl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WiWGZ/rndbW2jcP/rNikRVqY/+R4ScZc084RFDU0OCk=";
++  };
++
++  cargoHash = "sha256-LUUu97gxT1oy8Dr/3KgxErvy2YunlHaRta0o5YTysqM=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/frozolotl/typst-ansi-hl/releases/tag/v${finalAttrs.version}";
++    description = "Highlights your Typst code using ANSI escape sequences";
++    homepage = "https://github.com/frozolotl/typst-ansi-hl";
++    license = lib.licenses.eupl12;
++    mainProgram = "typst-ansi-hl";
++    maintainers = with lib.maintainers; [ andrew15-5 ];
++  };
++})
