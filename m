@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schnipseljagd" <schnipseljagd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] teleport_18: 18.6.1 -> 18.6.5
-Date: Sun, 01 Feb 2026 20:33:04 +0000
-Message-ID: <486022@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [Backport release-25.11] servo: 0.0.3 -> 0.0.4 (#484064)
+Date: Sun, 01 Feb 2026 20:33:05 +0000
+Message-ID: <486021.patch.a11bc7993d91@nixpkgs.nixlore.dev>
+In-Reply-To: <486021@nixpkgs.nixlore.dev>
+References: <486021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/a11bc7993d91cf8d46baf4a58aed0090c1eb59bc
+X-GitHub-Login: schnipseljagd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #483688.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/486022
-base-commit: 01a790822e725658e9833e9c914c63f5e74a12b4
+[nixlore: commit a11bc7993d91cf8d46baf4a58aed0090c1eb59bc is a merge and has no patch of its own.]
