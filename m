@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zstd: 1.5.7 -> 1.5.7-kernel
-Date: Sun, 01 Feb 2026 02:54:38 +0000
-Message-ID: <485819.patch.5d847a48ef5c@nixpkgs.nixlore.dev>
-In-Reply-To: <485819@nixpkgs.nixlore.dev>
-References: <485819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: move qt6 applications to by-name, part 2
+Date: Sun, 01 Feb 2026 03:00:33 +0000
+Message-ID: <485734.c3830179614@nixpkgs.nixlore.dev>
+In-Reply-To: <485734@nixpkgs.nixlore.dev>
+References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485819/commits/5d847a48ef5ce51a076f9e2a6879a6cfeec148b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734#issuecomment-3830179614
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index a014b652d313..ea585fbdee8c 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -29,13 +29,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zstd";
--  version = "1.5.7";
-+  version = "1.5.7-kernel";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "zstd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
-+    hash = "sha256-Fq0ZDvg2/XQq+7KJvlxVgnm4Umnb/APzbfg5HANfOMU=";
-   };
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485734`
+Commit: [`fc4705c1d64fee0488430eeb7f80eb5bc7d317a8`](https://github.com/NixOS/nixpkgs/commit/fc4705c1d64fee0488430eeb7f80eb5bc7d317a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc4705c1d64fee0488430eeb7f80eb5bc7d317a8..pull/485734/head))
+Merge: [`8e2c541faf4e5a5dbd41603d0101b907ecc4776e`](https://github.com/NixOS/nixpkgs/commit/8e2c541faf4e5a5dbd41603d0101b907ecc4776e)
+
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/21555424961
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmasterpassword
+- qmasterpassword-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qmasterpassword
+- qmasterpassword-wayland
