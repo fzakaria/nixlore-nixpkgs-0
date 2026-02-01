@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.13.0 -> 0.14.0
+Subject: [PATCH 16/25] socalabs-papu: move NIX_LDFLAGS into env for structuredAttrs
 Date: Sun, 01 Feb 2026 22:31:40 +0000
-Message-ID: <486061.c3832177892@nixpkgs.nixlore.dev>
-In-Reply-To: <486061@nixpkgs.nixlore.dev>
-References: <486061@nixpkgs.nixlore.dev>
+Message-ID: <486066.patch.7945d03e81f2@nixpkgs.nixlore.dev>
+In-Reply-To: <486066@nixpkgs.nixlore.dev>
+References: <486066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486061#issuecomment-3832177892
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/7945d03e81f21e6081f26bd7bc08b8430b1e91d6
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Wulfsta wants to merge this PR.
+---
+ pkgs/by-name/so/socalabs-papu/package.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: Wulfsta is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Wulfsta is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/so/socalabs-papu/package.nix b/pkgs/by-name/so/socalabs-papu/package.nix
+index 31632fc4ee2c..70ca9f7137e3 100644
+--- a/pkgs/by-name/so/socalabs-papu/package.nix
++++ b/pkgs/by-name/so/socalabs-papu/package.nix
+@@ -120,18 +120,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  NIX_LDFLAGS = (
+-    toString [
+-      "-lX11"
+-      "-lXext"
+-      "-lXcomposite"
+-      "-lXcursor"
+-      "-lXinerama"
+-      "-lXrandr"
+-      "-lXtst"
+-      "-lXdmcp"
+-    ]
+-  );
++  env.NIX_LDFLAGS = toString [
++    "-lX11"
++    "-lXext"
++    "-lXcomposite"
++    "-lXcursor"
++    "-lXinerama"
++    "-lXrandr"
++    "-lXtst"
++    "-lXdmcp"
++  ];
+ 
+   meta = {
+     description = "Socalabs Nintendo Gameboy PAPU Emulation Plugin";
