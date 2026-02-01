@@ -1,55 +1,33 @@
-From: "Andrew Voynov" <andrewvoynov.b@gmail.com>
+From: "adam" <me@adamperkowski.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] i18n.inputMethod.ibus: add waylandFrontend option
-Date: Sun, 01 Feb 2026 07:41:07 +0000
-Message-ID: <485860.patch.16c9b5356eaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] lowfi: enable the scrape feature
+Date: Sun, 01 Feb 2026 07:41:08 +0000
+Message-ID: <485860.patch.b60b440f3685@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/16c9b5356eaf3f96ee38163ba8e62c3fd3a9d142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/b60b440f368554066a02b16b4ae9404e222c97a4
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this option GTK_IM_MODULE and QT_IM_MODULE env vars are not set.
-This is recommended by some popular Linux distributions. For instance,
-this will move IME candidate pane next to input field instead of on top
-of it in Firefox on GNOME, so you can see what you type.
+there's a new scraping feature that should be enabled by default
+#446140 missed this
 ---
- nixos/modules/i18n/input-method/ibus.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/lo/lowfi/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index aec11b2362fc..4d5535d63e3e 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -56,6 +56,15 @@ in
-         example = lib.literalExpression ''"''${pkgs.kdePackages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
-         description = "Replace the IBus panel with another panel.";
-       };
-+      waylandFrontend = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Use the Wayland input method frontend.
-+          This doesn't set `GTK_IM_MODULE` and `QT_IM_MODULE` environment variables.
-+          See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#GTK_IM_MODULE).
-+        '';
-+      };
-     };
-   };
+diff --git a/pkgs/by-name/lo/lowfi/package.nix b/pkgs/by-name/lo/lowfi/package.nix
+index 3389bf775c5a..3c9141b2ff7b 100644
+--- a/pkgs/by-name/lo/lowfi/package.nix
++++ b/pkgs/by-name/lo/lowfi/package.nix
+@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
  
-@@ -76,9 +85,11 @@ in
-     ];
+   cargoHash = "sha256-OAg3ZpBmuINkc6KZJGKvYFnpv9hVbwlnOEP5ICtYh28=";
  
-     environment.variables = {
-+      XMODIFIERS = "@im=ibus";
-+    }
-+    // lib.optionalAttrs (!cfg.waylandFrontend) {
-       GTK_IM_MODULE = "ibus";
-       QT_IM_MODULE = "ibus";
--      XMODIFIERS = "@im=ibus";
-     };
+-  buildFeatures = lib.optionals stdenv.hostPlatform.isLinux [ "mpris" ];
++  buildFeatures = [ "scrape" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "mpris" ];
  
-     xdg.portal.extraPortals = lib.mkIf config.xdg.portal.enable [
+   nativeBuildInputs = [
+     pkg-config
