@@ -1,33 +1,28 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] smpeg: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:31:39 +0000
-Message-ID: <486066.patch.8ef3430dee81@nixpkgs.nixlore.dev>
-In-Reply-To: <486066@nixpkgs.nixlore.dev>
-References: <486066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.13.0 -> 0.14.0
+Date: Sun, 01 Feb 2026 22:31:40 +0000
+Message-ID: <486061.c3832177892@nixpkgs.nixlore.dev>
+In-Reply-To: <486061@nixpkgs.nixlore.dev>
+References: <486061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/8ef3430dee814b7a3d8fa52ff8ce051fb9bc06c5
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486061#issuecomment-3832177892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smpeg/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+@Wulfsta wants to merge this PR.
 
-diff --git a/pkgs/by-name/sm/smpeg/package.nix b/pkgs/by-name/sm/smpeg/package.nix
-index c25a0c09ad77..53b2612f4e46 100644
---- a/pkgs/by-name/sm/smpeg/package.nix
-+++ b/pkgs/by-name/sm/smpeg/package.nix
-@@ -93,7 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PKG_CONFIG_PATH ":" "${lib.getDev SDL}/lib/pkgconfig"
-   '';
- 
--  NIX_LDFLAGS = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-lX11";
-+  env = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) {
-+    NIX_LDFLAGS = "-lX11";
-+  };
- 
-   meta = {
-     homepage = "https://icculus.org/smpeg/";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Wulfsta is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Wulfsta is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
