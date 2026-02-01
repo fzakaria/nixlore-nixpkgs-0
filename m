@@ -1,31 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] siesta: move NIX_LDFLAGS into env for structuredAttrs
+Subject: [PATCH 1/1] ghostfolio: 2.233.0 -> 2.234.0
 Date: Sun, 01 Feb 2026 22:31:37 +0000
-Message-ID: <486066.patch.d7f1ffa4710b@nixpkgs.nixlore.dev>
-In-Reply-To: <486066@nixpkgs.nixlore.dev>
-References: <486066@nixpkgs.nixlore.dev>
+Message-ID: <486067.patch.909547a96fa7@nixpkgs.nixlore.dev>
+In-Reply-To: <486067@nixpkgs.nixlore.dev>
+References: <486067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/d7f1ffa4710b2466e080684c7bdff8813c2e8adf
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486067/commits/909547a96fa789f920066c35a27de88a1e2232e6
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/siesta/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/siesta/package.nix b/pkgs/by-name/si/siesta/package.nix
-index 36a6c07e3b82..7c6dd18d31c0 100644
---- a/pkgs/by-name/si/siesta/package.nix
-+++ b/pkgs/by-name/si/siesta/package.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     scalapack
-   ];
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+index d7182013fb01..b5982a605336 100644
+--- a/pkgs/by-name/gh/ghostfolio/package.nix
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
+@@ -11,13 +11,13 @@
  
--  NIX_LDFLAGS = "-lm";
-+  env.NIX_LDFLAGS = "-lm";
+ buildNpmPackage rec {
+   pname = "ghostfolio";
+-  version = "2.233.0";
++  version = "2.234.0";
  
-   cmakeFlags = [
-     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+   src = fetchFromGitHub {
+     owner = "ghostfolio";
+     repo = "ghostfolio";
+     tag = version;
+-    hash = "sha256-if6mx/pjRqx9++ufkTHWVnqGScr+e3uZ0a6P6Ai9zWE=";
++    hash = "sha256-kj7KCgk4s9Ua//UPGXBh3pI91FTGC90bqMdUrvH4Bhc=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -27,7 +27,7 @@ buildNpmPackage rec {
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-wMA8Q/cCTXwVnlpAEdEaA4iyfQOnYwwGRq+/k1Py+zg=";
++  npmDepsHash = "sha256-FA5T95nii7pk36YwQQVMSJAvKgOWKFbGwKeyCuygDIQ=";
+ 
+   nativeBuildInputs = [
+     prisma_6
