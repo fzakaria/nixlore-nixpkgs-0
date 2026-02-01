@@ -1,57 +1,71 @@
-From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] workflows/eval: Ensure NixOS modules meta is valid
-Date: Sun, 01 Feb 2026 20:33:19 +0000
-Message-ID: <486021.patch.dc44107448b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] xen: patch with XSA-477
+Date: Sun, 01 Feb 2026 20:33:20 +0000
+Message-ID: <486021.patch.e85ce4937337@nixpkgs.nixlore.dev>
 In-Reply-To: <486021@nixpkgs.nixlore.dev>
 References: <486021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/dc44107448b5c8d65fb46509bebc1da183203c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/e85ce493733766066844935e08465d320fefb1cb
 X-GitHub-Login: schnipseljagd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As observed in #484155, it was possible for broken meta information to
-slip its way into the NixOS modules system. It looks like that data was
-never checked. At this point I wonder if it ever was *used* in a
-programmatic manner, given how long it took for it to get noticed.
+            Xen Security Advisory CVE-2025-58150 / XSA-477
 
-This simple check causes the results to be evaluated in a format that
-isn't "Nix-brained". Not using `--json` *could* allow `<LAMBDA>` to be
-in the output, which is AFAICT undesirable.
+           x86: buffer overrun with shadow paging + tracing
 
-```
- $ nix-instantiate --strict --eval --expr '{ x = a: a; }'
-{ x = <LAMBDA>; }
+Shadow mode tracing code uses a set of per-CPU variables to avoid
+cumbersome parameter passing.  Some of these variables are written to
+with guest controlled data, of guest controllable size.  That size can
+be larger than the variable, and bounding of the writes was missing.
 
- $ nix-instantiate --strict --eval --expr --json '{ x = a: a; }'
-error:
-       … while evaluating attribute 'x'
-         at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
+The exact effects depend on what's adjacent to the variables in
+question.  The most likely effects are bogus trace data, but none of
+privilege escalation, information leaks, or Denial of Service (DoS) can
+be excluded without detailed analysis of the particular build of Xen.
 
-       error: cannot convert a function to JSON
-       at «string»:1:3:
-            1| { x = a: a; }
-             |   ^
-```
+Only x86 systems are vulnerable.  Arm systems are not vulnerable.
 
-(cherry picked from commit f58b11edad28c69a000837ef701583b85b7149fc)
+Only HVM guests running in shadow paging mode and with tracing enabled
+can leverage the vulnerability.
+
+Running HVM guests in HAP mode only will avoid the vulnerability.
+
+Not enabling tracing will also avoid the vulnerability.  Tracing is
+enabled by the "tbuf_size=" command line option, or by running tools
+like xentrace or xenbaked in Dom0.  Note that on a running system
+stopping xentrace / xenbaked would disable tracing.  For xentrace,
+however, this additionally requires that it wasn't started with the -x
+option.  Stopping previously enabled tracing can of course only prevent
+future damage; prior damage may have occurred and may manifest only
+later.
+
+This issue was discovered by Jan Beulich of SUSE.
+
+https://xenbits.xenproject.org/xsa/advisory-477.html
+
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+(cherry picked from commit 856fb3c740b70264459e5967f7ab2c964e421aef)
 ---
- .github/workflows/eval.yml | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 6a0b8eaec39c..6928e9ae7d32 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -459,3 +459,7 @@ jobs:
-       - name: Query nixpkgs with aliases enabled to check for basic syntax errors
-         run: |
-           time nix-env -I ./nixpkgs/untrusted -f ./nixpkgs/untrusted -qa '*' --option restrict-eval true --option allow-import-from-derivation false >/dev/null
+diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
+index 03c634a84b7a..3bf74621e08a 100644
+--- a/pkgs/by-name/xe/xen/package.nix
++++ b/pkgs/by-name/xe/xen/package.nix
+@@ -186,6 +186,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
+ 
++    # XSA #477
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa477.patch";
++      hash = "sha256-c9i61GvHPiLwMGvd+5IKgUwyu/NPub+mtnxUPHW/HhI=";
++    })
 +
-+      - name: Ensure NixOS modules meta is valid
-+        run: |
-+          time nix-instantiate -I ./nixpkgs/untrusted --strict --eval --json ./nixpkgs/untrusted/nixos --arg configuration '{}' --attr config.meta --option restrict-eval true --option allow-import-from-derivation false
+     # patch `libxl` to search for `qemu-system-i386` properly. (Before 4.21)
+     (fetchpatch {
+       url = "https://github.com/xen-project/xen/commit/f6281291704aa356489f4bd927cc7348a920bd01.diff?full_index=1";
