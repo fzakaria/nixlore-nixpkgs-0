@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Headscale: PR #467811 breaks `dns.extra_records_path` usage
-Date: Sun, 01 Feb 2026 23:22:46 +0000
-Message-ID: <485185.closed.1769988166@nixpkgs.nixlore.dev>
-In-Reply-To: <485185@nixpkgs.nixlore.dev>
-References: <485185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdsfactory: 9.20.1 -> 9.32.1; python313Packages.kfactory: 2.0.0 -> 2.3.0
+Date: Sun, 01 Feb 2026 23:52:26 +0000
+Message-ID: <485393.c3832314119@nixpkgs.nixlore.dev>
+In-Reply-To: <485393@nixpkgs.nixlore.dev>
+References: <485393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485185
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485393#issuecomment-3832314119
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Please rebase.
+
+Done. I'm still finding out how to upgrade python313Packages.gdsfactory, python313Packages.kfactory and python313Packages.klayout, since they are so deeply related.
