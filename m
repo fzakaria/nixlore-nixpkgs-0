@@ -1,50 +1,31 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd: Use systemd-tpm2-clear.service only if withTpm2Units
-Date: Sun, 01 Feb 2026 05:15:25 +0000
-Message-ID: <485842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd: Fix one lib.optional[s] confusion
+Date: Sun, 01 Feb 2026 05:15:26 +0000
+Message-ID: <485842.patch.d5a1be3073ce@nixpkgs.nixlore.dev>
+In-Reply-To: <485842@nixpkgs.nixlore.dev>
+References: <485842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485842/commits/d5a1be3073ce420e6f68ff35e15e563448e50bf0
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move systemd-tpm2-clear.service so that it's conditional on withTpm2Units. Fixes generateUnits build on MIPS.
-
-Also a drive by `lib.optional[s]` confusion fix.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux (cross to mips64el)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485842
-base-commit: 83ecaf8891ab156d23b865b8c0ef6353bc142c90
+ nixos/modules/system/boot/systemd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 7a606afcdd9d..af394c17cabd 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -164,7 +164,7 @@ let
+     "systemd-creds@.service"
+     "systemd-creds.socket"
+   ]
+-  ++ lib.optional cfg.package.withTpm2Units [
++  ++ lib.optionals cfg.package.withTpm2Units [
+     "systemd-pcrlock@.service"
+     "systemd-pcrlock.socket"
+   ]
