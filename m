@@ -1,73 +1,33 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
-Date: Sun, 01 Feb 2026 07:41:17 +0000
-Message-ID: <485860.patch.6d93ff1d2699@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] pg-schema-diff: only build the pg-schema-diff binary
+Date: Sun, 01 Feb 2026 07:41:18 +0000
+Message-ID: <485860.patch.3d74ca3bf483@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/6d93ff1d26991c3b195a1155ec1ed1478b9f6b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/3d74ca3bf4838706e86fb94b447127027588fd44
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes LLVM version pin added in
-786c47896e030a060f58de4f969193a498bc6fcd.
-
-https://github.com/jnikula/hawkmoth/releases/tag/v0.22.0
 ---
- .../python-modules/hawkmoth/default.nix         | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ pkgs/by-name/pg/pg-schema-diff/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/hawkmoth/default.nix b/pkgs/development/python-modules/hawkmoth/default.nix
-index 03520ea155a6..ed1a0cc67f86 100644
---- a/pkgs/development/python-modules/hawkmoth/default.nix
-+++ b/pkgs/development/python-modules/hawkmoth/default.nix
-@@ -3,40 +3,35 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
--  llvmPackages_20,
-   libclang,
-   sphinx,
-+  clang,
-   pytestCheckHook,
-   strictyaml,
- }:
--let
--  libclang_20 = libclang.override {
--    llvmPackages = llvmPackages_20;
--  };
- 
--in
- buildPythonPackage rec {
-   pname = "hawkmoth";
--  version = "0.21.0";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jnikula";
-     repo = "hawkmoth";
-     tag = "v${version}";
--    hash = "sha256-ePi7whsibStYwG75Eso7A0GkSbn8JesacaDU5IRF9iE=";
-+    hash = "sha256-iFyTayPC4TWOfTZrfJJILJyi5BWrsVLwnSFnSeMpB2c=";
+diff --git a/pkgs/by-name/pg/pg-schema-diff/package.nix b/pkgs/by-name/pg/pg-schema-diff/package.nix
+index e2f1d37d8e3a..47ac0af6335b 100644
+--- a/pkgs/by-name/pg/pg-schema-diff/package.nix
++++ b/pkgs/by-name/pg/pg-schema-diff/package.nix
+@@ -15,6 +15,10 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-MNuJS9zhTbF6FY1i5fF5VhX8pa+hVaQfdAaj3CKmG50=";
    };
  
-   build-system = [ hatchling ];
- 
-   dependencies = [
--    libclang_20
-+    libclang
-     sphinx
-   ];
--  propagatedBuildInputs = [ llvmPackages_20.clang ];
-+  propagatedBuildInputs = [ clang ];
- 
++  subPackages = [
++    "cmd/pg-schema-diff"
++  ];
++
    nativeCheckInputs = [
--    llvmPackages_20.clang
-+    clang
-     pytestCheckHook
-     strictyaml
+     postgresql
    ];
