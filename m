@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unnecessary dependencies on mesa
-Date: Sun, 01 Feb 2026 08:20:51 +0000
-Message-ID: <485650.c3830604401@nixpkgs.nixlore.dev>
-In-Reply-To: <485650@nixpkgs.nixlore.dev>
-References: <485650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lazyhetzner: 0.0.6 -> 1.0.0
+Date: Sun, 01 Feb 2026 08:21:11 +0000
+Message-ID: <485829.merged.1769934071@nixpkgs.nixlore.dev>
+In-Reply-To: <485829@nixpkgs.nixlore.dev>
+References: <485829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485650#issuecomment-3830604401
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's documented somewhere, but I would like to make it an eval failure somehow at some point.
+Merged into release-25.11 as 64728753f1a42c81c5688a136a6bee173665acc9.
