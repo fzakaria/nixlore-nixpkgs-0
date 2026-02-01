@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.233.0 -> 2.234.0
-Date: Sun, 01 Feb 2026 22:31:37 +0000
-Message-ID: <486067.patch.909547a96fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <486067@nixpkgs.nixlore.dev>
-References: <486067@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] silver-searcher: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 22:31:38 +0000
+Message-ID: <486066.patch.adc97605677b@nixpkgs.nixlore.dev>
+In-Reply-To: <486066@nixpkgs.nixlore.dev>
+References: <486066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486067/commits/909547a96fa789f920066c35a27de88a1e2232e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/adc97605677b9ae8d1741639d733d341f6dd9982
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/silver-searcher/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index d7182013fb01..b5982a605336 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/si/silver-searcher/package.nix b/pkgs/by-name/si/silver-searcher/package.nix
+index 87151fd393e2..6015d39697c6 100644
+--- a/pkgs/by-name/si/silver-searcher/package.nix
++++ b/pkgs/by-name/si/silver-searcher/package.nix
+@@ -22,13 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
  
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.233.0";
-+  version = "2.234.0";
+   patches = [ ./bash-completion.patch ];
  
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-if6mx/pjRqx9++ufkTHWVnqGScr+e3uZ0a6P6Ai9zWE=";
-+    hash = "sha256-kj7KCgk4s9Ua//UPGXBh3pI91FTGC90bqMdUrvH4Bhc=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-wMA8Q/cCTXwVnlpAEdEaA4iyfQOnYwwGRq+/k1Py+zg=";
-+  npmDepsHash = "sha256-FA5T95nii7pk36YwQQVMSJAvKgOWKFbGwKeyCuygDIQ=";
+-  # Workaround build failure on -fno-common toolchains like upstream
+-  # gcc-10. Otherwise build fails as:
+-  #   ld: src/zfile.o:/build/source/src/log.h:12: multiple definition of
+-  #     `print_mtx'; src/ignore.o:/build/source/src/log.h:12: first defined here
+-  # TODO: remove once next release has https://github.com/ggreer/the_silver_searcher/pull/1377
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-lgcc_s";
++  env = {
++    # Workaround build failure on -fno-common toolchains like upstream
++    # gcc-10. Otherwise build fails as:
++    #   ld: src/zfile.o:/build/source/src/log.h:12: multiple definition of
++    #     `print_mtx'; src/ignore.o:/build/source/src/log.h:12: first defined here
++    # TODO: remove once next release has https://github.com/ggreer/the_silver_searcher/pull/1377
++    NIX_CFLAGS_COMPILE = "-fcommon";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    NIX_LDFLAGS = "-lgcc_s";
++  };
  
    nativeBuildInputs = [
-     prisma_6
+     autoreconfHook
