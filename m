@@ -1,24 +1,29 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eas-cli: 16.28.0 -> 16.31.0
-Date: Sun, 01 Feb 2026 14:24:35 +0000
-Message-ID: <485247.rc2751299249@nixpkgs.nixlore.dev>
-In-Reply-To: <485247.patch.eab2d19fc174@nixpkgs.nixlore.dev>
-References: <485247@nixpkgs.nixlore.dev> <485247.patch.eab2d19fc174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx-cli: init at 1.0.1
+Date: Sun, 01 Feb 2026 14:26:10 +0000
+Message-ID: <485133.rc2751300876@nixpkgs.nixlore.dev>
+In-Reply-To: <485133.patch.945cb78e3ac6@nixpkgs.nixlore.dev>
+References: <485133@nixpkgs.nixlore.dev> <485133.patch.945cb78e3ac6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485247#discussion_r2751299249
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485133#discussion_r2751300876
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-> @@ -10,18 +10,18 @@
->  }:
->  stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "eas-cli";
-> -  version = "16.28.0";
-> +  version = "16.31.0";
+> diff --git a/pkgs/by-name/st/styx-cli/package.nix b/pkgs/by-name/st/styx-cli/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    # These tests don't like nix's build environment
+> +    "--skip=error::tests::test_missing_field_diagnostic"
+> +    "--skip=error::tests::test_unknown_field_diagnostic"
+> +    "--skip=error::tests::test_ariadne_config_respects_no_color_env"
+> +    "--skip=error::tests::test_invalid_scalar_diagnostic"
+> +  ];
+> +
+> +  updateScript = nix-update-script {
 
-Hi
-16.31.0 is just a tag, not a release. The release 16.32.0 was published 3 days after. Could you try to bump to 16.32.0 instead ?
+```suggestion
+  passthru.updateScript = nix-update-script {
+```
