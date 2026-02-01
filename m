@@ -1,15 +1,16 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "XenGi" <XenGi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
-Date: Sun, 01 Feb 2026 17:55:48 +0000
-Message-ID: <485978.c3831610244@nixpkgs.nixlore.dev>
-In-Reply-To: <485978@nixpkgs.nixlore.dev>
-References: <485978@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kanboard: settings array is not applied
+Date: Sun, 01 Feb 2026 18:09:28 +0000
+Message-ID: <485617.c3831639249@nixpkgs.nixlore.dev>
+In-Reply-To: <485617@nixpkgs.nixlore.dev>
+References: <485617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#issuecomment-3831610244
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485617#issuecomment-3831639249
+X-GitHub-Login: XenGi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#484855 contains the LM Studio v0.4 update where llmster was considered to be future work.
+I opened a ticket with kanboard, It seems like it's a bug on their site. But it's still unclear.
+see: https://github.com/kanboard/kanboard/issues/5768
