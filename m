@@ -1,49 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.podman: 5.6.0 -> 5.7.0
-Date: Sun, 01 Feb 2026 01:16:46 +0000
-Message-ID: <485789.patch.8f5dacdbed9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.podman: modernize
+Date: Sun, 01 Feb 2026 01:16:47 +0000
+Message-ID: <485789.patch.85cdbae26372@nixpkgs.nixlore.dev>
 In-Reply-To: <485789@nixpkgs.nixlore.dev>
 References: <485789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485789/commits/8f5dacdbed9be45acffae4338451782051df0c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485789/commits/85cdbae26372a4437efe0e89672b366c070e4c08
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/containers/podman-py/releases/tag/v5.7.0
 ---
- pkgs/development/python-modules/podman/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/podman/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index 7926856bc942..e7beea049a9c 100644
+index e7beea049a9c..7dcd0c97c734 100644
 --- a/pkgs/development/python-modules/podman/default.nix
 +++ b/pkgs/development/python-modules/podman/default.nix
-@@ -15,7 +15,7 @@
+@@ -13,17 +13,15 @@
+   writableTmpDirAsHomeHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "podman";
--  version = "5.6.0";
-+  version = "5.7.0";
+   version = "5.7.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchFromGitHub {
      owner = "containers";
      repo = "podman-py";
-     tag = "v${version}";
--    hash = "sha256-VlPhW0FL51EQQRlDrd0F3ByXu/xpydXLSCM5umzpIW0=";
-+    hash = "sha256-5GbgqwsFBXE3kXdOpbbcmIEkj5FWNBqyWdq2tZQbvK8=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-5GbgqwsFBXE3kXdOpbbcmIEkj5FWNBqyWdq2tZQbvK8=";
    };
  
-   build-system = [ setuptools ];
-@@ -65,6 +65,7 @@ buildPythonPackage rec {
-     # Access to the host's filesystem
-     "podman/tests/integration/test_container_create.py"
-     "podman/tests/unit/test_utils.py"
-+    "podman/tests/integration/test_volumes.py"
-   ];
- 
+@@ -71,8 +69,8 @@ buildPythonPackage rec {
    meta = {
+     description = "Python bindings for Podman's RESTful API";
+     homepage = "https://github.com/containers/podman-py";
+-    changelog = "https://github.com/containers/podman-py/releases/tag/${src.tag}";
++    changelog = "https://github.com/containers/podman-py/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
