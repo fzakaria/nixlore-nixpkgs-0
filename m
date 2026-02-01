@@ -1,51 +1,30 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
-Date: Sun, 01 Feb 2026 22:58:36 +0000
-Message-ID: <485978.c3832226516@nixpkgs.nixlore.dev>
-In-Reply-To: <485978@nixpkgs.nixlore.dev>
-References: <485978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnstt: init at 0-unstable-2026-01-25
+Date: Sun, 01 Feb 2026 22:58:47 +0000
+Message-ID: <485967.rc2752080449@nixpkgs.nixlore.dev>
+In-Reply-To: <485967.patch.defcec98a543@nixpkgs.nixlore.dev>
+References: <485967@nixpkgs.nixlore.dev> <485967.patch.defcec98a543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#issuecomment-3832226516
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485967#discussion_r2752080449
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dn/dnstt/package.nix b/pkgs/by-name/dn/dnstt/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    "dnstt-client"
+> +  ];
+> +  meta = {
+> +    description = "dnstt is a DNS tunnel that can use DNS over HTTPS (DoH) and DNS over TLS (DoT) resolvers.";
+> +    homepage = "https://www.bamsoftware.com/software/dnstt";
+> +    license = lib.licenses.cc0;
+> +    maintainers = with lib.maintainers; [ nix-julia ];
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485978 --extra-nixpkgs-config '{allowUnfree=true;}'`
-Commit: `a63a9876370e2547addc0abce8136058f31a6d7c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- llmster
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- llmster
-- nixpkgs-manual
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- llmster
-- nixpkgs-manual
+```suggestion
+    platforms = lib.platforms.linux;
+  };
+```
