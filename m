@@ -1,34 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.manim: 0.19.1 -> 0.19.2
-Date: Sun, 01 Feb 2026 20:19:26 +0000
-Message-ID: <485998.c3831909866@nixpkgs.nixlore.dev>
-In-Reply-To: <485998@nixpkgs.nixlore.dev>
-References: <485998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlay: 0.10.0 -> 0.10.1
+Date: Sun, 01 Feb 2026 20:19:58 +0000
+Message-ID: <485703.c3831910923@nixpkgs.nixlore.dev>
+In-Reply-To: <485703@nixpkgs.nixlore.dev>
+References: <485703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485998#issuecomment-3831909866
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485703#issuecomment-3831910923
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485998`
-Commit: `388772bc2cfb225d82bf71a640459f3a77dacbcc`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- git-sim
-- git-sim.dist
-- manim (python313Packages.manim)
-- manim-slides
-- manim-slides.dist
-- manim.dist (python313Packages.manim.dist)
-- python314Packages.manim
-- python314Packages.manim.dist
+@NixOS/nixpkgs-merge-bot mergeMessage ID: ***@***.***>
