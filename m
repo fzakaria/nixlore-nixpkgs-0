@@ -1,18 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25-11] nebula: 1.10.0 -> 1.10.2
-Date: Sun, 01 Feb 2026 05:11:55 +0000
-Message-ID: <485840.c3830392313@nixpkgs.nixlore.dev>
-In-Reply-To: <485840@nixpkgs.nixlore.dev>
-References: <485840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgo: 0.2.10 -> 0.3.0
+Date: Sun, 01 Feb 2026 05:12:12 +0000
+Message-ID: <485607.c3830392637@nixpkgs.nixlore.dev>
+In-Reply-To: <485607@nixpkgs.nixlore.dev>
+References: <485607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485840#issuecomment-3830392313
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485607#issuecomment-3830392637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(finished: cleanup, in 3.82 seconds)
-/nix/store/2ib5l03n3wkn9g9qrfb3q2grwsbpg24h-vm-test-run-nebula
-/nix/store/v2j383xpqj1s61wjvd3qr9as065346fi-nebula-1.10.2
-/nix/store/s1nvf5rw3vhx1gfqy8rpan2iq8za77qv-vm-test-run-nebula
+@DanNixon wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DanNixon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
