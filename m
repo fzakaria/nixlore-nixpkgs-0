@@ -1,10 +1,12 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25-11] nebula: 1.10.0 -> 1.10.2
-Date: Sun, 01 Feb 2026 05:06:32 +0000
-Message-ID: <485840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nebula: 1.10.0 -> 1.10.2
+Date: Sun, 01 Feb 2026 05:06:33 +0000
+Message-ID: <485840.patch.c9f968cd8420@nixpkgs.nixlore.dev>
+In-Reply-To: <485840@nixpkgs.nixlore.dev>
+References: <485840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485840/commits/c9f968cd842054057d428fbe7c228e6807ed9573
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,31 @@ Changelogs:
 - https://github.com/slackhq/nebula/releases/tag/v1.10.2
 
 (cherry picked from commit bef68582c68b73dff71ac75d84919f6f541cb38c)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485840
-base-commit: 325d50b31e59e24e023201ec2d1057b876bd0efa
+ pkgs/by-name/ne/nebula/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nebula/package.nix b/pkgs/by-name/ne/nebula/package.nix
+index 602a71348a75..45d811e017fd 100644
+--- a/pkgs/by-name/ne/nebula/package.nix
++++ b/pkgs/by-name/ne/nebula/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "nebula";
+-  version = "1.10.0";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "slackhq";
+     repo = "nebula";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-p/2A1ZTBUPvrA8eAgLxjR7NSAfiIEkDcjX0Db8dCmfQ=";
++    hash = "sha256-hDszl6//hFVK79dadz6mBuYMRvwDUerUkPvzD5AcvfA=";
+   };
+ 
+-  vendorHash = "sha256-rod6YDosI9nBf2v6Q/rw/fT9p9N8Zo/lu989UhyL8/s=";
++  vendorHash = "sha256-CNYBqslUXJf3Nls3Lu6PbABhT9wTbIfBZxFkiUW59Kk=";
+ 
+   subPackages = [
+     "cmd/nebula"
