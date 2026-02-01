@@ -1,17 +1,80 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/malloc: warn when passing old Scudo options
-Date: Sun, 01 Feb 2026 17:59:39 +0000
-Message-ID: <474481.c3831618083@nixpkgs.nixlore.dev>
-In-Reply-To: <474481@nixpkgs.nixlore.dev>
-References: <474481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: init darwin at 1.12.4; refactor
+Date: Sun, 01 Feb 2026 20:23:03 +0000
+Message-ID: <474329.c3831920151@nixpkgs.nixlore.dev>
+In-Reply-To: <474329@nixpkgs.nixlore.dev>
+References: <474329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474481#issuecomment-3831618083
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474329#issuecomment-3831920151
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6352
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 474329`
+Commit: [`952da3390828da0e3537ff7a5ba7062e10d1d797`](https://github.com/NixOS/nixpkgs/commit/952da3390828da0e3537ff7a5ba7062e10d1d797) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/952da3390828da0e3537ff7a5ba7062e10d1d797..pull/474329/head))
+Merge: [`8fedd8c7c634733a395d9c5952cbbde77e3b2167`](https://github.com/NixOS/nixpkgs/commit/8fedd8c7c634733a395d9c5952cbbde77e3b2167)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/21569551786
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474329-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/45jv5qw3wb7ql5xka28hkax5di2n52a6-typora-1.12.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-474329-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/f4mg8jfvj9ad1r5l1qkdgi2xlm74617h-typora-1.12.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-474329-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/708cd6v5kkp96vwxshinlhx3ypz5326n-typora-1.12.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typora
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typora
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typora
