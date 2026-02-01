@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everest: 6088->6192
-Date: Sun, 01 Feb 2026 08:19:14 +0000
-Message-ID: <479262.c3830602526@nixpkgs.nixlore.dev>
-In-Reply-To: <479262@nixpkgs.nixlore.dev>
-References: <479262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dokuwiki: Slight improvement of documentation
+Date: Sun, 01 Feb 2026 13:57:10 +0000
+Message-ID: <479155.c3831092023@nixpkgs.nixlore.dev>
+In-Reply-To: <479155@nixpkgs.nixlore.dev>
+References: <479155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479262#issuecomment-3830602526
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479155#issuecomment-3831092023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm the version should actually be 6129 but let's let it slip.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2758
