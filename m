@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 23:31:55 +0000
-Message-ID: <486084.closed.1769988715@nixpkgs.nixlore.dev>
-In-Reply-To: <486084@nixpkgs.nixlore.dev>
-References: <486084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: move NIX_LDFLAGS into env for structuredAttrs (t-z)
+Date: Sun, 01 Feb 2026 23:34:02 +0000
+Message-ID: <486082.closed.1769988842@nixpkgs.nixlore.dev>
+In-Reply-To: <486082@nixpkgs.nixlore.dev>
+References: <486082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486084
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486082
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
