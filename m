@@ -1,37 +1,73 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.skytemple-ssb-emulator: fix for python>=3.14
-Date: Sun, 01 Feb 2026 07:41:16 +0000
-Message-ID: <485860.patch.2e6f751e8720@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.hawkmoth: 0.21.0 -> 0.22.0
+Date: Sun, 01 Feb 2026 07:41:17 +0000
+Message-ID: <485860.patch.6d93ff1d2699@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/2e6f751e872021d53c0fce13580ddf42fa1595e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/6d93ff1d26991c3b195a1155ec1ed1478b9f6b5f
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/475732
----
- .../python-modules/skytemple-ssb-emulator/default.nix      | 7 +++++++
- 1 file changed, 7 insertions(+)
+This removes LLVM version pin added in
+786c47896e030a060f58de4f969193a498bc6fcd.
 
-diff --git a/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix b/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
-index 2a12138274f5..cd27fc5abdc9 100644
---- a/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
-+++ b/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
-@@ -44,6 +44,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-MSPqQmC70pq+sEM8zJrrFiz32dorOJxr2G/y2H4EUQI=";
+https://github.com/jnikula/hawkmoth/releases/tag/v0.22.0
+---
+ .../python-modules/hawkmoth/default.nix         | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hawkmoth/default.nix b/pkgs/development/python-modules/hawkmoth/default.nix
+index 03520ea155a6..ed1a0cc67f86 100644
+--- a/pkgs/development/python-modules/hawkmoth/default.nix
++++ b/pkgs/development/python-modules/hawkmoth/default.nix
+@@ -3,40 +3,35 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  llvmPackages_20,
+   libclang,
+   sphinx,
++  clang,
+   pytestCheckHook,
+   strictyaml,
+ }:
+-let
+-  libclang_20 = libclang.override {
+-    llvmPackages = llvmPackages_20;
+-  };
+ 
+-in
+ buildPythonPackage rec {
+   pname = "hawkmoth";
+-  version = "0.21.0";
++  version = "0.22.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jnikula";
+     repo = "hawkmoth";
+     tag = "v${version}";
+-    hash = "sha256-ePi7whsibStYwG75Eso7A0GkSbn8JesacaDU5IRF9iE=";
++    hash = "sha256-iFyTayPC4TWOfTZrfJJILJyi5BWrsVLwnSFnSeMpB2c=";
    };
  
-+  env = {
-+    # Python 3.14 compatibility
-+    # error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported
-+    # version (3.13)
-+    PYO3_USE_ABI3_FORWARD_COMPATIBILITY = 1;
-+  };
-+
-   build-system = [
-     meson
-     setuptools
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+-    libclang_20
++    libclang
+     sphinx
+   ];
+-  propagatedBuildInputs = [ llvmPackages_20.clang ];
++  propagatedBuildInputs = [ clang ];
+ 
+   nativeCheckInputs = [
+-    llvmPackages_20.clang
++    clang
+     pytestCheckHook
+     strictyaml
+   ];
