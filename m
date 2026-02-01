@@ -1,17 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
-Date: Sun, 01 Feb 2026 22:46:53 +0000
-Message-ID: <481677.r3736765130@nixpkgs.nixlore.dev>
-In-Reply-To: <481677@nixpkgs.nixlore.dev>
-References: <481677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
+Date: Sun, 01 Feb 2026 22:52:07 +0000
+Message-ID: <481815.rc2752072287@nixpkgs.nixlore.dev>
+In-Reply-To: <481815.rc2751960797@nixpkgs.nixlore.dev>
+References: <481815@nixpkgs.nixlore.dev> <481815.rc2751960797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#pullrequestreview-3736765130
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2752072287
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
+> @@ -142,20 +164,24 @@ in
+> [...]
+> +      groups = {
+> +        ${cfg.group} = { };
+> +      };
+> +      users = {
+> +        ${cfg.user} = {
+> +          isSystemUser = true;
+> +          inherit (cfg) group;
+> +        };
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+agreed and completed as part of https://github.com/NixOS/nixpkgs/pull/481815/commits/12c3b561df35251ba9c043d0ab34b4f4202babbf
