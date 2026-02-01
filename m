@@ -1,19 +1,15 @@
-From: "carschandler" <carschandler@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.13.1; modernize
-Date: Sun, 01 Feb 2026 06:05:01 +0000
-Message-ID: <483965.r3735028336@nixpkgs.nixlore.dev>
-In-Reply-To: <483965@nixpkgs.nixlore.dev>
-References: <483965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migrate-to-uv: 0.8.0 -> 0.10.0
+Date: Sun, 01 Feb 2026 08:33:30 +0000
+Message-ID: <483865.merged.1769934810@nixpkgs.nixlore.dev>
+In-Reply-To: <483865@nixpkgs.nixlore.dev>
+References: <483865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965#pullrequestreview-3735028336
-X-GitHub-Login: carschandler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483865
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@faukah trying to get some eyes on this one via Discord. If you'd like to add me as a maintainer, I'm likely going to be using this for work a lot in the coming months and would be happy to help.
-
-Reviewed-by: carschandler <carschandler@users.noreply.github.com>
+Merged into master as 4f41a534040d19e0ab71d50b962bf45842560f74.
