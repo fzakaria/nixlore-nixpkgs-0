@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.528.3 -> 2.541.1
-Date: Sun, 01 Feb 2026 20:01:34 +0000
-Message-ID: <485985.merged.1769976094@nixpkgs.nixlore.dev>
-In-Reply-To: <485985@nixpkgs.nixlore.dev>
-References: <485985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2026.01.29 -> 2026.01.31
+Date: Sun, 01 Feb 2026 20:03:04 +0000
+Message-ID: <485795.merged.1769976184@nixpkgs.nixlore.dev>
+In-Reply-To: <485795@nixpkgs.nixlore.dev>
+References: <485795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485985
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as b634d0380a1aba2fd05001076f1d4449bfd72d54.
+Merged into master as a88435b87487e31eedb8c92071f35179360567ea.
