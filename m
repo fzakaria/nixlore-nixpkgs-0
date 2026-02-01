@@ -1,31 +1,36 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kryoflux: set pname
-Date: Sun, 01 Feb 2026 00:58:49 +0000
-Message-ID: <485784.patch.23b530cc7b55@nixpkgs.nixlore.dev>
-In-Reply-To: <485784@nixpkgs.nixlore.dev>
-References: <485784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202601291 -> 0.1.202601311
+Date: Sun, 01 Feb 2026 00:59:15 +0000
+Message-ID: <485670.c3829932928@nixpkgs.nixlore.dev>
+In-Reply-To: <485670@nixpkgs.nixlore.dev>
+References: <485670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485784/commits/23b530cc7b556a4be348f835e783c0da735add4a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485670#issuecomment-3829932928
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kryoflux/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kr/kryoflux/package.nix b/pkgs/by-name/kr/kryoflux/package.nix
-index 3a6e415feac8..95f5ec9d5049 100644
---- a/pkgs/by-name/kr/kryoflux/package.nix
-+++ b/pkgs/by-name/kr/kryoflux/package.nix
-@@ -9,7 +9,7 @@
-   libusb1,
- }:
- stdenv.mkDerivation (finalAttrs: {
--  name = "kryoflux";
-+  pname = "kryoflux";
-   version = "3.50";
-   src = fetchurl {
-     url = "https://www.kryoflux.com/download/kryoflux_${finalAttrs.version}_linux_r2.tar.gz";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485670`
+Commit: `4529dd756b38cdebada6c1788b3eb4bdd51a5a49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
