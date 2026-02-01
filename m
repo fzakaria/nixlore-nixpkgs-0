@@ -1,21 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/console:_Unable_to_type_=E2=82=AC_in_TTY?=
-Date: Sun, 01 Feb 2026 07:23:27 +0000
-Message-ID: <484191.c3830523498@nixpkgs.nixlore.dev>
-In-Reply-To: <484191@nixpkgs.nixlore.dev>
-References: <484191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: mark linux as broken
+Date: Sun, 01 Feb 2026 07:43:59 +0000
+Message-ID: <484305.c3830543881@nixpkgs.nixlore.dev>
+In-Reply-To: <484305@nixpkgs.nixlore.dev>
+References: <484305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484191#issuecomment-3830523498
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484305#issuecomment-3830543881
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, but the problem with the options naming issue I tried to explain earlier, is that setting services.xserver.xkb.layout doesn't mean you are pulling the xkb package :)
+> Looks like we have a Darwin fix.
 
-Of course you're pulling the xkb package (`xkeyboard_config`), you're not depending on the entirety of X.org, but how would you be able to parse and use XKB layouts otherwise?
+Only on aarch64, still seems to be broken on x86_64.
 
-> I think I'm fine with xkb as it seems to be the de-facto standard even for Wayland.
-
-Yeah, Wayland decided to reuse the entire XKB specification. I say sadly, because It's one of the massively overcomplicated parts of X.org.
+https://hydra.nixos.org/job/nixpkgs/unstable/swiftPackages.swift-unwrapped.x86_64-darwin
