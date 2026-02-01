@@ -1,17 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Lomig" <Lomig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-completion: 9.3.0 -> 9.3.1
-Date: Sun, 01 Feb 2026 17:42:25 +0000
-Message-ID: <485490.r3736320390@nixpkgs.nixlore.dev>
-In-Reply-To: <485490@nixpkgs.nixlore.dev>
-References: <485490@nixpkgs.nixlore.dev>
+Subject: Re: owncloud-client: crashes with error module "kvantum" is not installed
+Date: Sun, 01 Feb 2026 17:43:51 +0000
+Message-ID: <485088.c3831550529@nixpkgs.nixlore.dev>
+In-Reply-To: <485088@nixpkgs.nixlore.dev>
+References: <485088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485490#pullrequestreview-3736320390
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485088#issuecomment-3831550529
+X-GitHub-Login: Lomig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have the same issue, on the last Stable version of NixOS (`25.11` ) using `Hyprland`.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+* Using a nix shell adding `libsForQt5.qtstyleplugin-kvantum` fails with the same error.
+* If I `unset` the variable `$QT_STYLE_OVERRIDE` and then `export QT_QPA_PLATFORM=wayland`, it works though.
+
+
+It it helps.
