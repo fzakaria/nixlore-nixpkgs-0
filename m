@@ -1,21 +1,27 @@
-From: "Lomig" <Lomig@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client: crashes with error module "kvantum" is not installed
-Date: Sun, 01 Feb 2026 17:43:51 +0000
-Message-ID: <485088.c3831550529@nixpkgs.nixlore.dev>
-In-Reply-To: <485088@nixpkgs.nixlore.dev>
-References: <485088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Sun, 01 Feb 2026 17:46:32 +0000
+Message-ID: <485407.rc2751709500@nixpkgs.nixlore.dev>
+In-Reply-To: <485407.patch.adc9c1e8dcac@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev> <485407.patch.adc9c1e8dcac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485088#issuecomment-3831550529
-X-GitHub-Login: Lomig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#discussion_r2751709500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, on the last Stable version of NixOS (`25.11` ) using `Hyprland`.
+> diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "openclaw";
+> +    repo = "openclaw";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-L/AUBlpOGf1Hy+OyFE0xXqTTDyfppMckNzHBp7HvKN4=";
+> +  };
+> +
+> +  # pnpm deps differ by platform (optional deps / native bindings)
 
-* Using a nix shell adding `libsForQt5.qtstyleplugin-kvantum` fails with the same error.
-* If I `unset` the variable `$QT_STYLE_OVERRIDE` and then `export QT_QPA_PLATFORM=wayland`, it works though.
-
-
-It it helps.
+Remove
