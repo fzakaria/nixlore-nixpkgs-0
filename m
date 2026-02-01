@@ -1,35 +1,44 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] coq.withPackages: document use with language servers
-Date: Sun, 01 Feb 2026 07:41:31 +0000
-Message-ID: <485860.patch.785ed13bbbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] emmylua-ls: 0.19.0 -> 0.20.0
+Date: Sun, 01 Feb 2026 07:41:32 +0000
+Message-ID: <485860.patch.f361463e9abb@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/785ed13bbbdeed7601daa91d0bde4991e48a6fb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/f361463e9abb87300e278b469c55d79baa5ee7cb
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added guidance on installing Rocq language servers when using
-`coq.withPackages`.
-
-#484870
 ---
- doc/languages-frameworks/rocq.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/em/emmylua-ls/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/doc/languages-frameworks/rocq.section.md b/doc/languages-frameworks/rocq.section.md
-index ae1fec87e478..af83d1e3790b 100644
---- a/doc/languages-frameworks/rocq.section.md
-+++ b/doc/languages-frameworks/rocq.section.md
-@@ -36,6 +36,8 @@ coq.withPackages (
- )
- ```
+diff --git a/pkgs/by-name/em/emmylua-ls/package.nix b/pkgs/by-name/em/emmylua-ls/package.nix
+index acedfab31e6f..572b39c80098 100644
+--- a/pkgs/by-name/em/emmylua-ls/package.nix
++++ b/pkgs/by-name/em/emmylua-ls/package.nix
+@@ -7,18 +7,18 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "emmylua_ls";
+-  version = "0.19.0";
++  version = "0.20.0";
  
-+If you install the `vsrocq-language-server` or `rocq-lsp` server, make sure to list them as part of the above `coq.withPackages` expression instead of installing them separately if you want them to find your Coq/Rocq packages.
-+
- ## Rocq packages attribute sets: `rocqPackages` {#rocq-packages-attribute-sets-rocqpackages}
+   src = fetchFromGitHub {
+     owner = "EmmyLuaLs";
+     repo = "emmylua-analyzer-rust";
+     tag = finalAttrs.version;
+-    hash = "sha256-bdvJInMuWJq7MZa+4wrKBn0myLTHCayhDAhB8Stjp6A=";
++    hash = "sha256-aC7NrmzL6Ri7oB7jW+uSzbWTXfAUrk0zXH7t6ewukLU=";
+   };
  
- The recommended way of defining a derivation for a Rocq library, is to use the `rocqPackages.mkRocqDerivation` function, which is essentially a specialization of `mkDerivation` taking into account most of the specifics of Rocq libraries. The following attributes are supported:
+   buildAndTestSubdir = "crates/emmylua_ls";
+ 
+-  cargoHash = "sha256-bF6bdTbcHDecj+wVoNsaKBzsz96d3vo6cqp5MjSbT4E=";
++  cargoHash = "sha256-znpZt/1ss3EcimFSADQi2/14z2etKbv78QQoT823U9Y=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
