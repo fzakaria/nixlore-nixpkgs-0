@@ -1,19 +1,19 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unnecessary dependencies on mesa
-Date: Sun, 01 Feb 2026 10:38:57 +0000
-Message-ID: <485650.r3735509165@nixpkgs.nixlore.dev>
-In-Reply-To: <485650@nixpkgs.nixlore.dev>
-References: <485650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.polyfactory: cleanup, skip failing tests on python>=3.14
+Date: Sun, 01 Feb 2026 10:39:28 +0000
+Message-ID: <485890.r3735510509@nixpkgs.nixlore.dev>
+In-Reply-To: <485890@nixpkgs.nixlore.dev>
+References: <485890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485650#pullrequestreview-3735509165
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485890#pullrequestreview-3735510509
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-intel-oneapi LGTM
+lgtm
 
-Reviewed-by: balsoft <balsoft@users.noreply.github.com>
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
