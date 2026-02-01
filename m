@@ -1,15 +1,56 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thc-ipv6: `fix gcc-15` build
-Date: Sun, 01 Feb 2026 14:38:26 +0000
-Message-ID: <485149.merged.1769956706@nixpkgs.nixlore.dev>
-In-Reply-To: <485149@nixpkgs.nixlore.dev>
-References: <485149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.20 -> 2.1.25
+Date: Sun, 01 Feb 2026 14:41:56 +0000
+Message-ID: <485358.c3831143195@nixpkgs.nixlore.dev>
+In-Reply-To: <485358@nixpkgs.nixlore.dev>
+References: <485358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485149
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485358#issuecomment-3831143195
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac95b2e2d05a077c4d26ead0ef6e41fd6496255.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485358`
+Commit: `41bff5f204dff9d944e78c4134084ed779012101`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
