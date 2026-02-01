@@ -1,15 +1,42 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.1.11 -> 26.1.15
-Date: Sun, 01 Feb 2026 23:02:41 +0000
-Message-ID: <485636.merged.1769986961@nixpkgs.nixlore.dev>
-In-Reply-To: <485636@nixpkgs.nixlore.dev>
-References: <485636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.13.1 -> 3.13.2
+Date: Sun, 01 Feb 2026 23:07:12 +0000
+Message-ID: <485773.c3832237706@nixpkgs.nixlore.dev>
+In-Reply-To: <485773@nixpkgs.nixlore.dev>
+References: <485773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485636
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485773#issuecomment-3832237706
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e5d70aaa7ccb2d25d1b49e44c0128b14ad85b66.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485773 --additional-package nixosTests.gerrit`
+Commit: `a0666c9b01dd468f9d16fdc5f3800580019c4377`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gerrit
+
+  :white_check_mark: 1 package built:
+
+- gerrit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.gerrit
+
+  :white_check_mark: 1 package built:
+
+- gerrit
