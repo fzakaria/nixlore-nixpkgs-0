@@ -1,63 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.polyfactory: skip failing tests on python>=3.14
-Date: Sun, 01 Feb 2026 07:40:59 +0000
-Message-ID: <485860.patch.90ff9d5c6264@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.fnllm: cleanup
+Date: Sun, 01 Feb 2026 07:41:00 +0000
+Message-ID: <485860.patch.828df8f20e04@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/90ff9d5c6264090060e272734a4d673742f2fbcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/828df8f20e04c599774e01790ed42a4313149746
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/475732
 ---
- .../python-modules/polyfactory/default.nix    | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../python-modules/fnllm/default.nix          | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
-index 1c17443aae4d..3a1208d79cc8 100644
---- a/pkgs/development/python-modules/polyfactory/default.nix
-+++ b/pkgs/development/python-modules/polyfactory/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/fnllm/default.nix b/pkgs/development/python-modules/fnllm/default.nix
+index df778008efef..46e88eb9f3a6 100644
+--- a/pkgs/development/python-modules/fnllm/default.nix
++++ b/pkgs/development/python-modules/fnllm/default.nix
+@@ -1,34 +1,41 @@
+ {
    lib,
+-  aiolimiter,
+-  azure-identity,
+-  azure-storage-blob,
    buildPythonPackage,
-   fetchFromGitHub,
-+  pythonAtLeast,
- 
-   # build-system
+   fetchPypi,
++
++  # build-system
    hatchling,
-@@ -58,11 +59,31 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_beanie_factory.py"
-   ];
++  uv-dynamic-versioning,
++
++  # dependencies
++  aiolimiter,
+   httpx,
+   json-repair,
++  pydantic,
++  tenacity,
++
++  # optional-dependencies
++  # azure
++  azure-identity,
++  azure-storage-blob,
++  # openai
+   openai,
++  tiktoken,
++
++  # tests
+   polyfactory,
+-  pydantic,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+-  tenacity,
+-  tiktoken,
+-  uv-dynamic-versioning,
+ }:
  
-+  enabledTestPaths = [
-+    "tests/test_msgspec_factory.py"
-+  ];
-+
-   disabledTests = [
-     # Unsupported type: LiteralAlias
-     "test_type_alias"
-     # Unsupported type: 'JsonValue' on field '' from class RecursiveTypeModelFactory.
-     "test_recursive_type_annotation"
-+  ]
-+  ++ lib.optionals (pythonAtLeast "3.14") [
-+    # AttributeError: 'Foo' object has no attribute 'set_field'
-+    "test_other_basic_types"
-+
-+    # KeyError: 'foo_field'
-+    "test_with_nested_struct"
-+
-+    # AttributeError: 'Foo' object has no attribute 'unset'
-+    "test_msgspec_types"
-+
-+    # Failed: DID NOT RAISE <class 'polyfactory.exceptions.ParameterException'>
-+    "test_datetime_constraints"
-+
-+    # assert <msgspec._core.Field object at 0x7ffff34794c0> == 10
-+    "test_use_default_with_callable_default"
-   ];
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "fnllm";
+   version = "0.4.1";
+   pyproject = true;
  
-   pythonImportsCheck = [ "polyfactory" ];
+-  disabled = pythonOlder "3.11";
+-
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-gKdFBpNpG/CDLhKi1wQgZHv+o1pDy5HEqcteLzkXK1A=";
+   };
+ 
+@@ -62,7 +69,7 @@ buildPythonPackage rec {
+     pytest-cov-stub
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pythonImportsCheck = [ "fnllm" ];
+ 
+@@ -89,4 +96,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
