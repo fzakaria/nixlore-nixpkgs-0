@@ -1,22 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] various: move qt6 applications to by-name, part 2
-Date: Sun, 01 Feb 2026 20:44:51 +0000
-Message-ID: <485734.rc2751928596@nixpkgs.nixlore.dev>
-In-Reply-To: <485734.rc2751321881@nixpkgs.nixlore.dev>
-References: <485734@nixpkgs.nixlore.dev> <485734.rc2751321881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-mirror: 0.18.3 -> 0.18.4
+Date: Sun, 01 Feb 2026 20:46:44 +0000
+Message-ID: <485989.c3831985906@nixpkgs.nixlore.dev>
+In-Reply-To: <485989@nixpkgs.nixlore.dev>
+References: <485989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734#discussion_r2751928596
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485989#issuecomment-3831985906
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11030,8 +11030,6 @@ with pkgs;
->  
->    plover = recurseIntoAttrs (libsForQt5.callPackage ../applications/misc/plover { });
->  
-> -  pokefinder = qt6Packages.callPackage ../tools/games/pokefinder { };
+## `nixpkgs-review` result
 
-dropped
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485989`
+Commit: `b92531e39537b1a321d874c12ab9ce1734a71857`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wl-mirror
