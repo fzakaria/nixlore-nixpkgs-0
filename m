@@ -1,19 +1,51 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.86.142 -> 1.86.146
-Date: Sun, 01 Feb 2026 22:58:23 +0000
-Message-ID: <485960.r3736780001@nixpkgs.nixlore.dev>
-In-Reply-To: <485960@nixpkgs.nixlore.dev>
-References: <485960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
+Date: Sun, 01 Feb 2026 22:58:36 +0000
+Message-ID: <485978.c3832226516@nixpkgs.nixlore.dev>
+In-Reply-To: <485978@nixpkgs.nixlore.dev>
+References: <485978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485960#pullrequestreview-3736780001
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#issuecomment-3832226516
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM. Tested browsing brave from this commit on unstable.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: buckley310 <buckley310@users.noreply.github.com>
+Command: `nixpkgs-review pr 485978 --extra-nixpkgs-config '{allowUnfree=true;}'`
+Commit: `a63a9876370e2547addc0abce8136058f31a6d7c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- llmster
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- llmster
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- llmster
+- nixpkgs-manual
