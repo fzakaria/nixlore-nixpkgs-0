@@ -1,43 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aioboto3: skip flaky tests on darwin
-Date: Sun, 01 Feb 2026 21:55:14 +0000
-Message-ID: <486052.patch.22301607a0f9@nixpkgs.nixlore.dev>
-In-Reply-To: <486052@nixpkgs.nixlore.dev>
-References: <486052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fleet: set __darwinAllowLocalNetworking
+Date: Sun, 01 Feb 2026 21:56:21 +0000
+Message-ID: <486053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486052/commits/22301607a0f97bf1fe8e58875a29931b85f247df
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486053
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioboto3/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Fixes build on Darwin with sandbox != false.
 
-diff --git a/pkgs/development/python-modules/aioboto3/default.nix b/pkgs/development/python-modules/aioboto3/default.nix
-index fd1422b8fbb9..38aa46b44f53 100644
---- a/pkgs/development/python-modules/aioboto3/default.nix
-+++ b/pkgs/development/python-modules/aioboto3/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -67,6 +68,13 @@ buildPythonPackage (finalAttrs: {
- 
-   disabledTests = [
-     "test_patches"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Flaky: PermissionError: [Errno 13] Permission denied: '/tmp/somefile'
-+    "test_s3_copy"
-+    "test_s3_copy_multipart"
-+    "test_s3_download_file_404"
-+    "test_s3_upload_file"
-   ];
- 
-   pythonImportsCheck = [ "aioboto3" ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486053
+base-commit: 1c34a62d75344a044dff37a28ad6936fa3409e1c
