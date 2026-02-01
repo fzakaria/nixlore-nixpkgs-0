@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/(pretalx): Add mail password from file
-Date: Sun, 01 Feb 2026 14:56:50 +0000
-Message-ID: <485942.c3831160892@nixpkgs.nixlore.dev>
-In-Reply-To: <485942@nixpkgs.nixlore.dev>
-References: <485942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zettlr: 4.1.0 -> 4.1.1
+Date: Sun, 01 Feb 2026 15:01:48 +0000
+Message-ID: <485910.c3831166822@nixpkgs.nixlore.dev>
+In-Reply-To: <485910@nixpkgs.nixlore.dev>
+References: <485910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485942#issuecomment-3831160892
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485910#issuecomment-3831166822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already possible to configure safely via [`services.pretix.environmentFile`](https://search.nixos.org/options?channel=25.11&show=services.pretix.environmentFile&query=pretix.env).
+@maj0e wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: maj0e is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maj0e is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
