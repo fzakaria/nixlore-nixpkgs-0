@@ -1,45 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gpclient: 2.5.0 -> 2.5.1
-Date: Sun, 01 Feb 2026 00:44:58 +0000
-Message-ID: <485779.patch.a614681c9152@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gpclient: use postFixup instead of preFixup
+Date: Sun, 01 Feb 2026 00:44:59 +0000
+Message-ID: <485779.patch.39a0975daf89@nixpkgs.nixlore.dev>
 In-Reply-To: <485779@nixpkgs.nixlore.dev>
 References: <485779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485779/commits/a614681c9152cbb65648d5352907211f00254989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485779/commits/39a0975daf894ddf11c1e71e58b85a94aa68e878
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpauth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gp/gpclient/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
-index 37f4afd5aa29..0ebd8cb93433 100644
---- a/pkgs/by-name/gp/gpauth/package.nix
-+++ b/pkgs/by-name/gp/gpauth/package.nix
-@@ -12,19 +12,19 @@
+diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
+index 14c334bb4a5e..815ae56486fc 100644
+--- a/pkgs/by-name/gp/gpclient/package.nix
++++ b/pkgs/by-name/gp/gpclient/package.nix
+@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage {
+     cp packaging/files/usr/share/applications/gpgui.desktop $out/share/applications/gpgui.desktop
+   '';
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gpauth";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dxRqf5iOlgJegeAqtTwoVqNHXU3eOse5eMYFknhAh2M=";
-+    hash = "sha256-rux2rToqs5GZEDTryPAkm62yGdhWfEqapTMQOGyqCRI=";
-     fetchSubmodules = true;
-   };
- 
-   buildAndTestSubdir = "apps/gpauth";
- 
--  cargoHash = "sha256-VkDq98Y6uBSal7m4V9vjW1XermOPOWulo3Jo34QFRsA=";
-+  cargoHash = "sha256-xza7AfuOcSUkDyliGHUx9bEd+M94d23xVrVVvZo2nas=";
- 
-   nativeBuildInputs = [
-     perl
+-  preFixup = ''
++  postFixup = ''
+     wrapProgram "$out/bin/gpclient" \
+       --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules
+   '';
