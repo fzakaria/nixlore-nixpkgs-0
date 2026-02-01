@@ -1,38 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] vcluster: 0.29.1 -> 0.31.0
-Date: Sun, 01 Feb 2026 07:40:16 +0000
-Message-ID: <485860.patch.63175b58d394@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] far2l: 2.6.5 -> 2.7.0
+Date: Sun, 01 Feb 2026 07:40:17 +0000
+Message-ID: <485860.patch.eeec7b9ebac3@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/63175b58d3947bded67fca6715676b53ab5861bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/eeec7b9ebac3f69cd59c60eeaefddc33ab6ac192
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vc/vcluster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fa/far2l/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
-index 82d23f812f49..d27d3db0fbae 100644
---- a/pkgs/by-name/vc/vcluster/package.nix
-+++ b/pkgs/by-name/vc/vcluster/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
+index 051b0fb7e266..5e305778c062 100644
+--- a/pkgs/by-name/fa/far2l/package.nix
++++ b/pkgs/by-name/fa/far2l/package.nix
+@@ -44,23 +44,15 @@
  
- buildGoModule rec {
-   pname = "vcluster";
--  version = "0.29.1";
-+  version = "0.31.0";
+ stdenv.mkDerivation rec {
+   pname = "far2l";
+-  version = "2.6.5";
++  version = "2.7.0";
  
    src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = "vcluster";
-     tag = "v${version}";
--    hash = "sha256-LsyJ1qiSAWOfh9DWrO1JNxf5ItH7pMn8jW/GQ9Skeq4=";
-+    hash = "sha256-yGvKZ70+x+PQiTCB8MxUplymlQLm9iT+ryBHFF1a/Os=";
+     owner = "elfmz";
+     repo = "far2l";
+-    rev = "v_${version}";
+-    sha256 = "sha256-a/k36O19z/lHnETOGIbTJ7BNAI5zOQxVUSp+nIM08i4=";
++    tag = "v_${version}";
++    hash = "sha256-pqyAZtVeE3awejx1/glJgAQN6fjAe4YHJX/fLHlF1+Y=";
    };
  
-   vendorHash = null;
+-  patches = [
+-    (fetchpatch {
+-      name = "cmake4-fix";
+-      url = "https://github.com/elfmz/far2l/commit/97ac0a3a0f29110a330d8f8634775e024561e817.patch?full_index=1";
+-      hash = "sha256-LlCKgFPxoRrb2nD+PARsJCpUXqMO0rLyNbuvLh949fU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
