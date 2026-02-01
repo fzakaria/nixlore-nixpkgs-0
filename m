@@ -1,37 +1,29 @@
-From: "jkotran" <jkotran@users.noreply.github.com>
+From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xone: 0.5.0 Fail to load firmware xone_dongle_02e6.bin
-Date: Sat, 31 Jan 2026 22:21:46 +0000
-Message-ID: <471331.c3829469241@nixpkgs.nixlore.dev>
-In-Reply-To: <471331@nixpkgs.nixlore.dev>
-References: <471331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex-desktop: 1.109.0 -> 1.112.0, add libgbm to satisfy auto-patchelf
+Date: Sun, 01 Feb 2026 05:15:52 +0000
+Message-ID: <471465.c3830396036@nixpkgs.nixlore.dev>
+In-Reply-To: <471465@nixpkgs.nixlore.dev>
+References: <471465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471331#issuecomment-3829469241
-X-GitHub-Login: jkotran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471465#issuecomment-3830396036
+X-GitHub-Login: WheelsForReals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your diligence. This is helpful.
+## `nixpkgs-review` result
 
-On Fri, Jan 30, 2026, 6:49 AM fazzi ***@***.***> wrote:
+I've been running this update for a while now without any issues. It also seems to have fixed the weird issue I was having with posters displaying as black/white rectangles sometimes (NVIDIA graphics).
 
-> *fxzzi* left a comment (NixOS/nixpkgs#471331)
-> <https://github.com/NixOS/nixpkgs/issues/471331#issuecomment-3823300872>
->
-> since the PR hasn't been merged yet, I'm going to re-open this issue until
-> the PR is merged.
->
-> As I said before, for future reference, please do not close issues
-> manually before PR's to fix the issue are merged. The PR in this case links
-> directly to this issue and should close it automatically when merged.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/471331#issuecomment-3823300872>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/BFNQ4ZKEYEJA4GOFA7WCPOD4JNALBAVCNFSM6AAAAACPF4X7POVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZTQMRTGMYDAOBXGI>
-> .
-> You are receiving this because you are subscribed to this thread.Message
-> ID: ***@***.***>
->
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 471465`
+Commit: `c36097712f69c6b0f5b802d4903be63d07c8eb47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plex-desktop
