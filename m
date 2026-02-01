@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hl-log-viewer: 0.35.2 -> 0.35.3
-Date: Sun, 01 Feb 2026 17:01:39 +0000
-Message-ID: <483683.merged.1769965299@nixpkgs.nixlore.dev>
-In-Reply-To: <483683@nixpkgs.nixlore.dev>
-References: <483683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: enable Percentile extension
+Date: Sun, 01 Feb 2026 17:40:46 +0000
+Message-ID: <483781.r3736314151@nixpkgs.nixlore.dev>
+In-Reply-To: <483781@nixpkgs.nixlore.dev>
+References: <483781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483683
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483781#pullrequestreview-3736314151
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e59c64677454d57eeb3fe67689b3ef7ad82d009.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
