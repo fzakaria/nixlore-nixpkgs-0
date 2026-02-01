@@ -1,17 +1,33 @@
-From: "danieru-desu" <danieru-desu@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keepassxc: no file selection dialog with "standard dialogs" set to "xdg desktop portal"
-Date: Sun, 01 Feb 2026 12:19:20 +0000
-Message-ID: <484558.c3830970194@nixpkgs.nixlore.dev>
-In-Reply-To: <484558@nixpkgs.nixlore.dev>
-References: <484558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slither-analyzer: 0.11.3 -> 0.11.5
+Date: Sun, 01 Feb 2026 13:06:58 +0000
+Message-ID: <484567.c3831023846@nixpkgs.nixlore.dev>
+In-Reply-To: <484567@nixpkgs.nixlore.dev>
+References: <484567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484558#issuecomment-3830970194
-X-GitHub-Login: danieru-desu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484567#issuecomment-3831023846
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you sure this isn't an issue with your Qt configuration? Since the flatpak works, it could be because its sandbox is ignoring a broken host config.
+## `nixpkgs-review` result
 
-i'm pretty sure it's not a qt config issue, as e.g. firefox and kate work as intended. [here](https://gist.github.com/NightH4nter/6ed4bb8b65f141dedf02cbf63ab1bcba) is the relevant part of my config, just to be certain
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484567`
+Commit: `3eff4eb994d9931039057df32c6d7f03db0b9022`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python314Packages.slither-analyzer
+- python314Packages.slither-analyzer.dist
+
+  :white_check_mark: 2 packages built:
+
+- slither-analyzer (python313Packages.slither-analyzer)
+- slither-analyzer.dist (python313Packages.slither-analyzer.dist)
