@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laze: 0.1.38 -> 0.1.39
-Date: Sun, 01 Feb 2026 05:17:17 +0000
-Message-ID: <485543.merged.1769923037@nixpkgs.nixlore.dev>
-In-Reply-To: <485543@nixpkgs.nixlore.dev>
-References: <485543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.quil: 0.17.0 -> 0.34.0
+Date: Sun, 01 Feb 2026 05:18:20 +0000
+Message-ID: <485456.merged.1769923100@nixpkgs.nixlore.dev>
+In-Reply-To: <485456@nixpkgs.nixlore.dev>
+References: <485456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485456
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb922d0c902699a5157233ffa2da2f3057d62683.
+Merged into master as 207d15f1a6603226e1e223dc79ac29c7846da32e.
