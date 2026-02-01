@@ -1,28 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cowpride" <cowpride@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra-html5: set pname
-Date: Sun, 01 Feb 2026 12:43:08 +0000
-Message-ID: <485912.c3830995663@nixpkgs.nixlore.dev>
-In-Reply-To: <485912@nixpkgs.nixlore.dev>
-References: <485912@nixpkgs.nixlore.dev>
+Subject: Re: SoftEther: Services cannot start
+Date: Sun, 01 Feb 2026 12:45:18 +0000
+Message-ID: <485922.c3830997950@nixpkgs.nixlore.dev>
+In-Reply-To: <485922@nixpkgs.nixlore.dev>
+References: <485922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485912#issuecomment-3830995663
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485922#issuecomment-3830997950
+X-GitHub-Login: cowpride
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucasew wants to merge this PR.
+I have done a couple of tests and I think the issue is that the the servers are executed from the package repository as opposed to the localDir.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: lucasew is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: lucasew is a maintainer of all touched packages.
+Interestingly enough the Scripts soft-link the binary from the package repository to the localDir but then the systemd script executes them from the package repository.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The fix should be pretty straightforward (but I don´t know how to create a development environment on NixOS for changing the packages, test them and send the patch), all the ExecStart/ExecStop should be modified this way
+```
+            ExecStart = "${package}/bin/vpnserver start";
+            ExecStop = "${package}/bin/vpnserver stop";
+```
+To
+```
+            ExecStart = "${cfg.dataDir}/vpnserver/vpnserver start";
+            ExecStop = "${cfg.dataDir}/vpnserver/vpnserver stop";
+```
+
+The same for VPN Client and VPN Bridge.
+I tested by manually executing the `ExecStartPre` and running the modified version of `ExecStart` as root and the system worked perfectly
+
+@rick68 What do think?
