@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvdpau: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:32:56 +0000
-Message-ID: <486068.closed.1769985176@nixpkgs.nixlore.dev>
+Date: Sun, 01 Feb 2026 22:32:57 +0000
+Message-ID: <486068.reopened.1769985177@nixpkgs.nixlore.dev>
 In-Reply-To: <486068@nixpkgs.nixlore.dev>
 References: <486068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
