@@ -1,19 +1,28 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.30 -> 0.4.31
-Date: Sun, 01 Feb 2026 19:55:34 +0000
-Message-ID: <485968.r3736552326@nixpkgs.nixlore.dev>
-In-Reply-To: <485968@nixpkgs.nixlore.dev>
-References: <485968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.528.3 -> 2.541.1
+Date: Sun, 01 Feb 2026 19:56:24 +0000
+Message-ID: <485985.c3831868938@nixpkgs.nixlore.dev>
+In-Reply-To: <485985@nixpkgs.nixlore.dev>
+References: <485985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485968#pullrequestreview-3736552326
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485985#issuecomment-3831868938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@felixsinger wants to merge this PR.
 
-awesome! @keenanweaver
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages.
 
-Reviewed-by: kylerisse <kylerisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
