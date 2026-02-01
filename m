@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.hstspreload: 2025.12.3 -> 2026.2.1
-Date: Sun, 01 Feb 2026 21:35:33 +0000
-Message-ID: <486043.patch.43cedd379117@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.hstspreload: migrate to finalAttrs
+Date: Sun, 01 Feb 2026 21:35:34 +0000
+Message-ID: <486043.patch.e61cc8a956bd@nixpkgs.nixlore.dev>
 In-Reply-To: <486043@nixpkgs.nixlore.dev>
 References: <486043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486043/commits/43cedd3791176c656eef124e9ab42721938b4036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486043/commits/e61cc8a956bd696b3a7237a8e7ac592d7c1b48de
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hstspreload/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-index a364d73d0b2c..0e09e7937d4f 100644
+index 0e09e7937d4f..0b06fa5e0699 100644
 --- a/pkgs/development/python-modules/hstspreload/default.nix
 +++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -7,14 +7,14 @@
+@@ -5,7 +5,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "hstspreload";
--  version = "2025.12.3";
-+  version = "2026.2.1";
+   version = "2026.2.1";
    pyproject = true;
- 
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "sethmlarson";
      repo = "hstspreload";
-     tag = version;
--    hash = "sha256-K44Lzom7AQMsnJGN9RYNfZuD+wbbZtTGStjJtS/4NcE=";
-+    hash = "sha256-sqmzV9JJy71EF1wtLlKc98KGbe8gqsKaAq+VlqXK7kg=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-sqmzV9JJy71EF1wtLlKc98KGbe8gqsKaAq+VlqXK7kg=";
    };
  
-   build-system = [ setuptools ];
+@@ -30,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
