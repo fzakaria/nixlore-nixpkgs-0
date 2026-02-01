@@ -1,46 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libmikmod: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 23:39:40 +0000
-Message-ID: <486088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libmikmod: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 23:39:41 +0000
+Message-ID: <486088.patch.c5ed1eda91cc@nixpkgs.nixlore.dev>
+In-Reply-To: <486088@nixpkgs.nixlore.dev>
+References: <486088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486088/commits/c5ed1eda91cc23e32a06cd95f75acbb6d98bbc38
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486088
-base-commit: b1334654ccfe26fdec731b9d5e9b93a8f46c57b2
+ pkgs/by-name/li/libmikmod/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libmikmod/package.nix b/pkgs/by-name/li/libmikmod/package.nix
+index 2a5e44304f46..f16a9286fe24 100644
+--- a/pkgs/by-name/li/libmikmod/package.nix
++++ b/pkgs/by-name/li/libmikmod/package.nix
+@@ -29,7 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
+-  NIX_LDFLAGS = optionalString stdenv.hostPlatform.isLinux "-lasound";
++  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    NIX_LDFLAGS = "-lasound";
++  };
+ 
+   enableParallelBuilding = true;
+ 
