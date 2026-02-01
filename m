@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.53.1 -> 0.53.3
-Date: Sun, 01 Feb 2026 18:01:02 +0000
-Message-ID: <485270.merged.1769968862@nixpkgs.nixlore.dev>
-In-Reply-To: <485270@nixpkgs.nixlore.dev>
-References: <485270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: 12.1.0 -> 12.2.0
+Date: Sun, 01 Feb 2026 18:04:01 +0000
+Message-ID: <485426.merged.1769969041@nixpkgs.nixlore.dev>
+In-Reply-To: <485426@nixpkgs.nixlore.dev>
+References: <485426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485270
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485426
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f30f979cf46be69dad9ce60348c6a62d7d68ef26.
+Merged into master as 485cea8b0cb7ea98a43d9b1de049030cbc4ae436.
