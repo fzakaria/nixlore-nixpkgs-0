@@ -1,90 +1,95 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.calysto-scheme: drop
-Date: Sun, 01 Feb 2026 07:40:32 +0000
-Message-ID: <485860.patch.3c4bc62336e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.yasi: drop
+Date: Sun, 01 Feb 2026 07:40:33 +0000
+Message-ID: <485860.patch.131104fc589e@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/3c4bc62336e1f5e0a48282edabc521a3a519df04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/131104fc589e3fb0fb11d6d00ed3545c12e2b5c9
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/calysto-scheme/default.nix | 38 -------------------
+ .../python-modules/yasi/default.nix           | 43 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/calysto-scheme/default.nix
+ 3 files changed, 1 insertion(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/yasi/default.nix
 
-diff --git a/pkgs/development/python-modules/calysto-scheme/default.nix b/pkgs/development/python-modules/calysto-scheme/default.nix
+diff --git a/pkgs/development/python-modules/yasi/default.nix b/pkgs/development/python-modules/yasi/default.nix
 deleted file mode 100644
-index a514a15ea0d3..000000000000
---- a/pkgs/development/python-modules/calysto-scheme/default.nix
+index 0676f058b4bf..000000000000
+--- a/pkgs/development/python-modules/yasi/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
+@@ -1,43 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
+-  colorama,
 -  fetchFromGitHub,
--  metakernel,
 -  pytestCheckHook,
--  yasi,
+-  setuptools,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "calysto-scheme";
--  version = "1.4.8";
--  format = "setuptools";
+-  pname = "yasi";
+-  version = "2.1.2";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "Calysto";
--    repo = "calysto_scheme";
--    tag = "v${version}";
--    hash = "sha256-gTBXdjm6Ry6DpjO9tP+acYxM+DQDh4dZQF+pyXrUCiI=";
+-    owner = "nkmathew";
+-    repo = "yasi-sexp-indenter";
+-    rev = "v${version}";
+-    hash = "sha256-xKhVTmh/vrtBkatxtk8R4yqbGroH0I+xTKNYUpuikt4=";
 -  };
 -
--  propagatedBuildInputs = [
--    yasi
--    metakernel
--  ];
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ colorama ];
 -
 -  nativeCheckInputs = [ pytestCheckHook ];
 -
--  pythonImportsCheck = [ "calysto_scheme" ];
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "test.test_yasi" "tests.test_yasi"
+-  '';
+-
+-  pythonImportsCheck = [ "yasi" ];
 -
 -  meta = {
--    description = "Scheme kernel for Jupyter that can use Python libraries";
--    homepage = "https://github.com/Calysto/calysto_scheme";
--    changelog = "https://github.com/Calysto/calysto_scheme/blob/${src.rev}/ChangeLog.md";
--    license = lib.licenses.bsd3;
+-    description = "Dialect-aware s-expression indenter written in Python and newLISP";
+-    mainProgram = "yasi";
+-    homepage = "https://github.com/nkmathew/yasi-sexp-indenter";
+-    changelog = "https://github.com/nkmathew/yasi-sexp-indenter/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.mit;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ae61ee837c80..f935df381695 100644
+index f935df381695..a540280d54f2 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -96,6 +96,7 @@ mapAliases {
-   bugzilla = throw "'bugzilla' has been renamed to/replaced by 'python-bugzilla'"; # Converted to throw 2025-10-29
-   bunch = throw "bunch has been removed as it is unmaintained since inception"; # added 2025-05-31
-   bz2file = throw "'bz2file' has beem removed, as it was not longed maintained upstream since 2020"; # added 2025-08-26
-+  calysto-scheme = throw "'calysto-scheme' has been removed as it is no longer maintained upstream"; # Added 2026-01-31
-   can = throw "'can' has been renamed to/replaced by 'python-can'"; # Converted to throw 2025-10-29
-   casbin = pycasbin; # added 2025-06-12
-   cchardet = throw "'cchardet' has been renamed to/replaced by 'faust-cchardet'"; # Converted to throw 2025-10-29
+@@ -542,6 +542,7 @@ mapAliases {
+   XlsxWriter = throw "'XlsxWriter' has been renamed to/replaced by 'xlsxwriter'"; # Converted to throw 2025-10-29
+   y-py = throw "'y-py' has been removed as it was archived upstream; consider using 'pycrdt' instead"; # Added 2026-01-21
+   Yapsy = throw "'Yapsy' has been renamed to/replaced by 'yapsy'"; # Converted to throw 2025-10-29
++  yasi = throw "'yasi' has been removed as it is unmaintained upstream"; # Added 2026-01-31
+   ypy-websocket = throw "'ypy-websocket' has been removed as it was archived upstream; consider using 'pycrdt-websocket' instead"; # Added 2026-01-21
+   z3 = throw "'z3' has been renamed to/replaced by 'z3-solver'"; # Converted to throw 2025-10-29
+   zc-buildout221 = throw "'zc-buildout221' has been renamed to/replaced by 'zc-buildout'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1e220eefe448..5967b064372c 100644
+index 5967b064372c..ba7043d0f868 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2418,8 +2418,6 @@ self: super: with self; {
+@@ -21062,8 +21062,6 @@ self: super: with self; {
  
-   calysto = callPackage ../development/python-modules/calysto { };
+   yarl = callPackage ../development/python-modules/yarl { };
  
--  calysto-scheme = callPackage ../development/python-modules/calysto-scheme { };
+-  yasi = callPackage ../development/python-modules/yasi { };
 -
-   camel-converter = callPackage ../development/python-modules/camel-converter { };
+   yaspin = callPackage ../development/python-modules/yaspin { };
  
-   camelot = callPackage ../development/python-modules/camelot { };
+   yaswfp = callPackage ../development/python-modules/yaswfp { };
