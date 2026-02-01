@@ -1,46 +1,31 @@
 From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] xterm: switch to `finalAttrs`
-Date: Sun, 01 Feb 2026 07:40:09 +0000
-Message-ID: <485860.patch.8e08f9a7c9a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] xterm: make `meta.changelog` point to a specific changelog section
+Date: Sun, 01 Feb 2026 07:40:10 +0000
+Message-ID: <485860.patch.d0478d83d5bc@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/8e08f9a7c9a039e81adb04f09344bf774ef57e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/d0478d83d5bc5b72c3276fea8117154cd66df991
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xt/xterm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/xt/xterm/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index 6469a9415881..5a3d3992588a 100644
+index 5a3d3992588a..67f1f87316fd 100644
 --- a/pkgs/by-name/xt/xterm/package.nix
 +++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -22,14 +22,14 @@
-   enableDecLocator ? true,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xterm";
-   version = "406";
- 
-   src = fetchurl {
-     urls = [
--      "https://invisible-island.net/archives/xterm/${pname}-${version}.tgz"
--      "https://invisible-mirror.net/archives/xterm/${pname}-${version}.tgz"
-+      "https://invisible-island.net/archives/xterm/${finalAttrs.pname}-${finalAttrs.version}.tgz"
-+      "https://invisible-mirror.net/archives/xterm/${finalAttrs.pname}-${finalAttrs.version}.tgz"
-     ];
-     hash = "sha256-Bm6y1mQwiX/h2t0nFVTM2uM9d8USEmp1j8TeN7EUh5k=";
-   };
-@@ -125,4 +125,4 @@ stdenv.mkDerivation rec {
-     changelog = "https://invisible-island.net/xterm/xterm.log.html";
+@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://invisible-island.net/xterm";
+     license = with lib.licenses; [ mit ];
+     platforms = with lib.platforms; linux ++ darwin;
+-    changelog = "https://invisible-island.net/xterm/xterm.log.html";
++    changelog = "https://invisible-island.net/xterm/xterm.log.html#xterm_${finalAttrs.version}";
      mainProgram = "xterm";
    };
--}
-+})
+ })
