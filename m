@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql_jdbc: 9.4.0 -> 9.6.0
-Date: Sun, 01 Feb 2026 16:03:08 +0000
-Message-ID: <455415.merged.1769961788@nixpkgs.nixlore.dev>
-In-Reply-To: <455415@nixpkgs.nixlore.dev>
-References: <455415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bwbasic: 3.30 -> 3.40
+Date: Sun, 01 Feb 2026 21:39:12 +0000
+Message-ID: <455526.c3832109490@nixpkgs.nixlore.dev>
+In-Reply-To: <455526@nixpkgs.nixlore.dev>
+References: <455526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455526#issuecomment-3832109490
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0ef817a8799c918dc25150089c3bbb731e1fbda.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 455526`
+Commit: `fbaa9906e8c750f322a9ee9676930c06d9828703`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bwbasic
