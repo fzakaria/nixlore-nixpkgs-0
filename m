@@ -1,29 +1,29 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.trame-server: init at 3.13.0
-Date: Sun, 01 Feb 2026 22:45:33 +0000
-Message-ID: <486070.patch.28584e46b59d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.trame: init at 3.13.2
+Date: Sun, 01 Feb 2026 22:45:34 +0000
+Message-ID: <486070.patch.283951800e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <486070@nixpkgs.nixlore.dev>
 References: <486070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/28584e46b59daa5df314aec340e37228f474975a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/283951800e8d3c68994397c49e14eb318df6212a
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trame-server/default.nix   | 55 +++++++++++++++++++
+ .../python-modules/trame/default.nix          | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/trame-server/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trame/default.nix
 
-diff --git a/pkgs/development/python-modules/trame-server/default.nix b/pkgs/development/python-modules/trame-server/default.nix
+diff --git a/pkgs/development/python-modules/trame/default.nix b/pkgs/development/python-modules/trame/default.nix
 new file mode 100644
-index 000000000000..d9d57c92fa79
+index 000000000000..f99d5b598c52
 --- /dev/null
-+++ b/pkgs/development/python-modules/trame-server/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/development/python-modules/trame/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,64 +31,79 @@ index 000000000000..d9d57c92fa79
 +  nix-update-script,
 +
 +  # build-system
-+  hatchling,
++  setuptools,
++  wheel,
 +
 +  # dependencies
-+  more-itertools,
++  pyyaml,
++  trame-server,
++  trame-client,
 +  trame-common,
 +  wslink,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "trame-server";
-+  version = "3.13.0";
++  pname = "trame";
++  version = "3.13.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) version;
-+    pname = "trame_server";
-+    hash = "sha256-ORIK4lGcpgKgmGGGlJ+X7XkjUlzJem7ejlYmOn9IVJ8=";
++    pname = "trame";
++    hash = "sha256-mGjRwrzpga4sZutqFtOeKhTwQu7bEEdmYmbHU+yvP2Q=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    more-itertools
-+    trame-common
-+    wslink
++  build-system = [
++    setuptools
++    wheel
 +  ];
 +
++  dependencies = [
++    trame-server
++    trame-client
++    trame-common
++    wslink
++    pyyaml
++  ];
++
++  preBuild = ''
++    # Ensure PEP 420 namespace package layout (split across trame-* packages)
++    for d in trame trame/modules trame/ui trame/widgets; do
++      rm "$d/__init__.py"
++    done
++  '';
++
 +  pythonImportsCheck = [
-+    "trame_server"
-+    "trame_server.client"
-+    "trame_server.controller"
-+    "trame_server.core"
-+    "trame_server.http"
-+    "trame_server.protocol"
-+    "trame_server.state"
-+    "trame_server.ui"
-+    "trame_server.utils"
++    "trame"
++    "trame.app"
++    "trame.assets"
++    "trame.env"
++    "trame.modules"
++    "trame.tools"
++    "trame.ui"
++    "trame.utils"
++    "trame.widgets"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Internal server side implementation of trame";
-+    homepage = "https://github.com/Kitware/trame-server";
++    description = "Framework to build applications in plain Python";
++    homepage = "https://github.com/Kitware/trame";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ cjshearer ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0438f429bcd9..aa5c1b997db0 100644
+index aa5c1b997db0..ba2202075294 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21418,6 +21418,8 @@ self: super: with self; {
+@@ -21412,6 +21412,8 @@ self: super: with self; {
  
-   trame-components = callPackage ../development/python-modules/trame-components { };
+   trakit = callPackage ../development/python-modules/trakit { };
  
-+  trame-server = callPackage ../development/python-modules/trame-server { };
++  trame = callPackage ../development/python-modules/trame { };
 +
-   trampoline = callPackage ../development/python-modules/trampoline { };
+   trame-client = callPackage ../development/python-modules/trame-client { };
  
-   transaction = callPackage ../development/python-modules/transaction { };
+   trame-common = callPackage ../development/python-modules/trame-common { };
