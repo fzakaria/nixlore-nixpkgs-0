@@ -1,15 +1,27 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stb: missing stb_vorbis.c
-Date: Sun, 01 Feb 2026 14:46:27 +0000
-Message-ID: <462473.c3831148030@nixpkgs.nixlore.dev>
-In-Reply-To: <462473@nixpkgs.nixlore.dev>
-References: <462473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowfi: enable the scrape feature
+Date: Sun, 01 Feb 2026 19:55:38 +0000
+Message-ID: <462541.c3831867508@nixpkgs.nixlore.dev>
+In-Reply-To: <462541@nixpkgs.nixlore.dev>
+References: <462541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462473#issuecomment-3831148030
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462541#issuecomment-3831867508
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you fix the issue in #462477? Can this be closed?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 462541`
+Commit: `b8f82b0c86ad6b07ee0a0f78e3feb4df74828493`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lowfi
