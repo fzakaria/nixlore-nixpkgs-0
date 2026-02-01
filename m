@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kargo: 1.8.6 -> 1.9.5
-Date: Sun, 01 Feb 2026 11:57:58 +0000
-Message-ID: <485911.patch.89df4a1bf38a@nixpkgs.nixlore.dev>
-In-Reply-To: <485911@nixpkgs.nixlore.dev>
-References: <485911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unnecessary dependencies on mesa
+Date: Sun, 01 Feb 2026 11:58:06 +0000
+Message-ID: <485650.c3830944694@nixpkgs.nixlore.dev>
+In-Reply-To: <485650@nixpkgs.nixlore.dev>
+References: <485650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485911/commits/89df4a1bf38adfee0967af0cd65b0a4f55a96532
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485650#issuecomment-3830944694
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kargo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
-index a5cb9c4bfd0a..df52f9b58383 100644
---- a/pkgs/by-name/ka/kargo/package.nix
-+++ b/pkgs/by-name/ka/kargo/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kargo";
--  version = "1.8.6";
-+  version = "1.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "akuity";
-     repo = "kargo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sBUgoR3Eqv2OQRnXR9IaB4QcZ+awJb3ah7ySZ0XsaYA=";
-+    hash = "sha256-jdRba3n9jGpZIp8E7Fz4DC3eDV4GK+MpuxBpYhpR60o=";
-   };
- 
--  vendorHash = "sha256-ZB1Eq8xQ/oF5sm750K9yJyBpwCIcCqmFL8FWpNsiXfo=";
-+  vendorHash = "sha256-ir73yLXLOs6/6YX72EeyMcGLsImRkGmH4vppwKeOD+A=";
- 
-   subPackages = [ "cmd/cli" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485650`
+Commit: `520e2f27a560e720ed6e12e13d93f3711fffba4a`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- celestegame
+
+  :white_check_mark: 12 packages built:
+
+- android-translation-layer
+- art-standalone
+- bionic-translation
+- cudaPackages.cuda_demo_suite
+- grayjay
+- isle-portable
+- isle-portable.lib
+- librelane
+- librelane.dist
+- magic-vlsi
+- qqmusic
+- rovium
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bionic-translation
+- isle-portable
+- isle-portable.lib
+- librelane
+- librelane.dist
+- magic-vlsi
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- magic-vlsi
