@@ -1,50 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldb: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:49:59 +0000
-Message-ID: <486071.patch.ec8f4d5fecd8@nixpkgs.nixlore.dev>
-In-Reply-To: <486071@nixpkgs.nixlore.dev>
-References: <486071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] talloc: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 22:50:43 +0000
+Message-ID: <486072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486071/commits/ec8f4d5fecd827bdab0bdaabe6a1327dec9c1dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486072
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ld/ldb/package.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ld/ldb/package.nix b/pkgs/by-name/ld/ldb/package.nix
-index 529e0c8e0e97..04d9e7d645bd 100644
---- a/pkgs/by-name/ld/ldb/package.nix
-+++ b/pkgs/by-name/ld/ldb/package.nix
-@@ -74,15 +74,18 @@ stdenv.mkDerivation (finalAttrs: {
-     "--cross-execute=${stdenv.hostPlatform.emulator buildPackages}"
-   ];
- 
--  # python-config from build Python gives incorrect values when cross-compiling.
--  # If python-config is not found, the build falls back to using the sysconfig
--  # module, which works correctly in all cases.
--  PYTHON_CONFIG = "/invalid";
--
--  # https://reviews.llvm.org/D135402
--  NIX_LDFLAGS = lib.optional (
--    stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
--  ) "--undefined-version";
-+  env = {
-+    # python-config from build Python gives incorrect values when cross-compiling.
-+    # If python-config is not found, the build falls back to using the sysconfig
-+    # module, which works correctly in all cases.
-+    PYTHON_CONFIG = "/invalid";
-+  }
-+  //
-+    lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
-+      {
-+        # https://reviews.llvm.org/D135402
-+        NIX_LDFLAGS = "--undefined-version";
-+      };
- 
-   stripDebugList = [
-     "bin"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486072
+base-commit: 1e6962f5b800d3365c3ee848c8f6d1102ce77ee0
