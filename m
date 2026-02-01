@@ -1,50 +1,59 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.moviepy: remove unnecessary dependencies
-Date: Sun, 01 Feb 2026 08:56:32 +0000
-Message-ID: <485871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.moviepy: remove unnecessary dependencies
+Date: Sun, 01 Feb 2026 08:56:33 +0000
+Message-ID: <485871.patch.ee9c3dec08a8@nixpkgs.nixlore.dev>
+In-Reply-To: <485871@nixpkgs.nixlore.dev>
+References: <485871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485871/commits/ee9c3dec08a8d49001b1adcc7c3a86a624253588
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the [2.x migration guide](https://zulko.github.io/moviepy/getting_started/updating_to_v2.html#dropping-many-external-dependencies-and-unifying-environment), a lot of external dependencies were dropped and are no longer used. I also searched the codebase for these deps and didn't find any meaningful usage.
-
-These don't end up as runtime dependencies, but they unnecessarily increase the rebuild count of packages like `yt-dlp` (this is how I found the issue)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485871
-base-commit: af3389a7ed84144048f069ba46662eee871e70d7
+ .../python-modules/moviepy/default.nix        | 20 +------------------
+ 1 file changed, 1 insertion(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/moviepy/default.nix b/pkgs/development/python-modules/moviepy/default.nix
+index 1c1977195699..419cec28e2e5 100644
+--- a/pkgs/development/python-modules/moviepy/default.nix
++++ b/pkgs/development/python-modules/moviepy/default.nix
+@@ -17,13 +17,6 @@
+   requests,
+   tqdm,
+ 
+-  # optional-dependencies
+-  matplotlib,
+-  scikit-image,
+-  scikit-learn,
+-  scipy,
+-  yt-dlp,
+-
+   # tests
+   pytest-timeout,
+   pytestCheckHook,
+@@ -56,21 +49,10 @@ buildPythonPackage rec {
+     tqdm
+   ];
+ 
+-  optional-dependencies = {
+-    optionals = [
+-      matplotlib
+-      scikit-image
+-      scikit-learn
+-      scipy
+-      yt-dlp
+-    ];
+-  };
+-
+   nativeCheckInputs = [
+     pytest-timeout
+     pytestCheckHook
+-  ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ];
+ 
+   # See https://github.com/NixOS/nixpkgs/issues/381908 and https://github.com/NixOS/nixpkgs/issues/385450.
+   pytestFlags = [ "--timeout=600" ];
