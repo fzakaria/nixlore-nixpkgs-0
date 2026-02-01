@@ -1,19 +1,21 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dix: 1.4.0 -> 1.4.1
-Date: Sun, 01 Feb 2026 11:41:53 +0000
-Message-ID: <483473.c3830929395@nixpkgs.nixlore.dev>
-In-Reply-To: <483473@nixpkgs.nixlore.dev>
-References: <483473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] languagetool: use minimal jre
+Date: Sun, 01 Feb 2026 12:16:28 +0000
+Message-ID: <483238.r3735627646@nixpkgs.nixlore.dev>
+In-Reply-To: <483238@nixpkgs.nixlore.dev>
+References: <483238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483473#issuecomment-3830929395
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#pullrequestreview-3735627646
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > fixed in 1.4.2, pr coming up in a bit. I'd recommend passing the `--force-correctness` flag if you're using it for ci, that way it'll _always_ work. I'll document this better in a bit, I wanted to get the fix out quickly.
-> 
-> Thanks!
+Approved.
 
-really sorry about that, we'll be adding proper tests to catch regressions in the future.
+Diff looks good!
+
+A small nit with the commits: 1cff77119c03c0d317ec765deb00eb40e9c7bca2 should be before e3b00bfa8ca04b0593dfa68db72d97ab8f1cc0ee, or they should be merged into a single commit, because on 1cff77119c03c0d317ec765deb00eb40e9c7bca2 the src is still 404.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
