@@ -1,15 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.typish: disable on python 3.14
-Date: Sun, 01 Feb 2026 18:08:28 +0000
-Message-ID: <483823.merged.1769969308@nixpkgs.nixlore.dev>
-In-Reply-To: <483823@nixpkgs.nixlore.dev>
-References: <483823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmbootstrap: 3.8.0 -> 3.9.0
+Date: Sun, 01 Feb 2026 18:08:45 +0000
+Message-ID: <484042.merged.1769969325@nixpkgs.nixlore.dev>
+In-Reply-To: <484042@nixpkgs.nixlore.dev>
+References: <484042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484042
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd616971a703cb7db67d16249f201b3206f59879.
+Merged into master as 99db777613f48b8991744c7046613dc21561c54b.
