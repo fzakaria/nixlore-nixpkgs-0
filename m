@@ -1,48 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
-Date: Sun, 01 Feb 2026 00:50:47 +0000
-Message-ID: <485723.c3829909385@nixpkgs.nixlore.dev>
-In-Reply-To: <485723@nixpkgs.nixlore.dev>
-References: <485723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] json2ts: set pname
+Date: Sun, 01 Feb 2026 00:52:18 +0000
+Message-ID: <485782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485723#issuecomment-3829909385
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485782
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- #485742
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 485723`
-Commit: `7986f5eda9c3a91c50accc1c2500d193fcc0a893`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-connect.dist
-- python313Packages.mypy-boto3-quicksight
-- python313Packages.mypy-boto3-quicksight.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
-- python314Packages.boto3-stubs
-- python314Packages.boto3-stubs.dist
-- python314Packages.botocore-stubs
-- python314Packages.botocore-stubs.dist
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-connect.dist
-- python314Packages.mypy-boto3-quicksight
-- python314Packages.mypy-boto3-quicksight.dist
-- python314Packages.types-aiobotocore
-- python314Packages.types-aiobotocore.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/485782
+base-commit: da25855c7b8e9e6cc2d5d1ce7b38994f578fba74
