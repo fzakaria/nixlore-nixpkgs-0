@@ -1,40 +1,35 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dbus: fix install name on installed binaries
-Date: Sun, 01 Feb 2026 17:32:57 +0000
-Message-ID: <485980.patch.329b59d07d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbus: default to using tmpdir instead of launchd activation
+Date: Sun, 01 Feb 2026 17:32:58 +0000
+Message-ID: <485980.patch.171926f883a3@nixpkgs.nixlore.dev>
 In-Reply-To: <485980@nixpkgs.nixlore.dev>
 References: <485980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485980/commits/329b59d07d7f527a9dcb25481b3504804b8cd70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485980/commits/171926f883a3ea50add3939d569a75417982f72c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some binaries have incorrect install names. They should be the absolute
-path, but they have `@rpath` instead. This something that Meson should
-handle automatically, but it’s not happening for these binaries.
+This matches the default behavior on Linux. If D-Bus defaults to launchd
+activation, all packages or tests using `dbus-run-session` will fail due
+the launch agent not being installed and available.
 ---
- pkgs/by-name/db/dbus/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/db/dbus/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index b754f292c7c3..7084c73c5085 100644
+index 7084c73c5085..264f6d944497 100644
 --- a/pkgs/by-name/db/dbus/package.nix
 +++ b/pkgs/by-name/db/dbus/package.nix
-@@ -156,6 +156,14 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'DBUS_DAEMONDIR"/dbus-daemon"' '"/run/current-system/sw/bin/dbus-daemon"'
-   '';
- 
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # For some reason, only these binaries reference the dylib by rpath instead of by an absolute install name.
-+    for exe in bin/dbus-daemon bin/dbus-run-session libexec/dbus-daemon-launch-helper; do
-+      install_name_tool "$out/$exe" \
-+        -change "@rpath/libdbus-1.3.dylib" "$lib/lib/libdbus-1.3.dylib"
-+    done
-+  '';
-+
-   postFixup = ''
-     # It's executed from $lib by absolute path
-     moveToOutput bin/dbus-launch "$lib"
+@@ -129,6 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dselinux=disabled"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # D-Bus defaults to launchd-activation on Darwin, but that requires the launch agent be installed. It also breaks
++    # anything that uses `dbus-run-session` in tests. Changing the default aligns Darwin with other UNIX platforms.
++    "-Ddbus_session_bus_listen_address=unix:tmpdir=/tmp"
+     # `launchctl` is only needed at runtime. Lie to `find_program` because it will always be present on a Darwin host.
+     "--cross-file=${writeText "darwin.ini" ''
+       [binaries]
