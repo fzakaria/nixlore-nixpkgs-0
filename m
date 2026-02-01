@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quil: 0.17.0 -> 0.34.0
-Date: Sun, 01 Feb 2026 05:18:20 +0000
-Message-ID: <485456.merged.1769923100@nixpkgs.nixlore.dev>
-In-Reply-To: <485456@nixpkgs.nixlore.dev>
-References: <485456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: 3.0.0-beta.8.2025 -> 3.0.0-beta.9
+Date: Sun, 01 Feb 2026 07:02:27 +0000
+Message-ID: <485302.c3830496639@nixpkgs.nixlore.dev>
+In-Reply-To: <485302@nixpkgs.nixlore.dev>
+References: <485302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485456
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485302#issuecomment-3830496639
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 207d15f1a6603226e1e223dc79ac29c7846da32e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6349
