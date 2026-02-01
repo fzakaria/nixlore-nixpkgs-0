@@ -1,23 +1,17 @@
 From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] stalwart-mail: rename to stalwart; nixos/stalwart-mail: move to stalwart
-Date: Sun, 01 Feb 2026 21:09:03 +0000
-Message-ID: <481815.rc2751961935@nixpkgs.nixlore.dev>
-In-Reply-To: <481815.patch.12c3b561df35@nixpkgs.nixlore.dev>
-References: <481815@nixpkgs.nixlore.dev> <481815.patch.12c3b561df35@nixpkgs.nixlore.dev>
+Date: Sun, 01 Feb 2026 21:11:30 +0000
+Message-ID: <481815.r3736651388@nixpkgs.nixlore.dev>
+In-Reply-To: <481815@nixpkgs.nixlore.dev>
+References: <481815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#discussion_r2751961935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481815#pullrequestreview-3736651388
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
-> @@ -170,7 +196,7 @@ in
->            KillSignal = "SIGINT";
->            Restart = "on-failure";
->            RestartSec = 5;
-> -          SyslogIdentifier = "stalwart-mail";
-> +          SyslogIdentifier = "stalwart";
+Sorry for taking so long to review this again, this must have slipped my mind.
 
-This one needs a guard, too
+Just two minor things, then I think this is good to go! Thanks for your work.
