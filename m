@@ -1,31 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/25] phash: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:31:26 +0000
-Message-ID: <486066.patch.bb2fe6d6c690@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/25] phodav: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 22:31:27 +0000
+Message-ID: <486066.patch.659f09278ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <486066@nixpkgs.nixlore.dev>
 References: <486066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/bb2fe6d6c69055d905a30683d36a5de92e738a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/659f09278ff0183e868d5afe4b1f35b99e07c9b9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phash/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ph/phodav/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ph/phash/package.nix b/pkgs/by-name/ph/phash/package.nix
-index 656a89b2e832..3e9e961d2941 100644
---- a/pkgs/by-name/ph/phash/package.nix
-+++ b/pkgs/by-name/ph/phash/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-frISiZ89ei7XfI5F2nJJehfQZsk0Mlb4n91q/AiZ2vA=";
-   };
+diff --git a/pkgs/by-name/ph/phodav/package.nix b/pkgs/by-name/ph/phodav/package.nix
+index a5bb57ae66d0..c965f5856213 100644
+--- a/pkgs/by-name/ph/phodav/package.nix
++++ b/pkgs/by-name/ph/phodav/package.nix
+@@ -45,7 +45,9 @@ stdenv.mkDerivation rec {
+     "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
+   ];
  
--  NIX_LDFLAGS = "-lfftw3_threads";
-+  env.NIX_LDFLAGS = "-lfftw3_threads";
+-  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-lintl";
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    NIX_LDFLAGS = "-lintl";
++  };
  
-   patches = [
-     # proper pthread return value (https://github.com/clearscene/pHash/pull/20)
+   doInstallCheck = true;
+ 
