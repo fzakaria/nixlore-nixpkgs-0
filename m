@@ -1,50 +1,37 @@
-From: "mfocko" <mfocko@users.noreply.github.com>
+From: "Matej Focko" <me@mfocko.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tft-cli: init at 0.0.38
-Date: Sun, 01 Feb 2026 18:51:37 +0000
-Message-ID: <485993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mfocko
+Date: Sun, 01 Feb 2026 18:51:38 +0000
+Message-ID: <485993.patch.8d0be9c005db@nixpkgs.nixlore.dev>
+In-Reply-To: <485993@nixpkgs.nixlore.dev>
+References: <485993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485993/commits/8d0be9c005dbe7eb18a584c881a4c1ccb433900b
 X-GitHub-Login: mfocko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding a Python package that provides CLI for usage of [Testing Farm](https://testing-farm.io). Till now I've been using the containerized version, but there are some issues I've hit, namely with passing SSH agent into the container. Tried locally building it via Nix, ant it looks OK, therefore adding it here, so I don't have to keep custom package definition in my home-manager config.
-
-Cc @thrix
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Matej Focko <me@mfocko.xyz>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485993
-base-commit: 8312cb3b4654113c4e038db3a49c12d34973e138
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6889b84bbc2e..7609e2402b18 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18773,6 +18773,13 @@
+     github = "mfairley";
+     githubId = 4374785;
+   };
++  mfocko = {
++    name = "Matej Focko";
++    github = "mfocko";
++    githubId = 8149784;
++    email = "me@mfocko.xyz";
++    matrix = "@mfocko:fedora.im";
++  };
+   mfossen = {
+     email = "msfossen@gmail.com";
+     github = "mfossen";
