@@ -1,20 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "roquess" <roquess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add TuringDB package
-Date: Sun, 01 Feb 2026 19:20:43 +0000
-Message-ID: <485413.c3831799752@nixpkgs.nixlore.dev>
+Date: Sun, 01 Feb 2026 19:25:35 +0000
+Message-ID: <485413.c3831810329@nixpkgs.nixlore.dev>
 In-Reply-To: <485413@nixpkgs.nixlore.dev>
 References: <485413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485413#issuecomment-3831799752
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485413#issuecomment-3831810329
+X-GitHub-Login: roquess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed that @drupol has been a pr also adding turingdb which is currently in draft:
-- https://github.com/NixOS/nixpkgs/pull/485369
-
-I'll let him continue forward :)
-
-Note: he is also a committer, and has more experience than me, so you'll be in good hands!
+Thanks for the update! I’m currently working on the 1.20 release from yesterday, so everything is clean and up-to-date on my side.
+No worries, I’ll follow your instructions and let @drupol continue forward.
