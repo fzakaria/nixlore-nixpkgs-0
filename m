@@ -1,69 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.numpyro: 0.19.0 -> 0.20.0
-Date: Sun, 01 Feb 2026 15:57:30 +0000
-Message-ID: <485916.c3831285327@nixpkgs.nixlore.dev>
-In-Reply-To: <485916@nixpkgs.nixlore.dev>
-References: <485916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dorion: 6.11.0 -> 6.12.0
+Date: Sun, 01 Feb 2026 15:59:24 +0000
+Message-ID: <485959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485916#issuecomment-3831285327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485959
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #478646, soft-reverts #490001
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+An update script would only make sense if Shelter is updated as well, but nix-update does not support fetchurl (https://github.com/Mic92/nix-update/issues/438). In order to avoid tons of automatic update PRs against this package, would it be a good idea to add Shelter as its own package and have Dorion depend on it?
 
-Command: `nixpkgs-review pr 485916`
-Commit: `cb186a6109d6d4f4fc1ee416544291c5959b28de`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- python313Packages.flowjax
-- python313Packages.flowjax.dist
-- python313Packages.nutpie
-- python313Packages.nutpie.dist
-
-  :white_check_mark: 10 packages built:
-
-- python313Packages.arviz
-- python313Packages.arviz.dist
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.corner
-- python313Packages.corner.dist
-- python313Packages.numpyro
-- python313Packages.numpyro.dist
-- python313Packages.pymc
-- python313Packages.pymc.dist
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.flowjax
-<pre>FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape0-distribution3] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape1-distribution3] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape1-distribution1] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_vi_plate - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape1-distribution2] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape0-distribution0] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_vi - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_BijectionToNumpyro_unconditional - AttributeError: property &#x27;domain&#x27; of &#x27;_BijectionToNumpyro&#x27; object has no se...
-FAILED tests/test_experimental/test_numpyro.py::test_callable_params - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_transformed_reparam - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_conditional_vi - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape0-distribution2] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_distribution_to_numpyro[sample_shape1-distribution0] - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_conditional_sample_and_log_prob_with_intermediates - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_invalid_domains_BijectionToNumpyro - AttributeError: property &#x27;domain&#x27; of &#x27;_BijectionToNumpyro&#x27; object has no se...
-FAILED tests/test_experimental/test_numpyro.py::test_log_prob_inverse_only - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_batched_condition - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_sampling_forward_only - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-FAILED tests/test_experimental/test_numpyro.py::test_expected_elbo - AttributeError: property &#x27;support&#x27; of &#x27;_DistributionToNumpyro&#x27; object has n...
-======================= 21 failed, 342 passed in 53.12s ========================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/485959
+base-commit: 1ebdfe5e17321170d87a7f570c86a51e152d9a5d
