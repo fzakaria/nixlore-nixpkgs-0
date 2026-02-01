@@ -1,17 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Sun, 01 Feb 2026 12:30:26 +0000
-Message-ID: <485407.c3830981859@nixpkgs.nixlore.dev>
-In-Reply-To: <485407@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tree-sitter_0.25.10_=E2=86=92_0.26.3?=
+Date: Sun, 01 Feb 2026 12:30:37 +0000
+Message-ID: <485554.c3830982161@nixpkgs.nixlore.dev>
+In-Reply-To: <485554@nixpkgs.nixlore.dev>
+References: <485554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3830981859
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485554#issuecomment-3830982161
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for this PR !
-A minor issue: when I run `NIXPKGS_ALLOW_INSECURE=1 nix run --impure github:nixos/nixpkgs/03afc32740c6eb18b9f038b2e6d05e033b9000a9#openclaw`
-it says there's no version: `OpenClaw 0.0.0 (unknown)`
+Someone is working on it in #482787
