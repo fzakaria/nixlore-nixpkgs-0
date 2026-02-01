@@ -1,50 +1,48 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "Justin !" <just1602@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix broken-escape-string
-Date: Sun, 01 Feb 2026 03:25:11 +0000
-Message-ID: <485828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix broken-escape-string
+Date: Sun, 01 Feb 2026 03:25:12 +0000
+Message-ID: <485828.patch.51a8ae48cf32@nixpkgs.nixlore.dev>
+In-Reply-To: <485828@nixpkgs.nixlore.dev>
+References: <485828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485828/commits/51a8ae48cf328587028bbf0c27e4e38bb8e5aee6
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The lix deprecation for broken-escape-string has been merged on main, this commit fix the broken escapes that were added since the last patch or left behind.
-
-@piegamesde I'm not sure how to properly fix the one in `pkgs/by-name/ed/edgetx/package.nix`, should it fixed or lix should not catch it?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The lix deprecation for broken-escape-string has been merged on main,
+this commit fix the broken escapes that were added since the last patch
+or left behind.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485828
-base-commit: 8461af8ac6115fae2dff44d49e2dfce36f4c6595
+ pkgs/by-name/ed/edgetx/package.nix                              | 2 +-
+ pkgs/development/tools/parsing/tree-sitter/grammars/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edgetx/package.nix b/pkgs/by-name/ed/edgetx/package.nix
+index 9be1dbd82716..5205b6d8a56c 100644
+--- a/pkgs/by-name/ed/edgetx/package.nix
++++ b/pkgs/by-name/ed/edgetx/package.nix
+@@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Yes, this is really how upstream expects packaging to look like ¯\_(ツ)_/¯.
+     # https://github.com/EdgeTX/edgetx/wiki/Build-Instructions-under-Ubuntu-20.04#building-companion-simulator-and-radio-simulator-libraries
+-    for plugin in "$''\{targetsToBuild[@]''\}"
++    for plugin in "''${targetsToBuild[@]}"
+     do
+       # Variable modified by `get_target_build_options` from build-common.sh.
+       local BUILD_OPTIONS=""
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 82437c2b9504..144799432473 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -20,7 +20,7 @@ let
+   parseUrl =
+     url:
+     let
+-      parts = lib.match "(.+):([^/]+)\/([^/?]+)((\/|.+ref=)([^&]+))?" url;
++      parts = lib.match "(.+):([^/]+)/([^/?]+)((/|.+ref=)([^&]+))?" url;
+       ref = lib.elemAt parts 5;
+     in
+     {
