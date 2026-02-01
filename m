@@ -1,41 +1,38 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] xterm: add description
-Date: Sun, 01 Feb 2026 07:40:11 +0000
-Message-ID: <485860.patch.6e4d0d469a52@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] amqpcat: 1.0.0 -> 1.0.2
+Date: Sun, 01 Feb 2026 07:40:12 +0000
+Message-ID: <485860.patch.bc6c84054d95@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/6e4d0d469a5256788b2cd8fbd88e5a6e100a8885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/bc6c84054d956b897eb243722e3b94ef9f829c98
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't believe it didn't have one for so long
 ---
- pkgs/by-name/xt/xterm/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/am/amqpcat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index 67f1f87316fd..46480e4700fd 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -119,6 +119,17 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/am/amqpcat/package.nix b/pkgs/by-name/am/amqpcat/package.nix
+index 59aa993a491e..646773b0cd4e 100644
+--- a/pkgs/by-name/am/amqpcat/package.nix
++++ b/pkgs/by-name/am/amqpcat/package.nix
+@@ -9,13 +9,13 @@
+ 
+ crystal.buildCrystalPackage rec {
+   pname = "amqpcat";
+-  version = "1.0.0";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudamqp";
+     repo = "amqpcat";
+     tag = "v${version}";
+-    hash = "sha256-QLVFAcymj7dERbUiRcseiDuuKgrQ8n4LbkdhUyXPcWw=";
++    hash = "sha256-fdDdMjeAlJ0H05LNVdRxwq6RK41d6rXLFQMw6RSlXZM=";
    };
  
-   meta = {
-+    description = "Terminal emulator for the X Window System";
-+    longDescription = ''
-+      The xterm program is a terminal emulator for the X Window System. It
-+      provides DEC VT102/VT220 and selected features from higher-level
-+      terminals such as VT320/VT420/VT520 (VTxxx). It also provides Tektronix
-+      4014 emulation for programs that cannot use the window system directly.
-+      If the underlying operating system supports terminal resizing
-+      capabilities (for example, the SIGWINCH signal in systems derived from
-+      4.3bsd), xterm will use the facilities to notify programs running in the
-+      window whenever it is resized.
-+    '';
-     homepage = "https://invisible-island.net/xterm";
-     license = with lib.licenses; [ mit ];
-     platforms = with lib.platforms; linux ++ darwin;
+   format = "shards";
