@@ -1,30 +1,26 @@
-From: "YievCkim" <YievCkim@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/console:_Unable_to_type_=E2=82=AC_in_TTY?=
-Date: Sun, 01 Feb 2026 10:16:37 +0000
-Message-ID: <484191.c3830816766@nixpkgs.nixlore.dev>
-In-Reply-To: <484191@nixpkgs.nixlore.dev>
-References: <484191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: mark linux as broken
+Date: Sun, 01 Feb 2026 11:38:02 +0000
+Message-ID: <484305.c3830925103@nixpkgs.nixlore.dev>
+In-Reply-To: <484305@nixpkgs.nixlore.dev>
+References: <484305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484191#issuecomment-3830816766
-X-GitHub-Login: YievCkim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484305#issuecomment-3830925103
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GamerBene19 if your setup work could you share your configuration with me because.  I have tried that:
+> Looks like we have a Darwin fix. This PR would still be useful to mark Swift as broken on Linux
 
-```
-   console.useXkbConfig = true;
-   services.xserver.xkb.layout = "fr";
-   console.font = "Lat2-Terminus16";
-```
+Just want to mention the linux fix here: https://github.com/NixOS/nixpkgs/pull/485380
 
- it worked a short time just after 
-nixos-rebuild switch
+I will for now mark it broken for linux and x86_64-darwin so those prs can mark it unbroken when fixed.
 
-But after the system reboot the console does not work anymore.
 
-I tried several font and nothing work. The only difference I have with you  is my layout. Maybe something broken with fr layout.
+> Only on aarch64, still seems to be broken on x86_64.
+> 
+> [hydra.nixos.org/job/nixpkgs/unstable/swiftPackages.swift-unwrapped.x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/unstable/swiftPackages.swift-unwrapped.x86_64-darwin)
 
-Does it work for you now ?
+If you can reproduce the issue, please open up another issue linking to the darwin being broken. I will mark it broken in this pr with an empty info.
