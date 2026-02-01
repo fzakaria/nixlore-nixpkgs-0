@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wit-bindgen: 0.51.0 -> 0.52.0
-Date: Sun, 01 Feb 2026 02:48:02 +0000
-Message-ID: <485815.patch.4379594323b6@nixpkgs.nixlore.dev>
-In-Reply-To: <485815@nixpkgs.nixlore.dev>
-References: <485815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.18.13 -> 3.18.14
+Date: Sun, 01 Feb 2026 02:49:29 +0000
+Message-ID: <485814.c3830161210@nixpkgs.nixlore.dev>
+In-Reply-To: <485814@nixpkgs.nixlore.dev>
+References: <485814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485815/commits/4379594323b6505773a052ff042f2e87a1d90d28
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485814#issuecomment-3830161210
+X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wit-bindgen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Note that this is my first contribution, so I may have messed up. I tried to follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/CONTRIBUTING.md) as much as I could.
 
-diff --git a/pkgs/by-name/wi/wit-bindgen/package.nix b/pkgs/by-name/wi/wit-bindgen/package.nix
-index ff5ced2bf6a9..16f05d1f73ee 100644
---- a/pkgs/by-name/wi/wit-bindgen/package.nix
-+++ b/pkgs/by-name/wi/wit-bindgen/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wit-bindgen";
--  version = "0.51.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wit-bindgen";
-     rev = "v${version}";
--    hash = "sha256-WjcUIIoXgvUi3cVtdZy6QRLdK3Y5xiBPTF48biYofP4=";
-+    hash = "sha256-S3iOmkAg1H6sEcXhC/7cQcrwH5OwR5ZROn0iPkUrwEY=";
-   };
- 
--  cargoHash = "sha256-Fi7yZVGiZLvSZaGdfK51aAXvpip4wQYQQIjAxDHXVbE=";
-+  cargoHash = "sha256-RqDlBpwCxwwoG+u7zUz8j4t5JXonTe7mvAk8PxU7Gdc=";
- 
-   # Some tests fail because they need network access to install the `wasm32-unknown-unknown` target.
-   # However, GitHub Actions ensures a proper build.
+I tried to run `nixpkgs-review` via the command [here](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/CONTRIBUTING.md#tested-compilation-of-all-pkgs-that-depend-on-this-change-using-nixpkgs-review), but my laptop crashed. Lmk if I should have something else.
+
+Also seems a test was automatically run on build, but I wasn't sure which category it fell under, if any. Had the following output
+```
+Running phase: pytestCheckPhase
+Executing pytestCheckPhase
+pytest flags: -m pytest
+============================= test session starts ==============================
+platform linux -- Python 3.13.11, pytest-8.4.2, pluggy-1.6.0
+rootdir: /build/source
+collected 37 items
+
+tests/test_colors.py ......                                              [ 16%]
+tests/test_export.py ........                                            [ 37%]
+tests/test_image.py ....                                                 [ 48%]
+tests/test_sequences.py ....                                             [ 59%]
+tests/test_util.py ...............                                       [100%]
+
+============================== 37 passed in 0.21s ==============================
+Finished executing pytestCheckPhase
+Running phase: pytestcachePhase
+Running phase: pytestRemoveBytecodePhase
+/nix/store/0x9rjbx11vy8c27x8ab47x491x3j5i60-pywal16-3.8.14
+```
