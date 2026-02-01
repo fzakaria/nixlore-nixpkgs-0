@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Crush: Bump 0.22.1 -> 0.36.0 & add me as maintainer
-Date: Sun, 01 Feb 2026 11:22:32 +0000
-Message-ID: <485084.c3830905389@nixpkgs.nixlore.dev>
-In-Reply-To: <485084@nixpkgs.nixlore.dev>
-References: <485084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Sun, 01 Feb 2026 12:30:26 +0000
+Message-ID: <485407.c3830981859@nixpkgs.nixlore.dev>
+In-Reply-To: <485407@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485084#issuecomment-3830905389
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3830981859
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6350
+Thanks for this PR !
+A minor issue: when I run `NIXPKGS_ALLOW_INSECURE=1 nix run --impure github:nixos/nixpkgs/03afc32740c6eb18b9f038b2e6d05e033b9000a9#openclaw`
+it says there's no version: `OpenClaw 0.0.0 (unknown)`
