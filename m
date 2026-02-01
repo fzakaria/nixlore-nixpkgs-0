@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system76-wallpapers: 0-unstable-2024-04-26 -> 0-unstable-2025-10-27
-Date: Sun, 01 Feb 2026 08:54:57 +0000
-Message-ID: <458447.merged.1769936097@nixpkgs.nixlore.dev>
-In-Reply-To: <458447@nixpkgs.nixlore.dev>
-References: <458447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxguitar: build from source, add darwin support, update to 2.0.1
+Date: Sun, 01 Feb 2026 10:25:28 +0000
+Message-ID: <458083.rc2751000536@nixpkgs.nixlore.dev>
+In-Reply-To: <458083.rc2746110834@nixpkgs.nixlore.dev>
+References: <458083@nixpkgs.nixlore.dev> <458083.rc2746110834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458083#discussion_r2751000536
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4934dcad55b14eee87f1c7388b45f4f42152799a.
+> diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
+> @@ -1,70 +1,234 @@
+> [...]
+> +        -Dpackaging=jar \
+> +        -Dversion=4.36 \
+> +        -Dmaven.repo.local=$out/.m2
+> +    '';
+> +    postInstall = ''
+> +      rm -rf $out/.m2/repository/org/eclipse/swt
+> +      find $out -type f -name "maven-metadata-*.xml" -delete
+> +      find $out -exec touch -t 197001010000 {} +
+
+> I checked pkgs/by-name/ma/maven/build-maven-package.nix It doesn't remove xml files. /nix/store path of swt may be in the xml files
+
+@mio-19 I wasn't talking about the xml metadata files removal, but only about the `find $out -exec touch` command...
