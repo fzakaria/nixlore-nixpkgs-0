@@ -1,19 +1,19 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hl-log-viewer: 0.35.2 -> 0.35.3
-Date: Sun, 01 Feb 2026 16:45:01 +0000
-Message-ID: <483683.r3736180344@nixpkgs.nixlore.dev>
-In-Reply-To: <483683@nixpkgs.nixlore.dev>
-References: <483683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: fix pname misuse in urls
+Date: Sun, 01 Feb 2026 16:49:07 +0000
+Message-ID: <483962.c3831377895@nixpkgs.nixlore.dev>
+In-Reply-To: <483962@nixpkgs.nixlore.dev>
+References: <483962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483683#pullrequestreview-3736180344
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483962#issuecomment-3831377895
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If the URL was rewritten to a different one, it wouldn't create a rebuild because it's a FOD and the hash hasn't changed. We should somehow verify that the URLs haven't changed.
 
-Built, tested
+true, sorry i feel dumb now
 
-Reviewed-by: petrzjunior <petrzjunior@users.noreply.github.com>
+thanks for checking that the urls didn't change
