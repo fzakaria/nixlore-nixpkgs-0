@@ -1,31 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] libvpx: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 21:59:15 +0000
-Message-ID: <486055.patch.d92a66198f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] macopix: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 21:59:16 +0000
+Message-ID: <486055.patch.6d61f4b9fa97@nixpkgs.nixlore.dev>
 In-Reply-To: <486055@nixpkgs.nixlore.dev>
 References: <486055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486055/commits/d92a66198f5846a229bf6828145a2848d35a1d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486055/commits/6d61f4b9fa971702b17818298ec708ee05bb6419
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libvpx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ma/macopix/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/libvpx/package.nix b/pkgs/by-name/li/libvpx/package.nix
-index 28a5d6905033..68f4dba31644 100644
---- a/pkgs/by-name/li/libvpx/package.nix
-+++ b/pkgs/by-name/li/libvpx/package.nix
-@@ -249,7 +249,7 @@ stdenv.mkDerivation (finalAttrs: {
-       curl
-     ];
+diff --git a/pkgs/by-name/ma/macopix/package.nix b/pkgs/by-name/ma/macopix/package.nix
+index c25d32f1c0c8..c58355fd2299 100644
+--- a/pkgs/by-name/ma/macopix/package.nix
++++ b/pkgs/by-name/ma/macopix/package.nix
+@@ -32,12 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
  
--  NIX_LDFLAGS = [
-+  env.NIX_LDFLAGS = toString [
-     "-lpthread" # fixes linker errors
-   ];
+   enableParallelBuilding = true;
  
+-  # Workaround build failure on -fno-common toolchains:
+-  #   ld: dnd.o:src/main.h:136: multiple definition of
+-  #     `MENU_EXT'; main.o:src/main.h:136: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
+-
+-  NIX_LDFLAGS = "-lX11";
++  env = {
++    # Workaround build failure on -fno-common toolchains:
++    #   ld: dnd.o:src/main.h:136: multiple definition of
++    #     `MENU_EXT'; main.o:src/main.h:136: first defined here
++    NIX_CFLAGS_COMPILE = "-fcommon";
++    NIX_LDFLAGS = "-lX11";
++  };
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
