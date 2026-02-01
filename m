@@ -1,51 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complgen: 0.7.2 -> 0.7.3
-Date: Sun, 01 Feb 2026 10:25:35 +0000
-Message-ID: <485886.c3830826733@nixpkgs.nixlore.dev>
-In-Reply-To: <485886@nixpkgs.nixlore.dev>
-References: <485886@nixpkgs.nixlore.dev>
+Subject: Re: figma-linux: no icon
+Date: Sun, 01 Feb 2026 10:28:56 +0000
+Message-ID: <485825.c3830829981@nixpkgs.nixlore.dev>
+In-Reply-To: <485825@nixpkgs.nixlore.dev>
+References: <485825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485886#issuecomment-3830826733
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485825#issuecomment-3830829981
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/NixOS/nixpkgs/blob/9b7213a7887e5bddc29e1064c8da61bc684caf6e/pkgs/by-name/fi/figma-linux/package.nix#L62
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485886`
-Commit: [`260fafcfdddb9bcb6808e712b209e3f1e37298d9`](https://github.com/NixOS/nixpkgs/commit/260fafcfdddb9bcb6808e712b209e3f1e37298d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/260fafcfdddb9bcb6808e712b209e3f1e37298d9..pull/485886/head))
-Merge: [`c6e74a3a71fd8f47b1ba3d88180802c89e75a2c1`](https://github.com/NixOS/nixpkgs/commit/c6e74a3a71fd8f47b1ba3d88180802c89e75a2c1)
-
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21561051210
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- complgen
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- complgen
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- complgen
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- complgen
+The icons probably need to go in `hicolor/$size/apps`, not `hicolor/$size`.
