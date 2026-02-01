@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2026-01-27 -> 0-unstable-2026-01-31
-Date: Sun, 01 Feb 2026 11:13:03 +0000
-Message-ID: <485899.patch.7f4bc50b5e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <485899@nixpkgs.nixlore.dev>
-References: <485899@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mpv
+Date: Sun, 01 Feb 2026 11:13:51 +0000
+Message-ID: <485876.c3830896760@nixpkgs.nixlore.dev>
+In-Reply-To: <485876@nixpkgs.nixlore.dev>
+References: <485876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485899/commits/7f4bc50b5e0af6df22e9fab51203589333295fa5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485876#issuecomment-3830896760
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dba7327b785106112c3d8d62d9eccfb5b190de53)
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can try changing the inputs to master and pushing to the PR to see if that fixes the mac tests yes.
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 3522f8176624..03f3d594b5e7 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2026-01-27";
-+  version = "0-unstable-2026-01-31";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "6b9797f480509b29afae4a88bc5931221ac7e7fe";
--    hash = "sha256-wqY7bG2Y5QNAeOMccvKbf8QFU7u6iRs2bGcDDe5K8cQ=";
-+    rev = "ea855d2baff7087e86996d1c687427204b453cb5";
-+    hash = "sha256-egLY8z+puxYADFLi5wOPpNCRKhQ35kid0JK7sX5+PTo=";
-   };
- 
-   postPatch = ''
+I have it running now, I will inform you as to the result. Im a little scared I am about to miss the cache for everything though, so we will have to see if github action can handle that.
+
+I did not see those PRs as I was searching for mpv. I should have probably checked for swift too.
+
+> Accessing the logs requires authentication btw.
+
+Sorry, my bad
+
+Edit: I did indeed miss the cache on several, but not all, the things. Im going to go do something else, will update in a few hours whenever this is done.
+
+I dont know if you can see the currently running test or not or if you have to be authenticated for that too, but if you can you have the same view I do of it building.
+
+If it builds I will close this. Thank you for the quick response!
+
+
+Edit: nushell is failing on master but I think mpv works? Will have to disable the nushell test and try again.
