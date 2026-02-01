@@ -1,31 +1,60 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gpclient: use postFixup instead of preFixup
-Date: Sun, 01 Feb 2026 00:44:59 +0000
-Message-ID: <485779.patch.39a0975daf89@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gpclient: adopt postPatch and postInstall from upstream flake
+Date: Sun, 01 Feb 2026 00:45:00 +0000
+Message-ID: <485779.patch.6f76e5c7d241@nixpkgs.nixlore.dev>
 In-Reply-To: <485779@nixpkgs.nixlore.dev>
 References: <485779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485779/commits/39a0975daf894ddf11c1e71e58b85a94aa68e878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485779/commits/6f76e5c7d2418fbdfbbe99192dd31732996177a4
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Note that all gpgui related files are dropped because they require an
+external proprietary gpgui binary that we don't package.
 ---
- pkgs/by-name/gp/gpclient/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gp/gpclient/package.nix | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index 14c334bb4a5e..815ae56486fc 100644
+index 815ae56486fc..9a47df29ac9d 100644
 --- a/pkgs/by-name/gp/gpclient/package.nix
 +++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -76,7 +76,7 @@ rustPlatform.buildRustPackage {
-     cp packaging/files/usr/share/applications/gpgui.desktop $out/share/applications/gpgui.desktop
+@@ -63,17 +63,27 @@ rustPlatform.buildRustPackage {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace crates/common/src/constants.rs \
+-      --replace-fail /usr/bin/gpauth ${gpauth}/bin/gpauth
+     substituteInPlace crates/openconnect/src/vpn_utils.rs \
+-      --replace-fail /usr/sbin/vpnc-script ${vpnc-scripts}/bin/vpnc-script
+-    substituteInPlace packaging/files/usr/share/applications/gpgui.desktop \
+-      --replace-fail /usr/bin/gpclient gpclient
++      --replace-fail /etc/vpnc/vpnc-script ${vpnc-scripts}/bin/vpnc-script \
++      --replace-fail /usr/libexec/gpclient/hipreport.sh $out/libexec/gpclient/hipreport.sh
++
++    substituteInPlace crates/common/src/constants.rs \
++      --replace-fail /usr/bin/gpclient $out/bin/gpclient \
++      --replace-fail /usr/bin/gpservice $out/bin/gpservice \
++      --replace-fail /usr/bin/gpauth ${gpauth}/bin/gpauth \
++      --replace-fail /opt/homebrew/ $out/
    '';
  
--  preFixup = ''
-+  postFixup = ''
-     wrapProgram "$out/bin/gpclient" \
-       --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules
+-  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    mkdir -p $out/share/applications
+-    cp packaging/files/usr/share/applications/gpgui.desktop $out/share/applications/gpgui.desktop
++  postInstall = ''
++    cp -r packaging/files/usr/libexec $out/libexec
++
++    substituteInPlace $out/libexec/gpclient/hipreport.sh \
++      --replace-fail /usr/bin/gpclient $out/bin/gpclient
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    cp -r packaging/files/usr/lib $out/lib
++    substituteInPlace $out/lib/NetworkManager/dispatcher.d/pre-down.d/gpclient.down \
++      --replace-fail /usr/bin/gpclient $out/bin/gpclient
    '';
+ 
+   postFixup = ''
