@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: Use systemd-tpm2-clear.service only if withTpm2Units
-Date: Sun, 01 Feb 2026 05:17:05 +0000
-Message-ID: <485842.c3830397075@nixpkgs.nixlore.dev>
-In-Reply-To: <485842@nixpkgs.nixlore.dev>
-References: <485842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgop: 0.1.13 -> 0.2.0
+Date: Sun, 01 Feb 2026 05:17:17 +0000
+Message-ID: <485827.merged.1769923037@nixpkgs.nixlore.dev>
+In-Reply-To: <485827@nixpkgs.nixlore.dev>
+References: <485827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485842#issuecomment-3830397075
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @WilliButz from #481696
+Merged into master as b9b063eeccc1906cac11ee1134185cede5b37024.
