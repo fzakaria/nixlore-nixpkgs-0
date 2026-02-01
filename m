@@ -1,19 +1,15 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godap: init at 2.12.2
-Date: Sun, 01 Feb 2026 18:01:49 +0000
-Message-ID: <480662.r3736348540@nixpkgs.nixlore.dev>
-In-Reply-To: <480662@nixpkgs.nixlore.dev>
-References: <480662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: init at 1.14.1
+Date: Sun, 01 Feb 2026 19:30:22 +0000
+Message-ID: <480884.merged.1769974222@nixpkgs.nixlore.dev>
+In-Reply-To: <480884@nixpkgs.nixlore.dev>
+References: <480884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480662#pullrequestreview-3736348540
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
+Merged into master as 0bf452395a05b5a3252006f089dc68d03b7b0306.
