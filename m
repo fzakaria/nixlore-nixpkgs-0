@@ -1,16 +1,15 @@
-From: "roquess" <roquess@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add TuringDB package
-Date: Sun, 01 Feb 2026 19:33:50 +0000
-Message-ID: <485413.c3831821791@nixpkgs.nixlore.dev>
-In-Reply-To: <485413@nixpkgs.nixlore.dev>
-References: <485413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-bin: 7.86.0 -> 7.88.0
+Date: Sun, 01 Feb 2026 19:34:01 +0000
+Message-ID: <485099.c3831821970@nixpkgs.nixlore.dev>
+In-Reply-To: <485099@nixpkgs.nixlore.dev>
+References: <485099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485413#issuecomment-3831821791
-X-GitHub-Login: roquess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485099#issuecomment-3831821970
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Yeah, that failure is expected — I had some trouble merging the two commits earlier 😅
-It’s now fixed, and the package builds correctly with the maintainer and meta = with lib; included.
+pinging @emilazy @Mic92 for merge
