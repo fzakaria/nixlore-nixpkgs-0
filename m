@@ -1,19 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monai: 1.5.1 -> 1.5.2
-Date: Sun, 01 Feb 2026 19:19:02 +0000
-Message-ID: <485754.r3736514593@nixpkgs.nixlore.dev>
-In-Reply-To: <485754@nixpkgs.nixlore.dev>
-References: <485754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.13 -> 1.9544.26
+Date: Sun, 01 Feb 2026 19:19:51 +0000
+Message-ID: <485994.merged.1769973591@nixpkgs.nixlore.dev>
+In-Reply-To: <485994@nixpkgs.nixlore.dev>
+References: <485994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485754#pullrequestreview-3736514593
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 0fe2b763dd38a334ce0f8fb3225523712ddc416d.
