@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsurf: 1.13.13 -> 1.9544.26
-Date: Sun, 01 Feb 2026 19:15:18 +0000
-Message-ID: <485994.c3831792805@nixpkgs.nixlore.dev>
-In-Reply-To: <485994@nixpkgs.nixlore.dev>
-References: <485994@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma6: Baloo indexing is harmful default
+Date: Sun, 01 Feb 2026 19:15:55 +0000
+Message-ID: <485997.c3831794001@nixpkgs.nixlore.dev>
+In-Reply-To: <485997@nixpkgs.nixlore.dev>
+References: <485997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485994#issuecomment-3831792805
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485997#issuecomment-3831794001
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec wants to merge this PR.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sarahec is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://discourse.nixos.org/t/nixpkgs-is-unaccountable/74927/1
