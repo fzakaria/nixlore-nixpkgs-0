@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dcgm
-Date: Sun, 01 Feb 2026 18:24:56 +0000
-Message-ID: <478083.closed.1769970296@nixpkgs.nixlore.dev>
-In-Reply-To: <478083@nixpkgs.nixlore.dev>
-References: <478083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] e-imzo: fix missing libudev & system on boot error message
+Date: Sun, 01 Feb 2026 19:20:31 +0000
+Message-ID: <478414.r3736515374@nixpkgs.nixlore.dev>
+In-Reply-To: <478414@nixpkgs.nixlore.dev>
+References: <478414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478083
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478414#pullrequestreview-3736515374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
