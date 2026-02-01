@@ -1,27 +1,17 @@
-From: "itsmyowninvention" <itsmyowninvention@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onscripter-yuri: init at 0.7.6beta2
-Date: Sun, 01 Feb 2026 08:50:12 +0000
-Message-ID: <483375.c3830639825@nixpkgs.nixlore.dev>
-In-Reply-To: <483375@nixpkgs.nixlore.dev>
-References: <483375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bpftune:_0-unstable-2025-03-20_=E2=86=92_0.4-2?=
+Date: Sun, 01 Feb 2026 09:13:24 +0000
+Message-ID: <483359.r3735304273@nixpkgs.nixlore.dev>
+In-Reply-To: <483359@nixpkgs.nixlore.dev>
+References: <483359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483375#issuecomment-3830639825
-X-GitHub-Login: itsmyowninvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483359#pullrequestreview-3735304273
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483375`
-Commit: `1ae6d8778737eac3098f4aca1cfecdc6fb907ba7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- onscripter-yuri
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
