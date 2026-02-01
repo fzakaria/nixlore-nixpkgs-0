@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty-themes: 0-unstable-2026-01-25 -> 0-unstable-2026-02-01
-Date: Sun, 01 Feb 2026 19:15:12 +0000
-Message-ID: <486002.patch.6c71396901b6@nixpkgs.nixlore.dev>
-In-Reply-To: <486002@nixpkgs.nixlore.dev>
-References: <486002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.13.13 -> 1.9544.26
+Date: Sun, 01 Feb 2026 19:15:18 +0000
+Message-ID: <485994.c3831792805@nixpkgs.nixlore.dev>
+In-Reply-To: <485994@nixpkgs.nixlore.dev>
+References: <485994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486002/commits/6c71396901b6523319a1a800d59e1d61c7b3a675
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485994#issuecomment-3831792805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty-themes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@sarahec wants to merge this PR.
 
-diff --git a/pkgs/by-name/ki/kitty-themes/package.nix b/pkgs/by-name/ki/kitty-themes/package.nix
-index a45a776ccdba..8645f7e73cb5 100644
---- a/pkgs/by-name/ki/kitty-themes/package.nix
-+++ b/pkgs/by-name/ki/kitty-themes/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "kitty-themes";
--  version = "0-unstable-2026-01-25";
-+  version = "0-unstable-2026-02-01";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty-themes";
--    rev = "58a07a8ca50f72f95f6858153a21717416cf3389";
--    hash = "sha256-UIFIe68eb+Xihx+rdeQdp4Nku49m0Ft6G7R0KjRfY8g=";
-+    rev = "fedbe4a31a772c9bd1561bce10557d9e6d73f278";
-+    hash = "sha256-G8BzNoyXiyDmHPXDqzkbkFDgxGm89X3ZLiKEpHI2QCQ=";
-   };
- 
-   dontConfigure = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
