@@ -1,27 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmpc: update website, install desktop file
-Date: Sun, 01 Feb 2026 21:14:45 +0000
-Message-ID: <486031.rc2751967048@nixpkgs.nixlore.dev>
-In-Reply-To: <486031.patch.4604280a7b83@nixpkgs.nixlore.dev>
-References: <486031@nixpkgs.nixlore.dev> <486031.patch.4604280a7b83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emmylua-ls: 0.19.0 -> 0.20.0
+Date: Sun, 01 Feb 2026 21:15:41 +0000
+Message-ID: <486016.c3832051012@nixpkgs.nixlore.dev>
+In-Reply-To: <486016@nixpkgs.nixlore.dev>
+References: <486016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486031#discussion_r2751967048
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486016#issuecomment-3832051012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
-> @@ -38,12 +38,14 @@ rustPlatform.buildRustPackage rec {
->        --bash target/completions/rmpc.bash \
->        --fish target/completions/rmpc.fish \
->        --zsh target/completions/_rmpc
-> +
-> +    cp assets/rmpc.desktop $out/share/applications
+@mrcjkb wants to merge this PR.
 
-As-is, it stores a file (not a directory) at the location `$out/share/applications`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: mrcjkb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mrcjkb is a maintainer of all touched packages.
 
-```suggestion
-    install -m 444 -D assets/rmpc.desktop $out/share/applications/rmpc.desktop
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
