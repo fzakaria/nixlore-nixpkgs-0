@@ -1,55 +1,106 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.polyfactory: cleanup, skip failing tests on python>=3.14
-Date: Sun, 01 Feb 2026 10:33:29 +0000
-Message-ID: <485890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.polyfactory: cleanup
+Date: Sun, 01 Feb 2026 10:33:30 +0000
+Message-ID: <485890.patch.547105034b46@nixpkgs.nixlore.dev>
+In-Reply-To: <485890@nixpkgs.nixlore.dev>
+References: <485890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485890/commits/547105034b46cbbca06f06097453e881aa36ebd6
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.polyfactory: cleanup**
-- **python3Packages.polyfactory: skip failing tests on python>=3.14**
-- **python3Packages.fnllm: cleanup**
-- **python3Packages.fnllm: skip failing test on python>=3.14**
-- **python3Packages.litestar: use finalAttrs**
-- **python3Packages.litestar: ignore warning in pytest for python>=3.14**
-
-Tracking: https://github.com/NixOS/nixpkgs/issues/475732
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485890
-base-commit: b64faf9511bea1c49379913e8eaa1438f2eb5fb0
+ .../python-modules/polyfactory/default.nix    | 37 +++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
+index 91b6ba6eb535..1c17443aae4d 100644
+--- a/pkgs/development/python-modules/polyfactory/default.nix
++++ b/pkgs/development/python-modules/polyfactory/default.nix
+@@ -1,22 +1,28 @@
+ {
+-  buildPythonPackage,
+   lib,
++  buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   hatchling,
+-  hypothesis,
++
++  # dependencies
++  aiosqlite,
++  email-validator,
+   faker,
++  hypothesis,
+   msgspec,
++  pydantic,
++  pymongo,
+   sqlalchemy,
+-  aiosqlite,
+   typing-extensions,
+-  pymongo,
++
++  # tests
+   pytest-asyncio,
+-  pydantic,
+   pytestCheckHook,
+-  email-validator,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "polyfactory";
+   version = "3.2.0";
+   pyproject = true;
+@@ -24,22 +30,22 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "litestar-org";
+     repo = "polyfactory";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-J/CHf85jomybMp2U9l5kbD5q0MtYlY9hZkjxjS2jXvg=";
+   };
+ 
+   build-system = [ hatchling ];
+ 
+   dependencies = [
++    aiosqlite
++    email-validator
+     faker
+-    typing-extensions
+     hypothesis
+-    pydantic
+-    sqlalchemy
+     msgspec
++    pydantic
+     pymongo
+-    aiosqlite
+-    email-validator
++    sqlalchemy
++    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
+@@ -48,6 +54,7 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
++    # Requires unpackaged 'beanie'
+     "tests/test_beanie_factory.py"
+   ];
+ 
+@@ -64,8 +71,8 @@ buildPythonPackage rec {
+     homepage = "https://polyfactory.litestar.dev/";
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ bot-wxt1221 ];
+-    changelog = "https://github.com/litestar-org/polyfactory/releases/tag/${src.tag}";
++    changelog = "https://github.com/litestar-org/polyfactory/releases/tag/${finalAttrs.src.tag}";
+     description = "Simple and powerful factories for mock data generation";
+     license = lib.licenses.mit;
+   };
+-}
++})
