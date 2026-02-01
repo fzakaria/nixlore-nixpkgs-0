@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mk3z" <mk3z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-klipper-exporter: 0.13.0 -> 0.14.0
-Date: Sun, 01 Feb 2026 22:36:38 +0000
-Message-ID: <486061.merged.1769985398@nixpkgs.nixlore.dev>
-In-Reply-To: <486061@nixpkgs.nixlore.dev>
-References: <486061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nn: set pname
+Date: Sun, 01 Feb 2026 22:39:30 +0000
+Message-ID: <486059.r3736759007@nixpkgs.nixlore.dev>
+In-Reply-To: <486059@nixpkgs.nixlore.dev>
+References: <486059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486061
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486059#pullrequestreview-3736759007
+X-GitHub-Login: mk3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3191a37ff055fa666b75d0e380fc3c9d8bec05f5.
+Approved.
+
+Reviewed-by: mk3z <mk3z@users.noreply.github.com>
