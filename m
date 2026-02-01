@@ -1,32 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mpd: allow setting null db_file
-Date: Sun, 01 Feb 2026 09:57:03 +0000
-Message-ID: <485884.patch.64c3b8942b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <485884@nixpkgs.nixlore.dev>
-References: <485884@nixpkgs.nixlore.dev>
+Subject: Re: nixos/mpd: don't make db_file mandatory
+Date: Sun, 01 Feb 2026 09:57:34 +0000
+Message-ID: <485726.c3830768245@nixpkgs.nixlore.dev>
+In-Reply-To: <485726@nixpkgs.nixlore.dev>
+References: <485726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485884/commits/64c3b8942b9f1b97772391f9248a3de5ba3fa596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485726#issuecomment-3830768245
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #485726 .
----
- nixos/modules/services/audio/mpd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm sorry about that. [Upstream's docs](https://mpd.readthedocs.io/en/stable/mpd.conf.5.html#confval-db_file) don't mention that not setting this option changes the behavior in a legitimate way. Documenting this on our side would be nice as an addition to this PR:
 
-diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-index fa19da5a2e86..1801bdc989d8 100644
---- a/nixos/modules/services/audio/mpd.nix
-+++ b/nixos/modules/services/audio/mpd.nix
-@@ -223,7 +223,7 @@ in
-             };
- 
-             db_file = lib.mkOption {
--              type = lib.types.path;
-+              type = lib.types.nullOr lib.types.path;
-               default = "${cfg.dataDir}/tag_cache";
-               defaultText = lib.literalExpression ''"''${dataDir}/tag_cache"'';
-               description = ''
+- https://github.com/NixOS/nixpkgs/pull/485884
