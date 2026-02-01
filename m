@@ -1,28 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] jenkins: 2.528.3 -> 2.541.1
-Date: Sun, 01 Feb 2026 19:56:24 +0000
-Message-ID: <485985.c3831868938@nixpkgs.nixlore.dev>
-In-Reply-To: <485985@nixpkgs.nixlore.dev>
-References: <485985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.manim: 0.19.1 -> 0.19.2
+Date: Sun, 01 Feb 2026 19:59:21 +0000
+Message-ID: <485998.c3831876309@nixpkgs.nixlore.dev>
+In-Reply-To: <485998@nixpkgs.nixlore.dev>
+References: <485998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485985#issuecomment-3831868938
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485998#issuecomment-3831876309
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 485998`
+Commit: `68cbe69ea775b03638ef54539e2e485864bee5c4`
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- git-sim
+- git-sim.dist
+- manim
+- manim-slides
+- manim-slides.dist
+- manim.dist
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.manim
+- python313Packages.manim.dist
+- python314Packages.manim
+- python314Packages.manim.dist
+
+---
+
+Error logs: `aarch64-linux`
+
+manim
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built manim-0.19.2-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/manim-0.19.2...OK
+Repacking wheel as ./manim-0.19.2-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for manim-0.19.2-py3-none-any.whl
+  - av&gt;=15.0 not satisfied by version 13.1.0</pre>
