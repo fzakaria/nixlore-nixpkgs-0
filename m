@@ -1,50 +1,39 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.lm-eval: 0.4.9.2 -> 0.4.10
-Date: Sun, 01 Feb 2026 01:50:00 +0000
-Message-ID: <485805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.lm-eval: 0.4.9.2 -> 0.4.10
+Date: Sun, 01 Feb 2026 01:50:01 +0000
+Message-ID: <485805.patch.4d0d23ba685c@nixpkgs.nixlore.dev>
+In-Reply-To: <485805@nixpkgs.nixlore.dev>
+References: <485805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485805/commits/4d0d23ba685c8e8a98130d0994e754a2ff16289c
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.lm-eval: 0.4.9.2 -> 0.4.10**
-- **python3Packages.lm-eval: update optional-dependencies**
-- **python3Packages.lm-eval: use setuptools instead of -scm**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485805
-base-commit: ba94cd38bc98680abb6d583787e7377a3a65d96e
+ pkgs/development/python-modules/lm-eval/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lm-eval/default.nix b/pkgs/development/python-modules/lm-eval/default.nix
+index 3bbaae0ce9e6..ac391d1af742 100644
+--- a/pkgs/development/python-modules/lm-eval/default.nix
++++ b/pkgs/development/python-modules/lm-eval/default.nix
+@@ -66,14 +66,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "lm-eval";
+-  version = "0.4.9.2";
++  version = "0.4.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "EleutherAI";
+     repo = "lm-evaluation-harness";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Foz49XfIIzGJkgzjBu9P1J9cwYjl3fjAAJG9GKRwfq8=";
++    hash = "sha256-+fVLpJ/wzFyQJkdlHTirTNrtWg7Vn26kU0OV4+oDJXA=";
+   };
+ 
+   build-system = [
