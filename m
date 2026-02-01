@@ -1,48 +1,45 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian@arianvp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Various repart image simplifications
-Date: Sun, 01 Feb 2026 15:21:25 +0000
-Message-ID: <485954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/repart: use image.filePath instead of deprecated imageFile
+Date: Sun, 01 Feb 2026 15:21:26 +0000
+Message-ID: <485954.patch.a75b9ddff0ae@nixpkgs.nixlore.dev>
+In-Reply-To: <485954@nixpkgs.nixlore.dev>
+References: <485954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954/commits/a75b9ddff0ae23b24ee7f1eba3ae55cf1734e525
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sets the stage for making repart images compatible with `nixos-rebuild build-image`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485954
-base-commit: e787d9e711e78599f0ad3ec517fcef8192efd47e
+ nixos/tests/appliance-repart-image-verity-store.nix | 2 +-
+ nixos/tests/appliance-repart-image.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
+index 09a0c95703ed..9339ac9a401a 100644
+--- a/nixos/tests/appliance-repart-image-verity-store.nix
++++ b/nixos/tests/appliance-repart-image-verity-store.nix
+@@ -101,7 +101,7 @@
+         "-f",
+         "qcow2",
+         "-b",
+-        "${nodes.machine.system.build.finalImage}/${nodes.machine.image.repart.imageFile}",
++        "${nodes.machine.system.build.finalImage}/${nodes.machine.image.filePath}",
+         "-F",
+         "raw",
+         tmp_disk_image.name,
+diff --git a/nixos/tests/appliance-repart-image.nix b/nixos/tests/appliance-repart-image.nix
+index edad11043a84..bba163b463e4 100644
+--- a/nixos/tests/appliance-repart-image.nix
++++ b/nixos/tests/appliance-repart-image.nix
+@@ -109,7 +109,7 @@ in
+         "-f",
+         "qcow2",
+         "-b",
+-        "${nodes.machine.system.build.image}/${nodes.machine.image.repart.imageFile}",
++        "${nodes.machine.system.build.image}/${nodes.machine.image.filePath}",
+         "-F",
+         "raw",
+         tmp_disk_image.name,
