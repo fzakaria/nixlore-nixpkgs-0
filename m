@@ -1,92 +1,260 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.trame-vtk: init at 2.11.15
-Date: Sun, 01 Feb 2026 22:45:36 +0000
-Message-ID: <486070.patch.51750957cc4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.cadquery-ocp: init at 7.9.3.1.1
+Date: Sun, 01 Feb 2026 22:45:37 +0000
+Message-ID: <486070.patch.ddacc810438a@nixpkgs.nixlore.dev>
 In-Reply-To: <486070@nixpkgs.nixlore.dev>
 References: <486070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/51750957cc4a61a49be893c4d473431a75a47352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/ddacc810438ae8908fa176a5f9dcf7cd76d52ecd
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trame-vtk/default.nix      | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/trame-vtk/default.nix
+ .../python-modules/cadquery-ocp/default.nix   | 171 ++++++++++++++++++
+ .../cadquery-ocp/ocp-cmake.patch              |  42 +++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 215 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cadquery-ocp/default.nix
+ create mode 100644 pkgs/development/python-modules/cadquery-ocp/ocp-cmake.patch
 
-diff --git a/pkgs/development/python-modules/trame-vtk/default.nix b/pkgs/development/python-modules/trame-vtk/default.nix
+diff --git a/pkgs/development/python-modules/cadquery-ocp/default.nix b/pkgs/development/python-modules/cadquery-ocp/default.nix
 new file mode 100644
-index 000000000000..f0f33884a842
+index 000000000000..2ba9b8ef8fe8
 --- /dev/null
-+++ b/pkgs/development/python-modules/trame-vtk/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/cadquery-ocp/default.nix
+@@ -0,0 +1,171 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  nix-update-script,
++  stdenv,
++  fetchFromGitHub,
++  isPy3k,
++  python,
++  llvmPackages_20,
 +
-+  # build-system
-+  hatchling,
++  # build
++  cmake,
++  mpi,
++  ninja,
++  pybind11,
 +
 +  # dependencies
-+  trame-client,
++  fmt,
++  fontconfig,
++  freeglut,
++  libGL,
++  libGLU,
++  opencascade-occt,
++  rapidjson,
 +  vtk,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "trame-vtk";
-+  version = "2.11.15";
-+  pyproject = true;
-+  __structuredAttrs = true;
++let
++  llvm = llvmPackages_20.llvm;
++  clang = llvmPackages_20.clang;
++  inherit (llvmPackages_20) libclang;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) version;
-+    pname = "trame_vtk";
-+    hash = "sha256-s1OG+FM0Y8J/otsZYW04q4yyjMhVATNgwfCMLTFOpxs=";
++  pythonEnv = python.withPackages (
++    ps:
++    with ps;
++    [
++      click
++      jinja2
++      joblib
++      logzero
++      lief
++      pandas
++      path
++      pybind11
++      pyparsing
++      schema
++      toml
++      toposort
++      tqdm
++    ]
++    ++ [ (ps.clang.override { llvmPackages = llvmPackages_20; }) ]
++  );
++
++  version = "7.9.3.1.1";
++
++  ocp-src = fetchFromGitHub {
++    owner = "CadQuery";
++    repo = "OCP";
++    rev = version;
++    hash = "sha256-TKvJ03WHVuUAMTHLr2KWjKU1rBoSOfpAIxjjpYKN2nQ=";
++    fetchSubmodules = true;
 +  };
 +
-+  build-system = [ hatchling ];
++  ocp-stubs = stdenv.mkDerivation {
++    pname = "cadquery-ocp-stubs";
++    inherit version;
++    src = ocp-src;
++    __structuredAttrs = true;
 +
-+  propagatedBuildInputs = [
-+    trame-client
++    nativeBuildInputs = [
++      cmake
++      ninja
++      clang
++      pythonEnv
++    ];
++
++    buildInputs = [
++      fontconfig
++      freeglut
++      libGL
++      libGLU
++      llvm
++      clang
++      libclang
++      (opencascade-occt.override { withVtk = true; })
++      rapidjson
++      vtk
++    ];
++
++    patches = [ ./ocp-cmake.patch ];
++
++    postPatch = ''
++      sed -i 's|-Wno-deprecated-declarations|-Wno-deprecated-declarations",\n        "-Wno-invalid-constexpr|' pywrap/bindgen/translation_unit.py
++    '';
++
++    dontFixup = true;
++
++    configurePhase = ''
++      CLANG_RESOURCE_DIR=$(${clang}/bin/clang -print-resource-dir)
++      cmake -G Ninja -S . -B build_dir \
++        -DN_PROC=$NIX_BUILD_CORES \
++        -DCLANG_INC_DIR="$CLANG_RESOURCE_DIR/include" \
++        -DPython_ROOT_DIR="${pythonEnv}"
++    '';
++
++    buildPhase = ''
++      cmake --build build_dir --target pywrap
++    '';
++
++    installPhase = ''
++      mkdir -p $out
++      cp -r build_dir/OCP/* $out/
++    '';
++  };
++in
++buildPythonPackage (finalAttrs: {
++  pname = "cadquery-ocp";
++  inherit version;
++  pyproject = false;
++  disabled = !isPy3k;
++  __structuredAttrs = true;
++
++  src = ocp-stubs;
++
++  dontUnpack = true;
++
++  postPatch = ''
++    cp -r $src/* .
++    chmod -R u+w .
++    sed -i '/WrappingPythonCore/d' CMakeLists.txt
++    sed -i "/Python::Module/a\  ${fmt}/lib/libfmt.so" CMakeLists.txt
++    VTK_WRAP=$(echo ${vtk}/lib/libvtkWrappingPythonCore*.so)
++    sed -i "/Python::Module/a\  $VTK_WRAP" CMakeLists.txt
++  '';
++
++  nativeBuildInputs = [
++    clang
++    cmake
++    llvm
++    mpi
++    ninja
++    pybind11
++  ];
++
++  buildInputs = [
++    fmt
++    fontconfig
++    freeglut
++    libGL
++    libGLU
++    (opencascade-occt.override { withVtk = true; })
++    rapidjson
 +    vtk
 +  ];
 +
-+  postPatch = ''
-+    # Ensure PEP 420 namespace package layout (split across trame-* packages)
-+    find src/trame -type f -name '__init__.py' -delete
++  installPhase = ''
++    runHook preInstall
++
++    install -D *.so -t $out/${python.sitePackages}
++
++    runHook postInstall
 +  '';
 +
-+  pythonImportsCheck = [
-+    "trame_vtk"
-+    "trame_vtk.modules"
-+    "trame_vtk.tools"
-+    "trame_vtk.widgets"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "OCP" ];
 +
 +  meta = {
-+    description = "VTK widgets for trame";
-+    homepage = "https://github.com/Kitware/trame-vtk";
-+    license = lib.licenses.bsd3;
++    description = "Python wrapper for OpenCASCADE generated using pywrap (CadQuery OCP)";
++    homepage = "https://github.com/CadQuery/OCP";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ cjshearer ];
 +  };
 +})
+diff --git a/pkgs/development/python-modules/cadquery-ocp/ocp-cmake.patch b/pkgs/development/python-modules/cadquery-ocp/ocp-cmake.patch
+new file mode 100644
+index 000000000000..92cab8995bdc
+--- /dev/null
++++ b/pkgs/development/python-modules/cadquery-ocp/ocp-cmake.patch
+@@ -0,0 +1,42 @@
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -11,7 +11,6 @@
++ find_package( VTK REQUIRED
++   COMPONENTS
++     CommonCore
++-    WrappingPythonCore
++     RenderingCore
++     RenderingOpenGL2
++     CommonDataModel
++@@ -106,6 +105,17 @@
++ 
++ set(ENV{PYTHONPATH} ${CMAKE_SOURCE_DIR}/pywrap )
++ 
+++
+++foreach(inc IN LISTS OPENGL_INCLUDE_DIRS)
+++  list(APPEND G_inc_dirs -i ${inc}/)
+++endforeach()
+++foreach(inc IN LISTS CXX_INCLUDES)
+++  list(APPEND G_inc_dirs ${inc})
+++endforeach()
+++foreach(inc IN LISTS RapidJSON_INCLUDE_DIRS)
+++  list(APPEND G_inc_dirs -i ${inc}/)
+++endforeach()
+++set(CLANG_BUILTIN_DIR "${CLANG_INC_DIR}" CACHE PATH "Path to clang builtin headers")
++ add_custom_command(
++     OUTPUT ${CMAKE_BINARY_DIR}/OCP/CMakeLists.txt
++     COMMAND
++@@ -115,11 +125,9 @@
++         -n ${N_PROC}
++         -l ${LIBCLANG_PATH}
++         -i ${VTK_INCLUDE_DIR}/
++-        -i ${OPENGL_INCLUDE_DIRS}
++-        -i ${RapidJSON_INCLUDE_DIRS}
++-        -i ${CLANG_INSTALL_PREFIX}/lib/clang/${LLVM_VERSION_MAJOR}/include/
+++        ${G_inc_dirs}
+++        -i ${CLANG_INC_DIR}/
++         -p ${CMAKE_SOURCE_DIR}
++-        ${CXX_INCLUDES}
++         all ${CMAKE_SOURCE_DIR}/ocp.toml ${PLATFORM}
++         WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
++     DEPENDS ${CMAKE_SOURCE_DIR}/ocp.toml
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7f3eb9b35de..6fd3816b1c25 100644
+index 6fd3816b1c25..a1649d85ec2b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21422,6 +21422,8 @@ self: super: with self; {
+@@ -2870,6 +2870,8 @@ self: super: with self; {
  
-   trame-server = callPackage ../development/python-modules/trame-server { };
+   cachy = callPackage ../development/python-modules/cachy { };
  
-+  trame-vtk = callPackage ../development/python-modules/trame-vtk { };
++  cadquery-ocp = callPackage ../development/python-modules/cadquery-ocp { };
 +
-   trame-vuetify = callPackage ../development/python-modules/trame-vuetify { };
+   cadwyn = callPackage ../development/python-modules/cadwyn { };
  
-   trampoline = callPackage ../development/python-modules/trampoline { };
+   caffe = toPythonModule (
