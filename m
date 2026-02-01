@@ -1,41 +1,19 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Hasnep" <Hasnep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] rumdl: 0.1.2 -> 0.1.8
-Date: Sun, 01 Feb 2026 02:10:00 +0000
-Message-ID: <485206.c3830082151@nixpkgs.nixlore.dev>
+Date: Sun, 01 Feb 2026 02:35:15 +0000
+Message-ID: <485206.r3734557593@nixpkgs.nixlore.dev>
 In-Reply-To: <485206@nixpkgs.nixlore.dev>
 References: <485206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485206#issuecomment-3830082151
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485206#pullrequestreview-3734557593
+X-GitHub-Login: Hasnep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Built on x86_64 Linux and tested the completions with fish shell :)
 
-Command: `nixpkgs-review pr 485206`
-Commit: `d2c4a8bb899a32cad09e0b043c4a084eb3616d4c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+Reviewed-by: Hasnep <Hasnep@users.noreply.github.com>
