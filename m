@@ -1,31 +1,44 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] nrpl: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 21:59:24 +0000
-Message-ID: <486055.patch.dd91d33579d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] nx-libs: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 21:59:25 +0000
+Message-ID: <486055.patch.03e3e7dd089d@nixpkgs.nixlore.dev>
 In-Reply-To: <486055@nixpkgs.nixlore.dev>
 References: <486055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486055/commits/dd91d33579d833952b743b8b4ea6a8c9b47c6afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486055/commits/03e3e7dd089d79f5b623538ebbe8f2ed0ae51e56
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nr/nrpl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/nx/nx-libs/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nr/nrpl/package.nix b/pkgs/by-name/nr/nrpl/package.nix
-index 4b44dd86d020..c623f3a9da47 100644
---- a/pkgs/by-name/nr/nrpl/package.nix
-+++ b/pkgs/by-name/nr/nrpl/package.nix
-@@ -31,7 +31,7 @@ buildNimPackage {
-     })
+diff --git a/pkgs/by-name/nx/nx-libs/package.nix b/pkgs/by-name/nx/nx-libs/package.nix
+index f63952b649c5..76cab224e0a6 100644
+--- a/pkgs/by-name/nx/nx-libs/package.nix
++++ b/pkgs/by-name/nx/nx-libs/package.nix
+@@ -75,8 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libtirpc
    ];
  
--  NIX_LDFLAGS = "-lpcre";
-+  env.NIX_LDFLAGS = "-lpcre";
+-  env.NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
+-  NIX_LDFLAGS = [ "-ltirpc" ];
++  env = {
++    NIX_CFLAGS_COMPILE = toString [ "-I${libtirpc.dev}/include/tirpc" ];
++    NIX_LDFLAGS = toString [ "-ltirpc" ];
++  };
  
-   postFixup = ''
-     wrapProgram $out/bin/nrpl \
+   postPatch = ''
+     patchShebangs .
+@@ -90,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace nx-X11/config/cf/Imake.tmpl --replace "clq" "cq"
+   '';
+ 
+-  PREFIX = ""; # Don't install to $out/usr/local
++  env.PREFIX = ""; # Don't install to $out/usr/local
+   installPhase = ''
+     make DESTDIR="$out" install
+     # See:
