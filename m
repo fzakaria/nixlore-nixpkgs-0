@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "naufik" <naufik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdb: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 23:46:34 +0000
-Message-ID: <486089.reopened.1769989594@nixpkgs.nixlore.dev>
-In-Reply-To: <486089@nixpkgs.nixlore.dev>
-References: <486089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marqo: set pname
+Date: Sun, 01 Feb 2026 23:47:10 +0000
+Message-ID: <486073.r3736868099@nixpkgs.nixlore.dev>
+In-Reply-To: <486073@nixpkgs.nixlore.dev>
+References: <486073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486073#pullrequestreview-3736868099
+X-GitHub-Login: naufik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: naufik <naufik@users.noreply.github.com>
