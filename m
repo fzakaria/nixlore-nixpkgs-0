@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] languagetool: use minimal jre
-Date: Sun, 01 Feb 2026 10:02:29 +0000
-Message-ID: <483238.rc2750956514@nixpkgs.nixlore.dev>
-In-Reply-To: <483238.rc2748559077@nixpkgs.nixlore.dev>
-References: <483238@nixpkgs.nixlore.dev> <483238.rc2748559077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.13.1 -> 1.15.1
+Date: Sun, 01 Feb 2026 10:06:29 +0000
+Message-ID: <483348.r3735445494@nixpkgs.nixlore.dev>
+In-Reply-To: <483348@nixpkgs.nixlore.dev>
+References: <483348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238#discussion_r2750956514
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483348#pullrequestreview-3735445494
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/languagetool/package.nix b/pkgs/by-name/la/languagetool/package.nix
-> @@ -2,20 +2,34 @@
-> [...]
-> +in
->  stdenv.mkDerivation rec {
-> -  pname = "LanguageTool";
-> +  pname = "languagetool";
->    version = "6.6";
->  
->    src = fetchzip {
->      url = "https://www.languagetool.org/download/${pname}-${version}.zip";
+Approved.
 
-I agree with these remarks as well, but let's keep in mind that this was not the initial scope of the PR.
+Diff seems fine. Feel free to merge when ready.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
