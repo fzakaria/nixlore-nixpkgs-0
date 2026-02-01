@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcv: fix version
-Date: Sun, 01 Feb 2026 22:47:29 +0000
-Message-ID: <486027.c3832199951@nixpkgs.nixlore.dev>
-In-Reply-To: <486027@nixpkgs.nixlore.dev>
-References: <486027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2024.1.3 -> 2024.1.4
+Date: Sun, 01 Feb 2026 22:49:04 +0000
+Message-ID: <485837.merged.1769986144@nixpkgs.nixlore.dev>
+In-Reply-To: <485837@nixpkgs.nixlore.dev>
+References: <485837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486027#issuecomment-3832199951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485837
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FelixLusseau wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: FelixLusseau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FelixLusseau is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as f143903f429ada0cd18cfcf7c92e791565bfa227.
