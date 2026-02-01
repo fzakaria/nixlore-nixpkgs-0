@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: 0.14.5 -> 0.15.0
-Date: Sun, 01 Feb 2026 16:49:45 +0000
-Message-ID: <485831.c3831378755@nixpkgs.nixlore.dev>
-In-Reply-To: <485831@nixpkgs.nixlore.dev>
-References: <485831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ladybird: 0-unstable-2026-01-27 -> 0-unstable-2026-01-31
+Date: Sun, 01 Feb 2026 16:55:08 +0000
+Message-ID: <485899.merged.1769964908@nixpkgs.nixlore.dev>
+In-Reply-To: <485899@nixpkgs.nixlore.dev>
+References: <485899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485831#issuecomment-3831378755
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485899
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-25.11 as 42932799ee7944f19932a69b34725978c767df6d.
