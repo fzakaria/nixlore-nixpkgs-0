@@ -1,126 +1,103 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.cadquery: init at 2.8.0
-Date: Sun, 01 Feb 2026 22:45:38 +0000
-Message-ID: <486070.patch.90161ce1d996@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] cq-editor: init at 0.7.0
+Date: Sun, 01 Feb 2026 22:45:39 +0000
+Message-ID: <486070.patch.8f464cdedc58@nixpkgs.nixlore.dev>
 In-Reply-To: <486070@nixpkgs.nixlore.dev>
 References: <486070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/90161ce1d9960a3900caba5367d0ab8415365e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/8f464cdedc58cbb88c6d38bc4ab021132c5f3b81
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cadquery/default.nix       | 87 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/development/python-modules/cadquery/default.nix
+ pkgs/by-name/cq/cq-editor/package.nix | 78 +++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/cq/cq-editor/package.nix
 
-diff --git a/pkgs/development/python-modules/cadquery/default.nix b/pkgs/development/python-modules/cadquery/default.nix
+diff --git a/pkgs/by-name/cq/cq-editor/package.nix b/pkgs/by-name/cq/cq-editor/package.nix
 new file mode 100644
-index 000000000000..b34d9c2e0a30
+index 000000000000..44fe039c4263
 --- /dev/null
-+++ b/pkgs/development/python-modules/cadquery/default.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/by-name/cq/cq-editor/package.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  isPy3k,
++  libsForQt5,
++  makeDesktopItem,
 +  nix-update-script,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  cadquery-ocp,
-+  casadi,
-+  ezdxf,
-+  ipython,
-+  multimethod,
-+  nlopt,
-+  numba,
-+  pyparsing,
-+  runtype,
-+  scipy,
-+  trame-components,
-+  trame-vtk,
-+  trame,
-+  trame-vuetify,
-+
-+  # tests
-+  docutils,
-+  pytest-xdist,
-+  pytestCheckHook,
++  python3Packages,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "cadquery";
-+  version = "2.8.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "cq-editor";
++  version = "0.7.0";
 +  pyproject = true;
-+  disabled = !isPy3k;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "CadQuery";
-+    repo = "cadquery";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-A+d1TvCK7wp05Ib4enTiPdrq4ctPQX2XxZysGLuURTU=";
++    repo = "cq-editor";
++    rev = finalAttrs.version;
++    hash = "sha256-zE4vlrEy6/3nMptuQWmy8t0xuxFCqJJvJF39ZmHj4ik=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  propagatedBuildInputs = [
-+    cadquery-ocp
-+    casadi
-+    ezdxf
-+    ipython
-+    multimethod
-+    nlopt
-+    numba
-+    pyparsing
-+    runtype
-+    scipy
-+    trame
-+    trame-components
-+    trame-vtk
-+    trame-vuetify
++  nativeBuildInputs = [ libsForQt5.wrapQtAppsHook ];
++
++  dependencies = [
++    python3Packages.cadquery
++    python3Packages.logbook
++    python3Packages.path
++    python3Packages.pyqt5
++    python3Packages.pyqtgraph
++    python3Packages.qtawesome
++    python3Packages.qtconsole
++    python3Packages.requests
 +  ];
 +
-+  nativeCheckInputs = [
-+    docutils
-+    pytest-xdist
-+    pytestCheckHook
++  pythonRelaxDeps = [
++    "qtawesome"
++    "qtconsole"
 +  ];
 +
-+  pythonRelaxDeps = [ "multimethod" ];
-+  pythonRemoveDeps = [
-+    "cadquery-ocp"
-+    "casadi"
++  # cq-editor crashes when trying to use Wayland, so force xcb:
++  # https://github.com/CadQuery/CQ-editor/issues/266
++  qtWrapperArgs = [
++    "--set"
++    "QT_QPA_PLATFORM"
++    "xcb"
 +  ];
 +
-+  pythonImportsCheck = [ "cadquery" ];
++  postFixup = ''
++    wrapQtApp "$out/bin/cq-editor"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "com.cadquery.CadQuery";
++      desktopName = "CadQuery";
++      icon = "cadquery";
++      exec = "cq-editor %f";
++      categories = [
++        "Graphics"
++        "3DGraphics"
++        "Engineering"
++      ];
++      type = "Application";
++      comment = "CadQuery GUI editor based on PyQT";
++    })
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Parametric scripting language for creating and traversing CAD models";
-+    homepage = "https://github.com/CadQuery/cadquery";
++    description = "CadQuery GUI editor based on PyQT";
++    homepage = "https://github.com/CadQuery/CQ-editor";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ cjshearer ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1649d85ec2b..7905b0bd0ba7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2870,6 +2870,8 @@ self: super: with self; {
- 
-   cachy = callPackage ../development/python-modules/cachy { };
- 
-+  cadquery = callPackage ../development/python-modules/cadquery { };
-+
-   cadquery-ocp = callPackage ../development/python-modules/cadquery-ocp { };
- 
-   cadwyn = callPackage ../development/python-modules/cadwyn { };
