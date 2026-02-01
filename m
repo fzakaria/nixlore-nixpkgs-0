@@ -1,60 +1,160 @@
-From: "cdo256" <cdo256@users.noreply.github.com>
+From: "Christina O'Donnell" <cdo@mutix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quartz: init at 4.5.2
-Date: Sun, 01 Feb 2026 10:45:01 +0000
-Message-ID: <485894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quartz: init at 4.5.2
+Date: Sun, 01 Feb 2026 10:45:02 +0000
+Message-ID: <485894.patch.b6408dfd173d@nixpkgs.nixlore.dev>
+In-Reply-To: <485894@nixpkgs.nixlore.dev>
+References: <485894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485894/commits/b6408dfd173d84084ff1551d35af98b7bb4a9c2c
 X-GitHub-Login: cdo256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Quartz is a static site generator that transforms Markdown content into
- feature-rich websites. It features Obsidian compatibility, full-text
- search, graph view, wikilinks, backlinks, LaTeX support, syntax highlighting,
- popover previews, and many more features right out of the box.
-
- Use 'quartz create' to initialize a new Quartz project, then run other
- commands from within the project directory.
+A fast, batteries-included static-site generator that transforms Markdown
+content into fully functional websites. Features Obsidian compatibility,
+full-text search, graph view, wikilinks, backlinks, LaTeX support, syntax
+highlighting, popover previews, and many more features right out of the box.
 
 https://github.com/jackyzha0/quartz/releases/tag/v4.5.2
-
-Patches needed for global npm installation via nixpkgs:
-  1. Make constants.js work when package.json isn't in current directory
-  2. Fix create command to copy template files from installation directory
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485894
-base-commit: c42f42b69275c0950f168a50b1178f2ab4a319ee
+ pkgs/by-name/qu/quartz/package.nix | 129 +++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/qu/quartz/package.nix
+
+diff --git a/pkgs/by-name/qu/quartz/package.nix b/pkgs/by-name/qu/quartz/package.nix
+new file mode 100644
+index 000000000000..0ef51bbad294
+--- /dev/null
++++ b/pkgs/by-name/qu/quartz/package.nix
+@@ -0,0 +1,129 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs,
++  python3,
++  pkg-config,
++  vips,
++}:
++
++buildNpmPackage rec {
++  pname = "quartz";
++  version = "4.5.2";
++
++  src = fetchFromGitHub {
++    owner = "jackyzha0";
++    repo = "quartz";
++    rev = "v${version}";
++    hash = "sha256-A6ePeNmcsbtKVnm7hVFOyjyc7gRYvXuG0XXQ6fvTLEw=";
++  };
++
++  npmDepsHash = "sha256-xxK9qy04m1olekOJIyYJHfdkYFzpjsgcfyFPuKsHpKE=";
++
++  postPatch = ''
++            # Modify constants.js to work with global installation
++            substituteInPlace quartz/cli/constants.js \
++              --replace 'import path from "path"' 'import path from "path"
++        import { fileURLToPath } from "url"' \
++              --replace 'export const { version } = JSON.parse(readFileSync("./package.json").toString())' '// Try to read package.json from current directory first, then from Quartz installation directory
++        let packageJson;
++        try {
++          packageJson = JSON.parse(readFileSync("./package.json").toString())
++        } catch (e) {
++          const __filename = fileURLToPath(import.meta.url)
++          const quartzPackageJson = path.join(path.dirname(__filename), "..", "..", "package.json")
++          packageJson = JSON.parse(readFileSync(quartzPackageJson).toString())
++        }
++        export const { version } = packageJson'
++
++            # Fix the create handler to copy template files from installation directory
++            substituteInPlace quartz/cli/handlers.js \
++              --replace-fail 'import { promises } from "fs"' 'import { promises } from "fs"
++    import { fileURLToPath } from "url"' \
++              --replace-fail 'const configFilePath = path.join(cwd, "quartz.config.ts")
++      let configContent = await fs.promises.readFile(configFilePath, { encoding: "utf-8" })' 'const templateFiles = ["quartz.config.ts", "quartz.layout.ts", "tsconfig.json", "package.json"];
++      const __filename = fileURLToPath(import.meta.url);
++      const installDir = path.join(path.dirname(__filename), "..", "..");
++
++      for (const templateFile of templateFiles) {
++        const targetPath = path.join(cwd, templateFile);
++        if (!fs.existsSync(targetPath)) {
++          const sourcePath = path.join(installDir, templateFile);
++          if (fs.existsSync(sourcePath)) {
++            await fs.promises.copyFile(sourcePath, targetPath);
++            await fs.promises.chmod(targetPath, 0o644);
++          }
++        }
++      }
++
++      const configFilePath = path.join(cwd, "quartz.config.ts")
++      let configContent = await fs.promises.readFile(configFilePath, { encoding: "utf-8" })'
++  '';
++
++  nativeBuildInputs = [
++    python3
++    pkg-config
++  ];
++
++  buildInputs = [
++    vips
++  ];
++
++  # Skip build phase as Quartz is designed to be used as a template/CLI tool
++  dontNpmBuild = true;
++
++  postInstall = ''
++        # Ensure the CLI script is executable
++        chmod +x $out/lib/node_modules/@jackyzha0/quartz/quartz/bootstrap-cli.mjs
++
++        # Create a wrapper script for the quartz command
++        mkdir -p $out/bin
++        cat > $out/bin/quartz << EOF
++    #!/usr/bin/env bash
++    # Quartz needs to run from within a project directory that contains package.json
++    # For the 'create' command, it can run from anywhere, but other commands need a Quartz project
++
++    QUARTZ_PATH="$out/lib/node_modules/@jackyzha0/quartz/quartz/bootstrap-cli.mjs"
++
++    # Check if this is the create command or help
++    if [[ "\$1" == "create" ]] || [[ "\$1" == "--help" ]] || [[ "\$1" == "-h" ]] || [[ "\$1" == "--version" ]] || [[ "\$1" == "-v" ]] || [[ \$# -eq 0 ]]; then
++        exec ${nodejs}/bin/node "\$QUARTZ_PATH" "\$@"
++    else
++        # For other commands, check if we're in a Quartz project directory
++        if [[ ! -f "package.json" ]]; then
++            echo "Error: Quartz must be run from within a Quartz project directory."
++            echo "Use 'quartz create' to initialize a new Quartz project first."
++            echo "See 'quartz --help' for more information."
++            exit 1
++        fi
++        exec ${nodejs}/bin/node "\$QUARTZ_PATH" "\$@"
++    fi
++    EOF
++        chmod +x $out/bin/quartz
++  '';
++
++  # Tests require network access and are not suitable for the build environment
++  doCheck = false;
++
++  meta = {
++    description = "A static-site generator that transforms Markdown content into feature-rich websites";
++    longDescription = ''
++      Quartz is a static site generator that transforms Markdown content into
++      feature-rich websites. It features Obsidian compatibility, full-text
++      search, graph view, wikilinks, backlinks, LaTeX support, syntax highlighting,
++      popover previews, and many more features right out of the box.
++
++      Use 'quartz create' to initialize a new Quartz project, then run other
++      commands from within the project directory.
++    '';
++    homepage = "https://quartz.jzhao.xyz";
++    changelog = "https://github.com/jackyzha0/quartz/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    mainProgram = "quartz";
++    platforms = lib.platforms.all;
++    # Requires Node.js >= 22
++    broken = lib.versionOlder nodejs.version "22.0.0";
++  };
++}
