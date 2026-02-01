@@ -1,75 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] ripplerx: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:31:33 +0000
-Message-ID: <486066.patch.84d8b53d8abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] rox-filer: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 22:31:34 +0000
+Message-ID: <486066.patch.b2403c6ba00b@nixpkgs.nixlore.dev>
 In-Reply-To: <486066@nixpkgs.nixlore.dev>
 References: <486066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/84d8b53d8abd2cf761fde3f0e5578126fb502b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/b2403c6ba00b31a6c7d226570735e5a96fd854b9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/ripplerx/package.nix | 46 +++++++++++++++-------------
- 1 file changed, 24 insertions(+), 22 deletions(-)
+ pkgs/by-name/ro/rox-filer/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/ripplerx/package.nix b/pkgs/by-name/ri/ripplerx/package.nix
-index 670b2cff797d..edbc55fd9a41 100644
---- a/pkgs/by-name/ri/ripplerx/package.nix
-+++ b/pkgs/by-name/ri/ripplerx/package.nix
-@@ -52,28 +52,30 @@ stdenv.mkDerivation (finalAttrs: {
-     libXrandr
+diff --git a/pkgs/by-name/ro/rox-filer/package.nix b/pkgs/by-name/ro/rox-filer/package.nix
+index 6a71a3a856eb..5e362ccdaef9 100644
+--- a/pkgs/by-name/ro/rox-filer/package.nix
++++ b/pkgs/by-name/ro/rox-filer/package.nix
+@@ -30,8 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+     shared-mime-info
+     libSM
    ];
- 
--  # JUCE dlopens these at runtime, standalone executable crashes without them
--  NIX_LDFLAGS = [
--    "-lX11"
--    "-lXext"
--    "-lXcursor"
--    "-lXinerama"
--    "-lXrandr"
--  ];
--
--  env.NIX_CFLAGS_COMPILE = toString [
--    # juce, compiled in this build as part of a Git submodule, uses `-flto` as
--    # a Link Time Optimization flag, and instructs the plugin compiled here to
--    # use this flag to. This breaks the build for us. Using _fat_ LTO allows
--    # successful linking while still providing LTO benefits. If our build of
--    # `juce` was used as a dependency, we could have patched that `-flto` line
--    # in our juce's source, but that is not possible because it is used as a
--    # Git Submodule.
--    "-ffat-lto-objects"
--  ];
--
--  # Fontconfig error: Cannot load default config file: No such file: (null)
--  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
+-  NIX_LDFLAGS = "-lm";
+-  NIX_CFLAGS_COMPILE = " -fpermissive";
++
 +  env = {
-+    # JUCE dlopens these at runtime, standalone executable crashes without them
-+    NIX_LDFLAGS = toString [
-+      "-lX11"
-+      "-lXext"
-+      "-lXcursor"
-+      "-lXinerama"
-+      "-lXrandr"
-+    ];
-+
-+    NIX_CFLAGS_COMPILE = toString [
-+      # juce, compiled in this build as part of a Git submodule, uses `-flto` as
-+      # a Link Time Optimization flag, and instructs the plugin compiled here to
-+      # use this flag to. This breaks the build for us. Using _fat_ LTO allows
-+      # successful linking while still providing LTO benefits. If our build of
-+      # `juce` was used as a dependency, we could have patched that `-flto` line
-+      # in our juce's source, but that is not possible because it is used as a
-+      # Git Submodule.
-+      "-ffat-lto-objects"
-+    ];
-+
-+    # Fontconfig error: Cannot load default config file: No such file: (null)
-+    FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
++    NIX_LDFLAGS = "-lm";
++    NIX_CFLAGS_COMPILE = "-fpermissive";
 +  };
  
-   installPhase = ''
-     runHook preInstall
+   patches = [
+     ./rox-filer-2.11-in-source-build.patch
