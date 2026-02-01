@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lazyhetzner: 0.0.6 -> 1.0.0
-Date: Sun, 01 Feb 2026 08:16:23 +0000
-Message-ID: <485829.c3830597112@nixpkgs.nixlore.dev>
-In-Reply-To: <485829@nixpkgs.nixlore.dev>
-References: <485829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: clean up useless escapes
+Date: Sun, 01 Feb 2026 08:17:48 +0000
+Message-ID: <485866.merged.1769933868@nixpkgs.nixlore.dev>
+In-Reply-To: <485866@nixpkgs.nixlore.dev>
+References: <485866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485829#issuecomment-3830597112
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485866
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryand56 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ryand56 is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 5fd838b9dea7618b566cb5aa471aa8e31fcb082a.
