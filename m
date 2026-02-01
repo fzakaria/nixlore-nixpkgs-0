@@ -1,36 +1,48 @@
-From: "Jan van Esdonk" <jan+dev@vanesdonk.de>
+From: "Haennetz" <Haennetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb: ignore unused_assignments warnings in libflux dependency
-Date: Sun, 01 Feb 2026 13:59:20 +0000
-Message-ID: <485941.patch.fa33f4c6e910@nixpkgs.nixlore.dev>
-In-Reply-To: <485941@nixpkgs.nixlore.dev>
-References: <485941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/(pretalx): Add mail password from file
+Date: Sun, 01 Feb 2026 13:59:55 +0000
+Message-ID: <485942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941/commits/fa33f4c6e91090016824121c11bdc7c4838b7650
-X-GitHub-Login: javaes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485942
+X-GitHub-Login: Haennetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+The mail password shouldn't be added as plain text because then it will be stored in the nix store. With the file option we allow to use something like sops.
 
-diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-index 053c8976e6c5..3e6d72253e61 100644
---- a/pkgs/servers/nosql/influxdb/default.nix
-+++ b/pkgs/servers/nosql/influxdb/default.nix
-@@ -26,10 +26,11 @@ let
-       # https://github.com/influxdata/flux/pull/5542
-       ../influxdb2/fix-unsigned-char.patch
-     ];
--    # Don't fail on missing code documentation and allow dead_code/lifetime warnings
-+
-+    # Don't fail on missing code documentation and allow dead_code/lifetime/unused_assignments warnings
-     postPatch = ''
-       substituteInPlace flux-core/src/lib.rs \
--        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes))]"
-+        --replace-fail "deny(warnings, missing_docs))]" "deny(warnings), allow(dead_code, mismatched_lifetime_syntaxes, unused_assignments))]"
-     '';
-     sourceRoot = "${src.name}/libflux";
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485942
+base-commit: 7c040ba567fe437a6fc37ca1bf53677d73b77954
