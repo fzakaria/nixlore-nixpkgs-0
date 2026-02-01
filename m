@@ -1,52 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.skytemple-ssb-emulator: use finalAttrs
-Date: Sun, 01 Feb 2026 09:44:10 +0000
-Message-ID: <485880.patch.c8a65aa8ee2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.skytemple-ssb-emulator: fix for python>=3.14
+Date: Sun, 01 Feb 2026 09:44:11 +0000
+Message-ID: <485880.patch.a1f09d2f52e5@nixpkgs.nixlore.dev>
 In-Reply-To: <485880@nixpkgs.nixlore.dev>
 References: <485880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485880/commits/c8a65aa8ee2cf193b30a808808c01465f07234f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485880/commits/a1f09d2f52e5b2ce1c572f825df839093bba92e4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tracking: https://github.com/NixOS/nixpkgs/issues/475732
 ---
- .../python-modules/skytemple-ssb-emulator/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/skytemple-ssb-emulator/default.nix      | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix b/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
-index fdf959f56837..2a12138274f5 100644
+index 2a12138274f5..cd27fc5abdc9 100644
 --- a/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
 +++ b/pkgs/development/python-modules/skytemple-ssb-emulator/default.nix
-@@ -27,7 +27,7 @@
-   # dependencies
-   range-typed-integers,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "skytemple-ssb-emulator";
-   version = "1.8.2";
-   pyproject = true;
-@@ -35,12 +35,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "SkyTemple";
-     repo = "skytemple-ssb-emulator";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-zmLEvE96gkElTggcRG9fZDrJPLOXeNuSk49zXQAB69Y=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src pname;
-+    inherit (finalAttrs) src pname version;
+@@ -44,6 +44,13 @@ buildPythonPackage (finalAttrs: {
      hash = "sha256-MSPqQmC70pq+sEM8zJrrFiz32dorOJxr2G/y2H4EUQI=";
    };
  
-@@ -81,4 +81,4 @@ buildPythonPackage rec {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ marius851000 ];
-   };
--}
-+})
++  env = {
++    # Python 3.14 compatibility
++    # error: the configured Python interpreter version (3.14) is newer than PyO3's maximum supported
++    # version (3.13)
++    PYO3_USE_ABI3_FORWARD_COMPATIBILITY = 1;
++  };
++
+   build-system = [
+     meson
+     setuptools
