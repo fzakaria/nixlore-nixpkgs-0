@@ -1,28 +1,63 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigervnc: 1.15.0 -> 1.16.0, support building w0vncserver
-Date: Sun, 01 Feb 2026 10:11:55 +0000
-Message-ID: <485823.r3735463335@nixpkgs.nixlore.dev>
-In-Reply-To: <485823@nixpkgs.nixlore.dev>
-References: <485823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsm-client: set pname and version
+Date: Sun, 01 Feb 2026 10:14:18 +0000
+Message-ID: <485887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485823#pullrequestreview-3735463335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485887
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Equip `tsm-client{,-withGui}` with a proper `pname` and `version`, cf. https://github.com/NixOS/nixpkgs/issues/485742 .
 
-Thanks for this improvement!  Unfortunatelly, I am not yet a Wayland user, so **I cannot test the new `w0vncserver`**.
+## Things done
 
-Nevertheless, I can confirm that with the pull request at hand, `vncviewer` still works as expected (tested analogous to https://github.com/NixOS/nixpkgs/pull/483228#pullrequestreview-3701416435).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-I have two suggestions for (formal) improvement, which I explicitly consider non-blocking for this pull request, so feel free to ignore them:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-*   To support easy bisections and reverts, you can split the cleanup-like modification (`replace-fail`, `cmakeFeature`) into a separate commit placed *before* the w0vncserver commit (i.e., near to the base of the branch).
-*   You can cherry-pick [@r-ryantm's commit](https://github.com/NixOS/nixpkgs/pull/483228/commits/340d3540c0954d122f648a5ca3e72035d7dac20a) instead of recreating it, which would keep the commit's author and thereby give credit to @r-ryantm.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Maybe someone who's already using Wayland can add a review.  Otherwise, I suppose that `w0vncserver` works for you, so I have no objections to this pull request being merged.
+## `nixpkgs-review` result
 
-Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `05f9af0856ce96edc1e2910cf4abf18b81165331`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tsm-client
+- tsm-client-withGui
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485887
+base-commit: e1d8cf100070d7623288072848db1effb8db504a
