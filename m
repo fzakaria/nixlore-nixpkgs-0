@@ -1,43 +1,62 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "entropie" <entropie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2026.01.29 -> 2026.01.31
-Date: Sun, 01 Feb 2026 20:03:43 +0000
-Message-ID: <486014.patch.159e8c6b7bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <486014@nixpkgs.nixlore.dev>
-References: <486014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_yt-dlp_2025.12.08_=E2=86=92_2026.01.31?=
+Date: Sun, 01 Feb 2026 20:07:21 +0000
+Message-ID: <486015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486014/commits/159e8c6b7bfa37dcdd33c361fb482c8babe2ab31
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486015
+X-GitHub-Login: entropie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2026.01.29...2026.01.31
+### Nixpkgs version
 
-Changelog: https://github.com/yt-dlp/yt-dlp/blob/2026.01.31/Changelog.md
-(cherry picked from commit d8052f067412b268c09803be38b382ff62c8cc53)
+- Unstable (26.05)
+
+### Package name
+
+yt-dlp
+
+### Upstream version
+
+2026.01.31
+
+### Nixpkgs version
+
+2025.12.08
+
+### Changelog
+
+https://github.com/yt-dlp/yt-dlp/releases/tag/2026.01.31
+
+### Additional context
+
+youtube is broken (for me?) with the old version
+
+I tried via overlay but failed with my limited skillsset
+
+### Notify maintainers
+
+
+
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 5de9b20cc0da..56d97bdbae43 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -21,14 +21,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2026.01.29";
-+  version = "2026.01.31";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-nw/L71aoAJSCbW1y8ir8obrFPSbVlBA0UtlrxL6YtCQ=";
-+    hash = "sha256-3sXXyWuQI6KTOQIkkOfJhCTBBh3Zkv59ENhkrz9Sgxc=";
-   };
- 
-   postPatch = ''
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/486015
