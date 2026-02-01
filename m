@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssdfs-utils: 4.67 -> 4.68
-Date: Sun, 01 Feb 2026 13:40:00 +0000
-Message-ID: <485937.patch.cdc1271c473f@nixpkgs.nixlore.dev>
-In-Reply-To: <485937@nixpkgs.nixlore.dev>
-References: <485937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.18.13 -> 3.18.14
+Date: Sun, 01 Feb 2026 13:40:09 +0000
+Message-ID: <485814.c3831072228@nixpkgs.nixlore.dev>
+In-Reply-To: <485814@nixpkgs.nixlore.dev>
+References: <485814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485937/commits/cdc1271c473fe54422cb35a53caef676602805d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485814#issuecomment-3831072228
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/ssdfs-utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#485814](https://github.com/NixOS/nixpkgs/pull/485814)
 
-diff --git a/pkgs/by-name/ss/ssdfs-utils/package.nix b/pkgs/by-name/ss/ssdfs-utils/package.nix
-index f718534b05cf..5fc2b0420c55 100644
---- a/pkgs/by-name/ss/ssdfs-utils/package.nix
-+++ b/pkgs/by-name/ss/ssdfs-utils/package.nix
-@@ -13,13 +13,13 @@ stdenv.mkDerivation {
-   # as ssdfs-utils, not ssdfs-tools.
-   pname = "ssdfs-utils";
-   # The version is taken from `configure.ac`, there are no tags.
--  version = "4.67";
-+  version = "4.68";
- 
-   src = fetchFromGitHub {
-     owner = "dubeyko";
-     repo = "ssdfs-tools";
--    rev = "f6410a78b182fc06d3f7894994883455ab63e922";
--    hash = "sha256-dbWWVSyX438dZ9Gcxe5crNELPGFpHXGU8EJWy74d5Mw=";
-+    rev = "cfcb45f4029bc3caee2a48f54c54bbd7458ecf23";
-+    hash = "sha256-qJQ74VowTQNV0WINcq9A0il1gfzsDXZgWXL6YU3/Rcw=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 485814`
+Commit: [`77fc6c405b92096a1193d3dce1c122ae415ea3ea`](https://github.com/NixOS/nixpkgs/commit/77fc6c405b92096a1193d3dce1c122ae415ea3ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77fc6c405b92096a1193d3dce1c122ae415ea3ea..pull/485814/head))
+Merge: [`c71951481d2b5589128d351c5bdc4ab2181022e5`](https://github.com/NixOS/nixpkgs/commit/c71951481d2b5589128d351c5bdc4ab2181022e5)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21563616794
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- pywal16
+- pywal16.dist
