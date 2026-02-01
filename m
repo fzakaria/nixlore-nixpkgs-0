@@ -1,42 +1,29 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.12.17 -> 1.12.19
-Date: Sun, 01 Feb 2026 05:57:27 +0000
-Message-ID: <485852.patch.d6c8128d37ef@nixpkgs.nixlore.dev>
-In-Reply-To: <485852@nixpkgs.nixlore.dev>
-References: <485852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/{act,gitea-actions}-runner: refactor, nixos/forgejo-runner: init
+Date: Sun, 01 Feb 2026 05:59:24 +0000
+Message-ID: <485596.c3830434223@nixpkgs.nixlore.dev>
+In-Reply-To: <485596@nixpkgs.nixlore.dev>
+References: <485596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485852/commits/d6c8128d37efae534fa6f8cf165ffb177d5ca2f0
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485596#issuecomment-3830434223
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I feel like most of this could have prevented if #485707 had happened earlier or if this PR here was marked as draft or communicated as such.
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 9c92099562af..dc2ff27a6406 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.12.17";
-+  version = "1.12.19";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3dxkoSfXSMID8GVhjyPC2n8UNqOx8IkSkGuFmWZ3TbI=";
-+    hash = "sha256-uz7wPhKjCVmFh3aoYaD4vLAs6Pih0DGy56c25EWOP2E=";
-   };
- 
--  vendorHash = "sha256-p5E3tJiqhgTeE35vVt03Yo9oF3DZPO9hXuKKR6r0V+g=";
-+  vendorHash = "sha256-dBNN3iWuQUvGqZhtR/qtnyUJWWBF0C0dVseeTPjxXE0=";
- 
-   tags = [
-     "with_quic"
+Instead, what I saw were two committers who just implemented and merged #483216, on their way to sprint through this PR here, without pinging anyone, not even `meta.maintainers`.
+
+I am sorry if I read the room on this wrong, but I genuinely feared that this may be merged in less than 24h.
+For reference, #483216 was opened a week ago, the first review happened at 2026-01-31 and only 10 hours later it was merged. I get that treewides rot extremely fast and are special, but still. 10 hours between the first review and merge. That was my point of reference for you two.
+
+I really don't get what would have been so hard to ask virtually anyone involved prior to investing hours of time into this.
+
+Be it hexa to ask whether he is even interested in something like this.
+Or the `pkgs.forgejo-runner.meta.maintainers` to ask if they are okay with the init of `nixos/forgejo-runner` that would share its base together with `nixos/gitea-actions-runner`.
+
+The sole purpose of your PR was to initialize and alias `nixos/forgejo-runner` to `nixos/gitea-actions-runner` and for that you had to refactor large parts of it. The refactor alone isn't the issue and that's not where you are overstepping boundaries, assuming that you would have review requested hexa eventually. The issue is that you are initializing `nixos/forgejo-runner` and deciding every little detail about it without pinging `pkgs.forgejo-runner.meta.maintainers` on the base of a refactor that may become completely redundant if `nixos/forgejo-runner` and `nixos/gitea-actions-runner` opt to move independently of another, similar to `nixos/gitea` and `nixos/forgejo`.
+
+Please don't just add a module for a package without pinging the corresponding package maintainers.
