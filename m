@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alioth: 0.10.0 -> 0.11.0
-Date: Sun, 01 Feb 2026 18:59:43 +0000
-Message-ID: <485514.merged.1769972383@nixpkgs.nixlore.dev>
-In-Reply-To: <485514@nixpkgs.nixlore.dev>
-References: <485514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Sun, 01 Feb 2026 19:04:47 +0000
+Message-ID: <485407.c3831773551@nixpkgs.nixlore.dev>
+In-Reply-To: <485407@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485514
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3831773551
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38501234270e330036f08dcd6ee2351c1da80de8.
+> > no further objections but I'm not sure adding an inherently insecure package is a good idea
+> 
+> I also think the `knownVulnerabilities` part should just be removed. I don't think the "known vulnerability" will ever be "fixed". The nature of openclaw is to be a possible footgun. 😁 Same goes for opencode, copilot-cli, claude-code, ... ️🤷🏻
+
+Like you said there are lots of packages which in theory should have a warning like this and do not, but I'm sympathetic to this being different given how much _untrusted_ input it's processing automatically. Feels like something worth letting the user know and acknowledge.
+
+That said, I also added a similar "warning" to the description. Maybe that is enough.
