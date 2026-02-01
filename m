@@ -1,31 +1,28 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ietf-cli: set pname
-Date: Sun, 01 Feb 2026 00:47:18 +0000
-Message-ID: <485780.patch.62f1f525d2e8@nixpkgs.nixlore.dev>
-In-Reply-To: <485780@nixpkgs.nixlore.dev>
-References: <485780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 0.37.3 -> 1.3.1
+Date: Sun, 01 Feb 2026 00:48:28 +0000
+Message-ID: <485771.r3734161285@nixpkgs.nixlore.dev>
+In-Reply-To: <485771@nixpkgs.nixlore.dev>
+References: <485771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485780/commits/62f1f525d2e8f13b25659133e9aa1559eae8dca0
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485771#pullrequestreview-3734161285
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ie/ietf-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ie/ietf-cli/package.nix b/pkgs/by-name/ie/ietf-cli/package.nix
-index 6ba05bb2bd4a..61fea9910474 100644
---- a/pkgs/by-name/ie/ietf-cli/package.nix
-+++ b/pkgs/by-name/ie/ietf-cli/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
- }:
- python3.pkgs.buildPythonApplication rec {
--  name = "ietf-cli";
-+  pname = "ietf-cli";
-   version = "1.29";
-   pyproject = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485771 --additional-package dawarich.tests`
+Commit: `8290d91a6ffe8643d20aebc687c47a3895747ec6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dawarich
+- dawarich.tests.dawarich
