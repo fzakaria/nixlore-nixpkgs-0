@@ -1,28 +1,28 @@
 From: "cjshearer" <cjshearer@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.trame-vuetify: init at 3.2.5
-Date: Sun, 01 Feb 2026 22:45:35 +0000
-Message-ID: <486070.patch.16e068a8abbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.trame-vtk: init at 2.11.15
+Date: Sun, 01 Feb 2026 22:45:36 +0000
+Message-ID: <486070.patch.51750957cc4a@nixpkgs.nixlore.dev>
 In-Reply-To: <486070@nixpkgs.nixlore.dev>
 References: <486070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/16e068a8abbf3bdb7bb95de18d48247d01efe36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486070/commits/51750957cc4a61a49be893c4d473431a75a47352
 X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trame-vuetify/default.nix  | 53 +++++++++++++++++++
+ .../python-modules/trame-vtk/default.nix      | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/trame-vuetify/default.nix
+ create mode 100644 pkgs/development/python-modules/trame-vtk/default.nix
 
-diff --git a/pkgs/development/python-modules/trame-vuetify/default.nix b/pkgs/development/python-modules/trame-vuetify/default.nix
+diff --git a/pkgs/development/python-modules/trame-vtk/default.nix b/pkgs/development/python-modules/trame-vtk/default.nix
 new file mode 100644
-index 000000000000..f1bdd205cc12
+index 000000000000..f0f33884a842
 --- /dev/null
-+++ b/pkgs/development/python-modules/trame-vuetify/default.nix
++++ b/pkgs/development/python-modules/trame-vtk/default.nix
 @@ -0,0 +1,53 @@
 +{
 +  lib,
@@ -31,62 +31,62 @@ index 000000000000..f1bdd205cc12
 +  nix-update-script,
 +
 +  # build-system
-+  setuptools,
-+  wheel,
++  hatchling,
 +
 +  # dependencies
 +  trame-client,
++  vtk,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "trame-vuetify";
-+  version = "3.2.5";
++  pname = "trame-vtk";
++  version = "2.11.15";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) version;
-+    pname = "trame_vuetify";
-+    hash = "sha256-rsGMWB7vDutBpkvFDlL0hn6kB3fwAsB5oKknpz+Z/E0=";
++    pname = "trame_vtk";
++    hash = "sha256-s1OG+FM0Y8J/otsZYW04q4yyjMhVATNgwfCMLTFOpxs=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
++  build-system = [ hatchling ];
 +
-+  dependencies = [ trame-client ];
++  propagatedBuildInputs = [
++    trame-client
++    vtk
++  ];
 +
 +  postPatch = ''
 +    # Ensure PEP 420 namespace package layout (split across trame-* packages)
-+    find trame -type f -name '__init__.py' -delete
++    find src/trame -type f -name '__init__.py' -delete
 +  '';
 +
 +  pythonImportsCheck = [
-+    "trame_vuetify"
-+    "trame_vuetify.module"
-+    "trame_vuetify.ui"
-+    "trame_vuetify.widgets"
++    "trame_vtk"
++    "trame_vtk.modules"
++    "trame_vtk.tools"
++    "trame_vtk.widgets"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Vuetify widgets for trame";
-+    homepage = "https://github.com/Kitware/trame-vuetify";
-+    license = lib.licenses.mit;
++    description = "VTK widgets for trame";
++    homepage = "https://github.com/Kitware/trame-vtk";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ cjshearer ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba2202075294..d7f3eb9b35de 100644
+index d7f3eb9b35de..6fd3816b1c25 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -21422,6 +21422,8 @@ self: super: with self; {
  
    trame-server = callPackage ../development/python-modules/trame-server { };
  
-+  trame-vuetify = callPackage ../development/python-modules/trame-vuetify { };
++  trame-vtk = callPackage ../development/python-modules/trame-vtk { };
 +
-   trampoline = callPackage ../development/python-modules/trampoline { };
+   trame-vuetify = callPackage ../development/python-modules/trame-vuetify { };
  
-   transaction = callPackage ../development/python-modules/transaction { };
+   trampoline = callPackage ../development/python-modules/trampoline { };
