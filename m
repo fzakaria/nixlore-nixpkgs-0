@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minder: 2.0.4 -> 2.0.5
-Date: Sun, 01 Feb 2026 07:58:40 +0000
-Message-ID: <485864.patch.40aa56aef655@nixpkgs.nixlore.dev>
-In-Reply-To: <485864@nixpkgs.nixlore.dev>
-References: <485864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] lazyhetzner: 0.0.6 -> 1.0.0
+Date: Sun, 01 Feb 2026 07:58:57 +0000
+Message-ID: <485829.c3830572275@nixpkgs.nixlore.dev>
+In-Reply-To: <485829@nixpkgs.nixlore.dev>
+References: <485829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485864/commits/40aa56aef65567caa241d0393cf758368859b66f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485829#issuecomment-3830572275
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minder/package.nix b/pkgs/by-name/mi/minder/package.nix
-index 09a7a5f6b358..ef1b5513999f 100644
---- a/pkgs/by-name/mi/minder/package.nix
-+++ b/pkgs/by-name/mi/minder/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "minder";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "phase1geo";
-     repo = "minder";
-     tag = finalAttrs.version;
--    hash = "sha256-IY4phXunB4ypU6wRhhXA2wg7Vsv8WvcL6nEXDiOGj/E=";
-+    hash = "sha256-g1rz7yihbMtSvL3B9XTqtOEjjLP+DczOTCp47Cp9GHs=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485829`
+Commit: `83ffa0418854ec0ea1436141a0c681c8ec375d44`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyhetzner
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazyhetzner
+
+@NixOS/nixpkgs-merge-bot merge
