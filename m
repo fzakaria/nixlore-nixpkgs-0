@@ -1,16 +1,19 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxigraph: add rdf-12 feature
-Date: Sat, 31 Jan 2026 21:24:11 +0000
-Message-ID: <478130.c3829366731@nixpkgs.nixlore.dev>
-In-Reply-To: <478130@nixpkgs.nixlore.dev>
-References: <478130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update vsrocq
+Date: Sun, 01 Feb 2026 10:43:17 +0000
+Message-ID: <478436.c3830855447@nixpkgs.nixlore.dev>
+In-Reply-To: <478436@nixpkgs.nixlore.dev>
+References: <478436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478130#issuecomment-3829366731
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478436#issuecomment-3830855447
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran `nix-review`. Package builds fine. Change seems reasonable. Main binary starts.
-@lassulus, would you mind taking a look whether you consider it ready for merge?
+> > It should even be moved to coq-modules since it isn't really a rocq-modules
+> 
+> Yes, but I didn't want to confuse users by making `vsrocq-language-server` disappear from `rocqPackages`. It's already confusing enough for users that we have both `coqPackages` and `rocqPackages`. And in fact, this separation is less relevant for Nix than for opam, since if you open a shell with a package that depends on Coq (e.g., nix-shell -p rocqPackages.vsrocq-language-server`), Coq is not added to your environment.
+
+We can revisit this later, but I'm going to merge this now, since this should be useful (e.g., to #484870).
