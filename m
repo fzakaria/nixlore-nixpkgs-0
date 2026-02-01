@@ -1,15 +1,31 @@
-From: "schnipseljagd" <schnipseljagd@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_050/100]_[Backport_release-25.11]_workflows/eval:_Un-par?= =?utf-8?q?allelize_misc,_fixing_=E2=80=A6?=
-Date: Sun, 01 Feb 2026 20:33:27 +0000
-Message-ID: <486021.patch.b2083679ec9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] redmine: correctly pin ruby
+Date: Sun, 01 Feb 2026 20:33:28 +0000
+Message-ID: <486021.patch.66be7612e891@nixpkgs.nixlore.dev>
 In-Reply-To: <486021@nixpkgs.nixlore.dev>
 References: <486021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/b2083679ec9c026f87a8a8a5d888d62f7744e289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/66be7612e891bd32c18fdbbe0eb9d6359f4f0205
 X-GitHub-Login: schnipseljagd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b2083679ec9c026f87a8a8a5d888d62f7744e289 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/re/redmine/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/redmine/package.nix b/pkgs/by-name/re/redmine/package.nix
+index e9b687fde063..7f8108594585 100644
+--- a/pkgs/by-name/re/redmine/package.nix
++++ b/pkgs/by-name/re/redmine/package.nix
+@@ -13,7 +13,7 @@ let
+   rubyEnv = bundlerEnv {
+     name = "redmine-env-${version}";
+ 
+-    inherit ruby_3_3;
++    ruby = ruby_3_3;
+     gemdir = ./.;
+     groups = [
+       "development"
