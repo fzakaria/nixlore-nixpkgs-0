@@ -1,17 +1,33 @@
-From: "bakaq" <bakaq@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Booting stuck at "Reached target graphical interface" after installing nvidia proprietary drivers (FIXED)
-Date: Sun, 01 Feb 2026 19:51:35 +0000
-Message-ID: <479245.c3831862116@nixpkgs.nixlore.dev>
-In-Reply-To: <479245@nixpkgs.nixlore.dev>
-References: <479245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sonarr: conditionally provision required directories with StateDirectory
+Date: Sun, 01 Feb 2026 20:56:37 +0000
+Message-ID: <479148.rc2751946452@nixpkgs.nixlore.dev>
+In-Reply-To: <479148.patch.1636693d94e0@nixpkgs.nixlore.dev>
+References: <479148@nixpkgs.nixlore.dev> <479148.patch.1636693d94e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479245#issuecomment-3831862116
-X-GitHub-Login: bakaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479148#discussion_r2751946452
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same is happening to me. What fixed it was turning off PRIME offload. I have a Maxwell NVidia GPU, and it says on the wiki that this feature only works on Turing and newer, but it did work fine in my computer, even in a separate tty when this problem here is happening. I think the power management side of PRIME offload is Turing+ only, but the general functionality seems to work on Maxwell.
+> diff --git a/nixos/modules/services/misc/servarr/sonarr.nix b/nixos/modules/services/misc/servarr/sonarr.nix
+> @@ -35,24 +40,36 @@ in
+> [...]
+> +        description = ''
+> +          User account under which Sonarr runs.";
+> +
+> +          <note><para>
+> +          If left as the default value this user will automatically be created
+> +          on system activation, otherwise you are responsible for
+> +          ensuring the user exists before the Sonarr service starts.
+> +          </para></note>
 
-Maybe something changed recently that made the PRIME offload configurarion more Turing+ specific?
+```suggestion
+          ::: {.note}
+          If left as the default value this user will automatically be created
+          on system activation, otherwise you are responsible for
+          ensuring the user exists before the Sonarr service starts.
+          :::
+```
