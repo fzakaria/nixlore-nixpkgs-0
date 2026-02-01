@@ -1,56 +1,48 @@
-From: "Lukas" <37246258+1H0@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] abfahrt: init at 0.2.0
-Date: Sun, 01 Feb 2026 09:45:08 +0000
-Message-ID: <485881.patch.98d6b26e00c2@nixpkgs.nixlore.dev>
-In-Reply-To: <485881@nixpkgs.nixlore.dev>
-References: <485881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cmp-async-path: 0-unstable-2026-01-09 -> 0-unstable-2026-01-28
+Date: Sun, 01 Feb 2026 09:48:27 +0000
+Message-ID: <485844.c3830743800@nixpkgs.nixlore.dev>
+In-Reply-To: <485844@nixpkgs.nixlore.dev>
+References: <485844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485881/commits/98d6b26e00c22dcc2186d93a857643f85c9078af
-X-GitHub-Login: 1H0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485844#issuecomment-3830743800
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abfahrt/package.nix | 31 +++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ab/abfahrt/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ab/abfahrt/package.nix b/pkgs/by-name/ab/abfahrt/package.nix
-new file mode 100644
-index 000000000000..bae6ef54d911
---- /dev/null
-+++ b/pkgs/by-name/ab/abfahrt/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchgit,
-+}:
-+
-+buildGoModule rec {
-+  pname = "abfahrt";
-+  version = "0.2.0";
-+
-+  src = fetchgit {
-+    url = "https://codeberg.org/1H0/abfahrt";
-+    rev = "v${version}";
-+    hash = "sha256-l3sKPVJtDXJjE4Ynfzt2e2WoYL3pl2Mrr6WyVsTlTJs=";
-+  };
-+
-+  vendorHash = null;
-+  ldflags = [
-+    "-X 'main.version=${version}'"
-+  ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  meta = {
-+    description = "A simple command line timetable for swiss public transport";
-+    homepage = "https://codeberg.org/1H0/abfahrt";
-+    license = lib.licenses.mit;
-+    mainProgram = "abfahrt";
-+    maintainers = with lib.maintainers; [ lks ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485844`
+Commit: `3a9b007bb411b070dfbe1cb9928a743a814058c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cmp-async-path
