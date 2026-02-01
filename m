@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: 23.9.2 -> 23.13.5
-Date: Sun, 01 Feb 2026 08:33:30 +0000
-Message-ID: <455532.merged.1769934810@nixpkgs.nixlore.dev>
-In-Reply-To: <455532@nixpkgs.nixlore.dev>
-References: <455532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.7.2 -> 1.7.16
+Date: Sun, 01 Feb 2026 08:44:11 +0000
+Message-ID: <455223.merged.1769935451@nixpkgs.nixlore.dev>
+In-Reply-To: <455223@nixpkgs.nixlore.dev>
+References: <455223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/455223
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52a0138ee71158a48c52754a9c7f4bff6d92837.
+Merged into master as 0a4884091c65ed1d43d2452d9666fb9bf11c8e8d.
