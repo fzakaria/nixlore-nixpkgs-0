@@ -1,15 +1,18 @@
-From: "Inarizxc" <Inarizxc@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_yandex-music_5.63.1_=E2=86=92_5.84.1?=
-Date: Sun, 01 Feb 2026 22:16:26 +0000
-Message-ID: <485669.c3832152581@nixpkgs.nixlore.dev>
-In-Reply-To: <485669@nixpkgs.nixlore.dev>
-References: <485669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcv: fix version
+Date: Sun, 01 Feb 2026 22:18:22 +0000
+Message-ID: <486027.c3832155153@nixpkgs.nixlore.dev>
+In-Reply-To: <486027@nixpkgs.nixlore.dev>
+References: <486027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485669#issuecomment-3832152581
-X-GitHub-Login: Inarizxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486027#issuecomment-3832155153
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you, but it turns out we just have to wait for new versions from the community?
+@FelixLusseau This pr is marked with the label `2. status: merge-bot eligible`. I invite you to test this feature, and send a comment with the following text:
+```
+@NixOS/nixpkgs-merge-bot merge
+```
