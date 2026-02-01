@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytransportnswv2: 2.2.1 -> 2.2.2
+Subject: Re: [PATCH 0/1] cdncheck: 1.2.20 -> 1.2.21
 Date: Sun, 01 Feb 2026 01:03:31 +0000
-Message-ID: <485746.merged.1769907811@nixpkgs.nixlore.dev>
-In-Reply-To: <485746@nixpkgs.nixlore.dev>
-References: <485746@nixpkgs.nixlore.dev>
+Message-ID: <485776.merged.1769907811@nixpkgs.nixlore.dev>
+In-Reply-To: <485776@nixpkgs.nixlore.dev>
+References: <485776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485776
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59f5976281bc5e97c53a359b8cb99c9ba8d3b17b.
+Merged into master as 48803cfb7a1684d4be31c6e2c48de9044fb637eb.
