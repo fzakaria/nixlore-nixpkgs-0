@@ -1,15 +1,15 @@
-From: "MultisampledNight" <MultisampledNight@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lofreq: init at 2.1.5
-Date: Fri, 30 Jan 2026 20:39:01 +0000
-Message-ID: <436891.closed.1769805541@nixpkgs.nixlore.dev>
-In-Reply-To: <436891@nixpkgs.nixlore.dev>
-References: <436891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.image: 2.16.1 -> 2.18.1
+Date: Sun, 01 Feb 2026 10:50:25 +0000
+Message-ID: <436671.merged.1769943025@nixpkgs.nixlore.dev>
+In-Reply-To: <436671@nixpkgs.nixlore.dev>
+References: <436671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436891
-X-GitHub-Login: MultisampledNight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436671
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f689e223dbbca4936e7cf05d56700cfef81232fd.
