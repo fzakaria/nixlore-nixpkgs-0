@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.11 -> 0.11.12
-Date: Sun, 01 Feb 2026 19:04:34 +0000
-Message-ID: <485981.merged.1769972674@nixpkgs.nixlore.dev>
-In-Reply-To: <485981@nixpkgs.nixlore.dev>
-References: <485981@nixpkgs.nixlore.dev>
+Subject: Re: nixos/plasma6: Baloo indexing is harmful default
+Date: Sun, 01 Feb 2026 19:05:24 +0000
+Message-ID: <485997.c3831774506@nixpkgs.nixlore.dev>
+In-Reply-To: <485997@nixpkgs.nixlore.dev>
+References: <485997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485997#issuecomment-3831774506
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c75535e60490ffa8628b3e15045663117ac9ce57.
+No.
