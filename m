@@ -1,80 +1,56 @@
-From: "haennetz" <johannes.kress@hotmail.de>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/(pretalx): add mail password from file
-Date: Sun, 01 Feb 2026 13:59:56 +0000
-Message-ID: <485942.patch.57de0b2d13a3@nixpkgs.nixlore.dev>
-In-Reply-To: <485942@nixpkgs.nixlore.dev>
-References: <485942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 0.20.5 -> 2.0.1
+Date: Sun, 01 Feb 2026 14:08:13 +0000
+Message-ID: <485765.c3831104512@nixpkgs.nixlore.dev>
+In-Reply-To: <485765@nixpkgs.nixlore.dev>
+References: <485765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485942/commits/57de0b2d13a38b95380a937b1d64e716317fb6d9
-X-GitHub-Login: Haennetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485765#issuecomment-3831104512
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mail password shouldn't be added as plain text because then it will
-be stored in the nix store. With the file option we allow to use
-something like sops
----
- nixos/modules/services/web-apps/pretalx.nix | 33 +++++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+I tried a lot of things but wasn't able to make the `checkPhase` work. There is only at least 1 failing test even if I disable it.
 
-diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
-index f1f56ffb0d51..4bf1006a6f0a 100644
---- a/nixos/modules/services/web-apps/pretalx.nix
-+++ b/nixos/modules/services/web-apps/pretalx.nix
-@@ -9,8 +9,18 @@
- let
-   cfg = config.services.pretalx;
-   format = pkgs.formats.ini { };
-+  removeByPath = pathList: set:
-+    lib.updateManyAttrsByPath [
-+      {
-+        path = lib.init pathList;
-+        update = old:
-+          lib.filterAttrs (n: v: n != (lib.last pathList)) old;
-+       }
-+     ] set;
-+  removeEmptyByPath = pathList: set:
-+    if (lib.attrByPath pathList {} set == {}) then (removeByPath pathList set) else set;
- 
--  configFile = format.generate "pretalx.cfg" cfg.settings;
-+  configFile = format.generate "pretalx.cfg" (removeEmptyByPath ["mail"] ( removeByPath [ "mail" "password_file"] cfg.settings ));
- 
-   inherit (cfg) finalPackage;
- 
-@@ -265,6 +275,16 @@ in
-             };
-           };
- 
-+          mail = {
-+            password_file = lib.mkOption {
-+              type = with lib.types; nullOr path;
-+              default = null;
-+              description = ''
-+                Path to the secret file to read the mail password from
-+              '';
-+            };
-+          };
-+
-           redis = {
-             location = lib.mkOption {
-               type = with lib.types; nullOr str;
-@@ -469,7 +489,16 @@ in
-               fi
-             '';
-           serviceConfig = {
--            ExecStart = "${lib.getExe' pythonEnv "gunicorn"} --bind unix:/run/pretalx/pretalx.sock ${cfg.gunicorn.extraArgs} pretalx.wsgi";
-+            ExecStart = pkgs.writeShellScript "pretalx-start" ''
-+              ${
-+                if cfg.settings.mail.password_file != null then
-+                  "export PRETALX_MAIL_PASSWORD=$(cat " + cfg.settings.mail.password_file + ")"
-+                else
-+                  ""
-+              }
-+              ${lib.getExe' pythonEnv "gunicorn"} --bind unix:/run/pretalx/pretalx.sock ${cfg.gunicorn.extraArgs} pretalx.wsgi
-+            '';
-+            # ExecStart = "${lib.getExe' pythonEnv "gunicorn"} --bind unix:/run/pretalx/pretalx.sock ${cfg.gunicorn.extraArgs} pretalx.wsgi";
-             RuntimeDirectory = "pretalx";
-           };
-         };
+Tests:
+```
+
+error: test run failed                                      
+error: Cannot build '/nix/store/0wmvp37isbdl7si7gg20ffwf5dlsjlv7-skim-2.0.0.drv'.
+       Reason: builder failed with exit code 100.
+       Output paths:
+         /nix/store/hk3sp5ckdn03rihmr02cad00b2fm48z4-skim-2.0.0
+         /nix/store/sz6h4pn2h36clfc9452vbnmwfx8ifmy2-skim-2.0.0-man
+         /nix/store/zl0v6gkw90wxyb1720kjb7dj6m1vsqjj-skim-2.0.0-vim
+       Last 25 log lines:
+       >
+       >
+       >      Running [ 00:00:02]  372/373: 1 running, 371 passed, 1 failed, 0 skipped
+       >              [ 00:00:01] skim::unix opt_multiple_flags_basic
+       >
+       >
+       >
+       >
+       >
+       >
+       >
+       >         PASS [   1.062s] skim::unix opt_multiple_flags_basic
+       > ------------
+       >      Summary [   2.742s] 373 tests run: 372 passed, 1 failed, 0 skipped
+       >  TRY 10 FAIL [   0.124s] skim::preview preview_nul_char
+       >      Running [ 00:00:02]  373/373: 1 running, 371 passed, 1 failed, 0 skipped
+       >              [ 00:00:01] skim::unix opt_multiple_flags_basic
+       >
+       >
+       >
+       >
+       >
+       >
+       >
+       > error: test run failed                                      
+       For full logs, run:
+         nix log /nix/store/0wmvp37isbdl7si7gg20ffwf5dlsjlv7-skim-2.0.0.drv
+
+```
