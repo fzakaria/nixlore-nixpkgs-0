@@ -1,52 +1,35 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@telecom-paris.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq.withPackages: document use with language servers
-Date: Sun, 01 Feb 2026 20:56:04 +0000
-Message-ID: <486028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq.withPackages: document use with language servers
+Date: Sun, 01 Feb 2026 20:56:05 +0000
+Message-ID: <486028.patch.923099da303a@nixpkgs.nixlore.dev>
+In-Reply-To: <486028@nixpkgs.nixlore.dev>
+References: <486028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486028/commits/923099da303a1ac431e597c96d1cf30539fa8b24
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added guidance on installing Rocq language servers when using `coq.withPackages`.
+Added guidance on installing Rocq language servers when using
+`coq.withPackages`.
 
 #484870
-
-cc @ncfavier
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486028
-base-commit: 32defc76d49391d010287afc8b657d719de19013
+ doc/languages-frameworks/rocq.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/doc/languages-frameworks/rocq.section.md b/doc/languages-frameworks/rocq.section.md
+index ae1fec87e478..af83d1e3790b 100644
+--- a/doc/languages-frameworks/rocq.section.md
++++ b/doc/languages-frameworks/rocq.section.md
+@@ -36,6 +36,8 @@ coq.withPackages (
+ )
+ ```
+ 
++If you install the `vsrocq-language-server` or `rocq-lsp` server, make sure to list them as part of the above `coq.withPackages` expression instead of installing them separately if you want them to find your Coq/Rocq packages.
++
+ ## Rocq packages attribute sets: `rocqPackages` {#rocq-packages-attribute-sets-rocqpackages}
+ 
+ The recommended way of defining a derivation for a Rocq library, is to use the `rocqPackages.mkRocqDerivation` function, which is essentially a specialization of `mkDerivation` taking into account most of the specifics of Rocq libraries. The following attributes are supported:
