@@ -1,27 +1,17 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx-cli: init at 1.0.1
-Date: Sun, 01 Feb 2026 14:29:05 +0000
-Message-ID: <485133.rc2751303255@nixpkgs.nixlore.dev>
-In-Reply-To: <485133.rc2751302712@nixpkgs.nixlore.dev>
-References: <485133@nixpkgs.nixlore.dev> <485133.rc2751302712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.20 -> 2.1.25
+Date: Sun, 01 Feb 2026 14:37:39 +0000
+Message-ID: <485358.c3831138512@nixpkgs.nixlore.dev>
+In-Reply-To: <485358@nixpkgs.nixlore.dev>
+References: <485358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485133#discussion_r2751303255
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485358#issuecomment-3831138512
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/styx-cli/package.nix b/pkgs/by-name/st/styx-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  checkFlags = [
-> +    # These tests don't like nix's build environment
-> +    "--skip=error::tests::test_missing_field_diagnostic"
-> +    "--skip=error::tests::test_unknown_field_diagnostic"
-> +    "--skip=error::tests::test_ariadne_config_respects_no_color_env"
-> +    "--skip=error::tests::test_invalid_scalar_diagnostic"
-> +  ];
-> +
+> Supersedes & closes #484977
 
-add `versionCheckHook`
+You should add this to the description of the PR so that if your PR gets merged it'll close the aforementioned PR :)
