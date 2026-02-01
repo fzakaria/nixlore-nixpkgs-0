@@ -1,17 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosOptionsDoc: fix discarded context warning
-Date: Sun, 01 Feb 2026 12:21:52 +0000
-Message-ID: <485913.r3735635105@nixpkgs.nixlore.dev>
-In-Reply-To: <485913@nixpkgs.nixlore.dev>
-References: <485913@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.rocksdict
+Date: Sun, 01 Feb 2026 12:22:11 +0000
+Message-ID: <485878.c3830973107@nixpkgs.nixlore.dev>
+In-Reply-To: <485878@nixpkgs.nixlore.dev>
+References: <485878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485913#pullrequestreview-3735635105
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485878#issuecomment-3830973107
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Huh.
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Unsure why I was able to hit the issue on nixos-unstable
+
+however, it works on master. I suppose this is resolved and it is just nushell now.
