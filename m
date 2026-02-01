@@ -1,49 +1,42 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] complgen: 0.7.2 -> 0.7.3
-Date: Sun, 01 Feb 2026 10:10:59 +0000
-Message-ID: <485886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] complgen: 0.7.2 -> 0.7.3
+Date: Sun, 01 Feb 2026 10:11:00 +0000
+Message-ID: <485886.patch.260fafcfdddb@nixpkgs.nixlore.dev>
+In-Reply-To: <485886@nixpkgs.nixlore.dev>
+References: <485886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485886/commits/260fafcfdddb9bcb6808e712b209e3f1e37298d9
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/adaszko/complgen/releases/tag/v0.7.3
-Diff: https://github.com/adaszko/complgen/compare/v0.7.2...v0.7.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485886
-base-commit: 9241dbfc3afd38e7f8645c290407e7759e3ecd14
+ pkgs/by-name/co/complgen/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/complgen/package.nix b/pkgs/by-name/co/complgen/package.nix
+index 7dede6691e85..3adb08a269ad 100644
+--- a/pkgs/by-name/co/complgen/package.nix
++++ b/pkgs/by-name/co/complgen/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "complgen";
+-  version = "0.7.2";
++  version = "0.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "adaszko";
+     repo = "complgen";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DNmStSwuAFsLGC4pLU6dO2qhBQgxObPiUJxZoJf1d5A=";
++    hash = "sha256-5fEownFj5cyLL+4ZPN80qlkw3xu6xspsKfruk7KBhrI=";
+   };
+ 
+-  cargoHash = "sha256-whve1rNmqOLWjrM8gqxgocRTTWpEQ/VxT/0t+12uSKw=";
++  cargoHash = "sha256-wGbf1UiCwjOzUbR0k45EAuGjEg9+x14d8kKpz7pHQN8=";
+ 
+   meta = {
+     changelog = "https://github.com/adaszko/complgen/blob/v${finalAttrs.version}/CHANGELOG.md";
