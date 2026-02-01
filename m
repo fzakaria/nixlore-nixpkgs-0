@@ -1,15 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
-Date: Sun, 01 Feb 2026 16:45:24 +0000
-Message-ID: <484805.c3831372256@nixpkgs.nixlore.dev>
-In-Reply-To: <484805@nixpkgs.nixlore.dev>
-References: <484805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.11.1 -> 1.12.0
+Date: Sun, 01 Feb 2026 18:20:09 +0000
+Message-ID: <484628.merged.1769970009@nixpkgs.nixlore.dev>
+In-Reply-To: <484628@nixpkgs.nixlore.dev>
+References: <484628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3831372256
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484628
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this package should be further impeded by its dependents' failures. I would suggest to post a review request at https://discourse.nixos.org/t/prs-ready-for-review/3032/6350 and move forward.
+Merged into master as 357cdea3edb29735b935a58bcc3b70172a8f0669.
