@@ -1,31 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpra-html5: set pname
-Date: Sun, 01 Feb 2026 12:00:08 +0000
-Message-ID: <485912.patch.f3cdc846bd6b@nixpkgs.nixlore.dev>
-In-Reply-To: <485912@nixpkgs.nixlore.dev>
-References: <485912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcoin-research: fix GCC 15 build
+Date: Sun, 01 Feb 2026 12:04:17 +0000
+Message-ID: <485908.c3830951188@nixpkgs.nixlore.dev>
+In-Reply-To: <485908@nixpkgs.nixlore.dev>
+References: <485908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485912/commits/f3cdc846bd6b766ff608a48e9ec6a55b45326036
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485908#issuecomment-3830951188
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpra-html5/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xp/xpra-html5/package.nix b/pkgs/by-name/xp/xpra-html5/package.nix
-index 4ae3a8d8c9a6..72a7d8397ea8 100644
---- a/pkgs/by-name/xp/xpra-html5/package.nix
-+++ b/pkgs/by-name/xp/xpra-html5/package.nix
-@@ -7,7 +7,7 @@
-   gitUpdater,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
--  name = "xpra-html5";
-+  pname = "xpra-html5";
-   version = "17.1";
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485908`
+Commit: `db5da97f1b564e472782bf5ed3e7450dae1744f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gridcoin-research
