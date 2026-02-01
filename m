@@ -1,160 +1,46 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support: set pname and version
-Date: Sun, 01 Feb 2026 21:48:03 +0000
-Message-ID: <486003.c3832119113@nixpkgs.nixlore.dev>
-In-Reply-To: <486003@nixpkgs.nixlore.dev>
-References: <486003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glslviewer: 3.2.4 -> 3.5.1
+Date: Sun, 01 Feb 2026 21:49:49 +0000
+Message-ID: <486048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486003#issuecomment-3832119113
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486048
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh
-nix eval --impure --expr "let
-  pkgs = import ./. {};
+## Things done
 
-  inherit (pkgs) lib;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  pred = hattr: let
-      h = traverse hattr;
-    in
-      lib.hasAttr \"pname\" h
-      && lib.hasAttr \"version\" h;
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  traverse = attrpath:
-    lib.lists.foldl
-      (attrs: name: if lib.hasAttr name attrs then attrs.\${name} else { })
-      pkgs
-      (lib.splitString \".\" attrpath);
-  in
-  (builtins.filter pred [ $(         \
-    cat issue-485742-description.txt \
-    | grep "Hook$"                   \
-    | grep -Po "(\w|[.])+"           \
-    | xargs -i echo "\"{}\""         \
-    | tr '\n' ' '                    \
-  )]) " --json
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-```
-[
-  "__flattenIncludeHackHook",
-  "addBinToPathHook",
-  "autoPatchcilHook",
-  "autoPatchelfHook",
-  "autoreconfHook",
-  "breakpointHook",
-  "bsdSetupHook",
-  "ctestCheckHook",
-  "cudaPackages.markForCudatoolkitRootHook",
-  "cudaPackages.setupCudaHook",
-  "dartHooks.dartBuildHook",
-  "dartHooks.dartConfigHook",
-  "dartHooks.dartFixupHook",
-  "dartHooks.dartInstallHook",
-  "darwin.autoSignDarwinBinariesHook",
-  "darwin.xcodeProjectCheckHook",
-  "dieHook",
-  "dotnetCorePackages.autoPatchcilHook",
-  "dotnetCorePackages.nugetPackageHook",
-  "ensureNewerSourcesForZipFilesHook",
-  "gitSetupHook",
-  "gogUnpackHook",
-  "hareHook",
-  "kdePackages.wrapQtAppsHook",
-  "libcosmicAppHook",
-  "libsForQt5.qt5.wrapQtAppsHook",
-  "libsForQt5.wrapQtAppsHook",
-  "lua51Packages.luarocksCheckHook",
-  "lua52Packages.luarocksCheckHook",
-  "lua53Packages.luarocksCheckHook",
-  "lua54Packages.luarocksCheckHook",
-  "luaPackages.luarocksCheckHook",
-  "luajitPackages.luarocksCheckHook",
-  "memcachedTestHook",
-  "mesonEmulatorHook",
-  "mpiCheckPhaseHook",
-  "npmHooks.npmBuildHook",
-  "npmHooks.npmConfigHook",
-  "npmHooks.npmInstallHook",
-  "octavePackages.writeRequiredOctavePackagesHook",
-  "patchPpdFilesHook",
-  "plasma5Packages.qt5.wrapQtAppsHook",
-  "plasma5Packages.wrapQtAppsHook",
-  "postgresqlTestHook",
-  "python313Packages.condaInstallHook",
-  "python313Packages.condaUnpackHook",
-  "python313Packages.eggBuildHook",
-  "python313Packages.eggInstallHook",
-  "python313Packages.eggUnpackHook",
-  "python313Packages.pipBuildHook",
-  "python313Packages.pipInstallHook",
-  "python313Packages.pypaBuildHook",
-  "python313Packages.pypaInstallHook",
-  "python313Packages.pytest7CheckHook",
-  "python313Packages.pytest8_3CheckHook",
-  "python313Packages.pytestCheckHook",
-  "python313Packages.pythonCatchConflictsHook",
-  "python313Packages.pythonImportsCheckHook",
-  "python313Packages.pythonNamespacesHook",
-  "python313Packages.pythonOutputDistHook",
-  "python313Packages.pythonRecompileBytecodeHook",
-  "python313Packages.pythonRelaxDepsHook",
-  "python313Packages.pythonRemoveBinBytecodeHook",
-  "python313Packages.pythonRemoveTestsDirHook",
-  "python313Packages.pythonRuntimeDepsCheckHook",
-  "python313Packages.setuptoolsBuildHook",
-  "python313Packages.sphinxHook",
-  "python313Packages.unittestCheckHook",
-  "python313Packages.venvShellHook",
-  "python313Packages.wheelUnpackHook",
-  "python314Packages.condaInstallHook",
-  "python314Packages.condaUnpackHook",
-  "python314Packages.eggBuildHook",
-  "python314Packages.eggInstallHook",
-  "python314Packages.eggUnpackHook",
-  "python314Packages.pipBuildHook",
-  "python314Packages.pipInstallHook",
-  "python314Packages.pypaBuildHook",
-  "python314Packages.pypaInstallHook",
-  "python314Packages.pytest7CheckHook",
-  "python314Packages.pytest8_3CheckHook",
-  "python314Packages.pytestCheckHook",
-  "python314Packages.pythonCatchConflictsHook",
-  "python314Packages.pythonImportsCheckHook",
-  "python314Packages.pythonNamespacesHook",
-  "python314Packages.pythonOutputDistHook",
-  "python314Packages.pythonRecompileBytecodeHook",
-  "python314Packages.pythonRelaxDepsHook",
-  "python314Packages.pythonRemoveBinBytecodeHook",
-  "python314Packages.pythonRemoveTestsDirHook",
-  "python314Packages.pythonRuntimeDepsCheckHook",
-  "python314Packages.setuptoolsBuildHook",
-  "python314Packages.sphinxHook",
-  "python314Packages.unittestCheckHook",
-  "python314Packages.venvShellHook",
-  "python314Packages.wheelUnpackHook",
-  "qt5.wrapQtAppsHook",
-  "qt6.wrapQtAppsHook",
-  "qt6Packages.wrapQtAppsHook",
-  "redisTestHook",
-  "sphinxHook",
-  "stripJavaArchivesHook",
-  "tclPackages.tclPackageHook",
-  "udevCheckHook",
-  "updateAutotoolsGnuConfigScriptsHook",
-  "versionCheckHook",
-  "wafHook",
-  "wrapGAppsNoGuiHook",
-  "wrapGNUstepAppsHook",
-  "writableTmpDirAsHomeHook",
-  "xcbuildHook",
-  "xorg.wrapWithXFileSearchPathHook",
-  "yarnBuildHook",
-  "yarnConfigHook",
-  "yarnInstallHook"
-]
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486048
+base-commit: 9229f33d826ddcb8d42bc5f48fd0b2fbe3df7573
