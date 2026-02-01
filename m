@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmpc: update website, install desktop file
-Date: Sun, 01 Feb 2026 21:23:54 +0000
-Message-ID: <486031.r3736656212@nixpkgs.nixlore.dev>
-In-Reply-To: <486031@nixpkgs.nixlore.dev>
-References: <486031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-01-24 -> 0-unstable-2026-01-31
+Date: Sun, 01 Feb 2026 21:24:05 +0000
+Message-ID: <485783.r3736670101@nixpkgs.nixlore.dev>
+In-Reply-To: <485783@nixpkgs.nixlore.dev>
+References: <485783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486031#pullrequestreview-3736656212
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485783#pullrequestreview-3736670101
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Oops, sorry for missing your comment! Thanks for making this PR.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
