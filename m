@@ -1,45 +1,49 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] surge-XT: move NIX_LDFLAGS into env for structuredAttrs
-Date: Sun, 01 Feb 2026 22:31:45 +0000
-Message-ID: <486066.patch.95fa78dc23c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] svnfs: move NIX_LDFLAGS into env for structuredAttrs
+Date: Sun, 01 Feb 2026 22:31:46 +0000
+Message-ID: <486066.patch.38791474f57a@nixpkgs.nixlore.dev>
 In-Reply-To: <486066@nixpkgs.nixlore.dev>
 References: <486066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/95fa78dc23c697f548a55d96f92f4b6704ccc773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486066/commits/38791474f57a8968637d27e70f1016723bf8436d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/surge-XT/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/by-name/sv/svnfs/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/su/surge-XT/package.nix b/pkgs/by-name/su/surge-XT/package.nix
-index 82ec458255eb..daee093f35c0 100644
---- a/pkgs/by-name/su/surge-XT/package.nix
-+++ b/pkgs/by-name/su/surge-XT/package.nix
-@@ -77,15 +77,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/sv/svnfs/package.nix b/pkgs/by-name/sv/svnfs/package.nix
+index 2c07913c63d2..d955b25b5a41 100644
+--- a/pkgs/by-name/sv/svnfs/package.nix
++++ b/pkgs/by-name/sv/svnfs/package.nix
+@@ -41,12 +41,20 @@ stdenv.mkDerivation (finalAttrs: {
+     export LD_LIBRARY_PATH=${subversion.out}/lib
+   '';
  
-   # JUCE dlopen's these at runtime, crashes without them
--  NIX_LDFLAGS = (
--    toString [
--      "-lX11"
--      "-lXext"
--      "-lXcursor"
--      "-lXinerama"
--      "-lXrandr"
--    ]
--  );
-+  env.NIX_LDFLAGS = toString [
-+    "-lX11"
-+    "-lXext"
-+    "-lXcursor"
-+    "-lXinerama"
-+    "-lXrandr"
-+  ];
+-  # -fcommon: workaround build failure on -fno-common toolchains like upstream
+-  # gcc-10. Otherwise build fails as:
+-  #   ld: svnclient.o:/build/svnfs-0.4/src/svnfs.h:40: multiple definition of
+-  #     `dirbuf'; svnfs.o:/build/svnfs-0.4/src/svnfs.h:40: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-I ${subversion.dev}/include/subversion-1 -fcommon";
+-  NIX_LDFLAGS = "-lsvn_client-1 -lsvn_subr-1";
++  env = {
++    # -fcommon: workaround build failure on -fno-common toolchains like upstream
++    # gcc-10. Otherwise build fails as:
++    #   ld: svnclient.o:/build/svnfs-0.4/src/svnfs.h:40: multiple definition of
++    #     `dirbuf'; svnfs.o:/build/svnfs-0.4/src/svnfs.h:40: first defined here
++    NIX_CFLAGS_COMPILE = toString [
++      "-I ${subversion.dev}/include/subversion-1"
++      "-fcommon"
++    ];
++    NIX_LDFLAGS = toString [
++      "-lsvn_client-1"
++      "-lsvn_subr-1"
++    ];
++  };
  
-   passthru = {
-     rev-prefix = "release_xt_";
+   meta = {
+     description = "FUSE filesystem for accessing Subversion repositories";
