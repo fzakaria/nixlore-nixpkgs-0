@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: add update script
-Date: Sun, 01 Feb 2026 18:34:14 +0000
-Message-ID: <474857.closed.1769970854@nixpkgs.nixlore.dev>
-In-Reply-To: <474857@nixpkgs.nixlore.dev>
-References: <474857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htmldoc: 1.9.21 -> 1.9.23
+Date: Sun, 01 Feb 2026 23:10:25 +0000
+Message-ID: <474923.c3832241888@nixpkgs.nixlore.dev>
+In-Reply-To: <474923@nixpkgs.nixlore.dev>
+References: <474923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474857
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474923#issuecomment-3832241888
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 474923`
+Commit: `5119952d3115ef320038ed1546cabe0914103062`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- htmldoc
