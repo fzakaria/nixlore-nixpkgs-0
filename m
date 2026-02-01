@@ -1,31 +1,15 @@
-From: "Joscha Meyer" <joscha@schnipseljagd.org>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spideroak: 7.5.0 -> 7.5.2
-Date: Sun, 01 Feb 2026 20:39:06 +0000
-Message-ID: <486024.patch.549dfae91415@nixpkgs.nixlore.dev>
-In-Reply-To: <486024@nixpkgs.nixlore.dev>
-References: <486024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_yandex-music_5.63.1_=E2=86=92_5.84.1?=
+Date: Sun, 01 Feb 2026 20:41:00 +0000
+Message-ID: <485669.c3831972964@nixpkgs.nixlore.dev>
+In-Reply-To: <485669@nixpkgs.nixlore.dev>
+References: <485669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486024/commits/549dfae91415ae38d77eb7fed1d5f9a76bcfa444
-X-GitHub-Login: schnipseljagd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485669#issuecomment-3831972964
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spideroak/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sp/spideroak/package.nix b/pkgs/by-name/sp/spideroak/package.nix
-index 38fd69606ebc..bb344844ae9b 100644
---- a/pkgs/by-name/sp/spideroak/package.nix
-+++ b/pkgs/by-name/sp/spideroak/package.nix
-@@ -30,7 +30,7 @@ let
-     zlib
-   ];
- 
--  version = "7.5.0";
-+  version = "7.5.2";
- 
- in
- stdenv.mkDerivation {
+I've been trying to update it upstream version with [this](https://github.com/NixOS/nixpkgs/pull/455819), but comparing to community archived version it was almost unusable and CPU-consuming. Is that what we really need in nixpkgs?
