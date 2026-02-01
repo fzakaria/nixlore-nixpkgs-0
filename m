@@ -1,46 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Packages.hstspreload: migrate to finalAttrs
-Date: Sun, 01 Feb 2026 21:35:34 +0000
-Message-ID: <486043.patch.e61cc8a956bd@nixpkgs.nixlore.dev>
-In-Reply-To: <486043@nixpkgs.nixlore.dev>
-References: <486043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rmpc: update website, install desktop file
+Date: Sun, 01 Feb 2026 21:36:06 +0000
+Message-ID: <486031.c3832103556@nixpkgs.nixlore.dev>
+In-Reply-To: <486031@nixpkgs.nixlore.dev>
+References: <486031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486043/commits/e61cc8a956bd696b3a7237a8e7ac592d7c1b48de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486031#issuecomment-3832103556
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hstspreload/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-index 0e09e7937d4f..0b06fa5e0699 100644
---- a/pkgs/development/python-modules/hstspreload/default.nix
-+++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -5,7 +5,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "hstspreload";
-   version = "2026.2.1";
-   pyproject = true;
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "sethmlarson";
-     repo = "hstspreload";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-sqmzV9JJy71EF1wtLlKc98KGbe8gqsKaAq+VlqXK7kg=";
-   };
- 
-@@ -30,4 +30,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = [ ];
-   };
--}
-+})
+Oops, meant to wait for donovanglover before merging :)
