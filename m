@@ -1,40 +1,28 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merge-fmt: migrate to by-name
-Date: Sun, 01 Feb 2026 21:32:48 +0000
-Message-ID: <486040.c3832094488@nixpkgs.nixlore.dev>
-In-Reply-To: <486040@nixpkgs.nixlore.dev>
-References: <486040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: 1.1.5.5 -> 1.1.5.7
+Date: Sun, 01 Feb 2026 21:33:10 +0000
+Message-ID: <486032.c3832095537@nixpkgs.nixlore.dev>
+In-Reply-To: <486032@nixpkgs.nixlore.dev>
+References: <486032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486040#issuecomment-3832094488
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486032#issuecomment-3832095537
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 486040`
-Commit: [`f78b80bb554269956bbbc2c3f6daab23efc2e60a`](https://github.com/NixOS/nixpkgs/commit/f78b80bb554269956bbbc2c3f6daab23efc2e60a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f78b80bb554269956bbbc2c3f6daab23efc2e60a..pull/486040/head))
-Merge: [`caf2a33d0a91f5e57a45e13aacac018d767719f2`](https://github.com/NixOS/nixpkgs/commit/caf2a33d0a91f5e57a45e13aacac018d767719f2)
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21570554701
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
