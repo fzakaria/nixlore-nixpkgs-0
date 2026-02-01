@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mpv
-Date: Sun, 01 Feb 2026 10:15:54 +0000
-Message-ID: <485876.c3830815606@nixpkgs.nixlore.dev>
-In-Reply-To: <485876@nixpkgs.nixlore.dev>
-References: <485876@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Sun, 01 Feb 2026 10:16:20 +0000
+Message-ID: <485742.c3830816388@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485876#issuecomment-3830815606
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3830816388
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try `master`? Swift on darwin [builds again on Hydra](https://hydra.nixos.org/job/nixpkgs/unstable/swift.aarch64-darwin/all) after #485174 got merged. See also #483584.
-
-Accessing the logs requires authentication btw.
+https://github.com/NixOS/nixpkgs/pull/485887 can be added to the list (also for `tsm-client-withGui`)
