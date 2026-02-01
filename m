@@ -1,19 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq.withPackages: document use with language servers
-Date: Sun, 01 Feb 2026 20:57:10 +0000
-Message-ID: <486028.r3736640050@nixpkgs.nixlore.dev>
-In-Reply-To: <486028@nixpkgs.nixlore.dev>
-References: <486028@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_yt-dlp_2025.12.08_=E2=86=92_2026.01.31?=
+Date: Sun, 01 Feb 2026 20:57:17 +0000
+Message-ID: <486015.c3832016857@nixpkgs.nixlore.dev>
+In-Reply-To: <486015@nixpkgs.nixlore.dev>
+References: <486015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486028#pullrequestreview-3736640050
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486015#issuecomment-3832016857
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See #485127 and #485795. Please search for existing PRs before opening an issue.
 
-Thanks!
-
-Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
+You can track the progress of those PR by various tools, e.g. https://nixpkgs-tracker.ocfox.me/?pr=485795
