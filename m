@@ -1,53 +1,40 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] ueransim: backport `gcc-15` fix
-Date: Sun, 01 Feb 2026 07:40:27 +0000
-Message-ID: <485860.patch.e1771bfdae59@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] dprint-plugins.dprint-plugin-biome: 0.11.11 -> 0.11.12
+Date: Sun, 01 Feb 2026 07:40:28 +0000
+Message-ID: <485860.patch.f2aab600af28@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/e1771bfdae59d2647a35c8b7e0d705e5194aa314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/f2aab600af282f6732c045d1fc8520ae0447ca2b
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/320137255:
-
-    /build/source/src/ext/yaml-cpp/emitterutils.cpp:221:11: error: 'uint16_t' was not declared in this scope
-      221 | std::pair<uint16_t, uint16_t> EncodeUTF16SurrogatePair(int codePoint) {
-          |           ^~~~~~~~
 ---
- pkgs/by-name/ue/ueransim/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ue/ueransim/package.nix b/pkgs/by-name/ue/ueransim/package.nix
-index deee199ecad7..d57896a7c0f8 100644
---- a/pkgs/by-name/ue/ueransim/package.nix
-+++ b/pkgs/by-name/ue/ueransim/package.nix
-@@ -4,6 +4,7 @@
-   cmake,
-   pkg-config,
-   fetchFromGitHub,
-+  fetchpatch,
-   lksctp-tools,
-   iproute2,
-   unstableGitUpdater,
-@@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8OxJzEcpFT6e/nQw1VK9kBdw9ulXedCpUEaBxIAN9cA=";
+diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
+index 92353e205628..214565596c21 100644
+--- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
++++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
+@@ -1,7 +1,7 @@
+ { mkDprintPlugin }:
+ mkDprintPlugin {
+   description = "Biome (JS/TS/JSON) wrapper plugin";
+-  hash = "sha256-RQAApULPcEGBUeEUZsJic1yEkmP5XMzbzazfSc5e1uw=";
++  hash = "sha256-C25GgxvZVRhmjEdoMkDy8mV9wD/Gu9OK7fCs4kQiQdk=";
+   initConfig = {
+     configExcludes = [ "**/node_modules" ];
+     configKey = "biome";
+@@ -17,6 +17,6 @@ mkDprintPlugin {
    };
- 
-+  patches = [
-+    # Fix gcc-15 build failure:
-+    #   https://github.com/aligungr/UERANSIM/pull/777
-+    (fetchpatch {
-+      name = "gcc-15.patch";
-+      url = "https://github.com/aligungr/UERANSIM/commit/8ffce535a11b63f688552c5c81f7d3ac793f47de.patch";
-+      hash = "sha256-w2T7PTR/ELNf9sre/GoHqZQb9A8k54cTKoce/RZ7XCU=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+   pname = "dprint-plugin-biome";
+   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
+-  url = "https://plugins.dprint.dev/biome-0.11.11.wasm";
+-  version = "0.11.11";
++  url = "https://plugins.dprint.dev/biome-0.11.12.wasm";
++  version = "0.11.12";
+ }
