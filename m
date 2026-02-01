@@ -1,32 +1,48 @@
-From: "bahrom04" <116780481+bahrom04@users.noreply.github.com>
+From: "Stefan Nuernberger" <kabelfrickler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] e-imzo: remove redundant dot
-Date: Sun, 01 Feb 2026 07:40:38 +0000
-Message-ID: <485860.patch.5d7a5bc14ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] doc/tauri: document hook dontTauriFixup
+Date: Sun, 01 Feb 2026 07:40:39 +0000
+Message-ID: <485860.patch.ebffc50a8704@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/5d7a5bc14ee6e21027c75fcfa4df30b492761760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/ebffc50a87044608c86b6fb4e878498ad6215c9d
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/by-name/e-/e-imzo/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/hooks/tauri.section.md | 4 ++++
+ doc/redirects.json         | 3 +++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/e-/e-imzo/package.nix b/pkgs/by-name/e-/e-imzo/package.nix
-index f90dc548ffd0..1c54c0a142bf 100644
---- a/pkgs/by-name/e-/e-imzo/package.nix
-+++ b/pkgs/by-name/e-/e-imzo/package.nix
-@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-           pcsclite
-         ]
-       }" \
--      --add-flags "-Dsun.security.smartcardio.library=${pcsclite.lib}/lib/libpcsclite.${stdenvNoCC.hostPlatform.extensions.sharedLibrary}" \
-+      --add-flags "-Dsun.security.smartcardio.library=${pcsclite.lib}/lib/libpcsclite${stdenvNoCC.hostPlatform.extensions.sharedLibrary}" \
-       --add-flags "-jar $out/lib/e-imzo/E-IMZO.jar"
+diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+index 6804e4b5a055..0eb1740644b4 100644
+--- a/doc/hooks/tauri.section.md
++++ b/doc/hooks/tauri.section.md
+@@ -79,6 +79,10 @@ The [bundle type](https://tauri.app/v1/guides/building/) to build.
  
-     runHook postInstall
+ Disables using `tauriBuildHook`.
+ 
++#### `dontTauriFixup` {#dont-tauri-fixup}
++
++Disables the `tauriFixupHook` pre fixup phase.
++
+ #### `dontTauriInstall` {#dont-tauri-install}
+ 
+ Disables using `tauriInstallPostBuildHook` and `tauriInstallHook`.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 47e81a920cda..05275eb771a0 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -2671,6 +2671,9 @@
+   "dont-tauri-build": [
+     "index.html#dont-tauri-build"
+   ],
++  "dont-tauri-fixup": [
++    "index.html#dont-tauri-fixup"
++  ],
+   "dont-tauri-install": [
+     "index.html#dont-tauri-install"
+   ],
