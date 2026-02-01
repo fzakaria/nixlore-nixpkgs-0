@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sandorex" <sandorex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.36.5 -> 2.37.0
-Date: Sun, 01 Feb 2026 19:22:35 +0000
-Message-ID: <486005.patch.92be9dbb4609@nixpkgs.nixlore.dev>
-In-Reply-To: <486005@nixpkgs.nixlore.dev>
-References: <486005@nixpkgs.nixlore.dev>
+Subject: fetchurl: crash when hash is too long
+Date: Sun, 01 Feb 2026 19:24:01 +0000
+Message-ID: <486006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486005/commits/92be9dbb46093766ed08d935937f6c970a0f97ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486006
+X-GitHub-Login: sandorex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have found this by accident when trying to package an application and it managed to reproduce it in repl
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index f032edfc7776..9a07cf8e1be0 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule rec {
-   pname = "bitrise";
--  version = "2.36.5";
-+  version = "2.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${version}";
--    hash = "sha256-cVWlqVtukRD/ojjcRM6F/4wnhrlTTqQEJqc9NoW7gFw=";
-+    hash = "sha256-CxWFqrgj/oYsD3yBjR4fdh7FSAaGZnbC6OB9H1VH+m0=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+When ran as part of a derivation it is a silent crash with exit code of 1 and no messages at all
+```
+% nix build .#QuickPiperAudiobook
+% nix log .#QuickPiperAudiobook
+```
+```
+% nix repl
+Nix 2.31.2
+Type :? for help.
+nix-repl> nixpkgs = import <nixpkgs> {}
+
+nix-repl> nixpkgs.fetchurl { url = "?"; hash = "sha256-827c5b7ad0db879a291b52af5787c903921c91ffdab6cdafc9744b4a4e6c8a3"; }
+error: boost::too_few_args: format-string referred to more arguments than were passed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/486006
