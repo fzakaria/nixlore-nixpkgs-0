@@ -1,52 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] windsurf: 1.13.13 -> 1.9544.26
-Date: Sun, 01 Feb 2026 07:40:31 +0000
-Message-ID: <485860.patch.74670a2ab47e@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.calysto-scheme: drop
+Date: Sun, 01 Feb 2026 07:40:32 +0000
+Message-ID: <485860.patch.3c4bc62336e1@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/74670a2ab47e9f77c6b7317e54d643c1394f8a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/3c4bc62336e1f5e0a48282edabc521a3a519df04
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/calysto-scheme/default.nix | 38 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/calysto-scheme/default.nix
 
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index 171839095720..96a3a0a23ee2 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.13.13",
-+    "version": "1.9544.26",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/ca71c32d680a52e5f4726f9fcfa5a38efb09ff4c/Windsurf-darwin-arm64-1.13.13.zip",
--    "sha256": "97cb94e35f04e233f0c134340ba3ac0a239e9c345fabeaf0fbd0e118605df988"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-darwin-arm64-1.9544.26.zip",
-+    "sha256": "1809bae6f96738a84f200f6f8d6cd4715094bc706cae85a7524191827407c733"
-   },
-   "x86_64-darwin": {
--    "version": "1.13.13",
-+    "version": "1.9544.26",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/ca71c32d680a52e5f4726f9fcfa5a38efb09ff4c/Windsurf-darwin-x64-1.13.13.zip",
--    "sha256": "b4999a127aa4f6e1a57b78540109a49f1ec6437557c5c1e8351c5b3859237458"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-darwin-x64-1.9544.26.zip",
-+    "sha256": "14a0a46ff1ab0fec7fbc9eae3b550e00df1523b0b7a973ae595c5911f970a8ed"
-   },
-   "x86_64-linux": {
--    "version": "1.13.13",
-+    "version": "1.9544.26",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/ca71c32d680a52e5f4726f9fcfa5a38efb09ff4c/Windsurf-linux-x64-1.13.13.tar.gz",
--    "sha256": "34ca8e4a8a6485b5462067920b74088112595984306fb63501760eb5a62648fc"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-linux-x64-1.9544.26.tar.gz",
-+    "sha256": "8f5b5eed328f27875d7536dc09b4d6729bf10ea38b8a043e221c9434bda01170"
-   }
- }
+diff --git a/pkgs/development/python-modules/calysto-scheme/default.nix b/pkgs/development/python-modules/calysto-scheme/default.nix
+deleted file mode 100644
+index a514a15ea0d3..000000000000
+--- a/pkgs/development/python-modules/calysto-scheme/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  metakernel,
+-  pytestCheckHook,
+-  yasi,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "calysto-scheme";
+-  version = "1.4.8";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "Calysto";
+-    repo = "calysto_scheme";
+-    tag = "v${version}";
+-    hash = "sha256-gTBXdjm6Ry6DpjO9tP+acYxM+DQDh4dZQF+pyXrUCiI=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    yasi
+-    metakernel
+-  ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "calysto_scheme" ];
+-
+-  meta = {
+-    description = "Scheme kernel for Jupyter that can use Python libraries";
+-    homepage = "https://github.com/Calysto/calysto_scheme";
+-    changelog = "https://github.com/Calysto/calysto_scheme/blob/${src.rev}/ChangeLog.md";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index ae61ee837c80..f935df381695 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -96,6 +96,7 @@ mapAliases {
+   bugzilla = throw "'bugzilla' has been renamed to/replaced by 'python-bugzilla'"; # Converted to throw 2025-10-29
+   bunch = throw "bunch has been removed as it is unmaintained since inception"; # added 2025-05-31
+   bz2file = throw "'bz2file' has beem removed, as it was not longed maintained upstream since 2020"; # added 2025-08-26
++  calysto-scheme = throw "'calysto-scheme' has been removed as it is no longer maintained upstream"; # Added 2026-01-31
+   can = throw "'can' has been renamed to/replaced by 'python-can'"; # Converted to throw 2025-10-29
+   casbin = pycasbin; # added 2025-06-12
+   cchardet = throw "'cchardet' has been renamed to/replaced by 'faust-cchardet'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e220eefe448..5967b064372c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2418,8 +2418,6 @@ self: super: with self; {
+ 
+   calysto = callPackage ../development/python-modules/calysto { };
+ 
+-  calysto-scheme = callPackage ../development/python-modules/calysto-scheme { };
+-
+   camel-converter = callPackage ../development/python-modules/camel-converter { };
+ 
+   camelot = callPackage ../development/python-modules/camelot { };
