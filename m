@@ -1,39 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "madonius" <madonius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-rbw-x11: 1.5.1 -> 1.6.1
-Date: Sun, 01 Feb 2026 13:22:13 +0000
-Message-ID: <485932.patch.ef94c8eb9cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <485932@nixpkgs.nixlore.dev>
-References: <485932@nixpkgs.nixlore.dev>
+Subject: sogo: Configuring sogo does not enable TLS by default.
+Date: Sun, 01 Feb 2026 13:26:23 +0000
+Message-ID: <485933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485932/commits/ef94c8eb9cb0204c65358245064d4244cd1bba3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485933
+X-GitHub-Login: madonius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/rofi-rbw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ro/rofi-rbw/package.nix b/pkgs/by-name/ro/rofi-rbw/package.nix
-index 982bd791496b..ac78998a62ae 100644
---- a/pkgs/by-name/ro/rofi-rbw/package.nix
-+++ b/pkgs/by-name/ro/rofi-rbw/package.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rofi-rbw";
--  version = "1.5.1";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fdw";
-     repo = "rofi-rbw";
-     tag = finalAttrs.version;
--    hash = "sha256-Qdbz3UjWMCuJUzR6UMt/apt+OjMAr2U7uMtv9wxEZKE=";
-+    hash = "sha256-gV1rZg6GLk8xXJPmQ9TdrfvUv930R68PRiChmiT7MTs=";
-   };
- 
-   build-system = [
+- Stable (25.11)
+
+### Describe the bug
+
+When enabling the package TLS is not enabled by default, this, for me, was unexpected behaviour.
+
+### Steps to reproduce
+
+```nix
+{ config, pkgs, ... }:{
+  security.acme.acceptTerms = true;
+  security.acme.email = "acme@example.com";
+  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  services.postgresql.package = pkgs.postgresql_16;
+  services.sogo = {
+	enable = true;
+	vhostName = "sogo.example.com";
+	timezone = "Europe/Berlin";
+  };
+}
+```
+
+Makes sogo accessible through http://sogo.example.com
+
+Adding:
+```nix
+  services.nginx.virtualHosts."sogo.example.com".enableACME = true;
+  services.nginx.virtualHosts."sogo.example.com".forceSSL = true;
+```
+
+Fixes the issue
+
+### Expected behaviour
+
+Sogo should be made available through https:// by default.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.11 (Xantusia), 25.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.4`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/485933
