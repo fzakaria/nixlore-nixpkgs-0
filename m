@@ -1,31 +1,30 @@
-From: "Matthias Ahouansou" <matthias@ahouansou.cz>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rmpc: install desktop file
-Date: Sun, 01 Feb 2026 21:06:31 +0000
-Message-ID: <486031.patch.4604280a7b83@nixpkgs.nixlore.dev>
-In-Reply-To: <486031@nixpkgs.nixlore.dev>
-References: <486031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnstt: init at 0-unstable-2026-01-25
+Date: Sun, 01 Feb 2026 21:07:59 +0000
+Message-ID: <485967.rc2751961069@nixpkgs.nixlore.dev>
+In-Reply-To: <485967.patch.defcec98a543@nixpkgs.nixlore.dev>
+References: <485967@nixpkgs.nixlore.dev> <485967.patch.defcec98a543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486031/commits/4604280a7b835672a48ab2f4fe4a952309f1c5b2
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485967#discussion_r2751961069
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmpc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/dn/dnstt/package.nix b/pkgs/by-name/dn/dnstt/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +  vendorHash = "sha256-fWH2pwLRDemFZP3yqxG15YpvdtyIjJvpmLckhaloMvA=";
+> +  subPackages = [
+> +    "dnstt-server"
+> +    "dnstt-client"
+> +  ];
+> +  meta = {
+> +    description = "dnstt is a DNS tunnel that can use DNS over HTTPS (DoH) and DNS over TLS (DoT) resolvers.";
 
-diff --git a/pkgs/by-name/rm/rmpc/package.nix b/pkgs/by-name/rm/rmpc/package.nix
-index acc40374943d..bdee2c82a2de 100644
---- a/pkgs/by-name/rm/rmpc/package.nix
-+++ b/pkgs/by-name/rm/rmpc/package.nix
-@@ -38,6 +38,8 @@ rustPlatform.buildRustPackage rec {
-       --bash target/completions/rmpc.bash \
-       --fish target/completions/rmpc.fish \
-       --zsh target/completions/_rmpc
-+
-+    install -m 444 -D assets/rmpc.desktop $out/share/applications/rmpc.desktop
-   '';
- 
-   meta = {
+https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-description
+```suggestion
+    description = "A DNS tunnel that can use DNS over HTTPS (DoH) and DNS over TLS (DoT) resolvers";
+```
