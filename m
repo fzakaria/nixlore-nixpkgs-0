@@ -1,42 +1,15 @@
-From: "faukah" <fau@faukah.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dix: 1.4.1 -> 1.4.2
-Date: Sun, 01 Feb 2026 11:09:07 +0000
-Message-ID: <485898.patch.a02ee60408c6@nixpkgs.nixlore.dev>
-In-Reply-To: <485898@nixpkgs.nixlore.dev>
-References: <485898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: 0.13.4 -> 0.15.3
+Date: Sun, 01 Feb 2026 11:09:17 +0000
+Message-ID: <485792.c3830889756@nixpkgs.nixlore.dev>
+In-Reply-To: <485792@nixpkgs.nixlore.dev>
+References: <485792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485898/commits/a02ee60408c6ec379d669f726f8753327fddcbe1
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485792#issuecomment-3830889756
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/di/dix/package.nix b/pkgs/by-name/di/dix/package.nix
-index 78888ad84600..7893caee541a 100644
---- a/pkgs/by-name/di/dix/package.nix
-+++ b/pkgs/by-name/di/dix/package.nix
-@@ -7,16 +7,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dix";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "faukah";
-     repo = "dix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CcvPQ041W6FzGb4L9bBXgkY0iuXPzvNhcoSsXSvagzA=";
-+    hash = "sha256-5mn79jtV9gct4LdU5tdz7Q7GHTM2v0Cb2cso0A0dZX0=";
-   };
- 
--  cargoHash = "sha256-8yz9X+hz3dTCBgUTmx7XjRycAljYXZ4WYg7VYQdViDA=";
-+  cargoHash = "sha256-1DtxGaahPFGZcQMX8GHZ0jSpMqSRIGKE3pZSdCVoKnU=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+@NixOS/nixpkgs-merge-bot merge
