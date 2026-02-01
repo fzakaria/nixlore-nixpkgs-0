@@ -1,62 +1,68 @@
-From: "victorluft" <victorluft@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pam_u2f: fix usage with polkit 127
-Date: Sun, 01 Feb 2026 21:36:30 +0000
-Message-ID: <486044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polkit: fix polkit-agent-helper@ sandbox for pam_u2f
+Date: Sun, 01 Feb 2026 21:36:31 +0000
+Message-ID: <486044.patch.f3648de497a8@nixpkgs.nixlore.dev>
+In-Reply-To: <486044@nixpkgs.nixlore.dev>
+References: <486044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486044/commits/f3648de497a8dd75b83988cd3009e4e8e64e6db4
 X-GitHub-Login: victorluft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-polkit 127 switched to socket activation and a systemd unit for running polkit-agent-helper instead of SUID binaries, which broke at least pam_u2f and possibly other less commonly used pam modules that interact with hardware.
+polkit 127 switched to socket activation with a systemd unit for
+polkit-agent-helper that uses PrivateDevices=yes and ProtectHome=yes.
+This breaks pam_u2f (and potentially other PAM modules that interact
+with hardware), because:
 
-this PR adds a systemd service override for the polkit-agent-helper@ unit when both security.pam.u2f and security.polkit are enabled.
+- PrivateDevices=yes creates a private /dev without hidraw devices,
+  so FIDO tokens are inaccessible
+- ProtectHome=yes blocks reading ~/.config/Yubico/u2f_keys
+- StandardError=inherit causes polkit agents to misinterpret PAM
+  diagnostic output as protocol errors, resulting in tight
+  re-execution loops
 
-It makes the following changes:
-* `PrivateDevices` set to false, `DeviceAllow` includes `char-hidraw rw`: this allows access to the hidraw device for a yubikey or other fido token.
-* `DeviceAllow` includes `/dev/urandom r`: this allows pam_u2f to generate the fido challenge
-* `ProtectHome` set to `read-only`: this is necessary in the default config, when the file used for keys is at `$XDG_CONFIG_HOME/.config/Yubico/u2f_keys`. If preferred, I could probably come up with something where this is changed iff either settings.authfile is unset (resulting in this default) or is set to something that's a subdirectory of /home, though that last might be difficult to detect
-* `StandardError` set to `journal`: the default is inherit; if pam_u2f outputs to stderr (or if pscslite which it calls does), this results in both polkit agents I tested (hyprpolkitagent & KDE's) interpreting the unexpected output as the PAM module failing, and then re-executing it repeatedly in a moderately tight loop, which breaks the authentication flow somewhat.
+Fix by overriding these properties in the polkit module:
+- StandardError=journal unconditionally (benefits all PAM modules)
+- PrivateDevices/DeviceAllow/ProtectHome when pam_u2f is enabled
 
-I'm not sure the level of "why is this here" inline documentation that's expected, but happy to add that if relevant. I'm also not sure the mkForce is the correct approach, so happy to change any of that to whatever's idiomatic.
-
-I suspect that the `StandardError=journal` change is likely to result in other less commonly used pam modules breaking with polkit in a similar way, so it may be worthwhile to add that as an override in security.polkit instead? happy to do that in a separate commit if desired.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-- [x] tested that these changes are only applied iff security.pam.u2f and security.polkit are enabled, and validated functionality in multiple polkit agents without further changes
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Victor Luft <victor@luft.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486044
-base-commit: d7922c9d62c9b1332e7a1d3f94450a6692a9c8db
+ nixos/modules/security/polkit.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+index ca0a88246528..d4a99ba8a7b6 100644
+--- a/nixos/modules/security/polkit.nix
++++ b/nixos/modules/security/polkit.nix
+@@ -80,6 +80,28 @@ in
+ 
+     systemd.sockets."polkit-agent-helper".wantedBy = [ "sockets.target" ];
+ 
++    systemd.services."polkit-agent-helper@".serviceConfig = lib.mkMerge [
++      # The upstream unit inherits stderr to the polkit agent, which causes
++      # agent processes to misinterpret diagnostic output from PAM modules
++      # as protocol errors, resulting in tight re-execution loops.
++      { StandardError = "journal"; }
++
++      # The upstream unit uses PrivateDevices=yes and ProtectHome=yes,
++      # which prevents PAM modules from accessing hardware (e.g. FIDO
++      # tokens via /dev/hidraw*) or reading key files from home directories.
++      (lib.mkIf config.security.pam.u2f.enable {
++        # Override upstream PrivateDevices=yes to allow access to /dev/hidraw*
++        PrivateDevices = false;
++        DeviceAllow = [
++          "/dev/urandom r"
++          "char-hidraw rw"
++        ];
++        # Override upstream ProtectHome=yes so pam_u2f can read
++        # ~/.config/Yubico/u2f_keys (the default key file location)
++        ProtectHome = "read-only";
++      })
++    ];
++
+     # The polkit daemon reads action/rule files
+     environment.pathsToLink = [ "/share/polkit-1" ];
+ 
