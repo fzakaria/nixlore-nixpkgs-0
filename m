@@ -1,40 +1,55 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Andrew Voynov" <andrewvoynov.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] karing, clashmi: update removal reason
-Date: Sun, 01 Feb 2026 07:41:06 +0000
-Message-ID: <485860.patch.8d865b4e4773@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] i18n.inputMethod.ibus: add waylandFrontend option
+Date: Sun, 01 Feb 2026 07:41:07 +0000
+Message-ID: <485860.patch.16c9b5356eaf@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/8d865b4e47732164f640bb1b54df0a1eb12465fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/16c9b5356eaf3f96ee38163ba8e62c3fd3a9d142
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With this option GTK_IM_MODULE and QT_IM_MODULE env vars are not set.
+This is recommended by some popular Linux distributions. For instance,
+this will move IME candidate pane next to input field instead of on top
+of it in Firefox on GNOME, so you can see what you type.
 ---
- pkgs/top-level/aliases.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/i18n/input-method/ibus.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7839ee96c8c6..287bbf8e3094 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -471,7 +471,7 @@ mapAliases {
-   clang_15 = throw "clang_15 has been removed, as it is unmaintained and obsolete"; # Added 2025-08-12
-   clang_16 = throw "clang_16 has been removed, as it is unmaintained and obsolete"; # Added 2025-08-09
-   clang_17 = throw "clang_17 has been removed, as it is unmaintained and obsolete"; # Added 2025-08-09
--  clashmi = throw "'clashmi' has been removed, as it is unmaintained"; # Added 2026-01-31
-+  clashmi = throw "'clashmi' has been removed, as it is unmaintained in nixpkgs"; # Added 2026-01-31
-   clasp = throw "'clasp' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
-   cli-visualizer = throw "'cli-visualizer' has been removed as the upstream repository is gone"; # Added 2025-06-05
-   clima = throw "'clima' has been removed, as it has been unmaintained upstream since December 2024, use glow instead"; # Added 2026-01-01
-@@ -900,7 +900,7 @@ mapAliases {
-   kanidmWithSecretProvisioning_1_5 = throw "'kanidmWithSecretProvisioning_1_5' has been removed as it has reached end of life"; # Added 2026-01-29
-   kanidmWithSecretProvisioning_1_6 = throw "'kanidmWithSecretProvisioning_1_6' has been removed as it has reached end of life"; # Added 2026-01-29
-   kapitano = throw "'kapitano' has been removed, as it is unmaintained upstream"; # Added 2025-10-29
--  karing = throw "'karing' has been removed, as it is unmaintained"; # Added 2026-01-31
-+  karing = throw "'karing' has been removed, as it is unmaintained in nixpkgs"; # Added 2026-01-31
-   kbibtex = throw "'kbibtex' has been removed, as it is unmaintained upstream"; # Added 2025-08-30
-   kcli = throw "kcli has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-28
-   keepkey_agent = throw "'keepkey_agent' has been renamed to/replaced by 'keepkey-agent'"; # Converted to throw 2025-10-27
+diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
+index aec11b2362fc..4d5535d63e3e 100644
+--- a/nixos/modules/i18n/input-method/ibus.nix
++++ b/nixos/modules/i18n/input-method/ibus.nix
+@@ -56,6 +56,15 @@ in
+         example = lib.literalExpression ''"''${pkgs.kdePackages.plasma-desktop}/libexec/kimpanel-ibus-panel"'';
+         description = "Replace the IBus panel with another panel.";
+       };
++      waylandFrontend = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Use the Wayland input method frontend.
++          This doesn't set `GTK_IM_MODULE` and `QT_IM_MODULE` environment variables.
++          See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#GTK_IM_MODULE).
++        '';
++      };
+     };
+   };
+ 
+@@ -76,9 +85,11 @@ in
+     ];
+ 
+     environment.variables = {
++      XMODIFIERS = "@im=ibus";
++    }
++    // lib.optionalAttrs (!cfg.waylandFrontend) {
+       GTK_IM_MODULE = "ibus";
+       QT_IM_MODULE = "ibus";
+-      XMODIFIERS = "@im=ibus";
+     };
+ 
+     xdg.portal.extraPortals = lib.mkIf config.xdg.portal.enable [
