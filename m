@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.7.3 -> 2.7.4
-Date: Sun, 01 Feb 2026 02:20:17 +0000
-Message-ID: <485632.c3830101518@nixpkgs.nixlore.dev>
-In-Reply-To: <485632@nixpkgs.nixlore.dev>
-References: <485632@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
+Date: Sun, 01 Feb 2026 02:32:50 +0000
+Message-ID: <485742.c3830123523@nixpkgs.nixlore.dev>
+In-Reply-To: <485742@nixpkgs.nixlore.dev>
+References: <485742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485632#issuecomment-3830101518
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3830123523
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-25.11`:
-- #485811
+>  I am also wondering why do we have them listed as within the `packages.json`.
+
+Because they are derivations and exposed in the package set to consumers.
