@@ -1,53 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.podman: modernize
-Date: Sun, 01 Feb 2026 01:16:47 +0000
-Message-ID: <485789.patch.85cdbae26372@nixpkgs.nixlore.dev>
-In-Reply-To: <485789@nixpkgs.nixlore.dev>
-References: <485789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mingtest: set pname
+Date: Sun, 01 Feb 2026 01:17:41 +0000
+Message-ID: <485790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485789/commits/85cdbae26372a4437efe0e89672b366c070e4c08
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485790
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/podman/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+- #485742
 
-diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index e7beea049a9c..7dcd0c97c734 100644
---- a/pkgs/development/python-modules/podman/default.nix
-+++ b/pkgs/development/python-modules/podman/default.nix
-@@ -13,17 +13,15 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "podman";
-   version = "5.7.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-py";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5GbgqwsFBXE3kXdOpbbcmIEkj5FWNBqyWdq2tZQbvK8=";
-   };
- 
-@@ -71,8 +69,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python bindings for Podman's RESTful API";
-     homepage = "https://github.com/containers/podman-py";
--    changelog = "https://github.com/containers/podman-py/releases/tag/${src.tag}";
-+    changelog = "https://github.com/containers/podman-py/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/485790
+base-commit: 209556c0ed3ba78bcc20c3734fb53393600dbea6
