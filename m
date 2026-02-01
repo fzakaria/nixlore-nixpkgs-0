@@ -1,24 +1,85 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-25.11] rumdl: 0.1.2 -> 0.1.8
-Date: Sun, 01 Feb 2026 02:52:57 +0000
-Message-ID: <485818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] rumdl: 0.1.2 -> 0.1.6
+Date: Sun, 01 Feb 2026 02:52:58 +0000
+Message-ID: <485818.patch.e5f0e7beb8d7@nixpkgs.nixlore.dev>
+In-Reply-To: <485818@nixpkgs.nixlore.dev>
+References: <485818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485818/commits/e5f0e7beb8d7f575f83e9c3f41d32dc92910f241
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485206.
+Diff: https://github.com/rvben/rumdl/compare/v0.1.2...v0.1.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Releases:
+https://github.com/rvben/rumdl/releases/tag/v0.1.6
+https://github.com/rvben/rumdl/releases/tag/v0.1.5
+https://github.com/rvben/rumdl/releases/tag/v0.1.4
+https://github.com/rvben/rumdl/releases/tag/v0.1.3
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Shell completions were added in v0.1.6.
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 27958ff0f248d0128c3fef0698d4245ad796f369)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485818
-base-commit: 41e216c0ca66c83b12ab7a98cc326b5db01db646
+ pkgs/by-name/ru/rumdl/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 54e90b5a0490..37a2331ada8e 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -2,28 +2,34 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  installShellFiles,
+   gitMinimal,
++  stdenvNoCC,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.1.2";
++  version = "0.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8K+jZL/yo7ur5WD+5+L+ZHhFkhYo83brgD6Gg1Xo6js=";
++    hash = "sha256-n8rGccgwf0ybttAsYt6OrmFz/aH3TOHksLZMc/AqSv0=";
+   };
+ 
+-  cargoHash = "sha256-dpHV5+DJLsjwvLkxtXOS7CYUNKXW57o0O541pO8vN5U=";
++  cargoHash = "sha256-haRjTd7cp0eJnK4CUUVsZZumZ+SVS+TaR1PpkdOoNb4=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
+   ];
+ 
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
+   nativeCheckInputs = [
+     gitMinimal
+   ];
+@@ -35,6 +41,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--profile smoke"
+   ];
+ 
++  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
++    installShellCompletion --cmd rumdl \
++      --bash <("$out/bin/rumdl" completions bash) \
++      --fish <("$out/bin/rumdl" completions fish) \
++      --zsh <("$out/bin/rumdl" completions zsh)
++  '';
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
