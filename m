@@ -1,31 +1,15 @@
-From: "sandorex" <sandorex@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl: crash when hash is too long
-Date: Sun, 01 Feb 2026 19:24:01 +0000
-Message-ID: <486006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.monai: 1.5.1 -> 1.5.2
+Date: Sun, 01 Feb 2026 19:24:27 +0000
+Message-ID: <485754.merged.1769973867@nixpkgs.nixlore.dev>
+In-Reply-To: <485754@nixpkgs.nixlore.dev>
+References: <485754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486006
-X-GitHub-Login: sandorex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485754
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found this by accident when trying to package an application and it managed to reproduce it in repl
-
-When ran as part of a derivation it is a silent crash with exit code of 1 and no messages at all
-```
-% nix build .#QuickPiperAudiobook
-% nix log .#QuickPiperAudiobook
-```
-```
-% nix repl
-Nix 2.31.2
-Type :? for help.
-nix-repl> nixpkgs = import <nixpkgs> {}
-
-nix-repl> nixpkgs.fetchurl { url = "?"; hash = "sha256-827c5b7ad0db879a291b52af5787c903921c91ffdab6cdafc9744b4a4e6c8a3"; }
-error: boost::too_few_args: format-string referred to more arguments than were passed
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/486006
+Merged into master as fc523b6c2b0320bd0258fd1541b5b33350ebae0b.
