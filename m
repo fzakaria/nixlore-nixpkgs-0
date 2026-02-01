@@ -1,47 +1,38 @@
-From: "Karl Beecken" <karl@beecken.berlin>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] rathole: 0.5.0-unstable-2024-06-06 -> 0.5.0-unstable-2025-07-29
-Date: Sun, 01 Feb 2026 07:41:28 +0000
-Message-ID: <485860.patch.262133d9337b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] vacuum-go: 0.23.4 -> 0.23.5
+Date: Sun, 01 Feb 2026 07:41:29 +0000
+Message-ID: <485860.patch.a6a3a8b92745@nixpkgs.nixlore.dev>
 In-Reply-To: <485860@nixpkgs.nixlore.dev>
 References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/262133d9337b7a11410742bdca330cdbaf8f9b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/a6a3a8b92745d606a0f258279d2832fa811ca618
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rathole/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/va/vacuum-go/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rathole/package.nix b/pkgs/by-name/ra/rathole/package.nix
-index 303a5b6c5484..85785368ffb1 100644
---- a/pkgs/by-name/ra/rathole/package.nix
-+++ b/pkgs/by-name/ra/rathole/package.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+index 9148647c7d02..8ec3c76768b9 100644
+--- a/pkgs/by-name/va/vacuum-go/package.nix
++++ b/pkgs/by-name/va/vacuum-go/package.nix
+@@ -7,13 +7,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rathole";
--  version = "0.5.0-unstable-2024-06-06";
-+  version = "0.5.0-unstable-2025-07-29";
+ buildGoModule (finalAttrs: {
+   pname = "vacuum-go";
+-  version = "0.23.4";
++  version = "0.23.5";
  
    src = fetchFromGitHub {
--    owner = "rapiz1";
-+    owner = "rathole-org";
-     repo = "rathole";
--    rev = "be14d124a22e298d12d92e56ef4fec0e51517998";
-+    rev = "5a9dd6d939744859af322aeff7fd60f7483a68bc";
-     hash = "sha256-C0/G4JOZ4pTAvcKZhRHsGvlLlwAyWBQ0rMScLvaLSuA=";
+     owner = "daveshanley";
+     repo = "vacuum";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6Y41AHhvgYaUheeEjaKCslyni93BoG+WwvJgIuMp8lQ=";
++    hash = "sha256-ZRMhnmhuTCr3ulWLh4+yu1oyuyAFFoyuNNFTrzSW15I=";
    };
  
-@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Reverse proxy for NAT traversal";
--    homepage = "https://github.com/rapiz1/rathole";
-+    homepage = "https://github.com/rathole-org/rathole";
-     license = lib.licenses.asl20;
-     mainProgram = "rathole";
-     maintainers = with lib.maintainers; [
+   vendorHash = "sha256-kpW1i6LJUFMJArSHYMI4taTfAcfDH+E39GOBOKZFu+c=";
