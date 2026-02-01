@@ -1,41 +1,22 @@
-From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] teleport_18: 18.6.1 -> 18.6.5
-Date: Sun, 01 Feb 2026 07:41:26 +0000
-Message-ID: <485860.patch.3d0513c88fbe@nixpkgs.nixlore.dev>
-In-Reply-To: <485860@nixpkgs.nixlore.dev>
-References: <485860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: Use systemd-tpm2-clear.service only if withTpm2Units
+Date: Sun, 01 Feb 2026 07:41:27 +0000
+Message-ID: <485842.r3735144607@nixpkgs.nixlore.dev>
+In-Reply-To: <485842@nixpkgs.nixlore.dev>
+References: <485842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860/commits/3d0513c88fbe180a98a8ce93e092e6b2b40fbd44
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485842#pullrequestreview-3735144607
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/tag/v18.6.4 https://github.com/gravitational/teleport/releases/tag/v18.6.5
-Diff: https://github.com/gravitational/teleport/compare/v18.6.1...v18.6.5
----
- pkgs/by-name/te/teleport_18/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
-index e778fbda34df..bd243ebb758d 100644
---- a/pkgs/by-name/te/teleport_18/package.nix
-+++ b/pkgs/by-name/te/teleport_18/package.nix
-@@ -7,11 +7,11 @@
- }:
- 
- buildTeleport {
--  version = "18.6.1";
--  hash = "sha256-Jtjy2qmlm7zsl0a8o4/4jWdnse1yFR++oq3FcDuQOJo=";
--  vendorHash = "sha256-PW8UP1YuUssw//1qb3oUN/FrbLUwt6D+c4q6jrm09Xk=";
--  pnpmHash = "sha256-xjAqyReWRdty67LWaNX1jG4/uCeQtUMH/BKLIHUx6+0=";
--  cargoHash = "sha256-ia4We4IfIkqz82aFMVvXdzjDXw0w+OJSPVdutfau6PA=";
-+  version = "18.6.5";
-+  hash = "sha256-xNdNyWpH1NpF8O9BLsiov3mmnrXXr/kbi2zbEaGDGNg=";
-+  vendorHash = "sha256-sXBCfzVjffSyPDIxmAWFp1WINmMPV1HRx9O6JkOgqLM=";
-+  pnpmHash = "sha256-aHiBD/GYK5zal2NeBzaDEftzruPwoSwARz/2uuqyKlY=";
-+  cargoHash = "sha256-tp+xxa+sYQpvgD2Yv/W0hegRpUubBeFpdngRyByNxJc=";
- 
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_99;
-   buildGoModule = buildGo124Module;
+The PR's base branch is set to `master`, but 9 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto cde0926ad2d7745974618ee2314d3331c47c93f3 2cae35bf0655827b9fd18acce82f7b11dfe1efdf
+  git push --force-with-lease
+  ```
