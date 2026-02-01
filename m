@@ -1,21 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
-Date: Sun, 01 Feb 2026 10:04:44 +0000
-Message-ID: <479811.rc2750963867@nixpkgs.nixlore.dev>
-In-Reply-To: <479811.patch.2ad0526c76ba@nixpkgs.nixlore.dev>
-References: <479811@nixpkgs.nixlore.dev> <479811.patch.2ad0526c76ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: fix sshd.conf check referencing package's extra outputs
+Date: Sun, 01 Feb 2026 18:14:12 +0000
+Message-ID: <479779.r3736395254@nixpkgs.nixlore.dev>
+In-Reply-To: <479779@nixpkgs.nixlore.dev>
+References: <479779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2750963867
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479779#pullrequestreview-3736395254
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix b/pkgs/by-name/pa/pandoralauncher-unwrapped/package.nix
+Approved.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+I've not dug into all the underlying logic for `system.checks`, but this seems like a sensible and safe change to me.
 
-This should be `tag` now instead of `rev` :)
+Reviewed-by: me-and <me-and@users.noreply.github.com>
