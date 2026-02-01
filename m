@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] migrate-to-uv: 0.8.0 -> 0.10.0
-Date: Sun, 01 Feb 2026 08:33:30 +0000
-Message-ID: <483865.merged.1769934810@nixpkgs.nixlore.dev>
-In-Reply-To: <483865@nixpkgs.nixlore.dev>
-References: <483865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] livekit-cli: 1.5.1 -> 2.13.1; modernize
+Date: Sun, 01 Feb 2026 09:48:44 +0000
+Message-ID: <483965.c3830744409@nixpkgs.nixlore.dev>
+In-Reply-To: <483965@nixpkgs.nixlore.dev>
+References: <483965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483865
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483965#issuecomment-3830744409
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f41a534040d19e0ab71d50b962bf45842560f74.
+You're not in the maintainers list, I cannot add you to the maintainers. I'd say we get this merged, and afterwards you open a pr adding yourself. :)
