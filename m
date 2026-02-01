@@ -1,17 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: alanpearce -> alinnow
-Date: Sun, 01 Feb 2026 15:34:00 +0000
-Message-ID: <485952.r3735951054@nixpkgs.nixlore.dev>
-In-Reply-To: <485952@nixpkgs.nixlore.dev>
-References: <485952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various repart image simplifications
+Date: Sun, 01 Feb 2026 15:35:32 +0000
+Message-ID: <485954.rc2751421005@nixpkgs.nixlore.dev>
+In-Reply-To: <485954.patch.5b822cf49fad@nixpkgs.nixlore.dev>
+References: <485954@nixpkgs.nixlore.dev> <485954.patch.5b822cf49fad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485952#pullrequestreview-3735951054
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954#discussion_r2751421005
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
+> @@ -74,17 +69,21 @@
+> [...]
+>      };
+>  
+> +  nodes.machine = {
+> +    system.image.version = "1";
+> +  };
+> +
+> +  # Test that building without a version number works
+> +  nodes.without-version = { };
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+What is this?
+
+It doesn't do anything.
