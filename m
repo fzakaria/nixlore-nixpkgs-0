@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] benthos: 4.57.1 -> 4.63.1
-Date: Sat, 31 Jan 2026 23:05:24 +0000
-Message-ID: <457297.merged.1769900724@nixpkgs.nixlore.dev>
-In-Reply-To: <457297@nixpkgs.nixlore.dev>
-References: <457297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpaqfranz: 63.5 -> 63.8
+Date: Sun, 01 Feb 2026 08:45:47 +0000
+Message-ID: <457401.merged.1769935547@nixpkgs.nixlore.dev>
+In-Reply-To: <457401@nixpkgs.nixlore.dev>
+References: <457401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457401
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd3ff2c32cb99138ab8865e135c3479ebb16409d.
+Merged into master as 6641f98c79a4baed17b82c846b4b12092818c421.
