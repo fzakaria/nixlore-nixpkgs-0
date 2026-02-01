@@ -1,62 +1,57 @@
-From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
+From: "encode42" <me@encode42.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] flake.nix: exclude armv7l-linux and powerpc64le-linux from checks, devShells and formatter
-Date: Sun, 01 Feb 2026 20:33:24 +0000
-Message-ID: <486021.patch.73500efd57b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] modrinth-app-unwrapped: 0.10.26 -> 0.10.27
+Date: Sun, 01 Feb 2026 20:33:25 +0000
+Message-ID: <486021.patch.86aa5c2d1bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <486021@nixpkgs.nixlore.dev>
 References: <486021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/73500efd57b919a159c573ea10b36412bbfe9569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486021/commits/86aa5c2d1bf406d183f6f3aaeaf93811b83e6ce0
 X-GitHub-Login: schnipseljagd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, like with db1b484d986440256b32c898dd44985bf98401c0, the `nix
-flake check` checks fail.
-
-Same story as in ccb779782ccb471954971697fcdf1c2331cd906b for devShells.
-Though here `nix flake check` is how I noticed the issue.
-
-(cherry picked from commit 61cc80c863a19713e07d7041878e573d3c5b72a7)
+(cherry picked from commit f69b42058d65a8bb5fad2e510bd8ab81b5760a38)
 ---
- flake.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/flake.nix b/flake.nix
-index 1bac7569d3ea..beced0fef048 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -116,6 +116,10 @@
-               && !self.legacyPackages.${system}.stdenv.targetPlatform.isPower64
-               # Exclude armv6l-linux because "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
-               && system != "armv6l-linux"
-+              # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
-+              && system != "armv7l-linux"
-+              # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
-+              && system != "powerpc64le-linux"
-               # Exclude riscv64-linux because "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
-               && system != "riscv64-linux"
-             )
-@@ -165,6 +169,10 @@
-             (
-               # Exclude armv6l-linux because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
-               system != "armv6l-linux"
-+              # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
-+              && system != "armv7l-linux"
-+              # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
-+              && system != "powerpc64le-linux"
-               # Exclude riscv64-linux because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
-               && system != "riscv64-linux"
-               # Exclude x86_64-freebsd because "Package ‘ghc-9.6.6’ in .../pkgs/development/compilers/ghc/common-hadrian.nix:579 is not available on the requested hostPlatform"
-@@ -182,6 +190,10 @@
-         system: _:
-         # Exclude armv6l-linux because "cannot bootstrap GHC on this platform ('armv6l-linux' with libc 'defaultLibc')"
-         system != "armv6l-linux"
-+        # Exclude armv7l-linux because "cannot bootstrap GHC on this platform ('armv7l-linux' with libc 'defaultLibc')"
-+        && system != "armv7l-linux"
-+        # Exclude powerpc64le-linux because "cannot bootstrap GHC on this platform ('powerpc64le-linux' with libc 'defaultLibc')"
-+        && system != "powerpc64le-linux"
-         # Exclude riscv64-linux because "cannot bootstrap GHC on this platform ('riscv64-linux' with libc 'defaultLibc')"
-         && system != "riscv64-linux"
-         # Exclude x86_64-freebsd because "Package ‘go-1.22.12-freebsd-amd64-bootstrap’ in /nix/store/0yw40qnrar3lvc5hax5n49abl57apjbn-source/pkgs/development/compilers/go/binary.nix:50 is not available on the requested hostPlatform"
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 9d48a6b9a640..f81de2faec95 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -31,13 +31,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "modrinth-app-unwrapped";
+-  version = "0.10.26";
++  version = "0.10.27";
+ 
+   src = fetchFromGitHub {
+     owner = "modrinth";
+     repo = "code";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1C0BCbDJ6/nYzWEL5UA9GQW4vSo4ZfP6BuA3i4JoiuY=";
++    hash = "sha256-5KHxoOozqZMvq91oKZ18Hmt0W8r9Va0AJr0hWMmBCfs=";
+   };
+ 
+   patches = [
+@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '1.0.0-local' '${finalAttrs.version}'
+   '';
+ 
+-  cargoHash = "sha256-pZwWqWkcq142iIO0Ier9NH56P1EWXAoRiqDCNyElXCA=";
++  cargoHash = "sha256-OQVHG0iUyYcpc63N4Y3i8oWohDO4JBUIk3LEAf6ifL0=";
+   mitmCache = gradle.fetchDeps {
+     inherit (finalAttrs) pname;
+     data = ./deps.json;
+@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_9;
+     fetcherVersion = 1;
+-    hash = "sha256-m5/7fD4OBJcY7stZhwDLw4asmXqUThUjTaRb3oVul78=";
++    hash = "sha256-N57RSuVRX33AhQBjHbxR0g9q62rYVqAlYJ1dhuUu0xw=";
+   };
+ 
+   nativeBuildInputs = [
