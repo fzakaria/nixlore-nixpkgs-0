@@ -1,38 +1,51 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] selinux-refpolicy: 2.20250213 -> 2.20250923
-Date: Sun, 01 Feb 2026 03:03:40 +0000
-Message-ID: <485821.patch.ee4924dc4aa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] libselinux: fix cross with Python
+Date: Sun, 01 Feb 2026 03:03:41 +0000
+Message-ID: <485821.patch.b326d093da32@nixpkgs.nixlore.dev>
 In-Reply-To: <485821@nixpkgs.nixlore.dev>
 References: <485821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485821/commits/ee4924dc4aa79a28408e780ef2ac7a07aab06e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485821/commits/b326d093da322ff6d48f52c5444b4608bf558b31
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/selinux-refpolicy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libselinux/package.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/se/selinux-refpolicy/package.nix b/pkgs/by-name/se/selinux-refpolicy/package.nix
-index 803f0ab75f1f..4eba28263afc 100644
---- a/pkgs/by-name/se/selinux-refpolicy/package.nix
-+++ b/pkgs/by-name/se/selinux-refpolicy/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
+index 6c97b376dc75..ec5541dfd304 100644
+--- a/pkgs/by-name/li/libselinux/package.nix
++++ b/pkgs/by-name/li/libselinux/package.nix
+@@ -12,7 +12,7 @@
+   fts,
  }:
+ 
+-assert enablePython -> swig != null && python3 != null;
++assert enablePython -> swig != null && python3 != null && !stdenv.hostPlatform.isStatic;
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "selinux-refpolicy";
--  version = "2.20250213";
-+  version = "2.20250923";
+   pname = "libselinux";
+@@ -103,6 +103,19 @@ stdenv.mkDerivation (finalAttrs: {
+   preFixup = lib.optionalString enablePython ''
+     mv $out/${python3.sitePackages}/selinux/* $py/${python3.sitePackages}/selinux/
+     rm -rf $out/lib/python*
++
++    # We need to fix this symlink so it's named correctly for cross compiles.
++    # e.g. the Makefile would put _selinux.cpython-313-x86_64-linux-gnu.so -> selinux/_selinux.cpython-313-x86_64-linux-gnu.so
++    # here on a cross compile for aarch64, but put the aarch64 file in the selinux directory
++    pushd .
++    cd $py/${python3.sitePackages}
++    [ -f "$(ls selinux/_selinux.*${stdenv.hostPlatform.extensions.sharedLibrary})" ] || {
++      echo "selinux shared library not found!" >&2
++      exit 1
++    }
++    rm -vf _selinux.*${stdenv.hostPlatform.extensions.sharedLibrary}
++    ln -vsf selinux/_selinux.*${stdenv.hostPlatform.extensions.sharedLibrary}
++    popd
+   '';
  
-   src = fetchFromGitHub {
-     owner = "SELinuxProject";
-     repo = "refpolicy";
-     tag = "RELEASE_${lib.versions.major finalAttrs.version}_${lib.versions.minor finalAttrs.version}";
--    hash = "sha256-VsQRqigGwSVJ52uqFj1L2xzQqbWwQ/YaFI5Rsn/HbP8=";
-+    hash = "sha256-A7bC/44Swt1pe9qAubrOIVEJpsXeCkJUaftLHqq3EmM=";
-   };
- 
-   nativeBuildInputs = [
+   meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
