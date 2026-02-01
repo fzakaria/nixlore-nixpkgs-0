@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cytoolz: 1.0.1 -> 1.1.0, adopt
-Date: Sun, 01 Feb 2026 19:04:17 +0000
-Message-ID: <484805.c3831772900@nixpkgs.nixlore.dev>
-In-Reply-To: <484805@nixpkgs.nixlore.dev>
-References: <484805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ly & nixos/ly: add zacharyarnaise as maintainer
+Date: Sun, 01 Feb 2026 20:00:40 +0000
+Message-ID: <485030.r3736562378@nixpkgs.nixlore.dev>
+In-Reply-To: <485030@nixpkgs.nixlore.dev>
+References: <485030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484805#issuecomment-3831772900
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485030#pullrequestreview-3736562378
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think this package should be further impeded by its dependents' failures. I would suggest to post a review request at https://discourse.nixos.org/t/prs-ready-for-review/3032/6350 and move forward.
+Approved.
 
-If doesn't get to it in the next few days, I'll post it in the requests channel on Matrix.
+Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
