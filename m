@@ -1,50 +1,44 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "Birdee" <85372418+BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosOptionsDoc: fix discarded context warning
-Date: Sun, 01 Feb 2026 12:04:57 +0000
-Message-ID: <485913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosOptionsDoc: fix discarded context warning
+Date: Sun, 01 Feb 2026 12:04:58 +0000
+Message-ID: <485913.patch.a4a56fe47b25@nixpkgs.nixlore.dev>
+In-Reply-To: <485913@nixpkgs.nixlore.dev>
+References: <485913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485913/commits/a4a56fe47b252409336946681efac7b0c4521bbd
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 addresses https://github.com/NixOS/nixpkgs/issues/485682
-
-Edit: Turns out it does not, however it does make it simpler. It still does not cause building any of the items and generally has the same behavior. Still a good change, but not enough.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/485913
-base-commit: 732aaade1ad389817ba350a4febc01ab269f6a52
+ nixos/lib/make-options-doc/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 67c0fb130db1..414fddfb2625 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -214,9 +214,8 @@ rec {
+           pkgs.brotli
+           pkgs.python3
+         ];
+-        options = builtins.toFile "options.json" (
+-          builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix)
+-        );
++        passAsFile = [ "options" ];
++        options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
+         # merge with an empty set if baseOptionsJSON is null to run markdown
+         # processing on the input options
+         baseJSON = if baseOptionsJSON == null then builtins.toFile "base.json" "{}" else baseOptionsJSON;
+@@ -229,7 +228,7 @@ rec {
+           TOUCH_IF_DB=$dst/.used-docbook \
+           python ${./mergeJSON.py} \
+             ${lib.optionalString warningsAreErrors "--warnings-are-errors"} \
+-            $baseJSON $options \
++            $baseJSON $optionsPath \
+             > $dst/options.json
+ 
+         if grep /nixpkgs/nixos/modules $dst/options.json; then
