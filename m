@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nebula: 1.10.0 -> 1.10.2
-Date: Sun, 01 Feb 2026 05:12:05 +0000
-Message-ID: <480761.c3830392501@nixpkgs.nixlore.dev>
-In-Reply-To: <480761@nixpkgs.nixlore.dev>
-References: <480761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_codex_0.63.0_=E2=86=92_0.86.0?=
+Date: Sun, 01 Feb 2026 08:33:31 +0000
+Message-ID: <480894.closed.1769934811@nixpkgs.nixlore.dev>
+In-Reply-To: <480894@nixpkgs.nixlore.dev>
+References: <480894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480761#issuecomment-3830392501
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480894
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport in #485840
+Closed.
