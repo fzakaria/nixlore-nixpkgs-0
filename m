@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dgop: 0.1.13 -> 0.2.0
-Date: Sun, 01 Feb 2026 03:22:47 +0000
-Message-ID: <485827.patch.9624291ebc9a@nixpkgs.nixlore.dev>
-In-Reply-To: <485827@nixpkgs.nixlore.dev>
-References: <485827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: 3.5.0 -> 3.6.0
+Date: Sun, 01 Feb 2026 03:24:54 +0000
+Message-ID: <485822.c3830250880@nixpkgs.nixlore.dev>
+In-Reply-To: <485822@nixpkgs.nixlore.dev>
+References: <485822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485827/commits/9624291ebc9a892e8c1c8b0a1321e4d1f1bbf93f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485822#issuecomment-3830250880
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dg/dgop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
-index c1afaeaee9f3..88531c7831ae 100644
---- a/pkgs/by-name/dg/dgop/package.nix
-+++ b/pkgs/by-name/dg/dgop/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dgop";
--  version = "0.1.13";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "AvengeMedia";
-     repo = "dgop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Frp1/AE5jznFWS52FgN9daI6Kgi0yPx7bZVoFuEIylw=";
-+    hash = "sha256-CxTvTx7WYKj9usa1uZDUmCqS9+W0QoIeTGDlkhHLVho=";
-   };
- 
--  vendorHash = "sha256-NycCRxav1S/DW4fRlcLG5r5NsQQHbAE4zoOiF6Ut/bE=";
-+  vendorHash = "sha256-4GslUKwUCO8oOqylsclJmAZL/ds0plenzcTAwAXKtrc=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485822`
+Commit: `5450aa49a86b11bb03b1aac8dac6c5ca5f8b6d28`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- umap
+- umap.dist
