@@ -1,53 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ueransim: backport `gcc-15` fix
-Date: Sun, 01 Feb 2026 10:53:40 +0000
-Message-ID: <485897.patch.0eadfd334f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <485897@nixpkgs.nixlore.dev>
-References: <485897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.proto3-suite: remove source override
+Date: Sun, 01 Feb 2026 10:57:03 +0000
+Message-ID: <485706.merged.1769943423@nixpkgs.nixlore.dev>
+In-Reply-To: <485706@nixpkgs.nixlore.dev>
+References: <485706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485897/commits/0eadfd334f4f6b3f540db3db17e260644fd5ac9c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485706
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails on `master` as
-https://hydra.nixos.org/build/320137255:
-
-    /build/source/src/ext/yaml-cpp/emitterutils.cpp:221:11: error: 'uint16_t' was not declared in this scope
-      221 | std::pair<uint16_t, uint16_t> EncodeUTF16SurrogatePair(int codePoint) {
-          |           ^~~~~~~~
----
- pkgs/by-name/ue/ueransim/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/ue/ueransim/package.nix b/pkgs/by-name/ue/ueransim/package.nix
-index deee199ecad7..d57896a7c0f8 100644
---- a/pkgs/by-name/ue/ueransim/package.nix
-+++ b/pkgs/by-name/ue/ueransim/package.nix
-@@ -4,6 +4,7 @@
-   cmake,
-   pkg-config,
-   fetchFromGitHub,
-+  fetchpatch,
-   lksctp-tools,
-   iproute2,
-   unstableGitUpdater,
-@@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8OxJzEcpFT6e/nQw1VK9kBdw9ulXedCpUEaBxIAN9cA=";
-   };
- 
-+  patches = [
-+    # Fix gcc-15 build failure:
-+    #   https://github.com/aligungr/UERANSIM/pull/777
-+    (fetchpatch {
-+      name = "gcc-15.patch";
-+      url = "https://github.com/aligungr/UERANSIM/commit/8ffce535a11b63f688552c5c81f7d3ac793f47de.patch";
-+      hash = "sha256-w2T7PTR/ELNf9sre/GoHqZQb9A8k54cTKoce/RZ7XCU=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Merged into haskell-updates as c4ef0c5a8b687cb1be21cf8182dac6cf80eb1b8c.
