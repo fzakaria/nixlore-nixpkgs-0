@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] victoriametrics: 1.134.0 -> 1.135.0
-Date: Mon, 02 Feb 2026 16:42:25 +0000
-Message-ID: <486322.c3836395863@nixpkgs.nixlore.dev>
-In-Reply-To: <486322@nixpkgs.nixlore.dev>
-References: <486322@nixpkgs.nixlore.dev>
+Subject: Re: convfont: wrong license
+Date: Mon, 02 Feb 2026 16:42:49 +0000
+Message-ID: <486295.c3836399747@nixpkgs.nixlore.dev>
+In-Reply-To: <486295@nixpkgs.nixlore.dev>
+References: <486295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486322#issuecomment-3836395863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486295#issuecomment-3836399747
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yorickvP wants to merge this PR.
+See https://github.com/NixOS/nixpkgs/pull/359462 for context. Now that a license has been added to the repo, I'd say it's fine to set `meta.license` back to WTFPL. Feel free to open a PR for this.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: yorickvP is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yorickvP is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Also, if you rely on this package, consider [adopting it](https://github.com/NixOS/nixpkgs/tree/2a43f08cf3d5963e4036bd300861e76c43973dd8/maintainers#how-to-become-a-maintainer) by adding yourself as a maintainer.
