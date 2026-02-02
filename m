@@ -1,17 +1,19 @@
-From: "gabbieblue" <gabbieblue@users.noreply.github.com>
+From: "staslyakhov" <staslyakhov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client: crashes with error module "kvantum" is not installed
-Date: Mon, 02 Feb 2026 02:10:29 +0000
-Message-ID: <485088.c3832551896@nixpkgs.nixlore.dev>
-In-Reply-To: <485088@nixpkgs.nixlore.dev>
-References: <485088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.chipsec: 1.13.19 -> 1.13.20
+Date: Mon, 02 Feb 2026 02:57:28 +0000
+Message-ID: <485526.c3832646377@nixpkgs.nixlore.dev>
+In-Reply-To: <485526@nixpkgs.nixlore.dev>
+References: <485526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485088#issuecomment-3832551896
-X-GitHub-Login: gabbieblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485526#issuecomment-3832646377
+X-GitHub-Login: staslyakhov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * If I `unset` the variable `$QT_STYLE_OVERRIDE` and then `export QT_QPA_PLATFORM=wayland`, it works though.
+> 2.0 has been released
 
-Fixed it for me, thanks! I only needed to unset QT_STYLE_OVERRIDE, owncloud launched just fine without QT_QPA_PLATFORM set
+Awesome! Looks like they released 1.13.20 concurrently. I don’t know if they’re planning to keep maintaining chipsec 1 alongside 2, but either way I’d prefer if we could keep version 1 available until 2 stabilizes at least a little bit.
+
+In the meantime I’ll see if I can make a separate PR with chipsec 2.
