@@ -1,19 +1,34 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "GKHWB" <GKHWB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] selinuxPackages: init; selinux (all): 3.8.1 -> 3.10; selinux-refpolicy: 2.20250213 -> 2.20250923; selinux-sandbox: 3.3 -> 3.10
-Date: Mon, 02 Feb 2026 19:04:01 +0000
-Message-ID: <485821.c3837088317@nixpkgs.nixlore.dev>
-In-Reply-To: <485821@nixpkgs.nixlore.dev>
-References: <485821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-tui: 1.3.1 -> 1.3.2
+Date: Mon, 02 Feb 2026 19:14:13 +0000
+Message-ID: <485747.r3741369750@nixpkgs.nixlore.dev>
+In-Reply-To: <485747@nixpkgs.nixlore.dev>
+References: <485747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485821#issuecomment-3837088317
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485747#pullrequestreview-3741369750
+X-GitHub-Login: GKHWB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there's a 3.10 update as of today:
+Approved.
 
-https://github.com/SELinuxProject/selinux/releases/tag/3.10
+## `nixpkgs-review` result
 
-I'll probably get to it tonight
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485747`
+Commit: `a9acd6180ded3fd106490f57e6bf082c26b27057`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jellyfin-tui
+- nixpkgs-manual
+
+Also tested the binary, everything works as expected.
+
+Reviewed-by: GKHWB <GKHWB@users.noreply.github.com>
