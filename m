@@ -1,15 +1,17 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cog: 0.0.47 -> 0.0.51
-Date: Mon, 02 Feb 2026 19:13:27 +0000
-Message-ID: <486344.c3837124216@nixpkgs.nixlore.dev>
-In-Reply-To: <486344@nixpkgs.nixlore.dev>
-References: <486344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release 25.11] treewide: fix broken-string-escape
+Date: Mon, 02 Feb 2026 19:13:55 +0000
+Message-ID: <486163.r3741368862@nixpkgs.nixlore.dev>
+In-Reply-To: <486163@nixpkgs.nixlore.dev>
+References: <486163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486344#issuecomment-3837124216
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486163#pullrequestreview-3741368862
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: piegamesde <piegamesde@users.noreply.github.com>
