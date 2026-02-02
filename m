@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] watcher: 0.14.3 -> 0.14.4
-Date: Mon, 02 Feb 2026 09:05:20 +0000
-Message-ID: <486205.patch.05569995fb08@nixpkgs.nixlore.dev>
-In-Reply-To: <486205@nixpkgs.nixlore.dev>
-References: <486205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 25.12.1-0 -> 26.1.0-0
+Date: Mon, 02 Feb 2026 09:09:46 +0000
+Message-ID: <486153.r3738160413@nixpkgs.nixlore.dev>
+In-Reply-To: <486153@nixpkgs.nixlore.dev>
+References: <486153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486205/commits/05569995fb0881cfcb2ae088a7969258b575687e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486153#pullrequestreview-3738160413
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/watcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/watcher/package.nix b/pkgs/by-name/wa/watcher/package.nix
-index 55c65e9959c2..05c43ccd4ecd 100644
---- a/pkgs/by-name/wa/watcher/package.nix
-+++ b/pkgs/by-name/wa/watcher/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "watcher";
--  version = "0.14.3";
-+  version = "0.14.4";
- 
-   src = fetchFromGitHub {
-     owner = "e-dant";
-     repo = "watcher";
-     tag = finalAttrs.version;
--    hash = "sha256-LDzZk47GHSh+SSolz7FdOVNKsNhVNrrsuNGBtXanC+U=";
-+    hash = "sha256-V3s7IpnDJMV0ojNcJhg+15VXQviZptu2hB5oE/2B5Hw=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
