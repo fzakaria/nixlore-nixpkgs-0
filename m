@@ -1,26 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix eval cycle when doCheck is enabled for cross
-Date: Mon, 02 Feb 2026 17:45:31 +0000
-Message-ID: <485817.rc2755538548@nixpkgs.nixlore.dev>
-In-Reply-To: <485817.rc2755533114@nixpkgs.nixlore.dev>
-References: <485817@nixpkgs.nixlore.dev> <485817.rc2755533114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparkle: re-init at 1.26.2
+Date: Mon, 02 Feb 2026 17:46:06 +0000
+Message-ID: <485640.c3836728156@nixpkgs.nixlore.dev>
+In-Reply-To: <485640@nixpkgs.nixlore.dev>
+References: <485640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485817#discussion_r2755538548
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485640#issuecomment-3836728156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-windows.nix b/pkgs/development/haskell-modules/configuration-windows.nix
-> @@ -6,6 +6,16 @@ in
->  
->  with haskellLib;
->  
-> +let
-> +  # Avoid a cycle by disabling tests and the external interpreter for packages that are dependencies of iserv-proxy.
-> +  # These in particular can't rely on template haskell for cross-compilation anyway as they can't rely on iserv-proxy.
-> +  # Also disable tests during iserv-proxy bootstrap since test packages tend to rely on TH for discovering test cases
-> +  breakCrossCycle = lib.flip lib.pipe [
-
-Curiously, random/splitmix already have a `dontCheck = false` there
+Was the repo really deleted and restored or did something slip there through on accident?
