@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.60.4 -> 0.60.5
-Date: Mon, 02 Feb 2026 19:28:29 +0000
-Message-ID: <486362.patch.c04e274640f1@nixpkgs.nixlore.dev>
-In-Reply-To: <486362@nixpkgs.nixlore.dev>
-References: <486362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: init at 0.58.3
+Date: Mon, 02 Feb 2026 19:30:00 +0000
+Message-ID: <486230.c3837182540@nixpkgs.nixlore.dev>
+In-Reply-To: <486230@nixpkgs.nixlore.dev>
+References: <486230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486362/commits/c04e274640f1fb8b92afbc690c60315e259c0a09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486230#issuecomment-3837182540
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/ponyc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> any reason why you didn't use https://github.com/badlogic/pi-mono/blob/main/package-lock.json ?
 
-diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
-index 49c19e648e6a..90b514e225ab 100644
---- a/pkgs/by-name/po/ponyc/package.nix
-+++ b/pkgs/by-name/po/ponyc/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ponyc";
--  version = "0.60.4";
-+  version = "0.60.5";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     tag = version;
--    hash = "sha256-L5qqAu0OozsN6zxC3iwdYTLdd1ux4Dl3bFx6XDD3ZbY=";
-+    hash = "sha256-ssKpRhMNpA4Sm8qVIZTyT4aDMn6Jz2PpOABtplARhZ4=";
-     fetchSubmodules = true;
-   };
- 
+I don't have a lot of experience packaging npm packages, so I just copied what I could from [claude-code](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/cl/claude-code) which uses a separate package-lock.json. Looking at [the repo](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) it is using a mono-repo, so I also thought it would be harder to use fetchGithub, but perhaps I am mistaking. If you think it's better to change it, I can give it a try.
