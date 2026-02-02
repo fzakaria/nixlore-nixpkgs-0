@@ -1,47 +1,42 @@
-From: "Jason Odoom" <jasonodoom@riseup.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] traefik: 3.6.4 -> 3.6.7
-Date: Mon, 02 Feb 2026 11:34:22 +0000
-Message-ID: <486244.patch.664add046651@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] bookstack: 25.12.1 -> 25.12.3
+Date: Mon, 02 Feb 2026 11:34:23 +0000
+Message-ID: <486244.patch.0aa26a505857@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/664add04665134bfe370b48fd74600962a20c8c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/0aa26a505857e82cf9a917752243ff179b5d2392
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/traefik/traefik/releases/tag/v3.6.7
-
-Fixes: CVE-2026-22045
 ---
- pkgs/by-name/tr/traefik/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/bo/bookstack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/traefik/package.nix b/pkgs/by-name/tr/traefik/package.nix
-index 2ae0fd2ad55e..433edb817268 100644
---- a/pkgs/by-name/tr/traefik/package.nix
-+++ b/pkgs/by-name/tr/traefik/package.nix
-@@ -8,16 +8,18 @@
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index 70921d357fca..248976e703f3 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -8,16 +8,16 @@
  
- buildGo124Module (finalAttrs: {
-   pname = "traefik";
--  version = "3.6.4";
-+  version = "3.6.7";
+ php83.buildComposerProject2 (finalAttrs: {
+   pname = "bookstack";
+-  version = "25.12.1";
++  version = "25.12.3";
  
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${finalAttrs.version}/traefik-v${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-gvKOQloDiRlBMxQ8x9eUSO6zs/IMdbHQsu4uwForrrY=";
-+    hash = "sha256-tfCVNfY2qqhTBv6nhHqcoZ5GP7xoCBJNBkEfoMFH5vI=";
-     stripRoot = false;
+   src = fetchFromGitHub {
+     owner = "bookstackapp";
+     repo = "bookstack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lp2qC2K2RnWgI0g/67WNPtatbLCTUau37PcLqG6dQlw=";
++    hash = "sha256-IP1IffCDPPudtgwIv3gqPud9p7WjGbXrLlnoAZ56Gu8=";
    };
  
--  vendorHash = "sha256-pK6KUXPnbHeCXS+DGoNIoCfoPkBqaMZwOLW8Y4F3eOI=";
-+  vendorHash = "sha256-B6H188VR9A4SSyMDh95Z3KqhtyWTo81f0ORxdXeCZu0=";
-+
-+  proxyVendor = true;
+-  vendorHash = "sha256-kbyFPDg9ev0IjvqtFoTiiYyza2oriAhMLbAU7Js9Dyc=";
++  vendorHash = "sha256-Q7Qz/LwycyKjDuD6vBQY6z7CcT4H/i+9KaC13CgS6Fc=";
  
-   subPackages = [ "cmd/traefik" ];
- 
+   passthru = {
+     phpPackage = php83;
