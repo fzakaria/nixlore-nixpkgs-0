@@ -1,20 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdsfactory: 9.20.1 -> 9.32.1; python313Packages.kfactory: 2.0.0 -> 2.3.0
-Date: Sun, 01 Feb 2026 23:59:49 +0000
-Message-ID: <485393.c3832323051@nixpkgs.nixlore.dev>
-In-Reply-To: <485393@nixpkgs.nixlore.dev>
-References: <485393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
+Date: Mon, 02 Feb 2026 00:03:10 +0000
+Message-ID: <485134.rc2752147025@nixpkgs.nixlore.dev>
+In-Reply-To: <485134.patch.ed235bc82584@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev> <485134.patch.ed235bc82584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485393#issuecomment-3832323051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2752147025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please rebase.
-> 
-> Done. I'm still finding out how to upgrade python313Packages.gdsfactory, python313Packages.kfactory and python313Packages.klayout, since they are so deeply related.
+> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    DATABASE_URL = "file:/var/lib/papra/db.sqlite";
+> +    DOCUMENT_STORAGE_FILESYSTEM_ROOT = "/var/lib/papra/local-documents";
+> +  };
+> +in
+> +{
+> +  options = {
+> +    services.papra = {
+> +      enable = lib.mkOption {
 
-As @drupol already said, if several changes **absolutely need** to happen simultaneously, then you should gather them in a single PR.
-If it's just a matter of order though, ask for review on the first PR (which should pass all the checks ofc) and leave the others as drafts mentioning the PRs it depends on.
+Please use mkEnableOption
