@@ -1,15 +1,27 @@
-From: "Bobini1" <Bobini1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stb: missing stb_vorbis.c
-Date: Mon, 02 Feb 2026 13:30:23 +0000
-Message-ID: <462473.closed.1770039023@nixpkgs.nixlore.dev>
-In-Reply-To: <462473@nixpkgs.nixlore.dev>
-References: <462473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
+Date: Mon, 02 Feb 2026 15:07:43 +0000
+Message-ID: <462319.rc2754818892@nixpkgs.nixlore.dev>
+In-Reply-To: <462319.patch.560f431c7369@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev> <462319.patch.560f431c7369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/462473
-X-GitHub-Login: Bobini1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#discussion_r2754818892
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -133,17 +133,18 @@ patchShebangs() {
+> [...]
+>  
+>                  # Make original file writable if it is read-only
+> -                local restoreReadOnly
+>                  if [[ ! -w "$f" ]]; then
+>                      chmod u+w "$f"
+>                      restoreReadOnly=true
+> +                else
+> +                    restoreReadOnly=false
+
+This style fits the style used for other variables, that are not necessarily declared as `local`.
