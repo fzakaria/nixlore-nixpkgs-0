@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] dcnnt: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:03 +0000
-Message-ID: <486114.patch.be06328702c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] persistent-evdev: refactor and move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:04 +0000
+Message-ID: <486114.patch.1fb604182f77@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/be06328702c895d226ae51c9af6cbf847bdd5c18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/1fb604182f77a3e8860eb01ba8c06088482408d6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,100 +14,151 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/dc/dcnnt/package.nix | 32 ++++++++++++++++++++++++++++++
- pkgs/servers/dcnnt/default.nix    | 33 -------------------------------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 32 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/by-name/dc/dcnnt/package.nix
- delete mode 100644 pkgs/servers/dcnnt/default.nix
+ pkgs/by-name/pe/persistent-evdev/package.nix | 57 +++++++++++++++++++
+ pkgs/servers/persistent-evdev/default.nix    | 59 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 57 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/pe/persistent-evdev/package.nix
+ delete mode 100644 pkgs/servers/persistent-evdev/default.nix
 
-diff --git a/pkgs/by-name/dc/dcnnt/package.nix b/pkgs/by-name/dc/dcnnt/package.nix
+diff --git a/pkgs/by-name/pe/persistent-evdev/package.nix b/pkgs/by-name/pe/persistent-evdev/package.nix
 new file mode 100644
-index 000000000000..94b8eb16446f
+index 000000000000..309a2f749980
 --- /dev/null
-+++ b/pkgs/by-name/dc/dcnnt/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/pe/persistent-evdev/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchPypi,
++  fetchFromGitHub,
++  udevCheckHook,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "dcnnt";
-+  version = "0.10.0";
-+  format = "setuptools";
++python3Packages.buildPythonPackage {
++  pname = "persistent-evdev";
++  version = "unstable-2022-05-07";
++  pyproject = false;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-73ZLgb5YcXlAOjbKLVv8oqgS6pstBdJxa7LFUgIHpUE=";
++  src = fetchFromGitHub {
++    owner = "aiberia";
++    repo = "persistent-evdev";
++    rev = "52bf246464e09ef4e6f2e1877feccc7b9feba164";
++    hash = "sha256-d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
 +  };
 +
 +  propagatedBuildInputs = with python3Packages; [
-+    pycryptodome
++    evdev
++    pyudev
 +  ];
 +
++  nativeBuildInputs = [
++    udevCheckHook
++  ];
++
++  doInstallCheck = true;
++
++  postPatch = ''
++    patchShebangs bin/persistent-evdev.py
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp bin/persistent-evdev.py $out/bin
++
++    mkdir -p $out/etc/udev/rules.d
++    cp udev/60-persistent-input-uinput.rules $out/etc/udev/rules.d
++
++    runHook postInstall
++  '';
++
 +  meta = {
-+    homepage = "https://github.com/cyanomiko/dcnnt-py";
-+    description = "UI-less tool to connect Android phone with desktop";
-+    longDescription = ''
-+      Yet another tool to connect Android phone with desktop similar to
-+      KDE Connect.
-+    '';
++    homepage = "https://github.com/aiberia/persistent-evdev";
++    description = "Persistent virtual input devices for qemu/libvirt/evdev hotplug support";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ arnoutkroeze ];
-+    mainProgram = "dcnnt";
++    maintainers = [ lib.maintainers.lodi ];
++    platforms = lib.platforms.linux;
++    mainProgram = "persistent-evdev.py";
 +  };
-+})
-diff --git a/pkgs/servers/dcnnt/default.nix b/pkgs/servers/dcnnt/default.nix
++}
+diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
 deleted file mode 100644
-index 6f82a28ff33a..000000000000
---- a/pkgs/servers/dcnnt/default.nix
+index d7fd26d134b3..000000000000
+--- a/pkgs/servers/persistent-evdev/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
--  buildPythonApplication,
--  fetchPypi,
 -  lib,
--  pycryptodome,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  evdev,
+-  pyudev,
+-  udevCheckHook,
 -}:
 -
--buildPythonApplication rec {
--  pname = "dcnnt";
--  version = "0.10.0";
--  format = "setuptools";
+-buildPythonPackage rec {
+-  pname = "persistent-evdev";
+-  version = "unstable-2022-05-07";
+-  pyproject = false;
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-73ZLgb5YcXlAOjbKLVv8oqgS6pstBdJxa7LFUgIHpUE=";
+-  src = fetchFromGitHub {
+-    owner = "aiberia";
+-    repo = pname;
+-    rev = "52bf246464e09ef4e6f2e1877feccc7b9feba164";
+-    sha256 = "d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
 -  };
 -
 -  propagatedBuildInputs = [
--    pycryptodome
+-    evdev
+-    pyudev
 -  ];
 -
+-  nativeBuildInputs = [
+-    udevCheckHook
+-  ];
+-
+-  doInstallCheck = true;
+-
+-  postPatch = ''
+-    patchShebangs bin/persistent-evdev.py
+-  '';
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp bin/persistent-evdev.py $out/bin
+-
+-    mkdir -p $out/etc/udev/rules.d
+-    cp udev/60-persistent-input-uinput.rules $out/etc/udev/rules.d
+-
+-    runHook postInstall
+-  '';
+-
 -  meta = {
--    homepage = "https://github.com/cyanomiko/dcnnt-py";
--    description = "UI-less tool to connect Android phone with desktop";
--    longDescription = ''
--      Yet another tool to connect Android phone with desktop similar to
--      KDE Connect.
--    '';
+-    homepage = "https://github.com/aiberia/persistent-evdev";
+-    description = "Persistent virtual input devices for qemu/libvirt/evdev hotplug support";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ arnoutkroeze ];
--    mainProgram = "dcnnt";
+-    maintainers = [ lib.maintainers.lodi ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "persistent-evdev.py";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e55129ed95ed..cb314c9241a7 100644
+index cb314c9241a7..2331737d0c8e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8196,8 +8196,6 @@ with pkgs;
-     erlang = beamMinimalPackages.erlang;
-   };
+@@ -2039,8 +2039,6 @@ with pkgs;
  
--  dcnnt = python3Packages.callPackage ../servers/dcnnt { };
+   unify = with python3Packages; toPythonApplication unify;
+ 
+-  persistent-evdev = python3Packages.callPackage ../servers/persistent-evdev { };
 -
-   dict = callPackage ../servers/dict {
-     flex = flex_2_5_35;
-     libmaa = callPackage ../servers/dict/libmaa.nix { };
+   inherit (import ../development/libraries/libsbsms pkgs)
+     libsbsms
+     libsbsms_2_0_2
