@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ducker: 0.5.7 -> 0.6.1
-Date: Mon, 02 Feb 2026 03:31:38 +0000
-Message-ID: <486148.patch.c1917f401d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <486148@nixpkgs.nixlore.dev>
-References: <486148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xserver: abort when encountering unknown xorg drivers
+Date: Mon, 02 Feb 2026 03:34:38 +0000
+Message-ID: <486149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486148/commits/c1917f401d5b05e9f318f1fd549991c4354d2c5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486149
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/ducker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR asserts that all drivers listed in `services.xserver.videoDrivers` eventually get resolved into actual X11 drivers.
 
-diff --git a/pkgs/by-name/du/ducker/package.nix b/pkgs/by-name/du/ducker/package.nix
-index 921068303a59..665e3ec3a2e6 100644
---- a/pkgs/by-name/du/ducker/package.nix
-+++ b/pkgs/by-name/du/ducker/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "ducker";
--  version = "0.5.7";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "robertpsoane";
-     repo = "ducker";
-     tag = "v${version}";
--    sha256 = "sha256-e9L0K6dP0DjMpN0TDLkqu4wmff8cEfHmB7PRP+mQiR8=";
-+    sha256 = "sha256-mC6MWVg6T8w9YQvu1UDpiDplsoKb3UN+LFgzveBgyew=";
-   };
- 
--  cargoHash = "sha256-K76VDSqXSNxMGFBrtv5oV49IwvMu7rglmiYaWXR3fBE=";
-+  cargoHash = "sha256-DOH0fykhONoFtKZ4Mlgu8GLEQ6o5T1V9box1qG/pEQA=";
- 
-   meta = {
-     description = "Terminal app for managing docker containers, inspired by K9s";
+History: This address a FIXME in the `services.xserver` module introduced in https://github.com/NixOS/nixpkgs/commit/22088b4b25119083d8adfc055073f563b9cd8115. That commit started silently skipping unknown drivers listed in `services.xserver.videoDrivers` because the nvidia driver is _not_ included in the `knownVideoDriversPackages` list and is instead resolved out-of-band by the nvidia module.
+
+This PR resolves this by asserting that all drivers listed in `services.xserver.videoDrivers` end up with matching drivers in `services.xserver.drivers` via a module assertion.
+
+NOTE: this is a breaking change as previously we'd simply fall back on the modesetting driver. However, this should only be a breaking change for already broken configs that try to use drivers that don't exist.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486149
+base-commit: ab895a6704a2a6632eb140f8042feeeb7b9341ee
