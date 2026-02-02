@@ -1,15 +1,19 @@
-From: "niklasthorild" <niklasthorild@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qidi-studio: init at 2.04.01.11
-Date: Mon, 02 Feb 2026 10:35:16 +0000
-Message-ID: <481347.c3834306115@nixpkgs.nixlore.dev>
-In-Reply-To: <481347@nixpkgs.nixlore.dev>
-References: <481347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages: fix some pkgsCross.ucrt64 packages
+Date: Mon, 02 Feb 2026 11:21:18 +0000
+Message-ID: <481185.r3738808523@nixpkgs.nixlore.dev>
+In-Reply-To: <481185@nixpkgs.nixlore.dev>
+References: <481185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481347#issuecomment-3834306115
-X-GitHub-Login: niklasthorild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481185#pullrequestreview-3738808523
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback! The suggested changes have been tested and applied.
+Approved.
+
+LGTM. Not sure when to merge this due to the mass rebuild, did not look at the current state of haskell-updates.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
