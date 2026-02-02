@@ -1,15 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.29.2 -> 1.29.3
-Date: Mon, 02 Feb 2026 09:39:09 +0000
-Message-ID: <483687.c3834016732@nixpkgs.nixlore.dev>
-In-Reply-To: <483687@nixpkgs.nixlore.dev>
-References: <483687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 3 - 2026-01-25
+Date: Mon, 02 Feb 2026 10:01:37 +0000
+Message-ID: <483601.c3834123674@nixpkgs.nixlore.dev>
+In-Reply-To: <483601@nixpkgs.nixlore.dev>
+References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483687#issuecomment-3834016732
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601#issuecomment-3834123674
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I approved this from cli and was interrupted following up on the linux build failures. I'll take a look.
+Ah, right, thanks for nudging me the right way.  (I could've remembered better, too.)  I'll try at least to make these succeed manually, e.g. by deleting those store paths on builders.
