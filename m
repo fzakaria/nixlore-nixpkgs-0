@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ifm: replace activation script with systemd tmpfiles
-Date: Mon, 02 Feb 2026 15:19:01 +0000
-Message-ID: <485935.merged.1770045541@nixpkgs.nixlore.dev>
-In-Reply-To: <485935@nixpkgs.nixlore.dev>
-References: <485935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: move qt6 applications to by-name, part 2
+Date: Mon, 02 Feb 2026 15:19:12 +0000
+Message-ID: <485734.r3740132237@nixpkgs.nixlore.dev>
+In-Reply-To: <485734@nixpkgs.nixlore.dev>
+References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485935
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734#pullrequestreview-3740132237
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 077912acdd6f8649a7b474ff98be0967c0bd78df.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
