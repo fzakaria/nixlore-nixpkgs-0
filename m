@@ -1,15 +1,15 @@
-From: "zeshi09" <zeshi09@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: 0.53.1 -> 0.55.1
-Date: Mon, 02 Feb 2026 08:59:24 +0000
-Message-ID: <483724.c3833837766@nixpkgs.nixlore.dev>
-In-Reply-To: <483724@nixpkgs.nixlore.dev>
-References: <483724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.2 -> 1.29.3
+Date: Mon, 02 Feb 2026 09:39:09 +0000
+Message-ID: <483687.c3834016732@nixpkgs.nixlore.dev>
+In-Reply-To: <483687@nixpkgs.nixlore.dev>
+References: <483687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483724#issuecomment-3833837766
-X-GitHub-Login: zeshi09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483687#issuecomment-3834016732
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 my bad! i forgot to change version from 0.53.1 to 0.55.1 in package.nix
+Sorry, I approved this from cli and was interrupted following up on the linux build failures. I'll take a look.
