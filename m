@@ -1,29 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix patchShebangs in the presence of readonly scripts
-Date: Mon, 02 Feb 2026 15:57:43 +0000
-Message-ID: <462319.rc2755057666@nixpkgs.nixlore.dev>
-In-Reply-To: <462319.rc2754818892@nixpkgs.nixlore.dev>
-References: <462319@nixpkgs.nixlore.dev> <462319.rc2754818892@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 16:02:11 +0000
+Message-ID: <462319.c3836104760@nixpkgs.nixlore.dev>
+In-Reply-To: <462319@nixpkgs.nixlore.dev>
+References: <462319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#discussion_r2755057666
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462319#issuecomment-3836104760
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-> @@ -133,17 +133,18 @@ patchShebangs() {
-> [...]
->  
->                  # Make original file writable if it is read-only
-> -                local restoreReadOnly
->                  if [[ ! -w "$f" ]]; then
->                      chmod u+w "$f"
->                      restoreReadOnly=true
-> +                else
-> +                    restoreReadOnly=false
+I rebased my changes and applied one of your comments. The other one I don't think is an improvement. [edit: and you rightly pointed out you'd proposed a third one that I'd forgotten about; commented on that one as well.]
 
-> This style fits the style used for other variables, that are not necessarily declared as `local`.
-
-@bmillwood what do you think about using explicit `true` & `false` strings for `restoreReadOnly`?
+(To be honest, I think the other one was also probably too minor to be spending either of our time on, but I did it anyway to avoid spending any *more* time on it.)
