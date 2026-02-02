@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] sks: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:12 +0000
-Message-ID: <486114.patch.fbec39308aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] prosody: move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:13 +0000
+Message-ID: <486114.patch.01282587b716@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/fbec39308aecc74dbc1e4bfcb43f2c6c52a21140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/01282587b716a20e0602dbef879d4d3e2fd8bcd6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,285 +14,292 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/sk/sks/adapt-to-nixos.patch | 27 +++++++
- pkgs/by-name/sk/sks/package.nix          | 89 ++++++++++++++++++++++++
- pkgs/servers/sks/adapt-to-nixos.patch    | 27 -------
- pkgs/servers/sks/default.nix             | 89 ------------------------
- pkgs/top-level/all-packages.nix          |  4 --
- 5 files changed, 116 insertions(+), 120 deletions(-)
- create mode 100644 pkgs/by-name/sk/sks/adapt-to-nixos.patch
- create mode 100644 pkgs/by-name/sk/sks/package.nix
- delete mode 100644 pkgs/servers/sks/adapt-to-nixos.patch
- delete mode 100644 pkgs/servers/sks/default.nix
+ pkgs/by-name/pr/prosody/package.nix   | 127 ++++++++++++++++++++++++++
+ pkgs/servers/xmpp/prosody/default.nix | 127 --------------------------
+ pkgs/top-level/all-packages.nix       |   5 -
+ 3 files changed, 127 insertions(+), 132 deletions(-)
+ create mode 100644 pkgs/by-name/pr/prosody/package.nix
+ delete mode 100644 pkgs/servers/xmpp/prosody/default.nix
 
-diff --git a/pkgs/by-name/sk/sks/adapt-to-nixos.patch b/pkgs/by-name/sk/sks/adapt-to-nixos.patch
+diff --git a/pkgs/by-name/pr/prosody/package.nix b/pkgs/by-name/pr/prosody/package.nix
 new file mode 100644
-index 000000000000..b4403e8c7bc7
+index 000000000000..6132bb9f901e
 --- /dev/null
-+++ b/pkgs/by-name/sk/sks/adapt-to-nixos.patch
-@@ -0,0 +1,27 @@
-+--- a/version.ml	2018-09-08 15:56:18.919154257 +0200
-++++ b/version.ml	2018-09-08 15:56:07.544028575 +0200
-+@@ -24,16 +24,6 @@
-+ 
-+ let run () =
-+   let bdb_version = Bdb.version () in
-+-  let dbstats_dir =
-+-    let split = Str.regexp_string "." in
-+-    let major_minor_string major minor =
-+-      sprintf "Further details about the BDB environment can be seen by \
-+-	  executing\ndb%s.%s_stat -x in the KDB and Ptree directories\n" major minor
-+-    in
-+-    match Str.split split bdb_version with
-+-    | major :: minor :: _ -> major_minor_string major minor
-+-    | [] | _ :: []        -> major_minor_string "X"   "Y"
-+-  in
-+   printf "SKS version %s%s\n"
-+     Common.version Common.version_suffix;
-+ 	
-+@@ -44,5 +34,6 @@
-+          requirement for recon of SKS %s\n"
-+       Common.compatible_version_string;
-+ 	
-+-  printf "%s" dbstats_dir
-++  printf "Further details about the BDB environment can be seen by executing\n\
-++    db_stat -x in the KDB and PTree directories\n"
-+ 
-diff --git a/pkgs/by-name/sk/sks/package.nix b/pkgs/by-name/sk/sks/package.nix
-new file mode 100644
-index 000000000000..75c6fcccd034
---- /dev/null
-+++ b/pkgs/by-name/sk/sks/package.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/by-name/pr/prosody/package.nix
+@@ -0,0 +1,127 @@
 +{
-+  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  ocaml-ng,
-+  perl,
-+  zlib,
-+  db,
++  fetchurl,
++  lib,
++  libidn,
++  openssl,
++  makeWrapper,
++  fetchhg,
++  buildPackages,
++  icu,
++  lua,
 +  nixosTests,
++  withDBI ? true,
++  # use withExtraLibs to add additional dependencies of community modules
++  withExtraLibs ? [ ],
++  withExtraLuaPackages ? _: [ ],
++  withOnlyInstalledCommunityModules ? [ ],
++  withCommunityModules ? [ ],
 +}:
 +
 +let
-+  inherit (ocaml-ng.ocamlPackages_4_12)
-+    ocaml
-+    findlib
-+    cryptokit
-+    num
-+    ;
++  luaEnv = lua.withPackages (
++    p:
++    with p;
++    [
++      luasocket
++      luasec
++      luaexpat
++      luafilesystem
++      luabitop
++      luadbi-sqlite3
++      luaunbound
++    ]
++    ++ lib.optional withDBI p.luadbi
++    ++ withExtraLuaPackages p
++  );
 +in
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sks";
-+  version = "unstable-2021-02-04";
++  pname = "prosody";
++  version = "13.0.3"; # also update communityModules
 +
-+  src = fetchFromGitHub {
-+    owner = "SKS-Keyserver";
-+    repo = "sks-keyserver";
-+    rev = "c3ba6d5abb525dcb84745245631c410c11c07ec1";
-+    sha256 = "0fql07sc69hv6jy7x5svb19977cdsz0p1j8wv53k045a6v7rw1jw";
++  src = fetchurl {
++    url = "https://prosody.im/downloads/source/prosody-${finalAttrs.version}.tar.gz";
++    hash = "sha256-pR7T6+VMGazWOO5fVAFKs2lsEvmf/HWsKT1p8vD/3As=";
 +  };
 +
-+  # pkgs.db provides db_stat, not db$major.$minor_stat
-+  patches = [
-+    ./adapt-to-nixos.patch
++  # The following community modules are necessary for the nixos module
++  # prosody module to comply with XEP-0423 and provide a working
++  # default setup.
++  nixosModuleDeps = [
++    "cloud_notify"
 +  ];
 +
-+  outputs = [
-+    "out"
-+    "webSamples"
-+  ];
++  # A note to all those merging automated updates: Please also update this
++  # attribute as some modules might not be compatible with a newer prosody
++  # version.
++  communityModules = fetchhg {
++    url = "https://hg.prosody.im/prosody-modules";
++    rev = "83355cfcad1d";
++    hash = "sha256-v8o2FMUY2dQEQ+G81Ec4RJ7J5Mz5CkXc4iabAAb13L4=";
++  };
 +
-+  nativeBuildInputs = [
-+    ocaml
-+    findlib
-+    perl
-+  ];
++  nativeBuildInputs = [ makeWrapper ];
++
 +  buildInputs = [
-+    zlib
-+    db
-+    cryptokit
-+    num
++    luaEnv
++    libidn
++    openssl
++    icu
++  ]
++  ++ withExtraLibs;
++
++  configureFlags = [
++    "--ostype=linux"
++    "--with-lua-bin=${lib.getBin buildPackages.lua}/bin"
++    "--with-lua-include=${luaEnv}/include"
++    "--with-lua=${luaEnv}"
++    "--c-compiler=${stdenv.cc.targetPrefix}cc"
++    "--linker=${stdenv.cc.targetPrefix}cc"
 +  ];
 +
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "MANDIR=$(out)/share/man"
-+  ];
-+  preConfigure = ''
-+    cp Makefile.local.unused Makefile.local
-+    sed -i \
-+      -e "s:^LIBDB=.*$:LIBDB=-ldb:g" \
-+      Makefile.local
++  configurePlatforms = [ ];
++
++  postBuild = ''
++    make -C tools/migration
 +  '';
 +
-+  preBuild = "make dep";
++  buildFlags = [
++    # don't search for configs in the nix store when running prosodyctl
++    "INSTALLEDCONFIG=/etc/prosody"
++    "INSTALLEDDATA=/var/lib/prosody"
++  ];
 +
-+  doCheck = true;
-+  checkPhase = "./sks unit_test";
++  # the wrapping should go away once lua hook is fixed
++  postInstall = ''
++    ${lib.concatMapStringsSep "\n"
++      (module: ''
++        cp -r ${finalAttrs.communityModules}/mod_${module} $out/lib/prosody/modules/
++      '')
++      (
++        lib.lists.unique (
++          finalAttrs.nixosModuleDeps ++ withCommunityModules ++ withOnlyInstalledCommunityModules
++        )
++      )
++    }
++    make -C tools/migration install
++  '';
 +
-+  # Copy the web examples for the NixOS module
-+  postInstall = "cp -R sampleWeb $webSamples";
-+
-+  passthru.tests.nixos = nixosTests.sks;
++  passthru = {
++    communityModules = withCommunityModules;
++    tests = { inherit (nixosTests) prosody prosody-mysql; };
++  };
 +
 +  meta = {
-+    description = "Easily deployable & decentralized OpenPGP keyserver";
-+    longDescription = ''
-+      SKS is an OpenPGP keyserver whose goal is to provide easy to deploy,
-+      decentralized, and highly reliable synchronization. That means that a key
-+      submitted to one SKS server will quickly be distributed to all key
-+      servers, and even wildly out-of-date servers, or servers that experience
-+      spotty connectivity, can fully synchronize with rest of the system.
-+    '';
-+    inherit (finalAttrs.src.meta) homepage;
-+    license = lib.licenses.gpl2Plus;
++    description = "Open-source XMPP application server written in Lua";
++    license = lib.licenses.mit;
++    changelog = "https://prosody.im/doc/release/${finalAttrs.version}";
++    homepage = "https://prosody.im";
 +    platforms = lib.platforms.linux;
-+    maintainers = [ ];
++    mainProgram = "prosody";
++    maintainers = with lib.maintainers; [
++      toastal
++      mirror230469
++      SuperSandro2000
++    ];
 +  };
 +})
-diff --git a/pkgs/servers/sks/adapt-to-nixos.patch b/pkgs/servers/sks/adapt-to-nixos.patch
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
 deleted file mode 100644
-index b4403e8c7bc7..000000000000
---- a/pkgs/servers/sks/adapt-to-nixos.patch
+index 6132bb9f901e..000000000000
+--- a/pkgs/servers/xmpp/prosody/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
----- a/version.ml	2018-09-08 15:56:18.919154257 +0200
--+++ b/version.ml	2018-09-08 15:56:07.544028575 +0200
--@@ -24,16 +24,6 @@
-- 
-- let run () =
--   let bdb_version = Bdb.version () in
---  let dbstats_dir =
---    let split = Str.regexp_string "." in
---    let major_minor_string major minor =
---      sprintf "Further details about the BDB environment can be seen by \
---	  executing\ndb%s.%s_stat -x in the KDB and Ptree directories\n" major minor
---    in
---    match Str.split split bdb_version with
---    | major :: minor :: _ -> major_minor_string major minor
---    | [] | _ :: []        -> major_minor_string "X"   "Y"
---  in
--   printf "SKS version %s%s\n"
--     Common.version Common.version_suffix;
-- 	
--@@ -44,5 +34,6 @@
--          requirement for recon of SKS %s\n"
--       Common.compatible_version_string;
-- 	
---  printf "%s" dbstats_dir
--+  printf "Further details about the BDB environment can be seen by executing\n\
--+    db_stat -x in the KDB and PTree directories\n"
-- 
-diff --git a/pkgs/servers/sks/default.nix b/pkgs/servers/sks/default.nix
-deleted file mode 100644
-index 910e3b0fad39..000000000000
---- a/pkgs/servers/sks/default.nix
-+++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,127 +0,0 @@
 -{
--  lib,
 -  stdenv,
--  fetchFromGitHub,
--  ocamlPackages,
--  perl,
--  zlib,
--  db,
+-  fetchurl,
+-  lib,
+-  libidn,
+-  openssl,
+-  makeWrapper,
+-  fetchhg,
+-  buildPackages,
+-  icu,
+-  lua,
 -  nixosTests,
+-  withDBI ? true,
+-  # use withExtraLibs to add additional dependencies of community modules
+-  withExtraLibs ? [ ],
+-  withExtraLuaPackages ? _: [ ],
+-  withOnlyInstalledCommunityModules ? [ ],
+-  withCommunityModules ? [ ],
 -}:
 -
 -let
--  inherit (ocamlPackages)
--    ocaml
--    findlib
--    cryptokit
--    num
--    ;
+-  luaEnv = lua.withPackages (
+-    p:
+-    with p;
+-    [
+-      luasocket
+-      luasec
+-      luaexpat
+-      luafilesystem
+-      luabitop
+-      luadbi-sqlite3
+-      luaunbound
+-    ]
+-    ++ lib.optional withDBI p.luadbi
+-    ++ withExtraLuaPackages p
+-  );
 -in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "prosody";
+-  version = "13.0.3"; # also update communityModules
 -
--stdenv.mkDerivation rec {
--  pname = "sks";
--  version = "unstable-2021-02-04";
--
--  src = fetchFromGitHub {
--    owner = "SKS-Keyserver";
--    repo = "sks-keyserver";
--    rev = "c3ba6d5abb525dcb84745245631c410c11c07ec1";
--    sha256 = "0fql07sc69hv6jy7x5svb19977cdsz0p1j8wv53k045a6v7rw1jw";
+-  src = fetchurl {
+-    url = "https://prosody.im/downloads/source/prosody-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-pR7T6+VMGazWOO5fVAFKs2lsEvmf/HWsKT1p8vD/3As=";
 -  };
 -
--  # pkgs.db provides db_stat, not db$major.$minor_stat
--  patches = [
--    ./adapt-to-nixos.patch
+-  # The following community modules are necessary for the nixos module
+-  # prosody module to comply with XEP-0423 and provide a working
+-  # default setup.
+-  nixosModuleDeps = [
+-    "cloud_notify"
 -  ];
 -
--  outputs = [
--    "out"
--    "webSamples"
--  ];
+-  # A note to all those merging automated updates: Please also update this
+-  # attribute as some modules might not be compatible with a newer prosody
+-  # version.
+-  communityModules = fetchhg {
+-    url = "https://hg.prosody.im/prosody-modules";
+-    rev = "83355cfcad1d";
+-    hash = "sha256-v8o2FMUY2dQEQ+G81Ec4RJ7J5Mz5CkXc4iabAAb13L4=";
+-  };
 -
--  nativeBuildInputs = [
--    ocaml
--    findlib
--    perl
--  ];
+-  nativeBuildInputs = [ makeWrapper ];
+-
 -  buildInputs = [
--    zlib
--    db
--    cryptokit
--    num
+-    luaEnv
+-    libidn
+-    openssl
+-    icu
+-  ]
+-  ++ withExtraLibs;
+-
+-  configureFlags = [
+-    "--ostype=linux"
+-    "--with-lua-bin=${lib.getBin buildPackages.lua}/bin"
+-    "--with-lua-include=${luaEnv}/include"
+-    "--with-lua=${luaEnv}"
+-    "--c-compiler=${stdenv.cc.targetPrefix}cc"
+-    "--linker=${stdenv.cc.targetPrefix}cc"
 -  ];
 -
--  makeFlags = [
--    "PREFIX=$(out)"
--    "MANDIR=$(out)/share/man"
--  ];
--  preConfigure = ''
--    cp Makefile.local.unused Makefile.local
--    sed -i \
--      -e "s:^LIBDB=.*$:LIBDB=-ldb:g" \
--      Makefile.local
+-  configurePlatforms = [ ];
+-
+-  postBuild = ''
+-    make -C tools/migration
 -  '';
 -
--  preBuild = "make dep";
+-  buildFlags = [
+-    # don't search for configs in the nix store when running prosodyctl
+-    "INSTALLEDCONFIG=/etc/prosody"
+-    "INSTALLEDDATA=/var/lib/prosody"
+-  ];
 -
--  doCheck = true;
--  checkPhase = "./sks unit_test";
+-  # the wrapping should go away once lua hook is fixed
+-  postInstall = ''
+-    ${lib.concatMapStringsSep "\n"
+-      (module: ''
+-        cp -r ${finalAttrs.communityModules}/mod_${module} $out/lib/prosody/modules/
+-      '')
+-      (
+-        lib.lists.unique (
+-          finalAttrs.nixosModuleDeps ++ withCommunityModules ++ withOnlyInstalledCommunityModules
+-        )
+-      )
+-    }
+-    make -C tools/migration install
+-  '';
 -
--  # Copy the web examples for the NixOS module
--  postInstall = "cp -R sampleWeb $webSamples";
--
--  passthru.tests.nixos = nixosTests.sks;
+-  passthru = {
+-    communityModules = withCommunityModules;
+-    tests = { inherit (nixosTests) prosody prosody-mysql; };
+-  };
 -
 -  meta = {
--    description = "Easily deployable & decentralized OpenPGP keyserver";
--    longDescription = ''
--      SKS is an OpenPGP keyserver whose goal is to provide easy to deploy,
--      decentralized, and highly reliable synchronization. That means that a key
--      submitted to one SKS server will quickly be distributed to all key
--      servers, and even wildly out-of-date servers, or servers that experience
--      spotty connectivity, can fully synchronize with rest of the system.
--    '';
--    inherit (src.meta) homepage;
--    license = lib.licenses.gpl2Plus;
+-    description = "Open-source XMPP application server written in Lua";
+-    license = lib.licenses.mit;
+-    changelog = "https://prosody.im/doc/release/${finalAttrs.version}";
+-    homepage = "https://prosody.im";
 -    platforms = lib.platforms.linux;
--    maintainers = [ ];
+-    mainProgram = "prosody";
+-    maintainers = with lib.maintainers; [
+-      toastal
+-      mirror230469
+-      SuperSandro2000
+-    ];
 -  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3071fcbae403..ac5b20e38a95 100644
+index ac5b20e38a95..14e50ae1bd29 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3428,10 +3428,6 @@ with pkgs;
-   # aka., pgp-tools
-   simplescreenrecorder = libsForQt5.callPackage ../applications/video/simplescreenrecorder { };
+@@ -8194,11 +8194,6 @@ with pkgs;
  
--  sks = callPackage ../servers/sks {
--    ocamlPackages = ocaml-ng.ocamlPackages_4_12;
+   dodgy = with python3Packages; toPythonApplication dodgy;
+ 
+-  prosody = callPackage ../servers/xmpp/prosody {
+-    withExtraLibs = [ ];
+-    withExtraLuaPackages = _: [ ];
 -  };
 -
-   snapcast = callPackage ../applications/audio/snapcast {
-     pulseaudioSupport = config.pulseaudio or stdenv.hostPlatform.isLinux;
-   };
+   inherit (callPackages ../servers/firebird { })
+     firebird_4
+     firebird_3
