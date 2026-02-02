@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shaogme" <shaogme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci-cli: 3.72.1 -> 3.73.1
-Date: Mon, 02 Feb 2026 11:33:06 +0000
-Message-ID: <486243.patch.e5a7743a03aa@nixpkgs.nixlore.dev>
-In-Reply-To: <486243@nixpkgs.nixlore.dev>
-References: <486243@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] kmod: 31 -> 34
+Date: Mon, 02 Feb 2026 11:34:10 +0000
+Message-ID: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486243/commits/e5a7743a03aa9bc8ad568fecdd5562d9eb8defab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244
+X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Motivation
 
-diff --git a/pkgs/by-name/oc/oci-cli/package.nix b/pkgs/by-name/oc/oci-cli/package.nix
-index 5184e1adfae5..7276682d01a2 100644
---- a/pkgs/by-name/oc/oci-cli/package.nix
-+++ b/pkgs/by-name/oc/oci-cli/package.nix
-@@ -25,14 +25,14 @@ in
- 
- py.pkgs.buildPythonApplication rec {
-   pname = "oci-cli";
--  version = "3.72.1";
-+  version = "3.73.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oracle";
-     repo = "oci-cli";
-     tag = "v${version}";
--    hash = "sha256-OzHVViCEAQJN7lqw6JbTn1PMncrQBQz6T1m7yYEXEQc=";
-+    hash = "sha256-kjqJldzPjuXYJoA1DU4Dn6Xd3BhLSlmn+OttTG1efSE=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+This pull request updates `kmod` from version 31 to 34.
+
+The primary motivation is to resolve build failures encountered when building NixOS images (specifically `makeModulesClosure`) with **Linux Kernel 6.12+**.
+
+Starting with Linux 6.12, the generated `modules.builtin` and `modules.builtin.modinfo` files contain absolute paths from the build environment. The older version of `depmod` (kmod v31) fails to handle these correctly within the Nix build sandbox, resulting in errors like:
+```
+error: path '/nix/store/...-linux-6.12.68-modules-shrunk/lib' is not in the Nix store
+```
+Updating to `kmod` v34 fixes this issue as it correctly handles the new module path formats.
+
+## Changes
+
+- **Update Version**: v31 -> v34
+- **Remove Patches**:
+  - Dropped `module-dir.patch`. The upstream code has been refactored significantly (e.g., introduction of `kmod_get_dirname`), making the old patch incompatible but functionality is preserved.
+  - Dropped `musl.patch`: Included in upstream release.
+- **Refreshed Patches**:
+  - Refreshed `enable-static.patch` for v34 to continue supporting static builds.
+- **Fix Symlinks**: Removed manual creation of `sbin` symlinks in `postInstall` which were causing "reflexive symlink" errors during the fixup phase.
+- **Build Configuration**: Added `--disable-manpages`. Version 34 requires `scdoc` to build manual pages, which would introduce a new build dependency. Disabling them for now to keep the closure minimal and fix the build.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486244
+base-commit: 3eee2234612b0818f0fbfbefe7cc4cd6e40fab7c
