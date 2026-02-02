@@ -1,50 +1,26 @@
-From: "The-Bober" <The-Bober@users.noreply.github.com>
+From: =?utf-8?q?Dobri=C8=99an_Rare=C8=99_Florin?= <rares.dobrisan+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ndi-6 hash
-Date: Mon, 02 Feb 2026 19:06:05 +0000
-Message-ID: <486360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ndi-6: edit at 6.2.1.0
+Date: Mon, 02 Feb 2026 19:06:06 +0000
+Message-ID: <486360.patch.a07da985234a@nixpkgs.nixlore.dev>
+In-Reply-To: <486360@nixpkgs.nixlore.dev>
+References: <486360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486360/commits/a07da985234aa50ad3516bb866df81b0b3ed138c
 X-GitHub-Login: The-Bober
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changed the hash for ndi-6 as it errors out during updates for incorrect hash
-## Things done
-Changed the hash that is present in the hash version. It errored out as the hash changed and caused an error for plugins such as obs-studio.DistroAV.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] armv7l-linux
-  - [x] i686-linux 
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486360
-base-commit: 79faf5ae0424fe8cd1d07064a513667e6b6ae65a
+ pkgs/by-name/nd/ndi-6/version.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/nd/ndi-6/version.json b/pkgs/by-name/nd/ndi-6/version.json
+index 3e21f17ec6bd..1cd937d9ef52 100644
+--- a/pkgs/by-name/nd/ndi-6/version.json
++++ b/pkgs/by-name/nd/ndi-6/version.json
+@@ -1 +1 @@
+-{"hash": "sha256:0bdf66264527f8be37fa22eddd2b8514b9868a58a4d83f80a07dbeb479ee14d4", "version": "6.2.1.0"}
++{"hash": "sha256:bae544649fbda6bab8e7695d34ed171611b11e610c919da8fff673a67071fda8", "version": "6.2.1.0"}
