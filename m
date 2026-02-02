@@ -1,47 +1,322 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] thunderbird: 146.0.1 -> 147.0.1
-Date: Mon, 02 Feb 2026 11:34:27 +0000
-Message-ID: <486244.patch.58ca37d1379d@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] libpng: migrate to pkgs/by-name
+Date: Mon, 02 Feb 2026 11:34:28 +0000
+Message-ID: <486244.patch.26d0fd4b6855@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/58ca37d1379dac4f932dad2c4ec8c4e36d82f430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/26d0fd4b685539be2be59a93e2bc1f85ab7c73df
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/147.0/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/147.0.1/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix      | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+This moves libpng to the by-name directory layout:
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index adb295c8c682..93433662a62a 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -29,6 +29,11 @@ let
-         # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
-         (if lib.versionOlder version "140" then ./no-buildconfig.patch else ./no-buildconfig-tb140.patch)
-       ];
-+      # FIXME: let's hope that upstream will fix this soon and we can drop this hack again.
-+      # https://bugzilla.mozilla.org/show_bug.cgi?id=2006630
-+      extraPostPatch = lib.optionalString (lib.versionAtLeast version "147") ''
-+        find . -name .cargo-checksum.json | xargs sed 's/"[^"]*\.gitmodules":"[a-z0-9]*",//g' -i
-+      '';
+  pkgs/development/libraries/libpng → pkgs/by-name/li/libpng
+
+The package is renamed to package.nix.
+
+The previous Darwin-specific stdenv override (using darwin.bootstrapStdenv
+to avoid xcbuild recursion) is preserved by introducing a local stdenv'
+binding and using it for mkDerivation. This keeps the bootstrap behavior
+identical to the old location.
+
+The old libpng entry in all-packages.nix is removed, since by-name
+packages are now auto-discovered.
+---
+ pkgs/by-name/li/libpng/12.nix                 | 54 +++++++++++++++
+ pkgs/by-name/li/libpng/package.nix            | 67 +++++++++++++++++++
+ pkgs/development/libraries/libpng/12.nix      | 54 ---------------
+ pkgs/development/libraries/libpng/default.nix | 66 ------------------
+ pkgs/top-level/all-packages.nix               |  7 --
+ 5 files changed, 121 insertions(+), 127 deletions(-)
+ create mode 100644 pkgs/by-name/li/libpng/12.nix
+ create mode 100644 pkgs/by-name/li/libpng/package.nix
+ delete mode 100644 pkgs/development/libraries/libpng/12.nix
+ delete mode 100644 pkgs/development/libraries/libpng/default.nix
+
+diff --git a/pkgs/by-name/li/libpng/12.nix b/pkgs/by-name/li/libpng/12.nix
+new file mode 100644
+index 000000000000..3ab92139ab9e
+--- /dev/null
++++ b/pkgs/by-name/li/libpng/12.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  zlib,
++  testers,
++}:
++
++assert stdenv.hostPlatform == stdenv.buildPlatform -> zlib != null;
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libpng";
++  version = "1.2.59";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
++    sha256 = "1izw9ybm27llk8531w6h4jp4rk2rxy2s9vil16nwik5dp0amyqxl";
++  };
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace pngconf.h --replace-fail '<fp.h>' '<math.h>'
++  '';
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  propagatedBuildInputs = [ zlib ];
++
++  configureFlags = [ "--enable-static" ];
++
++  postInstall = ''mv "$out/bin" "$dev/bin"'';
++
++  passthru = {
++    inherit zlib;
++
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  meta = {
++    description = "Official reference implementation for the PNG file format";
++    homepage = "http://www.libpng.org/pub/png/libpng.html";
++    license = lib.licenses.libpng;
++    maintainers = [ ];
++    branch = "1.2";
++    pkgConfigModules = [
++      "libpng"
++      "libpng12"
++    ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/li/libpng/package.nix b/pkgs/by-name/li/libpng/package.nix
+new file mode 100644
+index 000000000000..ddb7e305a837
+--- /dev/null
++++ b/pkgs/by-name/li/libpng/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  zlib,
++  apngSupport ? true,
++  testers,
++  darwin,
++}:
++
++assert zlib != null;
++
++let
++  patchVersion = "1.6.50";
++  patch_src = fetchurl {
++    url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
++    hash = "sha256-aH3cDHyxKKPqWOFZtRKSUlN8J+3gwyqT8R8DEn8MAWU=";
++  };
++  whenPatched = lib.optionalString apngSupport;
++  stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
++in
++stdenv'.mkDerivation (finalAttrs: {
++  pname = "libpng" + whenPatched "-apng";
++  version = "1.6.53";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
++    hash = "sha256-HT+4zMKTLQSqNmPiLvXvSQJENw9OVo14UBZQaHeNmNQ=";
++  };
++  postPatch =
++    whenPatched "gunzip < ${patch_src} | patch -Np1"
++    + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
++
++      sed -i 1i'int feenableexcept(int __mask);' contrib/libtests/pngvalid.c
++    '';
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++  outputBin = "dev";
++
++  propagatedBuildInputs = [ zlib ];
++
++  doCheck = true;
++
++  passthru = {
++    inherit zlib;
++
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  meta = {
++    description =
++      "Official reference implementation for the PNG file format" + whenPatched " with animation patch";
++    homepage = "http://www.libpng.org/pub/png/libpng.html";
++    changelog = "https://github.com/pnggroup/libpng/blob/v${finalAttrs.version}/CHANGES";
++    license = lib.licenses.libpng2;
++    pkgConfigModules = [
++      "libpng"
++      "libpng16"
++    ];
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ vcunat ];
++  };
++})
+diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
+deleted file mode 100644
+index 3ab92139ab9e..000000000000
+--- a/pkgs/development/libraries/libpng/12.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  zlib,
+-  testers,
+-}:
+-
+-assert stdenv.hostPlatform == stdenv.buildPlatform -> zlib != null;
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libpng";
+-  version = "1.2.59";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
+-    sha256 = "1izw9ybm27llk8531w6h4jp4rk2rxy2s9vil16nwik5dp0amyqxl";
+-  };
+-
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace pngconf.h --replace-fail '<fp.h>' '<math.h>'
+-  '';
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "man"
+-  ];
+-
+-  propagatedBuildInputs = [ zlib ];
+-
+-  configureFlags = [ "--enable-static" ];
+-
+-  postInstall = ''mv "$out/bin" "$dev/bin"'';
+-
+-  passthru = {
+-    inherit zlib;
+-
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  };
+-
+-  meta = {
+-    description = "Official reference implementation for the PNG file format";
+-    homepage = "http://www.libpng.org/pub/png/libpng.html";
+-    license = lib.licenses.libpng;
+-    maintainers = [ ];
+-    branch = "1.2";
+-    pkgConfigModules = [
+-      "libpng"
+-      "libpng12"
+-    ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+deleted file mode 100644
+index c16b6d4a17a2..000000000000
+--- a/pkgs/development/libraries/libpng/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  zlib,
+-  apngSupport ? true,
+-  testers,
+-}:
+-
+-assert zlib != null;
+-
+-let
+-  patchVersion = "1.6.50";
+-  patch_src = fetchurl {
+-    url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+-    hash = "sha256-aH3cDHyxKKPqWOFZtRKSUlN8J+3gwyqT8R8DEn8MAWU=";
+-  };
+-  whenPatched = lib.optionalString apngSupport;
+-
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libpng" + whenPatched "-apng";
+-  version = "1.6.53";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HT+4zMKTLQSqNmPiLvXvSQJENw9OVo14UBZQaHeNmNQ=";
+-  };
+-  postPatch =
+-    whenPatched "gunzip < ${patch_src} | patch -Np1"
+-    + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+-
+-      sed -i 1i'int feenableexcept(int __mask);' contrib/libtests/pngvalid.c
+-    '';
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-    "man"
+-  ];
+-  outputBin = "dev";
+-
+-  propagatedBuildInputs = [ zlib ];
+-
+-  doCheck = true;
+-
+-  passthru = {
+-    inherit zlib;
+-
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-  };
+-
+-  meta = {
+-    description =
+-      "Official reference implementation for the PNG file format" + whenPatched " with animation patch";
+-    homepage = "http://www.libpng.org/pub/png/libpng.html";
+-    changelog = "https://github.com/pnggroup/libpng/blob/v${finalAttrs.version}/CHANGES";
+-    license = lib.licenses.libpng2;
+-    pkgConfigModules = [
+-      "libpng"
+-      "libpng16"
+-    ];
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ vcunat ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33d2fdea20f6..4b7faaff7894 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7151,13 +7151,6 @@ with pkgs;
+   libpeas = callPackage ../development/libraries/libpeas { };
+   libpeas2 = callPackage ../development/libraries/libpeas/2.x.nix { };
  
-       meta = {
-         changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
-@@ -60,8 +65,8 @@ rec {
-   thunderbird = thunderbird-latest;
+-  libpng = callPackage ../development/libraries/libpng {
+-    stdenv =
+-      # libpng is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
+-      # that does not propagate xcrun.
+-      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
+-  };
+-
+   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
  
-   thunderbird-latest = common {
--    version = "146.0.1";
--    sha512 = "8a3b2de246c7c597574fce596836c7ef7b24bd21573feb15c308003f34b82335ad865aa0f81b24d1669c8023c0448c0e273a63019aab13356b023c2e8adc2c47";
-+    version = "147.0.1";
-+    sha512 = "bae9adbcb1d45a7644e4d699215a3da85b612b9d99516bdf12f84482f1a6f89153ec4d5ab6dd8bcf69dc512cb50080db4630a5bb52525f22213c7af92b4b77d7";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-latest";
+   inherit
