@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.16.4 -> 3.16.5
-Date: Mon, 02 Feb 2026 18:38:11 +0000
-Message-ID: <486000.merged.1770057491@nixpkgs.nixlore.dev>
-In-Reply-To: <486000@nixpkgs.nixlore.dev>
-References: <486000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rclone_1.72.1_=E2=86=92_1.73.0?=
+Date: Mon, 02 Feb 2026 18:44:33 +0000
+Message-ID: <485653.c3837006477@nixpkgs.nixlore.dev>
+In-Reply-To: <485653@nixpkgs.nixlore.dev>
+References: <485653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485653#issuecomment-3837006477
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c299bf40c64583f9ea8c88326c60492aec15db.
+> Just for my understanding, why are these last two jobs taking **more than two days**?!
+
+Are you referring to the ofborg jobs? If yes, probably lack of resources.
+
+They are usually not considered a necessary condition for merging a PR, though, because it often takes days for them to finish.
