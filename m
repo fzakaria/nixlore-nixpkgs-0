@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.48.0 -> 0.48.1
-Date: Mon, 02 Feb 2026 14:32:12 +0000
-Message-ID: <485057.c3835487519@nixpkgs.nixlore.dev>
-In-Reply-To: <485057@nixpkgs.nixlore.dev>
-References: <485057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-backup: 2.6.41 -> 2.6.42
+Date: Mon, 02 Feb 2026 14:32:15 +0000
+Message-ID: <485070.c3835487784@nixpkgs.nixlore.dev>
+In-Reply-To: <485070@nixpkgs.nixlore.dev>
+References: <485070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485057#issuecomment-3835487519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485070#issuecomment-3835487784
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
