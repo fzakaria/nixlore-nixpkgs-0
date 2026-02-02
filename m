@@ -1,22 +1,29 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "akrantz01" <akrantz01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] suitesparse: 7.10.0 -> 7.14.1
-Date: Mon, 02 Feb 2026 19:21:40 +0000
-Message-ID: <485208.rc2755862837@nixpkgs.nixlore.dev>
-In-Reply-To: <485208.rc2749731055@nixpkgs.nixlore.dev>
-References: <485208@nixpkgs.nixlore.dev> <485208.rc2749731055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.3
+Date: Mon, 02 Feb 2026 19:31:35 +0000
+Message-ID: <485210.rc2755887796@nixpkgs.nixlore.dev>
+In-Reply-To: <485210.rc2755753897@nixpkgs.nixlore.dev>
+References: <485210@nixpkgs.nixlore.dev> <485210.rc2755753897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485208#discussion_r2755862837
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210#discussion_r2755887796
+X-GitHub-Login: akrantz01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/suitesparse/package.nix b/pkgs/by-name/su/suitesparse/package.nix
-> @@ -117,5 +129,6 @@ effectiveStdenv.mkDerivation rec {
->      ];
->      maintainers = with lib.maintainers; [ ttuegel ];
->      platforms = with lib.platforms; unix;
-> +    broken = !(enableAccelerate -> effectiveStdenv.hostPlatform.isDarwin);
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -324,18 +281,29 @@ let
+> [...]
+>          postPatch = ''
+> -          rm lifecycle/system_migrations/tenant_files.py
+>            substituteInPlace authentik/root/settings.py \
+>              --replace-fail 'Path(__file__).absolute().parent.parent.parent' "Path(\"$out\")"
+>            substituteInPlace authentik/lib/default.yml \
+>              --replace-fail '/blueprints' "$out/blueprints" \
+> -            --replace-fail './media' '/var/lib/authentik/media'
+> +            --replace-fail './data' '/var/lib/authentik/data'
 
-I'm just going to keep it as is until the problem RFC implementation is merged: #478539.
+Authenik called it out as a breaking change between versions: https://docs.goauthentik.io/releases/2025.12/#storage-mount-changes.
+
+Does nixpkgs usually handle these types of changes at the package level or NixOS module level?
