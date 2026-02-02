@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: add ToasterUwU as maintainer
-Date: Mon, 02 Feb 2026 16:48:35 +0000
-Message-ID: <486218.merged.1770050915@nixpkgs.nixlore.dev>
-In-Reply-To: <486218@nixpkgs.nixlore.dev>
-References: <486218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] supersonic: add ToasterUwU as maintainer
+Date: Mon, 02 Feb 2026 16:49:13 +0000
+Message-ID: <486327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486218
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68aad8c3ff83bd1fb99f0dc9a756d3a4838c8d9d.
+Bot-based backport to `release-25.11`, triggered by a label in #486218.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486327
+base-commit: 4b427ff40b1dcea166424c470b97f614375ca7de
