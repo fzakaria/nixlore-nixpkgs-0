@@ -1,17 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
-Date: Mon, 02 Feb 2026 11:34:58 +0000
-Message-ID: <479811.c3834593775@nixpkgs.nixlore.dev>
-In-Reply-To: <479811@nixpkgs.nixlore.dev>
-References: <479811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
+Date: Mon, 02 Feb 2026 13:10:58 +0000
+Message-ID: <479902.rc2754264480@nixpkgs.nixlore.dev>
+In-Reply-To: <479902.rc2702701778@nixpkgs.nixlore.dev>
+References: <479902@nixpkgs.nixlore.dev> <479902.rc2702701778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#issuecomment-3834593775
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2754264480
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM to me now, only 2 suggestions
-- 2.7.3 is the latest version, so we should target it instead
-- I often suggest people to add a `meta.changelog` field so automatic updates are easier to review (`https://github.com/Moulberry/PandoraLauncher/releases/tag/v{finalAttrs.version`)
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -123,6 +123,9 @@ rec {
+>      patches = [
+>        # Also look for root certificates at $NIX_SSL_CERT_FILE
+>        ./cert-path.patch
+> +
+> +      # Backported https://gitlab.winehq.org/wine/wine/-/merge_requests/9917
+> +      ./accept-dlls-from-device-paths.patch
+
+I think we can keep the commit in here and just request review from `wine` maintainers. Did so.
