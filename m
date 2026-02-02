@@ -1,21 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
-Date: Mon, 02 Feb 2026 12:24:38 +0000
-Message-ID: <486143.c3834815391@nixpkgs.nixlore.dev>
-In-Reply-To: <486143@nixpkgs.nixlore.dev>
-References: <486143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: get sudo args from NIX_SUDOOPTS env var
+Date: Mon, 02 Feb 2026 12:26:47 +0000
+Message-ID: <486261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#issuecomment-3834815391
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486261
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why?
+This is useful for making sudo send a terminal bell when it needs a password, for example (see https://github.com/NixOS/nixpkgs/pull/486109)
 
-I think we can leave it enabled, then the user will see that a new version of the tool they are using is available, Then they can look for the whether the new version is available from nixpkgs and update their system/flake to get it or create a new version bump pr in nixpkgs themselves etc.
+## Things done
 
-It's useful information for the user which is why the feature exists in the tool. (i.e. mailpit, fresh-editor, npm cli etc.)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Disabling it, just so we can use versionCheckHook for eg. is not worth it. when we can re-create the behavior of versionCheckHook. Like I did.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486261
+base-commit: 6221d4cd62168a8ae62ef066acc33ee83f94f0a2
