@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] tang: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:07 +0000
-Message-ID: <486114.patch.9625797417b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] tautulli: refactor and move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:08 +0000
+Message-ID: <486114.patch.d93d34d00949@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/9625797417b1d3eeac120c3a5e26dc9b62659afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/d93d34d009493601f8a68078fb899ce2d7467721
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,159 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ta/tang/package.nix | 77 ++++++++++++++++++++++++++++++++
- pkgs/servers/tang/default.nix    | 77 --------------------------------
- pkgs/top-level/all-packages.nix  |  4 --
- 3 files changed, 77 insertions(+), 81 deletions(-)
- create mode 100644 pkgs/by-name/ta/tang/package.nix
- delete mode 100644 pkgs/servers/tang/default.nix
+ pkgs/by-name/ta/tautulli/package.nix | 61 +++++++++++++++++++++++++++
+ pkgs/servers/tautulli/default.nix    | 63 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 61 insertions(+), 65 deletions(-)
+ create mode 100644 pkgs/by-name/ta/tautulli/package.nix
+ delete mode 100644 pkgs/servers/tautulli/default.nix
 
-diff --git a/pkgs/by-name/ta/tang/package.nix b/pkgs/by-name/ta/tang/package.nix
+diff --git a/pkgs/by-name/ta/tautulli/package.nix b/pkgs/by-name/ta/tautulli/package.nix
 new file mode 100644
-index 000000000000..97deec22126b
+index 000000000000..55785b012d11
 --- /dev/null
-+++ b/pkgs/by-name/ta/tang/package.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/by-name/ta/tautulli/package.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
-+  pkg-config,
-+  asciidoc-full,
-+  jansson,
-+  jose,
-+  http-parser,
-+  systemd,
-+  meson,
-+  ninja,
++  python3Packages,
 +  makeWrapper,
-+  testers,
-+  tang,
-+  gitUpdater,
-+  nixosTests,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tang";
-+  version = "15";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "Tautulli";
++  version = "2.16.1";
++  pyproject = false;
 +
-+  src = fetchFromGitHub {
-+    owner = "latchset";
-+    repo = "tang";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nlC2hdNzQZrfirjS2gX4oFp2OD1OdxmLsN03hfxD3ug=";
-+  };
-+
++  pythonPath = [ python3Packages.setuptools ];
 +  nativeBuildInputs = [
-+    asciidoc-full
-+    meson
-+    ninja
-+    pkg-config
++    python3Packages.wrapPython
 +    makeWrapper
 +  ];
 +
-+  buildInputs = [
-+    jansson
-+    jose
-+    http-parser
-+    systemd
-+  ];
++  src = fetchFromGitHub {
++    owner = "Tautulli";
++    repo = "Tautulli";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-Zct7EhnU5LROO23Joz6OxQTtC9uGZhtceSG+aX6MI2c=";
++  };
 +
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  postFixup = ''
-+    wrapProgram $out/bin/tang-show-keys --prefix PATH ":" ${lib.makeBinPath [ jose ]}
-+    wrapProgram $out/libexec/tangd-keygen --prefix PATH ":" ${lib.makeBinPath [ jose ]}
-+    wrapProgram $out/libexec/tangd-rotate-keys --prefix PATH ":" ${lib.makeBinPath [ jose ]}
++    mkdir -p $out/bin $out/libexec/tautulli
++    cp -R contrib data lib plexpy Tautulli.py CHANGELOG.md $out/libexec/tautulli
++
++    echo "master" > $out/libexec/tautulli/branch.txt
++    echo "v${finalAttrs.version}" > $out/libexec/tautulli/version.txt
++
++    # Can't just symlink to the main script, since it uses __file__ to
++    # import bundled packages and manage the service
++    makeWrapper $out/libexec/tautulli/Tautulli.py $out/bin/tautulli
++    wrapPythonProgramsIn "$out/libexec/tautulli" "''${pythonPath[*]}"
++
++    # Creat backwards compatibility symlink to bin/plexpy
++    ln -s $out/bin/tautulli $out/bin/plexpy
++
++    runHook postInstall
 +  '';
 +
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) tang;
-+      version = testers.testVersion {
-+        package = tang;
-+        command = "${tang}/libexec/tangd --version";
-+        version = "tangd ${finalAttrs.version}";
-+      };
-+    };
-+    updateScript = gitUpdater { };
-+  };
++  checkPhase = ''
++    runHook preCheck
++
++    $out/bin/tautulli --help
++
++    runHook postCheck
++  '';
 +
 +  meta = {
-+    description = "Server for binding data to network presence";
-+    homepage = "https://github.com/latchset/tang";
-+    changelog = "https://github.com/latchset/tang/releases/tag/v${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ fpletz ];
++    description = "Python based monitoring and tracking tool for Plex Media Server";
++    homepage = "https://tautulli.com/";
 +    license = lib.licenses.gpl3Plus;
-+    mainProgram = "tangd";
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ rhoriguchi ];
 +  };
 +})
-diff --git a/pkgs/servers/tang/default.nix b/pkgs/servers/tang/default.nix
+diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
 deleted file mode 100644
-index 76b95aa942e8..000000000000
---- a/pkgs/servers/tang/default.nix
+index 4154d066d06a..000000000000
+--- a/pkgs/servers/tautulli/default.nix
 +++ /dev/null
-@@ -1,77 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  fetchFromGitHub,
--  pkg-config,
--  asciidoc,
--  jansson,
--  jose,
--  http-parser,
--  systemd,
--  meson,
--  ninja,
+-  buildPythonApplication,
+-  setuptools,
+-  wrapPython,
 -  makeWrapper,
--  testers,
--  tang,
--  gitUpdater,
--  nixosTests,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "tang";
--  version = "15";
+-buildPythonApplication rec {
+-  pname = "Tautulli";
+-  version = "2.16.1";
+-  pyproject = false;
 -
--  src = fetchFromGitHub {
--    owner = "latchset";
--    repo = "tang";
--    tag = "v${version}";
--    hash = "sha256-nlC2hdNzQZrfirjS2gX4oFp2OD1OdxmLsN03hfxD3ug=";
--  };
--
+-  pythonPath = [ setuptools ];
 -  nativeBuildInputs = [
--    asciidoc
--    meson
--    ninja
--    pkg-config
+-    wrapPython
 -    makeWrapper
 -  ];
 -
--  buildInputs = [
--    jansson
--    jose
--    http-parser
--    systemd
--  ];
--
--  outputs = [
--    "out"
--    "man"
--  ];
--
--  postFixup = ''
--    wrapProgram $out/bin/tang-show-keys --prefix PATH ":" ${lib.makeBinPath [ jose ]}
--    wrapProgram $out/libexec/tangd-keygen --prefix PATH ":" ${lib.makeBinPath [ jose ]}
--    wrapProgram $out/libexec/tangd-rotate-keys --prefix PATH ":" ${lib.makeBinPath [ jose ]}
--  '';
--
--  passthru = {
--    tests = {
--      inherit (nixosTests) tang;
--      version = testers.testVersion {
--        package = tang;
--        command = "${tang}/libexec/tangd --version";
--        version = "tangd ${version}";
--      };
--    };
--    updateScript = gitUpdater { };
+-  src = fetchFromGitHub {
+-    owner = "Tautulli";
+-    repo = "Tautulli";
+-    tag = "v${version}";
+-    sha256 = "sha256-Zct7EhnU5LROO23Joz6OxQTtC9uGZhtceSG+aX6MI2c=";
 -  };
 -
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/libexec/tautulli
+-    cp -R contrib data lib plexpy Tautulli.py CHANGELOG.md $out/libexec/tautulli
+-
+-    echo "master" > $out/libexec/tautulli/branch.txt
+-    echo "v${version}" > $out/libexec/tautulli/version.txt
+-
+-    # Can't just symlink to the main script, since it uses __file__ to
+-    # import bundled packages and manage the service
+-    makeWrapper $out/libexec/tautulli/Tautulli.py $out/bin/tautulli
+-    wrapPythonProgramsIn "$out/libexec/tautulli" "''${pythonPath[*]}"
+-
+-    # Creat backwards compatibility symlink to bin/plexpy
+-    ln -s $out/bin/tautulli $out/bin/plexpy
+-
+-    runHook postInstall
+-  '';
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    $out/bin/tautulli --help
+-
+-    runHook postCheck
+-  '';
+-
 -  meta = {
--    description = "Server for binding data to network presence";
--    homepage = "https://github.com/latchset/tang";
--    changelog = "https://github.com/latchset/tang/releases/tag/v${version}";
--    maintainers = with lib.maintainers; [ fpletz ];
+-    description = "Python based monitoring and tracking tool for Plex Media Server";
+-    homepage = "https://tautulli.com/";
 -    license = lib.licenses.gpl3Plus;
--    mainProgram = "tangd";
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ rhoriguchi ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3f9bb405ebb..e157ea943269 100644
+index e157ea943269..d02d132978f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8511,10 +8511,6 @@ with pkgs;
-     msVarsTemplate = stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64;
-   };
+@@ -3289,8 +3289,6 @@ with pkgs;
  
--  tang = callPackage ../servers/tang {
--    asciidoc = asciidoc-full;
--  };
+   tabview = with python3Packages; toPythonApplication tabview;
+ 
+-  tautulli = python3Packages.callPackage ../servers/tautulli { };
 -
-   inherit (import ../servers/sql/postgresql pkgs)
-     postgresqlVersions
-     postgresqlJitVersions
+   inherit (callPackage ../development/tools/pnpm { })
+     pnpm_8
+     pnpm_9
