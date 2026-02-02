@@ -1,32 +1,31 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] fleet: set __darwinAllowLocalNetworking
-Date: Mon, 02 Feb 2026 11:34:39 +0000
-Message-ID: <486244.patch.c67a98a94933@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] helvetica-neue-lt-std: set pname
+Date: Mon, 02 Feb 2026 11:34:40 +0000
+Message-ID: <486244.patch.d37d67877827@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/c67a98a949332f7eee3de83aa17dd0ff46fec91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/d37d67877827051dd3882b6d62669c5783f5fa47
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on Darwin with sandbox != false.
 ---
- pkgs/by-name/fl/fleet/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/he/helvetica-neue-lt-std/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
-index 1df30e6a6ceb..10f5fd899183 100644
---- a/pkgs/by-name/fl/fleet/package.nix
-+++ b/pkgs/by-name/fl/fleet/package.nix
-@@ -84,6 +84,8 @@ buildGoModule (finalAttrs: {
-     versionCheckHook
-   ];
+diff --git a/pkgs/by-name/he/helvetica-neue-lt-std/package.nix b/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
+index cffa36164925..8a8d8a083523 100644
+--- a/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
++++ b/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
+@@ -5,7 +5,7 @@
+ }:
  
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     inherit frontend;
-   };
+ stdenvNoCC.mkDerivation {
+-  name = "helvetica-neue-lt-std";
++  pname = "helvetica-neue-lt-std";
+   version = "2014.08.16"; # date of most recent file in distribution
+ 
+   src = fetchzip {
