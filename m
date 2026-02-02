@@ -1,15 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasquatch: 4.5.1-5 -> 4.5.1-6
-Date: Mon, 02 Feb 2026 18:15:35 +0000
-Message-ID: <484387.merged.1770056135@nixpkgs.nixlore.dev>
-In-Reply-To: <484387@nixpkgs.nixlore.dev>
-References: <484387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-gui-unwrapped: 11.0.16.9872 -> 11.0.16.9915
+Date: Mon, 02 Feb 2026 18:22:55 +0000
+Message-ID: <484151.r3741176089@nixpkgs.nixlore.dev>
+In-Reply-To: <484151@nixpkgs.nixlore.dev>
+References: <484151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484151#pullrequestreview-3741176089
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dddfd1a287ad7576fba1d49866e369c91ba262bf.
+Approved.
+
+Tested the update and it works fine.
+
+To properly test this update, you need to make sure that you have all `plasticscm`-related updates merged together.
+
+Add @r-ryantm's fork to your local copy of `nixpkgs`:
+
+```bash
+$ git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
+$ git fetch --quiet r-ryantm
+```
+
+Create a new branch and merge the updates from all 3 branches:
+
+```bash
+$ git switch -C plasticscm
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-client-core-unwrapped
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-theme
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-client-gui-unwrapped
+```
+
+Run the binaries:
+
+```bash
+$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#plasticscm-client-core -- --help
+$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#plasticscm-client-gui
+```
+
+Reviewed-by: musjj <musjj@users.noreply.github.com>
