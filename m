@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
-Date: Mon, 02 Feb 2026 06:54:21 +0000
-Message-ID: <484514.c3833299109@nixpkgs.nixlore.dev>
-In-Reply-To: <484514@nixpkgs.nixlore.dev>
-References: <484514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeef-with-plugins: set pname and version instead of name
+Date: Mon, 02 Feb 2026 08:24:29 +0000
+Message-ID: <484110.merged.1770020669@nixpkgs.nixlore.dev>
+In-Reply-To: <484110@nixpkgs.nixlore.dev>
+References: <484110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484514#issuecomment-3833299109
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484110
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #486176
+Merged into master as 6fc7eaa652dc92fa49ab902f9203a896e5ae128c.
