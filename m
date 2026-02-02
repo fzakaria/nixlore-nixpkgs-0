@@ -1,29 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.supabase-auth: init at 2.28.0
-Date: Mon, 02 Feb 2026 18:09:48 +0000
-Message-ID: <476518.rc2755627079@nixpkgs.nixlore.dev>
-In-Reply-To: <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
-References: <476518@nixpkgs.nixlore.dev> <476518.patch.6cda949dc25c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crowdsec-firewall-bouncer: use cscli from the nix store instead of /run/current-system/sw/bin
+Date: Mon, 02 Feb 2026 18:11:41 +0000
+Message-ID: <476312.rc2755634251@nixpkgs.nixlore.dev>
+In-Reply-To: <476312.patch.429633bd8399@nixpkgs.nixlore.dev>
+References: <476312@nixpkgs.nixlore.dev> <476312.patch.429633bd8399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476518#discussion_r2755627079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476312#discussion_r2755634251
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/supabase-auth/default.nix b/pkgs/development/python-modules/supabase-auth/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    pyjwt
-> +  ]
-> +  ++ httpx.optional-dependencies.http2
-> +  ++ pyjwt.optional-dependencies.crypto;
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-warn 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3,<0.10.0'
+> diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
+> @@ -231,7 +231,7 @@ in
+>            after = [ "crowdsec.service" ];
+>            wants = after;
+>            script = ''
+> -            cscli=/run/current-system/sw/bin/cscli
+> +            cscli=${lib.getExe' config.services.crowdsec.package "cscli"}
 
-```suggestion
-      --replace-warn 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
-```
+Why not add cscli to path (that is on the same level as script)?
