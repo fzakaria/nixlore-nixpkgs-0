@@ -1,12 +1,12 @@
 From: "Peter-Winlett" <peter@winlett.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update version and sha256 for 1.4.5.3
-Date: Mon, 02 Feb 2026 23:02:43 +0000
-Message-ID: <486401.patch.49e4390fc9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] terraria-server: Update version and sha256 for 1.4.5.3
+Date: Mon, 02 Feb 2026 23:02:44 +0000
+Message-ID: <486401.patch.ebd75e5f37c2@nixpkgs.nixlore.dev>
 In-Reply-To: <486401@nixpkgs.nixlore.dev>
 References: <486401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486401/commits/49e4390fc9a78301138141a1bd5a9ab0f6ee63f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486401/commits/ebd75e5f37c2035f02547fc3b04dadfbf86ef9bf
 X-GitHub-Login: Peter-Lande
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
