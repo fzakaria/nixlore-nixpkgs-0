@@ -1,51 +1,31 @@
-From: "zacharyarnaise" <zacharyarnaise@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.36.0 -> 0.36.3
-Date: Mon, 02 Feb 2026 11:40:29 +0000
-Message-ID: <485031.c3834617157@nixpkgs.nixlore.dev>
-In-Reply-To: <485031@nixpkgs.nixlore.dev>
-References: <485031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: Fix ignore-missing for dlopen with multiple sonames
+Date: Mon, 02 Feb 2026 11:45:27 +0000
+Message-ID: <485011.rc2753943112@nixpkgs.nixlore.dev>
+In-Reply-To: <485011.patch.9a56f3adf125@nixpkgs.nixlore.dev>
+References: <485011@nixpkgs.nixlore.dev> <485011.patch.9a56f3adf125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485031#issuecomment-3834617157
-X-GitHub-Login: zacharyarnaise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485011#discussion_r2753943112
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -335,7 +336,7 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: list
+>              elif found_dependency := find_dependency(candidate.name, file_arch, file_osabi):
+>                  origin_rpath_entry = find_first_matching_rpath_with_origin(path, found_dependency, existing_rpaths) if preserve_origin else None
+>                  rpath.append(origin_rpath_entry or found_dependency)
+> -                dependencies.append(Dependency(path, candidate, found=True))
+> +                dependencies.append(Dependency(path, candidate.name, [candidate], found=True))
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I feel like the name here should still be `f"any({', '.join(map(str, dep))})"`. I do not think the name is used anywhere programatically anymore from there on, and it feels a bit confusing to me that an "any" dependency resolves to a single library.
 
-Command: `nixpkgs-review pr 485031`
-Commit: [`169cdcf2b800fcdd83c21f8b5498a6d6b6d950de`](https://github.com/NixOS/nixpkgs/commit/169cdcf2b800fcdd83c21f8b5498a6d6b6d950de) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/169cdcf2b800fcdd83c21f8b5498a6d6b6d950de..pull/485031/head))
-Merge: [`be10ffbe1acafe06ac3227c7ecdabe0b29c43926`](https://github.com/NixOS/nixpkgs/commit/be10ffbe1acafe06ac3227c7ecdabe0b29c43926)
+I would like to have logging in the form of 
+```    found any(libGL.so.1, libOpenGL.so.0) -> /nix/store/hash-opengl/lib/libOpenGL.so.0 ```
 
-Logs: https://github.com/zacharyarnaise/nixpkgs-review-gha/actions/runs/21587954736
+Instead of 
+```    found libOpenGL.so.0 -> /nix/store/hash-opengl/lib/libOpenGL.so.0 ```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tilt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tilt
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tilt
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tilt
+Which hides the real dependency spec.
