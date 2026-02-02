@@ -1,12 +1,12 @@
 From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.9890 -> 11.0.16.9925
-Date: Mon, 02 Feb 2026 18:23:50 +0000
-Message-ID: <486351.r3741180577@nixpkgs.nixlore.dev>
-In-Reply-To: <486351@nixpkgs.nixlore.dev>
-References: <486351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-theme: 11.0.16.9890 -> 11.0.16.9915
+Date: Mon, 02 Feb 2026 18:25:07 +0000
+Message-ID: <486350.r3741186466@nixpkgs.nixlore.dev>
+In-Reply-To: <486350@nixpkgs.nixlore.dev>
+References: <486350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486351#pullrequestreview-3741180577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486350#pullrequestreview-3741186466
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
