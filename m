@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleet: set __darwinAllowLocalNetworking
-Date: Mon, 02 Feb 2026 10:15:21 +0000
-Message-ID: <486053.c3834198100@nixpkgs.nixlore.dev>
-In-Reply-To: <486053@nixpkgs.nixlore.dev>
-References: <486053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: add --enforce-priority option
+Date: Mon, 02 Feb 2026 10:21:15 +0000
+Message-ID: <485705.rc2753602800@nixpkgs.nixlore.dev>
+In-Reply-To: <485705.patch.376bbe767d50@nixpkgs.nixlore.dev>
+References: <485705@nixpkgs.nixlore.dev> <485705.patch.376bbe767d50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486053#issuecomment-3834198100
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485705#discussion_r2753602800
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -50,21 +51,25 @@ def is_separate_debug_object(elf: ELFFile) -> bool:
+> [...]
+> +                dependencies.append(([Path(tag.needed)], Priority.required))
+>              break # There is only one dynamic section
+>  
+>      return dependencies
+>  
+> -
+> -def get_dlopen_dependencies(elf: ELFFile) -> list[list[Path]]:
+> +def get_dlopen_dependencies(elf: ELFFile) -> list[tuple[list[Path], Priority]]:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-486053-to-release-25.11 origin/release-25.11
-cd .worktree/backport-486053-to-release-25.11
-git switch --create backport-486053-to-release-25.11
-git cherry-pick -x c67a98a949332f7eee3de83aa17dd0ff46fec91c
-```
+A newline has been removed here. Could you perform a linter pass on your code (or just re-add the newline ?
