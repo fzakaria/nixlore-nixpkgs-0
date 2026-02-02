@@ -1,32 +1,32 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.*: set pname
-Date: Mon, 02 Feb 2026 23:47:17 +0000
-Message-ID: <486425.patch.3f2f884c83a6@nixpkgs.nixlore.dev>
-In-Reply-To: <486425@nixpkgs.nixlore.dev>
-References: <486425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-01-26 -> 2026-02-02
+Date: Mon, 02 Feb 2026 23:47:40 +0000
+Message-ID: <486419.c3837869379@nixpkgs.nixlore.dev>
+In-Reply-To: <486419@nixpkgs.nixlore.dev>
+References: <486419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486425/commits/3f2f884c83a64ee4fe8e26b86e8cfef503c1be83
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486419#issuecomment-3837869379
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/node-env.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
-index de1a02ab7f70..55d96e0b4a93 100644
---- a/pkgs/development/node-packages/node-env.nix
-+++ b/pkgs/development/node-packages/node-env.nix
-@@ -540,7 +540,8 @@ let
-     in
-     stdenv.mkDerivation (
-       {
--        name = "${name}${if version == null then "" else "-${version}"}";
-+        pname = name;
-+
-         buildInputs = [
-           tarWrapper
-           python
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486419`
+Commit: `902b83ce80fdf674f38a5f7ddc83287f6ce36d61`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nixpkgs-manual
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vimPlugins.YouCompleteMe
+- vscode-extensions.rust-lang.rust-analyzer
+- ycmd
