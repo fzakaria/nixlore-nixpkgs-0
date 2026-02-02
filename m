@@ -1,56 +1,27 @@
-From: "mana-byte" <manaikilaut@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pythonocc-core: 7.8.1.1 -> 7.9.0-unstable-2025-12-31
-Date: Mon, 02 Feb 2026 19:05:27 +0000
-Message-ID: <486359.patch.32c29900453c@nixpkgs.nixlore.dev>
-In-Reply-To: <486359@nixpkgs.nixlore.dev>
-References: <486359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mockgen: modernize
+Date: Mon, 02 Feb 2026 19:05:35 +0000
+Message-ID: <486075.rc2755816969@nixpkgs.nixlore.dev>
+In-Reply-To: <486075.patch.f16b566f1230@nixpkgs.nixlore.dev>
+References: <486075@nixpkgs.nixlore.dev> <486075.patch.f16b566f1230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486359/commits/32c29900453c8fa0e73586ef6221103b06459192
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486075#discussion_r2755816969
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pythonocc-core/default.nix      | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/mo/mockgen/package.nix b/pkgs/by-name/mo/mockgen/package.nix
+> @@ -24,27 +23,27 @@ buildGoModule rec {
+> [...]
+> -    "-X=main.version=${version}"
+> +    "-X=main.version=${finalAttrs.version}"
+>      "-X=main.date=1970-01-01T00:00:00Z"
+> -    "-X=main.commit=unknown"
+> +    "-X=main.commit=${finalAttrs.src.rev}"
+>    ];
+>  
+>    passthru.tests.version = testers.testVersion {
 
-diff --git a/pkgs/development/python-modules/pythonocc-core/default.nix b/pkgs/development/python-modules/pythonocc-core/default.nix
-index 93684b2441c7..9b441a73b899 100644
---- a/pkgs/development/python-modules/pythonocc-core/default.nix
-+++ b/pkgs/development/python-modules/pythonocc-core/default.nix
-@@ -17,16 +17,16 @@
-   rapidjson,
-   swig,
- }:
--
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pythonocc-core";
--  version = "7.8.1.1";
-+  # To avoid overriding opencascade-occt from 7.9.3 to 7.9.0. Go back to regular release next version.
-+  version = "7.9.0-unstable-2025-12-31";
- 
-   src = fetchFromGitHub {
-     owner = "tpaviot";
-     repo = "pythonocc-core";
--    tag = version;
--    hash = "sha256-0o2PQEN0/Z7FUPZEo2HxFFa+mN2bZnYI++HVu4ONpNA=";
-+    rev = "2f8f1a7d99312e8b3e81d0bb2adab9b1e717d37b";
-+    hash = "sha256-fni6crPs58e8MUr2SfVHVD5nPFIEQcOfuAMLXJlWg88=";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,9 +63,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Python wrapper for the OpenCASCADE 3D modeling kernel";
-     homepage = "https://github.com/tpaviot/pythonocc-core";
--    changelog = "https://github.com/tpaviot/pythonocc-core/releases/tag/${version}";
-+    changelog = "https://github.com/tpaviot/pythonocc-core/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.lgpl3;
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-   };
--}
-+})
+have you also just considered using versionCheckHook?
