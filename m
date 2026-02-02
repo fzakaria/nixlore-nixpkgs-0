@@ -1,51 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "koibtw" <koibtw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uiprotect: 10.0.1 -> 10.1.0
-Date: Mon, 02 Feb 2026 23:07:17 +0000
-Message-ID: <486402.patch.ef3feaa3b3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <486402@nixpkgs.nixlore.dev>
-References: <486402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julec: 0.1.7 -> 0.2.0
+Date: Mon, 02 Feb 2026 23:09:43 +0000
+Message-ID: <486399.c3837742312@nixpkgs.nixlore.dev>
+In-Reply-To: <486399@nixpkgs.nixlore.dev>
+References: <486399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486402/commits/ef3feaa3b3efbf1df5792636e82571f82ad14d1a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486399#issuecomment-3837742312
+X-GitHub-Login: koibtw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uilibs/uiprotect/compare/v10.0.1...v10.1.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/uilibs/uiprotect/blob/v10.1.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/koibtw/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486399 -a julec -a juledoc -a julefmt`
+Commit: [`8d47e1c48b87be175b2030b3064ea2f8288028b1`](https://github.com/NixOS/nixpkgs/commit/8d47e1c48b87be175b2030b3064ea2f8288028b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d47e1c48b87be175b2030b3064ea2f8288028b1..pull/486399/head))
+Merge: [`3af519ee89b22b555ec2ba1a8dd67b12e701a3fe`](https://github.com/NixOS/nixpkgs/commit/3af519ee89b22b555ec2ba1a8dd67b12e701a3fe)
+
+Logs: https://github.com/koibtw/nixpkgs-review-gha/actions/runs/21609337554
+
 ---
- pkgs/development/python-modules/uiprotect/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 54e62ce9af68..bfb7a1b1ecb2 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -40,23 +40,18 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uiprotect";
--  version = "10.0.1";
-+  version = "10.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pxxl/NhvJh2Ur8g+25padewvshqSUZmB7vpGmVlH15k=";
-+    hash = "sha256-tQeDZMukKg3xL/tGeQ7+Rm3lzNJQEcDkErbLfKnaxN8=";
-   };
- 
-   build-system = [ poetry-core ];
- 
--  pythonRelaxDeps = [
--    "aiofiles"
--    "pydantic"
--  ];
--
-   dependencies = [
-     aiofiles
-     aiohttp
+  :white_check_mark: 3 packages built:
+
+- julec
+- juledoc
+- julefmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- julec
+- juledoc
+- julefmt
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- julec
+- juledoc
+- julefmt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- julec
+- juledoc
+- julefmt
