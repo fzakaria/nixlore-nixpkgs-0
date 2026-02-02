@@ -1,40 +1,15 @@
-From: "Inkbottle007" <20343879+inkbottle007@users.noreply.github.com>
+From: "shaogme" <shaogme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] kdePackages.kwallet: use gpgmepp for GPG wallet support
-Date: Mon, 02 Feb 2026 11:35:33 +0000
-Message-ID: <486244.patch.6318b0b9d522@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] ghostfolio: 2.233.0 -> 2.234.0 (#486067)
+Date: Mon, 02 Feb 2026 11:35:34 +0000
+Message-ID: <486244.patch.4526b7752e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/6318b0b9d522adfbab19459d7e36a54713a24f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/4526b7752e3aee19f6f47c041595eb2b0ca33230
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/frameworks/kwallet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/kde/frameworks/kwallet/default.nix b/pkgs/kde/frameworks/kwallet/default.nix
-index 6f78a1b9d4fe..e4861cbbeec0 100644
---- a/pkgs/kde/frameworks/kwallet/default.nix
-+++ b/pkgs/kde/frameworks/kwallet/default.nix
-@@ -1,7 +1,7 @@
- {
-   mkKdeDerivation,
-   pkg-config,
--  gpgme,
-+  gpgmepp,
-   libgcrypt,
-   libsecret,
-   kdoctools,
-@@ -14,7 +14,7 @@ mkKdeDerivation {
-   ];
- 
-   extraBuildInputs = [
--    gpgme
-+    gpgmepp
-     libgcrypt
-     libsecret
-     kdoctools
+[nixlore: commit 4526b7752e3aee19f6f47c041595eb2b0ca33230 is a merge and has no patch of its own.]
