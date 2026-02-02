@@ -1,39 +1,29 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] figma-agent: 0.3.2-unstable-2024-11-16 -> 0.4.3
-Date: Mon, 02 Feb 2026 19:24:16 +0000
-Message-ID: <468087.c3837163263@nixpkgs.nixlore.dev>
-In-Reply-To: <468087@nixpkgs.nixlore.dev>
-References: <468087@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 21:30:20 +0000
+Message-ID: <468087.rc2756180070@nixpkgs.nixlore.dev>
+In-Reply-To: <468087.patch.d95cfad17c8e@nixpkgs.nixlore.dev>
+References: <468087@nixpkgs.nixlore.dev> <468087.patch.d95cfad17c8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468087#issuecomment-3837163263
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468087#discussion_r2756180070
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#468087](https://github.com/NixOS/nixpkgs/pull/468087)
+> diff --git a/pkgs/by-name/fi/figma-agent/package.nix b/pkgs/by-name/fi/figma-agent/package.nix
+> @@ -2,37 +2,19 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "neetly";
+>      repo = "figma-agent-linux";
+> -    rev = "6709a1b7ffcbfb227472d8f017bfbbda77ddca7d";
+> -    sha256 = "sha256-Cq+ivyrj6wt7DEUM730BG44sMkpOMt4qxb+J3itVar4=";
+> +    tag = finalAttrs.version;
+> +    sha256 = "sha256-eP2C/u4CWdf7ABHdxapFcrmI1Un405wIHE0kpvz7y7A=";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 468087`
-Commit: [`6f3b2a00d830af230289c6e8530a1696bbd613cb`](https://github.com/NixOS/nixpkgs/commit/6f3b2a00d830af230289c6e8530a1696bbd613cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f3b2a00d830af230289c6e8530a1696bbd613cb..pull/468087/head))
-Merge: [`d9a6bd46a56fc42d78935eaf189fffd7c2557c08`](https://github.com/NixOS/nixpkgs/commit/d9a6bd46a56fc42d78935eaf189fffd7c2557c08)
-
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21603937289
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- figma-agent
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- figma-agent
-
-@GaetanLepage Can you take care of this PR ?
+```suggestion
+    hash = "sha256-eP2C/u4CWdf7ABHdxapFcrmI1Un405wIHE0kpvz7y7A=";
+```
