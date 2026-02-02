@@ -1,17 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tex-gyre.*: set pname
-Date: Mon, 02 Feb 2026 19:00:32 +0000
-Message-ID: <486256.r3741326116@nixpkgs.nixlore.dev>
-In-Reply-To: <486256@nixpkgs.nixlore.dev>
-References: <486256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: init at 0.58.3
+Date: Mon, 02 Feb 2026 19:02:02 +0000
+Message-ID: <486230.rc2755806909@nixpkgs.nixlore.dev>
+In-Reply-To: <486230.r3741323919@nixpkgs.nixlore.dev>
+References: <486230@nixpkgs.nixlore.dev> <486230.r3741323919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486256#pullrequestreview-3741326116
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486230#discussion_r2755806909
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pi-coding-agent/update.sh b/pkgs/by-name/pi/pi-coding-agent/update.sh
+> @@ -0,0 +1,15 @@
+> +#!/usr/bin/env nix
+> +#!nix shell --ignore-environment .#cacert .#nodejs .#git .#nix-update .#nix .#gnused .#findutils .#bash --command bash
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+shoulud be able to remove this file if you use upstream package-lock.json
