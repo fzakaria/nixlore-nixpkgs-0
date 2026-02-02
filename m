@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xf09f95b4" <0xf09f95b4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 3 - 2026-01-25
-Date: Mon, 02 Feb 2026 08:20:17 +0000
-Message-ID: <483601.c3833652175@nixpkgs.nixlore.dev>
-In-Reply-To: <483601@nixpkgs.nixlore.dev>
-References: <483601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: add meta.identifier.cpeParts to a batch of packages
+Date: Mon, 02 Feb 2026 08:24:15 +0000
+Message-ID: <484003.c3833669836@nixpkgs.nixlore.dev>
+In-Reply-To: <484003@nixpkgs.nixlore.dev>
+References: <484003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601#issuecomment-3833652175
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484003#issuecomment-3833669836
+X-GitHub-Login: 0xf09f95b4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] some postgresql variants fail on Hydra, even after many retries
-  * https://hydra.nixos.org/build/320606950#tabs-buildsteps
-  * https://hydra.nixos.org/build/320608443#tabs-buildsteps
-  
-  /cc maintainers for ideas: @Ma27 @thoughtpolice @wolfgangwalther
+Thanks for your thorough reviews!
+
+@infinisil: You caught 3 CPEs that were deprecated :( Seems like a search in a local copy of the CPE database is not enough, or at least one always also needs to check for deprecation status or in the online search when multiple CPEs/vendors match...
