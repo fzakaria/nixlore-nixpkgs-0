@@ -1,13 +1,13 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Contracts rfc functions
-Date: Mon, 02 Feb 2026 19:46:59 +0000
-Message-ID: <485453.rc2755924202@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 19:56:54 +0000
+Message-ID: <485453.rc2755950901@nixpkgs.nixlore.dev>
 In-Reply-To: <485453.rc2755513677@nixpkgs.nixlore.dev>
 References: <485453@nixpkgs.nixlore.dev> <485453.rc2755513677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#discussion_r2755924202
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#discussion_r2755950901
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                  content = mkOption {
 > +                    type = nullOr str;
 
-Ah I think that's because in the previous PR, I stripped down the module to avoid adding unnecessary details. I just forgot to do it here 😅
+ah, guess i got maybe the wrong one - i'd wondered about equivalents here of challenge sub-thread https://github.com/NixOS/nixpkgs/pull/432529/changes#r2328714550
