@@ -1,22 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "MoritzR" <MoritzR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/howdy: incompatible with polkit-127
-Date: Mon, 02 Feb 2026 12:18:33 +0000
-Message-ID: <483867.c3834788677@nixpkgs.nixlore.dev>
-In-Reply-To: <483867@nixpkgs.nixlore.dev>
-References: <483867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkwarden: 2.13.4 -> 2.13.5
+Date: Mon, 02 Feb 2026 12:44:40 +0000
+Message-ID: <483764.c3834909303@nixpkgs.nixlore.dev>
+In-Reply-To: <483764@nixpkgs.nixlore.dev>
+References: <483764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483867#issuecomment-3834788677
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483764#issuecomment-3834909303
+X-GitHub-Login: MoritzR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't need any special config for howdy before polkit-127, but polkit-127 just breaks it. For anyone who is looking for a solution, add these lines into your configuration.
-> 
-> systemd.services."polkit-agent-helper@".serviceConfig = {
->   DeviceAllow = "char-video4linux rw";
->   PrivateDevices = "no";
-> };
-
-This solution doesn't work on my device; I had to pin polkit to polkit 126 https://github.com/NixOS/nixpkgs/pull/473068#issuecomment-3798662039
+Thanks @MiniHarinn, I used that to update the hash and it is pulling the new version now:
+```bash
+❯ cat /nix/store/16ymwzk05yw9jfabb3y9bqa61p41jf3l-linkwarden-2.13.5/share/linkwarden/apps/web/package.json | jq ".version"
+"v2.13.5"
+```
