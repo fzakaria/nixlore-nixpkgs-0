@@ -1,31 +1,36 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] termsonic: set pname
-Date: Mon, 02 Feb 2026 11:34:50 +0000
-Message-ID: <486244.patch.e844b84ff528@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] liblogging: 1.0.6 -> 1.0.8
+Date: Mon, 02 Feb 2026 11:34:51 +0000
+Message-ID: <486244.patch.530d93116b6c@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/e844b84ff528a8dcce134fc5fd7bd20ece8ba2ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/530d93116b6cb2cf9d0ca3cbdb7a8f5025cecc50
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/termsonic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/liblogging/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-index ff6607ccfbaf..4ebf198eb4cc 100644
---- a/pkgs/by-name/te/termsonic/package.nix
-+++ b/pkgs/by-name/te/termsonic/package.nix
-@@ -6,7 +6,7 @@
-   alsa-lib,
- }:
- buildGoModule {
--  name = "termsonic";
-+  pname = "termsonic";
-   version = "0-unstable-2025-01-07";
+diff --git a/pkgs/by-name/li/liblogging/package.nix b/pkgs/by-name/li/liblogging/package.nix
+index 1f87948f0818..f181a01b955a 100644
+--- a/pkgs/by-name/li/liblogging/package.nix
++++ b/pkgs/by-name/li/liblogging/package.nix
+@@ -9,11 +9,11 @@
  
-   src = fetchzip {
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "liblogging";
+-  version = "1.0.6";
++  version = "1.0.8";
+ 
+   src = fetchurl {
+     url = "http://download.rsyslog.com/liblogging/liblogging-${finalAttrs.version}.tar.gz";
+-    sha256 = "14xz00mq07qmcgprlj5b2r21ljgpa4sbwmpr6jm2wrf8wms6331k";
++    hash = "sha256-ZEm3u3XcKC7GvxuYp1PJUHRupbGQ7JruCXiB5NxcS/E=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
