@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] kmod: 31 -> 34
-Date: Mon, 02 Feb 2026 11:36:05 +0000
-Message-ID: <486244.closed.1770032165@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 11:36:06 +0000
+Message-ID: <486244.reopened.1770032166@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
