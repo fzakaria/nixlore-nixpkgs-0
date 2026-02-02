@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyxxd: 1.3.7 -> 1.3.8
-Date: Sun, 01 Feb 2026 23:17:45 +0000
-Message-ID: <484800.c3832250403@nixpkgs.nixlore.dev>
-In-Reply-To: <484800@nixpkgs.nixlore.dev>
-References: <484800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.5.0 -> 0.5.2
+Date: Mon, 02 Feb 2026 00:04:23 +0000
+Message-ID: <484968.merged.1769990663@nixpkgs.nixlore.dev>
+In-Reply-To: <484968@nixpkgs.nixlore.dev>
+References: <484968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484800#issuecomment-3832250403
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. It's just a minor version. It also broke Darwin (https://github.com/NixOS/nixpkgs/pull/485976). Should we just revert?
+Merged into master as ada9835ac7b8b3c2e368a1f136c01fb143d50df3.
