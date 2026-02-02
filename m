@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Mon, 02 Feb 2026 18:41:06 +0000
-Message-ID: <479902.rc2755740972@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 19:26:31 +0000
+Message-ID: <479902.rc2755875211@nixpkgs.nixlore.dev>
 In-Reply-To: <479902.rc2702701778@nixpkgs.nixlore.dev>
 References: <479902@nixpkgs.nixlore.dev> <479902.rc2702701778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2755740972
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2755875211
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,7 @@ Content-Transfer-Encoding: 8bit
 > +      # Backported https://gitlab.winehq.org/wine/wine/-/merge_requests/9917
 > +      ./accept-dlls-from-device-paths.patch
 
-And does 11.0 need a different version (less backported, closer to the patch as landed)?
+Huh neat timing for 11.x bumps/releases.
+Yeah the backported version I'm including here won't even apply against 11.0 I think.
+We should be able to cherry-pick to 11.0 once #484145 is in, or maybe use wine-staging?
+This PR isn't urgent or anything, and we can always merge the non-wine commits first, so let us know what's convenient.
