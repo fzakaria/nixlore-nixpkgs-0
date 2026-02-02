@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmedge: 0.15.0 -> 0.16.1
-Date: Mon, 02 Feb 2026 00:43:25 +0000
-Message-ID: <475451.merged.1769993005@nixpkgs.nixlore.dev>
-In-Reply-To: <475451@nixpkgs.nixlore.dev>
-References: <475451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lug-helper: 4.7 -> 4.9
+Date: Mon, 02 Feb 2026 08:55:39 +0000
+Message-ID: <475500.c3833818880@nixpkgs.nixlore.dev>
+In-Reply-To: <475500@nixpkgs.nixlore.dev>
+References: <475500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475451
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475500#issuecomment-3833818880
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90fa754afabe5e3ea612b46f6bbe605ef691126d.
+@NixOS/nixpkgs-merge-bot merge
