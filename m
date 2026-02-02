@@ -1,48 +1,32 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/timekpr: use dynamic GID instead of hardcoded 2000
-Date: Mon, 02 Feb 2026 09:28:33 +0000
-Message-ID: <486209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/timekpr: use dynamic GID instead of hardcoded 2000
+Date: Mon, 02 Feb 2026 09:28:34 +0000
+Message-ID: <486209.patch.a42df7c4bbc0@nixpkgs.nixlore.dev>
+In-Reply-To: <486209@nixpkgs.nixlore.dev>
+References: <486209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486209/commits/a42df7c4bbc0e947be970c35ce76f57deefd1102
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hardcoded GIDs can conflict with other services or user-defined groups. Let NixOS assign a dynamic GID from the available pool instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Hardcoded GIDs can conflict with other services or user-defined groups.
+Let NixOS assign a dynamic GID from the available pool instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486209
-base-commit: 9232346b34349d79b292ebd85da298a2ee7c0858
+ nixos/modules/services/security/timekpr.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/timekpr.nix b/nixos/modules/services/security/timekpr.nix
+index cbf7866ea2b9..5085c84908f0 100644
+--- a/nixos/modules/services/security/timekpr.nix
++++ b/nixos/modules/services/security/timekpr.nix
+@@ -31,7 +31,6 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+     users.groups.timekpr = {
+-      gid = 2000;
+       members = cfg.adminUsers;
+     };
+ 
