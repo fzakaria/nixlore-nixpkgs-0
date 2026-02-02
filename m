@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.86.142 -> 1.86.146
-Date: Mon, 02 Feb 2026 07:51:05 +0000
-Message-ID: <485960.c3833508066@nixpkgs.nixlore.dev>
-In-Reply-To: <485960@nixpkgs.nixlore.dev>
-References: <485960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: 146.0.1 -> 147.0.1
+Date: Mon, 02 Feb 2026 07:53:34 +0000
+Message-ID: <485645.merged.1770018814@nixpkgs.nixlore.dev>
+In-Reply-To: <485645@nixpkgs.nixlore.dev>
+References: <485645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485960#issuecomment-3833508066
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485645
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 4e5f83a093c92bf6e2ed95d00ac8f21f5a1ac538.
