@@ -1,50 +1,53 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perlPackages.{ConfigScoped,ObjectDestroyer,SysFilesystem}: init at various
-Date: Mon, 02 Feb 2026 10:56:55 +0000
-Message-ID: <486235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.ConfigScoped: init at 0.22
+Date: Mon, 02 Feb 2026 10:56:56 +0000
+Message-ID: <486235.patch.e323ff0961b7@nixpkgs.nixlore.dev>
+In-Reply-To: <486235@nixpkgs.nixlore.dev>
+References: <486235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486235/commits/e323ff0961b73f69e6be5ab02085a35b041d2a6f
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://metacpan.org/dist/Config-Scoped
-- https://metacpan.org/dist/Object-Destroyer
-- https://metacpan.org/dist/Sys-Filesystem
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486235
-base-commit: f9388edb57701e17e06da94aed383aa2547250d5
+ pkgs/top-level/perl-packages.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1791abfe97d8..beb805a57588 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6135,6 +6135,30 @@ with self;
+     };
+   };
+ 
++  ConfigScoped = buildPerlModule rec {
++    pname = "Config-Scoped";
++    version = "0.22";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/G/GA/GAISSMAI/Config-Scoped-${version}.tar.gz";
++      hash = "sha256-NQ2MdJJ2EwJNA0N0KPHs7bJ3Yq05PQ5yC3wDz6uBgSs=";
++    };
++    propagatedBuildInputs = [
++      Error
++      ParseRecDescent
++    ];
++    meta = {
++      description = "Feature-rich configuration file parser";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++      maintainers = with lib.maintainers; [
++        de11n
++        despsyched
++      ];
++    };
++  };
++
+   ConfigStd = buildPerlModule {
+     pname = "Config-Std";
+     version = "0.903";
