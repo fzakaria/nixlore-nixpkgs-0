@@ -1,78 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.todoist-api-python: 2.1.7 -> 3.2.1
-Date: Mon, 02 Feb 2026 22:58:49 +0000
-Message-ID: <486400.patch.197096648ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <486400@nixpkgs.nixlore.dev>
-References: <486400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.3.1 -> 2.4.1
+Date: Mon, 02 Feb 2026 22:59:06 +0000
+Message-ID: <486170.merged.1770073146@nixpkgs.nixlore.dev>
+In-Reply-To: <486170@nixpkgs.nixlore.dev>
+References: <486170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486400/commits/197096648ef802626bc9d1e58bc240abb40ab31b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486170
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Doist/todoist-api-python/compare/v2.1.7...v3.2.1
-
-Changelog: https://github.com/Doist/todoist-api-python/blob/v3.2.1/CHANGELOG.md
----
- .../todoist-api-python/default.nix            | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
-index c832320646c8..3946537df1cf 100644
---- a/pkgs/development/python-modules/todoist-api-python/default.nix
-+++ b/pkgs/development/python-modules/todoist-api-python/default.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  annotated-types,
-   buildPythonPackage,
-+  dataclass-wizard,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-@@ -12,21 +14,23 @@
- 
- buildPythonPackage rec {
-   pname = "todoist-api-python";
--  version = "2.1.7";
-+  version = "3.2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "Doist";
-     repo = "todoist-api-python";
-     tag = "v${version}";
--    hash = "sha256-qOb9qAwjQ0MqR+mdNEkt7W8SiBhZ8gRf01TsHDkLPS4=";
-+    hash = "sha256-udYFWTrWW2G6JBKQUkiqKpyBz1D4dwq7Pix6bzuWnDY=";
-   };
- 
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
--  dependencies = [ requests ];
-+  dependencies = [
-+    annotated-types
-+    dataclass-wizard
-+    requests
-+  ];
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-@@ -39,8 +43,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for the Todoist REST API";
-     homepage = "https://github.com/Doist/todoist-api-python";
--    changelog = "https://github.com/Doist/todoist-api-python/blob/v${version}/CHANGELOG.md";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/Doist/todoist-api-python/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
- }
+Merged into master as f8f5c70dcc4c26b45e44973c64361b9e4630d8c5.
