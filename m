@@ -1,31 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] helvetica-neue-lt-std: set pname
-Date: Mon, 02 Feb 2026 11:34:40 +0000
-Message-ID: <486244.patch.d37d67877827@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] ghostfolio: 2.233.0 -> 2.234.0
+Date: Mon, 02 Feb 2026 11:34:41 +0000
+Message-ID: <486244.patch.909547a96fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/d37d67877827051dd3882b6d62669c5783f5fa47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/909547a96fa789f920066c35a27de88a1e2232e6
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helvetica-neue-lt-std/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/he/helvetica-neue-lt-std/package.nix b/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
-index cffa36164925..8a8d8a083523 100644
---- a/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
-+++ b/pkgs/by-name/he/helvetica-neue-lt-std/package.nix
-@@ -5,7 +5,7 @@
- }:
+diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
+index d7182013fb01..b5982a605336 100644
+--- a/pkgs/by-name/gh/ghostfolio/package.nix
++++ b/pkgs/by-name/gh/ghostfolio/package.nix
+@@ -11,13 +11,13 @@
  
- stdenvNoCC.mkDerivation {
--  name = "helvetica-neue-lt-std";
-+  pname = "helvetica-neue-lt-std";
-   version = "2014.08.16"; # date of most recent file in distribution
+ buildNpmPackage rec {
+   pname = "ghostfolio";
+-  version = "2.233.0";
++  version = "2.234.0";
  
-   src = fetchzip {
+   src = fetchFromGitHub {
+     owner = "ghostfolio";
+     repo = "ghostfolio";
+     tag = version;
+-    hash = "sha256-if6mx/pjRqx9++ufkTHWVnqGScr+e3uZ0a6P6Ai9zWE=";
++    hash = "sha256-kj7KCgk4s9Ua//UPGXBh3pI91FTGC90bqMdUrvH4Bhc=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -27,7 +27,7 @@ buildNpmPackage rec {
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-wMA8Q/cCTXwVnlpAEdEaA4iyfQOnYwwGRq+/k1Py+zg=";
++  npmDepsHash = "sha256-FA5T95nii7pk36YwQQVMSJAvKgOWKFbGwKeyCuygDIQ=";
+ 
+   nativeBuildInputs = [
+     prisma_6
