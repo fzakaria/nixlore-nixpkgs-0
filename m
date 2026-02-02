@@ -1,27 +1,19 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
-Date: Mon, 02 Feb 2026 16:07:25 +0000
-Message-ID: <486054.rc2755100077@nixpkgs.nixlore.dev>
-In-Reply-To: <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
-References: <486054@nixpkgs.nixlore.dev> <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraria-server: 1.4.5.0 -> 1.4.5.3
+Date: Mon, 02 Feb 2026 16:10:19 +0000
+Message-ID: <485637.c3836158254@nixpkgs.nixlore.dev>
+In-Reply-To: <485637@nixpkgs.nixlore.dev>
+References: <485637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2755100077
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485637#issuecomment-3836158254
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix b/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      - Need curated, lower-noise blocklists
-> +      - Want the official 25k-100k+ threat feed with 5-minute updates
-> +    '';
-> +    homepage = "https://github.com/wolffcatskyy/crowdsec-blocklist-import";
-> +    changelog = "https://github.com/wolffcatskyy/crowdsec-blocklist-import/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "crowdsec-blocklist-import";
-> +    maintainers = with lib.maintainers; [ gaelj ];
+> > If we want to avoid pulling in dependencies on these extra libraries, we could disable all the features of the SDL3 build (and verify the server package still works).
+> 
+> Just my 2 cents: the default SDL3 build in nixpkgs is quite heavy and will blow up closure size of this package from ~80MB to nearly 1GB. If you are concerned about the memory footprint then the solution above would be effective.
 
-if you want, you cant add me here as well
+Yeah, but unfortunately, `terraria-server` is unfree so IIUC Hydra won't cache our custom, stripped SDL...
