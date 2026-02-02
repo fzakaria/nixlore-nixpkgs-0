@@ -1,27 +1,15 @@
-From: "vale981" <vale981@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grasp-backend: init at 1.0.1
-Date: Mon, 02 Feb 2026 16:43:22 +0000
-Message-ID: <483745.rc2755276012@nixpkgs.nixlore.dev>
-In-Reply-To: <483745.rc2754989975@nixpkgs.nixlore.dev>
-References: <483745@nixpkgs.nixlore.dev> <483745.rc2754989975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev26 -> 1.8.dev28
+Date: Mon, 02 Feb 2026 16:45:34 +0000
+Message-ID: <483611.merged.1770050734@nixpkgs.nixlore.dev>
+In-Reply-To: <483611@nixpkgs.nixlore.dev>
+References: <483611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483745#discussion_r2755276012
-X-GitHub-Login: vale981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483611
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grasp-backend/package.nix b/pkgs/by-name/gr/grasp-backend/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-4eHY58ulvLGkKHfEishRlWPI52juxWP2zzUDwRmTM/k=";
-> +  };
-> +
-> +  build-system = with python3Packages; [
-> +    hatch-vcs
-> +    hatchling
-> +  ];
-
-there are no actual tests (just stubs).
+Merged into master as 2388ed4f7f25dbb82ada24376980075327b5a4a0.
