@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circom: 2.2.2 -> 2.2.3
-Date: Sun, 01 Feb 2026 22:02:00 +0000
-Message-ID: <456320.merged.1769983320@nixpkgs.nixlore.dev>
-In-Reply-To: <456320@nixpkgs.nixlore.dev>
-References: <456320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/authentik: init module, nixosTests/authentik: init tests
+Date: Mon, 02 Feb 2026 18:20:15 +0000
+Message-ID: <456491.rc2755665070@nixpkgs.nixlore.dev>
+In-Reply-To: <456491.patch.22feeac991a2@nixpkgs.nixlore.dev>
+References: <456491@nixpkgs.nixlore.dev> <456491.patch.22feeac991a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456320
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#discussion_r2755665070
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 029afb18ec97214f83b2e3ddec63b44c992c21d0.
+> diff --git a/nixos/modules/services/security/authentik.nix b/nixos/modules/services/security/authentik.nix
+> @@ -0,0 +1,351 @@
+> [...]
+> +      # it should look like a path.
+> +      check = it: lib.isString it && lib.types.path.check it;
+> +    }
+> +  );
+> +
+> +  mkEnvOptions = name: global: {
+> +    environment = mkOption {
+> +      type = types.attrsOf types.str;
+
+Please use a `freeformType` and specify the defaults in it rather than in e.g. `config.services.authentik.server.environment`.
