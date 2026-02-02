@@ -1,34 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] abc-verifier: 0.55 -> 0.61
-Date: Mon, 02 Feb 2026 12:53:38 +0000
-Message-ID: <482629.rc2754193534@nixpkgs.nixlore.dev>
-In-Reply-To: <482629.patch.194603aacb61@nixpkgs.nixlore.dev>
-References: <482629@nixpkgs.nixlore.dev> <482629.patch.194603aacb61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patch-shebangs: optimize bash and add ANSI C implementation
+Date: Mon, 02 Feb 2026 13:08:51 +0000
+Message-ID: <482713.r3739160848@nixpkgs.nixlore.dev>
+In-Reply-To: <482713@nixpkgs.nixlore.dev>
+References: <482713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482629#discussion_r2754193534
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482713#pullrequestreview-3739160848
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/abc-verifier/package.nix b/pkgs/by-name/ab/abc-verifier/package.nix
-> @@ -8,18 +8,23 @@
-> [...]
->  
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [ readline ];
->  
-> +  # This prevents CMake from trying to download googletest during the build
-> +  cmakeFlags = [
-> +    "-DABC_SKIP_TESTS=ON"
-> +  ];
-
-```suggestion
-  cmakeFlags = [
-    # This prevents CMake from trying to download googletest during the build
-    (lib.cmakeBool "ABC_SKIP_TESTS" true)
-  ];
-```
-
-Couldn't we patch the cmake files to inject our `googletest` instead? Or inject the pre-fetch sources at least?
+Overall looks good to me.
