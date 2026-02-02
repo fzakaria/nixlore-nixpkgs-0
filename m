@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsm: 0.26.0 -> 0.26.1
-Date: Mon, 02 Feb 2026 16:49:54 +0000
-Message-ID: <486328.patch.8bc1ca8720ec@nixpkgs.nixlore.dev>
-In-Reply-To: <486328@nixpkgs.nixlore.dev>
-References: <486328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 7.3.0 -> 8.0.2; add ngi team
+Date: Mon, 02 Feb 2026 16:50:05 +0000
+Message-ID: <486313.c3836446929@nixpkgs.nixlore.dev>
+In-Reply-To: <486313@nixpkgs.nixlore.dev>
+References: <486313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486328/commits/8bc1ca8720ec759cfc56fc991c7d955419131780
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486313#issuecomment-3836446929
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uw/uwsm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#486313](https://github.com/NixOS/nixpkgs/pull/486313)
 
-diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 1a56818da207..216ea9e87055 100644
---- a/pkgs/by-name/uw/uwsm/package.nix
-+++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsm";
--  version = "0.26.0";
-+  version = "0.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "Vladimir-csp";
-     repo = "uwsm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Com3Q6/xPM6fDW0rNP8QQpn8A/bUSC7cLs3xwRiTGDs=";
-+    hash = "sha256-HyclcItaSsBhzyYM9sgloSG6TBWvsUkRs+oIPezvO0E=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486313`
+Commit: [`b40ec5e02ead7ebb7cdd17454ec06a4ec2bc1a3c`](https://github.com/NixOS/nixpkgs/commit/b40ec5e02ead7ebb7cdd17454ec06a4ec2bc1a3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b40ec5e02ead7ebb7cdd17454ec06a4ec2bc1a3c..pull/486313/head))
+Merge: [`77a5fbde7e5811fba2dbfa8b7be12ac6b9269ffb`](https://github.com/NixOS/nixpkgs/commit/77a5fbde7e5811fba2dbfa8b7be12ac6b9269ffb)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21598376442
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- nixpkgs-manual
+- peertube
+- peertube.cli
+- peertube.runner
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 4 packages built:
+
+- nixpkgs-manual
+- peertube
+- peertube.cli
+- peertube.runner
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
