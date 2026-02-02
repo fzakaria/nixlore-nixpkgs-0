@@ -1,17 +1,15 @@
 From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oci-cli: 3.72.1 -> 3.73.1
-Date: Mon, 02 Feb 2026 18:53:18 +0000
-Message-ID: <486243.r3741297051@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 18:53:30 +0000
+Message-ID: <486243.c3837041841@nixpkgs.nixlore.dev>
 In-Reply-To: <486243@nixpkgs.nixlore.dev>
 References: <486243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486243#pullrequestreview-3741297051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486243#issuecomment-3837041841
 X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FKouhai <FKouhai@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
