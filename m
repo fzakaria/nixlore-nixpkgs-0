@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marmite: 0.2.6 -> 0.2.7
-Date: Sun, 01 Feb 2026 23:50:36 +0000
-Message-ID: <473476.merged.1769989836@nixpkgs.nixlore.dev>
-In-Reply-To: <473476@nixpkgs.nixlore.dev>
-References: <473476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inxi: 3.3.39-1 -> 3.3.40-1
+Date: Mon, 02 Feb 2026 00:04:23 +0000
+Message-ID: <473287.merged.1769990663@nixpkgs.nixlore.dev>
+In-Reply-To: <473287@nixpkgs.nixlore.dev>
+References: <473287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473287
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa4844a7c7f048a14f316da1683fe8c0431e7c02.
+Merged into master as cc8e90dbd0ecd711c9da18f6242096d97e31e20a.
