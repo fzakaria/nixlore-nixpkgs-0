@@ -1,20 +1,17 @@
-From: "roquess" <roquess@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turingdb: init at 1.20
-Date: Mon, 02 Feb 2026 05:39:26 +0000
-Message-ID: <485369.c3833030320@nixpkgs.nixlore.dev>
-In-Reply-To: <485369@nixpkgs.nixlore.dev>
-References: <485369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: 2025.12.08 -> 2026.01.29
+Date: Mon, 02 Feb 2026 05:49:59 +0000
+Message-ID: <485127.c3833072522@nixpkgs.nixlore.dev>
+In-Reply-To: <485127@nixpkgs.nixlore.dev>
+References: <485127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485369#issuecomment-3833030320
-X-GitHub-Login: roquess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485127#issuecomment-3833072522
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @drupol,
-I’ve closed my PR since you already have one in progress for turingdb.
+> Just wondering why this change has been backported to the release-25.11 branch, but not the unstable branch?
 
-Would you mind adding me to the maintainers for the package, or would you prefer that I open a small PR just for that?
-
-Also, let me know if you need any help with your PR — happy to help 🙂
+Please have a look at the [flow of merged pull requests](https://github.com/NixOS/nixpkgs/blob/ca3c24a33e6bf69ba9f0e776e9e3b67c2da20b51/CONTRIBUTING.md#flow-of-merged-pull-requests) and [branch conventions](https://github.com/NixOS/nixpkgs/blob/ca3c24a33e6bf69ba9f0e776e9e3b67c2da20b51/CONTRIBUTING.md#branch-conventions). To track the propagation of this change throughout the unstable channels, [click here](https://nixpkgs-tracker.ocfox.me/?pr=485127).
