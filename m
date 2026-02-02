@@ -1,15 +1,15 @@
-From: "thattemperature" <thattemperature@users.noreply.github.com>
+From: "fanquake" <fanquake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blowfish-tools: 1.10.0 -> 1.13.1
-Date: Mon, 02 Feb 2026 13:27:29 +0000
-Message-ID: <478623.c3835119806@nixpkgs.nixlore.dev>
-In-Reply-To: <478623@nixpkgs.nixlore.dev>
-References: <478623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 30.1 -> 30.2
+Date: Mon, 02 Feb 2026 16:58:18 +0000
+Message-ID: <478769.c3836487145@nixpkgs.nixlore.dev>
+In-Reply-To: <478769@nixpkgs.nixlore.dev>
+References: <478769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478623#issuecomment-3835119806
-X-GitHub-Login: thattemperature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478769#issuecomment-3836487145
+X-GitHub-Login: fanquake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eripa Okay, updated.
+Was this backported to any branch etc that was shipping 30.x. If not, can it be?
