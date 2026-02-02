@@ -1,30 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.3
-Date: Mon, 02 Feb 2026 19:44:28 +0000
-Message-ID: <485210.rc2755918004@nixpkgs.nixlore.dev>
-In-Reply-To: <485210.rc2755753897@nixpkgs.nixlore.dev>
-References: <485210@nixpkgs.nixlore.dev> <485210.rc2755753897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Contracts rfc functions
+Date: Mon, 02 Feb 2026 19:46:59 +0000
+Message-ID: <485453.rc2755924202@nixpkgs.nixlore.dev>
+In-Reply-To: <485453.rc2755513677@nixpkgs.nixlore.dev>
+References: <485453@nixpkgs.nixlore.dev> <485453.rc2755513677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210#discussion_r2755918004
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#discussion_r2755924202
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -324,18 +281,29 @@ let
+> diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+> @@ -0,0 +1,100 @@
 > [...]
->          postPatch = ''
-> -          rm lifecycle/system_migrations/tenant_files.py
->            substituteInPlace authentik/root/settings.py \
->              --replace-fail 'Path(__file__).absolute().parent.parent.parent' "Path(\"$out\")"
->            substituteInPlace authentik/lib/default.yml \
->              --replace-fail '/blueprints' "$out/blueprints" \
-> -            --replace-fail './media' '/var/lib/authentik/media'
-> +            --replace-fail './data' '/var/lib/authentik/data'
+> +
+> +                Define either `content` or `source`.
+> +              '';
+> +
+> +              type = submodule {
+> +                options = {
+> +                  content = mkOption {
+> +                    type = nullOr str;
 
-> Does nixpkgs usually handle these types of changes at the package level or NixOS module level?
-
-If possible at the module level. And reading the changelog, it actually seems like we can't handle this on a package-level unless we make a custom patch.
-If we had a module, we could move `/var/lib/authentik/media` to `/var/lib/authentik/data/media` in `preStart`.
+Ah I think that's because in the previous PR, I stripped down the module to avoid adding unnecessary details. I just forgot to do it here 😅
