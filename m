@@ -1,15 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_metacubexd_1.192.0_=E2=86=92_1.235.3?=
-Date: Mon, 02 Feb 2026 15:48:25 +0000
-Message-ID: <483892.closed.1770047305@nixpkgs.nixlore.dev>
-In-Reply-To: <483892@nixpkgs.nixlore.dev>
-References: <483892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grasp-backend: init at 1.0.1
+Date: Mon, 02 Feb 2026 16:43:22 +0000
+Message-ID: <483745.rc2755276012@nixpkgs.nixlore.dev>
+In-Reply-To: <483745.rc2754989975@nixpkgs.nixlore.dev>
+References: <483745@nixpkgs.nixlore.dev> <483745.rc2754989975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483892
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483745#discussion_r2755276012
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gr/grasp-backend/package.nix b/pkgs/by-name/gr/grasp-backend/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-4eHY58ulvLGkKHfEishRlWPI52juxWP2zzUDwRmTM/k=";
+> +  };
+> +
+> +  build-system = with python3Packages; [
+> +    hatch-vcs
+> +    hatchling
+> +  ];
+
+there are no actual tests (just stubs).
