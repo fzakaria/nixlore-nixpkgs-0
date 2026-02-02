@@ -1,16 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave: video decoding problems
-Date: Mon, 02 Feb 2026 05:38:05 +0000
-Message-ID: <484821.c3833023988@nixpkgs.nixlore.dev>
-In-Reply-To: <484821@nixpkgs.nixlore.dev>
-References: <484821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dcgm: fix build with gcc15
+Date: Mon, 02 Feb 2026 06:49:24 +0000
+Message-ID: <484663.c3833285182@nixpkgs.nixlore.dev>
+In-Reply-To: <484663@nixpkgs.nixlore.dev>
+References: <484663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484821#issuecomment-3833023988
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484663#issuecomment-3833285182
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NVIDIA GeForce RTX 4080OC, using latest production driver.
-Hyprland (Wayland) Gdm
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/475479
