@@ -1,66 +1,48 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open62541: 1.4.14 -> 1.4.15
-Date: Mon, 02 Feb 2026 23:50:18 +0000
-Message-ID: <486426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open62541: 1.4.14 -> 1.4.15
+Date: Mon, 02 Feb 2026 23:50:19 +0000
+Message-ID: <486426.patch.7a45fb6e9640@nixpkgs.nixlore.dev>
+In-Reply-To: <486426@nixpkgs.nixlore.dev>
+References: <486426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486426/commits/7a45fb6e9640997823bf98bbac8aafed46d8be92
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-* https://github.com/open62541/open62541/releases/tag/v1.4.15
-* https://github.com/open62541/open62541/compare/v1.4.14...v1.4.15
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/open62541/open62541/releases/tag/v1.4.15
 ---
+ pkgs/by-name/op/open62541/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486426`
-Commit: `7a45fb6e9640997823bf98bbac8aafed46d8be92`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- open62541
-- open62541pp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/486426
-base-commit: 469b8e35e54d2880d73337c5ef2f1416b9b1dd43
+diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
+index 86d3f698a829..b49fa670025a 100644
+--- a/pkgs/by-name/op/open62541/package.nix
++++ b/pkgs/by-name/op/open62541/package.nix
+@@ -33,13 +33,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open62541";
+-  version = "1.4.14";
++  version = "1.4.15";
+ 
+   src = fetchFromGitHub {
+     owner = "open62541";
+     repo = "open62541";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+gE1wlxAyUVgHnDhkHEu9IwCCIKDuAHUzkThuDgdzdE=";
++    hash = "sha256-g0Kp6kdDyPIS1I4lpHNjQpsKes9l0OBcb+7oMTEwC7s=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     with python3Packages;
+     [
+       sphinx
+-      sphinx_rtd_theme
++      sphinx-rtd-theme
+       graphviz-nox
+     ]
+   );
