@@ -1,50 +1,49 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open5gs: add patch for CVE-2025-15528
-Date: Mon, 02 Feb 2026 03:52:11 +0000
-Message-ID: <485748.c3832758650@nixpkgs.nixlore.dev>
-In-Reply-To: <485748@nixpkgs.nixlore.dev>
-References: <485748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: fix build using upstream patch
+Date: Mon, 02 Feb 2026 04:13:16 +0000
+Message-ID: <485686.c3832816987@nixpkgs.nixlore.dev>
+In-Reply-To: <485686@nixpkgs.nixlore.dev>
+References: <485686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485748#issuecomment-3832758650
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485686#issuecomment-3832816987
+X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream fix ([commit 98f76e98](https://github.com/open5gs/open5gs/commit/98f76e98df35cd6a35e868aa62715db7f8141ac1))  does not apply cleanly to 2.7.6 because of code differences.
+Actually, I'm kinda confused now, because I got this to build *once*, and now I can't get it to build again with this patch! I wasn't paying close enough attention before pushing this PR. Now, it's failing to after this patch with a similar error, caused by main.rs (which is unmodified by the upstream patch used here)...
 
-```
-jason@perdurabo ~/code/nixpkgs (open5gs-cve-2025-15528*) ✓
-❯ λ nix build .#open5gs
-❌ git+file:///home/jason/code/nixpkgs#open5gs
-error: Cannot build '/nix/store/wlaw5algscrmppc8hj9ian97c5mmvnls-open5gs-2.7.6.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/69l4r5g273s7j5plvzz3k320nr7dpa4s-open5gs-2.7.6
-       Last 22 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/g1xsk9z0v2qr6w8683x25lh96khqwn53-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/y6yj16ai29a6w5g14mdqg13hmag7lwdg-CVE-2025-15528.patch
-       > patching file src/sgwc/s11-handler.c
-       > Hunk #2 succeeded at 775 (offset -42 lines).
-       > Hunk #3 succeeded at 815 (offset -42 lines).
-       > Hunk #4 succeeded at 863 (offset -42 lines).
-       > Hunk #5 succeeded at 1012 (offset -42 lines).
-       > Hunk #6 succeeded at 1033 (offset -42 lines).
-       > Hunk #7 succeeded at 1042 (offset -42 lines).
-       > Hunk #8 FAILED at 1126.
-       > Hunk #9 succeeded at 1158 (offset -43 lines).
-       > Hunk #10 FAILED at 1221.
-       > Hunk #11 succeeded at 1282 (offset -53 lines).
-       > 2 out of 11 hunks FAILED -- saving rejects to file src/sgwc/s11-handler.c.rej
-       > patching file src/sgwc/sgwc-sm.c
-       > patching file src/smf/smf-sm.c
-       > Hunk #1 FAILED at 1.
-       > Hunk #2 succeeded at 123 (offset -4 lines).
-       > 1 out of 2 hunks FAILED -- saving rejects to file src/smf/smf-sm.c.rej
-       For full logs, run:
-         nix log /nix/store/wlaw5algscrmppc8hj9ian97c5mmvnls-open5gs-2.7.6.drv
-```
+    > error: this function depends on never type fallback being `()`
+    >    --> src/main.rs:553:1
+    >     |
+    > 553 | fn main() -> anyhow::Result<()> {
+    >     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    >     |
+    >     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in Rust 2024 and in a future release in all editions!
+    >     = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/never-type-fallback.html>
+    >     = help: specify the types explicitly
+    > note: in edition 2024, the requirement `!: ReadAll` will fail
+    >    --> src/main.rs:635:20
+    >     |
+    > 635 |         kwin_proxy.method_call(
+    >     |                    ^^^^^^^^^^^
+    >     = note: `#[deny(dependency_on_unit_never_type_fallback)]` (part of `#[deny(rust_2024_compatibility)]`) on by default
+    > help: use `()` annotations to avoid fallback changes
+    >     |
+    > 635 ~         kwin_proxy.method_call::<(), _, _, _>(
+    > 636 |             "org.kde.kwin.Scripting",
+    > ...
+    > 686 |     // setup message receiver
+    > 687 ~     let _receiver_thread = std::thread::spawn::<_, ()>(move || {
+    > 688 |         let _receiver = self_conn.start_receive(
+    > ...
+    > 707 |     let start_time = chrono::Local::now();
+    > 708 ~     script_proxy.method_call::<(), _, _, _>("org.kde.kwin.Script", "run", ())?;
+    > 709 |     if context.shortcut.is_empty() {
+    > 710 ~         script_proxy.method_call::<(), _, _, _>("org.kde.kwin.Script", "stop", ())?;
+    >     |
+    >
+    > error: could not compile `kdotool` (bin "kdotool") due to 2 previous errors
+
+edit: aha, I just forgot an additional patch. Saw <https://github.com/jinliu/kdotool/issues/37> and then followed the AUR package to see if they were using any other patches, they're using one from upstream, and now I can build it. Still no clue how I got it to build once though...
