@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.55.0 -> 1.55.1
-Date: Mon, 02 Feb 2026 02:52:05 +0000
-Message-ID: <486136.patch.1fa66d1aaf2d@nixpkgs.nixlore.dev>
-In-Reply-To: <486136@nixpkgs.nixlore.dev>
-References: <486136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tidal-hifi: 6.0.1 -> 6.1.0, add updateScript
+Date: Mon, 02 Feb 2026 02:54:30 +0000
+Message-ID: <486137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486136/commits/1fa66d1aaf2d3d507c72f019a677292b2301d55e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486137
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+supersedes: #483723
+update script should bump electron as well now, so update bot should fully function
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index 8be259cb3d5a..986074fb9a4c 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "deck";
--  version = "1.55.0";
-+  version = "1.55.1";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${version}";
--    hash = "sha256-Xw8IROfseCo4e0yDC5Y6aD/aTu9JYsGYjeSzSVIXd+E=";
-+    hash = "sha256-Igj2Kw7ESH7Mjvf9CT4d/irfO5Crm6Xol4CJwfjDwHk=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ buildGoModule rec {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-LmYsPrHKTYu07jLkAo7UsIV74sVyLSdhAwUV6Cu0JNQ=";
-+  vendorHash = "sha256-4DMe8CbzTa8zIW8JGDm0TyxwNq+reXCVDo9Z7rWLbeQ=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd deck \
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486137
+base-commit: c5754307cba7d54f43110d6bcf9827e6f78984d8
