@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmedge: migrate to by-name
-Date: Mon, 02 Feb 2026 12:56:06 +0000
-Message-ID: <485719.merged.1770036966@nixpkgs.nixlore.dev>
-In-Reply-To: <485719@nixpkgs.nixlore.dev>
-References: <485719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] various: move qt6 applications to by-name, part 2
+Date: Mon, 02 Feb 2026 13:15:27 +0000
+Message-ID: <485734.r3739335880@nixpkgs.nixlore.dev>
+In-Reply-To: <485734@nixpkgs.nixlore.dev>
+References: <485734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485719
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485734#pullrequestreview-3739335880
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 553881e25fc8c660909c540d7fc87d717488306d.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
