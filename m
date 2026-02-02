@@ -1,15 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mstpd: 0.0.8 -> 0.1.0 (fixes nixosTests.containers-restart_networking)
-Date: Mon, 02 Feb 2026 20:43:23 +0000
-Message-ID: <476636.c3837382244@nixpkgs.nixlore.dev>
-In-Reply-To: <476636@nixpkgs.nixlore.dev>
-References: <476636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsda-launcher: add wrapGAppsHook to fix portal issues
+Date: Mon, 02 Feb 2026 21:10:40 +0000
+Message-ID: <476769.c3837451167@nixpkgs.nixlore.dev>
+In-Reply-To: <476769@nixpkgs.nixlore.dev>
+References: <476769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476636#issuecomment-3837382244
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476769#issuecomment-3837451167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I'm aware, backporting this change should be fine!
+Works for me.
