@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xcaplib: 2.0.1-unstable-2025-03-20 -> 2.0.2-unstable-2026-01-23
-Date: Mon, 02 Feb 2026 22:03:21 +0000
-Message-ID: <485441.r3741843028@nixpkgs.nixlore.dev>
-In-Reply-To: <485441@nixpkgs.nixlore.dev>
-References: <485441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyoxigraph: 0.5.3 -> 0.5.4
+Date: Mon, 02 Feb 2026 22:04:15 +0000
+Message-ID: <485473.r3741845110@nixpkgs.nixlore.dev>
+In-Reply-To: <485473@nixpkgs.nixlore.dev>
+References: <485473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485441#pullrequestreview-3741843028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485473#pullrequestreview-3741845110
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
