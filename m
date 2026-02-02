@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitlint: 20.3.1 -> 20.4.0
-Date: Mon, 02 Feb 2026 09:56:19 +0000
-Message-ID: <486219.patch.47cc25e20947@nixpkgs.nixlore.dev>
-In-Reply-To: <486219@nixpkgs.nixlore.dev>
-References: <486219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] bolt-launcher: 0.20.0 -> 0.21.0
+Date: Mon, 02 Feb 2026 09:57:54 +0000
+Message-ID: <486220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486219/commits/47cc25e20947a2086ac8e9708c8e8902765befbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commitlint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #481677.
 
-diff --git a/pkgs/by-name/co/commitlint/package.nix b/pkgs/by-name/co/commitlint/package.nix
-index 8e9deef0b2ec..02f748e92e31 100644
---- a/pkgs/by-name/co/commitlint/package.nix
-+++ b/pkgs/by-name/co/commitlint/package.nix
-@@ -12,18 +12,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "commitlint";
--  version = "20.3.1";
-+  version = "20.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "conventional-changelog";
-     repo = "commitlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0UAIpQdvs9oFsV1xL7bR9fAcmrtaqI/79mmmx+NRK4Q=";
-+    hash = "sha256-Koi4twmDeCV716rGEUUmkt25gzBROBFL5y48qr+J/FA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-ulQLIIWIeVRh5t+IV+980m5vbBG1dmQv9iaxCLznPY8=";
-+    hash = "sha256-ihN9DmW46nKeFjcZWdxsutE+Q6ezdqPXO0i/xkNJdI0=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486220
+base-commit: 810676ba3e3c34ca31d67863e99c0735ef2a36e3
