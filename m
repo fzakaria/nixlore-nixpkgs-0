@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gef: 2025.01 -> 2026.01
-Date: Mon, 02 Feb 2026 07:18:44 +0000
-Message-ID: <486181.patch.989343cd8b0f@nixpkgs.nixlore.dev>
-In-Reply-To: <486181@nixpkgs.nixlore.dev>
-References: <486181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: 1.7.2 -> 1.7.3
+Date: Mon, 02 Feb 2026 07:18:57 +0000
+Message-ID: <486174.c3833401544@nixpkgs.nixlore.dev>
+In-Reply-To: <486174@nixpkgs.nixlore.dev>
+References: <486174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486181/commits/989343cd8b0fc56507ead003535f7139f44e7e45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486174#issuecomment-3833401544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gef/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@RoGreat wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/gef/package.nix b/pkgs/by-name/ge/gef/package.nix
-index ee5b1b03cb39..ca500bd270ec 100644
---- a/pkgs/by-name/ge/gef/package.nix
-+++ b/pkgs/by-name/ge/gef/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gef";
--  version = "2025.01";
-+  version = "2026.01";
- 
-   src = fetchFromGitHub {
-     owner = "hugsy";
-     repo = "gef";
-     rev = finalAttrs.version;
--    sha256 = "sha256-JM9zH1wWEdjpBafnxMIFtePjXWf3UOXhBSWZCXEOzKw=";
-+    sha256 = "sha256-KHPX4mGo+yy56Rmjd5yx8U5doXrACV2/ZCh+NeQxB0Y=";
-   };
- 
-   dontBuild = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
