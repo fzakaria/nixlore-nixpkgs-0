@@ -1,17 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune, opaline: remove top-level inherit, modernize
-Date: Mon, 02 Feb 2026 13:17:32 +0000
-Message-ID: <485689.r3739345137@nixpkgs.nixlore.dev>
-In-Reply-To: <485689@nixpkgs.nixlore.dev>
-References: <485689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
+Date: Mon, 02 Feb 2026 13:17:55 +0000
+Message-ID: <486054.rc2754292068@nixpkgs.nixlore.dev>
+In-Reply-To: <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
+References: <486054@nixpkgs.nixlore.dev> <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689#pullrequestreview-3739345137
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2754292068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2051 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/nixos/modules/services/security/crowdsec-blocklist-import.nix b/nixos/modules/services/security/crowdsec-blocklist-import.nix
+> @@ -0,0 +1,275 @@
+> [...]
+> +      description = "Override Docker API version (set 1.43 for Docker CLI 24 + Engine 25+)";
+> +    };
+> +
+> +    schedule = mkOption {
+> +      type = types.str;
+> +      default = "*-*-* 04:00:00";
+> +      description = ''
+> +        When to run the import (systemd calendar syntax).
+
+We can linkify the man page here. See services.renovate.schedule for an example
