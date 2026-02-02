@@ -1,30 +1,50 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyexploitdb: 0.3.11 -> 0.3.12
-Date: Mon, 02 Feb 2026 01:37:02 +0000
-Message-ID: <486115.c3832480052@nixpkgs.nixlore.dev>
-In-Reply-To: <486115@nixpkgs.nixlore.dev>
-References: <486115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.pubnub: 10.5.0 -> 10.6.0
+Date: Mon, 02 Feb 2026 01:37:16 +0000
+Message-ID: <486121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486115#issuecomment-3832480052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486121
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/pubnub/python/compare/10.5.0...10.6.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/pubnub/python/releases/tag/10.6.0
 
-Command: `nixpkgs-review pr 486115`
-Commit: `ef1a7be0530b3e6cd148f85aea33cdd284f0dc49`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.pyexploitdb
-- python313Packages.pyexploitdb.dist
-- python314Packages.pyexploitdb
-- python314Packages.pyexploitdb.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/486121
+base-commit: 1476ed8b4b4730cd8517d9f1576327e9742c1be6
