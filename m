@@ -1,47 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.scipy: revive Numpy 1 pyproject.toml substitution
-Date: Mon, 02 Feb 2026 09:00:44 +0000
-Message-ID: <486203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.scipy: revive Numpy 1 pyproject.toml substitution
+Date: Mon, 02 Feb 2026 09:00:45 +0000
+Message-ID: <486203.patch.d30896c60b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <486203@nixpkgs.nixlore.dev>
+References: <486203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486203/commits/d30896c60b5ddc7239e40741e3ad6dd1433f1134
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This commit reverts most of 3cadb0cf908455a617a29bc08ab317a28aecec11.
+See comment within.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486203
-base-commit: 6848a846983cb6883f710bf4929f6170716c807f
+ pkgs/development/python-modules/scipy/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 43f471b1638d..38172b3fb813 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -64,6 +64,21 @@ buildPythonPackage (finalAttrs: {
+       excludes = [ "doc/source/dev/contributor/meson_advanced.rst" ];
+     })
+   ];
++  # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
++  # 2.x are supported. However upstream wants to always build with Numpy 2,
++  # and with it to still be able to run with a Numpy 1 or 2. We insist to
++  # perform this substitution even though python3.pkgs.numpy is of version 2
++  # nowadays, because our ecosystem unfortunately doesn't allow easily
++  # separating runtime and build-system dependencies. See also:
++  #
++  # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
++  #
++  # Being able to build (& run) with Numpy 1 helps for python environments
++  # that override globally the `numpy` attribute to point to `numpy_1`.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "numpy>=2.0.0,<2.6" numpy
++  '';
+ 
+   build-system = [
+     cython
