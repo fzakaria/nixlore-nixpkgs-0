@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayosd: 0.2.1 -> 0.3.0
-Date: Mon, 02 Feb 2026 07:39:19 +0000
-Message-ID: <481950.merged.1770017959@nixpkgs.nixlore.dev>
-In-Reply-To: <481950@nixpkgs.nixlore.dev>
-References: <481950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.20.0 -> 0.21.0
+Date: Mon, 02 Feb 2026 09:53:52 +0000
+Message-ID: <481677.c3834085376@nixpkgs.nixlore.dev>
+In-Reply-To: <481677@nixpkgs.nixlore.dev>
+References: <481677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481950
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481677#issuecomment-3834085376
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e08ca96e81d67ac5fc51b148ef27585818178be7.
+Thank you @Sigmanificient !!
