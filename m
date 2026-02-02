@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 02 Feb 2026 21:49:00 +0000
-Message-ID: <484130.r3741807530@nixpkgs.nixlore.dev>
-In-Reply-To: <484130@nixpkgs.nixlore.dev>
-References: <484130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: fix broken sed for auto_update_disabled
+Date: Mon, 02 Feb 2026 23:00:59 +0000
+Message-ID: <484180.c3837714139@nixpkgs.nixlore.dev>
+In-Reply-To: <484180@nixpkgs.nixlore.dev>
+References: <484180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484130#pullrequestreview-3741807530
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484180#issuecomment-3837714139
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+When it says "2 pending checks" for darwin (that I think don't really apply here), does that affect merge-ability? If so, should we change that to reflect that this package only targets Linux?
