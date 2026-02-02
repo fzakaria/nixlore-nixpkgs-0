@@ -1,48 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: 22.8.0 -> 22.8.1
-Date: Mon, 02 Feb 2026 06:25:39 +0000
-Message-ID: <486172.patch.e6b2923a275f@nixpkgs.nixlore.dev>
-In-Reply-To: <486172@nixpkgs.nixlore.dev>
-References: <486172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
+Date: Mon, 02 Feb 2026 06:26:20 +0000
+Message-ID: <486143.rc2752754974@nixpkgs.nixlore.dev>
+In-Reply-To: <486143.rc2752661798@nixpkgs.nixlore.dev>
+References: <486143@nixpkgs.nixlore.dev> <486143.rc2752661798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486172/commits/e6b2923a275fe542b4410e26a764556ad3201c07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2752754974
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
+> @@ -61,41 +64,50 @@ let
+> [...]
+> -    inherit (nixosTests) mailpit;
+> -    version = testers.testVersion {
+> -      package = mailpit;
+> -      command = "mailpit version --no-release-check";
+> +  passthru = {
+> +    tests = {
+> +      inherit (nixosTests) mailpit;
+> +      version = testers.testVersion {
 
-diff --git a/pkgs/servers/asterisk/versions.json b/pkgs/servers/asterisk/versions.json
-index 75f9a3ce2949..5c509d700c8e 100644
---- a/pkgs/servers/asterisk/versions.json
-+++ b/pkgs/servers/asterisk/versions.json
-@@ -4,19 +4,19 @@
-     "version": "18.26.4"
-   },
-   "asterisk_20": {
--    "sha256": "277d3fbfbb9edaec70fbe9c0d977d10d23a8d945691b587793467aed23a3a39d",
--    "version": "20.18.0"
-+    "sha256": "fffc04d9348676c884224d5f66201c0c88468f382b3f58c41c2e5afd4a72868f",
-+    "version": "20.18.1"
-   },
-   "asterisk_21": {
-     "sha256": "ccd04f5f433dd398448858dcac68231c67cf13826f068f4321d06d45dbd999a8",
-     "version": "21.12.0"
-   },
-   "asterisk_22": {
--    "sha256": "6f9b024bc338f7c0033be5b0085bc9f95f68949a2fab7ec2e5603c1e4e8215e1",
--    "version": "22.8.0"
-+    "sha256": "9a63ae4df974ab55199b0d1fbde22fec6ce7ede69929b18890ed5c928b4ad63b",
-+    "version": "22.8.1"
-   },
-   "asterisk_23": {
--    "sha256": "681eecd3541dad03f752d926520cb13349bc89bd121a4ff0a5c446fc8a8d2d98",
--    "version": "23.2.0"
-+    "sha256": "8d3eddea9a9d5f0239c1509a8890787ae0ef23ba07c4b3ac99e96a3ff391b47c",
-+    "version": "23.2.1"
-   }
- }
+There are two arguments here, not just one "version" like usual.
+
+so I tried `versionCheckProgramArg = "version --no-release-check"` which fails.
+
+And `versionCheckProgramArg = "version";` gives an ugly failing https request to github releases
