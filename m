@@ -1,17 +1,36 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] variety: install missing desktop file
-Date: Mon, 02 Feb 2026 19:17:43 +0000
-Message-ID: <486304.r3741380939@nixpkgs.nixlore.dev>
-In-Reply-To: <486304@nixpkgs.nixlore.dev>
-References: <486304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602011 -> 0.1.202602021
+Date: Mon, 02 Feb 2026 19:20:28 +0000
+Message-ID: <486346.c3837150571@nixpkgs.nixlore.dev>
+In-Reply-To: <486346@nixpkgs.nixlore.dev>
+References: <486346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486304#pullrequestreview-3741380939
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486346#issuecomment-3837150571
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486346`
+Commit: `b8edb0d977106ce7d2ba2eaaaaaa360ee36bf03d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python313Packages.iamdata
+- python313Packages.iamdata.dist
+- python313Packages.py-iam-expand
+- python313Packages.py-iam-expand.dist
+- python314Packages.iamdata
+- python314Packages.iamdata.dist
+- python314Packages.py-iam-expand
+- python314Packages.py-iam-expand.dist
