@@ -1,17 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: 1.13.1 -> 1.14.0
-Date: Mon, 02 Feb 2026 13:37:17 +0000
-Message-ID: <485835.r3739450834@nixpkgs.nixlore.dev>
-In-Reply-To: <485835@nixpkgs.nixlore.dev>
-References: <485835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Mon, 02 Feb 2026 13:38:57 +0000
+Message-ID: <485860.c3835180639@nixpkgs.nixlore.dev>
+In-Reply-To: <485860@nixpkgs.nixlore.dev>
+References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485835#pullrequestreview-3739450834
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860#issuecomment-3835180639
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Can you post a link to the new one here?
