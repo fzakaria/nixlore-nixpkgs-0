@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 1.15.1 -> 1.16.0
-Date: Mon, 02 Feb 2026 23:20:58 +0000
-Message-ID: <486155.r3742065414@nixpkgs.nixlore.dev>
-In-Reply-To: <486155@nixpkgs.nixlore.dev>
-References: <486155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tally: 1.0.72 -> 1.0.73
+Date: Mon, 02 Feb 2026 23:21:57 +0000
+Message-ID: <486175.r3742067812@nixpkgs.nixlore.dev>
+In-Reply-To: <486175@nixpkgs.nixlore.dev>
+References: <486175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486155#pullrequestreview-3742065414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486175#pullrequestreview-3742067812
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
