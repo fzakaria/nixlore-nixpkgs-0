@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.youtube-transcript-api: 1.2.3 -> 1.2.4
-Date: Mon, 02 Feb 2026 23:24:04 +0000
-Message-ID: <485522.merged.1770074644@nixpkgs.nixlore.dev>
-In-Reply-To: <485522@nixpkgs.nixlore.dev>
-References: <485522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaarli: 0.16.0 -> 0.16.1
+Date: Mon, 02 Feb 2026 23:24:34 +0000
+Message-ID: <485530.merged.1770074674@nixpkgs.nixlore.dev>
+In-Reply-To: <485530@nixpkgs.nixlore.dev>
+References: <485530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485530
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755c50e47038fd9e9e52919221b062681293e67b.
+Merged into master as 7acfc9362933d58c8d895b09d152d36cc2806e99.
