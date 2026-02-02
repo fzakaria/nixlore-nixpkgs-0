@@ -1,50 +1,33 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfram-engine: set pname
-Date: Mon, 02 Feb 2026 23:25:45 +0000
-Message-ID: <486416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfram-engine: set pname
+Date: Mon, 02 Feb 2026 23:25:46 +0000
+Message-ID: <486416.patch.2443b326fbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <486416@nixpkgs.nixlore.dev>
+References: <486416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486416/commits/2443b326fbf3df18abc1ef58c87db8cd4eb94168
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #485742
-
-*I cannot build this derivation since i do not possess the required file.*
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486416
-base-commit: dc68f4b70eb4bb3b48db33ccd68515576f8847d0
+ pkgs/applications/science/math/wolfram-engine/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/math/wolfram-engine/default.nix b/pkgs/applications/science/math/wolfram-engine/default.nix
+index 69a276ba762c..13ae237970a1 100644
+--- a/pkgs/applications/science/math/wolfram-engine/default.nix
++++ b/pkgs/applications/science/math/wolfram-engine/default.nix
+@@ -45,7 +45,9 @@ let
+   dirName = "WolframEngine";
+ in
+ stdenv.mkDerivation rec {
+-  inherit (l10n) version name src;
++  pname = "wolfram-engine";
++
++  inherit (l10n) version src;
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
