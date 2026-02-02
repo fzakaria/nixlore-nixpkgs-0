@@ -1,27 +1,27 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] js8call: move icon to spec-compliant location
-Date: Mon, 02 Feb 2026 23:31:25 +0000
-Message-ID: <486033.c3837811632@nixpkgs.nixlore.dev>
-In-Reply-To: <486033@nixpkgs.nixlore.dev>
-References: <486033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
+Date: Mon, 02 Feb 2026 23:31:40 +0000
+Message-ID: <486054.rc2756462480@nixpkgs.nixlore.dev>
+In-Reply-To: <486054.rc2754297082@nixpkgs.nixlore.dev>
+References: <486054@nixpkgs.nixlore.dev> <486054.rc2754297082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486033#issuecomment-3837811632
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2756462480
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix b/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  };
+> +
+> +  runtimeDeps = [
+> +    curl
+> +    coreutils
+> +    gnugrep
+> +    gawk
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486033`
-Commit: `cc2bcafce6c623f7ca522e1d905504f0c83d4834`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- js8call
+I tried `resholve` but as far as I can see, it needs to user `rec` instead of `finalAttrs: ` and requires a `solution` attribute set which looks like a lot of boilerplate, compared to setting `runtimeDeps`. Is it worthwhile ? Any implmentation suggestions for `solution` ?
