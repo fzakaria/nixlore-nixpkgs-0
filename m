@@ -1,32 +1,42 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] deadbeef-with-plugins: set pname and version instead of name
-Date: Mon, 02 Feb 2026 11:34:18 +0000
-Message-ID: <486244.patch.d4604f7007e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
+Date: Mon, 02 Feb 2026 11:34:19 +0000
+Message-ID: <486244.patch.6a3388f8dfbc@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/d4604f7007e406f186b1daefe612ed7443ac942b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/6a3388f8dfbc6cf601e20a287088dd83e37254eb
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/deadbeef/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/deadbeef/wrapper.nix b/pkgs/applications/audio/deadbeef/wrapper.nix
-index c3074e7b2e07..c5bc3de9541c 100644
---- a/pkgs/applications/audio/deadbeef/wrapper.nix
-+++ b/pkgs/applications/audio/deadbeef/wrapper.nix
-@@ -6,7 +6,8 @@
- }:
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index 9b84e4626044..16856faf3ed8 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -36,7 +36,7 @@ let
  
- symlinkJoin {
--  name = "deadbeef-with-plugins-${deadbeef.version}";
-+  pname = "deadbeef-with-plugins";
-+  inherit (deadbeef) version;
+   pname = "librewolf-bin-unwrapped";
  
-   paths = [ deadbeef ] ++ plugins;
+-  version = "147.0.1-3";
++  version = "147.0.2-1";
+ in
  
+ stdenv.mkDerivation {
+@@ -46,8 +46,8 @@ stdenv.mkDerivation {
+     url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        x86_64-linux = "sha256-SPGUDTwdEi9ztH9MiFxtiY+xn3258znyu6yw5a9J/YE=";
+-        aarch64-linux = "sha256-a6xFoZbBtoFgZFYGmz8IIvBsVP+qKTX32ufmQGdtMBk=";
++        x86_64-linux = "sha256-5WeLYaZuixXEFrzMXbF7GkVlSptC0Ng6QkCC8ecISXE=";
++        aarch64-linux = "sha256-xz9ApgpG8b7EgIi6n8L9lQbLmo8hxtGtfpLppYvRM1k=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
