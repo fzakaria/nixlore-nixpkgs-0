@@ -1,46 +1,35 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] treewide: move LD_LIBRARY_PATH into env for structuredAttrs
-Date: Mon, 02 Feb 2026 00:22:02 +0000
-Message-ID: <486104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] age-plugin-se: move LD_LIBRARY_PATH into env for structuredAttrs
+Date: Mon, 02 Feb 2026 00:22:03 +0000
+Message-ID: <486104.patch.158e29fc8f8a@nixpkgs.nixlore.dev>
+In-Reply-To: <486104@nixpkgs.nixlore.dev>
+References: <486104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486104/commits/158e29fc8f8ae25f6e8491dd8eb7c9225f285c78
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486104
-base-commit: b55127cae51d46f8646ab3f15734a1c700bbbcc2
+ pkgs/by-name/ag/age-plugin-se/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ag/age-plugin-se/package.nix b/pkgs/by-name/ag/age-plugin-se/package.nix
+index 3d3fb847dc20..54fc939d053a 100644
+--- a/pkgs/by-name/ag/age-plugin-se/package.nix
++++ b/pkgs/by-name/ag/age-plugin-se/package.nix
+@@ -26,8 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     swiftpm
+   ];
+ 
+-  # Can't find libdispatch without this on NixOS. (swift 5.8)
+-  LD_LIBRARY_PATH = lib.optionalString stdenv.hostPlatform.isLinux "${swiftPackages.Dispatch}/lib";
++  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    # Can't find libdispatch without this on NixOS. (swift 5.8)
++    LD_LIBRARY_PATH = "${swiftPackages.Dispatch}/lib";
++  };
+ 
+   postPatch =
+     let
