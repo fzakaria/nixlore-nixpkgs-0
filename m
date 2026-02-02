@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.x3dh: 1.2.0 -> 1.3.0
-Date: Mon, 02 Feb 2026 23:13:59 +0000
-Message-ID: <485558.merged.1770074039@nixpkgs.nixlore.dev>
-In-Reply-To: <485558@nixpkgs.nixlore.dev>
-References: <485558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gelly: 0.15.1 -> 0.16.0
+Date: Mon, 02 Feb 2026 23:14:26 +0000
+Message-ID: <485568.merged.1770074066@nixpkgs.nixlore.dev>
+In-Reply-To: <485568@nixpkgs.nixlore.dev>
+References: <485568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485568
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b44c318995750472d0bbcceb100be476a4ea1611.
+Merged into master as cc7dc983c4c916402e6a3aae25c6cb8e1d85fdc9.
