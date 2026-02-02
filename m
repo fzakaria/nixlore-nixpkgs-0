@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{datatable,typesentry}: drop
-Date: Mon, 02 Feb 2026 19:30:26 +0000
-Message-ID: <483826.reopened.1770060626@nixpkgs.nixlore.dev>
-In-Reply-To: <483826@nixpkgs.nixlore.dev>
-References: <483826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottles-unwrapped: 60.1 -> 61.1
+Date: Mon, 02 Feb 2026 20:23:33 +0000
+Message-ID: <483707.c3837331985@nixpkgs.nixlore.dev>
+In-Reply-To: <483707@nixpkgs.nixlore.dev>
+References: <483707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483826
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483707#issuecomment-3837331985
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6358
