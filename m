@@ -1,15 +1,18 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bytestring-nums: nix bundle fails: bytestring-nums is broken (GHC 9.x ambiguity error)
-Date: Mon, 02 Feb 2026 18:12:21 +0000
-Message-ID: <477128.c3836855890@nixpkgs.nixlore.dev>
-In-Reply-To: <477128@nixpkgs.nixlore.dev>
-References: <477128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libxfs: 6.17.0 -> 6.19.0
+Date: Mon, 02 Feb 2026 19:11:42 +0000
+Message-ID: <477303.c3837117341@nixpkgs.nixlore.dev>
+In-Reply-To: <477303@nixpkgs.nixlore.dev>
+References: <477303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477128#issuecomment-3836855890
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477303#issuecomment-3837117341
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this? I'm a big fan of nix bundle and this looks like a key component.
+upstream says these features are only deemed stable with linux 6.18, so I'd say we should only merge this after https://github.com/NixOS/nixpkgs/pull/485549.
+
+A relevant release notes entry could look something like this:
+> xfsprogs was updated to version 6.18, which enables parent pointers and exchange-range by default. Upstream recommends not to use these features with kernels older than 6.18.
