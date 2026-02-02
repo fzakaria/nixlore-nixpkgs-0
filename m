@@ -1,17 +1,17 @@
-From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stu: 0.7.5 -> 0.7.6
-Date: Mon, 02 Feb 2026 21:39:57 +0000
-Message-ID: <485533.c3837523067@nixpkgs.nixlore.dev>
-In-Reply-To: <485533@nixpkgs.nixlore.dev>
-References: <485533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nu_scripts: 0-unstable-2026-01-23 -> 0-unstable-2026-01-29
+Date: Mon, 02 Feb 2026 21:48:19 +0000
+Message-ID: <485550.r3741806001@nixpkgs.nixlore.dev>
+In-Reply-To: <485550@nixpkgs.nixlore.dev>
+References: <485550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485533#issuecomment-3837523067
-X-GitHub-Login: Nebucatnetzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485550#pullrequestreview-3741806001
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested both aarch64-linux and x86_64-linux.
+Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
