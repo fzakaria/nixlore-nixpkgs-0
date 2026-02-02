@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.snakemake: 9.16.0 -> 9.16.2
-Date: Mon, 02 Feb 2026 20:06:42 +0000
-Message-ID: <486369.patch.439ec39cfe3a@nixpkgs.nixlore.dev>
-In-Reply-To: <486369@nixpkgs.nixlore.dev>
-References: <486369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] idescriptor: 0.1.2 -> 0.2.0
+Date: Mon, 02 Feb 2026 20:14:51 +0000
+Message-ID: <486370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486369/commits/439ec39cfe3af28440257a76253c7e47aeb7b9c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486370
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakemake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/iDescriptor/iDescriptor/releases/tag/v0.2.0
 
-diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
-index edb5560e3005..5bf6bb6d2665 100644
---- a/pkgs/by-name/sn/snakemake/package.nix
-+++ b/pkgs/by-name/sn/snakemake/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "9.16.0";
-+  version = "9.16.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake";
-     tag = "v${version}";
--    hash = "sha256-Sj9YnPmj7Fn1+8sIO7IYnuj6vDwxUnn+JDg+DbbgbSI=";
-+    hash = "sha256-8pxl1GE30kM3wbbsgDnH1TKfVjQ6ZpFJ3980L7/Balk=";
-   };
- 
-   postPatch = ''
+nixpkgs-update was failing, so I have added the passthru to fix it and also manually bumped it. https://r.ryantm.com/log/idescriptor/2026-02-01.log
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486370
+base-commit: 4533d9293756b63904b7238acb84ac8fe4c8c2c4
