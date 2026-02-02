@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.{datatable,typesentry}: drop
-Date: Mon, 02 Feb 2026 19:30:23 +0000
-Message-ID: <483826.closed.1770060623@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 19:30:26 +0000
+Message-ID: <483826.reopened.1770060626@nixpkgs.nixlore.dev>
 In-Reply-To: <483826@nixpkgs.nixlore.dev>
 References: <483826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
