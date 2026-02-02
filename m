@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: get sudo args from NIX_SUDOOPTS env var
-Date: Mon, 02 Feb 2026 12:27:49 +0000
-Message-ID: <486261.closed.1770035269@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 12:27:51 +0000
+Message-ID: <486261.reopened.1770035271@nixpkgs.nixlore.dev>
 In-Reply-To: <486261@nixpkgs.nixlore.dev>
 References: <486261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
