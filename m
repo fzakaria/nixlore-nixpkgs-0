@@ -1,23 +1,53 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brave: Some text is not rendering
-Date: Sun, 01 Feb 2026 00:32:19 +0000
-Message-ID: <459131.c3829849909@nixpkgs.nixlore.dev>
-In-Reply-To: <459131@nixpkgs.nixlore.dev>
-References: <459131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: 3.86.1 -> 3.88.1
+Date: Mon, 02 Feb 2026 13:51:04 +0000
+Message-ID: <459208.c3835248671@nixpkgs.nixlore.dev>
+In-Reply-To: <459208@nixpkgs.nixlore.dev>
+References: <459208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/459131#issuecomment-3829849909
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459208#issuecomment-3835248671
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In NixOS, I could fix the issue in my `chromium` by installing `noto-fonts-cjk-sans`:
+## `nixpkgs-review` result
 
-```nix
-    fonts.packages = with pkgs; [
-      noto-fonts-cjk-sans # fixes e.g. Chinese characters being invisible in chromium
-    ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I still wonder why this is newly necessary, and wasn't necessary before.
+Command: `nixpkgs-review pr 459208`
+Commit: `74e0768efb83bf00360e376e7e2d83fbd19ca8e6`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- shopify-cli
+
+---
+
+Error logs: `x86_64-linux`
+
+shopify-cli
+<pre>Progress: resolved 0, reused 1020, downloaded 0, added 80
+Progress: resolved 0, reused 1020, downloaded 0, added 96
+Progress: resolved 0, reused 1020, downloaded 0, added 154
+Progress: resolved 0, reused 1020, downloaded 0, added 197
+Progress: resolved 0, reused 1020, downloaded 0, added 242
+Progress: resolved 0, reused 1020, downloaded 0, added 293
+Progress: resolved 0, reused 1020, downloaded 0, added 381
+Progress: resolved 0, reused 1020, downloaded 0, added 457
+Progress: resolved 0, reused 1020, downloaded 0, added 534
+Progress: resolved 0, reused 1020, downloaded 0, added 639
+Progress: resolved 0, reused 1020, downloaded 0, added 692
+Progress: resolved 0, reused 1020, downloaded 0, added 770
+Progress: resolved 0, reused 1020, downloaded 0, added 787
+Progress: resolved 0, reused 1020, downloaded 0, added 859
+Progress: resolved 0, reused 1020, downloaded 0, added 952
+Progress: resolved 0, reused 1020, downloaded 0, added 995
+Progress: resolved 0, reused 1020, downloaded 0, added 1060
+Progress: resolved 0, reused 1020, downloaded 0, added 1083
+ ERR_PNPM_ENOTDIR  ENOTDIR: not a directory, rename &#x27;/build/source/packages/cli-kit/node_modules/node-fetch_tmp_5511&#x27; -&gt; &#x27;/build/source/packages/cli-kit/node_modules/node-fetch&#x27;
+Progress: resolved 0, reused 1020, downloaded 0, added 1083</pre>
