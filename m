@@ -1,27 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Mon, 02 Feb 2026 18:33:22 +0000
-Message-ID: <484169.rc2755715646@nixpkgs.nixlore.dev>
-In-Reply-To: <484169.rc2755365009@nixpkgs.nixlore.dev>
-References: <484169@nixpkgs.nixlore.dev> <484169.rc2755365009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
+Date: Mon, 02 Feb 2026 18:37:28 +0000
+Message-ID: <484145.c3836978908@nixpkgs.nixlore.dev>
+In-Reply-To: <484145@nixpkgs.nixlore.dev>
+References: <484145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2755715646
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145#issuecomment-3836978908
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/bentopdf.nix b/nixos/modules/services/web-apps/bentopdf.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    };
-> +
-> +    services.caddy = lib.mkIf cfg.caddy.enable {
-> +      enable = lib.mkDefault true;
-> +      virtualHosts."${cfg.domain}" = lib.mkMerge [
-> +        cfg.caddy.virtualHost
-> +        {
-> +          hostName = lib.mkForce cfg.domain;
+> would it be correct to deprecate warning
 
-i tried it without -> did not work.
+Basically, evaluating attributes from `top-level/all-packages.nix` should not warn. I guess it is thinkable to rename the deprecated versions to `-legacy-32bit` or something, then add aliases in `aliases.nix` for the normal names, with the aliases issuing warnings?
