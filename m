@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] persistent-evdev: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:04 +0000
-Message-ID: <486114.patch.1fb604182f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] shairplay: refactor and move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:05 +0000
+Message-ID: <486114.patch.76b40726e4a3@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/1fb604182f77a3e8860eb01ba8c06088482408d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/76b40726e4a376cfd1210e23e92ba74fa972f789
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,151 +14,133 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/pe/persistent-evdev/package.nix | 57 +++++++++++++++++++
- pkgs/servers/persistent-evdev/default.nix    | 59 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 57 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/pe/persistent-evdev/package.nix
- delete mode 100644 pkgs/servers/persistent-evdev/default.nix
+ pkgs/by-name/sh/shairplay/package.nix | 49 +++++++++++++++++++++++++++
+ pkgs/servers/shairplay/default.nix    | 49 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/sh/shairplay/package.nix
+ delete mode 100644 pkgs/servers/shairplay/default.nix
 
-diff --git a/pkgs/by-name/pe/persistent-evdev/package.nix b/pkgs/by-name/pe/persistent-evdev/package.nix
+diff --git a/pkgs/by-name/sh/shairplay/package.nix b/pkgs/by-name/sh/shairplay/package.nix
 new file mode 100644
-index 000000000000..309a2f749980
+index 000000000000..560bf9964fe1
 --- /dev/null
-+++ b/pkgs/by-name/pe/persistent-evdev/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/sh/shairplay/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  python3Packages,
++  stdenv,
 +  fetchFromGitHub,
-+  udevCheckHook,
++  autoreconfHook,
++  pkg-config,
++  avahi-compat,
++  libao,
 +}:
 +
-+python3Packages.buildPythonPackage {
-+  pname = "persistent-evdev";
-+  version = "unstable-2022-05-07";
-+  pyproject = false;
++stdenv.mkDerivation (finalAttrs: {
++  pname = "shairplay-unstable";
++  version = "2018-08-24";
 +
 +  src = fetchFromGitHub {
-+    owner = "aiberia";
-+    repo = "persistent-evdev";
-+    rev = "52bf246464e09ef4e6f2e1877feccc7b9feba164";
-+    hash = "sha256-d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
++    owner = "juhovh";
++    repo = "shairplay";
++    rev = "096b61ad14c90169f438e690d096e3fcf87e504e";
++    sha256 = "02xkd9al79pbqh8rhzz5w99vv43jg5vqkqg7kxsw8c8sz9di9wsa";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    evdev
-+    pyudev
-+  ];
-+
 +  nativeBuildInputs = [
-+    udevCheckHook
++    autoreconfHook
++    pkg-config
 +  ];
 +
-+  doInstallCheck = true;
++  buildInputs = [
++    avahi-compat
++    libao
++  ];
 +
-+  postPatch = ''
-+    patchShebangs bin/persistent-evdev.py
-+  '';
++  enableParallelBuilding = true;
 +
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp bin/persistent-evdev.py $out/bin
-+
-+    mkdir -p $out/etc/udev/rules.d
-+    cp udev/60-persistent-input-uinput.rules $out/etc/udev/rules.d
-+
-+    runHook postInstall
++  # the build will fail without complaining about a reference to /tmp
++  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    patchelf \
++      --set-rpath "${lib.makeLibraryPath finalAttrs.buildInputs}:$out/lib" \
++      $out/bin/shairplay
 +  '';
 +
 +  meta = {
-+    homepage = "https://github.com/aiberia/persistent-evdev";
-+    description = "Persistent virtual input devices for qemu/libvirt/evdev hotplug support";
++    inherit (finalAttrs.src.meta) homepage;
++    description = "Apple AirPlay and RAOP protocol server";
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.lodi ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "persistent-evdev.py";
++    maintainers = with lib.maintainers; [ peterhoeg ];
++    platforms = lib.platforms.unix;
++    mainProgram = "shairplay";
 +  };
-+}
-diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
++})
+diff --git a/pkgs/servers/shairplay/default.nix b/pkgs/servers/shairplay/default.nix
 deleted file mode 100644
-index d7fd26d134b3..000000000000
---- a/pkgs/servers/persistent-evdev/default.nix
+index d7eb009476ac..000000000000
+--- a/pkgs/servers/shairplay/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
+@@ -1,49 +0,0 @@
 -{
 -  lib,
--  buildPythonPackage,
+-  stdenv,
 -  fetchFromGitHub,
--  evdev,
--  pyudev,
--  udevCheckHook,
+-  autoreconfHook,
+-  pkg-config,
+-  avahi,
+-  libao,
 -}:
 -
--buildPythonPackage rec {
--  pname = "persistent-evdev";
--  version = "unstable-2022-05-07";
--  pyproject = false;
+-stdenv.mkDerivation rec {
+-  pname = "shairplay-unstable";
+-  version = "2018-08-24";
 -
 -  src = fetchFromGitHub {
--    owner = "aiberia";
--    repo = pname;
--    rev = "52bf246464e09ef4e6f2e1877feccc7b9feba164";
--    sha256 = "d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
+-    owner = "juhovh";
+-    repo = "shairplay";
+-    rev = "096b61ad14c90169f438e690d096e3fcf87e504e";
+-    sha256 = "02xkd9al79pbqh8rhzz5w99vv43jg5vqkqg7kxsw8c8sz9di9wsa";
 -  };
 -
--  propagatedBuildInputs = [
--    evdev
--    pyudev
--  ];
--
 -  nativeBuildInputs = [
--    udevCheckHook
+-    autoreconfHook
+-    pkg-config
 -  ];
 -
--  doInstallCheck = true;
+-  buildInputs = [
+-    avahi
+-    libao
+-  ];
 -
--  postPatch = ''
--    patchShebangs bin/persistent-evdev.py
--  '';
+-  enableParallelBuilding = true;
 -
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp bin/persistent-evdev.py $out/bin
--
--    mkdir -p $out/etc/udev/rules.d
--    cp udev/60-persistent-input-uinput.rules $out/etc/udev/rules.d
--
--    runHook postInstall
+-  # the build will fail without complaining about a reference to /tmp
+-  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    patchelf \
+-      --set-rpath "${lib.makeLibraryPath buildInputs}:$out/lib" \
+-      $out/bin/shairplay
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/aiberia/persistent-evdev";
--    description = "Persistent virtual input devices for qemu/libvirt/evdev hotplug support";
+-    inherit (src.meta) homepage;
+-    description = "Apple AirPlay and RAOP protocol server";
 -    license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.lodi ];
--    platforms = lib.platforms.linux;
--    mainProgram = "persistent-evdev.py";
+-    maintainers = with lib.maintainers; [ peterhoeg ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "shairplay";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb314c9241a7..2331737d0c8e 100644
+index 2331737d0c8e..94776452030a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2039,8 +2039,6 @@ with pkgs;
+@@ -8686,8 +8686,6 @@ with pkgs;
  
-   unify = with python3Packages; toPythonApplication unify;
+   scalene = with python3Packages; toPythonApplication scalene;
  
--  persistent-evdev = python3Packages.callPackage ../servers/persistent-evdev { };
+-  shairplay = callPackage ../servers/shairplay { avahi = avahi-compat; };
 -
-   inherit (import ../development/libraries/libsbsms pkgs)
-     libsbsms
-     libsbsms_2_0_2
+   shairport-sync-airplay2 = shairport-sync.override {
+     enableAirplay2 = true;
+   };
