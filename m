@@ -1,23 +1,17 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: abort when encountering unknown xorg drivers
-Date: Mon, 02 Feb 2026 19:16:45 +0000
-Message-ID: <486149.c3837137299@nixpkgs.nixlore.dev>
-In-Reply-To: <486149@nixpkgs.nixlore.dev>
-References: <486149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_p11: 0.3.1 -> 0.6.1
+Date: Mon, 02 Feb 2026 19:17:42 +0000
+Message-ID: <486187.r3741380871@nixpkgs.nixlore.dev>
+In-Reply-To: <486187@nixpkgs.nixlore.dev>
+References: <486187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486149#issuecomment-3837137299
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486187#pullrequestreview-3741380871
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this with the following command:
+Approved.
 
-```
-NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild build --override-input nixpkgs /path/to/my/nixpkgs/  --flake --impure
-```
-
-1. Adding `nvidia` to my `xserver.videoDrivers` (with `hardware.nvidia.open = true`) builds and the nvidia X11 module is aded to the X11 ModulePath in `result/etc/xorg.conf`
-3. Same with `amdgpu`.
-4. Adding `foobar` to my `xserver.videoDrivers` list triggers the assertion.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
