@@ -1,15 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "gabbieblue" <gabbieblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.chipsec: 1.13.19 -> 1.13.20
-Date: Mon, 02 Feb 2026 00:55:54 +0000
-Message-ID: <485526.c3832413176@nixpkgs.nixlore.dev>
-In-Reply-To: <485526@nixpkgs.nixlore.dev>
-References: <485526@nixpkgs.nixlore.dev>
+Subject: Re: owncloud-client: crashes with error module "kvantum" is not installed
+Date: Mon, 02 Feb 2026 02:08:50 +0000
+Message-ID: <485088.c3832549005@nixpkgs.nixlore.dev>
+In-Reply-To: <485088@nixpkgs.nixlore.dev>
+References: <485088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485526#issuecomment-3832413176
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485088#issuecomment-3832549005
+X-GitHub-Login: gabbieblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.0 has been released
+> Thank you for the detailed reporting. Are you using Gnome, KDE, or something else?
+
+I am using niri
