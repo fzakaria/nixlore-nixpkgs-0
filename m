@@ -1,16 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracking: list of package sets
-Date: Mon, 02 Feb 2026 16:59:07 +0000
-Message-ID: <484418.c3836491017@nixpkgs.nixlore.dev>
-In-Reply-To: <484418@nixpkgs.nixlore.dev>
-References: <484418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gi-docgen:_2025.5_=E2=86=92_2026.1?=
+Date: Mon, 02 Feb 2026 17:00:14 +0000
+Message-ID: <484320.merged.1770051614@nixpkgs.nixlore.dev>
+In-Reply-To: <484320@nixpkgs.nixlore.dev>
+References: <484320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484418#issuecomment-3836491017
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484320
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fuck there are so many package sets
-at least i have looked at everything with over 200 packages, but the remaining list is still huge
+Merged into staging as 0e12564e823ec3d4238ebfaa3ec31334fc6455d4.
