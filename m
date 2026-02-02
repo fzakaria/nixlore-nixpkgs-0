@@ -1,21 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octave: move NIX_LDFLAGS into env for structuredAttrs
-Date: Mon, 02 Feb 2026 11:11:29 +0000
-Message-ID: <486100.rc2753814899@nixpkgs.nixlore.dev>
-In-Reply-To: <486100.rc2752928033@nixpkgs.nixlore.dev>
-References: <486100@nixpkgs.nixlore.dev> <486100.rc2752928033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swift: 2.36.0 -> 2.37.0
+Date: Mon, 02 Feb 2026 11:12:01 +0000
+Message-ID: <486151.c3834487165@nixpkgs.nixlore.dev>
+In-Reply-To: <486151@nixpkgs.nixlore.dev>
+References: <486151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486100#discussion_r2753814899
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486151#issuecomment-3834487165
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-> @@ -172,10 +172,14 @@ stdenv.mkDerivation (finalAttrs: {
->    enableParallelBuilding = true;
->  
->    # Fix linker error on Darwin (see https://trac.macports.org/ticket/61865)
+## `nixpkgs-review` result
 
-Thanks for the review - fixed!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486151`
+Commit: `bff90c333b96a498c17928e9dc3db46bf326e33f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.swift
+- python313Packages.swift.dist
+- python314Packages.swift
+- python314Packages.swift.dist
