@@ -1,61 +1,100 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "alexandre-hallaine" <alexandre-hallaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/xserver: abort when encountering unknown xorg drivers
-Date: Mon, 02 Feb 2026 03:34:39 +0000
-Message-ID: <486149.patch.340571109101@nixpkgs.nixlore.dev>
-In-Reply-To: <486149@nixpkgs.nixlore.dev>
-References: <486149@nixpkgs.nixlore.dev>
+Subject: kpmcore: External commands (mkfs, smartctl) fail due to missing PATH injection in wrapper
+Date: Mon, 02 Feb 2026 03:37:59 +0000
+Message-ID: <486150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486149/commits/340571109101d87625c62770002f0b9f3193beac
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486150
+X-GitHub-Login: alexandre-hallaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of silently ignoring unknown X11 video drivers, fail immediately
-with a helpful error message.
----
- doc/release-notes/rl-2605.section.md   | 2 ++
- nixos/modules/services/x11/xserver.nix | 9 +++++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index a8c61bdc13ef..8a19d58d8f25 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -120,6 +120,8 @@
- 
- - `pocket-id` has been updated to version 2 that contains [breaking changes](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
- 
-+- `services.xserver` will now throw an error if an X11 driver specified in  `videoDriver(s)` cannot be found. Previously, unknown drivers would be silently ignored.
-+
- - `asio` (standalone version of `boost::asio`) has been updated from 1.24.0 to 1.36.0. Some breaking changes were introduced between these
-   two versions, and the one affected most was the removal of `asio::io_service` in favor of `asio::io_context` in 1.33.0. `asio_1_32_0` is
-   retained for packages that have not completed migration. `asio_1_10` has been removed as no packages depend on it anymore.
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index d04d02660528..2a72d9cda542 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -829,7 +829,8 @@ in
- 
-     services.xserver.videoDrivers = mkIf (cfg.videoDriver != null) [ cfg.videoDriver ];
- 
--    # FIXME: somehow check for unknown driver names.
-+    # We ignore unknown drivers here because they may be resolved by other modules (e.g., the Nvidia
-+    # module). We assert that all specified drivers were eventually found in the assertions below.
-     services.xserver.drivers = flip concatMap cfg.videoDrivers (
-       name:
-       lib.optional (videoDrivers ? ${name}) (
-@@ -861,7 +862,11 @@ in
-         assertion = cfg.upscaleDefaultCursor -> cfg.dpi != null;
-         message = "Specify `config.services.xserver.dpi` to upscale the default cursor.";
-       }
--    ];
-+    ]
-+    ++ map (driver: {
-+      assertion = builtins.elem driver (builtins.catAttrs "name" cfg.drivers);
-+      message = "Unknown X11 driver ‘${driver}’ specified in `services.xserver.videoDrivers`.";
-+    }) cfg.videoDrivers;
- 
-     environment.etc =
-       (optionalAttrs cfg.exportConfiguration {
+- Stable (25.11)
+
+### Describe the bug
+
+KDE Partition Manager (`partitionmanager`) fails to perform operations requiring external binaries (formatting partitions, reading SMART data) even though dependencies are listed in `runtimeDeps`.
+
+Operations fail silently in the GUI or result in "Unknown file system type" errors because the backend helper cannot locate the binaries (e.g., `mkfs.btrfs`, `resize2fs`, `smartctl`).
+
+### Steps to reproduce
+
+1. Install `partitionmanager` on a system where `btrfs-progs` or `smartmontools` are **not** installed in `environment.systemPackages` (globally).
+2. Open KDE Partition Manager.
+3. Attempt to format a partition to `btrfs` (or any non-basic FS).
+4. Operation fails.
+
+### Expected behaviour
+
+The operations should succeed, and the backend helper should be able to execute the allowed external commands defined in `runtimeDeps`.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+partitionmanager: "Using backend plugin: pmsfdiskbackendplugin (1)"
+partitionmanager: getting temp failed for  "/dev/nvme0n1" :  No such file or directory
+kpmcore_externalcommand: Error: trying to read data from device not in /dev
+partitionmanager: unknown file system type  ""  on  "/dev/sda1"
+```
+
+### Additional context
+
+### Root Cause Analysis
+In `pkgs/kde/gear/kpmcore/default.nix`, the `runtimeDeps` are correctly defined and added to `trustedprefixes` (which handles the Polkit allow-list logic):
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/kde/gear/kpmcore/default.nix#L57
+
+However, these dependencies are **not added to the PATH** of the wrapped binary. The helper process inherits a minimal PATH and cannot find the binaries, even if it is allowed to run them.
+
+### Proposed Solution
+Inject `runtimeDeps` into the PATH using `qtWrapperArgs`.
+
+### System metadata
+
+fetching path input 'path:/nix/store/vl17kg85iryyjyf114vkqzskn7s9d5x5-source'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.67, NixOS, 25.11 (Xantusia), 25.11.20260128.fa83fd8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.93.3
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/alexandre/.config/nix/nix.conf:/nix/store/dnqcrlx8y2zqpmcmzp8p1bysgy50myyk-plasma-workspace-6.5.5/etc/xdg/nix/nix.conf:/nix/store/0hf0g9hwl217fkfnn8bvs90x5yds6pmf-kglobalacceld-6.5.5/etc/xdg/nix/nix.conf:/nix/store/5h940qxvbxir5iy5zx6xydqblmdh3zv2-baloo-6.20.0/etc/xdg/nix/nix.conf:/home/alexandre/.config/kdedefaults/nix/nix.conf:/nix/store/dnqcrlx8y2zqpmcmzp8p1bysgy50myyk-plasma-workspace-6.5.5/etc/xdg/nix/nix.conf:/nix/store/0hf0g9hwl217fkfnn8bvs90x5yds6pmf-kglobalacceld-6.5.5/etc/xdg/nix/nix.conf:/nix/store/5h940qxvbxir5iy5zx6xydqblmdh3zv2-baloo-6.20.0/etc/xdg/nix/nix.conf:/home/alexandre/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/alexandre/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/alexandre/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/alexandre/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/8qngi4l8i4m5zc12r8gr5qchzckf81d9-lix-2.93.3/share`
+ - nixpkgs: `/nix/store/vl17kg85iryyjyf114vkqzskn7s9d5x5-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/486150
