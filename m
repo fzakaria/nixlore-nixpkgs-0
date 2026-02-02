@@ -1,15 +1,15 @@
-From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.kfactory: 2.0.0 -> 2.3.0
-Date: Mon, 02 Feb 2026 12:24:23 +0000
-Message-ID: <485375.closed.1770035063@nixpkgs.nixlore.dev>
-In-Reply-To: <485375@nixpkgs.nixlore.dev>
-References: <485375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-next-25.11] grub2: apply November security fixes
+Date: Mon, 02 Feb 2026 12:25:54 +0000
+Message-ID: <485292.merged.1770035154@nixpkgs.nixlore.dev>
+In-Reply-To: <485292@nixpkgs.nixlore.dev>
+References: <485292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485375
-X-GitHub-Login: github-merge-queue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485292
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-next-25.11 as 86ecf491e893961dd0e68d50ce55a57cd86b1ffe.
