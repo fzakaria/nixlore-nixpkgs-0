@@ -1,22 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ada: 3.4.1 -> 3.4.2
-Date: Mon, 02 Feb 2026 18:23:49 +0000
-Message-ID: <486349.r3741180505@nixpkgs.nixlore.dev>
-In-Reply-To: <486349@nixpkgs.nixlore.dev>
-References: <486349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.9890 -> 11.0.16.9925
+Date: Mon, 02 Feb 2026 18:23:50 +0000
+Message-ID: <486351.r3741180577@nixpkgs.nixlore.dev>
+In-Reply-To: <486351@nixpkgs.nixlore.dev>
+References: <486351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486349#pullrequestreview-3741180505
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486351#pullrequestreview-3741180577
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 132 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto a57d341039d294b234df76c352f8d1cc10fd2ce7 ad6fd4c327f818959fb7aa0a7a3664d8164d694c
-  git push --force-with-lease
-  ```
+Approved.
+
+Tested the update and it works fine.
+
+To properly test this update, you need to make sure that you have all `plasticscm`-related updates merged together.
+
+Add @r-ryantm's fork to your local copy of `nixpkgs`:
+
+```bash
+$ git remote add r-ryantm https://github.com/r-ryantm/nixpkgs.git
+$ git fetch --quiet r-ryantm
+```
+
+Create a new branch and merge the updates from all 3 branches:
+
+```bash
+$ git switch -C plasticscm
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-client-core-unwrapped
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-theme
+$ git merge --no-edit r-ryantm/auto-update/plasticscm-client-gui-unwrapped
+```
+
+Run the binaries:
+
+```bash
+$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#plasticscm-client-core -- --help
+$ NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#plasticscm-client-gui
+```
+
+Reviewed-by: musjj <musjj@users.noreply.github.com>
