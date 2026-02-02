@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.72.1 -> 3.73.1
-Date: Mon, 02 Feb 2026 18:58:36 +0000
-Message-ID: <486243.c3837064514@nixpkgs.nixlore.dev>
-In-Reply-To: <486243@nixpkgs.nixlore.dev>
-References: <486243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: init at 0.58.3
+Date: Mon, 02 Feb 2026 19:00:00 +0000
+Message-ID: <486230.rc2755800797@nixpkgs.nixlore.dev>
+In-Reply-To: <486230.patch.8690f4bc167e@nixpkgs.nixlore.dev>
+References: <486230@nixpkgs.nixlore.dev> <486230.patch.8690f4bc167e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486243#issuecomment-3837064514
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486230#discussion_r2755800797
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FKouhai wants to merge this PR.
+> diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    url = "https://registry.npmjs.org/@mariozechner/pi-coding-agent/-/pi-coding-agent-${finalAttrs.version}.tgz";
+> +    hash = "sha256-6JQY10SnWjQ2Usa4gq1p47EpzOfgGGW5CBEGwChqcqQ=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-LfPwE7eA1bs7sfsoP7P206SRaKvBtdxRH3S4fw81vmg=";
+> +
+> +  postPatch = ''
+> +    cp ${./package-lock.json} package-lock.json
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: FKouhai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FKouhai is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+the upstrema package-lock.json should be used unless there's a compelling reason not to use it
