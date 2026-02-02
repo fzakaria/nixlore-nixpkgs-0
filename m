@@ -1,17 +1,15 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: 2025.12.08 -> 2026.01.29
-Date: Mon, 02 Feb 2026 05:49:59 +0000
-Message-ID: <485127.c3833072522@nixpkgs.nixlore.dev>
-In-Reply-To: <485127@nixpkgs.nixlore.dev>
-References: <485127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-01-30
+Date: Mon, 02 Feb 2026 06:04:11 +0000
+Message-ID: <485381.c3833106393@nixpkgs.nixlore.dev>
+In-Reply-To: <485381@nixpkgs.nixlore.dev>
+References: <485381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485127#issuecomment-3833072522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485381#issuecomment-3833106393
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just wondering why this change has been backported to the release-25.11 branch, but not the unstable branch?
-
-Please have a look at the [flow of merged pull requests](https://github.com/NixOS/nixpkgs/blob/ca3c24a33e6bf69ba9f0e776e9e3b67c2da20b51/CONTRIBUTING.md#flow-of-merged-pull-requests) and [branch conventions](https://github.com/NixOS/nixpkgs/blob/ca3c24a33e6bf69ba9f0e776e9e3b67c2da20b51/CONTRIBUTING.md#branch-conventions). To track the propagation of this change throughout the unstable channels, [click here](https://nixpkgs-tracker.ocfox.me/?pr=485127).
+I'm confused, how can [this commit](https://github.com/NixOS/nixpkgs/pull/485499/changes/808b3a13adb01997ab788d0fc91d8cf43b99cc69) and [this one](https://github.com/NixOS/nixpkgs/pull/485381/changes/ee4fd6f530f3c700420b80714776fc619da82ab3) both be merged in master? shouldn't there be a conflict that would prevent this?
