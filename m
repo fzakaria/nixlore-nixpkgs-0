@@ -1,15 +1,31 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: 18.6.4 -> 18.8.3
-Date: Mon, 02 Feb 2026 18:28:33 +0000
-Message-ID: <485732.c3836939536@nixpkgs.nixlore.dev>
-In-Reply-To: <485732@nixpkgs.nixlore.dev>
-References: <485732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 3.16.4 -> 3.16.5
+Date: Mon, 02 Feb 2026 18:33:14 +0000
+Message-ID: <486000.c3836960565@nixpkgs.nixlore.dev>
+In-Reply-To: <486000@nixpkgs.nixlore.dev>
+References: <486000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485732#issuecomment-3836939536
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486000#issuecomment-3836960565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope I'm able to finalize the update to 18.8.2 by Friday. We could just wait for that probably.
+@7karni wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: 7karni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: 7karni is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
