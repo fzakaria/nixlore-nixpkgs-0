@@ -1,15 +1,24 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goverlay: 1.7.2 -> 1.7.3
-Date: Mon, 02 Feb 2026 06:50:59 +0000
-Message-ID: <486174.c3833289895@nixpkgs.nixlore.dev>
-In-Reply-To: <486174@nixpkgs.nixlore.dev>
-References: <486174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
+Date: Mon, 02 Feb 2026 06:54:19 +0000
+Message-ID: <486176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486174#issuecomment-3833289895
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #484514.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486176
+base-commit: 95774ef3954978b019fcb802b7a100711b3d94c1
