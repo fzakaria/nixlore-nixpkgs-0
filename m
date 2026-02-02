@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icloudpd: 1.31.0 -> 1.32.2
-Date: Sun, 01 Feb 2026 19:37:22 +0000
-Message-ID: <478839.merged.1769974642@nixpkgs.nixlore.dev>
-In-Reply-To: <478839@nixpkgs.nixlore.dev>
-References: <478839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms: 2.17 -> 2.18
+Date: Mon, 02 Feb 2026 05:33:29 +0000
+Message-ID: <478580.c3833009749@nixpkgs.nixlore.dev>
+In-Reply-To: <478580@nixpkgs.nixlore.dev>
+References: <478580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478580#issuecomment-3833009749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05f135af734868e348c19f1b93329ee5c33a9244.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2761
