@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mmcv: cleanup, skip crashing test on x86_64-darwin
+Subject: Re: [PATCH 0/1] cog: 0.0.47 -> 0.0.51
 Date: Mon, 02 Feb 2026 22:54:07 +0000
-Message-ID: <486329.merged.1770072847@nixpkgs.nixlore.dev>
-In-Reply-To: <486329@nixpkgs.nixlore.dev>
-References: <486329@nixpkgs.nixlore.dev>
+Message-ID: <486344.merged.1770072847@nixpkgs.nixlore.dev>
+In-Reply-To: <486344@nixpkgs.nixlore.dev>
+References: <486344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486329
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6826d6e4de90104d2fbcd522edb81b21a0444e92.
+Merged into master as f6bd86775c57d9d772ee9b987be3bd3e9c29b223.
