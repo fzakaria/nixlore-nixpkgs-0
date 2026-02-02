@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsda-launcher: add wrapGAppsHook to fix portal issues
-Date: Mon, 02 Feb 2026 20:23:34 +0000
-Message-ID: <476769.c3837332020@nixpkgs.nixlore.dev>
-In-Reply-To: <476769@nixpkgs.nixlore.dev>
-References: <476769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mstpd: 0.0.8 -> 0.1.0 (fixes nixosTests.containers-restart_networking)
+Date: Mon, 02 Feb 2026 20:33:14 +0000
+Message-ID: <476636.c3837356634@nixpkgs.nixlore.dev>
+In-Reply-To: <476636@nixpkgs.nixlore.dev>
+References: <476636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476769#issuecomment-3837332020
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476636#issuecomment-3837356634
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6358
+@Patryk27 is there any reason this shouldn't be backported to 25.11?
