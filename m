@@ -1,27 +1,26 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
-Date: Mon, 02 Feb 2026 23:31:40 +0000
-Message-ID: <486054.rc2756462480@nixpkgs.nixlore.dev>
-In-Reply-To: <486054.rc2754297082@nixpkgs.nixlore.dev>
-References: <486054@nixpkgs.nixlore.dev> <486054.rc2754297082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] js8call: move icon to spec-compliant location
+Date: Mon, 02 Feb 2026 23:32:16 +0000
+Message-ID: <486033.r3742089214@nixpkgs.nixlore.dev>
+In-Reply-To: <486033@nixpkgs.nixlore.dev>
+References: <486033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2756462480
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486033#pullrequestreview-3742089214
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix b/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  };
-> +
-> +  runtimeDeps = [
-> +    curl
-> +    coreutils
-> +    gnugrep
-> +    gawk
-> +  ];
+Approved.
 
-I tried `resholve` but as far as I can see, it needs to user `rec` instead of `finalAttrs: ` and requires a `solution` attribute set which looks like a lot of boilerplate, compared to setting `runtimeDeps`. Is it worthwhile ? Any implmentation suggestions for `solution` ?
+@pancaek thank you!
+
+Confirmed the icon size as well:
+
+```
+$ file results/js8call-x86_64-linux/share/icons/hicolor/128x128/apps/js8call_icon.png
+results/js8call-x86_64-linux/share/icons/hicolor/128x128/apps/js8call_icon.png: PNG image data, 128 x 128, 8-bit/color RGBA, non-interlaced
+```
+
+Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
