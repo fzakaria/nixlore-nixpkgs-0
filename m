@@ -1,26 +1,31 @@
-From: "savedra1" <savedra1@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipse: 1.1.0 -> 1.2.1
-Date: Mon, 02 Feb 2026 14:09:10 +0000
-Message-ID: <484504.c3835360448@nixpkgs.nixlore.dev>
-In-Reply-To: <484504@nixpkgs.nixlore.dev>
-References: <484504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
+Date: Mon, 02 Feb 2026 14:24:22 +0000
+Message-ID: <484361.rc2754601589@nixpkgs.nixlore.dev>
+In-Reply-To: <484361.patch.200c4b6d8668@nixpkgs.nixlore.dev>
+References: <484361@nixpkgs.nixlore.dev> <484361.patch.200c4b6d8668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484504#issuecomment-3835360448
-X-GitHub-Login: savedra1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#discussion_r2754601589
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should probably be split into 3 commits:
-> - update
-> - refactor (The creation of the let looks very redundant to me, these seem all like things that can be inline)
-> - adding of enable options
+> diff --git a/pkgs/by-name/vi/vinegar/package.nix b/pkgs/by-name/vi/vinegar/package.nix
+> @@ -18,25 +18,23 @@
+> [...]
+> +    rev = "05927db95b427cc5e57856087325806cb20a0124";
+> +    hash = "sha256-gyyf/TVKrc6/cGP9fNKr5+qMo7ucg8l/VIklhVP8kLg=";
+> +    meta.license = lib.licenses.lgpl21Only;
+>    };
+>  
+>    wine =
+> -    (wine64Packages.unstable.override {
+> +    (wine64Packages.base.override {
 
-Hi @jopejoe1,
+```suggestion
+    (wine64Packages.stable.override {
+```
 
-Thanks for the review.
-
-Just curious, what is the need for the 3 separate commits? As this package would no longer function properly without all three once updated, I can't think of an instance where isolating one of the three would be useful. Is it just for more self-explanatory history? 
-
-Happy to refactor to remove the let if you think that's best.
+I looked into it, `wine64Packages.base` and `wine64Packages.stable` are the same, we can use it instead to make it clearer what version we are using
