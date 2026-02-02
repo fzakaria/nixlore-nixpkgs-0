@@ -1,80 +1,31 @@
-From: "Mirko Lenz" <mirko@mirkolenz.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mas: 4.1.0 -> 5.1.0
-Date: Mon, 02 Feb 2026 08:18:08 +0000
-Message-ID: <486198.patch.b952ca88f619@nixpkgs.nixlore.dev>
-In-Reply-To: <486198@nixpkgs.nixlore.dev>
-References: <486198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.233.0 -> 2.234.0
+Date: Mon, 02 Feb 2026 08:24:21 +0000
+Message-ID: <486067.c3833670317@nixpkgs.nixlore.dev>
+In-Reply-To: <486067@nixpkgs.nixlore.dev>
+References: <486067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486198/commits/b952ca88f6191dc6bcd894b1d41b15cb375154dd
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486067#issuecomment-3833670317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mas/package.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ma/mas/package.nix b/pkgs/by-name/ma/mas/package.nix
-index 618c20bedaaf..d4893a424c0b 100644
---- a/pkgs/by-name/ma/mas/package.nix
-+++ b/pkgs/by-name/ma/mas/package.nix
-@@ -8,29 +8,29 @@
-   testers,
-   mas,
- }:
--
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mas";
--  version = "4.1.0";
-+  version = "5.1.0";
- 
-   src =
-     let
-+      # nix store prefetch-file https://github.com/mas-cli/mas/releases/download/v$VERSION/mas-$VERSION-$ARCH.pkg
-       sources =
-         {
-           x86_64-darwin = {
-             arch = "x86_64";
--            hash = "sha256-9GkAV2gitqtZ7Ew/QVXDj3tDTbh5uwBxPtYdLSnucZE=";
-+            hash = "sha256-G7o0nHsf6Ay2k3quMs45KH9h4yEpbvyGPm/u86naWcM=";
-           };
-           aarch64-darwin = {
-             arch = "arm64";
--            hash = "sha256-8zaZOPOCyLHOFmHhviJXIy5SB5trqQM/MFHhB9ygilQ=";
-+            hash = "sha256-XZM0YeFLHYhoEqQLaG1Jz3OWcT9DILqFEcgqI3yvDk8=";
-           };
-         }
-         .${stdenvNoCC.hostPlatform.system}
-           or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-     in
-     fetchurl {
--      url = "https://github.com/mas-cli/mas/releases/download/v${version}/mas-${version}-${sources.arch}.pkg";
-+      url = "https://github.com/mas-cli/mas/releases/download/v${finalAttrs.version}/mas-${finalAttrs.version}-${sources.arch}.pkg";
-       inherit (sources) hash;
-     };
- 
-@@ -49,12 +49,14 @@ stdenvNoCC.mkDerivation rec {
-     runHook postUnpack
-   '';
- 
-+  dontConfigure = true;
-   dontBuild = true;
-+  strictDeps = true;
- 
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm755 usr/local/opt/mas/bin/mas $out/bin/mas
-+    installBin usr/local/opt/mas/bin/mas
- 
-     installManPage usr/local/opt/mas/share/man/man1/mas.1
-     installShellCompletion --bash usr/local/opt/mas/etc/bash_completion.d/mas
-@@ -83,4 +85,4 @@ stdenvNoCC.mkDerivation rec {
-       "aarch64-darwin"
-     ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
