@@ -1,17 +1,20 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] docker_29: 29.1.5 -> 29.2.0
-Date: Mon, 02 Feb 2026 21:46:46 +0000
-Message-ID: <486265.r3741802046@nixpkgs.nixlore.dev>
-In-Reply-To: <486265@nixpkgs.nixlore.dev>
-References: <486265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libflux: allow `unused_assignaments`
+Date: Mon, 02 Feb 2026 21:49:51 +0000
+Message-ID: <486196.r3741809932@nixpkgs.nixlore.dev>
+In-Reply-To: <486196@nixpkgs.nixlore.dev>
+References: <486196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486265#pullrequestreview-3741802046
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486196#pullrequestreview-3741809932
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+hey, i've stumble over the same issue. libflux + influxdb builds correctly
+tested influxd after building with `nixpkgs-review pr`
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
