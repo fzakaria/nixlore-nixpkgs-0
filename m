@@ -1,24 +1,29 @@
-From: "cyrusknopf" <cyrusknopf@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turingdb: init at 1.20
-Date: Mon, 02 Feb 2026 17:32:47 +0000
-Message-ID: <485369.c3836661211@nixpkgs.nixlore.dev>
-In-Reply-To: <485369@nixpkgs.nixlore.dev>
-References: <485369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Contracts rfc functions
+Date: Mon, 02 Feb 2026 17:39:38 +0000
+Message-ID: <485453.rc2755513677@nixpkgs.nixlore.dev>
+In-Reply-To: <485453.patch.3fb7107833d5@nixpkgs.nixlore.dev>
+References: <485453@nixpkgs.nixlore.dev> <485453.patch.3fb7107833d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485369#issuecomment-3836661211
-X-GitHub-Login: cyrusknopf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#discussion_r2755513677
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @roquess @drupol
+> diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +
+> +                Define either `content` or `source`.
+> +              '';
+> +
+> +              type = submodule {
+> +                options = {
+> +                  content = mkOption {
+> +                    type = nullOr str;
 
-On removing `external/aws-sdk-cpp`, and then replacing this with the `aws-sdk-cpp` from Nix build inputs: I believe the nixpkgs version will be a different version of the AWS SDK to that which we have checked out as a submodule in `external`.
-
-I will try to see how much of a problem that will be, however I wondered what the motivation for removing the `external/aws-sdk-cpp` directory but not `external/faiss*`, since `faiss` is also added as a build input. I believe there are similar versioning issues with the version of FAISS we use.
-
-For reference of the versioning concerns:
-- `external/aws-sdk-cpp` version: 1.11.0
-- `external/faiss-1.13.1`
-https://lazamar.co.uk/nix-versions/?channel=nixpkgs-unstable&package=aws-sdk-cpp
+just noticed this looks different from the original.
+without having checked the content too much yet, could you comment on this difference maybe?
+like, is there a reason this would work here yet not in the original?
