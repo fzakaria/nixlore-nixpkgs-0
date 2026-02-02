@@ -1,51 +1,15 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "j340m3" <j340m3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.16.4 -> 3.16.5
-Date: Mon, 02 Feb 2026 18:03:33 +0000
-Message-ID: <486000.c3836813111@nixpkgs.nixlore.dev>
-In-Reply-To: <486000@nixpkgs.nixlore.dev>
-References: <486000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rclone_1.72.1_=E2=86=92_1.73.0?=
+Date: Mon, 02 Feb 2026 18:07:47 +0000
+Message-ID: <485653.c3836831126@nixpkgs.nixlore.dev>
+In-Reply-To: <485653@nixpkgs.nixlore.dev>
+References: <485653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486000#issuecomment-3836813111
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485653#issuecomment-3836831126
+X-GitHub-Login: j340m3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 486000`
-Commit: [`b8090eb26ad6d1442254f2ae678d84e3d2345a0f`](https://github.com/NixOS/nixpkgs/commit/b8090eb26ad6d1442254f2ae678d84e3d2345a0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8090eb26ad6d1442254f2ae678d84e3d2345a0f..pull/486000/head))
-Merge: [`e4d8e2a73da928dc0966512e2a45a8b020ce3c01`](https://github.com/NixOS/nixpkgs/commit/e4d8e2a73da928dc0966512e2a45a8b020ce3c01)
-
-Logs: https://github.com/7karni/nixpkgs-review-gha/actions/runs/21601159294
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- runme
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- runme
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- runme
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- runme
+Just for my understanding, why are these last two jobs taking **more than two days**?!
