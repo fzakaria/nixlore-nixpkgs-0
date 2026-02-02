@@ -1,13 +1,13 @@
-From: "akrantz01" <akrantz01@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.3
-Date: Mon, 02 Feb 2026 19:31:35 +0000
-Message-ID: <485210.rc2755887796@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 19:44:28 +0000
+Message-ID: <485210.rc2755918004@nixpkgs.nixlore.dev>
 In-Reply-To: <485210.rc2755753897@nixpkgs.nixlore.dev>
 References: <485210@nixpkgs.nixlore.dev> <485210.rc2755753897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210#discussion_r2755887796
-X-GitHub-Login: akrantz01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210#discussion_r2755918004
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > -            --replace-fail './media' '/var/lib/authentik/media'
 > +            --replace-fail './data' '/var/lib/authentik/data'
 
-Authenik called it out as a breaking change between versions: https://docs.goauthentik.io/releases/2025.12/#storage-mount-changes.
+> Does nixpkgs usually handle these types of changes at the package level or NixOS module level?
 
-Does nixpkgs usually handle these types of changes at the package level or NixOS module level?
+If possible at the module level. And reading the changelog, it actually seems like we can't handle this on a package-level unless we make a custom patch.
+If we had a module, we could move `/var/lib/authentik/media` to `/var/lib/authentik/data/media` in `preStart`.
