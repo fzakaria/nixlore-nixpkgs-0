@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnss-mysql: 1.7.1 -> 1.7.2
-Date: Mon, 02 Feb 2026 22:57:20 +0000
-Message-ID: <485713.r3741982235@nixpkgs.nixlore.dev>
-In-Reply-To: <485713@nixpkgs.nixlore.dev>
-References: <485713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.0 -> 4.14.1
+Date: Mon, 02 Feb 2026 22:58:29 +0000
+Message-ID: <485768.c3837707149@nixpkgs.nixlore.dev>
+In-Reply-To: <485768@nixpkgs.nixlore.dev>
+References: <485768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485713#pullrequestreview-3741982235
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485768#issuecomment-3837707149
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Should yield a clean review once https://github.com/NixOS/nixpkgs/pull/486064 is approved and merged.
