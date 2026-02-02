@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yoshimi: 2.3.5.2 -> 2.3.5.3
-Date: Mon, 02 Feb 2026 00:18:27 +0000
-Message-ID: <473280.c3832351698@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 00:25:10 +0000
+Message-ID: <473280.merged.1769991910@nixpkgs.nixlore.dev>
 In-Reply-To: <473280@nixpkgs.nixlore.dev>
 References: <473280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473280#issuecomment-3832351698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473280
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 473280`
-Commit: `7b03956c7ae3da5c5a49df26ed18ade36f392462`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yoshimi
+Merged into master as eff4b91b3e968159513069324b854859bd95ab77.
