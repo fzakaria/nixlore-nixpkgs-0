@@ -1,31 +1,15 @@
-From: =?utf-8?q?Leon_Schwarz=C3=A4ugl?= <leon.schwarzaeugl@imba.oeaw.ac.at>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] oauth2-proxy: add swarsel as maintainer
-Date: Mon, 02 Feb 2026 01:51:21 +0000
-Message-ID: <486125.patch.45c6dbeba89c@nixpkgs.nixlore.dev>
-In-Reply-To: <486125@nixpkgs.nixlore.dev>
-References: <486125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aiobafi6: 0.10.0 -> 0.10.1
+Date: Mon, 02 Feb 2026 01:52:45 +0000
+Message-ID: <486116.merged.1769997165@nixpkgs.nixlore.dev>
+In-Reply-To: <486116@nixpkgs.nixlore.dev>
+References: <486116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486125/commits/45c6dbeba89cb3150f9bdad9b9f933d14b1c9fc2
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oa/oauth2-proxy/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-index 98764ad79e0c..5abf7c742089 100644
---- a/pkgs/by-name/oa/oauth2-proxy/package.nix
-+++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
-@@ -29,5 +29,8 @@ buildGoModule rec {
-     homepage = "https://github.com/oauth2-proxy/oauth2-proxy/";
-     license = lib.licenses.mit;
-     mainProgram = "oauth2-proxy";
-+    maintainers = with lib.maintainers; [
-+      swarsel
-+    ];
-   };
- }
+Merged into master as fda024d914a784ed77a053bc217c764a552110be.
