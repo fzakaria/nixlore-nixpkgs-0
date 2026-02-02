@@ -1,42 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pubnub: 10.5.0 -> 10.6.0
-Date: Mon, 02 Feb 2026 01:37:17 +0000
-Message-ID: <486121.patch.f0920b78b79a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pubnub: migrate to finalAttrs
+Date: Mon, 02 Feb 2026 01:37:18 +0000
+Message-ID: <486121.patch.216e76c8541e@nixpkgs.nixlore.dev>
 In-Reply-To: <486121@nixpkgs.nixlore.dev>
 References: <486121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486121/commits/f0920b78b79a958242600c2f77db226c07c6354b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486121/commits/216e76c8541ed31fb9689f039e4067d4449d4f3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pubnub/python/compare/10.5.0...10.6.0
-
-Changelog: https://github.com/pubnub/python/releases/tag/10.6.0
 ---
- pkgs/development/python-modules/pubnub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pubnub/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index 5f80badd3e3a..7d6b9db60c05 100644
+index 7d6b9db60c05..ece240191314 100644
 --- a/pkgs/development/python-modules/pubnub/default.nix
 +++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -17,14 +17,14 @@
+@@ -15,7 +15,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pubnub";
--  version = "10.5.0";
-+  version = "10.6.0";
+   version = "10.6.0";
    pyproject = true;
- 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "pubnub";
      repo = "python";
-     tag = version;
--    hash = "sha256-4EqP3HZuSXYB5P6xvPuwTou/2zHS0ClaAy42knbCMhc=";
-+    hash = "sha256-LInaKPvdRdVI71UpVZRKjRPvqGiQ4qzRC1uTTzFmHmA=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-LInaKPvdRdVI71UpVZRKjRPvqGiQ4qzRC1uTTzFmHmA=";
    };
  
-   pythonRelaxDeps = [ "httpx" ];
+@@ -66,10 +66,10 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python-based APIs for PubNub";
+     homepage = "https://github.com/pubnub/python";
+-    changelog = "https://github.com/pubnub/python/releases/tag/${src.tag}";
++    changelog = "https://github.com/pubnub/python/releases/tag/${finalAttrs.src.tag}";
+     # PubNub Software Development Kit License Agreement
+     # https://github.com/pubnub/python/blob/master/LICENSE
+     license = lib.licenses.unfreeRedistributable;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
