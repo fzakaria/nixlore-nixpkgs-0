@@ -1,199 +1,50 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparsePackages: init at 7.12.1
-Date: Mon, 02 Feb 2026 05:01:02 +0000
-Message-ID: <486083.c3832920659@nixpkgs.nixlore.dev>
-In-Reply-To: <486083@nixpkgs.nixlore.dev>
-References: <486083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release 25.11] treewide: fix broken-string-escape
+Date: Mon, 02 Feb 2026 05:17:52 +0000
+Message-ID: <486163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486083#issuecomment-3832920659
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486163
+X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The lix deprecation for broken-escape-string has been merged on main, this commit fix the broken escapes that were added since the last patch or left behind.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+@piegamesde you'll want to review this one too.
 
-Command: `nixpkgs-review pr 486083`
-Commit: [`5c309b5bf6e9418f37d8db86a2f8c2c16b598614`](https://github.com/NixOS/nixpkgs/commit/5c309b5bf6e9418f37d8db86a2f8c2c16b598614) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c309b5bf6e9418f37d8db86a2f8c2c16b598614..pull/486083/head))
-Merge: [`4731af2d6f87e7f901725f4b5097d3dbd83cea7a`](https://github.com/NixOS/nixpkgs/commit/4731af2d6f87e7f901725f4b5097d3dbd83cea7a)
+## Things done
 
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/21576941772
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 38 packages built:
-
-- suitesparsePackages.amd
-- suitesparsePackages.amd.dev
-- suitesparsePackages.btf
-- suitesparsePackages.btf.dev
-- suitesparsePackages.camd
-- suitesparsePackages.camd.dev
-- suitesparsePackages.ccolamd
-- suitesparsePackages.ccolamd.dev
-- suitesparsePackages.cholmod
-- suitesparsePackages.cholmod.dev
-- suitesparsePackages.colamd
-- suitesparsePackages.colamd.dev
-- suitesparsePackages.cxsparse
-- suitesparsePackages.cxsparse.dev
-- suitesparsePackages.graphblas
-- suitesparsePackages.graphblas.dev
-- suitesparsePackages.klu
-- suitesparsePackages.klu.dev
-- suitesparsePackages.lagraph
-- suitesparsePackages.lagraph.dev
-- suitesparsePackages.ldl
-- suitesparsePackages.ldl.dev
-- suitesparsePackages.mongoose
-- suitesparsePackages.mongoose.bin
-- suitesparsePackages.mongoose.dev
-- suitesparsePackages.paru
-- suitesparsePackages.paru.dev
-- suitesparsePackages.rbio
-- suitesparsePackages.rbio.dev
-- suitesparsePackages.spex
-- suitesparsePackages.spex.dev
-- suitesparsePackages.spqr
-- suitesparsePackages.spqr.dev
-- suitesparsePackages.suitesparse-config
-- suitesparsePackages.suitesparse-config.dev
-- suitesparsePackages.suitesparseSource
-- suitesparsePackages.umfpack
-- suitesparsePackages.umfpack.dev
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- suitesparsePackages.amd
-- suitesparsePackages.amd.dev
-- suitesparsePackages.btf
-- suitesparsePackages.btf.dev
-- suitesparsePackages.camd
-- suitesparsePackages.camd.dev
-- suitesparsePackages.ccolamd
-- suitesparsePackages.ccolamd.dev
-- suitesparsePackages.cholmod
-- suitesparsePackages.cholmod.dev
-- suitesparsePackages.colamd
-- suitesparsePackages.colamd.dev
-- suitesparsePackages.cxsparse
-- suitesparsePackages.cxsparse.dev
-- suitesparsePackages.graphblas
-- suitesparsePackages.graphblas.dev
-- suitesparsePackages.klu
-- suitesparsePackages.klu.dev
-- suitesparsePackages.lagraph
-- suitesparsePackages.lagraph.dev
-- suitesparsePackages.ldl
-- suitesparsePackages.ldl.dev
-- suitesparsePackages.mongoose
-- suitesparsePackages.mongoose.bin
-- suitesparsePackages.mongoose.dev
-- suitesparsePackages.paru
-- suitesparsePackages.paru.dev
-- suitesparsePackages.rbio
-- suitesparsePackages.rbio.dev
-- suitesparsePackages.spex
-- suitesparsePackages.spex.dev
-- suitesparsePackages.spqr
-- suitesparsePackages.spqr.dev
-- suitesparsePackages.suitesparse-config
-- suitesparsePackages.suitesparse-config.dev
-- suitesparsePackages.suitesparseSource
-- suitesparsePackages.umfpack
-- suitesparsePackages.umfpack.dev
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 38 packages built:
-
-- suitesparsePackages.amd
-- suitesparsePackages.amd.dev
-- suitesparsePackages.btf
-- suitesparsePackages.btf.dev
-- suitesparsePackages.camd
-- suitesparsePackages.camd.dev
-- suitesparsePackages.ccolamd
-- suitesparsePackages.ccolamd.dev
-- suitesparsePackages.cholmod
-- suitesparsePackages.cholmod.dev
-- suitesparsePackages.colamd
-- suitesparsePackages.colamd.dev
-- suitesparsePackages.cxsparse
-- suitesparsePackages.cxsparse.dev
-- suitesparsePackages.graphblas
-- suitesparsePackages.graphblas.dev
-- suitesparsePackages.klu
-- suitesparsePackages.klu.dev
-- suitesparsePackages.lagraph
-- suitesparsePackages.lagraph.dev
-- suitesparsePackages.ldl
-- suitesparsePackages.ldl.dev
-- suitesparsePackages.mongoose
-- suitesparsePackages.mongoose.bin
-- suitesparsePackages.mongoose.dev
-- suitesparsePackages.paru
-- suitesparsePackages.paru.dev
-- suitesparsePackages.rbio
-- suitesparsePackages.rbio.dev
-- suitesparsePackages.spex
-- suitesparsePackages.spex.dev
-- suitesparsePackages.spqr
-- suitesparsePackages.spqr.dev
-- suitesparsePackages.suitesparse-config
-- suitesparsePackages.suitesparse-config.dev
-- suitesparsePackages.suitesparseSource
-- suitesparsePackages.umfpack
-- suitesparsePackages.umfpack.dev
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 38 packages built:
-
-- suitesparsePackages.amd
-- suitesparsePackages.amd.dev
-- suitesparsePackages.btf
-- suitesparsePackages.btf.dev
-- suitesparsePackages.camd
-- suitesparsePackages.camd.dev
-- suitesparsePackages.ccolamd
-- suitesparsePackages.ccolamd.dev
-- suitesparsePackages.cholmod
-- suitesparsePackages.cholmod.dev
-- suitesparsePackages.colamd
-- suitesparsePackages.colamd.dev
-- suitesparsePackages.cxsparse
-- suitesparsePackages.cxsparse.dev
-- suitesparsePackages.graphblas
-- suitesparsePackages.graphblas.dev
-- suitesparsePackages.klu
-- suitesparsePackages.klu.dev
-- suitesparsePackages.lagraph
-- suitesparsePackages.lagraph.dev
-- suitesparsePackages.ldl
-- suitesparsePackages.ldl.dev
-- suitesparsePackages.mongoose
-- suitesparsePackages.mongoose.bin
-- suitesparsePackages.mongoose.dev
-- suitesparsePackages.paru
-- suitesparsePackages.paru.dev
-- suitesparsePackages.rbio
-- suitesparsePackages.rbio.dev
-- suitesparsePackages.spex
-- suitesparsePackages.spex.dev
-- suitesparsePackages.spqr
-- suitesparsePackages.spqr.dev
-- suitesparsePackages.suitesparse-config
-- suitesparsePackages.suitesparse-config.dev
-- suitesparsePackages.suitesparseSource
-- suitesparsePackages.umfpack
-- suitesparsePackages.umfpack.dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/486163
+base-commit: 319d99452a0f2fa6b5834ff57c2851fbff30abc4
