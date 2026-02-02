@@ -1,24 +1,28 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: add option for disabling vulkan and libusb dependencies
-Date: Mon, 02 Feb 2026 03:28:41 +0000
-Message-ID: <485834.rc2752388659@nixpkgs.nixlore.dev>
-In-Reply-To: <485834.rc2750661748@nixpkgs.nixlore.dev>
-References: <485834@nixpkgs.nixlore.dev> <485834.rc2750661748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fosrl-olm: 1.4.0 -> 1.4.1
+Date: Mon, 02 Feb 2026 03:46:59 +0000
+Message-ID: <485857.c3832746827@nixpkgs.nixlore.dev>
+In-Reply-To: <485857@nixpkgs.nixlore.dev>
+References: <485857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485834#discussion_r2752388659
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485857#issuecomment-3832746827
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-> @@ -170,6 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
->    cmakeFlags = [
->      (lib.cmakeBool "SDL_ALSA" alsaSupport)
->      (lib.cmakeBool "SDL_DBUS" dbusSupport)
-> +    (lib.cmakeBool "SDL_HIDAPI_LIBUSB" libusbSupport)
+@water-sucks wants to merge this PR.
 
-Just to check, this is a change you *want* me to make on this PR specifically?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: water-sucks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: water-sucks is a maintainer of all touched packages.
 
-Doing this feels like a bit of a hack that would add tech-debt to the repo. None of the other flags are defined that way, and it would break if the default values change with an update. I could see this as a short-term thing (eg. either for a release backport, or just until the next SDL update), but I'd be concerned about doing this long-term.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
