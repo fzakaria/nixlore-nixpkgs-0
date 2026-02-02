@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Mon, 02 Feb 2026 19:41:47 +0000
-Message-ID: <485742.c3837217624@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soteria: add polkit-agent-helper wrapper
+Date: Mon, 02 Feb 2026 19:45:53 +0000
+Message-ID: <485655.closed.1770061553@nixpkgs.nixlore.dev>
+In-Reply-To: <485655@nixpkgs.nixlore.dev>
+References: <485655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3837217624
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485655
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #463497 can be added for `tensorflow-lite` :)
+Closed without merging.
