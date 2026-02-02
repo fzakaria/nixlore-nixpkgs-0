@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "BadMomber" <BadMomber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perplexity-mcp: init at 0-unstable-2025-12-19
-Date: Mon, 02 Feb 2026 17:37:34 +0000
-Message-ID: <473321.merged.1770053854@nixpkgs.nixlore.dev>
-In-Reply-To: <473321@nixpkgs.nixlore.dev>
-References: <473321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventsourcingdb: init at 1.2.0
+Date: Mon, 02 Feb 2026 18:07:24 +0000
+Message-ID: <473262.rc2755617578@nixpkgs.nixlore.dev>
+In-Reply-To: <473262.rc2695143434@nixpkgs.nixlore.dev>
+References: <473262@nixpkgs.nixlore.dev> <473262.rc2695143434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473321
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473262#discussion_r2755617578
+X-GitHub-Login: BadMomber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d5110814fd43bab1c9d2f143c4828dc63e52d45.
+> diff --git a/pkgs/by-name/ev/eventsourcingdb/package.nix b/pkgs/by-name/ev/eventsourcingdb/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    license = licenses.unfree;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
+> +    maintainers = with maintainers; [ badmomber ];
+> +    mainProgram = "eventsourcingdb";
+> +  };
+
+Should be fine now
