@@ -1,51 +1,38 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pkg/cross/enable build packages
-Date: Mon, 02 Feb 2026 19:43:05 +0000
-Message-ID: <486364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] tzdata: Enable cross-build for mingw
+Date: Mon, 02 Feb 2026 19:43:06 +0000
+Message-ID: <486364.patch.50ac6eb1c98c@nixpkgs.nixlore.dev>
+In-Reply-To: <486364@nixpkgs.nixlore.dev>
+References: <486364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364/commits/50ac6eb1c98c4ab3a7fab5727d9100d11760ff40
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **tzdata: Enable cross-build for mingw**
-- **libev: Enable cross-build for mingw**
-- **ngtcp2: Enable cross-build for mingw**
-- **nghttp3: Enable cross-build for mingw**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486364
-base-commit: ac7c30e2ca1f70e82222e1d95a0221c1edee9228
+ pkgs/by-name/tz/tzdata/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
+index 146b46dc230d..298dd16960aa 100644
+--- a/pkgs/by-name/tz/tzdata/package.nix
++++ b/pkgs/by-name/tz/tzdata/package.nix
+@@ -56,6 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "CFLAGS+=-DHAVE_SETENV=0"
+     "CFLAGS+=-DHAVE_SYMLINK=0"
+     "CFLAGS+=-DRESERVE_STD_EXT_IDS"
++    # sys/stat.h does exist on Windows for us
++    "CFLAGS+=-DHAVE_SYS_STAT_H=1"
++    # It is called st_ctime on windows, this forces that
++    # choice
++    "CFLAGS+=-DHAVE_STRUCT_STAT_ST_CTIM=0"
++    "CFLAGS+=-DHAVE_MEMPCPY=1"
++    "CFLAGS+=-DHAVE_GETRESUID=0"
++    "CFLAGS+=-DHAVE_GETEUID=0"
++    "CFLAGS+=-DHAVE_FCHMOD=0"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
+     "CFLAGS+=-DNETBSD_INSPIRED=0"
