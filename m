@@ -1,15 +1,28 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix broken-escape-string
-Date: Mon, 02 Feb 2026 12:21:34 +0000
-Message-ID: <485828.c3834801946@nixpkgs.nixlore.dev>
-In-Reply-To: <485828@nixpkgs.nixlore.dev>
-References: <485828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heynote: 2.7.1 -> 2.7.2
+Date: Mon, 02 Feb 2026 12:24:15 +0000
+Message-ID: <485956.c3834813736@nixpkgs.nixlore.dev>
+In-Reply-To: <485956@nixpkgs.nixlore.dev>
+References: <485956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485828#issuecomment-3834801946
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485956#issuecomment-3834813736
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"escape any character" is not a useful semantic (*what* is being escaped to *what*?) and is deprecated. Only the well-defined escapes like `''\n` will remain. I'd like to introduce new escape sequences for stuff like `''\xXX` or `\uXXXX` in the future, but that would be a breaking change as of now. (We could be having these new escapes *today* already if the thing we are deprecating rn had not been introduced in the first place back then.)
+@jasoncrevier wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jasoncrevier is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jasoncrevier is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
