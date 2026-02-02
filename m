@@ -1,63 +1,48 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "cherrypiejam" <cherrypiejam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0.3.5 -> 0.3.6
-Date: Mon, 02 Feb 2026 15:55:35 +0000
-Message-ID: <486281.r3740361302@nixpkgs.nixlore.dev>
-In-Reply-To: <486281@nixpkgs.nixlore.dev>
-References: <486281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst: Update typst packages from typst universe 02/02/2026
+Date: Mon, 02 Feb 2026 16:02:55 +0000
+Message-ID: <486311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486281#pullrequestreview-3740361302
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486311
+X-GitHub-Login: cherrypiejam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-## `nixpkgs-review` result for [#486281](https://github.com/NixOS/nixpkgs/pull/486281)
+Update typst packages metadata
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 486281`
-Commit: [`2f7c708f98c532f34fcef59523509cb60fad3150`](https://github.com/NixOS/nixpkgs/commit/2f7c708f98c532f34fcef59523509cb60fad3150) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f7c708f98c532f34fcef59523509cb60fad3150..pull/486281/head))
-Merge: [`516f3fa34802d929f6fbbc71015a91cb721d31cc`](https://github.com/NixOS/nixpkgs/commit/516f3fa34802d929f6fbbc71015a91cb721d31cc)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21596254287
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- naja
-- naja.dev
-- naja.lib
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/486311
+base-commit: 4c2d893141e224ab8b6d27e4aeb5c3876a58b6a4
