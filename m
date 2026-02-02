@@ -1,19 +1,19 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] teleport_18: 18.6.1 -> 18.6.5
-Date: Mon, 02 Feb 2026 09:44:18 +0000
-Message-ID: <486022.r3738319506@nixpkgs.nixlore.dev>
-In-Reply-To: <486022@nixpkgs.nixlore.dev>
-References: <486022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: set __darwinAllowLocalNetworking
+Date: Mon, 02 Feb 2026 10:09:23 +0000
+Message-ID: <486053.r3738454291@nixpkgs.nixlore.dev>
+In-Reply-To: <486053@nixpkgs.nixlore.dev>
+References: <486053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486022#pullrequestreview-3738319506
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486053#pullrequestreview-3738454291
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Thanks!
 
-Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
