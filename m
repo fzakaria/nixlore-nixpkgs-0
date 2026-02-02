@@ -1,29 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
-Date: Mon, 02 Feb 2026 13:19:12 +0000
-Message-ID: <486054.rc2754297362@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 13:19:35 +0000
+Message-ID: <486054.rc2754298844@nixpkgs.nixlore.dev>
 In-Reply-To: <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
 References: <486054@nixpkgs.nixlore.dev> <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2754297362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2754298844
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix b/pkgs/by-name/cr/crowdsec-blocklist-import/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/nixos/modules/services/security/crowdsec-blocklist-import.nix b/nixos/modules/services/security/crowdsec-blocklist-import.nix
+> @@ -0,0 +1,275 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "crowdsec-blocklist-import";
-> +  version = "1.1.0";
+> +      default = "UTC";
+> +      description = "Timezone for logs";
+> +    };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "wolffcatskyy";
-> +    repo = "crowdsec-blocklist-import";
-> +    rev = "v${finalAttrs.version}";
+> +    telemetryEnabled = mkOption {
+> +      # TELEMETRY_ENABLED
+> +      type = types.bool;
+> +      default = true; # respects the upstream value
 
 ```suggestion
-    tag = "v${finalAttrs.version}";
+      default = false;
 ```
+we don't send data per default to somewhere
