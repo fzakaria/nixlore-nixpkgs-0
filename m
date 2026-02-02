@@ -1,15 +1,17 @@
-From: "YievCkim" <YievCkim@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_nixos/console:_Unable_to_type_=E2=82=AC_in_TTY?=
-Date: Mon, 02 Feb 2026 13:21:49 +0000
-Message-ID: <484191.c3835091900@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 13:23:07 +0000
+Message-ID: <484191.c3835098682@nixpkgs.nixlore.dev>
 In-Reply-To: <484191@nixpkgs.nixlore.dev>
 References: <484191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484191#issuecomment-3835091900
-X-GitHub-Login: YievCkim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484191#issuecomment-3835098682
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well for end user the result is the same. How could I know the setting is reset ?
+> the setting is reset ?
+
+What do you mean by that?
