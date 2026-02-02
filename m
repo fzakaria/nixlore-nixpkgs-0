@@ -1,16 +1,29 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gg-jj_0.29.0_=E2=86=92_0.37.1?=
-Date: Mon, 02 Feb 2026 15:14:30 +0000
-Message-ID: <479356.c3835751446@nixpkgs.nixlore.dev>
-In-Reply-To: <479356@nixpkgs.nixlore.dev>
-References: <479356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2025.20250703 -> 2025.20260202
+Date: Mon, 02 Feb 2026 17:36:15 +0000
+Message-ID: <479358.rc2755499793@nixpkgs.nixlore.dev>
+In-Reply-To: <479358.patch.5851fddc7f0b@nixpkgs.nixlore.dev>
+References: <479358@nixpkgs.nixlore.dev> <479358.patch.5851fddc7f0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479356#issuecomment-3835751446
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479358#discussion_r2755499793
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pluiedev 
-Hi, I can do it if you don't have time to update the package.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -142,17 +146,18 @@ let
+> [...]
+>    };
+>  
+>    tlpdbNix =
+>      runCommand "tlpdb.nix"
+>        {
+>          inherit tlpdbxz;
+>          tl2nix = ./tl2nix.sed;
+> +        nixfmt = lib.getExe nixfmt;
+
+```suggestion
+        nativeBuildInputs = [ nixfmt ];
+```
