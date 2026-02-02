@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stable-diffusion-cpp-rocm: master-625-f683c88 -> master-652-92dc726
-Date: Mon, 02 Feb 2026 08:06:11 +0000
-Message-ID: <486192.patch.04d580cf1272@nixpkgs.nixlore.dev>
-In-Reply-To: <486192@nixpkgs.nixlore.dev>
-References: <486192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nezha-agent: 1.14.4 -> 1.15.0
+Date: Mon, 02 Feb 2026 08:08:53 +0000
+Message-ID: <486193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486192/commits/04d580cf12724de03c482dc92a17035fa9e798d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486193
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485807.
 
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index f05db0512451..198b82c0f8ed 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -42,7 +42,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "stable-diffusion-cpp";
--  version = "master-625-f683c88";
-+  version = "master-652-92dc726";
- 
-   outputs = [
-     "out"
-@@ -52,8 +52,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "leejet";
-     repo = "stable-diffusion.cpp";
--    rev = "master-625-f683c88";
--    hash = "sha256-eqVPgETCIwxvmpVwRUGx8hwqX9wV6ynER5uWxoctUw4=";
-+    rev = "master-652-92dc726";
-+    hash = "sha256-Gk8y2ZvEQHO+p/l4nuioErARYqfLH6qbDwlmS5RXVI4=";
-     fetchSubmodules = true;
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486193
+base-commit: 7ee09aff59b355b0d2fc4cf51b74808dfd8c47ed
