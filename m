@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticity: 25.2.11 -> 25.3.8
-Date: Mon, 02 Feb 2026 00:27:13 +0000
-Message-ID: <472996.merged.1769992033@nixpkgs.nixlore.dev>
-In-Reply-To: <472996@nixpkgs.nixlore.dev>
-References: <472996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.4.3 -> 2.4.4
+Date: Mon, 02 Feb 2026 03:31:54 +0000
+Message-ID: <472644.c3832716801@nixpkgs.nixlore.dev>
+In-Reply-To: <472644@nixpkgs.nixlore.dev>
+References: <472644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472996
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472644#issuecomment-3832716801
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa6f2341bafa9f54f256e675b5006aacac78542.
+Closing, #486142 substitutes this.
