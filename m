@@ -1,15 +1,48 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uniex: 0.1.19 -> 0.1.28
-Date: Mon, 02 Feb 2026 15:09:53 +0000
-Message-ID: <486302.c3835713307@nixpkgs.nixlore.dev>
-In-Reply-To: <486302@nixpkgs.nixlore.dev>
-References: <486302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Mon, 02 Feb 2026 15:10:48 +0000
+Message-ID: <486294.c3835720386@nixpkgs.nixlore.dev>
+In-Reply-To: <486294@nixpkgs.nixlore.dev>
+References: <486294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486302#issuecomment-3835713307
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#issuecomment-3835720386
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486294 --additional-package vikunja.tests`
+Commit: `d79b462f6999ef543d3965df3642e53532deae9b`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- vikunja
+- vikunja-desktop
+- vikunja.tests.vikunja
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- vikunja
+- vikunja-desktop
+- vikunja.tests.vikunja
