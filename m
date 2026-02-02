@@ -1,17 +1,17 @@
-From: "cjimti" <cjimti@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubefwd: 1.22.5 -> 1.25.9
-Date: Mon, 02 Feb 2026 19:24:31 +0000
-Message-ID: <476762.c3837164037@nixpkgs.nixlore.dev>
-In-Reply-To: <476762@nixpkgs.nixlore.dev>
-References: <476762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsda-launcher: add wrapGAppsHook to fix portal issues
+Date: Mon, 02 Feb 2026 20:23:34 +0000
+Message-ID: <476769.c3837332020@nixpkgs.nixlore.dev>
+In-Reply-To: <476769@nixpkgs.nixlore.dev>
+References: <476769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3837164037
-X-GitHub-Login: cjimti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476769#issuecomment-3837332020
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cjimti currently this package doesn't have any maintainers. As you are the upstream developer, maybe you would like to add yourself as a maintainer?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks! I added myself as maintainer in the latest commit.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6358
