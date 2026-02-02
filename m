@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux: set CXX for consistency
-Date: Mon, 02 Feb 2026 15:02:42 +0000
-Message-ID: <486298.closed.1770044562@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 15:02:43 +0000
+Message-ID: <486298.reopened.1770044563@nixpkgs.nixlore.dev>
 In-Reply-To: <486298@nixpkgs.nixlore.dev>
 References: <486298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
