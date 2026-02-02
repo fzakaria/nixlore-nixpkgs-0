@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/automatic-timezoned: Fix boot delays and systemd unit ordering
-Date: Mon, 02 Feb 2026 11:13:26 +0000
-Message-ID: <470359.c3834493395@nixpkgs.nixlore.dev>
-In-Reply-To: <470359@nixpkgs.nixlore.dev>
-References: <470359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: 8.3.6 -> 8.3.7
+Date: Mon, 02 Feb 2026 16:39:37 +0000
+Message-ID: <470385.r3740647839@nixpkgs.nixlore.dev>
+In-Reply-To: <470385@nixpkgs.nixlore.dev>
+References: <470385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470359#issuecomment-3834493395
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470385#pullrequestreview-3740647839
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2764
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
