@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xone: 0.5.0 Fail to load firmware xone_dongle_02e6.bin
-Date: Sun, 01 Feb 2026 23:51:27 +0000
-Message-ID: <471331.closed.1769989887@nixpkgs.nixlore.dev>
-In-Reply-To: <471331@nixpkgs.nixlore.dev>
-References: <471331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vegafusion: init at 2.0.3
+Date: Mon, 02 Feb 2026 00:07:24 +0000
+Message-ID: <471473.rc2752150600@nixpkgs.nixlore.dev>
+In-Reply-To: <471473.patch.3fd02ea2485c@nixpkgs.nixlore.dev>
+References: <471473@nixpkgs.nixlore.dev> <471473.patch.3fd02ea2485c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471473#discussion_r2752150600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/vegafusion/default.nix b/pkgs/development/python-modules/vegafusion/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  pname = "vegafusion";
+> +  version = "2.0.3";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "hex-inc";
+> +    repo = "vegafusion";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
