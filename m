@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.16.11 -> 2.16.12
-Date: Mon, 02 Feb 2026 14:19:27 +0000
-Message-ID: <486293.patch.cef3884332b3@nixpkgs.nixlore.dev>
-In-Reply-To: <486293@nixpkgs.nixlore.dev>
-References: <486293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: add ToasterUwU as maintainer
+Date: Mon, 02 Feb 2026 14:20:03 +0000
+Message-ID: <486218.c3835421044@nixpkgs.nixlore.dev>
+In-Reply-To: <486218@nixpkgs.nixlore.dev>
+References: <486218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486293/commits/cef3884332b3db1a457d3fe0d0a426462e208b7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486218#issuecomment-3835421044
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> PRs that got no input or interaction from both maintainers in recent history: #478892 #480158
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index 1ba07eaf8971..2bf671736cd4 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.16.11";
-+  version = "2.16.12";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-fPJuWyVjs3Lbd2P4U6r9qb2yvTSYPtqtJoDyP2kRm9c=";
-+    hash = "sha256-vX1I62aK6V09QFTKmadkqqldnCC+SO9SZudkbTFHgYU=";
-   };
- 
-   nativeBuildInputs = [
+These were interrupted by real-life things(tm).
+
+> And if you count 2 days as well: #485699
+
+This one I actually saw, but was merged before I could get to it.
+
+> @sochotnicky @vs49688 ping for you both in case you want to approve of me being added as a maintainer. No judgement on the inactivity btw, there are a million more important things than updating supersonic packages, especially in current time. I hope you dont take this as an insult or anything else hostile. I genuinely just want to help.
+
+In this case, more is better!
