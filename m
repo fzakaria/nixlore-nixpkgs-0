@@ -1,16 +1,17 @@
-From: "zeshi09" <zeshi09@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: 0.53.1 -> 0.55.1
-Date: Mon, 02 Feb 2026 05:33:32 +0000
-Message-ID: <483724.c3833009838@nixpkgs.nixlore.dev>
-In-Reply-To: <483724@nixpkgs.nixlore.dev>
-References: <483724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.29.2 -> 1.29.3
+Date: Mon, 02 Feb 2026 05:41:20 +0000
+Message-ID: <483687.c3833043866@nixpkgs.nixlore.dev>
+In-Reply-To: <483687@nixpkgs.nixlore.dev>
+References: <483687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483724#issuecomment-3833009838
-X-GitHub-Login: zeshi09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483687#issuecomment-3833043866
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaniels5757 i'm not shure, because i can build it successfully on my x86_64-linux machine
-https://github.com/user-attachments/assets/6362b4a6-81e4-4182-8a96-4e950c43c9ba
+You can merge this yourself @stephank as the bot suggests.
+
+But the failures on platforms other than x86_64-linux need some fixes. I opened a pr for that #486143
