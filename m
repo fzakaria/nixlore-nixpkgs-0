@@ -1,132 +1,128 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "Yeshey" <Yeshey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 580.94.16 -> 580.94.17
-Date: Mon, 02 Feb 2026 17:31:31 +0000
-Message-ID: <486063.c3836655610@nixpkgs.nixlore.dev>
-In-Reply-To: <486063@nixpkgs.nixlore.dev>
-References: <486063@nixpkgs.nixlore.dev>
+Subject: nautilus: Thumbnails for F3D OBJ files segfault
+Date: Mon, 02 Feb 2026 17:33:20 +0000
+Message-ID: <486336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486063#issuecomment-3836655610
-X-GitHub-Login: nilathedragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486336
+X-GitHub-Login: Yeshey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 486063`
-Commit: `7363c731775bff7fb517df28079ee42c07671396`
+### Describe the bug
+
+Installing the package `f3d` and then opening a folder with an .obj fails to generate thumbnail. Likely due to nautilus bubble-wrap sandboxing (I have confirmed this doesn't happen in dolphin file manager for example)
+Using `f3d` directly works, so this must be related to nautilus.
+
+I was following this wiki page when I found this bug: https://wiki.nixos.org/wiki/Thumbnails
+
+### Steps to reproduce
+
+
+1. Enable gnome and install f3d for thumbnails:
+```
+environment.systemPackages = with pkgs; [ f3d ];
+    services = {
+      displayManager.gdm = {
+        enable = true;
+      };
+      desktopManager = {
+        gnome.enable = true;
+      };
+    };
+```
+2. Clear thumbnails: `rm -rf ~/.cache/thumbnails`
+3. Open a folder with an .obj file for nautilus to try to generate the thumbnail
+4. check the segfault with `journalctl -f | grep -i "f3d\|thumbnail"`:
+```
+[yeshey@hyrulecastle:~]$ journalctl -f | grep -i "f3d\|thumbnail"
+fev 02 17:13:42 hyrulecastle kernel: f3d[48042]: segfault at 0 ip 0000000000000000 sp 00007ffde2436f78 error 14 likely on CPU 2 (core 2, socket 0)
+fev 02 17:13:42 hyrulecastle systemd-coredump[48046]: Process 48042 (f3d) of user 1000 terminated abnormally with signal 11/SEGV, processing...
+fev 02 17:13:43 hyrulecastle systemd-coredump[48047]: Process 48042 (f3d) of user 1000 dumped core.
+                                                      Module /nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d without build-id.
+                                                      Module libf3d.so.3 without build-id.
+                                                      #8  0x00007f6337b37040 _ZN3f3d6detail15interactor_impl9internalsC1ERNS_7optionsERNS0_11window_implERNS0_10scene_implERS1_ (libf3d.so.3 + 0x137040)
+                                                      #9  0x00007f6337b32485 _ZN3f3d6detail15interactor_implC1ERNS_7optionsERNS0_11window_implERNS0_10scene_implE (libf3d.so.3 + 0x132485)
+                                                      #10 0x00007f6337aeb341 _ZN3f3d6engineC2ERKSt8optionalINS_6window4TypeEEbRKSt8functionIFPFvvEPKcEE (libf3d.so.3 + 0xeb341)
+                                                      #11 0x00007f6337aebd24 _ZN3f3d6engine9createEGLEv (libf3d.so.3 + 0xebd24)
+                                                      #12 0x000055817f54d45d _ZN10F3DStarter5StartEiPPc (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x8b45d)
+                                                      #13 0x000055817f4ea09a main (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x2809a)
+                                                      #16 0x000055817f4ea105 _start (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x28105)
+                                                      #2  0x000055817f53fcf3 _ZL12_dmon_threadPv (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x7dcf3)
+```
+
+I've tried switching to rendering with software but in my limited attempts I couldn't make it work, it might have to do with not having access to GPU devices in the sandbox or not having some required libraries in the sandboxed environment that `f3d` needs
+
+### Expected behaviour
+
+Nautilus should use f3D to generate thumbnails
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+journalctl -f | grep -i "f3d\|thumbnail"
+fev 02 17:13:42 hyrulecastle kernel: f3d[48042]: segfault at 0 ip 0000000000000000 sp 00007ffde2436f78 error 14 likely on CPU 2 (core 2, socket 0)
+fev 02 17:13:42 hyrulecastle systemd-coredump[48046]: Process 48042 (f3d) of user 1000 terminated abnormally with signal 11/SEGV, processing...
+fev 02 17:13:43 hyrulecastle systemd-coredump[48047]: Process 48042 (f3d) of user 1000 dumped core.
+                                                      Module /nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d without build-id.
+                                                      Module libf3d.so.3 without build-id.
+                                                      #8  0x00007f6337b37040 _ZN3f3d6detail15interactor_impl9internalsC1ERNS_7optionsERNS0_11window_implERNS0_10scene_implERS1_ (libf3d.so.3 + 0x137040)
+                                                      #9  0x00007f6337b32485 _ZN3f3d6detail15interactor_implC1ERNS_7optionsERNS0_11window_implERNS0_10scene_implE (libf3d.so.3 + 0x132485)
+                                                      #10 0x00007f6337aeb341 _ZN3f3d6engineC2ERKSt8optionalINS_6window4TypeEEbRKSt8functionIFPFvvEPKcEE (libf3d.so.3 + 0xeb341)
+                                                      #11 0x00007f6337aebd24 _ZN3f3d6engine9createEGLEv (libf3d.so.3 + 0xebd24)
+                                                      #12 0x000055817f54d45d _ZN10F3DStarter5StartEiPPc (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x8b45d)
+                                                      #13 0x000055817f4ea09a main (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x2809a)
+                                                      #16 0x000055817f4ea105 _start (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x28105)
+                                                      #2  0x000055817f53fcf3 _ZL12_dmon_threadPv (/nix/store/7ds042zxcxlq1j65wzaxqsbxk9vsvd8f-f3d-3.3.0/bin/f3d + 0x7dcf3)
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+[yeshey@hyrulecastle:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.67, NixOS, 25.11 (Xantusia), 25.11.20260128.fa83fd8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.32.4`
+ - nixpkgs: `/nix/store/vl17kg85iryyjyf114vkqzskn7s9d5x5-source`
+
+
+### Notify maintainers
+
+Maintainer Github handles:
+@bobby285271  @dasj19  @hedning  @jtojnar 
 
 ---
-### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
 
-  :white_check_mark: 53 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxPackages.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta)
-- linuxPackages.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.bin)
-- linuxPackages.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.bin)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.firmware)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta.lib32)
-- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_12_hardened.nvidia_x11_vulkan_beta_open)
-- linuxPackages_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.bin
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.firmware
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta.lib32
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
-- linuxPackages_lqx.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_lqx.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta_open)
-- linuxPackages_zen.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware)
-- linuxPackages_zen.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32)
-- linuxPackages_zen.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open)
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta_open
-<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_migrate.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_populate_pageable.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_migrate_pageable.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_map_external.o
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3285:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
- 3285 | static void device_p2p_folio_free(struct folio *folio)
-      |                                          ^~~~~
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3287:32: error: invalid use of undefined type &#x27;struct folio&#x27;
- 3287 |     device_p2p_page_free(&amp;folio-&gt;page);
-      |                                ^~
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_user_channel.o
-make[4]: *** [/nix/store/6w143sn6m5nvlhh5vq8sy9wzpkj4q4m7-linux-5.10.248-dev/lib/modules/5.10.248/source/scripts/Makefile.build:286: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/6w143sn6m5nvlhh5vq8sy9wzpkj4q4m7-linux-5.10.248-dev/lib/modules/5.10.248/source/Makefile:1853: /build/source/kernel-open] Error 2
-make[2]: *** [Makefile:192: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/nix/store/6w143sn6m5nvlhh5vq8sy9wzpkj4q4m7-linux-5.10.248-dev/lib/modules/5.10.248/source&#x27;
-make[1]: *** [Makefile:138: modules] Error 2
-make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
-make: *** [Makefile:59: modules] Error 2</pre>
-
-linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta_open
-<pre>  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_tracker_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_push_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_channel_test.o
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_ce_test.o
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3285:42: warning: &#x27;struct folio&#x27; declared inside parameter list will not be visible outside of this definition or declaration
- 3285 | static void device_p2p_folio_free(struct folio *folio)
-      |                                          ^~~~~
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c: In function &#x27;device_p2p_folio_free&#x27;:
-/build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.c:3287:32: error: invalid use of undefined type &#x27;struct folio&#x27;
- 3287 |     device_p2p_page_free(&amp;folio-&gt;page);
-      |                                ^~
-  CC [M]  /build/source/kernel-open/nvidia-uvm/uvm_host_test.o
-make[4]: *** [/nix/store/x5wm8f6sx18mhfkv9d1dix04sdwybnyk-linux-5.15.198-dev/lib/modules/5.15.198/source/scripts/Makefile.build:289: /build/source/kernel-open/nvidia-uvm/uvm_pmm_gpu.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[3]: *** [/nix/store/x5wm8f6sx18mhfkv9d1dix04sdwybnyk-linux-5.15.198-dev/lib/modules/5.15.198/source/Makefile:1924: /build/source/kernel-open] Error 2
-make[2]: *** [Makefile:226: __sub-make] Error 2
-make[2]: Leaving directory &#x27;/nix/store/x5wm8f6sx18mhfkv9d1dix04sdwybnyk-linux-5.15.198-dev/lib/modules/5.15.198/source&#x27;
-make[1]: *** [Makefile:138: modules] Error 2
-make[1]: Leaving directory &#x27;/build/source/kernel-open&#x27;
-make: *** [Makefile:59: modules] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/486336
