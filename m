@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.11.11 -> 0.11.12
-Date: Mon, 02 Feb 2026 02:45:59 +0000
-Message-ID: <486132.c3832622604@nixpkgs.nixlore.dev>
-In-Reply-To: <486132@nixpkgs.nixlore.dev>
-References: <486132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] opengist: 1.11.1 -> 1.12.0
+Date: Mon, 02 Feb 2026 02:46:31 +0000
+Message-ID: <486131.c3832624542@nixpkgs.nixlore.dev>
+In-Reply-To: <486131@nixpkgs.nixlore.dev>
+References: <486131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486132#issuecomment-3832622604
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486131#issuecomment-3832624542
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 486131`
+Commit: [`d58e3beb07514940ec6c26db6abcbbda1df856c9`](https://github.com/NixOS/nixpkgs/commit/d58e3beb07514940ec6c26db6abcbbda1df856c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d58e3beb07514940ec6c26db6abcbbda1df856c9..pull/486131/head))
+Merge: [`1cb6bfe82320ec9d066489233b5e48524bec92f4`](https://github.com/NixOS/nixpkgs/commit/1cb6bfe82320ec9d066489233b5e48524bec92f4)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/21575314471
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- opengist
