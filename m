@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nezha-agent: 1.14.4 -> 1.15.0
-Date: Mon, 02 Feb 2026 08:08:53 +0000
-Message-ID: <486193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha-agent: 1.14.4 -> 1.15.0
+Date: Mon, 02 Feb 2026 08:08:54 +0000
+Message-ID: <486193.patch.b914682587eb@nixpkgs.nixlore.dev>
+In-Reply-To: <486193@nixpkgs.nixlore.dev>
+References: <486193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486193/commits/b914682587eb3dfe9e05869ff5a553edd27b718e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485807.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 89915a88cef990b00a0433ae9411fa0a48bc7f09)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486193
-base-commit: 7ee09aff59b355b0d2fc4cf51b74808dfd8c47ed
+ pkgs/by-name/ne/nezha-agent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
+index 3a11dfe0261c..3b719e51629b 100644
+--- a/pkgs/by-name/ne/nezha-agent/package.nix
++++ b/pkgs/by-name/ne/nezha-agent/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "nezha-agent";
+-  version = "1.14.4";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nezhahq";
+     repo = "agent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6/1B+jBTiM3y7eg4aum3OCcIwo7fsCWctJ5NN3VVUwM=";
++    hash = "sha256-zweSBpzyh8nbiiW4RgtiKN5zC54JjGBL8v+1l8S0bA8=";
+   };
+ 
+   vendorHash = "sha256-d9FYXcVyWEA6HkHYG4mQzZXq0Btb9WgzEr+e99YofA4=";
