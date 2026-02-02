@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-bin-unwrapped: 147.0 -> 147.0.1
-Date: Mon, 02 Feb 2026 07:26:53 +0000
-Message-ID: <485813.merged.1770017213@nixpkgs.nixlore.dev>
-In-Reply-To: <485813@nixpkgs.nixlore.dev>
-References: <485813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.36.5 -> 2.37.0
+Date: Mon, 02 Feb 2026 07:41:25 +0000
+Message-ID: <486005.c3833476417@nixpkgs.nixlore.dev>
+In-Reply-To: <486005@nixpkgs.nixlore.dev>
+References: <486005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485813
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486005#issuecomment-3833476417
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f503eb6c5f68dba29c59616a9cc0bed81ad9469c.
+@NixOS/nixpkgs-merge-bot merge
