@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] adwaita-qt: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:01 +0000
-Message-ID: <486114.patch.6cb35dbf04b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] isso: refactor and move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:02 +0000
+Message-ID: <486114.patch.dec64f6606ad@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/6cb35dbf04b7c05e4a2b6f2c5c1a205828d3c8c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/dec64f6606adb2d39553c25efd1b3b9e3b555958
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,187 +14,199 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ad/adwaita-qt/package.nix  | 75 +++++++++++++++++++++++++
- pkgs/data/themes/adwaita-qt/default.nix | 73 ------------------------
- pkgs/top-level/all-packages.nix         |  6 +-
- 3 files changed, 76 insertions(+), 78 deletions(-)
- create mode 100644 pkgs/by-name/ad/adwaita-qt/package.nix
- delete mode 100644 pkgs/data/themes/adwaita-qt/default.nix
+ pkgs/by-name/is/isso/package.nix | 80 +++++++++++++++++++++++++++++++
+ pkgs/servers/isso/default.nix    | 82 --------------------------------
+ pkgs/top-level/all-packages.nix  |  4 --
+ 3 files changed, 80 insertions(+), 86 deletions(-)
+ create mode 100644 pkgs/by-name/is/isso/package.nix
+ delete mode 100644 pkgs/servers/isso/default.nix
 
-diff --git a/pkgs/by-name/ad/adwaita-qt/package.nix b/pkgs/by-name/ad/adwaita-qt/package.nix
+diff --git a/pkgs/by-name/is/isso/package.nix b/pkgs/by-name/is/isso/package.nix
 new file mode 100644
-index 000000000000..7f2ea1b256f1
+index 000000000000..2b1959ae6203
 --- /dev/null
-+++ b/pkgs/by-name/ad/adwaita-qt/package.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/by-name/is/isso/package.nix
+@@ -0,0 +1,80 @@
 +{
-+  stdenv,
 +  lib,
++  python3Packages,
 +  fetchFromGitHub,
-+  nix-update-script,
-+  cmake,
-+  ninja,
-+  qt5,
-+  qt6,
-+  libxcb,
-+  useQt6 ? false,
++  nixosTests,
++  fetchNpmDeps,
++  nodejs_20,
++  npmHooks,
 +}:
-+let
-+  qt = if useQt6 then qt6 else qt5;
-+in
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "adwaita-qt";
-+  version = "1.4.2";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "isso";
++  version = "0.13.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "posativ";
++    repo = "isso";
++    tag = finalAttrs.version;
++    hash = "sha256-kZNf7Rlb1DZtQe4dK1B283OkzQQcCX+pbvZzfL65gsA=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-RBpuhFI0hdi8bB48Pks9Ac/UdcQ/DJw+WFnNj5f7IYE=";
++  };
 +
 +  outputs = [
 +    "out"
-+    "dev"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "FedoraQt";
-+    repo = "adwaita-qt";
-+    tag = finalAttrs.version;
-+    hash = "sha256-K/+SL52C+M2OC4NL+mhBnm/9BwH0KNNTGIDmPwuUwkM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    qt.qtbase
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    libxcb
-+  ]
-+  ++ lib.optionals (!useQt6) [
-+    qt5.qtx11extras
-+  ]
-+  ++ lib.optionals useQt6 [
-+    qt6.qtwayland
-+  ];
-+
-+  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
-+  dontWrapQtApps = true;
-+
-+  cmakeFlags = lib.optionals useQt6 [
-+    "-DUSE_QT6=true"
++    "doc"
 +  ];
 +
 +  postPatch = ''
-+    # Fix plugin dir
-+    substituteInPlace src/style/CMakeLists.txt \
-+       --replace "DESTINATION \"\''${QT_PLUGINS_DIR}/styles" "DESTINATION \"$qtPluginPrefix/styles"
++    # Remove when https://github.com/posativ/isso/pull/973 is available.
++    substituteInPlace isso/tests/test_comments.py \
++      --replace "self.client.delete_cookie('localhost.local', '1')" "self.client.delete_cookie(key='1', domain='localhost')"
 +  '';
 +
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
++  propagatedBuildInputs = with python3Packages; [
++    itsdangerous
++    jinja2
++    misaka
++    html5lib
++    werkzeug
++    bleach
++    flask-caching
++  ];
++
++  nativeBuildInputs = [
++    python3Packages.cffi
++    python3Packages.sphinxHook
++    python3Packages.sphinx
++    nodejs_20
++    npmHooks.npmConfigHook
++  ];
++
++  NODE_PATH = "$npmDeps";
++
++  preBuild = ''
++    ln -s ${finalAttrs.npmDeps}/node_modules ./node_modules
++    export PATH="${finalAttrs.npmDeps}/bin:$PATH"
++
++    make js
++  '';
++
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    python3Packages.pytest-cov-stub
++  ];
++
++  passthru.tests = { inherit (nixosTests) isso; };
 +
 +  meta = {
-+    description = "Style to bend Qt applications to look like they belong into GNOME Shell";
-+    homepage = "https://github.com/FedoraQt/adwaita-qt";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
++    description = "Commenting server similar to Disqus";
++    mainProgram = "isso";
++    homepage = "https://posativ.org/isso/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fgaz ];
 +  };
 +})
-diff --git a/pkgs/data/themes/adwaita-qt/default.nix b/pkgs/data/themes/adwaita-qt/default.nix
+diff --git a/pkgs/servers/isso/default.nix b/pkgs/servers/isso/default.nix
 deleted file mode 100644
-index aa80c27297ad..000000000000
---- a/pkgs/data/themes/adwaita-qt/default.nix
+index e92390f8c982..000000000000
+--- a/pkgs/servers/isso/default.nix
 +++ /dev/null
-@@ -1,73 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
--  stdenv,
+-  nodejs,
 -  lib,
+-  python3Packages,
 -  fetchFromGitHub,
--  nix-update-script,
--  cmake,
--  ninja,
--  qtbase,
--  qtwayland,
--  qt5,
--  libxcb,
--  useQt6 ? false,
+-  nixosTests,
+-  fetchNpmDeps,
+-  npmHooks,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "adwaita-qt";
--  version = "1.4.2";
+-with python3Packages;
+-
+-buildPythonApplication rec {
+-  pname = "isso";
+-  version = "0.13.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "posativ";
+-    repo = "isso";
+-    tag = version;
+-    sha256 = "sha256-kZNf7Rlb1DZtQe4dK1B283OkzQQcCX+pbvZzfL65gsA=";
+-  };
+-
+-  npmDeps = fetchNpmDeps {
+-    inherit src;
+-    hash = "sha256-RBpuhFI0hdi8bB48Pks9Ac/UdcQ/DJw+WFnNj5f7IYE=";
+-  };
 -
 -  outputs = [
 -    "out"
--    "dev"
--  ];
--
--  src = fetchFromGitHub {
--    owner = "FedoraQt";
--    repo = "adwaita-qt";
--    rev = version;
--    sha256 = "sha256-K/+SL52C+M2OC4NL+mhBnm/9BwH0KNNTGIDmPwuUwkM=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    ninja
--  ];
--
--  buildInputs = [
--    qtbase
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    libxcb
--  ]
--  ++ lib.optionals (!useQt6) [
--    qt5.qtx11extras
--  ]
--  ++ lib.optionals useQt6 [
--    qtwayland
--  ];
--
--  # Qt setup hook complains about missing `wrapQtAppsHook` otherwise.
--  dontWrapQtApps = true;
--
--  cmakeFlags = lib.optionals useQt6 [
--    "-DUSE_QT6=true"
+-    "doc"
 -  ];
 -
 -  postPatch = ''
--    # Fix plugin dir
--    substituteInPlace src/style/CMakeLists.txt \
--       --replace "DESTINATION \"\''${QT_PLUGINS_DIR}/styles" "DESTINATION \"$qtPluginPrefix/styles"
+-    # Remove when https://github.com/posativ/isso/pull/973 is available.
+-    substituteInPlace isso/tests/test_comments.py \
+-      --replace "self.client.delete_cookie('localhost.local', '1')" "self.client.delete_cookie(key='1', domain='localhost')"
 -  '';
 -
--  passthru = {
--    updateScript = nix-update-script { };
--  };
+-  propagatedBuildInputs = [
+-    itsdangerous
+-    jinja2
+-    misaka
+-    html5lib
+-    werkzeug
+-    bleach
+-    flask-caching
+-  ];
+-
+-  nativeBuildInputs = [
+-    cffi
+-    sphinxHook
+-    sphinx
+-    nodejs
+-    npmHooks.npmConfigHook
+-  ];
+-
+-  NODE_PATH = "$npmDeps";
+-
+-  preBuild = ''
+-    ln -s ${npmDeps}/node_modules ./node_modules
+-    export PATH="${npmDeps}/bin:$PATH"
+-
+-    make js
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-cov-stub
+-  ];
+-
+-  passthru.tests = { inherit (nixosTests) isso; };
 -
 -  meta = {
--    description = "Style to bend Qt applications to look like they belong into GNOME Shell";
--    homepage = "https://github.com/FedoraQt/adwaita-qt";
--    license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
--    platforms = lib.platforms.all;
+-    description = "Commenting server similar to Disqus";
+-    mainProgram = "isso";
+-    homepage = "https://posativ.org/isso/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ fgaz ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da5e22a493d4..d4b94e82b2b9 100644
+index d4b94e82b2b9..e55129ed95ed 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9316,11 +9316,7 @@ with pkgs;
+@@ -6734,10 +6734,6 @@ with pkgs;
+     '';
+   });
  
-   ### DATA
- 
--  adwaita-qt = libsForQt5.callPackage ../data/themes/adwaita-qt { };
--
--  adwaita-qt6 = qt6Packages.callPackage ../data/themes/adwaita-qt {
--    useQt6 = true;
+-  isso = callPackage ../servers/isso {
+-    nodejs = nodejs_20;
 -  };
-+  adwaita-qt6 = adwaita-qt.override { useQt6 = true; };
- 
-   dejavu_fonts = lowPrio (callPackage ../data/fonts/dejavu-fonts { });
- 
+-
+   itk_5_2 = callPackage ../development/libraries/itk/5.2.x.nix {
+     enableRtk = false;
+   };
