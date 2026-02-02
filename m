@@ -1,27 +1,17 @@
-From: "imcquee" <imcquee@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lazycommit: init at 1.4.0
-Date: Mon, 02 Feb 2026 20:23:25 +0000
-Message-ID: <485372.rc2756018752@nixpkgs.nixlore.dev>
-In-Reply-To: <485372.patch.bf11ee597009@nixpkgs.nixlore.dev>
-References: <485372@nixpkgs.nixlore.dev> <485372.patch.bf11ee597009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stu: 0.7.5 -> 0.7.6
+Date: Mon, 02 Feb 2026 21:39:57 +0000
+Message-ID: <485533.c3837523067@nixpkgs.nixlore.dev>
+In-Reply-To: <485533@nixpkgs.nixlore.dev>
+References: <485533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485372#discussion_r2756018752
-X-GitHub-Login: imcquee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485533#issuecomment-3837523067
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lazycommit/package.nix b/pkgs/by-name/la/lazycommit/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +        "--version-regex"
-> +        "^v([0-9.]+)$"
-> +      ];
-> +    };
-> +  };
-> +
-> +  meta = {
-> +    description = "Simple cli for genrate git commits";
+Tested both aarch64-linux and x86_64-linux.
 
-generate spelling
+@NixOS/nixpkgs-merge-bot merge
