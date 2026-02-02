@@ -1,22 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oauth2-proxy: 7.14.0 -> 7.14.2; add maintainer
-Date: Mon, 02 Feb 2026 12:31:56 +0000
-Message-ID: <486125.rc2754113876@nixpkgs.nixlore.dev>
-In-Reply-To: <486125.patch.45c6dbeba89c@nixpkgs.nixlore.dev>
-References: <486125@nixpkgs.nixlore.dev> <486125.patch.45c6dbeba89c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nvidia-container-toolkit: set cdi mode for nvidia-container-runtime
+Date: Mon, 02 Feb 2026 12:33:53 +0000
+Message-ID: <486264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486125#discussion_r2754113876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486264
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
-> @@ -1,22 +1,22 @@
->  {
->    lib,
-> -  buildGoModule,
-> +  buildGo126Module,
+Bot-based backport to `release-25.11`, triggered by a label in #485584.
 
-Why are we using go 1.26 here? That is not even released to my knowledge.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486264
+base-commit: 11fe65237db1fb1aedce4698f816b8c4f915fafa
