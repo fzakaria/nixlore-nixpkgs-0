@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] auto-patchelf: add --structured-logs feature, add test
-Date: Mon, 02 Feb 2026 11:56:10 +0000
-Message-ID: <483740.c3834688120@nixpkgs.nixlore.dev>
-In-Reply-To: <483740@nixpkgs.nixlore.dev>
-References: <483740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stress-ng: add maintainer dbeley
+Date: Mon, 02 Feb 2026 12:01:10 +0000
+Message-ID: <483792.merged.1770033670@nixpkgs.nixlore.dev>
+In-Reply-To: <483792@nixpkgs.nixlore.dev>
+References: <483792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483740#issuecomment-3834688120
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oops, I thought it was already merged 😊
-
-No worries, ty!
+Merged into master as a941bfe2f018c9b1681e452ff75274b44dc371a3.
