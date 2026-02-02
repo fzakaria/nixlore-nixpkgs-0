@@ -1,62 +1,50 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] super-productivity: 17.0.2 -> 17.0.12
-Date: Mon, 02 Feb 2026 06:10:59 +0000
-Message-ID: <486166.c3833123823@nixpkgs.nixlore.dev>
-In-Reply-To: <486166@nixpkgs.nixlore.dev>
-References: <486166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-01-30
+Date: Mon, 02 Feb 2026 06:12:56 +0000
+Message-ID: <486168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486166#issuecomment-3833123823
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486168
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Manual backport of https://github.com/NixOS/nixpkgs/pull/485381 because of merge conflict (see [this comment](https://github.com/NixOS/nixpkgs/pull/485381#issuecomment-3833106393)).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Note that I'm only backporting `linux_xanmod: 6.12.67 -> 6.12.68` (ea4dc72a026a0c27e50ea0007b4a08777566e8c6) because `linux_xanmod_latest: 6.18.7 -> 6.18.8` has already been backported to `release-25.11` in https://github.com/NixOS/nixpkgs/pull/485649.
 
-Command: `nixpkgs-review pr 486166`
-Commit: [`4a49773e13cb0913cc07cbc8445a3eca5e36ae58`](https://github.com/NixOS/nixpkgs/commit/4a49773e13cb0913cc07cbc8445a3eca5e36ae58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4a49773e13cb0913cc07cbc8445a3eca5e36ae58..pull/486166/head))
-Merge: [`57cdb9e1a949acd3478803463c8231481e866e6a`](https://github.com/NixOS/nixpkgs/commit/57cdb9e1a949acd3478803463c8231481e866e6a)
+## Things done
 
-Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/21578993948
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-486166-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.s.ihavenojob.work/shogo' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  shogo:R9ZWo9iGw8E0X6G24R7XLPH0UeE3VZ/WFi2+D0Kmud4=
-  '
-```
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- super-productivity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- super-productivity
+GitHub: https://github.com/NixOS/nixpkgs/pull/486168
+base-commit: 319d99452a0f2fa6b5834ff57c2851fbff30abc4
