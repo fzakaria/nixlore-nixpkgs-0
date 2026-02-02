@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] languagetool: use minimal jre
-Date: Mon, 02 Feb 2026 07:29:23 +0000
-Message-ID: <483238.merged.1770017363@nixpkgs.nixlore.dev>
-In-Reply-To: <483238@nixpkgs.nixlore.dev>
-References: <483238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inskape-extensions.applytransforms: disable failing test
+Date: Mon, 02 Feb 2026 11:26:54 +0000
+Message-ID: <483091.c3834556900@nixpkgs.nixlore.dev>
+In-Reply-To: <483091@nixpkgs.nixlore.dev>
+References: <483091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483238
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483091#issuecomment-3834556900
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28fa52f85d963d3962337c5f21e9ed5faacf7307.
+Should no longer be necessary now that https://github.com/NixOS/nixpkgs/pull/483120 has been merged.
