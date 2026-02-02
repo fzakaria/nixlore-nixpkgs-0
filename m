@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_skim_0.20.5_=E2=86=92_1.11.2?=
-Date: Mon, 02 Feb 2026 14:59:17 +0000
-Message-ID: <484272.closed.1770044357@nixpkgs.nixlore.dev>
-In-Reply-To: <484272@nixpkgs.nixlore.dev>
-References: <484272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_mysql: set pname instead of name
+Date: Mon, 02 Feb 2026 15:17:01 +0000
+Message-ID: <484543.c3835774528@nixpkgs.nixlore.dev>
+In-Reply-To: <484543@nixpkgs.nixlore.dev>
+References: <484543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484272
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484543#issuecomment-3835774528
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think it we should also replace `stdenv.mkDerivation rec` with `stdenv.mkDerivation (finalAttrs: …`
