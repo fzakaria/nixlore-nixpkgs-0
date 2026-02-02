@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
-Date: Mon, 02 Feb 2026 13:19:35 +0000
-Message-ID: <486054.rc2754298844@nixpkgs.nixlore.dev>
-In-Reply-To: <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
-References: <486054@nixpkgs.nixlore.dev> <486054.patch.a5e0eedf0cc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune, opaline: remove top-level inherit, modernize
+Date: Mon, 02 Feb 2026 13:21:42 +0000
+Message-ID: <485689.rc2754307353@nixpkgs.nixlore.dev>
+In-Reply-To: <485689.rc2752745547@nixpkgs.nixlore.dev>
+References: <485689@nixpkgs.nixlore.dev> <485689.rc2752745547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2754298844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689#discussion_r2754307353
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec-blocklist-import.nix b/nixos/modules/services/security/crowdsec-blocklist-import.nix
-> @@ -0,0 +1,275 @@
-> [...]
-> +      default = "UTC";
-> +      description = "Timezone for logs";
-> +    };
-> +
-> +    telemetryEnabled = mkOption {
-> +      # TELEMETRY_ENABLED
-> +      type = types.bool;
-> +      default = true; # respects the upstream value
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1953,8 +1953,6 @@ with pkgs;
+>  
+>    online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
+>  
+> -  opaline = callPackage ../by-name/op/opaline/package.nix { inherit ocamlPackages; };
 
-```suggestion
-      default = false;
+Fixed build for pkgsStatic
 ```
-we don't send data per default to somewhere
+❯ nom-build -A pkgsStatic.opaline
+Finished at 15:21:15 after 1s
+/nix/store/4pr8sl2g6591z2rr9pdnir0vrqf16ik4-opaline-static-x86_64-unknown-linux-musl-0.3.3
+```
