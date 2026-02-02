@@ -1,30 +1,19 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.sddm: set pname
-Date: Mon, 02 Feb 2026 23:40:28 +0000
-Message-ID: <486422.patch.ea27ea83e960@nixpkgs.nixlore.dev>
-In-Reply-To: <486422@nixpkgs.nixlore.dev>
-References: <486422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: fix the mimalloc flag
+Date: Mon, 02 Feb 2026 23:41:11 +0000
+Message-ID: <486282.c3837845383@nixpkgs.nixlore.dev>
+In-Reply-To: <486282@nixpkgs.nixlore.dev>
+References: <486282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486422/commits/ea27ea83e960f249f77f93e0ee4266dd70224f44
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486282#issuecomment-3837845383
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/display-managers/sddm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Can you run a nixpkgs review when you have a moment ?
 
-diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-index 6492b9c1684e..c36e7ee6325c 100644
---- a/pkgs/applications/display-managers/sddm/default.nix
-+++ b/pkgs/applications/display-managers/sddm/default.nix
-@@ -8,6 +8,7 @@
- }:
- runCommand "sddm-wrapped"
-   {
-+    pname = "sddm";
-     inherit (sddm-unwrapped) version outputs;
- 
-     buildInputs = sddm-unwrapped.buildInputs ++ extraPackages;
+I am really surprised this doesn't generate a compile time failure. On the PR you linked it removes the feature completely. If something doesn't have a certaim feature, I dont understand how it can accept the flag 
+
+But good catch ! Thank you for the PR.
