@@ -1,22 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune, opaline: remove top-level inherit, modernize
-Date: Mon, 02 Feb 2026 13:40:05 +0000
-Message-ID: <485689.rc2754389150@nixpkgs.nixlore.dev>
-In-Reply-To: <485689.rc2752745547@nixpkgs.nixlore.dev>
-References: <485689@nixpkgs.nixlore.dev> <485689.rc2752745547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Mon, 02 Feb 2026 13:43:26 +0000
+Message-ID: <485860.c3835202267@nixpkgs.nixlore.dev>
+In-Reply-To: <485860@nixpkgs.nixlore.dev>
+References: <485860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689#discussion_r2754389150
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485860#issuecomment-3835202267
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1953,8 +1953,6 @@ with pkgs;
->  
->    online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
->  
-> -  opaline = callPackage ../by-name/op/opaline/package.nix { inherit ocamlPackages; };
 
-Thanks. You may want to do similar changes to the `dune` package. I guess it makes sense to have both changes in a single PR.
+> Can you post a link to the new one here?
+
+Yes, I’m currently doing a final check before opening a new PR.
