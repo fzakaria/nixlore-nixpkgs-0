@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parlay: 0.10.0 -> 0.10.1
-Date: Mon, 02 Feb 2026 22:55:40 +0000
-Message-ID: <485703.r3741977167@nixpkgs.nixlore.dev>
-In-Reply-To: <485703@nixpkgs.nixlore.dev>
-References: <485703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makima: 0.10.2 -> 0.10.3
+Date: Mon, 02 Feb 2026 22:56:02 +0000
+Message-ID: <485711.r3741978269@nixpkgs.nixlore.dev>
+In-Reply-To: <485711@nixpkgs.nixlore.dev>
+References: <485711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485703#pullrequestreview-3741977167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485711#pullrequestreview-3741978269
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
