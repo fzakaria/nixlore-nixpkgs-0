@@ -1,31 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termsonic: set pname
-Date: Mon, 02 Feb 2026 00:03:46 +0000
-Message-ID: <486097.patch.e844b84ff528@nixpkgs.nixlore.dev>
-In-Reply-To: <486097@nixpkgs.nixlore.dev>
-References: <486097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] veilid: 0.5.0 -> 0.5.2
+Date: Mon, 02 Feb 2026 00:04:58 +0000
+Message-ID: <486098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486097/commits/e844b84ff528a8dcce134fc5fd7bd20ece8ba2ee
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termsonic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #484968.
 
-diff --git a/pkgs/by-name/te/termsonic/package.nix b/pkgs/by-name/te/termsonic/package.nix
-index ff6607ccfbaf..4ebf198eb4cc 100644
---- a/pkgs/by-name/te/termsonic/package.nix
-+++ b/pkgs/by-name/te/termsonic/package.nix
-@@ -6,7 +6,7 @@
-   alsa-lib,
- }:
- buildGoModule {
--  name = "termsonic";
-+  pname = "termsonic";
-   version = "0-unstable-2025-01-07";
- 
-   src = fetchzip {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486098
+base-commit: 8dcf33716a525a7a0b6815cd8d0f4fa9b13abb1b
