@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
-Date: Mon, 02 Feb 2026 14:33:44 +0000
-Message-ID: <484361.c3835495790@nixpkgs.nixlore.dev>
-In-Reply-To: <484361@nixpkgs.nixlore.dev>
-References: <484361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_skim_0.20.5_=E2=86=92_1.11.2?=
+Date: Mon, 02 Feb 2026 14:59:17 +0000
+Message-ID: <484272.closed.1770044357@nixpkgs.nixlore.dev>
+In-Reply-To: <484272@nixpkgs.nixlore.dev>
+References: <484272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#issuecomment-3835495790
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484272
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you just squash the commits and fix the commit message to: `vinegar: kombuchaPatches: 80f87fd -> 05927db`?
+Closed.
