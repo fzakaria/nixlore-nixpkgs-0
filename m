@@ -1,32 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "shaogme" <shaogme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] libpng: restore comment explaining the stdenv override
-Date: Mon, 02 Feb 2026 11:35:39 +0000
-Message-ID: <486244.patch.3598316c3f91@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.hstspreload: 2025.12.3 -> 2026.2.1 (#486043)
+Date: Mon, 02 Feb 2026 11:35:40 +0000
+Message-ID: <486244.patch.5dd54443e9e7@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/3598316c3f91281906612ef9095450df01e34304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/5dd54443e9e7d9b64e2536376b5a9c0268d72ba1
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libpng/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/li/libpng/package.nix b/pkgs/by-name/li/libpng/package.nix
-index ddb7e305a837..fa8ef30cf583 100644
---- a/pkgs/by-name/li/libpng/package.nix
-+++ b/pkgs/by-name/li/libpng/package.nix
-@@ -17,6 +17,9 @@ let
-     hash = "sha256-aH3cDHyxKKPqWOFZtRKSUlN8J+3gwyqT8R8DEn8MAWU=";
-   };
-   whenPatched = lib.optionalString apngSupport;
-+
-+  # libpng is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
-+  # that does not propagate xcrun.
-   stdenv' = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
- in
- stdenv'.mkDerivation (finalAttrs: {
+[nixlore: commit 5dd54443e9e7d9b64e2536376b5a9c0268d72ba1 is a merge and has no patch of its own.]
