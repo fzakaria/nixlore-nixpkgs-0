@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vinegar: kombuchaPatches: 80f87fd -> 05927db
-Date: Mon, 02 Feb 2026 14:24:22 +0000
-Message-ID: <484361.rc2754601589@nixpkgs.nixlore.dev>
-In-Reply-To: <484361.patch.200c4b6d8668@nixpkgs.nixlore.dev>
-References: <484361@nixpkgs.nixlore.dev> <484361.patch.200c4b6d8668@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 14:27:11 +0000
+Message-ID: <484361.rc2754614794@nixpkgs.nixlore.dev>
+In-Reply-To: <484361.rc2754601589@nixpkgs.nixlore.dev>
+References: <484361@nixpkgs.nixlore.dev> <484361.rc2754601589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#discussion_r2754601589
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484361#discussion_r2754614794
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    (wine64Packages.unstable.override {
 > +    (wine64Packages.base.override {
 
-```suggestion
-    (wine64Packages.stable.override {
-```
-
-I looked into it, `wine64Packages.base` and `wine64Packages.stable` are the same, we can use it instead to make it clearer what version we are using
+Sounds good, changed it
