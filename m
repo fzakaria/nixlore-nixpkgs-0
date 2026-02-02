@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uiprotect: 10.0.1 -> 10.1.0
-Date: Mon, 02 Feb 2026 23:07:16 +0000
-Message-ID: <486402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uiprotect: 10.0.1 -> 10.1.0
+Date: Mon, 02 Feb 2026 23:07:17 +0000
+Message-ID: <486402.patch.ef3feaa3b3ef@nixpkgs.nixlore.dev>
+In-Reply-To: <486402@nixpkgs.nixlore.dev>
+References: <486402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486402/commits/ef3feaa3b3efbf1df5792636e82571f82ad14d1a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,37 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/uilibs/uiprotect/compare/v10.0.1...v10.1.0
 
 Changelog: https://github.com/uilibs/uiprotect/blob/v10.1.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486402
-base-commit: 78c914d8c79695fff856a918bc0c89ff60d77f67
+ pkgs/development/python-modules/uiprotect/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 54e62ce9af68..bfb7a1b1ecb2 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -40,23 +40,18 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "uiprotect";
+-  version = "10.0.1";
++  version = "10.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "uilibs";
+     repo = "uiprotect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-pxxl/NhvJh2Ur8g+25padewvshqSUZmB7vpGmVlH15k=";
++    hash = "sha256-tQeDZMukKg3xL/tGeQ7+Rm3lzNJQEcDkErbLfKnaxN8=";
+   };
+ 
+   build-system = [ poetry-core ];
+ 
+-  pythonRelaxDeps = [
+-    "aiofiles"
+-    "pydantic"
+-  ];
+-
+   dependencies = [
+     aiofiles
+     aiohttp
