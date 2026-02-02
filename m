@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grasp-backend: init at 1.0.1
-Date: Mon, 02 Feb 2026 18:25:05 +0000
-Message-ID: <483745.r3741186301@nixpkgs.nixlore.dev>
-In-Reply-To: <483745@nixpkgs.nixlore.dev>
-References: <483745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{datatable,typesentry}: drop
+Date: Mon, 02 Feb 2026 19:30:23 +0000
+Message-ID: <483826.closed.1770060623@nixpkgs.nixlore.dev>
+In-Reply-To: <483826@nixpkgs.nixlore.dev>
+References: <483826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483745#pullrequestreview-3741186301
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483826
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Closed without merging.
