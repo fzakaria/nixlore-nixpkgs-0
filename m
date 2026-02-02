@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] papra: init at 26.2.2, nixos/papra: init
-Date: Mon, 02 Feb 2026 00:03:53 +0000
-Message-ID: <485134.rc2752147683@nixpkgs.nixlore.dev>
-In-Reply-To: <485134.patch.ed235bc82584@nixpkgs.nixlore.dev>
-References: <485134@nixpkgs.nixlore.dev> <485134.patch.ed235bc82584@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 00:04:30 +0000
+Message-ID: <485134.rc2752148117@nixpkgs.nixlore.dev>
+In-Reply-To: <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
+References: <485134@nixpkgs.nixlore.dev> <485134.patch.189afacd24af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2752147683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485134#discussion_r2752148117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+> @@ -0,0 +1,101 @@
 > [...]
-> +    };
-> +  };
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.papra = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        ExecStartPre = "${pkgs.tsx}/bin/tsx ${pkgs.papra}/lib/src/scripts/migrate-up.script.ts";
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "papra";
+> +  version = "26.1.0";
+> +  src = fetchFromGitHub {
+> +    owner = "papra-hq";
+> +    repo = "papra";
+> +    rev = "@papra/app@${finalAttrs.version}";
 
-```suggestion
-        ExecStartPre = "${lib.getExe pkgs.tsx} ${cfg.package}/lib/src/scripts/migrate-up.script.ts";
-```
-
-Please add a package option and use it
+Can we use tag?
