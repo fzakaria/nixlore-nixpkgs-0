@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] polaris{,-web}: refactor and move to pkgs/by-name
-Date: Mon, 02 Feb 2026 01:31:11 +0000
-Message-ID: <486114.patch.6d8153dc0370@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] sks: refactor and move to pkgs/by-name
+Date: Mon, 02 Feb 2026 01:31:12 +0000
+Message-ID: <486114.patch.fbec39308aec@nixpkgs.nixlore.dev>
 In-Reply-To: <486114@nixpkgs.nixlore.dev>
 References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/6d8153dc0370f40aaf7887e274961c228c85fd09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114/commits/fbec39308aecc74dbc1e4bfcb43f2c6c52a21140
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,269 +14,285 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/po/polaris-web/package.nix | 39 ++++++++++++++
- pkgs/by-name/po/polaris/package.nix     | 69 +++++++++++++++++++++++++
- pkgs/servers/polaris/default.nix        | 69 -------------------------
- pkgs/servers/polaris/web.nix            | 39 --------------
- pkgs/top-level/all-packages.nix         |  4 --
- 5 files changed, 108 insertions(+), 112 deletions(-)
- create mode 100644 pkgs/by-name/po/polaris-web/package.nix
- create mode 100644 pkgs/by-name/po/polaris/package.nix
- delete mode 100644 pkgs/servers/polaris/default.nix
- delete mode 100644 pkgs/servers/polaris/web.nix
+ pkgs/by-name/sk/sks/adapt-to-nixos.patch | 27 +++++++
+ pkgs/by-name/sk/sks/package.nix          | 89 ++++++++++++++++++++++++
+ pkgs/servers/sks/adapt-to-nixos.patch    | 27 -------
+ pkgs/servers/sks/default.nix             | 89 ------------------------
+ pkgs/top-level/all-packages.nix          |  4 --
+ 5 files changed, 116 insertions(+), 120 deletions(-)
+ create mode 100644 pkgs/by-name/sk/sks/adapt-to-nixos.patch
+ create mode 100644 pkgs/by-name/sk/sks/package.nix
+ delete mode 100644 pkgs/servers/sks/adapt-to-nixos.patch
+ delete mode 100644 pkgs/servers/sks/default.nix
 
-diff --git a/pkgs/by-name/po/polaris-web/package.nix b/pkgs/by-name/po/polaris-web/package.nix
+diff --git a/pkgs/by-name/sk/sks/adapt-to-nixos.patch b/pkgs/by-name/sk/sks/adapt-to-nixos.patch
 new file mode 100644
-index 000000000000..da681f9ae641
+index 000000000000..b4403e8c7bc7
 --- /dev/null
-+++ b/pkgs/by-name/po/polaris-web/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/sk/sks/adapt-to-nixos.patch
+@@ -0,0 +1,27 @@
++--- a/version.ml	2018-09-08 15:56:18.919154257 +0200
+++++ b/version.ml	2018-09-08 15:56:07.544028575 +0200
++@@ -24,16 +24,6 @@
++ 
++ let run () =
++   let bdb_version = Bdb.version () in
++-  let dbstats_dir =
++-    let split = Str.regexp_string "." in
++-    let major_minor_string major minor =
++-      sprintf "Further details about the BDB environment can be seen by \
++-	  executing\ndb%s.%s_stat -x in the KDB and Ptree directories\n" major minor
++-    in
++-    match Str.split split bdb_version with
++-    | major :: minor :: _ -> major_minor_string major minor
++-    | [] | _ :: []        -> major_minor_string "X"   "Y"
++-  in
++   printf "SKS version %s%s\n"
++     Common.version Common.version_suffix;
++ 	
++@@ -44,5 +34,6 @@
++          requirement for recon of SKS %s\n"
++       Common.compatible_version_string;
++ 	
++-  printf "%s" dbstats_dir
+++  printf "Further details about the BDB environment can be seen by executing\n\
+++    db_stat -x in the KDB and PTree directories\n"
++ 
+diff --git a/pkgs/by-name/sk/sks/package.nix b/pkgs/by-name/sk/sks/package.nix
+new file mode 100644
+index 000000000000..75c6fcccd034
+--- /dev/null
++++ b/pkgs/by-name/sk/sks/package.nix
+@@ -0,0 +1,89 @@
 +{
 +  lib,
-+  buildNpmPackage,
++  stdenv,
 +  fetchFromGitHub,
-+}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "polaris-web";
-+  version = "69";
-+
-+  src = fetchFromGitHub {
-+    owner = "agersant";
-+    repo = "polaris-web";
-+    tag = "build-${finalAttrs.version}";
-+    hash = "sha256-/UmAOunc/79DpZByUrzqNA7q7JNugEceKRZvyTGhtVQ=";
-+  };
-+
-+  npmDepsHash = "sha256-c11CWJB76gX+Bxmqac3VxWjJxQVzYCaaf+pmQQpnOds=";
-+
-+  env.CYPRESS_INSTALL_BINARY = "0";
-+
-+  npmBuildScript = "production";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share
-+    cp -a dist $out/share/polaris-web
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Web client for Polaris";
-+    homepage = "https://github.com/agersant/polaris-web";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+  };
-+})
-diff --git a/pkgs/by-name/po/polaris/package.nix b/pkgs/by-name/po/polaris/package.nix
-new file mode 100644
-index 000000000000..a8d16f86bb9c
---- /dev/null
-+++ b/pkgs/by-name/po/polaris/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  polaris-web,
++  ocaml-ng,
++  perl,
++  zlib,
++  db,
 +  nixosTests,
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "polaris";
-+  version = "0.14.3";
++let
++  inherit (ocaml-ng.ocamlPackages_4_12)
++    ocaml
++    findlib
++    cryptokit
++    num
++    ;
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sks";
++  version = "unstable-2021-02-04";
 +
 +  src = fetchFromGitHub {
-+    owner = "agersant";
-+    repo = "polaris";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2GHYIlEzRS7KXahdrxMjyIcPCNw8gXJw5/4ZpB/zT3Y=";
-+
-+    # The polaris version upstream in Cargo.lock is "0.0.0".
-+    # We're unable to simply patch it in the patch phase due to
-+    # rustPlatform.buildRustPackage fetching dependencies before applying patches.
-+    # If we patch it after fetching dependencies we get an error when
-+    # validating consistency between the final build and the prefetched deps.
-+    postFetch = ''
-+      # 'substituteInPlace' does not support multiline replacements?
-+      sed -i $out/Cargo.lock -z \
-+        -e 's/\[\[package\]\]\nname = "polaris"\nversion = "0.0.0"/[[package]]\nname = "polaris"\nversion = "'"${finalAttrs.version}"'"/g'
-+    '';
++    owner = "SKS-Keyserver";
++    repo = "sks-keyserver";
++    rev = "c3ba6d5abb525dcb84745245631c410c11c07ec1";
++    sha256 = "0fql07sc69hv6jy7x5svb19977cdsz0p1j8wv53k045a6v7rw1jw";
 +  };
 +
-+  cargoHash = "sha256-bVXz/rSfkmdQlAa3B4zamZebpRBOkch6zNOFiyEQBbY=";
++  # pkgs.db provides db_stat, not db$major.$minor_stat
++  patches = [
++    ./adapt-to-nixos.patch
++  ];
 +
-+  # Compile-time environment variables for where to find assets needed at runtime
-+  env = {
-+    POLARIS_WEB_DIR = "${polaris-web}/share/polaris-web";
-+    POLARIS_SWAGGER_DIR = "${placeholder "out"}/share/polaris-swagger";
-+  };
++  outputs = [
++    "out"
++    "webSamples"
++  ];
 +
-+  postInstall = ''
-+    mkdir -p $out/share
-+    cp -a docs/swagger $out/share/polaris-swagger
++  nativeBuildInputs = [
++    ocaml
++    findlib
++    perl
++  ];
++  buildInputs = [
++    zlib
++    db
++    cryptokit
++    num
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "MANDIR=$(out)/share/man"
++  ];
++  preConfigure = ''
++    cp Makefile.local.unused Makefile.local
++    sed -i \
++      -e "s:^LIBDB=.*$:LIBDB=-ldb:g" \
++      Makefile.local
 +  '';
 +
-+  preCheck = ''
-+    # 'Err' value: Os { code: 24, kind: Uncategorized, message: "Too many open files" }
-+    ulimit -n 4096
-+  '';
++  preBuild = "make dep";
 +
-+  __darwinAllowLocalNetworking = true;
++  doCheck = true;
++  checkPhase = "./sks unit_test";
 +
-+  passthru.tests = nixosTests.polaris;
-+  passthru.updateScript = nix-update-script { };
++  # Copy the web examples for the NixOS module
++  postInstall = "cp -R sampleWeb $webSamples";
++
++  passthru.tests.nixos = nixosTests.sks;
 +
 +  meta = {
-+    description = "Self-host your music collection, and access it from any computer and mobile device";
++    description = "Easily deployable & decentralized OpenPGP keyserver";
 +    longDescription = ''
-+      Polaris is a FOSS music streaming application, designed to let you enjoy your music collection
-+      from any computer or mobile device. Polaris works by streaming your music directly from your
-+      own computer, without uploading it to a third-party. There are no  kind of premium version.
-+      The only requirement is that your computer stays on while it streams your music!
++      SKS is an OpenPGP keyserver whose goal is to provide easy to deploy,
++      decentralized, and highly reliable synchronization. That means that a key
++      submitted to one SKS server will quickly be distributed to all key
++      servers, and even wildly out-of-date servers, or servers that experience
++      spotty connectivity, can fully synchronize with rest of the system.
 +    '';
-+    homepage = "https://github.com/agersant/polaris";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "polaris";
++    inherit (finalAttrs.src.meta) homepage;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ ];
 +  };
 +})
-diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
+diff --git a/pkgs/servers/sks/adapt-to-nixos.patch b/pkgs/servers/sks/adapt-to-nixos.patch
 deleted file mode 100644
-index bd276dbc6dc6..000000000000
---- a/pkgs/servers/polaris/default.nix
+index b4403e8c7bc7..000000000000
+--- a/pkgs/servers/sks/adapt-to-nixos.patch
 +++ /dev/null
-@@ -1,69 +0,0 @@
+@@ -1,27 +0,0 @@
+---- a/version.ml	2018-09-08 15:56:18.919154257 +0200
+-+++ b/version.ml	2018-09-08 15:56:07.544028575 +0200
+-@@ -24,16 +24,6 @@
+- 
+- let run () =
+-   let bdb_version = Bdb.version () in
+--  let dbstats_dir =
+--    let split = Str.regexp_string "." in
+--    let major_minor_string major minor =
+--      sprintf "Further details about the BDB environment can be seen by \
+--	  executing\ndb%s.%s_stat -x in the KDB and Ptree directories\n" major minor
+--    in
+--    match Str.split split bdb_version with
+--    | major :: minor :: _ -> major_minor_string major minor
+--    | [] | _ :: []        -> major_minor_string "X"   "Y"
+--  in
+-   printf "SKS version %s%s\n"
+-     Common.version Common.version_suffix;
+- 	
+-@@ -44,5 +34,6 @@
+-          requirement for recon of SKS %s\n"
+-       Common.compatible_version_string;
+- 	
+--  printf "%s" dbstats_dir
+-+  printf "Further details about the BDB environment can be seen by executing\n\
+-+    db_stat -x in the KDB and PTree directories\n"
+- 
+diff --git a/pkgs/servers/sks/default.nix b/pkgs/servers/sks/default.nix
+deleted file mode 100644
+index 910e3b0fad39..000000000000
+--- a/pkgs/servers/sks/default.nix
++++ /dev/null
+@@ -1,89 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  fetchFromGitHub,
--  rustPlatform,
--  nix-update-script,
--  polaris-web,
+-  ocamlPackages,
+-  perl,
+-  zlib,
+-  db,
 -  nixosTests,
 -}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "polaris";
--  version = "0.14.3";
+-let
+-  inherit (ocamlPackages)
+-    ocaml
+-    findlib
+-    cryptokit
+-    num
+-    ;
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = "sks";
+-  version = "unstable-2021-02-04";
 -
 -  src = fetchFromGitHub {
--    owner = "agersant";
--    repo = "polaris";
--    rev = version;
--    hash = "sha256-2GHYIlEzRS7KXahdrxMjyIcPCNw8gXJw5/4ZpB/zT3Y=";
--
--    # The polaris version upstream in Cargo.lock is "0.0.0".
--    # We're unable to simply patch it in the patch phase due to
--    # rustPlatform.buildRustPackage fetching dependencies before applying patches.
--    # If we patch it after fetching dependencies we get an error when
--    # validating consistency between the final build and the prefetched deps.
--    postFetch = ''
--      # 'substituteInPlace' does not support multiline replacements?
--      sed -i $out/Cargo.lock -z \
--        -e 's/\[\[package\]\]\nname = "polaris"\nversion = "0.0.0"/[[package]]\nname = "polaris"\nversion = "'"${version}"'"/g'
--    '';
+-    owner = "SKS-Keyserver";
+-    repo = "sks-keyserver";
+-    rev = "c3ba6d5abb525dcb84745245631c410c11c07ec1";
+-    sha256 = "0fql07sc69hv6jy7x5svb19977cdsz0p1j8wv53k045a6v7rw1jw";
 -  };
 -
--  cargoHash = "sha256-bVXz/rSfkmdQlAa3B4zamZebpRBOkch6zNOFiyEQBbY=";
+-  # pkgs.db provides db_stat, not db$major.$minor_stat
+-  patches = [
+-    ./adapt-to-nixos.patch
+-  ];
 -
--  # Compile-time environment variables for where to find assets needed at runtime
--  env = {
--    POLARIS_WEB_DIR = "${polaris-web}/share/polaris-web";
--    POLARIS_SWAGGER_DIR = "${placeholder "out"}/share/polaris-swagger";
--  };
+-  outputs = [
+-    "out"
+-    "webSamples"
+-  ];
 -
--  postInstall = ''
--    mkdir -p $out/share
--    cp -a docs/swagger $out/share/polaris-swagger
+-  nativeBuildInputs = [
+-    ocaml
+-    findlib
+-    perl
+-  ];
+-  buildInputs = [
+-    zlib
+-    db
+-    cryptokit
+-    num
+-  ];
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    "MANDIR=$(out)/share/man"
+-  ];
+-  preConfigure = ''
+-    cp Makefile.local.unused Makefile.local
+-    sed -i \
+-      -e "s:^LIBDB=.*$:LIBDB=-ldb:g" \
+-      Makefile.local
 -  '';
 -
--  preCheck = ''
--    # 'Err' value: Os { code: 24, kind: Uncategorized, message: "Too many open files" }
--    ulimit -n 4096
--  '';
+-  preBuild = "make dep";
 -
--  __darwinAllowLocalNetworking = true;
+-  doCheck = true;
+-  checkPhase = "./sks unit_test";
 -
--  passthru.tests = nixosTests.polaris;
--  passthru.updateScript = nix-update-script { };
+-  # Copy the web examples for the NixOS module
+-  postInstall = "cp -R sampleWeb $webSamples";
+-
+-  passthru.tests.nixos = nixosTests.sks;
 -
 -  meta = {
--    description = "Self-host your music collection, and access it from any computer and mobile device";
+-    description = "Easily deployable & decentralized OpenPGP keyserver";
 -    longDescription = ''
--      Polaris is a FOSS music streaming application, designed to let you enjoy your music collection
--      from any computer or mobile device. Polaris works by streaming your music directly from your
--      own computer, without uploading it to a third-party. There are no  kind of premium version.
--      The only requirement is that your computer stays on while it streams your music!
+-      SKS is an OpenPGP keyserver whose goal is to provide easy to deploy,
+-      decentralized, and highly reliable synchronization. That means that a key
+-      submitted to one SKS server will quickly be distributed to all key
+-      servers, and even wildly out-of-date servers, or servers that experience
+-      spotty connectivity, can fully synchronize with rest of the system.
 -    '';
--    homepage = "https://github.com/agersant/polaris";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pbsds ];
--    platforms = lib.platforms.unix;
--    mainProgram = "polaris";
--  };
--}
-diff --git a/pkgs/servers/polaris/web.nix b/pkgs/servers/polaris/web.nix
-deleted file mode 100644
-index 6e524bbe18e8..000000000000
---- a/pkgs/servers/polaris/web.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{
--  lib,
--  buildNpmPackage,
--  fetchFromGitHub,
--}:
--
--buildNpmPackage rec {
--  pname = "polaris-web";
--  version = "69";
--
--  src = fetchFromGitHub {
--    owner = "agersant";
--    repo = "polaris-web";
--    rev = "build-${version}";
--    hash = "sha256-/UmAOunc/79DpZByUrzqNA7q7JNugEceKRZvyTGhtVQ=";
--  };
--
--  npmDepsHash = "sha256-c11CWJB76gX+Bxmqac3VxWjJxQVzYCaaf+pmQQpnOds=";
--
--  env.CYPRESS_INSTALL_BINARY = "0";
--
--  npmBuildScript = "production";
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share
--    cp -a dist $out/share/polaris-web
--
--    runHook postInstall
--  '';
--
--  meta = {
--    description = "Web client for Polaris";
--    homepage = "https://github.com/agersant/polaris-web";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pbsds ];
+-    inherit (src.meta) homepage;
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 21a0fdf8a6ee..3071fcbae403 100644
+index 3071fcbae403..ac5b20e38a95 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3303,10 +3303,6 @@ with pkgs;
+@@ -3428,10 +3428,6 @@ with pkgs;
+   # aka., pgp-tools
+   simplescreenrecorder = libsForQt5.callPackage ../applications/video/simplescreenrecorder { };
  
-   po4a = perlPackages.Po4a;
- 
--  polaris = callPackage ../servers/polaris { };
+-  sks = callPackage ../servers/sks {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_12;
+-  };
 -
--  polaris-web = callPackage ../servers/polaris/web.nix { };
--
-   proxmark3 = libsForQt5.callPackage ../tools/security/proxmark3/default.nix { };
- 
-   pycflow2dot = with python3.pkgs; toPythonApplication pycflow2dot;
+   snapcast = callPackage ../applications/audio/snapcast {
+     pulseaudioSupport = config.pulseaudio or stdenv.hostPlatform.isLinux;
+   };
