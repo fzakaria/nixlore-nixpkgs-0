@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.riscv64.buildPackages.bcrypt
-Date: Mon, 02 Feb 2026 10:46:18 +0000
-Message-ID: <480467.c3834361601@nixpkgs.nixlore.dev>
-In-Reply-To: <480467@nixpkgs.nixlore.dev>
-References: <480467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2025.1.86199 -> 2025.3.116116
+Date: Mon, 02 Feb 2026 10:48:36 +0000
+Message-ID: <480506.c3834372349@nixpkgs.nixlore.dev>
+In-Reply-To: <480506@nixpkgs.nixlore.dev>
+References: <480506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480467#issuecomment-3834361601
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480506#issuecomment-3834372349
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy FYI you can avoid waiting for #480005 to reach branch `master` and instead, cherry-pick this into branch `master` the following PR:
-
-- https://github.com/NixOS/nixpkgs/pull/482863
-
-This PR is the proper fix. And https://github.com/NixOS/nixpkgs/pull/480005 should be reverted, see:
-
-- https://github.com/NixOS/nixpkgs/pull/482866
+Apparently the hash of the docker image changed, so I'm not sure if the digest is enough (it should be?), but we can go forward with this
