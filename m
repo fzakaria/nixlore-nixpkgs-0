@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagent: 1.19.0 -> 1.20.0
-Date: Mon, 02 Feb 2026 14:32:16 +0000
-Message-ID: <486156.c3835487898@nixpkgs.nixlore.dev>
-In-Reply-To: <486156@nixpkgs.nixlore.dev>
-References: <486156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.21.1 -> 1.21.2
+Date: Mon, 02 Feb 2026 14:32:17 +0000
+Message-ID: <486178.c3835487986@nixpkgs.nixlore.dev>
+In-Reply-To: <486178@nixpkgs.nixlore.dev>
+References: <486178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486156#issuecomment-3835487898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486178#issuecomment-3835487986
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MH0386 wants to merge this PR.
+@techknowlogick wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: MH0386 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MH0386 is a maintainer of all touched packages.
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
