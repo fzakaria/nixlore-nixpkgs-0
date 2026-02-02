@@ -1,15 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cagent: 1.19.0 -> 1.20.0
-Date: Mon, 02 Feb 2026 14:37:41 +0000
-Message-ID: <486156.merged.1770043061@nixpkgs.nixlore.dev>
-In-Reply-To: <486156@nixpkgs.nixlore.dev>
-References: <486156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Mon, 02 Feb 2026 14:38:50 +0000
+Message-ID: <486294.c3835525113@nixpkgs.nixlore.dev>
+In-Reply-To: <486294@nixpkgs.nixlore.dev>
+References: <486294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486156
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#issuecomment-3835525113
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34df37723dc0851a28472e2a77c056e2a74a4136.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486294`
+Commit: `d79b462f6999ef543d3965df3642e53532deae9b`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- vikunja
+- vikunja-desktop
