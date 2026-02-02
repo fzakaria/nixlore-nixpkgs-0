@@ -1,87 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvino: 2025.2.1 -> 2025.4.2
-Date: Mon, 02 Feb 2026 00:15:29 +0000
-Message-ID: <486101.patch.a68aae006fc6@nixpkgs.nixlore.dev>
-In-Reply-To: <486101@nixpkgs.nixlore.dev>
-References: <486101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml-top: remove let binding and qualify references
+Date: Mon, 02 Feb 2026 00:16:09 +0000
+Message-ID: <486102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486101/commits/a68aae006fc6ce9b92853a8bc29cbcf2b98d1c1d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486102
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2025.3.0
-https://github.com/openvinotoolkit/openvino/releases/tag/2025.4.0
-https://github.com/openvinotoolkit/openvino/releases/tag/2025.4.1
-https://github.com/openvinotoolkit/openvino/releases/tag/2025.4.2
----
- pkgs/by-name/op/openvino/package.nix | 25 +++++--------------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+This pull request makes minor improvements to the `ocaml-top` package definition by updating how dependencies are referenced. The changes ensure that dependencies are explicitly accessed through the `ocamlPackages` attribute set, which is a best practice for clarity and maintainability.
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index bdf547611b39..299d2da5c313 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -36,6 +36,7 @@
- let
-   inherit (lib)
-     cmakeBool
-+    getLib
-     ;
- 
-   # prevent scons from leaking in the default python version
-@@ -56,28 +57,16 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "openvino";
--  version = "2025.2.1";
-+  version = "2025.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "openvinotoolkit";
-     repo = "openvino";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-Bu0m7nGqyHwHsa7FKr4nvUh/poJxMTgwuAU81QBmI4g=";
-+    hash = "sha256-DDzY3o3ehYf/JYxh3AK25z1/UcuDrbQpaYFRWxPvpmk=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "cmake4-compat.patch";
--      url = "https://github.com/openvinotoolkit/openvino/commit/677716c2471cadf1bf1268eca6343498a886a229.patch?full_index=1";
--      hash = "sha256-iaifJBdl7+tQZq1d8SiczUaXz+AdfMrLtwzfTmSG+XA=";
--    })
--    (fetchpatch {
--      url = "https://github.com/openvinotoolkit/openvino/commit/564d2d6b9ca179004d32b70466dbd088eef8a307.patch?full_index=1";
--      hash = "sha256-2khosDwlV7Dwxu0dvyDuCbo/XzR/eeYRGhlSieOfrFQ=";
--    })
--  ];
--
-   outputs = [
-     "out"
-     "python"
-@@ -107,8 +96,8 @@ stdenv.mkDerivation rec {
-     "-Wno-dev"
-     "-DCMAKE_MODULE_PATH:PATH=${placeholder "out"}/lib/cmake"
-     "-DCMAKE_PREFIX_PATH:PATH=${placeholder "out"}"
--    "-DOpenCV_DIR=${lib.getLib opencv}/lib/cmake/opencv4/"
--    "-DProtobuf_LIBRARIES=${protobuf}/lib/libprotobuf${stdenv.hostPlatform.extensions.sharedLibrary}"
-+    "-DOpenCV_DIR=${getLib opencv}/lib/cmake/opencv4/"
-+    "-DProtobuf_LIBRARIES=${getLib protobuf}/lib/libprotobuf${stdenv.hostPlatform.extensions.sharedLibrary}"
-     "-DPython_EXECUTABLE=${python.interpreter}"
- 
-     (cmakeBool "CMAKE_VERBOSE_MAKEFILE" true)
-@@ -138,10 +127,6 @@ stdenv.mkDerivation rec {
-     (cmakeBool "ENABLE_SYSTEM_TBB" true)
-   ];
- 
--  autoPatchelfIgnoreMissingDeps = [
--    "libngraph_backend.so"
--  ];
--
-   # src/graph/src/plugins/intel_gpu/src/graph/include/reorder_inst.h:24:8: error: type 'struct typed_program_node' violates the C++ One Definition Rule [-Werror=odr]
-   env.NIX_CFLAGS_COMPILE = "-Wno-odr";
- 
+Dependency reference improvements:
+
+* Replaced direct references to `lablgtk3-sourceview3` and `ocp-index` in `buildInputs` with qualified references (`ocamlPackages.lablgtk3-sourceview3` and `ocamlPackages.ocp-index`).
+* Changed the usage of `buildDunePackage` to be explicitly accessed from `ocamlPackages` instead of using an inherited binding.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486102
+base-commit: d28674285cdb1d5e12bdf85d259816df0c267881
