@@ -1,48 +1,51 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "fsagbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam_p11: 0.3.1 -> 0.6.1
-Date: Mon, 02 Feb 2026 07:59:57 +0000
-Message-ID: <486187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam_p11: 0.3.1 -> 0.6.1
+Date: Mon, 02 Feb 2026 07:59:58 +0000
+Message-ID: <486187.patch.0d608ae588eb@nixpkgs.nixlore.dev>
+In-Reply-To: <486187@nixpkgs.nixlore.dev>
+References: <486187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486187/commits/0d608ae588eb9ad178d28cb2985489c7393dd1cd
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch was already merged in: https://github.com/OpenSC/pam_p11/pull/22. Removed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486187
-base-commit: 918f1983b2d242b52729ad80620277ae13d832e1
+ pkgs/by-name/pa/pam_p11/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pam_p11/package.nix b/pkgs/by-name/pa/pam_p11/package.nix
+index 4c6e1dfde2e9..b1506d664f92 100644
+--- a/pkgs/by-name/pa/pam_p11/package.nix
++++ b/pkgs/by-name/pa/pam_p11/package.nix
+@@ -12,26 +12,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pam_p11";
+-  version = "0.3.1";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "pam_p11";
+     rev = "pam_p11-${finalAttrs.version}";
+-    sha256 = "1caidy18rq5zk82d51x8vwidmkhwmanf3qm25x1yrdlbhxv6m7lk";
++    hash = "sha256-BYpZM+j0F5qtbkNdAk2qAczGTBlXe87FLBzKwp7fw7U=";
+   };
+ 
+-  patches = [
+-    # fix with openssl 3.x
+-    # https://github.com/OpenSC/pam_p11/pull/22
+-    (fetchpatch {
+-      name = "OpenSC-pam_p11-pull-22.patch";
+-      url = "https://github.com/OpenSC/pam_p11/compare/cd4eba2e921e1c2f93cde71922a76af99376246c...debd4f7acfaf998cfe4002e0be5c35ad9a9591b5.patch";
+-      excludes = [ ".github/build.sh" ];
+-      hash = "sha256-bm/agnBgvrr8L8yoGK4gzBqOGgsNWf9NIgcNJG7proE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
