@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openvino: 2025.2.1 -> 2025.4.2
-Date: Mon, 02 Feb 2026 03:25:30 +0000
-Message-ID: <483556.reopened.1770002730@nixpkgs.nixlore.dev>
+Date: Mon, 02 Feb 2026 03:26:37 +0000
+Message-ID: <483556.c3832707480@nixpkgs.nixlore.dev>
 In-Reply-To: <483556@nixpkgs.nixlore.dev>
 References: <483556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483556#issuecomment-3832707480
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+You also forgot to remove some inputs.
