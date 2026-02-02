@@ -1,27 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: set CXX for consistency
-Date: Mon, 02 Feb 2026 15:44:54 +0000
-Message-ID: <486298.rc2754994172@nixpkgs.nixlore.dev>
-In-Reply-To: <486298.rc2754985934@nixpkgs.nixlore.dev>
-References: <486298@nixpkgs.nixlore.dev> <486298.rc2754985934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 4.27.2 -> 4.27.5
+Date: Mon, 02 Feb 2026 15:45:20 +0000
+Message-ID: <486301.c3836004221@nixpkgs.nixlore.dev>
+In-Reply-To: <486301@nixpkgs.nixlore.dev>
+References: <486301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486298#discussion_r2754994172
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486301#issuecomment-3836004221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
-> @@ -6,9 +6,17 @@
-> [...]
-> +  # Avoid potential hard-to-debug linking issues by setting the C++
-> +  # compiler as well. It is not used by the Linux kernel, but can be
-> +  # used by modules. This avoids linking object files built with
-> +  # wrapped and unwrapped compilers.
-> +  #
-> +  # Besides clang, all C++ compilers we have, seem to offer g++, so we
-> +  # can simplify the check here.
-> +  "CXX=${lib.getExe' stdenv.cc.cc (if stdenv.cc.isClang then "clang++" else "g++")}"
+@techknowlogick wants to merge this PR.
 
-Maybe we could refactor this so compilers have a passthru attribute?  Otherwise we're duplicating this information in conditionals between here and cc-wrapper.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: techknowlogick is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
