@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.66.0 -> 0.70.1
-Date: Sat, 31 Jan 2026 22:26:04 +0000
-Message-ID: <468311.merged.1769898364@nixpkgs.nixlore.dev>
-In-Reply-To: <468311@nixpkgs.nixlore.dev>
-References: <468311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lychee: 0.21.0 -> 0.22.0-unstable-2025-12-05
+Date: Mon, 02 Feb 2026 09:19:35 +0000
+Message-ID: <468140.rc2753348063@nixpkgs.nixlore.dev>
+In-Reply-To: <468140.patch.4f9b3c25488c@nixpkgs.nixlore.dev>
+References: <468140@nixpkgs.nixlore.dev> <468140.patch.4f9b3c25488c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468140#discussion_r2753348063
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3b92ddd6da32c5cbb8b3c2d7a66007eb0ccf3b4.
+> diff --git a/pkgs/by-name/ly/lychee/package.nix b/pkgs/by-name/ly/lychee/package.nix
+> @@ -17,12 +17,13 @@ let
+>  in
+>  rustPlatform.buildRustPackage rec {
+>    pname = "lychee";
+> -  version = "0.21.0";
+> +  version = "0.22.0";
+
+I think this should use an unstable version instead: https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning
