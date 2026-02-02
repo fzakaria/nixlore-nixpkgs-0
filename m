@@ -1,42 +1,38 @@
 From: "DESPsyched" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] perlPackages.ConfigScoped: init at 0.22
-Date: Mon, 02 Feb 2026 10:56:56 +0000
-Message-ID: <486235.patch.e323ff0961b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] perlPackages.ObjectDestroyer: init at 2.02
+Date: Mon, 02 Feb 2026 10:56:57 +0000
+Message-ID: <486235.patch.1116450c9572@nixpkgs.nixlore.dev>
 In-Reply-To: <486235@nixpkgs.nixlore.dev>
 References: <486235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486235/commits/e323ff0961b73f69e6be5ab02085a35b041d2a6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486235/commits/1116450c9572078a0df51dd0e54755f23a750794
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1791abfe97d8..beb805a57588 100644
+index beb805a57588..cf102b8131e6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6135,6 +6135,30 @@ with self;
+@@ -26520,6 +26520,26 @@ with self;
      };
    };
  
-+  ConfigScoped = buildPerlModule rec {
-+    pname = "Config-Scoped";
-+    version = "0.22";
++  ObjectDestroyer = buildPerlPackage rec {
++    pname = "Object-Destroyer";
++    version = "2.02";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/G/GA/GAISSMAI/Config-Scoped-${version}.tar.gz";
-+      hash = "sha256-NQ2MdJJ2EwJNA0N0KPHs7bJ3Yq05PQ5yC3wDz6uBgSs=";
++      url = "mirror://cpan/authors/id/S/SI/SIMBABQUE/Object-Destroyer-${version}.tar.gz";
++      hash = "sha256-3BnVFtVuiYc9H3TSoCm+ixQ8zT1AinwcL+7angkVfYo=";
 +    };
-+    propagatedBuildInputs = [
-+      Error
-+      ParseRecDescent
-+    ];
 +    meta = {
-+      description = "Feature-rich configuration file parser";
++      description = "Make objects with circular references DESTROY normally";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -48,6 +44,6 @@ index 1791abfe97d8..beb805a57588 100644
 +    };
 +  };
 +
-   ConfigStd = buildPerlModule {
-     pname = "Config-Std";
-     version = "0.903";
+   ObjectEvent = buildPerlPackage rec {
+     pname = "Object-Event";
+     version = "1.23";
