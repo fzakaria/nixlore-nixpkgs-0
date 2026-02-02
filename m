@@ -1,50 +1,93 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] efitools: Fix cross-compile
-Date: Mon, 02 Feb 2026 07:47:27 +0000
-Message-ID: <486185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sbsigntool: Fix cross-compilation
+Date: Mon, 02 Feb 2026 07:47:28 +0000
+Message-ID: <486185.patch.abfe15ab4e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <486185@nixpkgs.nixlore.dev>
+References: <486185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486185/commits/abfe15ab4e7c0bf90a071d5bf59c21fc03db310f
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-both sbsigntool and efitool are failing to cross compile. these changes address the issues so that it can build with a cross setup. verified with:
-
-`nix build .#pkgsCross.aarch64-multiplatform.efitools`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+```
+> Running phase: configurePhase
+       > substituteStream() in derivation sbsigntool-aarch64-unknown-linux-gnu-0.9.5: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'configure.ac')
+       > lib/ccan.git/tools/create-ccan-tree: line 21: getopt: command not found
+       > Usage: create-ccan-tree [options] <outdir> <depends>...
+       >
+       > options:
+       >   -a, --copy-all         copy all files in module tree (not just sources
+       >                    required for build)
+       >   -b, --build-type=TYPE  generate build infrastructure of TYPE
+       >                          (one of 'make', 'make+config', 'automake', 'waf')
+       For full logs, run:
+```
+is the error before the changes to address the cross-compilation issues.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486185
-base-commit: 284afe6a71ce2e359676900558a949f0316b7c37
+ pkgs/by-name/sb/sbsigntool/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
+index e0b8a4451fd7..4721ada70681 100644
+--- a/pkgs/by-name/sb/sbsigntool/package.nix
++++ b/pkgs/by-name/sb/sbsigntool/package.nix
+@@ -10,6 +10,11 @@
+   libuuid,
+   gnu-efi,
+   libbfd,
++  util-linux,
++  buildPackages,
++  deterministic-host-uname,
++  # help2man runs host executables
++  withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     automake
+     pkg-config
+     help2man
++    util-linux # for getopt used by create-ccan-tree
++    deterministic-host-uname # build system incorrectly uses uname to determine host CPU
+   ];
+   buildInputs = [
+     openssl
+@@ -39,27 +46,25 @@ stdenv.mkDerivation (finalAttrs: {
+     gnu-efi
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
++  preConfigure = ''
++    substituteInPlace configure.ac --replace-fail "@@NIX_GNUEFI@@" "${gnu-efi}"
+ 
+-    substituteInPlace configure.ac --replace "@@NIX_GNUEFI@@" "${gnu-efi}"
+-
+-    lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size endian"
++    CC=${lib.getExe buildPackages.stdenv.cc} lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size endian"
+     touch AUTHORS
+     touch ChangeLog
+ 
+-    echo "SUBDIRS = lib/ccan src docs" >> Makefile.am
++    echo "SUBDIRS = lib/ccan src ${lib.optionalString withMan "docs"}" > Makefile.am
+ 
+     aclocal
+     autoheader
+     autoconf
+     automake --add-missing -Wno-portability
+-
+-    ./configure --prefix=$out
+-
+-    runHook postConfigure
+   '';
+ 
++  makeFlags = [
++    "AR=${stdenv.cc.targetPrefix}ar"
++  ];
++
+   meta = {
+     description = "Tools for maintaining UEFI signature databases";
+     homepage = "http://jk.ozlabs.org/docs/sbkeysync-maintaing-uefi-key-databases";
