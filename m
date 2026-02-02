@@ -1,53 +1,42 @@
-From: "Swarsel" <Swarsel@users.noreply.github.com>
+From: =?utf-8?q?Leon_Schwarz=C3=A4ugl?= <leon.schwarzaeugl@imba.oeaw.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oauth2-proxy: 7.14.0 -> 7.14.2; add maintainer
-Date: Mon, 02 Feb 2026 01:51:19 +0000
-Message-ID: <486125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] oauth2-proxy: 7.14.0 -> 7.14.2
+Date: Mon, 02 Feb 2026 01:51:20 +0000
+Message-ID: <486125.patch.075e30a3fa9c@nixpkgs.nixlore.dev>
+In-Reply-To: <486125@nixpkgs.nixlore.dev>
+References: <486125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486125/commits/075e30a3fa9c835bc11700ccde9fb49a03b69f0d
 X-GitHub-Login: Swarsel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/oauth2-proxy/oauth2-proxy/releases/tag/v7.14.2
-Diff: https://github.com/oauth2-proxy/oauth2-proxy/compare/v7.14.0...v7.14.2
-
-Critically, this fixes an issue with static upstream validation that currently prevents the service from starting when using static upstreams with certain values at default.
-
-edit: I also noticed the package currently has no maintainer and decided to adopt it
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486125
-base-commit: 3eee2234612b0818f0fbfbefe7cc4cd6e40fab7c
+ pkgs/by-name/oa/oauth2-proxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oa/oauth2-proxy/package.nix b/pkgs/by-name/oa/oauth2-proxy/package.nix
+index 3f36fb7fba00..98764ad79e0c 100644
+--- a/pkgs/by-name/oa/oauth2-proxy/package.nix
++++ b/pkgs/by-name/oa/oauth2-proxy/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "oauth2-proxy";
+-  version = "7.14.0";
++  version = "7.14.2";
+ 
+   src = fetchFromGitHub {
+     repo = "oauth2-proxy";
+     owner = "oauth2-proxy";
+-    sha256 = "sha256-lFyEfSOJwzuLgHnVGEUbLTWauboUYxBNF6iTV06vmOw=";
++    sha256 = "sha256-Er5AFAuG/F2G5un/VCZkRp6NXI259vFrhtL7NYySff8=";
+     rev = "v${version}";
+   };
+ 
+-  vendorHash = "sha256-HMuQSpUUnMmhsawy2PD8QONLRkJ1vi2LhJnYQzj/TJ4=";
++  vendorHash = "sha256-LAJx4PwGXNqQ5hGX33695JoQa/cJ8gnz0cYPjEmg72U=";
+ 
+   # Taken from https://github.com/oauth2-proxy/oauth2-proxy/blob/master/Makefile
+   ldflags = [ "-X github.com/oauth2-proxy/oauth2-proxy/v7/pkg/version.VERSION=v${version}" ];
