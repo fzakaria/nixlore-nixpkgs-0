@@ -1,42 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] ducker: 0.5.7 -> 0.6.1
-Date: Mon, 02 Feb 2026 11:34:56 +0000
-Message-ID: <486244.patch.c1917f401d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] hoppscotch: 25.12.1-0 -> 26.1.0-0
+Date: Mon, 02 Feb 2026 11:34:57 +0000
+Message-ID: <486244.patch.72990ca3edb5@nixpkgs.nixlore.dev>
 In-Reply-To: <486244@nixpkgs.nixlore.dev>
 References: <486244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/c1917f401d5b05e9f318f1fd549991c4354d2c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486244/commits/72990ca3edb572abaa1492fe0fe4f1deedab826d
 X-GitHub-Login: shaogme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/du/ducker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ho/hoppscotch/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/du/ducker/package.nix b/pkgs/by-name/du/ducker/package.nix
-index 921068303a59..665e3ec3a2e6 100644
---- a/pkgs/by-name/du/ducker/package.nix
-+++ b/pkgs/by-name/du/ducker/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "ducker";
--  version = "0.5.7";
-+  version = "0.6.1";
+diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
+index 71a9bdef3c4e..33f017d65713 100644
+--- a/pkgs/by-name/ho/hoppscotch/package.nix
++++ b/pkgs/by-name/ho/hoppscotch/package.nix
+@@ -8,22 +8,22 @@
  
-   src = fetchFromGitHub {
-     owner = "robertpsoane";
-     repo = "ducker";
-     tag = "v${version}";
--    sha256 = "sha256-e9L0K6dP0DjMpN0TDLkqu4wmff8cEfHmB7PRP+mQiR8=";
-+    sha256 = "sha256-mC6MWVg6T8w9YQvu1UDpiDplsoKb3UN+LFgzveBgyew=";
-   };
+ let
+   pname = "hoppscotch";
+-  version = "25.12.1-0";
++  version = "26.1.0-0";
  
--  cargoHash = "sha256-K76VDSqXSNxMGFBrtv5oV49IwvMu7rglmiYaWXR3fBE=";
-+  cargoHash = "sha256-DOH0fykhONoFtKZ4Mlgu8GLEQ6o5T1V9box1qG/pEQA=";
- 
-   meta = {
-     description = "Terminal app for managing docker containers, inspired by K9s";
+   src =
+     fetchurl
+       {
+         aarch64-darwin = {
+           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_aarch64.dmg";
+-          hash = "sha256-wz2CpBfLuma4CoPbBC7dROxaXZSvivdHn/TX40FakOU=";
++          hash = "sha256-ReLp+KxYzWmLWiCty/tgq9BNDF0iSDgoTHC6ExMaR2w=";
+         };
+         x86_64-darwin = {
+           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_x64.dmg";
+-          hash = "sha256-Bsn0PmmpiDbwtPq1WUsrbkn+MQ3BFZTnorukO0RpnzQ=";
++          hash = "sha256-MRDgJSHPQ4gRwKj6jOhWZRFq/opd1RPT0xPhKBYEjbI=";
+         };
+         x86_64-linux = {
+           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_linux_x64.AppImage";
+-          hash = "sha256-kCwlQdVpCRFPp1kcVaLLa6WHrrbuMo0JcqoCMBgtUGo=";
++          hash = "sha256-v99TjjDVqALwHhQjjZW1+/3FAR+kTb7Oj7udeewK/6Y=";
+         };
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
