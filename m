@@ -1,62 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zpp: 1.1.0 -> 1.1.1
-Date: Mon, 02 Feb 2026 11:11:09 +0000
-Message-ID: <486202.c3834482500@nixpkgs.nixlore.dev>
-In-Reply-To: <486202@nixpkgs.nixlore.dev>
-References: <486202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: move NIX_LDFLAGS into env for structuredAttrs
+Date: Mon, 02 Feb 2026 11:11:29 +0000
+Message-ID: <486100.rc2753814899@nixpkgs.nixlore.dev>
+In-Reply-To: <486100.rc2752928033@nixpkgs.nixlore.dev>
+References: <486100@nixpkgs.nixlore.dev> <486100.rc2752928033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486202#issuecomment-3834482500
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486100#discussion_r2753814899
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
+> @@ -172,10 +172,14 @@ stdenv.mkDerivation (finalAttrs: {
+>    enableParallelBuilding = true;
+>  
+>    # Fix linker error on Darwin (see https://trac.macports.org/ticket/61865)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486202`
-Commit: `1e4df9118dc38fe3cad7fff14bba85137236d42a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- pdi
-- zpp (python313Packages.zpp)
-- zpp.dist (python313Packages.zpp.dist)
-- python314Packages.zpp
-- python314Packages.zpp.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- pdi
-- zpp (python313Packages.zpp)
-- zpp.dist (python313Packages.zpp.dist)
-- python314Packages.zpp
-- python314Packages.zpp.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- zpp (python313Packages.zpp)
-- zpp.dist (python313Packages.zpp.dist)
-- python314Packages.zpp
-- python314Packages.zpp.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- zpp (python313Packages.zpp)
-- zpp.dist (python313Packages.zpp.dist)
-- python314Packages.zpp
-- python314Packages.zpp.dist
+Thanks for the review - fixed!
