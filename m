@@ -1,15 +1,27 @@
-From: "jtamagnan" <jtamagnan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] render-cli: init at 2.5.0
-Date: Mon, 02 Feb 2026 18:25:54 +0000
-Message-ID: <457928.c3836927863@nixpkgs.nixlore.dev>
-In-Reply-To: <457928@nixpkgs.nixlore.dev>
-References: <457928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datovka: 4.26.0 -> 4.28.0
+Date: Mon, 02 Feb 2026 23:43:28 +0000
+Message-ID: <457925.c3837853531@nixpkgs.nixlore.dev>
+In-Reply-To: <457925@nixpkgs.nixlore.dev>
+References: <457925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457928#issuecomment-3836927863
-X-GitHub-Login: jtamagnan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457925#issuecomment-3837853531
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything I can do to help this along? I see that this PR supersedes #440196 which was opened since September so some version of this PR has existed since then
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 457925`
+Commit: `6446996c9a96566e5ad03f278ca45bb69530942c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- datovka
