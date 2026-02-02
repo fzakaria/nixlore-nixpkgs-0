@@ -1,19 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox_decrypt: 1.1.1 -> 1.1.2
-Date: Mon, 02 Feb 2026 13:09:13 +0000
-Message-ID: <486232.r3739305171@nixpkgs.nixlore.dev>
-In-Reply-To: <486232@nixpkgs.nixlore.dev>
-References: <486232@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg-full-7.1.1 (regression on nixos-unstable)
+Date: Mon, 02 Feb 2026 13:11:02 +0000
+Message-ID: <486277.c3835040594@nixpkgs.nixlore.dev>
+In-Reply-To: <486277@nixpkgs.nixlore.dev>
+References: <486277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486232#pullrequestreview-3739305171
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486277#issuecomment-3835040594
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: unode <unode@users.noreply.github.com>
+ffmpeg-full builds fine on unstable, the issue is with handbrake's custome ffmpeg package.
