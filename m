@@ -1,17 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gg-jj:_0.29.0_=E2=86=92_0.37.2?=
-Date: Mon, 02 Feb 2026 17:24:58 +0000
-Message-ID: <486321.r3740899892@nixpkgs.nixlore.dev>
-In-Reply-To: <486321@nixpkgs.nixlore.dev>
-References: <486321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: fix build on clang
+Date: Mon, 02 Feb 2026 17:25:01 +0000
+Message-ID: <486335.r3740900104@nixpkgs.nixlore.dev>
+In-Reply-To: <486335@nixpkgs.nixlore.dev>
+References: <486335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486321#pullrequestreview-3740899892
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486335#pullrequestreview-3740900104
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 7680 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
