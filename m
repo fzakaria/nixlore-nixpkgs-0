@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sawjap: remove let binding and qualify references
-Date: Mon, 02 Feb 2026 06:28:50 +0000
-Message-ID: <486106.c3833223543@nixpkgs.nixlore.dev>
-In-Reply-To: <486106@nixpkgs.nixlore.dev>
-References: <486106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
+Date: Mon, 02 Feb 2026 06:29:44 +0000
+Message-ID: <486143.rc2752762686@nixpkgs.nixlore.dev>
+In-Reply-To: <486143.rc2752661798@nixpkgs.nixlore.dev>
+References: <486143@nixpkgs.nixlore.dev> <486143.rc2752661798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486106#issuecomment-3833223543
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2752762686
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding “clarity”, “maintainability”, and “consistency”, I think it is a step in the wrong direction. What are your actual motivations?
+> diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
+> @@ -61,41 +64,50 @@ let
+> [...]
+> -    inherit (nixosTests) mailpit;
+> -    version = testers.testVersion {
+> -      package = mailpit;
+> -      command = "mailpit version --no-release-check";
+> +  passthru = {
+> +    tests = {
+> +      inherit (nixosTests) mailpit;
+> +      version = testers.testVersion {
+
+Fair enough! Thanks
