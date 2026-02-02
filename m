@@ -1,50 +1,86 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] merve: init at 1.0.1
-Date: Mon, 02 Feb 2026 18:34:17 +0000
-Message-ID: <486355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] merve: init at 1.0.1
+Date: Mon, 02 Feb 2026 18:34:18 +0000
+Message-ID: <486355.patch.494442c82d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <486355@nixpkgs.nixlore.dev>
+References: <486355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486355/commits/494442c82d8c1deb6b681bfb3dc309131d4a8b4b
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/nodejs/merve/releases/tag/v1.0.1
-
-This is a new Node.js dependency.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486355
-base-commit: d844a3bc280fee349c892033977bb109dcdd543a
+ pkgs/by-name/me/merve/package.nix | 61 +++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/me/merve/package.nix
+
+diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
+new file mode 100644
+index 000000000000..64b60cf0b55f
+--- /dev/null
++++ b/pkgs/by-name/me/merve/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  simdutf,
++  gtest,
++  nix-update-script,
++  stdenv,
++  testers,
++  validatePkgConfig,
++  static ? stdenv.hostPlatform.isStatic,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "merve";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "nodejs";
++    repo = "merve";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-IqUpvnrbnsXlI//xRLbcseMFVLQrwdDCyW1oud3+Ekk=";
++  };
++
++  doCheck = true;
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
++    (lib.cmakeBool "MERVE_TESTING" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "MERVE_USE_SIMDUTF" true)
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    validatePkgConfig
++  ];
++  buildInputs = [
++    simdutf
++  ];
++  checkInputs = [
++    gtest
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
++  };
++
++  meta = {
++    description = "Lexer to extract named exports via analysis from CommonJS modules";
++    homepage = "https://github.com/nodejs/merve";
++    changelog = "https://github.com/nodejs/merve/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aduh95 ];
++    platforms = lib.platforms.all;
++    pkgConfigModules = [ "merve" ];
++  };
++})
