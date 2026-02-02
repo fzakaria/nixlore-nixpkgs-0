@@ -1,33 +1,17 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.xarray: fix disabled tests attribute & comments
-Date: Mon, 02 Feb 2026 08:51:12 +0000
-Message-ID: <486200.patch.ed6c681f8ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <486200@nixpkgs.nixlore.dev>
-References: <486200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha-agent: 1.14.4 -> 1.15.0
+Date: Mon, 02 Feb 2026 08:53:57 +0000
+Message-ID: <486193.r3738086611@nixpkgs.nixlore.dev>
+In-Reply-To: <486193@nixpkgs.nixlore.dev>
+References: <486193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486200/commits/ed6c681f8ebb73eb7f7e059e444307815d76a771
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486193#pullrequestreview-3738086611
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fixup to:
-https://github.com/NixOS/nixpkgs/commit/0871428740c879a3eef0f399e8265ab6947df500
----
- pkgs/development/python-modules/xarray/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index bba1c51cc8a5..ce462aba7332 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -102,6 +102,8 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTestPaths = [
-+    # The following 3 are reported upstream here:
-+    # https://github.com/pydata/xarray/issues/11051
-     "xarray/tests/test_dataarray.py::TestDataArray::test_curvefit_helpers" # Failed: DID NOT RAISE <class 'ValueError'>
-     "xarray/tests/test_duck_array_ops.py::test_extension_array_attr" # NotImplementedError: (CategoricalDtype(categories=['cat1', 'cat2', 'cat3'],...
-     "xarray/tests/test_variable.py::TestIndexVariable::test_concat_periods" # ValueError: Could not convert <xarray.IndexVariable 't' (t: 5)> Size: 40B
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
