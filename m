@@ -1,31 +1,27 @@
-From: "George Huebner" <george@feyor.sh>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: fix build on clang
-Date: Mon, 02 Feb 2026 17:20:23 +0000
-Message-ID: <486335.patch.c5881dd4e2f5@nixpkgs.nixlore.dev>
-In-Reply-To: <486335@nixpkgs.nixlore.dev>
-References: <486335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gg-jj:_0.29.0_=E2=86=92_0.37.2?=
+Date: Mon, 02 Feb 2026 17:24:51 +0000
+Message-ID: <486321.c3836623581@nixpkgs.nixlore.dev>
+In-Reply-To: <486321@nixpkgs.nixlore.dev>
+References: <486321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486335/commits/c5881dd4e2f5e46df34b1a2bdf9409504168991b
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486321#issuecomment-3836623581
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gd/gdb/package.nix b/pkgs/by-name/gd/gdb/package.nix
-index 8b1d613b8043..f0fc625aff49 100644
---- a/pkgs/by-name/gd/gdb/package.nix
-+++ b/pkgs/by-name/gd/gdb/package.nix
-@@ -159,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # subset of the platform description.
-     "--program-prefix=${targetPrefix}"
- 
--    (enableFeature true "werror")
-+    (enableFeature false "werror")
-     (enableFeature true "64-bit-bfd")
-     (enableFeature false "install-libbfd")
-     (enableFeature withTui "tui")
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486321`
+Commit: `67cd4f0b5d9bd2326da84bf074f69149a90c9f38`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gg-jj
