@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.apollographql.vscode-apollo: 2.6.4 -> 2.6.5
-Date: Mon, 02 Feb 2026 21:45:05 +0000
-Message-ID: <485651.r3741797594@nixpkgs.nixlore.dev>
-In-Reply-To: <485651@nixpkgs.nixlore.dev>
-References: <485651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plexapi: 4.17.2 -> 4.18.0
+Date: Mon, 02 Feb 2026 21:46:34 +0000
+Message-ID: <485659.r3741801544@nixpkgs.nixlore.dev>
+In-Reply-To: <485659@nixpkgs.nixlore.dev>
+References: <485659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485651#pullrequestreview-3741797594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485659#pullrequestreview-3741801544
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
