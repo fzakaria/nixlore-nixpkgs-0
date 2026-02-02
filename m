@@ -1,40 +1,27 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.134.0 -> 1.135.0
-Date: Mon, 02 Feb 2026 15:44:04 +0000
-Message-ID: <486309.patch.7f40e48c01c1@nixpkgs.nixlore.dev>
-In-Reply-To: <486309@nixpkgs.nixlore.dev>
-References: <486309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: set CXX for consistency
+Date: Mon, 02 Feb 2026 15:44:54 +0000
+Message-ID: <486298.rc2754994172@nixpkgs.nixlore.dev>
+In-Reply-To: <486298.rc2754985934@nixpkgs.nixlore.dev>
+References: <486298@nixpkgs.nixlore.dev> <486298.rc2754985934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486309/commits/7f40e48c01c1c893e1172da9a286c6d0d26e256f
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486298#discussion_r2754994172
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.135.0
-Changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.134.0...v1.135.0
----
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-flags.nix b/pkgs/os-specific/linux/kernel/common-flags.nix
+> @@ -6,9 +6,17 @@
+> [...]
+> +  # Avoid potential hard-to-debug linking issues by setting the C++
+> +  # compiler as well. It is not used by the Linux kernel, but can be
+> +  # used by modules. This avoids linking object files built with
+> +  # wrapped and unwrapped compilers.
+> +  #
+> +  # Besides clang, all C++ compilers we have, seem to offer g++, so we
+> +  # can simplify the check here.
+> +  "CXX=${lib.getExe' stdenv.cc.cc (if stdenv.cc.isClang then "clang++" else "g++")}"
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index 2840fd26da46..cc15b1ca0627 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.134.0";
-+  version = "1.135.0";
- 
-   src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-66iiAxm9vtBgDeZQ6g5B6uGTkv4k0nX3uTUEV6UwmWE=";
-+    hash = "sha256-sQjha7ZVR/hFllN+vWd58eVjLR70axtKqOYu4SelwQM=";
-   };
- 
-   vendorHash = null;
+Maybe we could refactor this so compilers have a passthru attribute?  Otherwise we're duplicating this information in conditionals between here and cc-wrapper.
