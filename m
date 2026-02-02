@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nezha-agent: 1.14.4 -> 1.15.0
-Date: Mon, 02 Feb 2026 09:11:43 +0000
-Message-ID: <486193.c3833889895@nixpkgs.nixlore.dev>
-In-Reply-To: <486193@nixpkgs.nixlore.dev>
-References: <486193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] openlist: 4.1.9 -> 4.1.10
+Date: Mon, 02 Feb 2026 09:11:44 +0000
+Message-ID: <486195.c3833889976@nixpkgs.nixlore.dev>
+In-Reply-To: <486195@nixpkgs.nixlore.dev>
+References: <486195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486193#issuecomment-3833889895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486195#issuecomment-3833889976
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
