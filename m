@@ -1,49 +1,46 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] apacheHttpd: add support for sd_notify
-Date: Mon, 02 Feb 2026 02:20:18 +0000
-Message-ID: <486129.patch.e5ca8bf60a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/httpd: use `Type=notify`
+Date: Mon, 02 Feb 2026 02:20:19 +0000
+Message-ID: <486129.patch.29190543f6ff@nixpkgs.nixlore.dev>
 In-Reply-To: <486129@nixpkgs.nixlore.dev>
 References: <486129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486129/commits/e5ca8bf60a4836ebf9cd9fa3be028d25df4c9e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486129/commits/29190543f6ff77e08e2a7dc3a57fed68380008b8
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../modules/services/web-servers/apache-httpd/default.nix  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 5228b019dbc3..43f3cd60b7e7 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -32,6 +32,8 @@
-   brotli,
-   luaSupport ? false,
-   lua5,
-+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
-+  systemdLibs,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -83,7 +85,8 @@ stdenv.mkDerivation rec {
-   ++ lib.optional luaSupport lua5
-   ++ lib.optional libxml2Support libxml2
-   ++ lib.optional http2Support nghttp2
--  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
-+  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv
-+  ++ lib.optional systemdSupport systemdLibs;
- 
-   postPatch = ''
-     sed -i config.layout -e "s|installbuilddir:.*|installbuilddir: $dev/share/build|"
-@@ -117,6 +120,7 @@ stdenv.mkDerivation rec {
-     (lib.withFeatureAs libxml2Support "libxml2" "${libxml2.dev}/include/libxml2")
-     (lib.enableFeature brotliSupport "brotli")
-     (lib.enableFeature http2Support "http2")
-+    (lib.enableFeature systemdSupport "systemd")
-     (lib.enableFeature luaSupport "lua")
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index a2474fcfa6f2..f102db4b3c0d 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -90,6 +90,7 @@ let
+     "unixd"
+     "slotmem_shm"
+     "socache_shmcb"
++    "systemd"
+     "mpm_${cfg.mpm}"
    ]
-   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+   ++ (if cfg.mpm == "prefork" then [ "cgi" ] else [ "cgid" ])
+@@ -992,12 +993,12 @@ in
+       '';
+ 
+       serviceConfig = {
+-        ExecStart = "@${pkg}/bin/httpd httpd -f /etc/httpd/httpd.conf";
+-        ExecStop = "${pkg}/bin/httpd -f /etc/httpd/httpd.conf -k graceful-stop";
++        ExecStart = "${pkg}/bin/httpd -D FOREGROUND -f /etc/httpd/httpd.conf";
+         ExecReload = "${pkg}/bin/httpd -f /etc/httpd/httpd.conf -k graceful";
++        KillMode = "mixed";
+         User = cfg.user;
+         Group = cfg.group;
+-        Type = "forking";
++        Type = "notify";
+         PIDFile = "${runtimeDir}/httpd.pid";
+         Restart = "always";
+         RestartSec = "5s";
