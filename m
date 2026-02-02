@@ -1,15 +1,15 @@
-From: "staslyakhov" <staslyakhov@users.noreply.github.com>
+From: "gamer191" <gamer191@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.chipsec: 1.13.19 -> 1.13.20
-Date: Mon, 02 Feb 2026 02:59:58 +0000
-Message-ID: <485526.c3832651071@nixpkgs.nixlore.dev>
-In-Reply-To: <485526@nixpkgs.nixlore.dev>
-References: <485526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: 2025.12.08 -> 2026.01.29
+Date: Mon, 02 Feb 2026 03:30:50 +0000
+Message-ID: <485127.c3832714904@nixpkgs.nixlore.dev>
+In-Reply-To: <485127@nixpkgs.nixlore.dev>
+References: <485127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485526#issuecomment-3832651071
-X-GitHub-Login: staslyakhov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485127#issuecomment-3832714904
+X-GitHub-Login: gamer191
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Just wondering why this change has been backported to the release-25.11 branch, but not the unstable branch?
