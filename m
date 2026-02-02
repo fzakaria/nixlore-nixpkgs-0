@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inxi: 3.3.39-1 -> 3.3.40-1
-Date: Mon, 02 Feb 2026 00:04:23 +0000
-Message-ID: <473287.merged.1769990663@nixpkgs.nixlore.dev>
-In-Reply-To: <473287@nixpkgs.nixlore.dev>
-References: <473287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoshimi: 2.3.5.2 -> 2.3.5.3
+Date: Mon, 02 Feb 2026 00:18:27 +0000
+Message-ID: <473280.c3832351698@nixpkgs.nixlore.dev>
+In-Reply-To: <473280@nixpkgs.nixlore.dev>
+References: <473280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473280#issuecomment-3832351698
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc8e90dbd0ecd711c9da18f6242096d97e31e20a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 473280`
+Commit: `7b03956c7ae3da5c5a49df26ed18ade36f392462`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yoshimi
