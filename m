@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: fix build on aarch64-linux
-Date: Mon, 02 Feb 2026 05:47:25 +0000
-Message-ID: <486143.rc2752661798@nixpkgs.nixlore.dev>
-In-Reply-To: <486143.patch.d648f4b35251@nixpkgs.nixlore.dev>
-References: <486143@nixpkgs.nixlore.dev> <486143.patch.d648f4b35251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: mark broken on x86_64-darwin
+Date: Mon, 02 Feb 2026 05:51:50 +0000
+Message-ID: <486138.merged.1770011510@nixpkgs.nixlore.dev>
+In-Reply-To: <486138@nixpkgs.nixlore.dev>
+References: <486138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486143#discussion_r2752661798
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486138
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mailpit/package.nix b/pkgs/by-name/ma/mailpit/package.nix
-> @@ -61,41 +64,50 @@ let
-> [...]
-> -    inherit (nixosTests) mailpit;
-> -    version = testers.testVersion {
-> -      package = mailpit;
-> -      command = "mailpit version --no-release-check";
-> +  passthru = {
-> +    tests = {
-> +      inherit (nixosTests) mailpit;
-> +      version = testers.testVersion {
-
-How about using versionCheckHook instead?
+Merged into master as 4cf06c54e9908ea1035cc01fdf2b130eeb02a5af.
