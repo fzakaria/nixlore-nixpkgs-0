@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25-11] nebula: 1.10.0 -> 1.10.2
-Date: Mon, 02 Feb 2026 02:46:16 +0000
-Message-ID: <485840.merged.1770000376@nixpkgs.nixlore.dev>
-In-Reply-To: <485840@nixpkgs.nixlore.dev>
-References: <485840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 17.0.2 -> 17.0.12
+Date: Mon, 02 Feb 2026 02:51:05 +0000
+Message-ID: <486051.merged.1770000665@nixpkgs.nixlore.dev>
+In-Reply-To: <486051@nixpkgs.nixlore.dev>
+References: <486051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485840
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8676f35549e84e2aab0e42404397ff9f479766d1.
+Merged into master as b563046979fa82046b98d9a1769d719ce9d855d7.
