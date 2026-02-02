@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moor: 2.10.2 -> 2.10.3
-Date: Mon, 02 Feb 2026 11:16:36 +0000
-Message-ID: <486237.merged.1770030996@nixpkgs.nixlore.dev>
-In-Reply-To: <486237@nixpkgs.nixlore.dev>
-References: <486237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.swift: 2.36.0 -> 2.37.0
+Date: Mon, 02 Feb 2026 11:17:51 +0000
+Message-ID: <486151.merged.1770031071@nixpkgs.nixlore.dev>
+In-Reply-To: <486151@nixpkgs.nixlore.dev>
+References: <486151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486237
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486151
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd0c40d89f7f6e577882bd71830f544ecd8ea5f4.
+Merged into master as 956edba9371ea300786649d4b72c061eb1f4566c.
