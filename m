@@ -1,27 +1,15 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vegafusion: init at 2.0.3
-Date: Mon, 02 Feb 2026 09:40:49 +0000
-Message-ID: <471473.rc2753431963@nixpkgs.nixlore.dev>
-In-Reply-To: <471473.rc2752151185@nixpkgs.nixlore.dev>
-References: <471473@nixpkgs.nixlore.dev> <471473.rc2752151185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_rt_{5_10, 5_15, 6_1, 6_6): drop; linuxKernel.kernels.linux_rt_{6_12, latest}: init; linuxKernel.kernels.linux_rt_latest: 6.6 -> 6.12
+Date: Mon, 02 Feb 2026 13:14:21 +0000
+Message-ID: <471091.c3835056029@nixpkgs.nixlore.dev>
+In-Reply-To: <471091@nixpkgs.nixlore.dev>
+References: <471091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471473#discussion_r2753431963
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471091#issuecomment-3835056029
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vegafusion/default.nix b/pkgs/development/python-modules/vegafusion/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    inherit src;
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-T/4k4ZWiO/AQvCxsbjyLMvV/zKq8ywy2rAQYMsJ73t4=";
-> +  };
-> +
-
-I'm afraid I don't understand what needs to be added and I need some more guidance. Is there any documentation/example I can have a look at?
+What's the reason not to just enable PREEMPT_RT in the default kernels?
