@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev26 -> 1.8.dev28
-Date: Mon, 02 Feb 2026 10:38:32 +0000
-Message-ID: <483611.c3834322954@nixpkgs.nixlore.dev>
-In-Reply-To: <483611@nixpkgs.nixlore.dev>
-References: <483611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] auto-patchelf: add --structured-logs feature, add test
+Date: Mon, 02 Feb 2026 11:11:58 +0000
+Message-ID: <483740.c3834486954@nixpkgs.nixlore.dev>
+In-Reply-To: <483740@nixpkgs.nixlore.dev>
+References: <483740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483611#issuecomment-3834322954
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483740#issuecomment-3834486954
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2762
+Oops, I thought it was already merged :blush:
