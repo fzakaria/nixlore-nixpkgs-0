@@ -1,17 +1,30 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdsfactory: 9.20.1 -> 9.32.1; python313Packages.kfactory: 2.0.0 -> 2.3.0
-Date: Mon, 02 Feb 2026 00:07:33 +0000
-Message-ID: <485393.c3832333787@nixpkgs.nixlore.dev>
-In-Reply-To: <485393@nixpkgs.nixlore.dev>
-References: <485393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.kfactory: 2.0.0 -> 2.3.0
+Date: Mon, 02 Feb 2026 00:27:51 +0000
+Message-ID: <485375.c3832368908@nixpkgs.nixlore.dev>
+In-Reply-To: <485375@nixpkgs.nixlore.dev>
+References: <485375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485393#issuecomment-3832333787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485375#issuecomment-3832368908
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As @drupol already said, if several changes **absolutely need** to happen simultaneously, then you should gather them in a single PR. If it's just a matter of order though, ask for review on the first PR (which should pass all the checks ofc) and leave the others as drafts mentioning the PRs it depends on.
+## `nixpkgs-review` result
 
-Yes, sorry. I think I can sort it out without a single PR. This one here depends on [kfactory](https://github.com/NixOS/nixpkgs/pull/485375) which I think can be merged. I converted this one here to a draft now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485375`
+Commit: `468d9b621d1af5955369e11be3faa9fdb07ea461`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.kfactory
+- python313Packages.kfactory.dist
