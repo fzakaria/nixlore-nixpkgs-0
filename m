@@ -1,22 +1,59 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: fix build on clang
-Date: Mon, 02 Feb 2026 17:42:16 +0000
-Message-ID: <486335.r3740978915@nixpkgs.nixlore.dev>
-In-Reply-To: <486335@nixpkgs.nixlore.dev>
-References: <486335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.25 -> 2.1.29
+Date: Mon, 02 Feb 2026 17:42:19 +0000
+Message-ID: <486337.c3836708940@nixpkgs.nixlore.dev>
+In-Reply-To: <486337@nixpkgs.nixlore.dev>
+References: <486337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486335#pullrequestreview-3740978915
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486337#issuecomment-3836708940
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 97 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto a57d341039d294b234df76c352f8d1cc10fd2ce7 0d9bcf8fec2f83dd29799e0201f5b31f130bd50d
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486337`
+Commit: [`e57280deada3429f77c33a0abec661a8c9cb482c`](https://github.com/NixOS/nixpkgs/commit/e57280deada3429f77c33a0abec661a8c9cb482c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e57280deada3429f77c33a0abec661a8c9cb482c..pull/486337/head))
+Merge: [`c90c9d13110da4152dd3599b04668db2a52bedab`](https://github.com/NixOS/nixpkgs/commit/c90c9d13110da4152dd3599b04668db2a52bedab)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21600655564
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
