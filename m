@@ -1,15 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigervnc: 1.15.0 -> 1.16.0, support building w0vncserver
-Date: Mon, 02 Feb 2026 16:11:09 +0000
-Message-ID: <485823.c3836164490@nixpkgs.nixlore.dev>
-In-Reply-To: <485823@nixpkgs.nixlore.dev>
-References: <485823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix broken-escape-string
+Date: Mon, 02 Feb 2026 16:26:53 +0000
+Message-ID: <485828.c3836268005@nixpkgs.nixlore.dev>
+In-Reply-To: <485828@nixpkgs.nixlore.dev>
+References: <485828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485823#issuecomment-3836164490
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485828#issuecomment-3836268005
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried it myself just now, and it seems to all build and function fine, i sadly cant test the wayland remote desktop myself since Niri doesnt have the RemoteDesktop protocol implement yet.
+The current approach is kinda non-extensible - yeah. Though there's precedent for it in TCL of all places. I guess that does kind of prove your point, since TCL isn't usually the best example of language design :)
