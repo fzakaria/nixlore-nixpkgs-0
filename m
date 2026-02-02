@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: improve networking.wireless chapter
-Date: Mon, 02 Feb 2026 16:23:19 +0000
-Message-ID: <483534.c3836244964@nixpkgs.nixlore.dev>
-In-Reply-To: <483534@nixpkgs.nixlore.dev>
-References: <483534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xen: general module improvements
+Date: Mon, 02 Feb 2026 20:08:49 +0000
+Message-ID: <483205.r3741536564@nixpkgs.nixlore.dev>
+In-Reply-To: <483205@nixpkgs.nixlore.dev>
+References: <483205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483534#issuecomment-3836244964
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483205#pullrequestreview-3741536564
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added mentions of `networking.wireless.enableHardening`. Tests will pass once https://github.com/NixOS/nixpkgs/pull/484382 is merged.
+Approved.
+
+All looks good to me, thanks!
+
+Reviewed-by: digitalrane <digitalrane@users.noreply.github.com>
