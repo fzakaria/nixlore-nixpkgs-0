@@ -1,19 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
-Date: Tue, 03 Feb 2026 19:04:49 +0000
-Message-ID: <484539.c3843118749@nixpkgs.nixlore.dev>
-In-Reply-To: <484539@nixpkgs.nixlore.dev>
-References: <484539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_mysql: set pname instead of name
+Date: Tue, 03 Feb 2026 19:35:08 +0000
+Message-ID: <484543.r3747191207@nixpkgs.nixlore.dev>
+In-Reply-To: <484543@nixpkgs.nixlore.dev>
+References: <484543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#issuecomment-3843118749
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484543#pullrequestreview-3747191207
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Yeah we can keep `name` that should work, my assumption was that the `ocaml${ocaml.version}` was already added at package set level thats why i removed it, but i seem to have made an incorrect assumption.
-> 
-> It's added at the `ocamlPackages.build*Package` level.
+Approved.
 
-This package does not make use of any special builder; it's using `stdenv.mkDerivation`.
+You can use `${finalAttrs.pname}` in the `url`.  Either way, this is fine by me.
+
+Reviewed-by: roconnor <roconnor@users.noreply.github.com>
