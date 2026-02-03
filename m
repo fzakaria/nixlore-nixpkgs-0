@@ -1,50 +1,51 @@
-From: "macbucheron1" <nathandeprat@hotmail.fr>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pacu: 1.6.0 -> 1.6.1
-Date: Tue, 03 Feb 2026 14:56:50 +0000
-Message-ID: <486580.patch.81f9032327f2@nixpkgs.nixlore.dev>
-In-Reply-To: <486580@nixpkgs.nixlore.dev>
-References: <486580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frankenphp: update github owner; add versionCheckHook, adopt
+Date: Tue, 03 Feb 2026 15:00:07 +0000
+Message-ID: <486566.c3841852369@nixpkgs.nixlore.dev>
+In-Reply-To: <486566@nixpkgs.nixlore.dev>
+References: <486566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486580/commits/81f9032327f24b29c45ed79de0332a9468c9ee7d
-X-GitHub-Login: Macbucheron1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486566#issuecomment-3841852369
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pacu/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result for [#486566](https://github.com/NixOS/nixpkgs/pull/486566)
 
-diff --git a/pkgs/by-name/pa/pacu/package.nix b/pkgs/by-name/pa/pacu/package.nix
-index 58243ee976ba..f9a9f1d4914e 100644
---- a/pkgs/by-name/pa/pacu/package.nix
-+++ b/pkgs/by-name/pa/pacu/package.nix
-@@ -13,7 +13,7 @@ let
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "pacu";
--  version = "1.6.0";
-+  version = "1.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -52,6 +52,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     sqlalchemy
-     sqlalchemy-utils
-     toml
-+    types-urllib3
-     typing-extensions
-     urllib3
-   ]);
-@@ -71,6 +72,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
-     # sAttributeError: module 'moto' has no attribute 'mock_s3'
-     "test_update"
-     "test_update_second_time"
-+
-+    # AttributeError: module 'moto' has no attribute 'mock_cognitoidp'
-+    "test_cognito__attack_minimal"
-+    "test_cognito__attack_sanity"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486566`
+Commit: [`6c7cbd8a3c24c25b8f067e04d5d665b9cc06dedb`](https://github.com/NixOS/nixpkgs/commit/6c7cbd8a3c24c25b8f067e04d5d665b9cc06dedb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c7cbd8a3c24c25b8f067e04d5d665b9cc06dedb..pull/486566/head))
+Merge: [`e734c97c05dea3bd747c41aa8166deab5770b20c`](https://github.com/NixOS/nixpkgs/commit/e734c97c05dea3bd747c41aa8166deab5770b20c)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21634519297
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- frankenphp
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- frankenphp
