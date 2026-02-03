@@ -1,51 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependabot-cli: 1.81.0 -> 1.82.0
-Date: Tue, 03 Feb 2026 07:09:05 +0000
-Message-ID: <486474.c3839504700@nixpkgs.nixlore.dev>
-In-Reply-To: <486474@nixpkgs.nixlore.dev>
-References: <486474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: 0.5.0 -> 0.6.0
+Date: Tue, 03 Feb 2026 07:13:36 +0000
+Message-ID: <486394.c3839524833@nixpkgs.nixlore.dev>
+In-Reply-To: <486394@nixpkgs.nixlore.dev>
+References: <486394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486474#issuecomment-3839504700
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486394#issuecomment-3839524833
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#486474](https://github.com/NixOS/nixpkgs/pull/486474)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 486474`
-Commit: [`bf054c3b81e6741a561444bfb7f91a9ab9d02de0`](https://github.com/NixOS/nixpkgs/commit/bf054c3b81e6741a561444bfb7f91a9ab9d02de0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf054c3b81e6741a561444bfb7f91a9ab9d02de0..pull/486474/head))
-Merge: [`c67ee4e355c1f0c24a811d6fa7c2651032ae0692`](https://github.com/NixOS/nixpkgs/commit/c67ee4e355c1f0c24a811d6fa7c2651032ae0692)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21620441467
+Command: `nixpkgs-review pr 486394`
+Commit: `ddd76027c31e4f1b92ff93a85e89227171db85c5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- dependabot-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dependabot-cli
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dependabot-cli
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- dependabot-cli
+- rcodesign
+- uutils-coreutils
+- uutils-coreutils-noprefix
