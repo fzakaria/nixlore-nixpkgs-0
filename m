@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix-tlspol: 1.8.24 -> 1.8.25
-Date: Tue, 03 Feb 2026 22:09:54 +0000
-Message-ID: <486706.patch.7c2ee9342ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <486706@nixpkgs.nixlore.dev>
-References: <486706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilitePlugins.*: add pname
+Date: Tue, 03 Feb 2026 22:10:07 +0000
+Message-ID: <486696.rc2761208664@nixpkgs.nixlore.dev>
+In-Reply-To: <486696.rc2761182856@nixpkgs.nixlore.dev>
+References: <486696@nixpkgs.nixlore.dev> <486696.rc2761182856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486706/commits/7c2ee9342ba21725ecfb5eb1ff4e9c46d71dacbe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486696#discussion_r2761208664
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01b3a93f5f57e205fce4292ea388a506f21d71a4)
----
- pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/reposilite/plugins.nix b/pkgs/by-name/re/reposilite/plugins.nix
+> @@ -18,9 +18,13 @@ makeScopeWithSplicing' {
+> [...]
+> -          { name, hash }:
+> +          {
+> +            name,
+> +            hash,
+> +          }:
+>            let
+>              inherit (reposilite) version;
+> +            pname = name;
 
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index dbb54faa4d5d..dec1fd300a1c 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "postfix-tlspol";
--  version = "1.8.24";
-+  version = "1.8.25";
- 
-   src = fetchFromGitHub {
-     owner = "Zuplu";
-     repo = "postfix-tlspol";
-     tag = "v${version}";
--    hash = "sha256-uWtpNdI4rbNEc3Ix0KMxwKEHtpDR7Atshut1DmPLxxc=";
-+    hash = "sha256-33kIgPQT/AXP+ZjBKcO+Ulzcxa5FbD4+Y3QHoHnzu10=";
-   };
- 
-   vendorHash = null;
+> Given the issue you linked mentioned repology and whatnot, I am led to believe this would make pname a nondescript plugin name
+
+Repology adds a prefix depending on what package sets packages are in for nixpkgs.
