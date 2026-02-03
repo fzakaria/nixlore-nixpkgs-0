@@ -1,27 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pay-respects: 0.7.9 -> 0.7.10
-Date: Tue, 03 Feb 2026 14:46:14 +0000
-Message-ID: <486575.c3841770174@nixpkgs.nixlore.dev>
-In-Reply-To: <486575@nixpkgs.nixlore.dev>
-References: <486575@nixpkgs.nixlore.dev>
+Subject: nixos/nextcloud: Should the module allow specifying the password salt and instance secret?
+Date: Tue, 03 Feb 2026 14:48:56 +0000
+Message-ID: <486577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486575#issuecomment-3841770174
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486577
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A Nextcloud community member just contributed https://github.com/nextcloud/server/pull/57978 which allows configuring the password salt and instance secret during installation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Should the NixOS module provide options to make use of these new flags? It would also be possible to read them from `services.nextcloud.settings` where they would be specified for use after installation, without adding any new options.
 
-Command: `nixpkgs-review pr 486575`
-Commit: `cf088cabea6f4ee40a163a4e43ede2977240b7c6`
+CC @bachp @britter @dotlambda @Ma27
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pay-respects
+GitHub: https://github.com/NixOS/nixpkgs/issues/486577
