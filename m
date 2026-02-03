@@ -1,98 +1,51 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatpak: Fix segfault in NixOS custom font mounting code
-Date: Tue, 03 Feb 2026 12:36:34 +0000
-Message-ID: <486549.patch.ab616b9ef8d6@nixpkgs.nixlore.dev>
-In-Reply-To: <486549@nixpkgs.nixlore.dev>
-References: <486549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.1.8 -> 2026.2.1
+Date: Tue, 03 Feb 2026 12:39:34 +0000
+Message-ID: <486494.c3841076610@nixpkgs.nixlore.dev>
+In-Reply-To: <486494@nixpkgs.nixlore.dev>
+References: <486494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486549/commits/ab616b9ef8d6d185a902a88677c590963a600515
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486494#issuecomment-3841076610
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my systems there is a path in the fonts list that looks like
-/nix/store/<hash>-<font>.ttf. The previous code assumed that every font path
-contains at least one more slash which isn't the case here.
+## `nixpkgs-review` result
 
-The code matched on the / after the $out path of the derivation:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-/nix/store/<hash>-<name>/share/X11/fonts/...
-                        ^
+Command: `nixpkgs-review pr 486494`
+Commit: [`df69c71e3e5f11b65011bd3a8baa423d5257c11b`](https://github.com/NixOS/nixpkgs/commit/df69c71e3e5f11b65011bd3a8baa423d5257c11b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df69c71e3e5f11b65011bd3a8baa423d5257c11b..pull/486494/head))
+Merge: [`3460ca07ce4e070e74b615df2d446a82c79e03fa`](https://github.com/NixOS/nixpkgs/commit/3460ca07ce4e070e74b615df2d446a82c79e03fa)
 
-That slash only exists if the font lives in a subdirectory, which
-isn't strictly required. In my case I've a few font files that are
-located at /nix/store/<hash>-<name>.ttf and are assembled into a
-folder as symlinks. (See example below)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/21628652307
 
-Any attempt at calling realpath(3) on them (potentially recursively)
-will result in the single file entry in the store being returned.
-
-Whenever that font is being loaded flatpak segfaulted like so:
-
-```
-(gdb) bt
-#0  0x00005583b3673763 in get_nix_closure ()
-#1  0x00005583b3673711 in get_nix_closure ()
-#2  0x00005583b36737dc in add_nix_store_symlink_targets ()
-#3  0x00005583b36749a8 in add_font_path_args ()
-#4  0x00005583b367b3f4 in flatpak_run_app ()
-#5  0x00005583b35e4f08 in flatpak_builtin_run ()
-#6  0x00005583b35a5970 in main ()
-(gdb) x/5i $rip
-=> 0x5583b3673763 <get_nix_closure+307>:	movb   $0x0,(%rax)
-   0x5583b3673766 <get_nix_closure+310>:	call   0x5583b35a46a0 <g_hash_table_add@plt>
-   0x5583b367376b <get_nix_closure+315>:	jmp    0x5583b3673699 <get_nix_closure+105>
-   0x5583b3673770 <get_nix_closure+320>:	xor    %edi,%edi
-   0x5583b3673772 <get_nix_closure+322>:	lea    0x30475(%rip),%rsi        # 0x5583b36a3bee
-(gdb) x/s $rsi
-0x5583e92d2180:	"/nix/store/<hash>-A.ttf"
-(gdb) print $rax
-$1 = 0
-```
-
-RAX pointing to 0 here corresponds to the pointer `p` in the source
-code. So the code attempted to dereference a null pointer as no further
-slash (the return value of strchr(3)) could be found.
-
-The modification in this commit ensures that we check for `p != 0` so
-we don't run into this situation again.
-
-Adding the path to the closure will still be done, even if no further
-slash can be found, as that still points to a valid store path.
-
-----
-
-Nix code for custom fonts:
-
-```nix
-let
-  files = [
-    ./A.ttf
-    ./B.ttf
-  ];
-in
-runCommandNoCC "custom-fonts" {} ''
-  mkdir -p $out/share/fonts/truetype
-  cd $out/share/fonts/truetype
-  ${ lib.concatStringsSep "\n" (map (file: "ln -s ${file} ${baseNameOf file}") files)}
-''
-```
 ---
- pkgs/by-name/fl/flatpak/fix-fonts-icons.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch b/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
-index 31a96d88b7dd..c94d7a84f4c9 100644
---- a/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
-+++ b/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
-@@ -15,7 +15,7 @@ index 94ad013..5c9f55e 100644
- +      realpath(source_path, path);
- +      if (g_str_has_prefix(path, "/nix/store/"))
- +        {
--+          *strchr(path + strlen("/nix/store/"), '/') = 0;
-++          char * const p = strchr(path + strlen("/nix/store/"), '/'); if (p != 0) *p = 0;
- +          g_hash_table_add(closure, g_steal_pointer (&path));
- +        }
- +    }
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
