@@ -1,57 +1,60 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdotool: fix build using upstream patch
-Date: Tue, 03 Feb 2026 13:18:09 +0000
-Message-ID: <485686.r3745221391@nixpkgs.nixlore.dev>
-In-Reply-To: <485686@nixpkgs.nixlore.dev>
-References: <485686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.0 -> 4.14.1
+Date: Tue, 03 Feb 2026 13:27:54 +0000
+Message-ID: <485768.c3841326021@nixpkgs.nixlore.dev>
+In-Reply-To: <485768@nixpkgs.nixlore.dev>
+References: <485768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485686#pullrequestreview-3745221391
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485768#issuecomment-3841326021
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for fixing this!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## `nixpkgs-review` result for [#485686](https://github.com/NixOS/nixpkgs/pull/485686)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 485686`
-Commit: [`475ed21c86157799372c0558d971349599b69fb7`](https://github.com/NixOS/nixpkgs/commit/475ed21c86157799372c0558d971349599b69fb7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/475ed21c86157799372c0558d971349599b69fb7..pull/485686/head))
-Merge: [`f5c92aeacd9c69ae4b8609c3a2e380891b74c6fe`](https://github.com/NixOS/nixpkgs/commit/f5c92aeacd9c69ae4b8609c3a2e380891b74c6fe)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/21631385765
+Command: `nixpkgs-review pr 485768 --package python314Packages.testcontainers --package python3Packages.testcontainers`
+Commit: `1dafd0ff52a34d03fc3503cf78f4626d94de0414`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- kdotool
+- python314Packages.testcontainers
+- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- kdotool
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- kdotool
+- python314Packages.testcontainers
+- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- kdotool
+- python314Packages.testcontainers
+- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python314Packages.testcontainers
+- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
+- python3Packages.testcontainers
+- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
