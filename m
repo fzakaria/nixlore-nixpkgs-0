@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] treewide: move NIX_LDFLAGS into env for structuredAttrs (a-k)
-Date: Tue, 03 Feb 2026 16:04:35 +0000
-Message-ID: <485489.r3746148626@nixpkgs.nixlore.dev>
-In-Reply-To: <485489@nixpkgs.nixlore.dev>
-References: <485489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsies: 2026.01.03 -> 2026.01.26
+Date: Tue, 03 Feb 2026 16:14:11 +0000
+Message-ID: <485394.c3842256381@nixpkgs.nixlore.dev>
+In-Reply-To: <485394@nixpkgs.nixlore.dev>
+References: <485394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485489#pullrequestreview-3746148626
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485394#issuecomment-3842256381
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Urgh I always get it wrong.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
