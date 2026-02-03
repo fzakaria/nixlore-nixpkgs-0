@@ -1,34 +1,28 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrPlugins: set pname
-Date: Tue, 03 Feb 2026 22:40:26 +0000
-Message-ID: <486728.patch.51f01600e7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <486728@nixpkgs.nixlore.dev>
-References: <486728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.14.14 -> 0.15.0
+Date: Tue, 03 Feb 2026 22:40:46 +0000
+Message-ID: <486654.c3844135729@nixpkgs.nixlore.dev>
+In-Reply-To: <486654@nixpkgs.nixlore.dev>
+References: <486654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486728/commits/51f01600e7b93ae64e55670bbdffd1ac10d4dce3
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486654#issuecomment-3844135729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/plugins.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+@bengsparks wants to merge this PR.
 
-diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
-index a6e98470e40b..944c8302b6fa 100644
---- a/pkgs/applications/video/vdr/plugins.nix
-+++ b/pkgs/applications/video/vdr/plugins.nix
-@@ -13,8 +13,9 @@ let
-   mkPlugin =
-     name:
-     stdenv.mkDerivation {
--      name = "vdr-${name}-${vdr.version}";
--      inherit (vdr) src;
-+      pname = name;
-+      inherit (vdr) src version;
-+
-       buildInputs = [ vdr ];
-       preConfigure = "cd PLUGINS/src/${name}";
-       installFlags = [ "DESTDIR=$(out)" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-nixos) for merge (#306934)
