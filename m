@@ -1,32 +1,24 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uni-vga: set pname
-Date: Tue, 03 Feb 2026 23:09:01 +0000
-Message-ID: <486743.patch.477955de6385@nixpkgs.nixlore.dev>
-In-Reply-To: <486743@nixpkgs.nixlore.dev>
-References: <486743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] archisteamfarm: rename, move to by-name
+Date: Tue, 03 Feb 2026 23:10:04 +0000
+Message-ID: <486744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486743/commits/477955de6385ed1b3b98cca9513aed8a265e5828
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/uni-vga/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485695.
 
-diff --git a/pkgs/by-name/un/uni-vga/package.nix b/pkgs/by-name/un/uni-vga/package.nix
-index a2b8a12da10f..5295e49b1fe2 100644
---- a/pkgs/by-name/un/uni-vga/package.nix
-+++ b/pkgs/by-name/un/uni-vga/package.nix
-@@ -11,7 +11,8 @@
- }:
- 
- stdenv.mkDerivation {
--  name = "uni-vga";
-+  pname = "uni-vga";
-+  version = "0-unstable-2002-10-31";
- 
-   src = fetchurl {
-     url = "http://www.inp.nsk.su/~bolkhov/files/fonts/univga/uni-vga.tgz";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486744
+base-commit: 3dd0c2d6ae393d61a082c693dca1990627533ddc
