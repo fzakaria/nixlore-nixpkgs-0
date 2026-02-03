@@ -1,56 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyxxd: 1.3.8 -> 1.3.10
-Date: Tue, 03 Feb 2026 07:04:13 +0000
-Message-ID: <486485.patch.ab082af08248@nixpkgs.nixlore.dev>
-In-Reply-To: <486485@nixpkgs.nixlore.dev>
-References: <486485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 7.3.0 -> 8.0.2; add ngi team
+Date: Tue, 03 Feb 2026 07:08:25 +0000
+Message-ID: <486313.c3839500557@nixpkgs.nixlore.dev>
+In-Reply-To: <486313@nixpkgs.nixlore.dev>
+References: <486313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486485/commits/ab082af0824844f5389c54d0d231cbc67a0452d7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486313#issuecomment-3839500557
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/xyproto/tinyxxd/compare/v1.3.8...v1.3.10
----
- pkgs/by-name/ti/tinyxxd/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/ti/tinyxxd/package.nix b/pkgs/by-name/ti/tinyxxd/package.nix
-index df2f55197c10..2dc0d8342afa 100644
---- a/pkgs/by-name/ti/tinyxxd/package.nix
-+++ b/pkgs/by-name/ti/tinyxxd/package.nix
-@@ -2,30 +2,21 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   installShellFiles,
-   vim,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyxxd";
--  version = "1.3.8";
-+  version = "1.3.10";
- 
-   src = fetchFromGitHub {
-     repo = "tinyxxd";
-     owner = "xyproto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ePLqbcwlqBK/x645Yf5pgHSCtBSd3mqktAHhomxU3dM=";
-+    hash = "sha256-DrAwUwaiEnaOCo0YLXSaAJDEyBJ4t7mVxEarDSO6XeU=";
-   };
- 
--  patches = [
--    # Darwin fails to build due to the warning from the unused `-fno-plt` being turned into an error.
--    (fetchpatch2 {
--      url = "https://github.com/xyproto/tinyxxd/commit/63ee0f4a03b06ded1eb531129240a4f0880a41dc.patch?full_index=1";
--      hash = "sha256-sZG7hZUmF0PK2TYcUfHXTz2VCwe5Ba6cm3CVJ9aA2SQ=";
--    })
--  ];
--
-   nativeBuildInputs = [ installShellFiles ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
+I'm also pinging @hoh. Since you tested the previous release, perhaps you'd also like to test this one as well?
