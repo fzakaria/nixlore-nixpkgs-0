@@ -1,24 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support/node/build-npm-package: enable structuredAttrs
-Date: Tue, 03 Feb 2026 11:23:51 +0000
-Message-ID: <471597.rc2758590095@nixpkgs.nixlore.dev>
-In-Reply-To: <471597.rc2669823229@nixpkgs.nixlore.dev>
-References: <471597@nixpkgs.nixlore.dev> <471597.rc2669823229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/websurfx: init module
+Date: Tue, 03 Feb 2026 13:59:28 +0000
+Message-ID: <471684.rc2759231955@nixpkgs.nixlore.dev>
+In-Reply-To: <471684.patch.b99f23b3f606@nixpkgs.nixlore.dev>
+References: <471684@nixpkgs.nixlore.dev> <471684.patch.b99f23b3f606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471597#discussion_r2758590095
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#discussion_r2759231955
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-> @@ -6,6 +6,9 @@ npmConfigHook() {
->      # Use npm patches in the nodejs package
->      export NIX_NODEJS_BUILDNPMPACKAGE=1
->      export prefetchNpmDeps="@prefetchNpmDeps@"
-> +    # Make npmDeps available as an environment variable to @prefetchNpmDeps@
-> +    # when __structuredAttrs is enabled
-> +    export npmDeps
+> diff --git a/nixos/modules/services/web-apps/websurfx.nix b/nixos/modules/services/web-apps/websurfx.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.settings.port;
+> +    services = {
+> +      redis.servers.websurfx =
+> +        assert lib.assertMsg (
+> +          !cfg.redis.enable || (cfg.redis.port != cfg.settings.port)
+> +        ) "The websurfx redis and settings port need to differ.";
 
-Ran into a different error: `outputHash` is used as an environment variable as well when the executable is invoked via `fetchNpmDeps` (along with more commonly used variables such as `SSL_CERT_FILE`). It doesn't seem particularly clean to pass it as an argument into `get_url`.
+I think you should use the dedicated NixOS module field `assertions`, see https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/games/minecraft-server.nix#L315-L323.
