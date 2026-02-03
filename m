@@ -1,15 +1,284 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various repart image simplifications
-Date: Tue, 03 Feb 2026 14:04:51 +0000
-Message-ID: <485954.c3841530088@nixpkgs.nixlore.dev>
-In-Reply-To: <485954@nixpkgs.nixlore.dev>
-References: <485954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.0 -> 4.14.1
+Date: Tue, 03 Feb 2026 14:08:29 +0000
+Message-ID: <485768.c3841552073@nixpkgs.nixlore.dev>
+In-Reply-To: <485768@nixpkgs.nixlore.dev>
+References: <485768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954#issuecomment-3841530088
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485768#issuecomment-3841552073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, I just wanted to point out a valid use case for not wanting to minimize. The default value in the module shouldn't be a problem for that, so all good there.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485768`
+Commit: `1dafd0ff52a34d03fc3503cf78f4626d94de0414`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 258 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- crewai (python313Packages.crewai)
+- crewai.dist (python313Packages.crewai.dist)
+- gpt-cli
+- gpt-cli.dist
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- litellm
+- litellm.dist
+- litestar (python313Packages.litestar)
+- litestar.dist (python313Packages.litestar.dist)
+- mcp-nixos
+- mcp-nixos.dist
+- mcp-proxy
+- mcp-proxy.dist
+- mistral-vibe
+- mistral-vibe.dist
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- oterm
+- oterm.dist
+- pentestgpt
+- pentestgpt.dist
+- powerview
+- powerview.dist
+- python313Packages.aio-pika
+- python313Packages.aio-pika.dist
+- python313Packages.aiohomeconnect
+- python313Packages.aiohomeconnect.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.claude-agent-sdk
+- python313Packages.claude-agent-sdk.dist
+- python313Packages.clu
+- python313Packages.clu.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.django-mcp-server
+- python313Packages.django-mcp-server.dist
+- python313Packages.dm-sonnet
+- python313Packages.dm-sonnet.dist
+- python313Packages.executorch
+- python313Packages.executorch.dist
+- python313Packages.fastapi-mcp
+- python313Packages.fastapi-mcp.dist
+- python313Packages.fastmcp
+- python313Packages.fastmcp.dist
+- python313Packages.fireworks-ai
+- python313Packages.fireworks-ai.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.httpx-sse
+- python313Packages.httpx-sse.dist
+- python313Packages.kserve
+- python313Packages.kserve.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-fireworks.dist
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mistralai.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.llm-command-r
+- python313Packages.llm-command-r.dist
+- python313Packages.llm-grok
+- python313Packages.llm-grok.dist
+- python313Packages.llm-mistral
+- python313Packages.llm-mistral.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mcp
+- python313Packages.mcp.dist
+- python313Packages.mcpadapt
+- python313Packages.mcpadapt.dist
+- python313Packages.mlcroissant
+- python313Packages.mlcroissant.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.openai-agents
+- python313Packages.openai-agents.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- semgrep (python313Packages.semgrep)
+- semgrep.dist (python313Packages.semgrep.dist)
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.sse-starlette
+- python313Packages.sse-starlette.dist
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-datasets.dist
+- python313Packages.testcontainers
+- python313Packages.testcontainers.dist
+- python313Packages.torchrl
+- python313Packages.torchrl.dist
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+- python313Packages.trino-python-client
+- python313Packages.trino-python-client.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vllm
+- python313Packages.vllm.dist
+- python313Packages.weaviate-client
+- python313Packages.weaviate-client.dist
+- whispers (python313Packages.whispers)
+- whispers.dist (python313Packages.whispers.dist)
+- python314Packages.aio-pika
+- python314Packages.aio-pika.dist
+- python314Packages.aiohomeconnect
+- python314Packages.aiohomeconnect.dist
+- python314Packages.apache-beam
+- python314Packages.apache-beam.dist
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk.dist
+- python314Packages.cohere
+- python314Packages.cohere.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.django-mcp-server
+- python314Packages.django-mcp-server.dist
+- python314Packages.fastapi-mcp
+- python314Packages.fastapi-mcp.dist
+- python314Packages.fireworks-ai
+- python314Packages.fireworks-ai.dist
+- python314Packages.gradio
+- python314Packages.gradio.dist
+- python314Packages.httpx-sse
+- python314Packages.httpx-sse.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-fireworks.dist
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mistralai.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-sdk.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
+- python314Packages.lida
+- python314Packages.lida.dist
+- python314Packages.litestar
+- python314Packages.litestar.dist
+- python314Packages.llm-command-r
+- python314Packages.llm-command-r.dist
+- python314Packages.llm-grok
+- python314Packages.llm-grok.dist
+- python314Packages.llm-mistral
+- python314Packages.llm-mistral.dist
+- python314Packages.llmx
+- python314Packages.llmx.dist
+- python314Packages.mcp
+- python314Packages.mcp.dist
+- python314Packages.mcpadapt
+- python314Packages.mcpadapt.dist
+- python314Packages.mlcroissant
+- python314Packages.mlcroissant.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.openai-agents
+- python314Packages.openai-agents.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
+- python314Packages.semgrep
+- python314Packages.semgrep.dist
+- python314Packages.smolagents
+- python314Packages.smolagents.dist
+- python314Packages.sse-starlette
+- python314Packages.sse-starlette.dist
+- python314Packages.testcontainers
+- python314Packages.testcontainers.dist
+- python314Packages.trino-python-client
+- python314Packages.trino-python-client.dist
+- python314Packages.txtai
+- python314Packages.txtai.dist
+- python314Packages.weaviate-client
+- python314Packages.weaviate-client.dist
+- python314Packages.whispers
+- python314Packages.whispers.dist
+- rembg
+- rembg.dist
+- route-detect
+- route-detect.dist
+- swaggerhole
+- swaggerhole.dist
+- tests.home-assistant-component-tests.home_connect
+- tests.home-assistant-component-tests.mcp
+- tests.home-assistant-component-tests.mcp_server
+- vectorcode
+- vectorcode.dist
+- vimPlugins.vectorcode-nvim
+- vllm
+- vllm.dist
