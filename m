@@ -1,24 +1,19 @@
-From: "neobrain" <neobrain@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: Check that mitmCache.updateScript is run from a valid location
-Date: Tue, 03 Feb 2026 18:42:41 +0000
-Message-ID: <486373.c3843027318@nixpkgs.nixlore.dev>
-In-Reply-To: <486373@nixpkgs.nixlore.dev>
-References: <486373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove fricklerhandwerk from ngi team
+Date: Tue, 03 Feb 2026 18:45:49 +0000
+Message-ID: <486529.r3746989192@nixpkgs.nixlore.dev>
+In-Reply-To: <486529@nixpkgs.nixlore.dev>
+References: <486529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486373#issuecomment-3843027318
-X-GitHub-Login: neobrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486529#pullrequestreview-3746989192
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if this meaningfully applies here, but...
+Approved.
 
----
+Thanks for cleaning up :)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486373`
-Commit: `9019cfda0e8966afe5ce0de9917ef44776986bc9`
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
