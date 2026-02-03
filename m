@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazysql: 0.4.6 -> 0.4.7
-Date: Tue, 03 Feb 2026 12:43:10 +0000
-Message-ID: <486552.patch.bd270087271c@nixpkgs.nixlore.dev>
-In-Reply-To: <486552@nixpkgs.nixlore.dev>
-References: <486552@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_0.2.0-beta_=E2=86=92_0.2.1-beta?=
+Date: Tue, 03 Feb 2026 12:44:00 +0000
+Message-ID: <486526.c3841096994@nixpkgs.nixlore.dev>
+In-Reply-To: <486526@nixpkgs.nixlore.dev>
+References: <486526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486552/commits/bd270087271cd280ef3422543a3d61f330ac7891
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486526#issuecomment-3841096994
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazysql/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index bf3edc36ce0c..2f4da4a053d0 100644
---- a/pkgs/by-name/la/lazysql/package.nix
-+++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "lazysql";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "jorgerojas26";
-     repo = "lazysql";
-     rev = "v${version}";
--    hash = "sha256-kEGUPlFCU2kKgVJHobVP+DFmAcMc/ZDP+u0w03DnhSo=";
-+    hash = "sha256-TJ09n/j0othys0ygbjqbbTp74j/lxoee6DWQjDL5f6M=";
-   };
- 
-   vendorHash = "sha256-FbAt/HsjoxqAKWQqqWN2xuyyTG2Ic4DcyEU4O0rjpQE=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486526`
+Commit: [`03810cacf087a4ae75d1eb3c3d3816b5f4cde499`](https://github.com/NixOS/nixpkgs/commit/03810cacf087a4ae75d1eb3c3d3816b5f4cde499) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03810cacf087a4ae75d1eb3c3d3816b5f4cde499..pull/486526/head))
+Merge: [`4234b3b81f6cda5b9560ae2c2f550f226da52aca`](https://github.com/NixOS/nixpkgs/commit/4234b3b81f6cda5b9560ae2c2f550f226da52aca)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/21630484349
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixtamal
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixtamal
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixtamal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nixtamal
