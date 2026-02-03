@@ -1,27 +1,31 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilitePlugins.*: add pname
+Subject: [PATCH 2/4] chickenPackages_4.egg2nix: set pname instead of name
 Date: Tue, 03 Feb 2026 21:46:38 +0000
-Message-ID: <486696.rc2761139833@nixpkgs.nixlore.dev>
-In-Reply-To: <486696.patch.346ae7147c5c@nixpkgs.nixlore.dev>
-References: <486696@nixpkgs.nixlore.dev> <486696.patch.346ae7147c5c@nixpkgs.nixlore.dev>
+Message-ID: <486698.patch.fb01fb642e58@nixpkgs.nixlore.dev>
+In-Reply-To: <486698@nixpkgs.nixlore.dev>
+References: <486698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486696#discussion_r2761139833
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486698/commits/fb01fb642e58d6b6b8bde483fecdd0b7730aade3
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reposilite/plugins.nix b/pkgs/by-name/re/reposilite/plugins.nix
-> @@ -18,9 +18,13 @@ makeScopeWithSplicing' {
-> [...]
-> -          { name, hash }:
-> +          {
-> +            name,
-> +            hash,
-> +          }:
->            let
->              inherit (reposilite) version;
-> +            pname = "reposilite-plugin-${name}";
+---
+ pkgs/development/compilers/chicken/4/egg2nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Some plugin systems in Nix use the prefix, some don't. Not sure which one is better here.
+diff --git a/pkgs/development/compilers/chicken/4/egg2nix.nix b/pkgs/development/compilers/chicken/4/egg2nix.nix
+index 2adb096e2099..41c2635ffd21 100644
+--- a/pkgs/development/compilers/chicken/4/egg2nix.nix
++++ b/pkgs/development/compilers/chicken/4/egg2nix.nix
+@@ -9,7 +9,7 @@
+ # the tarball. Is there a nicer way than duplicating code?
+ 
+ eggDerivation rec {
+-  name = "egg2nix-${version}";
++  pname = "egg2nix";
+   version = "0.5";
+ 
+   src = fetchFromGitHub {
