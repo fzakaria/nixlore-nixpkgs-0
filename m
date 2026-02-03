@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] quickjs{,-ng}: react to CVE-2026-1144 and CVE-2026-1145
-Date: Tue, 03 Feb 2026 07:58:02 +0000
-Message-ID: <486490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quickjs-ng: fix CVE-2026-1144, CVE-2026-1145
+Date: Tue, 03 Feb 2026 07:58:03 +0000
+Message-ID: <486490.patch.5b75f9a2c947@nixpkgs.nixlore.dev>
+In-Reply-To: <486490@nixpkgs.nixlore.dev>
+References: <486490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486490/commits/5b75f9a2c947707a676f4abba73ccc79213e090b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484886.
+These vulnerabilities affect quickjs-ng 0.11.0 and earlier:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+- CVE-2026-1145: heap-based buffer overflow in js_typed_array_constructor_ta
+  https://github.com/quickjs-ng/quickjs/issues/1305
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+- CVE-2026-1144: use-after-free in Atomics Ops Handler
+  https://github.com/quickjs-ng/quickjs/issues/1301
+  https://github.com/quickjs-ng/quickjs/issues/1302
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Apply upstream patches as no new release is available yet.
 
+(cherry picked from commit b06212255ad4d5aa90958cb57d086708e34ffc45)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486490
-base-commit: 6aa101eaf73edadc02587037eb252aed294de8ed
+ pkgs/by-name/qu/quickjs-ng/package.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/qu/quickjs-ng/package.nix b/pkgs/by-name/qu/quickjs-ng/package.nix
+index a96fd2804048..97f82aac0d16 100644
+--- a/pkgs/by-name/qu/quickjs-ng/package.nix
++++ b/pkgs/by-name/qu/quickjs-ng/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   stdenv,
+   testers,
+   texinfo,
+@@ -18,6 +19,24 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Mb0YyxTWU6a8HFTVBmlJ5yGEDmjKXHqTSszAvb8Y01U=";
+   };
+ 
++  patches = [
++    # CVE-2026-1145: Fix heap buffer overflow in js_typed_array_constructor_ta
++    # https://github.com/quickjs-ng/quickjs/issues/1305
++    (fetchpatch {
++      name = "CVE-2026-1145.patch";
++      url = "https://github.com/quickjs-ng/quickjs/commit/53aebe66170d545bb6265906fe4324e4477de8b4.patch";
++      hash = "sha256-PObMEqIush07mQ7YcoFUJ3rXitOlEU0tCsgVi6P2zW0=";
++    })
++    # CVE-2026-1144: Fix OOB access in atomic ops
++    # https://github.com/quickjs-ng/quickjs/issues/1301
++    # https://github.com/quickjs-ng/quickjs/issues/1302
++    (fetchpatch {
++      name = "CVE-2026-1144.patch";
++      url = "https://github.com/quickjs-ng/quickjs/commit/ea3e9d77454e8fc9cb3ef3c504e9c16af5a80141.patch";
++      hash = "sha256-ph6U+Mz7gxR4RWEtc+XU5fO6qjApQTqqW5dzwnOqTdc=";
++    })
++  ];
++
+   outputs = [
+     "out"
+     "bin"
