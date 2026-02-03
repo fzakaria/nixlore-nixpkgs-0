@@ -1,54 +1,30 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] noctalia-shell: 4.3.0 -> 4.4.1
-Date: Tue, 03 Feb 2026 20:57:12 +0000
-Message-ID: <486679.patch.191fd76a8a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] noctalia-shell: add meta.changelog
+Date: Tue, 03 Feb 2026 20:57:13 +0000
+Message-ID: <486679.patch.5a7103bc9140@nixpkgs.nixlore.dev>
 In-Reply-To: <486679@nixpkgs.nixlore.dev>
 References: <486679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486679/commits/191fd76a8a05cf16f8646069622cd3b77c9a87de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486679/commits/5a7103bc9140faeefaaa900a45487f06f0d3bcd9
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/noctalia-shell/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/noctalia-shell/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-index a4e2a474ca73..57e6b8e6aed5 100644
+index 57e6b8e6aed5..2475dc3d3c74 100644
 --- a/pkgs/by-name/no/noctalia-shell/package.nix
 +++ b/pkgs/by-name/no/noctalia-shell/package.nix
-@@ -19,6 +19,7 @@
-   wget,
-   gpu-screen-recorder,
-   python3,
-+  wayland-scanner,
+@@ -110,6 +110,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   passthru.updateScript = nix-update-script { };
  
-   # calendar support
-   evolution-data-server,
-@@ -64,13 +65,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "noctalia-shell";
--  version = "4.3.0";
-+  version = "4.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "noctalia-dev";
-     repo = "noctalia-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u+M2dCw9PznZTgn51DwHpX4VcU9ZC9Acub7qKhCpr3c=";
-+    hash = "sha256-ozr4zO+T7o7FkPRTLpAymnb3K9+hc9OIN1lq0i5oWbs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -100,6 +101,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   preFixup = ''
-     qtWrapperArgs+=(
-       --prefix PATH : ${lib.makeBinPath runtimeDeps}
-+      --prefix XDG_DATA_DIRS : ${wayland-scanner}/share
-       --add-flags "-p $out/share/noctalia-shell"
-       ${lib.optionalString calendarSupport "--prefix GI_TYPELIB_PATH : ${giTypelibPath}"}
-     )
+   meta = {
++    changelog = "https://github.com/noctalia-dev/noctalia-shell/releases/tag/v${finalAttrs.version}";
+     description = "Sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell";
+     homepage = "https://github.com/noctalia-dev/noctalia-shell";
+     license = lib.licenses.mit;
