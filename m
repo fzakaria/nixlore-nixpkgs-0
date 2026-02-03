@@ -1,89 +1,70 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: fix darwin build
-Date: Tue, 03 Feb 2026 02:13:07 +0000
-Message-ID: <486275.c3838489646@nixpkgs.nixlore.dev>
-In-Reply-To: <486275@nixpkgs.nixlore.dev>
-References: <486275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] arti: 1.9.0 -> 2.0.0, add self as maintainer
+Date: Tue, 03 Feb 2026 02:15:21 +0000
+Message-ID: <486461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486275#issuecomment-3838489646
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486461
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#486275](https://github.com/NixOS/nixpkgs/pull/486275)
+Release announcement: https://blog.torproject.org/arti_2_0_0_released/
+Changelog: https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.0.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I've also added myself as a maintainer, as I'm interested in this package and use it regularly. I also made the last few package updates, in addition to this one: #460918 and #467316.
 
-Command: `nixpkgs-review pr 486275`
-Commit: [`27110f76c877531f80c145562d2b096a2ef943cc`](https://github.com/NixOS/nixpkgs/commit/27110f76c877531f80c145562d2b096a2ef943cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27110f76c877531f80c145562d2b096a2ef943cc..pull/486275/head))
-Merge: [`6685161d31560b5804835cac2abfe547a145b80d`](https://github.com/NixOS/nixpkgs/commit/6685161d31560b5804835cac2abfe547a145b80d)
+Tested:
+- With Tor Browser to connect to clearnet sites and onion services. (x86_64-linux)
+  - command: `arti proxy -p 9150` and then `TOR_PROVIDER=none TOR_SOCKS_PORT=9150 tor-browser`
+- `curl` with Arti as a SOCKS5 proxy for clearnet access (x86_64-linux)
+  - command: `arti proxy -p 9052` and then `curl --socks5-hostname localhost:9052 https://check.torproject.org/api/ip`
+- `curl` with Arti as a SOCKS5 proxy for onion service access (x86_64-linux)
+  - command: `arti proxy -p 9052` and then `curl --socks5-hostname localhost:9052 http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/`
+- Running a regular onion service (aarch64-linux)
+- Running an onion service with restricted discovery/client authorization (aarch64-linux)
 
-Logs: https://github.com/rebmit/nixpkgs-review-gha/actions/runs/21613892753
+**Backporting:** I'm not entirely sure if this can be backported. The biggest breakages are to users of `arti` as a library, which we don't support in Nixpkgs; we only ship the binary. However, there are a few removals of long-deprecated (notably, well before the release of 25.11) behavior:
+
+>  - Removed the long-deprecated `proxy.socks_port` and `proxy.dns_port` configuration options. Use `proxy.socks_listen` and `dns_listen` instead. ([!3622](https://gitlab.torproject.org/tpo/core/arti/-/merge_requests/3622))
+>  - Removed legacy syntax for specifying directory authorities. The current syntax is documented in the [example configuration](https://gitlab.torproject.org/tpo/core/arti/-/blob/df5fba75c61001b07115776518f95bcb4d51681c/crates/arti/src/arti-example-config.toml#L449-484). ([!3597](https://gitlab.torproject.org/tpo/core/arti/-/merge_requests/3597))
+
+Thus, if we did want to backport it (e.g. to make potential future security update backports easier), I think it's probably fine for us to do so. However, I'll leave this up to the judgement of the package maintainers/committers who are more familiar with the policy.
+
+~~Either way, #486454 should be merged, which backports the v1.7.0 → v1.9.0 update (and a minor test improvement) to release-25.11.~~ EDIT: done
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- element-desktop
-
----
-
-Error logs: `x86_64-darwin`
-
-element-desktop
-<pre>  • installing native dependencies  arch=x64
-  • completed installing native dependencies
-  • packaging       platform=darwin arch=x64 electron=39.4.0 appOutDir=dist/mac
-  • using custom unpacked Electron distribution  electronDist=electron-dist
-  • copying unpacked Electron  source=/nix/build/nix-20664-182759212/source/electron-dist/Electron.app destination=/nix/build/nix-20664-182759212/source/dist/mac/Electron.app
-  • could not find package matching version  pkgName=@types/node version=^22.10.3 parentPath=/nix/build/nix-20664-182759212/source/node_modules/png-to-ico
-  • could not find package matching version  pkgName=@types/pg-pool version=2.0.6 parentPath=/nix/build/nix-20664-182759212/source/node_modules/@opentelemetry/instrumentation-pg
-  ⨯ Failed to check actool version. Is Xcode 26 or higher installed? See output of the `actool --version` CLI command for more details.  failedTask=build stackTrace=Error: Failed to check actool version. Is Xcode 26 or higher installed? See output of the `actool --version` CLI command for more details.
-    at Object.&lt;anonymous&gt; (/nix/build/nix-20664-182759212/source/node_modules/app-builder-lib/src/util/macosIconComposer.ts:15:38)
-    at Module._compile (node:internal/modules/cjs/loader:1761:14)
-    at Object..js (node:internal/modules/cjs/loader:1893:10)
-    at Module.load (node:internal/modules/cjs/loader:1481:32)
-    at Module._load (node:internal/modules/cjs/loader:1300:12)
-    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
-    at Module.require (node:internal/modules/cjs/loader:1504:12)
-    at require (node:internal/modules/helpers:152:16)
-    at Object.&lt;anonymous&gt; (/nix/build/nix-20664-182759212/source/node_modules/app-builder-lib/src/platformPackager.ts:51:1)
-error Command failed with exit code 1.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- element-desktop
-
----
-
-Error logs: `aarch64-darwin`
-
-element-desktop
-<pre>  • installing native dependencies  arch=arm64
-  • completed installing native dependencies
-  • packaging       platform=darwin arch=arm64 electron=39.4.0 appOutDir=dist/mac-arm64
-  • using custom unpacked Electron distribution  electronDist=electron-dist
-  • copying unpacked Electron  source=/nix/build/nix-4049-3935720960/source/electron-dist/Electron.app destination=/nix/build/nix-4049-3935720960/source/dist/mac-arm64/Electron.app
-  • could not find package matching version  pkgName=@types/node version=^22.10.3 parentPath=/nix/build/nix-4049-3935720960/source/node_modules/png-to-ico
-  • could not find package matching version  pkgName=@types/pg-pool version=2.0.6 parentPath=/nix/build/nix-4049-3935720960/source/node_modules/@opentelemetry/instrumentation-pg
-  ⨯ Failed to check actool version. Is Xcode 26 or higher installed? See output of the `actool --version` CLI command for more details.  failedTask=build stackTrace=Error: Failed to check actool version. Is Xcode 26 or higher installed? See output of the `actool --version` CLI command for more details.
-    at Object.&lt;anonymous&gt; (/nix/build/nix-4049-3935720960/source/node_modules/app-builder-lib/src/util/macosIconComposer.ts:15:38)
-    at Module._compile (node:internal/modules/cjs/loader:1761:14)
-    at Object..js (node:internal/modules/cjs/loader:1893:10)
-    at Module.load (node:internal/modules/cjs/loader:1481:32)
-    at Module._load (node:internal/modules/cjs/loader:1300:12)
-    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
-    at Module.require (node:internal/modules/cjs/loader:1504:12)
-    at require (node:internal/modules/helpers:152:16)
-    at Object.&lt;anonymous&gt; (/nix/build/nix-4049-3935720960/source/node_modules/app-builder-lib/src/platformPackager.ts:51:1)
-error Command failed with exit code 1.
-info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/486461
+base-commit: 3e5e6780de35016e4027bcce36406a93e320914b
