@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_budgie-desktop_10.9.4_=E2=86=92_10.10?=
-Date: Tue, 03 Feb 2026 15:43:35 +0000
-Message-ID: <478998.closed.1770133415@nixpkgs.nixlore.dev>
-In-Reply-To: <478998@nixpkgs.nixlore.dev>
-References: <478998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yara-x: 1.10.0 -> 1.12.0
+Date: Tue, 03 Feb 2026 17:23:40 +0000
+Message-ID: <478742.merged.1770139420@nixpkgs.nixlore.dev>
+In-Reply-To: <478742@nixpkgs.nixlore.dev>
+References: <478742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478998
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478742
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d2ffd02e0af29d73d5f24838b9c4d8e6168e0794.
