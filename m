@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-temp: 0.3.5 -> 0.4.0
-Date: Tue, 03 Feb 2026 07:34:29 +0000
-Message-ID: <486430.merged.1770104069@nixpkgs.nixlore.dev>
-In-Reply-To: <486430@nixpkgs.nixlore.dev>
-References: <486430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
+Date: Tue, 03 Feb 2026 07:38:09 +0000
+Message-ID: <486323.r3743520005@nixpkgs.nixlore.dev>
+In-Reply-To: <486323@nixpkgs.nixlore.dev>
+References: <486323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486430
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#pullrequestreview-3743520005
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e087df6821ec4159c1ebf695797f85eace9f43.
+I think I found a better solution that doesn't involve pulling in a huge Cargo.lock file into nixpkgs: https://github.com/numtide/llm-agents.nix/pull/2245/changes/66c684ec49a5b9805ddd86bcb402177f7f563071
