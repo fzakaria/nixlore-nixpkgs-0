@@ -1,55 +1,23 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: fix build in darwin sandbox
-Date: Tue, 03 Feb 2026 14:12:02 +0000
-Message-ID: <486453.c3841570086@nixpkgs.nixlore.dev>
-In-Reply-To: <486453@nixpkgs.nixlore.dev>
-References: <486453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add pname and version
+Date: Tue, 03 Feb 2026 14:12:35 +0000
+Message-ID: <486470.rc2759295465@nixpkgs.nixlore.dev>
+In-Reply-To: <486470.rc2759248646@nixpkgs.nixlore.dev>
+References: <486470@nixpkgs.nixlore.dev> <486470.rc2759248646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486453#issuecomment-3841570086
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486470#discussion_r2759295465
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -4,6 +4,8 @@ let
+>  
+>      argsStdenv@{
+>        name ? "stdenv",
+> +      pname ? name,
+> +      version ? lib.trivial.version,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 486453`
-Commit: [`b093fe18975351e86656cfc32780642c6d62bc57`](https://github.com/NixOS/nixpkgs/commit/b093fe18975351e86656cfc32780642c6d62bc57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b093fe18975351e86656cfc32780642c6d62bc57..pull/486453/head))
-Merge: [`4ff1df83f80262a7ec982e9e6ee73d6fc2da4ae9`](https://github.com/NixOS/nixpkgs/commit/4ff1df83f80262a7ec982e9e6ee73d6fc2da4ae9)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21633020869
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gopls
-- ycmd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gopls
-- ycmd
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gopls
-- ycmd
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- gopls
-- ycmd
+`lib.trivial.version` was @Sigmanificient's idea in #486003, which I thought was very appropriate for these internal Nixpkgs components. As for `cc.version`, I don't know whether that's the best idea, as some other `stdenv`s for unrelated frameworks that don't use C still bundle a C compiler as they use the default `stdenv` instead of `noCC`. `lib.trivial.version` is a pretty neutral choice overall.
