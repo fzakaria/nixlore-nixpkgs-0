@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: z3
-Date: Tue, 03 Feb 2026 17:21:24 +0000
-Message-ID: <486491.c3842622907@nixpkgs.nixlore.dev>
-In-Reply-To: <486491@nixpkgs.nixlore.dev>
-References: <486491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependabot-cli: 1.81.0 -> 1.82.0
+Date: Tue, 03 Feb 2026 17:57:39 +0000
+Message-ID: <486474.merged.1770141459@nixpkgs.nixlore.dev>
+In-Reply-To: <486474@nixpkgs.nixlore.dev>
+References: <486474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486491#issuecomment-3842622907
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486474
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador Unfortunately I cannot reproduce this crash. Do you mind applying the above PR (z3/#8264) as a patch and see if that solves it?
+Merged into master as b5c3bd6715d213d5831639425324590a8b6dc682.
