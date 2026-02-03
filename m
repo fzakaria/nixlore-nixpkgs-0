@@ -1,15 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: move top level override into package.nix
-Date: Tue, 03 Feb 2026 02:02:38 +0000
-Message-ID: <485704.merged.1770084158@nixpkgs.nixlore.dev>
-In-Reply-To: <485704@nixpkgs.nixlore.dev>
-References: <485704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb: ignore unused_assignments warnings in libflux dependency
+Date: Tue, 03 Feb 2026 02:12:33 +0000
+Message-ID: <485941.c3838486095@nixpkgs.nixlore.dev>
+In-Reply-To: <485941@nixpkgs.nixlore.dev>
+References: <485941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485704
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941#issuecomment-3838486095
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21ffc00e245eae57d8ed20cb7df4207714988b8f.
+Thanks, i was just looking into this when i discovered your PR :)
+
+(as well as #486196 :D)
+
+Not quite sure what changed that this is broken now.
+
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.influxdb.x86_64-linux
+
+https://hydra.nixos.org/build/319733916
+https://hydra.nixos.org/build/320474978
