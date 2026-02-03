@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayscriber: 0.9.9 -> 0.9.9.1
-Date: Tue, 03 Feb 2026 07:32:08 +0000
-Message-ID: <486299.merged.1770103928@nixpkgs.nixlore.dev>
-In-Reply-To: <486299@nixpkgs.nixlore.dev>
-References: <486299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtools: 2.110.0 -> 2.112.0
+Date: Tue, 03 Feb 2026 07:32:23 +0000
+Message-ID: <486462.closed.1770103943@nixpkgs.nixlore.dev>
+In-Reply-To: <486462@nixpkgs.nixlore.dev>
+References: <486462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486299
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486462
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20ab2a71c472332b5366d7094c44e1effe9b206f.
+Closed without merging.
