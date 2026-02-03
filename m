@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/resolved: resurrect extraConfig as a deprecated option
-Date: Tue, 03 Feb 2026 22:24:56 +0000
-Message-ID: <481484.c3844032418@nixpkgs.nixlore.dev>
-In-Reply-To: <481484@nixpkgs.nixlore.dev>
-References: <481484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
+Date: Tue, 03 Feb 2026 23:03:31 +0000
+Message-ID: <481461.c3844276533@nixpkgs.nixlore.dev>
+In-Reply-To: <481461@nixpkgs.nixlore.dev>
+References: <481461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481484#issuecomment-3844032418
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461#issuecomment-3844276533
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I guess anyone tracking unstable who can easily update their config will already have switched. So can we get this in now?
+If there are no more suggestions, I'll land this in 48 hours
