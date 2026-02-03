@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archisteamfarm: rename, move to by-name
-Date: Tue, 03 Feb 2026 23:10:06 +0000
-Message-ID: <485695.c3844298706@nixpkgs.nixlore.dev>
-In-Reply-To: <485695@nixpkgs.nixlore.dev>
-References: <485695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: 0.8.0 -> 0.10.12
+Date: Tue, 03 Feb 2026 23:38:30 +0000
+Message-ID: <485590.rc2761510173@nixpkgs.nixlore.dev>
+In-Reply-To: <485590.patch.3406be4938f1@nixpkgs.nixlore.dev>
+References: <485590@nixpkgs.nixlore.dev> <485590.patch.3406be4938f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485695#issuecomment-3844298706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485590#discussion_r2761510173
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #486744
+> diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
+> @@ -8,16 +8,16 @@
+> [...]
+> +  version = "0.10.12";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Chocapikk";
+>      repo = "wpprobe";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-Cu0Bs9oDD/OAKASLXsLPve0e92PoHUaLmk6C+VDIaCU=";
+> +    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+
+```suggestion
+    hash = "sha256-fIPgWHPAjMQcKvH8fJhQUx08JfUfhOZAHSQCZ4YKK3k=";
+```
