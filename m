@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deps-fnl: init at 0.2.5
-Date: Tue, 03 Feb 2026 22:11:08 +0000
-Message-ID: <484809.rc2761212687@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 22:11:37 +0000
+Message-ID: <484809.rc2761214234@nixpkgs.nixlore.dev>
 In-Reply-To: <484809.patch.492dc3645108@nixpkgs.nixlore.dev>
 References: <484809@nixpkgs.nixlore.dev> <484809.patch.492dc3645108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484809#discussion_r2761212687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484809#discussion_r2761214234
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/de/deps-fnl/package.nix b/pkgs/by-name/de/deps-fnl/package.nix
 > @@ -0,0 +1,42 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "deps.fnl";
-> +  version = "0.2.5";
+> +      --replace-fail '#!/usr/bin/env fennel' '#!${luaPackages.fennel}/fennel*/fennel/*/bin/fennel'
+> +    chmod +x $out/bin/deps
 > +
-> +  src = fetchFromGitLab {
-> +    owner = "andreyorst";
-> +    repo = "deps.fnl";
-> +    rev = version;
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "A dependency and a PATH manager for Fennel";
 
 ```suggestion
-    tag = version;
+    description = "Dependency and a PATH manager for Fennel";
 ```
