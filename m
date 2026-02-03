@@ -1,78 +1,17 @@
-From: "Victor Nova" <lostfreeman@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonnet: upgrade build to .NET 10 SDK
-Date: Tue, 03 Feb 2026 16:58:43 +0000
-Message-ID: <486605.patch.e8c92f13ea93@nixpkgs.nixlore.dev>
-In-Reply-To: <486605@nixpkgs.nixlore.dev>
-References: <486605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ArchiSteamFarm: 6.3.1.4 -> 6.3.1.6
+Date: Tue, 03 Feb 2026 17:00:25 +0000
+Message-ID: <486600.r3746448061@nixpkgs.nixlore.dev>
+In-Reply-To: <486600@nixpkgs.nixlore.dev>
+References: <486600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486605/commits/e8c92f13ea9301db298e84b333a2263220758549
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486600#pullrequestreview-3746448061
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pythonnet/default.nix      | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index 2c566ac1fba5..8c22e5b767a7 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -2,10 +2,11 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  pythonAtLeast,
-   pytestCheckHook,
-   pycparser,
-   psutil,
--  dotnet-sdk_6,
-+  dotnet-sdk_10,
-   buildDotnetModule,
-   clr-loader,
-   setuptools,
-@@ -28,24 +29,39 @@ let
-     projectFile = "src/runtime/Python.Runtime.csproj";
-     testProjectFile = "src/testing/Python.Test.csproj";
-     nugetDeps = ./deps.json;
--    dotnet-sdk = dotnet-sdk_6;
-+    dotnet-sdk = dotnet-sdk_10;
-   };
- in
- buildPythonPackage {
-   inherit pname version src;
- 
-+  disabled = pythonAtLeast "3.14";
-+
-   pyproject = true;
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+
-+    # .NET SDK 10 uses a newer toolchain that triggers NonCopyableAnalyzer failures
-+    # in this release; disable analyzers for the Nix build to keep the package building.
-+    substituteInPlace Directory.Build.props \
-+      --replace-fail '</PropertyGroup>' $'  <RunAnalyzers>false</RunAnalyzers>\n  </PropertyGroup>'
-+
-+    # Tests (run with --runtime=coreclr) need a CoreCLR target; net6.0 requires a
-+    # runtime that isn't shipped with the .NET 10 SDK, so target net10.0 instead.
-+    substituteInPlace src/testing/Python.Test.csproj \
-+      --replace-fail 'netstandard2.0;net6.0' 'netstandard2.0;net10.0'
-+
-+    substituteInPlace tests/conftest.py \
-+      --replace-fail '        # fw = "net6.0"' '        fw = "net10.0"'
-   '';
- 
-   buildInputs = dotnet-build.nugetDeps;
- 
-   nativeBuildInputs = [
-     setuptools
--    dotnet-sdk_6
-+    dotnet-sdk_10
-   ];
- 
-   propagatedBuildInputs = [
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
