@@ -1,33 +1,51 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cockpit: plugins python versions collision
-Date: Tue, 03 Feb 2026 19:22:53 +0000
-Message-ID: <486590.c3843201380@nixpkgs.nixlore.dev>
-In-Reply-To: <486590@nixpkgs.nixlore.dev>
-References: <486590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.14.14 -> 0.15.0
+Date: Tue, 03 Feb 2026 19:23:31 +0000
+Message-ID: <486654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486590#issuecomment-3843201380
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486654
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An overlay like this should work as a temporary workaround:
+## Things done
 
-```nix
-final: prev: {
-  cockpit = prev.cockpit.override {
-    python3Packages = final.python312Packages;
-  };
-}
-```
+Diff: https://github.com/astral-sh/ruff/compare/0.14.14...0.15.0
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.0
 
-Or alternatively just set it as the Cockpit package:
+cc @bengsparks
 
-```nix
-{
-  services.cockpit.package = pkgs.cockpit.override {
-    python3Packages = pkgs.python312Packages;
-  };
-}
-```
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486654
+base-commit: efa1f07eb63b688765d3f4f19bb75c4b050bf2ce
