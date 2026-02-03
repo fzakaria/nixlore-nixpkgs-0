@@ -1,41 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] spirv-cross: 1.4.335.0 -> 1.4.341.0
-Date: Tue, 03 Feb 2026 14:29:16 +0000
-Message-ID: <486573.patch.d6d8007a17f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] spirv-tools: 1.4.335.0 -> 1.4.341.0
+Date: Tue, 03 Feb 2026 14:29:17 +0000
+Message-ID: <486573.patch.f6be906fc418@nixpkgs.nixlore.dev>
 In-Reply-To: <486573@nixpkgs.nixlore.dev>
 References: <486573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486573/commits/d6d8007a17f241a1a3520146e9c7ea16690f879c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486573/commits/f6be906fc41897f4d0330714d6b962f025489dd6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Cross/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
-
-Changelog: https://github.com/KhronosGroup/SPIRV-Cross/releases/tag/1.4.341.0
+Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
 ---
- pkgs/by-name/sp/spirv-cross/package.nix | 4 ++--
+ pkgs/by-name/sp/spirv-tools/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spirv-cross/package.nix b/pkgs/by-name/sp/spirv-cross/package.nix
-index 7836c338656e..c97272ca8d3a 100644
---- a/pkgs/by-name/sp/spirv-cross/package.nix
-+++ b/pkgs/by-name/sp/spirv-cross/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
+index 602f311daded..e08ae33d33e6 100644
+--- a/pkgs/by-name/sp/spirv-tools/package.nix
++++ b/pkgs/by-name/sp/spirv-tools/package.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-cross";
+   pname = "spirv-tools";
 -  version = "1.4.335.0";
 +  version = "1.4.341.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "SPIRV-Cross";
+     repo = "SPIRV-Tools";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-BmWHmGh7wu2hkOm04PhHxwTs3e8r8O62tq6SDx6b5xM=";
-+    hash = "sha256-F3/j2+B/qv3sDiOiOy1OhR9G+DnM7I4LJqljZXL4S7Q=";
+-    hash = "sha256-H+t7ZH4SB+XgWTLj9XaJWZwAWk8M2QeC98Zi5ay8PBc=";
++    hash = "sha256-8haVqfmTBvNuv5jEc/LaAO34pWjTZAJ04FIxuxfJNUc=";
    };
  
-   nativeBuildInputs = [
+   patches = [
