@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] teleport_18: 18.6.1 -> 18.6.5
-Date: Tue, 03 Feb 2026 00:42:24 +0000
-Message-ID: <486022.r3742263432@nixpkgs.nixlore.dev>
-In-Reply-To: <486022@nixpkgs.nixlore.dev>
-References: <486022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dix: 1.4.1 -> 1.4.2
+Date: Tue, 03 Feb 2026 00:57:36 +0000
+Message-ID: <485906.merged.1770080256@nixpkgs.nixlore.dev>
+In-Reply-To: <485906@nixpkgs.nixlore.dev>
+References: <485906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486022#pullrequestreview-3742263432
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485906
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dummy review to hopefully trigger merge.
+Merged into release-25.11 as 1436de72eb5bcdb0d25a1a39985732d8474d911d.
