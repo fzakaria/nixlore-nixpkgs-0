@@ -1,15 +1,15 @@
-From: "nihklas" <nihklas@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_angular-language-server_20.3.0_=E2=86=92_21?= =?utf-8?q?.1.1?=
-Date: Tue, 03 Feb 2026 18:35:34 +0000
-Message-ID: <484020.c3842991875@nixpkgs.nixlore.dev>
-In-Reply-To: <484020@nixpkgs.nixlore.dev>
-References: <484020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-dl: 3.1.0 -> 3.3.1
+Date: Tue, 03 Feb 2026 19:27:12 +0000
+Message-ID: <483736.merged.1770146832@nixpkgs.nixlore.dev>
+In-Reply-To: <483736@nixpkgs.nixlore.dev>
+References: <483736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484020#issuecomment-3842991875
-X-GitHub-Login: nihklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483736
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked through their releases and found out that they still publish a built vsix file under a different tag, so the hard requirement on bazel is not there anymore and we can mostly use the same logic as before
+Merged into master as dd78b6596813e916a6de70dadee386fd89b00b83.
