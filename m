@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.07 -> 4.08
-Date: Tue, 03 Feb 2026 12:19:09 +0000
-Message-ID: <486545.merged.1770121149@nixpkgs.nixlore.dev>
-In-Reply-To: <486545@nixpkgs.nixlore.dev>
-References: <486545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autopage: 0.5.2 -> 0.6.0
+Date: Tue, 03 Feb 2026 12:22:05 +0000
+Message-ID: <486312.merged.1770121325@nixpkgs.nixlore.dev>
+In-Reply-To: <486312@nixpkgs.nixlore.dev>
+References: <486312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486545
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486312
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f93a07ab79ef600f6ef27b9554c72248fe95ff0.
+Merged into master as 24744cafeb187ee29bc5e62f36dfa5d8a6c26f57.
