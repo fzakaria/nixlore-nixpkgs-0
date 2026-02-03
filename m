@@ -1,15 +1,27 @@
-From: "The-Bober" <The-Bober@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndi-6 hash
-Date: Tue, 03 Feb 2026 05:31:54 +0000
-Message-ID: <486360.closed.1770096714@nixpkgs.nixlore.dev>
-In-Reply-To: <486360@nixpkgs.nixlore.dev>
-References: <486360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
+Date: Tue, 03 Feb 2026 05:32:05 +0000
+Message-ID: <486323.c3839148905@nixpkgs.nixlore.dev>
+In-Reply-To: <486323@nixpkgs.nixlore.dev>
+References: <486323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486360
-X-GitHub-Login: The-Bober
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#issuecomment-3839148905
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486323`
+Commit: `582e7ca6f1441ec613c2e186e465ff9c912723a2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- codex
