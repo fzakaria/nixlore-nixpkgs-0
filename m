@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.uunf: set pname instead of name
-Date: Tue, 03 Feb 2026 09:26:03 +0000
-Message-ID: <484542.closed.1770110763@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 09:26:04 +0000
+Message-ID: <484542.reopened.1770110764@nixpkgs.nixlore.dev>
 In-Reply-To: <484542@nixpkgs.nixlore.dev>
 References: <484542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
