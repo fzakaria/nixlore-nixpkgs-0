@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 16.8.0 -> 16.9.0
-Date: Tue, 03 Feb 2026 12:01:33 +0000
-Message-ID: <486546.patch.b3b66ba81b74@nixpkgs.nixlore.dev>
-In-Reply-To: <486546@nixpkgs.nixlore.dev>
-References: <486546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] gradle_9: 9.3.0 -> 9.3.1
+Date: Tue, 03 Feb 2026 12:04:14 +0000
+Message-ID: <486547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486546/commits/b3b66ba81b7466c77612ce07260befea6cabb60b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #486377.
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index 55ee5d1f6b75..96f229f1885c 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "16.8.0";
-+  version = "16.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${version}";
--    hash = "sha256-6TimSkPxmDvXAPDlLbPYpnXg20dTbBKzv1Lj0tI973U=";
-+    hash = "sha256-jWjyW/CYrPt8gEgCa1T56+5sBtaNpnV6RZz30S6nYIs=";
-   };
- 
--  cargoHash = "sha256-DehLOUrqxGvlNw/12PyDOtyGuZThx/jqqjmKltqk7Ck=";
-+  cargoHash = "sha256-WScgutM8e/lwYQBjyZGG/9ieLoaPQA+X1IhRlz3Izew=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486547
+base-commit: c479dbeadc1f978553f50bf33ed6ca03d9012d75
