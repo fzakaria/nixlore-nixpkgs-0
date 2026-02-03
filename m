@@ -1,25 +1,24 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: bump electron to v39
-Date: Tue, 03 Feb 2026 15:53:07 +0000
-Message-ID: <486574.rc2759761385@nixpkgs.nixlore.dev>
-In-Reply-To: <486574.patch.1324fb4122a7@nixpkgs.nixlore.dev>
-References: <486574@nixpkgs.nixlore.dev> <486574.patch.1324fb4122a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ArchiSteamFarm: 6.2.2.3 -> 6.3.1.4
+Date: Tue, 03 Feb 2026 15:53:11 +0000
+Message-ID: <486593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486574#discussion_r2759761385
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-> @@ -13,7 +13,7 @@
->    nodejs_22,
->  }:
->  let
-> -  electron = electron_37;
-> +  electron = electron_39;
+Bot-based backport to `release-25.11`, triggered by a label in #471212.
 
-~~Locally, I have tested multiple versions of Electron (38, 39, 40), and they all seem to work with the latest version.
-I think it is better to remove the version constraint on Electron.~~
-Edit: ignore this
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486593
+base-commit: 38f55a7247f15394d93a60c117d9bf63dc504ec1
