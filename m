@@ -1,39 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] vulkan-tools-lunarg: 1.4.335.0 -> 1.4.341.0
-Date: Tue, 03 Feb 2026 14:29:11 +0000
-Message-ID: <486573.patch.5143dc2d7791@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] vulkan-extension-layer: 1.4.335.0 -> 1.4.341.0
+Date: Tue, 03 Feb 2026 14:29:12 +0000
+Message-ID: <486573.patch.4653520f5644@nixpkgs.nixlore.dev>
 In-Reply-To: <486573@nixpkgs.nixlore.dev>
 References: <486573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486573/commits/5143dc2d77912c25bd9d0926cac05e09704d4d86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486573/commits/4653520f5644e392164aaa42adbd095fa4f5e2ab
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/LunarG/VulkanTools/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
+Diff: https://github.com/KhronosGroup/Vulkan-ExtensionLayer/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
 ---
- pkgs/by-name/vu/vulkan-tools-lunarg/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-extension-layer/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
-index 6e2a6f298ed3..21a15f468ec0 100644
---- a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
-+++ b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/by-name/vu/vulkan-extension-layer/package.nix b/pkgs/by-name/vu/vulkan-extension-layer/package.nix
+index faa9a469c5a7..33d131bd0444 100644
+--- a/pkgs/by-name/vu/vulkan-extension-layer/package.nix
++++ b/pkgs/by-name/vu/vulkan-extension-layer/package.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-tools-lunarg";
+   pname = "vulkan-extension-layer";
 -  version = "1.4.335.0";
 +  version = "1.4.341.0";
  
    src = fetchFromGitHub {
-     owner = "LunarG";
-     repo = "VulkanTools";
+     owner = "KhronosGroup";
+     repo = "Vulkan-ExtensionLayer";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-2DUxlGH9Yco64Y74QByVniWXiYYy+e4MfyN4S+E6KKA=";
-+    hash = "sha256-y/xTeEBjhDBlB0qcWUe159SvsRa5tBLUy6FZSmupQsU=";
+-    hash = "sha256-1Ax/0W882nJFO2hVqXamT89lFu5ncnrytnwDdUIihnk=";
++    hash = "sha256-Qj2sZ9O3WNDb7thv5PzWmONIKBO6hXwz0wQ0PobFgvg=";
    };
  
    nativeBuildInputs = [
