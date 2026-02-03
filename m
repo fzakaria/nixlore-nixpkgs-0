@@ -1,56 +1,43 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dcnnt: use PEP517, modernize
-Date: Tue, 03 Feb 2026 21:27:07 +0000
-Message-ID: <486687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dcnnt: modernize derivation, switch to PEP517
+Date: Tue, 03 Feb 2026 21:27:08 +0000
+Message-ID: <486687.patch.015b71d7b8ff@nixpkgs.nixlore.dev>
+In-Reply-To: <486687@nixpkgs.nixlore.dev>
+References: <486687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486687/commits/015b71d7b8ffd353903cf95d2181a68e26d4f245
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request refactors the packaging for the `dcnnt` Python application to align with modern Nix packaging standards and improve maintainability. The main changes include moving the package to a new location, updating its build process to use `pyproject`, and switching to the `python3Packages` namespace for dependencies.
-
-**Packaging refactor:**
-* Renamed and relocated the `dcnnt` package from `pkgs/servers/dcnnt/default.nix` to `pkgs/by-name/dc/dcnnt/package.nix` for better organization.
-* Updated the build process to use `python3Packages.buildPythonApplication` with `pyproject = true` and explicitly specified `build-system` and `dependencies` using the `python3Packages` namespace.
-* Changed the function signature to use `finalAttrs` and updated the inheritance of `pname` and `version` accordingly.
-
-**Nixpkgs maintenance:**
-* Removed the old reference to `dcnnt` from `pkgs/top-level/all-packages.nix` to reflect the new package location and setup.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486687
-base-commit: 49b9107db927f722e923c4c7da61b50c40ba247b
+ pkgs/by-name/dc/dcnnt/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dc/dcnnt/package.nix b/pkgs/by-name/dc/dcnnt/package.nix
+index 94b8eb16446f..b65a2077cd8a 100644
+--- a/pkgs/by-name/dc/dcnnt/package.nix
++++ b/pkgs/by-name/dc/dcnnt/package.nix
+@@ -7,14 +7,18 @@
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "dcnnt";
+   version = "0.10.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+     hash = "sha256-73ZLgb5YcXlAOjbKLVv8oqgS6pstBdJxa7LFUgIHpUE=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  build-system = [
++    python3Packages.setuptools
++  ];
++
++  dependencies = with python3Packages; [
+     pycryptodome
+   ];
+ 
