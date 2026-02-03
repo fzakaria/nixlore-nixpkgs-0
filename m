@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python312Packages.mypy-boto3-sso-admin: 1.42.3 -> 1.42.41
-Date: Tue, 03 Feb 2026 21:41:12 +0000
-Message-ID: <486695.patch.248505c53ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python313Packages.botocore-stubs: 1.42.39 -> 1.42.41
+Date: Tue, 03 Feb 2026 21:41:13 +0000
+Message-ID: <486695.patch.583be0ee1f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <486695@nixpkgs.nixlore.dev>
 References: <486695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486695/commits/248505c53ebf256bed2b9cec7fdbc7729ac1182c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486695/commits/583be0ee1f8e94f1c68aa686c3f84e730399dc52
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b28bc9f1feef..da6089cc0ec1 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1310,8 +1310,8 @@ in
-       "sha256-eLm650XMxikqnBzOWD6aZo8dYVmVkl3Mk0+SqZcON8c=";
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index 0e7aab980366..023c21b611d8 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -9,13 +9,13 @@
  
-   mypy-boto3-sso-admin =
--    buildMypyBoto3Package "sso-admin" "1.42.3"
--      "sha256-asz4/PUoDt62nlH2G1RdTIlH0ll/cOBPB5NxuYBCApc=";
-+    buildMypyBoto3Package "sso-admin" "1.42.41"
-+      "sha256-AbfHjc5UxxCdT5w7WS2EYMmWZU2xGpIeIe3ZZzhidL0=";
+ buildPythonPackage (finalAttrs: {
+   pname = "botocore-stubs";
+-  version = "1.42.39";
++  version = "1.42.41";
+   pyproject = true;
  
-   mypy-boto3-sso-oidc =
-     buildMypyBoto3Package "sso-oidc" "1.42.3"
+   src = fetchPypi {
+     pname = "botocore_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-enUmXNWfuT/qSmoCrF6Qy7RNFPGCYnrVjbFCVpC8iD0=";
++    hash = "sha256-2+rC90Tfa4FM6D7D83d7KZoBXL6lei78QcM7jDgmWCU=";
+   };
+ 
+   build-system = [ setuptools ];
