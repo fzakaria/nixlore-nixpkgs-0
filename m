@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.41 -> 3.1.42
-Date: Tue, 03 Feb 2026 08:07:54 +0000
-Message-ID: <486445.merged.1770106074@nixpkgs.nixlore.dev>
-In-Reply-To: <486445@nixpkgs.nixlore.dev>
-References: <486445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.3.3 -> 4.4.0
+Date: Tue, 03 Feb 2026 08:08:48 +0000
+Message-ID: <486487.r3743702325@nixpkgs.nixlore.dev>
+In-Reply-To: <486487@nixpkgs.nixlore.dev>
+References: <486487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486487#pullrequestreview-3743702325
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c779a1ce2ccb3a42c9736c1116e1cc0d314726ac.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
