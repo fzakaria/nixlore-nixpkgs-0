@@ -1,44 +1,30 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quickjs: mark vulnerable for CVE-2026-1144, CVE-2026-1145
-Date: Tue, 03 Feb 2026 07:58:04 +0000
-Message-ID: <486490.patch.ab07f03dca17@nixpkgs.nixlore.dev>
-In-Reply-To: <486490@nixpkgs.nixlore.dev>
-References: <486490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.41 -> 3.1.42
+Date: Tue, 03 Feb 2026 07:58:31 +0000
+Message-ID: <486445.c3839696600@nixpkgs.nixlore.dev>
+In-Reply-To: <486445@nixpkgs.nixlore.dev>
+References: <486445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486490/commits/ab07f03dca17fdaec87546fa09a1fa2a35f04c33
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486445#issuecomment-3839696600
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These vulnerabilities affect quickjs 2025-09-13-2 and earlier:
+## `nixpkgs-review` result
 
-- CVE-2026-1144: use-after-free in Atomics Ops Handler
-- CVE-2026-1145: heap-based buffer overflow in js_typed_array_constructor_ta
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Upstream fix is pending: https://github.com/bellard/quickjs/pull/483
+Command: `nixpkgs-review pr 486445`
+Commit: `dafc88fdb83baa072ec81d39989dfefa30abb0f9`
 
-Once the PR is merged and a new release is available, this package
-should be updated and the knownVulnerabilities removed.
-
-(cherry picked from commit 4da05a7076ff657457ada5c5e8fdee6a978e4b0e)
 ---
- pkgs/by-name/qu/quickjs/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/qu/quickjs/package.nix b/pkgs/by-name/qu/quickjs/package.nix
-index 41e949c8c5bb..af4dc215a69e 100644
---- a/pkgs/by-name/qu/quickjs/package.nix
-+++ b/pkgs/by-name/qu/quickjs/package.nix
-@@ -123,5 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     mainProgram = "qjs";
-     platforms = lib.platforms.all;
-+    # Pending upstream fix: https://github.com/bellard/quickjs/pull/483
-+    knownVulnerabilities = [
-+      "CVE-2026-1144"
-+      "CVE-2026-1145"
-+    ];
-   };
- })
+  :white_check_mark: 4 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python313Packages.tencentcloud-sdk-python.dist
+- python314Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python.dist
