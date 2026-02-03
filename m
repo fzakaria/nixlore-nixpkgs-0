@@ -1,10 +1,12 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: fix memory corruption
-Date: Tue, 03 Feb 2026 19:27:49 +0000
-Message-ID: <486655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: fix memory corruption
+Date: Tue, 03 Feb 2026 19:27:50 +0000
+Message-ID: <486655.patch.d15b6fd36190@nixpkgs.nixlore.dev>
+In-Reply-To: <486655@nixpkgs.nixlore.dev>
+References: <486655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486655/commits/d15b6fd3619098590fe0bb16a3dc896084174071
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 fixes #486491
 
-@numinit could you have a look?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486655
-base-commit: dd78b6596813e916a6de70dadee386fd89b00b83
+ pkgs/by-name/z3/z3/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/by-name/z3/z3/package.nix b/pkgs/by-name/z3/z3/package.nix
+index 0ca299fbd846..3b93c40f9bc7 100644
+--- a/pkgs/by-name/z3/z3/package.nix
++++ b/pkgs/by-name/z3/z3/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   python3Packages,
+   fixDarwinDylibNames,
+   nix-update-script,
+@@ -39,6 +40,25 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = lib.optionals useCmakeBuild [
+     ./fix-pkg-config-paths.patch
++    # fix Segmentation fault. See https://github.com/Z3Prover/z3/pull/8264 and
++    # https://github.com/NixOS/nixpkgs/issues/486491
++    (fetchpatch2 {
++      name = "preserve-the-initial-state-of-the-solver.patch";
++      url = "https://github.com/Z3Prover/z3/commit/850a3236adab92f9f6f569ac66ffbb69be179f4c.patch?full_index=1";
++      hash = "sha256-C6p+dj3i3DpOnd2wr+R8ZwClHoMFfk5i5/+JRhTDNcs=";
++    })
++    # needs to include a cosmetic change to apply patch for memory corruption
++    (fetchpatch2 {
++      name = "cosmetic-changes-to-i.patch";
++      url = "https://github.com/Z3Prover/z3/commit/243694379475d983605f87578452a330f3e3b28f.patch?full_index=1";
++      includes = [ "src/api/api_polynomial.cpp" ];
++      hash = "sha256-huo5S73WrFrEEUcaP+1LDQwGwo+n2iYT4x/OjK5rmqQ=";
++    })
++    (fetchpatch2 {
++      name = "fix-memory-corruption.patch";
++      url = "https://github.com/Z3Prover/z3/commit/e7b6f3f33bcc6c88a0f2ace47ff2f09b59239433.patch?full_index=1";
++      hash = "sha256-kEEeod4s8i9SI2e2TFD2U4yd1qEPoGnJOfE0y+1Cq6M=";
++    })
+   ];
+ 
+   strictDeps = true;
