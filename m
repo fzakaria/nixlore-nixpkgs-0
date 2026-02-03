@@ -1,30 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter: set pname
-Date: Tue, 03 Feb 2026 21:00:09 +0000
-Message-ID: <486680.patch.a8acebcc2602@nixpkgs.nixlore.dev>
-In-Reply-To: <486680@nixpkgs.nixlore.dev>
-References: <486680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.18.3 -> 0.18.4
+Date: Tue, 03 Feb 2026 21:00:41 +0000
+Message-ID: <486626.merged.1770152441@nixpkgs.nixlore.dev>
+In-Reply-To: <486626@nixpkgs.nixlore.dev>
+References: <486626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486680/commits/a8acebcc2602b53a4b7206ff4e547a3f73da462d
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486626
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/sdk-symlink.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/flutter/sdk-symlink.nix b/pkgs/development/compilers/flutter/sdk-symlink.nix
-index d71bd5d09428..d8ddd9bd0c2e 100644
---- a/pkgs/development/compilers/flutter/sdk-symlink.nix
-+++ b/pkgs/development/compilers/flutter/sdk-symlink.nix
-@@ -6,6 +6,7 @@ flutter:
- 
- let
-   self = symlinkJoin {
-+    inherit (flutter) pname;
-     name = "${flutter.name}-sdk-links";
-     paths = [
-       flutter
+Merged into master as 4bafb8bad75fa5c1b6ec11419ce06599e54ab9cf.
