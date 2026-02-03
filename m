@@ -1,46 +1,38 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <git@i.m.mmlb.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zf: Add updateScript
-Date: Tue, 03 Feb 2026 17:33:44 +0000
-Message-ID: <486620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zf: Add updateScript
+Date: Tue, 03 Feb 2026 17:33:45 +0000
+Message-ID: <486620.patch.8c6d94d05dce@nixpkgs.nixlore.dev>
+In-Reply-To: <486620@nixpkgs.nixlore.dev>
+References: <486620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486620/commits/8c6d94d05dce05866cd258ab7d20763561aab865
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486620
-base-commit: d2ffd02e0af29d73d5f24838b9c4d8e6168e0794
+ pkgs/by-name/zf/zf/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/zf/zf/package.nix b/pkgs/by-name/zf/zf/package.nix
+index 1090bc7267c1..7ad5e986bdfb 100644
+--- a/pkgs/by-name/zf/zf/package.nix
++++ b/pkgs/by-name/zf/zf/package.nix
+@@ -6,6 +6,7 @@
+   testers,
+   zig_0_15,
+   callPackage,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+     package = finalAttrs.finalPackage;
+     version = finalAttrs.upstreamVersion;
+   };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     homepage = "https://github.com/natecraddock/zf";
