@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-java-format: 1.33.0 -> 1.34.0
+Subject: Re: [PATCH 0/1] mini-calc: 4.0.0 -> 4.0.2
 Date: Tue, 03 Feb 2026 21:45:59 +0000
-Message-ID: <486524.merged.1770155159@nixpkgs.nixlore.dev>
-In-Reply-To: <486524@nixpkgs.nixlore.dev>
-References: <486524@nixpkgs.nixlore.dev>
+Message-ID: <486531.merged.1770155159@nixpkgs.nixlore.dev>
+In-Reply-To: <486531@nixpkgs.nixlore.dev>
+References: <486531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486531
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 467ede5465a60f47755c4469fa7c0879ea8b8fa3.
+Merged into master as 2fa79f23ca5da1eb0607175e597aed0102b238a4.
