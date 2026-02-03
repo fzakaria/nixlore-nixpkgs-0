@@ -1,22 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: Disable some flakey aarch64 tests
-Date: Tue, 03 Feb 2026 13:47:19 +0000
-Message-ID: <486554.rc2759178501@nixpkgs.nixlore.dev>
-In-Reply-To: <486554.patch.46947ed1deb5@nixpkgs.nixlore.dev>
-References: <486554@nixpkgs.nixlore.dev> <486554.patch.46947ed1deb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: disable nova_core and drm_nova
+Date: Tue, 03 Feb 2026 13:47:20 +0000
+Message-ID: <486458.c3841434882@nixpkgs.nixlore.dev>
+In-Reply-To: <486458@nixpkgs.nixlore.dev>
+References: <486458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486554#discussion_r2759178501
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486458#issuecomment-3841434882
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-> @@ -96,6 +96,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      "--skip=secrets::exec::tests::test_exec_backend::case_2"
->      "--skip=secrets::exec::tests::test_exec_backend_missing_secrets"
->  
-> +    # Fails on aarch64-darwin (https://github.com/vectordotdev/vector/issues/23813)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-If it fails on aarch64 Darwin should we just conditionally disable it then ?
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-486458-to-release-25.11 origin/release-25.11
+cd .worktree/backport-486458-to-release-25.11
+git switch --create backport-486458-to-release-25.11
+git cherry-pick -x 4469240b411d16aaf23c4c21f02870a81c84fdeb
+```
