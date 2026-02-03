@@ -1,23 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 2.6.2 -> 2.6.3
-Date: Tue, 03 Feb 2026 22:09:41 +0000
-Message-ID: <486326.r3747852740@nixpkgs.nixlore.dev>
-In-Reply-To: <486326@nixpkgs.nixlore.dev>
-References: <486326@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_opencascade-occt:_7.8.1=E2=86=92_7.9.3?=
+Date: Tue, 03 Feb 2026 22:17:47 +0000
+Message-ID: <486359.rc2761230930@nixpkgs.nixlore.dev>
+In-Reply-To: <486359.rc2760787515@nixpkgs.nixlore.dev>
+References: <486359@nixpkgs.nixlore.dev> <486359.rc2760787515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486326#pullrequestreview-3747852740
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486359#discussion_r2761230930
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+> @@ -15,34 +14,19 @@
+> [...]
+> -    (fetchpatch {
+> -      url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
+> -      hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
+> -    })
+> -
+> -    # patch does not apply against 7.9+, it was submitted upstream for future
+> -    # inclusion: https://github.com/Open-Cascade-SAS/OCCT/pull/683
+> -    ./vtk-draw-conditional-glx.patch
 
-Diff: https://github.com/PCSX2/pcsx2/compare/v2.6.2...v2.6.3
+Sorry for the prev unvaild postPatch, src/Draw/TOOLKITS.cmake is available in OCCT's master branch only, we have to use adm/MODULES instead. 
+This postPatch should work now (now tested on aarch64-darwin, also add condition withVtk to reduce the num of downstream packages this unstable postPatch might affect, so only downstream consumer that build occt with vtk support will care for this):
+```
+  # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
+  postPatch = lib.optionalString (withVtk && stdenv.hostPlatform.isDarwin) ''
+    substituteInPlace adm/MODULES \
+      --replace-fail "TKIVtkDraw" ""
+  '';
+```
 
-(A good practice is to put a link to the diff in either the commit message or your PR description, it would make reviewer's life much easier)
-
-LGTM, merging after build passes.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I will run nixpkgs-review -p opencascade-occt -p opencascade-occt.tests.withVtk to valid this.
