@@ -1,17 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.17.3 -> 1.17.4
-Date: Tue, 03 Feb 2026 01:27:04 +0000
-Message-ID: <486300.r3742391280@nixpkgs.nixlore.dev>
-In-Reply-To: <486300@nixpkgs.nixlore.dev>
-References: <486300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
+Date: Tue, 03 Feb 2026 01:27:10 +0000
+Message-ID: <486114.r3742391521@nixpkgs.nixlore.dev>
+In-Reply-To: <486114@nixpkgs.nixlore.dev>
+References: <486114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486300#pullrequestreview-3742391280
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114#pullrequestreview-3742391521
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Verified commit by commit, lgtm
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
