@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwacom: 2.17.0 -> 2.18.0
-Date: Tue, 03 Feb 2026 18:17:47 +0000
-Message-ID: <486633.patch.22250eee91e4@nixpkgs.nixlore.dev>
-In-Reply-To: <486633@nixpkgs.nixlore.dev>
-References: <486633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages.kdenlive: add workaround for broken shaderc pc file
+Date: Tue, 03 Feb 2026 18:19:24 +0000
+Message-ID: <486634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486633/commits/22250eee91e4512b40b2c1558dc619708e0cb7af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486634
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libwacom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes: https://github.com/NixOS/nixpkgs/issues/483540
 
-diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
-index bf5f8c08193f..4eb9f7c18bce 100644
---- a/pkgs/by-name/li/libwacom/package.nix
-+++ b/pkgs/by-name/li/libwacom/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libwacom";
--  version = "2.17.0";
-+  version = "2.18.0";
- 
-   outputs = [
-     "bin"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxwacom";
-     repo = "libwacom";
-     rev = "libwacom-${finalAttrs.version}";
--    hash = "sha256-2JbO3B/PqsLKnaCeQcn1x9Z2pQL4kScuS39F1JlpDpc=";
-+    hash = "sha256-habbSnrOr9H6e/eRSQHugJaLRa252GXjZ8wHThpIydU=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486634
+base-commit: 41965737c1797c1d83cfb0b644ed0840a6220bd1
