@@ -1,15 +1,42 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] buildbox: 1.3.53 -> 1.3.54 (#498512)
-Date: Tue, 03 Feb 2026 01:32:45 +0000
-Message-ID: <486455.patch.7b2594b74264@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] awsbck: 1.0.1 -> 1.0.2
+Date: Tue, 03 Feb 2026 01:32:46 +0000
+Message-ID: <486455.patch.360e5ffdb1b2@nixpkgs.nixlore.dev>
 In-Reply-To: <486455@nixpkgs.nixlore.dev>
 References: <486455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/7b2594b742644fe77e6f29b6d396a3be17f13f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/360e5ffdb1b24f0821ca84117f7477101847ad18
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b2594b742644fe77e6f29b6d396a3be17f13f53 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/aw/awsbck/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/aw/awsbck/package.nix b/pkgs/by-name/aw/awsbck/package.nix
+index a6fb13cb3f7e..9201a3508c95 100644
+--- a/pkgs/by-name/aw/awsbck/package.nix
++++ b/pkgs/by-name/aw/awsbck/package.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "awsbck";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "beeb";
+     repo = "awsbck";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-WWYUMamMDtnvOR7vjoKd1Kn8vJBAAa9Jj8MFPRGQfEQ=";
++    hash = "sha256-DU806u9MsZHB+7LmjMgrkaHG+Hi4BJ9OGKkIdDGOhz8=";
+   };
+ 
+-  cargoHash = "sha256-eo7NBGDPhu+v07dUUw/k1O62gxbeXh1PdPogTjg6l8I=";
++  cargoHash = "sha256-kgPpT79XSMGtnPkl4xrX3sddJQHcNSZlNmCcrxKqzuk=";
+ 
+   # tests run in CI on the source repo
+   doCheck = false;
