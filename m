@@ -1,58 +1,38 @@
-From: "Egor Konovalov" <egor.konovalov@vmssoftware.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: fix importing file crash
-Date: Tue, 03 Feb 2026 08:26:57 +0000
-Message-ID: <486495.patch.e1feb1d1b6cc@nixpkgs.nixlore.dev>
-In-Reply-To: <486495@nixpkgs.nixlore.dev>
-References: <486495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.icontract: 2.7.2 -> 2.7.3
+Date: Tue, 03 Feb 2026 08:27:45 +0000
+Message-ID: <486476.c3839835424@nixpkgs.nixlore.dev>
+In-Reply-To: <486476@nixpkgs.nixlore.dev>
+References: <486476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486495/commits/e1feb1d1b6cc2d9d88868da9ec2f92c0a909b1e2
-X-GitHub-Login: egorkonovalov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486476#issuecomment-3839835424
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anki/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index bc84f683c235..47320e73468a 100644
---- a/pkgs/by-name/an/anki/package.nix
-+++ b/pkgs/by-name/an/anki/package.nix
-@@ -26,6 +26,8 @@
-   yarn-berry_4,
-   runCommand,
- 
-+  wrapGAppsHook3,
-+
-   swift,
- 
-   mesa,
-@@ -144,7 +146,9 @@ python3Packages.buildPythonApplication rec {
-     yarn-berry_4.yarnBerryConfigHook
-     imagemagick
-   ]
--  ++ lib.optional stdenv.hostPlatform.isDarwin swift;
-+  ++ lib.optional stdenv.hostPlatform.isDarwin swift
-+  # Needed for when Qt uses a system's GTK file picker.
-+  ++ lib.optional stdenv.hostPlatform.isLinux wrapGAppsHook3;
- 
-   buildInputs = [
-     qt6.qtbase
-@@ -170,6 +174,7 @@ python3Packages.buildPythonApplication rec {
- 
-   dontUseNinjaInstall = false;
-   dontWrapQtApps = true;
-+  dontWrapGApps = stdenv.hostPlatform.isLinux;
- 
-   env = {
-     # Activate optimizations
-@@ -282,6 +287,7 @@ python3Packages.buildPythonApplication rec {
- 
-   preFixup = ''
-     makeWrapperArgs+=(
-+      ${lib.optionalString stdenv.hostPlatform.isLinux ''"''${gappsWrapperArgs[@]}"''}
-       "''${qtWrapperArgs[@]}"
-       --prefix PATH ':' "${lame}/bin:${mpv-unwrapped}/bin"
-       --prefix PYTHONPATH ':' "$lib/${python3.sitePackages}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486476`
+Commit: `3181d878298314ea3cd9d4c0bcfb1bf88d18676c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.icontract
+- python313Packages.icontract.dist
+- python313Packages.pylddwrap
+- python313Packages.pylddwrap.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.icontract
+- python313Packages.icontract.dist
