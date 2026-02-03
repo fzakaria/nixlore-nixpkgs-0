@@ -1,19 +1,22 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Various repart image simplifications
-Date: Tue, 03 Feb 2026 13:33:25 +0000
-Message-ID: <485954.r3745307932@nixpkgs.nixlore.dev>
-In-Reply-To: <485954@nixpkgs.nixlore.dev>
-References: <485954@nixpkgs.nixlore.dev>
+Subject: Re: nixos/kanboard: settings array is not applied
+Date: Tue, 03 Feb 2026 13:55:40 +0000
+Message-ID: <485617.c3841478451@nixpkgs.nixlore.dev>
+In-Reply-To: <485617@nixpkgs.nixlore.dev>
+References: <485617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954#pullrequestreview-3745307932
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485617#issuecomment-3841478451
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-about the most recent commit, 91787ae8ad009084ffe9d9f0b17f98ab03c5a18d:
+From the [Docker configuration example](https://github.com/kanboard/kanboard/blob/b47de2db0804132ab6c5eb7239bdf5abbb56a4b5/docker/etc/php84/php-fpm.d/env.conf#L13-L16), it seems that environment variables might be sufficient. You may want to verify that PLUGINS_DIR is writable, since ROOT_DIR may not be writable on NixOS.
 
-> I don't think there's really a reason not to do this by default?
-
-systemd-repart supports [deriving the size of the verity hash partition from a configured maximum size of the corresponding data partition](https://github.com/systemd/systemd/commit/d3032e651e2131c47d276e3fbdcbdf9fc51c8ef9) since 258. Minimizing the hash partition is not necessarily always a goal, especially when targeting long-lived physical machines making use of some A/B update scheme, rather than virtual machines that are potentially fully replaced on upgrade.
+```php
+// Plugins settings
+defined('PLUGINS_DIR') or define('PLUGINS_DIR', getenv('PLUGINS_DIR') ?: ROOT_DIR.DIRECTORY_SEPARATOR.'plugins');
+defined('PLUGIN_API_URL') or define('PLUGIN_API_URL', getenv('PLUGIN_API_URL') ?: 'https://kanboard.org/plugins.json');
+defined('PLUGIN_INSTALLER') or define('PLUGIN_INSTALLER', strtolower(getenv('PLUGIN_INSTALLER')) === 'true'); // Disabled by default for security reasons
+```
