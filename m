@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 2.0.16 -> 2.1.0
-Date: Tue, 03 Feb 2026 18:28:30 +0000
-Message-ID: <486637.patch.6aade2b46ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <486637@nixpkgs.nixlore.dev>
-References: <486637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.webvtt-py: init at 0.5.1
+Date: Tue, 03 Feb 2026 18:32:00 +0000
+Message-ID: <486638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486637/commits/6aade2b46ee19d7625c4b6b1a5024bafcad4e801
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486638
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR initialize the [webvtt-py](https://github.com/glut32/webvtt-py) package.  This is necessary for another package I plan to submit, [qualitative-coding](https://github.com/cproctor/qualitative-coding).
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index 37e5dc59cae3..e8cfa15f7063 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "lefthook";
--  version = "2.0.16";
-+  version = "2.1.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -17,7 +17,7 @@ buildGoModule {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${version}";
--    hash = "sha256-i2mbX7Zx0L+F1vTxGSgXY528eXoJVXkifKlZfxBRDXU=";
-+    hash = "sha256-C4DAgM/E3yu6vZU7OSE250FLmblpNvJBu1eqQUHL1eI=";
-   };
- 
-   vendorHash = "sha256-azhyyp9vsO6DrYVHRC/NKLMoE2AIXV+su1Vh8/xHtrY=";
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486638
+base-commit: 063e9526e0c41ba8b64c0e6addf7ea33eadf835c
