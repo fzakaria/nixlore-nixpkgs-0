@@ -1,46 +1,42 @@
-From: "Birdee" <85372418+BirdeeHub@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosOptionsDoc: fix discarded context warning
-Date: Tue, 03 Feb 2026 01:32:13 +0000
-Message-ID: <486456.patch.e11a1b206899@nixpkgs.nixlore.dev>
-In-Reply-To: <486456@nixpkgs.nixlore.dev>
-References: <486456@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vacuum-go: 0.24.0 -> 0.25.0
+Date: Tue, 03 Feb 2026 01:32:14 +0000
+Message-ID: <486455.patch.7686d38c0953@nixpkgs.nixlore.dev>
+In-Reply-To: <486455@nixpkgs.nixlore.dev>
+References: <486455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486456/commits/e11a1b2068992a4109d6db9da978a7b478ec279b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/7686d38c09531598b9b298b3432ece4db42d9548
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addresses https://github.com/NixOS/nixpkgs/issues/485682
-
-(cherry picked from commit a4a56fe47b252409336946681efac7b0c4521bbd)
 ---
- nixos/lib/make-options-doc/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/va/vacuum-go/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-index 67c0fb130db1..414fddfb2625 100644
---- a/nixos/lib/make-options-doc/default.nix
-+++ b/nixos/lib/make-options-doc/default.nix
-@@ -214,9 +214,8 @@ rec {
-           pkgs.brotli
-           pkgs.python3
-         ];
--        options = builtins.toFile "options.json" (
--          builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix)
--        );
-+        passAsFile = [ "options" ];
-+        options = builtins.unsafeDiscardStringContext (builtins.toJSON optionsNix);
-         # merge with an empty set if baseOptionsJSON is null to run markdown
-         # processing on the input options
-         baseJSON = if baseOptionsJSON == null then builtins.toFile "base.json" "{}" else baseOptionsJSON;
-@@ -229,7 +228,7 @@ rec {
-           TOUCH_IF_DB=$dst/.used-docbook \
-           python ${./mergeJSON.py} \
-             ${lib.optionalString warningsAreErrors "--warnings-are-errors"} \
--            $baseJSON $options \
-+            $baseJSON $optionsPath \
-             > $dst/options.json
+diff --git a/pkgs/by-name/va/vacuum-go/package.nix b/pkgs/by-name/va/vacuum-go/package.nix
+index dc480604d958..b0c5c3e0a19c 100644
+--- a/pkgs/by-name/va/vacuum-go/package.nix
++++ b/pkgs/by-name/va/vacuum-go/package.nix
+@@ -7,16 +7,16 @@
  
-         if grep /nixpkgs/nixos/modules $dst/options.json; then
+ buildGoModule (finalAttrs: {
+   pname = "vacuum-go";
+-  version = "0.24.0";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "daveshanley";
+     repo = "vacuum";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-En8MjRrEICHKJU9fk34tCi1gip8kFmST/40HTKS8Ktg=";
++    hash = "sha256-Qm3TrVgChCuCfMoVstFjAeONR20zLHXexfHQE8/2kdQ=";
+   };
+ 
+-  vendorHash = "sha256-YkEQWbs4CDTCjePuO/bdfeWE3Y/Y4yr2qrY5/scU1e8=";
++  vendorHash = "sha256-8AH/o95EnpCMfiMzcMRKL0cnM+4yU61dom/4Gv+PM6A=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
