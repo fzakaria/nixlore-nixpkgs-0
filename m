@@ -1,17 +1,15 @@
-From: "BIOS9" <BIOS9@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slinktool: init at 4.5.0
-Date: Tue, 03 Feb 2026 09:47:59 +0000
-Message-ID: <476795.c3840240710@nixpkgs.nixlore.dev>
-In-Reply-To: <476795@nixpkgs.nixlore.dev>
-References: <476795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] languagetool-rust: 3.0.0 -> 3.0.1
+Date: Tue, 03 Feb 2026 10:53:42 +0000
+Message-ID: <477025.merged.1770116022@nixpkgs.nixlore.dev>
+In-Reply-To: <477025@nixpkgs.nixlore.dev>
+References: <477025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476795#issuecomment-3840240710
-X-GitHub-Login: BIOS9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM now. (tip: always create a separate branch on your fork per PR and don't use master, as this can introcdue some issues for you)
-
-Thanks for the suggestion, I'll definitely use a different branch next time!
+Merged into master as e6eae2ee2110f3d31110d5c222cd395303343b08.
