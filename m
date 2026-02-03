@@ -1,48 +1,42 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-tuwunel: 1.4.9.1 -> 1.5.0
-Date: Tue, 03 Feb 2026 15:24:41 +0000
-Message-ID: <486585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-tuwunel: 1.4.9.1 -> 1.5.0
+Date: Tue, 03 Feb 2026 15:24:42 +0000
+Message-ID: <486585.patch.36b3fc6ebf3b@nixpkgs.nixlore.dev>
+In-Reply-To: <486585@nixpkgs.nixlore.dev>
+References: <486585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486585/commits/36b3fc6ebf3b216a9460e91c1f572e1399750c80
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/matrix-construct/tuwunel/releases/tag/v1.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486585
-base-commit: 48171e5fafd50dc150fda67056334e729db646f2
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+index 9c72a558ef38..76b72138ce42 100644
+--- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -88,16 +88,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-tuwunel";
+-  version = "1.4.9.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-construct";
+     repo = "tuwunel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Hm0k6N8nSj3nRsppqledtXOKlnWBwG1SjpB4IE5R4vk=";
++    hash = "sha256-9+a26OnmnjiR0K26YoKMQ2Vq8umJlwpz22a2eVBwaOk=";
+   };
+ 
+-  cargoHash = "sha256-uXZyAXajWstZ8+fm9BC5ru2BVAXx+vYoe1GXivCOY/8=";
++  cargoHash = "sha256-Yi+JEo7+17WnpFyblTLecmozfwTwPc20c6MlfSMIFAY=";
+ 
+   nativeBuildInputs = [
+     pkg-config
