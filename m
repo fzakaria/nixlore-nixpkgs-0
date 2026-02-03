@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.glcontext: fix darwin build
-Date: Tue, 03 Feb 2026 23:28:58 +0000
-Message-ID: <486753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.glcontext: fix darwin build
+Date: Tue, 03 Feb 2026 23:28:59 +0000
+Message-ID: <486753.patch.7567c32ae1b2@nixpkgs.nixlore.dev>
+In-Reply-To: <486753@nixpkgs.nixlore.dev>
+References: <486753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486753/commits/7567c32ae1b2eae9c9c456e06b95e74391260f4a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #478997.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b3a614847cba3d1e15a57e9b0f0c56d52ffff02e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486753
-base-commit: fcaf51f2038818aac700d5605de4df71e7d1b6b3
+ pkgs/development/python-modules/glcontext/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/glcontext/default.nix b/pkgs/development/python-modules/glcontext/default.nix
+index 8124da832b00..9d66911b0f98 100644
+--- a/pkgs/development/python-modules/glcontext/default.nix
++++ b/pkgs/development/python-modules/glcontext/default.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     libX11
+   ];
+ 
+-  postPatch = ''
++  postPatch = lib.optionalString (stdenv.hostPlatform.isLinux) ''
+     substituteInPlace glcontext/x11.cpp \
+       --replace-fail '"libGL.so"' '"${libGL}/lib/libGL.so"' \
+       --replace-fail '"libX11.so"' '"${libX11}/lib/libX11.so"'
+@@ -46,7 +47,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/moderngl/glcontext";
+     description = "OpenGL implementation for ModernGL";
+     license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = [ ];
+   };
+ }
