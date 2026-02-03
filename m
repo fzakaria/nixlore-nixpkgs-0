@@ -1,15 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freetube: Freetube exports empty subscriptions
-Date: Tue, 03 Feb 2026 03:37:42 +0000
-Message-ID: <486389.c3838862342@nixpkgs.nixlore.dev>
-In-Reply-To: <486389@nixpkgs.nixlore.dev>
-References: <486389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] supersonic: 0.20.0 -> 0.20.1
+Date: Tue, 03 Feb 2026 03:46:37 +0000
+Message-ID: <486465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486389#issuecomment-3838862342
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did manage to reproduce this on Unstable with FreeTube 0.23.13, and I got the same error as #469495.
+Bot-based backport to `release-25.11`, triggered by a label in #485699.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486465
+base-commit: c581cd76bf69f6399692c36000a881e80b251a01
