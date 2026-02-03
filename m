@@ -1,31 +1,29 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ronin: set pname
-Date: Tue, 03 Feb 2026 22:21:12 +0000
-Message-ID: <486713.patch.5e3d85f65e16@nixpkgs.nixlore.dev>
-In-Reply-To: <486713@nixpkgs.nixlore.dev>
-References: <486713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.9.28 -> 0.9.29
+Date: Tue, 03 Feb 2026 22:22:31 +0000
+Message-ID: <486670.c3844014991@nixpkgs.nixlore.dev>
+In-Reply-To: <486670@nixpkgs.nixlore.dev>
+References: <486670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486713/commits/5e3d85f65e167d037c96b924d2dc9f7be845178c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486670#issuecomment-3844014991
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/ronin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/ronin/package.nix b/pkgs/by-name/ro/ronin/package.nix
-index e19c0ac95b84..592e68a36cad 100644
---- a/pkgs/by-name/ro/ronin/package.nix
-+++ b/pkgs/by-name/ro/ronin/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- bundlerEnv rec {
--  name = "ronin";
-+  pname = "ronin";
-   version = "2.1.1";
-   gemdir = ./.;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486670 --package python3Packages.uv --package uv`
+Commit: `0b606d1b0713f064f572e841c4cdc31e6b6a9582`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python3Packages.uv
+- python3Packages.uv.dist (python3Packages.uv.dist.dist)
+- uv
