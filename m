@@ -1,48 +1,133 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "Jappie3" <jappie3+git@jappie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webmacs: drop
-Date: Tue, 03 Feb 2026 21:38:18 +0000
-Message-ID: <486693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webmacs: drop
+Date: Tue, 03 Feb 2026 21:38:19 +0000
+Message-ID: <486693.patch.bbbfa77f0b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <486693@nixpkgs.nixlore.dev>
+References: <486693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486693/commits/bbbfa77f0b0a334cf29bbdf62f53df533ae315fb
 X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package was mentioned in the nixos security discussions matrix channel, it's a browser that hasn't seen any update in 4 years
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486693
-base-commit: bd31111e260113fcc7377953cc9e764fe696c5d3
+ .../networking/browsers/webmacs/default.nix   | 79 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 -
+ 3 files changed, 1 insertion(+), 83 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/webmacs/default.nix
+
+diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+deleted file mode 100644
+index a3816002a53b..000000000000
+--- a/pkgs/applications/networking/browsers/webmacs/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  mkDerivationWith,
+-  fetchFromGitHub,
+-  python3Packages,
+-  herbstluftwm,
+-}:
+-
+-mkDerivationWith (python3Packages.buildPythonApplication.override { inherit stdenv; }) rec {
+-  pname = "webmacs";
+-  version = "0.8";
+-  format = "setuptools";
+-
+-  disabled = python3Packages.isPy27;
+-
+-  src = fetchFromGitHub {
+-    owner = "parkouss";
+-    repo = "webmacs";
+-    rev = version;
+-    fetchSubmodules = true;
+-    sha256 = "1hzb9341hybgrqcy1w20hshm6xaiby4wbjpjkigf4zq389407368";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pyqtwebengine
+-    setuptools
+-    dateparser
+-    jinja2
+-    pygments
+-  ];
+-
+-  nativeCheckInputs = [
+-    python3Packages.pytest
+-    #python3Packages.pytest-xvfb
+-    #python3Packages.pytest-qt
+-    python3Packages.pytestCheckHook
+-    herbstluftwm
+-
+-    # The following are listed in test-requirements.txt but appear not
+-    # to be needed at present:
+-
+-    # python3Packages.pytest-mock
+-    # python3Packages.flake8
+-  ];
+-
+-  # See https://github.com/parkouss/webmacs/blob/1a04fb7bd3f33d39cb4d71621b48c2458712ed39/setup.py#L32
+-  # Don't know why they're using CC for g++.
+-  preConfigure = ''
+-    export CC=$CXX
+-  '';
+-
+-  doCheck = false; # test dependencies not packaged up yet
+-
+-  dontWrapQtApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
+-  meta = {
+-    description = "Keyboard-based web browser with Emacs/conkeror heritage";
+-    mainProgram = "webmacs";
+-    longDescription = ''
+-      webmacs is yet another browser for keyboard-based web navigation.
+-
+-      It mainly targets emacs-like navigation, and started as a clone (in terms of
+-      features) of conkeror.
+-
+-      Based on QtWebEngine and Python 3. Fully customizable in Python.
+-    '';
+-    homepage = "https://webmacs.readthedocs.io/en/latest/";
+-    changelog = "https://github.com/parkouss/webmacs/blob/master/CHANGELOG.md";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ jacg ];
+-    platforms = lib.platforms.all;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 309fcbee2c81..2d27e9697215 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1874,6 +1874,7 @@ mapAliases {
+   webfontkitgenerator = webfont-bundler; # Added 2025-07-27
+   webkitgtk = throw "'webkitgtk' attribute has been removed from nixpkgs, use attribute with ABI version set explicitly"; # Added 2025-06-11
+   webkitgtk_4_0 = throw "'webkitgtk_4_0' has been removed, port to `libsoup_3` and switch to `webkitgtk_4_1`"; # Added 2025-10-08
++  webmacs = throw "webmacs has been removed as it was unmaintained upstream"; # Added 2026-02-03
+   welkin = throw "welkin was removed as it is unmaintained upstream"; # Added 2026-01-01
+   whatsapp-for-linux = throw "'whatsapp-for-linux' has been renamed to/replaced by 'wasistlos'"; # Converted to throw 2025-10-27
+   wifi-password = throw "'wifi-password' has been removed as it was unmaintained upstream"; # Added 2025-08-29
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9c943df90e8..f4731b6d7e76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11495,10 +11495,6 @@ with pkgs;
+ 
+   webcamoid = qt6Packages.callPackage ../applications/video/webcamoid { };
+ 
+-  webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {
+-    stdenv = if stdenv.cc.isClang then gccStdenv else stdenv;
+-  };
+-
+   webssh = with python3Packages; toPythonApplication webssh;
+ 
+   wrapWeechat = callPackage ../applications/networking/irc/weechat/wrapper.nix { };
