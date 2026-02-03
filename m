@@ -1,27 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: Fix segfault in NixOS custom font mounting code
-Date: Tue, 03 Feb 2026 12:36:33 +0000
-Message-ID: <486549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: Fix segfault in NixOS custom font mounting code
+Date: Tue, 03 Feb 2026 12:36:34 +0000
+Message-ID: <486549.patch.ab616b9ef8d6@nixpkgs.nixlore.dev>
+In-Reply-To: <486549@nixpkgs.nixlore.dev>
+References: <486549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486549/commits/ab616b9ef8d6d185a902a88677c590963a600515
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my systems there is a path in the fonts list that looks like /nix/store/<hash>-<font>.ttf. The previous code assumed that every font path contains at least one more slash which isn't the case here.
+On my systems there is a path in the fonts list that looks like
+/nix/store/<hash>-<font>.ttf. The previous code assumed that every font path
+contains at least one more slash which isn't the case here.
 
 The code matched on the / after the $out path of the derivation:
-```
+
 /nix/store/<hash>-<name>/share/X11/fonts/...
                         ^
-```
-That slash only exists if the font lives in a subdirectory, which isn't strictly required. In my case I've a few font files that are located at /nix/store/<hash>-<name>.ttf and are assembled into a folder as symlinks. (See example below)
 
-Any attempt at calling realpath(3) on them (potentially recursively) will result in the single file entry in the store being returned.
+That slash only exists if the font lives in a subdirectory, which
+isn't strictly required. In my case I've a few font files that are
+located at /nix/store/<hash>-<name>.ttf and are assembled into a
+folder as symlinks. (See example below)
+
+Any attempt at calling realpath(3) on them (potentially recursively)
+will result in the single file entry in the store being returned.
 
 Whenever that font is being loaded flatpak segfaulted like so:
+
 ```
 (gdb) bt
 #0  0x00005583b3673763 in get_nix_closure ()
@@ -42,15 +51,21 @@ Whenever that font is being loaded flatpak segfaulted like so:
 (gdb) print $rax
 $1 = 0
 ```
-RAX pointing to 0 here corresponds to the pointer `p` in the source code. So the code attempted to dereference a null pointer as no further slash (the return value of strchr(3)) could be found.
 
-The modification in this commit ensures that we check for `p != 0` so we don't run into this situation again.
+RAX pointing to 0 here corresponds to the pointer `p` in the source
+code. So the code attempted to dereference a null pointer as no further
+slash (the return value of strchr(3)) could be found.
 
-Adding the path to the closure will still be done, even if no further slash can be found, as that still points to a valid store path.
+The modification in this commit ensures that we check for `p != 0` so
+we don't run into this situation again.
+
+Adding the path to the closure will still be done, even if no further
+slash can be found, as that still points to a valid store path.
 
 ----
 
 Nix code for custom fonts:
+
 ```nix
 let
   files = [
@@ -64,28 +79,20 @@ runCommandNoCC "custom-fonts" {} ''
   ${ lib.concatStringsSep "\n" (map (file: "ln -s ${file} ${baseNameOf file}") files)}
 ''
 ```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  	-> NixOS test is currently broken as `installedTests` aren't buildable of the `flatpak` package.
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486549
-base-commit: 5f045c6389bbe72b36f2e25ef59196ab2eb49e10
+ pkgs/by-name/fl/flatpak/fix-fonts-icons.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch b/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
+index 31a96d88b7dd..c94d7a84f4c9 100644
+--- a/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
++++ b/pkgs/by-name/fl/flatpak/fix-fonts-icons.patch
+@@ -15,7 +15,7 @@ index 94ad013..5c9f55e 100644
+ +      realpath(source_path, path);
+ +      if (g_str_has_prefix(path, "/nix/store/"))
+ +        {
+-+          *strchr(path + strlen("/nix/store/"), '/') = 0;
+++          char * const p = strchr(path + strlen("/nix/store/"), '/'); if (p != 0) *p = 0;
+ +          g_hash_table_add(closure, g_steal_pointer (&path));
+ +        }
+ +    }
