@@ -1,27 +1,17 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] influxdb: ignore unused_assignments warnings in libflux dependency
-Date: Tue, 03 Feb 2026 02:14:15 +0000
-Message-ID: <485941.c3838497770@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 02:14:20 +0000
+Message-ID: <485941.r3742548322@nixpkgs.nixlore.dev>
 In-Reply-To: <485941@nixpkgs.nixlore.dev>
 References: <485941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941#issuecomment-3838497770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941#pullrequestreview-3742548322
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485941`
-Commit: `fa33f4c6e91090016824121c11bdc7c4838b7650`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- influxdb
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
