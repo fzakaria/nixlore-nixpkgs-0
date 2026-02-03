@@ -1,15 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vrcx: 2026.01.04 -> 2026.01.28
-Date: Tue, 03 Feb 2026 18:50:46 +0000
-Message-ID: <486519.c3843062356@nixpkgs.nixlore.dev>
-In-Reply-To: <486519@nixpkgs.nixlore.dev>
-References: <486519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: drop
+Date: Tue, 03 Feb 2026 18:54:41 +0000
+Message-ID: <486092.c3843078108@nixpkgs.nixlore.dev>
+In-Reply-To: <486092@nixpkgs.nixlore.dev>
+References: <486092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486519#issuecomment-3843062356
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486092#issuecomment-3843078108
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks fine, but there's a lot of things being moved around that are unrelated to the update, what's up with that?
+It's currently failing on unstable see https://hydra.nixos.org/build/319823532
