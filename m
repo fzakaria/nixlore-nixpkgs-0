@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tygo: 0.2.20 -> 0.2.21
-Date: Tue, 03 Feb 2026 21:47:53 +0000
-Message-ID: <486544.merged.1770155273@nixpkgs.nixlore.dev>
-In-Reply-To: <486544@nixpkgs.nixlore.dev>
-References: <486544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdt: 1.27.1612021-unstable-2026-01-12 -> 1.27.1612021-unstable-2026-01-28
+Date: Tue, 03 Feb 2026 21:50:59 +0000
+Message-ID: <486475.merged.1770155459@nixpkgs.nixlore.dev>
+In-Reply-To: <486475@nixpkgs.nixlore.dev>
+References: <486475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486475
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff2ac1737c136b361485e65ff4f434d5df4e1689.
+Merged into master as 777bbca0e856601628d309133a258bf8c8aea90c.
