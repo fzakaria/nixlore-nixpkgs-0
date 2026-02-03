@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.discloud.discloud: 2.27.9 -> 2.27.12
-Date: Tue, 03 Feb 2026 14:55:08 +0000
-Message-ID: <486578.patch.e11d687e7f17@nixpkgs.nixlore.dev>
-In-Reply-To: <486578@nixpkgs.nixlore.dev>
-References: <486578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.32.0 -> 4.33.1
+Date: Tue, 03 Feb 2026 14:55:27 +0000
+Message-ID: <486567.c3841825169@nixpkgs.nixlore.dev>
+In-Reply-To: <486567@nixpkgs.nixlore.dev>
+References: <486567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486578/commits/e11d687e7f17ff95dd27e4b8e8565e5e89ff667a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486567#issuecomment-3841825169
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index f782672bc5ef..6b365a95a92c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1328,8 +1328,8 @@ let
-         mktplcRef = {
-           publisher = "discloud";
-           name = "discloud";
--          version = "2.27.9";
--          hash = "sha256-6+sAbjpwWTLGZ7uH6rl7LZcNmOnAftiYGithbBlvIak=";
-+          version = "2.27.12";
-+          hash = "sha256-Id7TpEqF/pFVbZBVRFrlXdN3kBL0BC/nX3Vg2PYgVJU=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/discloud.discloud/changelog";
+https://github.com/StackExchange/dnscontrol/releases/tag/v4.33.1
