@@ -1,46 +1,42 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "sweenu" <contact@sweenu.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n-nodes-carbonejs: 1.2.0 -> 1.3.0
-Date: Tue, 03 Feb 2026 09:30:52 +0000
-Message-ID: <486512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n-nodes-carbonejs: 1.2.0 -> 1.3.0
+Date: Tue, 03 Feb 2026 09:30:53 +0000
+Message-ID: <486512.patch.9269ae2e49f3@nixpkgs.nixlore.dev>
+In-Reply-To: <486512@nixpkgs.nixlore.dev>
+References: <486512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486512/commits/9269ae2e49f3e95bfb15b2b3184aa50e4d596176
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486512
-base-commit: f7c2f61ce9cf246c5c8a9f5f9db1efd0fb97dd3c
+ pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
+index aa9c3c7b3a3d..d2f86e7797d9 100644
+--- a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
++++ b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "n8n-nodes-carbonejs";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jreyesr";
+     repo = "n8n-nodes-carbonejs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Dvl+Kc04i+hQ8rciT7n3oS4rtgke+HEqUszJnQa7UA0=";
++    hash = "sha256-QWErVquOEYCkoHIF6XSaDGzDbbkaNNoE70H/UvdZh6E=";
+   };
+ 
+-  npmDepsHash = "sha256-3VwejuSFGvJWNsitLKfVVpB8GnkTrrf/LLobNCpy8gU=";
++  npmDepsHash = "sha256-h780VxvDMUC5tv3JhDxYOZGJ+j40BAhmo4pRczlByKs=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
