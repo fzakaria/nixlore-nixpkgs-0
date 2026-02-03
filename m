@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_0.1.1-beta_=E2=86=92_0.2.0-beta?=
-Date: Tue, 03 Feb 2026 10:18:25 +0000
-Message-ID: <486317.c3840407374@nixpkgs.nixlore.dev>
-In-Reply-To: <486317@nixpkgs.nixlore.dev>
-References: <486317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix(meld): fix double wrapping
+Date: Tue, 03 Feb 2026 10:26:07 +0000
+Message-ID: <486500.c3840456508@nixpkgs.nixlore.dev>
+In-Reply-To: <486500@nixpkgs.nixlore.dev>
+References: <486500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486317#issuecomment-3840407374
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486500#issuecomment-3840456508
+X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol… I was just about to push the 0.2.1-beta :)
+Apologies for the confusion here, I see that segfault is not because of double wrapping, it was actually because of DISPLAY not being set. Also ignore the comment about being using it in headless mode ( I confused it with something else).
