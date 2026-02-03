@@ -1,94 +1,50 @@
-From: "Paul Grayson" <pdg@alum.mit.edu>
+From: "Jackaed" <Jackaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] js8call: replace with js8call-improved at 2.5.2
-Date: Tue, 03 Feb 2026 17:06:40 +0000
-Message-ID: <486609.patch.389fddabdd62@nixpkgs.nixlore.dev>
-In-Reply-To: <486609@nixpkgs.nixlore.dev>
-References: <486609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zluda: 6-preview.45 -> 6-preview.55
+Date: Tue, 03 Feb 2026 17:06:54 +0000
+Message-ID: <486610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609/commits/389fddabdd6291096e9c7bec660cb68fc31c6502
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486610
+X-GitHub-Login: Jackaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is a fork of js8call which is being more actively
-maintained. The original js8call package no longer works under nixos
-25.11: https://github.com/NixOS/nixpkgs/issues/486598
----
- pkgs/by-name/js/js8call/package.nix | 41 +++++++++++++++++++++--------
- 1 file changed, 30 insertions(+), 11 deletions(-)
+Adds a git LFS pull to ZLUDA's fetchFromGitHub statement and version bumps to 6-preview.55.
 
-diff --git a/pkgs/by-name/js/js8call/package.nix b/pkgs/by-name/js/js8call/package.nix
-index fc7fa9564e32..3b547b54b4e7 100644
---- a/pkgs/by-name/js/js8call/package.nix
-+++ b/pkgs/by-name/js/js8call/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "js8call";
--  version = "2.3.1";
-+  version = "2.5.2";
- 
-   src = fetchFromGitHub {
--    owner = "js8call";
--    repo = "js8call";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-rYXjcmQRRfizJVriZo9yX8x2yYfWpL94Cprx9eFC3ss=";
-+    owner = "JS8Call-improved";
-+    repo = "JS8Call-improved";
-+    tag = "release/${finalAttrs.version}";
-+    hash = "sha256-dpPh3+s29ksdVGc1I5JOJrqzS51Bda8afgU5RrO6B3w=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,11 +40,23 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-   ];
- 
--  prePatch = ''
--    substituteInPlace CMakeLists.txt \
--        --replace "/usr/share/applications" "$out/share/applications" \
--        --replace "/usr/share/pixmaps" "$out/share/icons/hicolor/128x128/apps" \
--        --replace "/usr/bin/" "$out/bin"
-+  # The "install" target is apparently no longer supported so we have
-+  # to copy the built assets explicitly.
-+  # https://github.com/JS8Call-improved/JS8Call-improved/issues/115
-+  installPhase = ''
-+    mkdir -p $out/bin $out/share/doc/js8call $out/share/icons/hicolor/128x128/apps $out/share/applications
-+    cp JS8Call $out/bin/js8call
-+    cp ../LICENSE ../README.md $out/share/doc/js8call
-+    cp ../artwork/js8call_icon.png $out/share/icons/hicolor/128x128/apps
-+    cp ../JS8Call.desktop $out/share/applications
-+    runHook postInstall
-+  '';
-+
-+  # We renamed the executable to lowercase for consistency with older
-+  # versions and Linux more generally. Fix up the desktop file here:
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/JS8Call.desktop \
-+      --replace-fail "Exec=JS8Call" "Exec=js8call"
-   '';
- 
-   meta = {
-@@ -52,12 +64,19 @@ stdenv.mkDerivation (finalAttrs: {
-     longDescription = ''
-       JS8Call is software using the JS8 Digital Mode providing weak signal
-       keyboard to keyboard messaging to Amateur Radio Operators.
-+
-+      JS8Call-Improved is a community-driven evolution of JS8Call,
-+      bringing modern features, active development, and long-term
-+      support to HF digital communication. It’s fully compatible with
-+      existing JS8Call versions while adding new capabilities and
-+      refinements.
-     '';
--    homepage = "http://js8call.com/";
-+    homepage = "https://js8call-improved.com/";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-       sarcasticadmin
-+      pdg137
-     ];
-   };
- })
+Fixes #481739.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486610
+base-commit: 573ee318e1e0b0fe4372999dee1159238b2f3106
