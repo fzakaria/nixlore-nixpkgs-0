@@ -1,27 +1,23 @@
-From: "dmitriiStepanidenko" <dmitriiStepanidenko@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealist: refactor
-Date: Tue, 03 Feb 2026 15:52:51 +0000
-Message-ID: <483391.rc2759760321@nixpkgs.nixlore.dev>
-In-Reply-To: <483391.rc2756051735@nixpkgs.nixlore.dev>
-References: <483391@nixpkgs.nixlore.dev> <483391.rc2756051735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: fix unneccessary reloads
+Date: Tue, 03 Feb 2026 16:52:03 +0000
+Message-ID: <483139.r3746400556@nixpkgs.nixlore.dev>
+In-Reply-To: <483139@nixpkgs.nixlore.dev>
+References: <483139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483391#discussion_r2759760321
-X-GitHub-Login: dmitriiStepanidenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483139#pullrequestreview-3746400556
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
-> @@ -47,43 +70,29 @@ let
-> [...]
-> -
-> -  node_modules = stdenv.mkDerivation {
-> +  # build node modules in derivation to handle @codemirror dependencies
-> +  bunDeps = stdenv.mkDerivation {
->      inherit (finalAttrs) src version;
->      pname = "surrealist-node_modules";
-> -    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
-> -      "GIT_PROXY_COMMAND"
+Approved.
 
-Thanks. Yea, this line works for me
+I think this is an improvement over unnecessary reloads.
+
+However, if using a systemd user service with the nixos option (home-manager is not affected) to launch quickshell, a manual service reload will be needed in case of a package or config update.
+
+This is due to `restartTriggers` not working on systemd user services made using the nixos option.
+
+Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
