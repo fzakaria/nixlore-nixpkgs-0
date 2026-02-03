@@ -1,29 +1,15 @@
 From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyrime: init at 0.2.2
-Date: Tue, 03 Feb 2026 21:28:18 +0000
-Message-ID: <482592.rc2761080302@nixpkgs.nixlore.dev>
-In-Reply-To: <482592.patch.6418868074cf@nixpkgs.nixlore.dev>
-References: <482592@nixpkgs.nixlore.dev> <482592.patch.6418868074cf@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 21:34:09 +0000
+Message-ID: <482592.c3843794774@nixpkgs.nixlore.dev>
+In-Reply-To: <482592@nixpkgs.nixlore.dev>
+References: <482592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482592#discussion_r2761080302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482592#issuecomment-3843794774
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrime/default.nix b/pkgs/development/python-modules/pyrime/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  version = "0.2.3";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rimeinn";
-> +    repo = finalAttrs.pname;
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-M5BEMvaWmTCh+DE2LrW5WqiOCXqMy2MlvAdCmK+GJ+w=";
-
-```suggestion
-    hash = "sha256-bDK8MEl2lLqcMexhENPsgrmsucppQMDRiG4PppPwYp0=";
-```
+Also change pr title and commit message to `python3Packages.pyrime: init at 0.2.3`
