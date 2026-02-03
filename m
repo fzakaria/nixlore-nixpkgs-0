@@ -1,32 +1,48 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayfire-with-plugins: set pname
-Date: Tue, 03 Feb 2026 22:34:32 +0000
-Message-ID: <486720.patch.fd86090eabef@nixpkgs.nixlore.dev>
-In-Reply-To: <486720@nixpkgs.nixlore.dev>
-References: <486720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: mark as vulnerable on Darwin
+Date: Tue, 03 Feb 2026 22:34:50 +0000
+Message-ID: <486721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486720/commits/fd86090eabefa252cdc4117442794592dd849c26
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486721
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/wayfire/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Per #486708. I had hoped that I would be able to get the updater working promptly, but have been unsuccessful so far.
 
-diff --git a/pkgs/applications/window-managers/wayfire/wrapper.nix b/pkgs/applications/window-managers/wayfire/wrapper.nix
-index 43831003b6e6..8806cad869df 100644
---- a/pkgs/applications/window-managers/wayfire/wrapper.nix
-+++ b/pkgs/applications/window-managers/wayfire/wrapper.nix
-@@ -7,7 +7,8 @@
- }:
- 
- symlinkJoin {
--  name = "wayfire-wrapped-${lib.getVersion wayfire}";
-+  pname = "wayfire-wrapped";
-+  inherit (wayfire) version;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486721
+base-commit: 137a61f1a513cce3d7106bf078f16935829b94ad
