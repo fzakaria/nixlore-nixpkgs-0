@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] google-chrome: mark as vulnerable on Darwin
-Date: Tue, 03 Feb 2026 23:59:29 +0000
-Message-ID: <486763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: mark as vulnerable on Darwin
+Date: Tue, 03 Feb 2026 23:59:30 +0000
+Message-ID: <486763.patch.0ced72606737@nixpkgs.nixlore.dev>
+In-Reply-To: <486763@nixpkgs.nixlore.dev>
+References: <486763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486763/commits/0ced72606737c5c5ea4bed41565258bab4b4070e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486721.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2683eb87600cc14e22fae37e0aaea1658e428845)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486763
-base-commit: eaf4625cfa1fe6ac6812007fbabf525d7b57c2b0
+ pkgs/by-name/go/google-chrome/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 87ed605d086c..cb7d79c82015 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -324,6 +324,9 @@ let
+     changelog = "https://chromereleases.googleblog.com/";
+     description = "Freeware web browser developed by Google";
+     homepage = "https://www.google.com/chrome/browser/";
++    knownVulnerabilities = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
++      "Out of date, because the updater (pkgs/by-name/go/google-chrome/update.sh) has stopped working, and there does not seem to be another way to get stable URLs to particular Chrome versions."
++    ];
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [
+       iedame
