@@ -1,68 +1,32 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vrcx: Formatting
-Date: Tue, 03 Feb 2026 10:30:09 +0000
-Message-ID: <486519.patch.d68bee3e8fbf@nixpkgs.nixlore.dev>
-In-Reply-To: <486519@nixpkgs.nixlore.dev>
-References: <486519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: move NIX_LDFLAGS into env for structuredAttrs (t-z)
+Date: Tue, 03 Feb 2026 10:30:25 +0000
+Message-ID: <486082.rc2758375779@nixpkgs.nixlore.dev>
+In-Reply-To: <486082.patch.42e732bd1751@nixpkgs.nixlore.dev>
+References: <486082@nixpkgs.nixlore.dev> <486082.patch.42e732bd1751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486519/commits/d68bee3e8fbf6200ecf67c91528d5b27fc0661a0
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486082#discussion_r2758375779
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vr/vrcx/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/un/unicorn-angr/package.nix b/pkgs/by-name/un/unicorn-angr/package.nix
+> @@ -23,8 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+> -  # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+> -  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isRiscV {
+> +    # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+> +    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
+> +  };
 
-diff --git a/pkgs/by-name/vr/vrcx/package.nix b/pkgs/by-name/vr/vrcx/package.nix
-index d0aad3e63b98..06d65b96c5d0 100644
---- a/pkgs/by-name/vr/vrcx/package.nix
-+++ b/pkgs/by-name/vr/vrcx/package.nix
-@@ -1,15 +1,15 @@
- {
-   lib,
--  fetchFromGitHub,
--  buildDotnetModule,
--  dotnetCorePackages,
--  buildNpmPackage,
-+  stdenv,
-   nodejs_22,
-   electron_39,
-   makeWrapper,
--  copyDesktopItems,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-   makeDesktopItem,
--  stdenv,
-+  copyDesktopItems,
-+  buildDotnetModule,
-+  dotnetCorePackages,
- }:
- let
-   node = nodejs_22;
-@@ -78,11 +78,11 @@ buildNpmPackage (finalAttrs: {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "vrcx";
--      desktopName = "VRCX";
--      comment = "Friendship management tool for VRChat";
-       icon = "vrcx";
-       exec = "vrcx";
-       terminal = false;
-+      desktopName = "VRCX";
-+      comment = "Friendship management tool for VRChat";
-       categories = [
-         "Utility"
-         "Application"
-@@ -93,8 +93,8 @@ buildNpmPackage (finalAttrs: {
- 
-   passthru = {
-     backend = buildDotnetModule {
--      pname = "${finalAttrs.pname}-backend";
-       inherit (finalAttrs) version src;
-+      pname = "${finalAttrs.pname}-backend";
- 
-       dotnet-sdk = dotnet.sdk;
-       dotnet-runtime = dotnet.runtime;
+```suggestion
+  env = lib.optionalAttrs stdenv.hostPlatform.isRiscV {
+    # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+    NIX_LDFLAGS = "-latomic";
+  };
+```
