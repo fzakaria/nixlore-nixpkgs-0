@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qtutilities: 6.18.4 -> 6.19.0
-Date: Sun, 01 Feb 2026 10:23:37 +0000
-Message-ID: <467261.c3830824644@nixpkgs.nixlore.dev>
-In-Reply-To: <467261@nixpkgs.nixlore.dev>
-References: <467261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.7.0 -> 1.9.0
+Date: Tue, 03 Feb 2026 01:28:06 +0000
+Message-ID: <467316.c3838287691@nixpkgs.nixlore.dev>
+In-Reply-To: <467316@nixpkgs.nixlore.dev>
+References: <467316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467261#issuecomment-3830824644
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467316#issuecomment-3838287691
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to:
+I'm going to tag this for backport. I don't believe there are any breaking changes for users of the binary (which is all we ship), and we should keep the stable channel up to date.
 
-- https://github.com/nix-community/nixpkgs-update/issues/437
-
-I kind of left this open intentionally, to avoid r-ryantm open a new PR every time. But no worries I will simply keep open the next duplicate PR :).
+(And I don't *think* we can backport 2.0.0 directly since that *technically* has some breaking changes.)
