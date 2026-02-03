@@ -1,46 +1,74 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sympa: Fix build with gettext 0.25 and strictDeps
-Date: Tue, 03 Feb 2026 10:35:28 +0000
-Message-ID: <486521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sympa: Fix build with gettext 0.25 and strictDeps
+Date: Tue, 03 Feb 2026 10:35:29 +0000
+Message-ID: <486521.patch.d0dca3a724b4@nixpkgs.nixlore.dev>
+In-Reply-To: <486521@nixpkgs.nixlore.dev>
+References: <486521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486521/commits/d0dca3a724b42b84103be80f55fc8b35f4731cf7
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486521
-base-commit: 9ebad5f3e55f92b20e6cbc3f4886790cf83675dd
+ pkgs/by-name/sy/sympa/gettext-0.25.patch | 21 +++++++++++++++++++++
+ pkgs/by-name/sy/sympa/package.nix        | 16 +++++++++-------
+ 2 files changed, 30 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/by-name/sy/sympa/gettext-0.25.patch
+
+diff --git a/pkgs/by-name/sy/sympa/gettext-0.25.patch b/pkgs/by-name/sy/sympa/gettext-0.25.patch
+new file mode 100644
+index 000000000000..cf1a71eec0b9
+--- /dev/null
++++ b/pkgs/by-name/sy/sympa/gettext-0.25.patch
+@@ -0,0 +1,21 @@
++diff --git a/configure.ac b/configure.ac
++index 2182b31..6292827 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -23,12 +23,14 @@
++ # You should have received a copy of the GNU General Public License
++ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ 
+++AC_CONFIG_MACRO_DIRS([m4])
+++
++ AC_PREREQ(2.60)
++ AC_INIT(sympa, 6.2.76, devel@sympa.community)
++ AM_INIT_AUTOMAKE([foreign -Wall -Werror 1.9 tar-pax])
++ m4_ifdef([AM_SILENT_RULES], [AM_SILENT_RULES([yes])])
++-AM_PO_SUBDIRS
++-GETTEXT_MACRO_VERSION=0.19
+++AM_GNU_GETTEXT([external])
+++AM_GNU_GETTEXT_VERSION([0.25])
++ 
++ AC_PREFIX_DEFAULT(/home/sympa)
++ 
+diff --git a/pkgs/by-name/sy/sympa/package.nix b/pkgs/by-name/sy/sympa/package.nix
+index 1c348cd2e237..eee7f173fb12 100644
+--- a/pkgs/by-name/sy/sympa/package.nix
++++ b/pkgs/by-name/sy/sympa/package.nix
+@@ -93,13 +93,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-spooldir=${dataDir}/spool"
+     "--with-expldir=${dataDir}/list_data"
+   ];
+-  nativeBuildInputs = [ autoreconfHook ];
+-  buildInputs = [ perlEnv ];
+-  patches = [ ./make-docs.patch ];
+-
+-  prePatch = ''
+-    patchShebangs po/sympa/add-lang.pl
+-  '';
++  nativeBuildInputs = [
++    autoreconfHook
++    perlEnv
++  ];
++  strictDeps = true;
++  patches = [
++    ./make-docs.patch
++    ./gettext-0.25.patch
++  ];
+ 
+   preInstall = ''
+     mkdir "$TMP/bin"
