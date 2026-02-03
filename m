@@ -1,58 +1,53 @@
-From: "HHR2020" <76608828+HHR2020@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linyaps: 1.11.1 -> 1.11.2
-Date: Tue, 03 Feb 2026 04:05:36 +0000
-Message-ID: <486466.patch.06fdae93e2ef@nixpkgs.nixlore.dev>
-In-Reply-To: <486466@nixpkgs.nixlore.dev>
-References: <486466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] supersonic: 0.20.0 -> 0.20.1
+Date: Tue, 03 Feb 2026 04:09:40 +0000
+Message-ID: <486465.c3838937885@nixpkgs.nixlore.dev>
+In-Reply-To: <486465@nixpkgs.nixlore.dev>
+References: <486465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486466/commits/06fdae93e2ef054680cff68baa14c0d4c4496548
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486465#issuecomment-3838937885
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added versionCheckHook, because upstream didn't update the version in
-previous releases.
----
- pkgs/by-name/li/linyaps/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/linyaps/package.nix b/pkgs/by-name/li/linyaps/package.nix
-index b21f0f3a125c..2ef353ecb731 100644
---- a/pkgs/by-name/li/linyaps/package.nix
-+++ b/pkgs/by-name/li/linyaps/package.nix
-@@ -24,6 +24,7 @@
-   uncrustify,
-   xz,
-   yaml-cpp,
-+  versionCheckHook,
-   bash,
-   binutils,
-   coreutils,
-@@ -38,13 +39,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linyaps";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "OpenAtom-Linyaps";
-     repo = finalAttrs.pname;
-     tag = finalAttrs.version;
--    hash = "sha256-iGdZc+i1l/+raI7Pjpj3LOtxvSJ37fUth3VsKaV54u0=";
-+    hash = "sha256-FpmsrH4Xphf4QKtAJEaoVdE9S7hWlCayDbEnYZ9o4iI=";
-   };
- 
-   patches = [
-@@ -99,6 +100,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "CPM_LOCAL_PACKAGES_ONLY" true)
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   postInstall = ''
-     # move to the right location for systemd.packages option
-     # https://github.com/NixOS/nixpkgs/blob/85dbfc7aaf52ecb755f87e577ddbe6dbbdbc1054/nixos/modules/system/boot/systemd.nix#L605
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486465`
+Commit: [`0e9a9ca3e7db82bbd4ec110c269f73e1f4d108a2`](https://github.com/NixOS/nixpkgs/commit/0e9a9ca3e7db82bbd4ec110c269f73e1f4d108a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e9a9ca3e7db82bbd4ec110c269f73e1f4d108a2..pull/486465/head))
+Merge: [`4fef8985bfecda26bf7214cad9bca0245370ce55`](https://github.com/NixOS/nixpkgs/commit/4fef8985bfecda26bf7214cad9bca0245370ce55)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/21616162538
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- supersonic
+- supersonic-wayland
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- supersonic
+- supersonic-wayland
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- supersonic
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- supersonic
