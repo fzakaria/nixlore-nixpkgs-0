@@ -1,17 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
-Date: Tue, 03 Feb 2026 07:58:16 +0000
-Message-ID: <482632.c3839695327@nixpkgs.nixlore.dev>
-In-Reply-To: <482632@nixpkgs.nixlore.dev>
-References: <482632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
+Date: Tue, 03 Feb 2026 09:28:06 +0000
+Message-ID: <482846.rc2758108534@nixpkgs.nixlore.dev>
+In-Reply-To: <482846.rc2751993301@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev> <482846.rc2751993301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#issuecomment-3839695327
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2758108534
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > I feel like `lctime` is not because of your changes.
+> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm444 $src/dist/72-citron-input.rules $out/lib/udev/rules.d/72-citron-input.rules
+> +  '';
+> +
+> +  passthru = {
+> +    withOptimsation = callPackage ./package.nix (args // { withOptitmization = true; });
 
-It's libngspice, testing right now: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/21621843001
+How i understand it is that we don't build and distribute optimized versions of packages on hydra due to hardware compatibility, but easy access to an optimized build overlay like this could be maintainable if it is also put in `passthru.tests`
