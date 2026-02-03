@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ical: 12.1.2 -> 12.1.3
-Date: Tue, 03 Feb 2026 01:23:35 +0000
-Message-ID: <486403.merged.1770081815@nixpkgs.nixlore.dev>
-In-Reply-To: <486403@nixpkgs.nixlore.dev>
-References: <486403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ukmm: fix NIX_LDFLAGS eval
+Date: Tue, 03 Feb 2026 01:23:42 +0000
+Message-ID: <486450.r3742380094@nixpkgs.nixlore.dev>
+In-Reply-To: <486450@nixpkgs.nixlore.dev>
+References: <486450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486403
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486450#pullrequestreview-3742380094
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cddf5bde70fbf1dfe75aedb684277d66d1ab53a1.
+Approved.
+
+Thanks for the fix!
+
+I thought these are caught by CI, but probably it's another case for https://github.com/NixOS/nixpkgs/issues/397184.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
