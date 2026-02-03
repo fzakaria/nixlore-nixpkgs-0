@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x16-rom: 48 -> 49
-Date: Tue, 03 Feb 2026 11:16:09 +0000
-Message-ID: <486533.patch.a07ad189e4af@nixpkgs.nixlore.dev>
-In-Reply-To: <486533@nixpkgs.nixlore.dev>
-References: <486533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] treewide: move NIX_LDFLAGS into env for structuredAttrs (t-z)
+Date: Tue, 03 Feb 2026 11:16:12 +0000
+Message-ID: <486082.rc2758562351@nixpkgs.nixlore.dev>
+In-Reply-To: <486082.rc2758375779@nixpkgs.nixlore.dev>
+References: <486082@nixpkgs.nixlore.dev> <486082.rc2758375779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486533/commits/a07ad189e4af02765b010d9febed11fff48091d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486082#discussion_r2758562351
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x1/x16/rom.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/un/unicorn-angr/package.nix b/pkgs/by-name/un/unicorn-angr/package.nix
+> @@ -23,8 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+> -  # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+> -  NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isRiscV {
+> +    # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
+> +    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isRiscV "-latomic";
+> +  };
 
-diff --git a/pkgs/by-name/x1/x16/rom.nix b/pkgs/by-name/x1/x16/rom.nix
-index 2738c0378e4b..3bb195f19a3a 100644
---- a/pkgs/by-name/x1/x16/rom.nix
-+++ b/pkgs/by-name/x1/x16/rom.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "x16-rom";
--  version = "48";
-+  version = "49";
- 
-   src = fetchFromGitHub {
-     owner = "X16Community";
-     repo = "x16-rom";
-     rev = "r${finalAttrs.version}";
--    hash = "sha256-MXt839wpPdGVFgf1CAqfmWEP2Ws+5uUFOI14vAdUTvk=";
-+    hash = "sha256-GckKYgAa9pCsxzrsK3Ke8smQdCAT7bbQnW/sLGBIRNI=";
-   };
- 
-   nativeBuildInputs = [
+Thanks (and thanks for the other reviews) - fixed.
