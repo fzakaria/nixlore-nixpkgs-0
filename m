@@ -1,23 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickshell: fix unneccessary reloads
-Date: Tue, 03 Feb 2026 16:52:03 +0000
-Message-ID: <483139.r3746400556@nixpkgs.nixlore.dev>
-In-Reply-To: <483139@nixpkgs.nixlore.dev>
-References: <483139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.80.4 -> 1.81.0
+Date: Tue, 03 Feb 2026 17:43:04 +0000
+Message-ID: <483415.c3842724801@nixpkgs.nixlore.dev>
+In-Reply-To: <483415@nixpkgs.nixlore.dev>
+References: <483415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483139#pullrequestreview-3746400556
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483415#issuecomment-3842724801
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I think this is an improvement over unnecessary reloads.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-However, if using a systemd user service with the nixos option (home-manager is not affected) to launch quickshell, a manual service reload will be needed in case of a package or config update.
+Command: `nixpkgs-review pr 483415`
+Commit: `178938d10c9f9a507db75b78b1516b67978041ff`
 
-This is due to `restartTriggers` not working on systemd user services made using the nixos option.
+---
+### `x86_64-linux`
 
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+  :white_check_mark: 1 package built:
+
+- glab
