@@ -1,42 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.pymeteoclimatic: 0.1.0 -> 0.1.1
-Date: Tue, 03 Feb 2026 00:49:43 +0000
-Message-ID: <486440.patch.1ec967bb0366@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pymeteoclimatic: modernize
+Date: Tue, 03 Feb 2026 00:49:44 +0000
+Message-ID: <486440.patch.bc68c7221104@nixpkgs.nixlore.dev>
 In-Reply-To: <486440@nixpkgs.nixlore.dev>
 References: <486440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486440/commits/1ec967bb0366454e55ba95c078e451694c9613ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486440/commits/bc68c722110462523d9d6f594a8a5e91519a00bc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adrianmo/pymeteoclimatic/compare/0.1.0...0.1.1
-
-Changelog: https://github.com/adrianmo/pymeteoclimatic/releases/tag/0.1.1
 ---
- pkgs/development/python-modules/pymeteoclimatic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pymeteoclimatic/default.nix     | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymeteoclimatic/default.nix b/pkgs/development/python-modules/pymeteoclimatic/default.nix
-index 9df87231b932..912e8fe74cd5 100644
+index 912e8fe74cd5..7db70a6145ad 100644
 --- a/pkgs/development/python-modules/pymeteoclimatic/default.nix
 +++ b/pkgs/development/python-modules/pymeteoclimatic/default.nix
-@@ -10,14 +10,14 @@
+@@ -8,7 +8,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pymeteoclimatic";
--  version = "0.1.0";
-+  version = "0.1.1";
+   version = "0.1.1";
    pyproject = true;
- 
+@@ -16,13 +16,13 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "adrianmo";
      repo = "pymeteoclimatic";
-     tag = version;
--    hash = "sha256-rP0+OYDnQ4GuoV7DzR6jtgH6ilTMLjdaEFJcz3L0GYQ=";
-+    hash = "sha256-Yln+uUwnb5mlPS3uRRzpAH6kSc9hU2jEnhk/3ifiwWI=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-Yln+uUwnb5mlPS3uRRzpAH6kSc9hU2jEnhk/3ifiwWI=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     beautifulsoup4
+     lxml
+   ];
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python wrapper around the Meteoclimatic service";
+     homepage = "https://github.com/adrianmo/pymeteoclimatic";
+-    changelog = "https://github.com/adrianmo/pymeteoclimatic/releases/tag/${version}";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/adrianmo/pymeteoclimatic/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
