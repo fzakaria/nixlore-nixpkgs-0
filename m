@@ -1,23 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "MrSn0wy" <MrSn0wy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: mark linux as broken
-Date: Tue, 03 Feb 2026 20:27:51 +0000
-Message-ID: <484305.c3843488220@nixpkgs.nixlore.dev>
-In-Reply-To: <484305@nixpkgs.nixlore.dev>
-References: <484305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
+Date: Tue, 03 Feb 2026 22:18:03 +0000
+Message-ID: <484232.c3843975906@nixpkgs.nixlore.dev>
+In-Reply-To: <484232@nixpkgs.nixlore.dev>
+References: <484232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484305#issuecomment-3843488220
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232#issuecomment-3843975906
+X-GitHub-Login: MrSn0wy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Looks like we have a Darwin fix.
-> > 
-> > 
-> > Only on aarch64, still seems to be broken on x86_64.
-> > [hydra.nixos.org/job/nixpkgs/unstable/swiftPackages.swift-unwrapped.x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/unstable/swiftPackages.swift-unwrapped.x86_64-darwin)
-> 
-> At a first glance this seems like a transient issue; the only problem I see in the logs is CMake complaining about "No space left on device".
+## `nixpkgs-review` result
 
-Okay well I will not mark x86_64-darwin as broken and get this pr a bit of a move on.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484232`
+Commit: `2e2b33262e2ef6f6ca6b4333a4804e59dae3c786`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pgdog
