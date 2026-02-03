@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Naitrate" <Naitrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixosOptionsDoc: fix discarded context warning
-Date: Tue, 03 Feb 2026 01:32:12 +0000
-Message-ID: <486456@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] golangci-lint: 2.11.2 -> 2.11.3 (#498516)
+Date: Tue, 03 Feb 2026 01:32:13 +0000
+Message-ID: <486455.patch.64b6999052da@nixpkgs.nixlore.dev>
+In-Reply-To: <486455@nixpkgs.nixlore.dev>
+References: <486455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/64b6999052da06ec154afbf8f9f79292fba8c322
+X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485913.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/486456
-base-commit: f2b013e3c1c5aadad51610d83823aa9c46511077
+[nixlore: commit 64b6999052da06ec154afbf8f9f79292fba8c322 is a merge and has no patch of its own.]
