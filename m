@@ -1,17 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colord: 1.4.6 -> 1.4.8
-Date: Tue, 03 Feb 2026 16:15:10 +0000
-Message-ID: <484581.r3746202020@nixpkgs.nixlore.dev>
-In-Reply-To: <484581@nixpkgs.nixlore.dev>
-References: <484581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: rewrite vendored CA bundles
+Date: Tue, 03 Feb 2026 20:34:30 +0000
+Message-ID: <484666.merged.1770150870@nixpkgs.nixlore.dev>
+In-Reply-To: <484666@nixpkgs.nixlore.dev>
+References: <484666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484581#pullrequestreview-3746202020
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484666
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Merged into master as b6aa28ad6e9fdd23249cb43efc93dde65dc18fe1.
