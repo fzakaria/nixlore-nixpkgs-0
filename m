@@ -1,18 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/authentik: init module, nixosTests/authentik: init tests
-Date: Mon, 02 Feb 2026 18:22:30 +0000
-Message-ID: <456491.r3741161718@nixpkgs.nixlore.dev>
-In-Reply-To: <456491@nixpkgs.nixlore.dev>
-References: <456491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] First-class GitHub team reviews (reverted)
+Date: Tue, 03 Feb 2026 13:24:46 +0000
+Message-ID: <456481.c3841305710@nixpkgs.nixlore.dev>
+In-Reply-To: <456481@nixpkgs.nixlore.dev>
+References: <456481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456491#pullrequestreview-3741161718
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456481#issuecomment-3841305710
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an advantage to having a different environment for server and worker?
-
-I suggest putting the package update in a separate PR so it isn't held up by the module.
-Also, we usually use `nixos/tests/authentik` for the commit message.
+@philiptaron Thank you very much, fixed now!
