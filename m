@@ -1,48 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
-Date: Tue, 03 Feb 2026 15:26:51 +0000
-Message-ID: <486294.c3842002271@nixpkgs.nixlore.dev>
-In-Reply-To: <486294@nixpkgs.nixlore.dev>
-References: <486294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.41.0 -> 1.41.1
+Date: Tue, 03 Feb 2026 15:29:10 +0000
+Message-ID: <486502.c3842013995@nixpkgs.nixlore.dev>
+In-Reply-To: <486502@nixpkgs.nixlore.dev>
+References: <486502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#issuecomment-3842002271
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486502#issuecomment-3842013995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@kashw2 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 486294 --additional-package vikunja.tests`
-Commit: `8d7bf2b1f8d7475747951c4c40baa5f96002ab29`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- vikunja
-- vikunja-desktop
-- vikunja.tests.vikunja
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- vikunja
-- vikunja-desktop
-- vikunja.tests.vikunja
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
