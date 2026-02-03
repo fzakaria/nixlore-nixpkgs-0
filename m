@@ -1,357 +1,137 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] license_finder: migrate to by-name
-Date: Tue, 03 Feb 2026 14:46:08 +0000
-Message-ID: <486576.patch.17983e8ee935@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] license_finder: 7.0.1 -> 7.2.1
+Date: Tue, 03 Feb 2026 14:46:09 +0000
+Message-ID: <486576.patch.10b8c4da5184@nixpkgs.nixlore.dev>
 In-Reply-To: <486576@nixpkgs.nixlore.dev>
 References: <486576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486576/commits/17983e8ee9358a57ad4f64984daf077b091e7eb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486576/commits/10b8c4da5184bc5815b79f8d27e464f79356c3e4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/license_finder/Gemfile        |  2 +
- pkgs/by-name/li/license_finder/Gemfile.lock   | 26 ++++++
- pkgs/by-name/li/license_finder/gemset.nix     | 80 +++++++++++++++++++
- pkgs/by-name/li/license_finder/package.nix    | 23 ++++++
- pkgs/development/tools/license_finder/Gemfile |  2 -
- .../tools/license_finder/Gemfile.lock         | 26 ------
- .../tools/license_finder/default.nix          | 23 ------
- .../tools/license_finder/gemset.nix           | 80 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 9 files changed, 131 insertions(+), 133 deletions(-)
- create mode 100644 pkgs/by-name/li/license_finder/Gemfile
- create mode 100644 pkgs/by-name/li/license_finder/Gemfile.lock
- create mode 100644 pkgs/by-name/li/license_finder/gemset.nix
- create mode 100644 pkgs/by-name/li/license_finder/package.nix
- delete mode 100644 pkgs/development/tools/license_finder/Gemfile
- delete mode 100644 pkgs/development/tools/license_finder/Gemfile.lock
- delete mode 100644 pkgs/development/tools/license_finder/default.nix
- delete mode 100644 pkgs/development/tools/license_finder/gemset.nix
+ pkgs/by-name/li/license_finder/Gemfile.lock | 14 ++++++----
+ pkgs/by-name/li/license_finder/gemset.nix   | 31 ++++++++++++++-------
+ 2 files changed, 29 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/li/license_finder/Gemfile b/pkgs/by-name/li/license_finder/Gemfile
-new file mode 100644
-index 000000000000..0a936674240b
---- /dev/null
-+++ b/pkgs/by-name/li/license_finder/Gemfile
-@@ -0,0 +1,2 @@
-+source 'https://rubygems.org'
-+gem 'license_finder'
 diff --git a/pkgs/by-name/li/license_finder/Gemfile.lock b/pkgs/by-name/li/license_finder/Gemfile.lock
-new file mode 100644
-index 000000000000..9adea6fc73ff
---- /dev/null
+index 9adea6fc73ff..9a93db190583 100644
+--- a/pkgs/by-name/li/license_finder/Gemfile.lock
 +++ b/pkgs/by-name/li/license_finder/Gemfile.lock
-@@ -0,0 +1,26 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    license_finder (7.0.1)
-+      bundler
-+      rubyzip (>= 1, < 3)
-+      thor (~> 1.2)
-+      tomlrb (>= 1.3, < 2.1)
-+      with_env (= 1.1.0)
-+      xml-simple (~> 1.1.9)
-+    rexml (3.2.5)
-+    rubyzip (2.3.2)
-+    thor (1.2.1)
-+    tomlrb (2.0.1)
-+    with_env (1.1.0)
-+    xml-simple (1.1.9)
-+      rexml
-+
-+PLATFORMS
-+  ruby
-+
-+DEPENDENCIES
-+  license_finder
-+
-+BUNDLED WITH
-+   2.1.4
-diff --git a/pkgs/by-name/li/license_finder/gemset.nix b/pkgs/by-name/li/license_finder/gemset.nix
-new file mode 100644
-index 000000000000..fad868d54e4a
---- /dev/null
-+++ b/pkgs/by-name/li/license_finder/gemset.nix
-@@ -0,0 +1,80 @@
-+{
-+  license_finder = {
-+    dependencies = [
-+      "rubyzip"
-+      "thor"
-+      "tomlrb"
-+      "with_env"
-+      "xml-simple"
-+    ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0sig4ifxzvcz3fwjnz93dpv61v6sxpmlknj5f8n112ragrbcj8hb";
-+      type = "gem";
-+    };
-+    version = "7.0.1";
-+  };
-+  rexml = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
-+      type = "gem";
-+    };
-+    version = "3.2.5";
-+  };
-+  rubyzip = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
-+      type = "gem";
-+    };
-+    version = "2.3.2";
-+  };
-+  thor = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0inl77jh4ia03jw3iqm5ipr76ghal3hyjrd6r8zqsswwvi9j2xdi";
-+      type = "gem";
-+    };
-+    version = "1.2.1";
-+  };
-+  tomlrb = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0a83cb5xpyzlr651d46rk5xgq37s46hs9nfqy9baawzs31hm9k2g";
-+      type = "gem";
-+    };
-+    version = "2.0.1";
-+  };
-+  with_env = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "1r5ns064mbb99hf1dyxsk9183hznc5i7mn3bi86zka6dlvqf9csh";
-+      type = "gem";
-+    };
-+    version = "1.1.0";
-+  };
-+  xml-simple = {
-+    dependencies = [ "rexml" ];
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0pb9plyl71mdbjr4kllfy53qx6g68ryxblmnq9dilvy837jk24fj";
-+      type = "gem";
-+    };
-+    version = "1.1.9";
-+  };
-+}
-diff --git a/pkgs/by-name/li/license_finder/package.nix b/pkgs/by-name/li/license_finder/package.nix
-new file mode 100644
-index 000000000000..2b3247c504df
---- /dev/null
-+++ b/pkgs/by-name/li/license_finder/package.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  bundlerEnv,
-+  bundlerUpdateScript,
-+  ruby,
-+}:
-+
-+bundlerEnv {
-+  pname = "license_finder";
-+
-+  inherit ruby;
-+  gemdir = ./.;
-+
-+  passthru.updateScript = bundlerUpdateScript "license_finder";
-+
-+  meta = {
-+    description = "Find licenses for your project's dependencies";
-+    homepage = "https://github.com/pivotal/licensefinder";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/tools/license_finder/Gemfile b/pkgs/development/tools/license_finder/Gemfile
-deleted file mode 100644
-index 0a936674240b..000000000000
---- a/pkgs/development/tools/license_finder/Gemfile
-+++ /dev/null
-@@ -1,2 +0,0 @@
--source 'https://rubygems.org'
--gem 'license_finder'
-diff --git a/pkgs/development/tools/license_finder/Gemfile.lock b/pkgs/development/tools/license_finder/Gemfile.lock
-deleted file mode 100644
-index 9adea6fc73ff..000000000000
---- a/pkgs/development/tools/license_finder/Gemfile.lock
-+++ /dev/null
-@@ -1,26 +0,0 @@
--GEM
--  remote: https://rubygems.org/
--  specs:
+@@ -1,17 +1,19 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
 -    license_finder (7.0.1)
--      bundler
--      rubyzip (>= 1, < 3)
--      thor (~> 1.2)
--      tomlrb (>= 1.3, < 2.1)
--      with_env (= 1.1.0)
--      xml-simple (~> 1.1.9)
++    csv (3.3.5)
++    license_finder (7.2.1)
+       bundler
++      csv (~> 3.2)
+       rubyzip (>= 1, < 3)
+       thor (~> 1.2)
+       tomlrb (>= 1.3, < 2.1)
+       with_env (= 1.1.0)
+       xml-simple (~> 1.1.9)
 -    rexml (3.2.5)
 -    rubyzip (2.3.2)
 -    thor (1.2.1)
 -    tomlrb (2.0.1)
--    with_env (1.1.0)
--    xml-simple (1.1.9)
--      rexml
--
--PLATFORMS
--  ruby
--
--DEPENDENCIES
--  license_finder
--
--BUNDLED WITH
++    rexml (3.4.4)
++    rubyzip (2.4.1)
++    thor (1.5.0)
++    tomlrb (2.0.4)
+     with_env (1.1.0)
+     xml-simple (1.1.9)
+       rexml
+@@ -23,4 +25,4 @@ DEPENDENCIES
+   license_finder
+ 
+ BUNDLED WITH
 -   2.1.4
-diff --git a/pkgs/development/tools/license_finder/default.nix b/pkgs/development/tools/license_finder/default.nix
-deleted file mode 100644
-index 2b3247c504df..000000000000
---- a/pkgs/development/tools/license_finder/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  bundlerEnv,
--  bundlerUpdateScript,
--  ruby,
--}:
--
--bundlerEnv {
--  pname = "license_finder";
--
--  inherit ruby;
--  gemdir = ./.;
--
--  passthru.updateScript = bundlerUpdateScript "license_finder";
--
--  meta = {
--    description = "Find licenses for your project's dependencies";
--    homepage = "https://github.com/pivotal/licensefinder";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/development/tools/license_finder/gemset.nix b/pkgs/development/tools/license_finder/gemset.nix
-deleted file mode 100644
-index fad868d54e4a..000000000000
---- a/pkgs/development/tools/license_finder/gemset.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{
--  license_finder = {
--    dependencies = [
--      "rubyzip"
--      "thor"
--      "tomlrb"
--      "with_env"
--      "xml-simple"
--    ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
++   2.7.2
+diff --git a/pkgs/by-name/li/license_finder/gemset.nix b/pkgs/by-name/li/license_finder/gemset.nix
+index fad868d54e4a..47ebf87d1915 100644
+--- a/pkgs/by-name/li/license_finder/gemset.nix
++++ b/pkgs/by-name/li/license_finder/gemset.nix
+@@ -1,6 +1,17 @@
+ {
++  csv = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0gz7r2kazwwwyrwi95hbnhy54kwkfac5swh2gy5p5vw36fn38lbf";
++      type = "gem";
++    };
++    version = "3.3.5";
++  };
+   license_finder = {
+     dependencies = [
++      "csv"
+       "rubyzip"
+       "thor"
+       "tomlrb"
+@@ -11,50 +22,50 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
 -      sha256 = "0sig4ifxzvcz3fwjnz93dpv61v6sxpmlknj5f8n112ragrbcj8hb";
--      type = "gem";
--    };
++      sha256 = "057ghx449d70bakmn3fjr4x6f4rq4cj61l9gnww0c5sbnqcsv7hp";
+       type = "gem";
+     };
 -    version = "7.0.1";
--  };
--  rexml = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
++    version = "7.2.1";
+   };
+   rexml = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
 -      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
--      type = "gem";
--    };
++      sha256 = "0hninnbvqd2pn40h863lbrn9p11gvdxp928izkag5ysx8b1s5q0r";
+       type = "gem";
+     };
 -    version = "3.2.5";
--  };
--  rubyzip = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
++    version = "3.4.4";
+   };
+   rubyzip = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
 -      sha256 = "0grps9197qyxakbpw02pda59v45lfgbgiyw48i0mq9f2bn9y6mrz";
--      type = "gem";
--    };
++      sha256 = "05an0wz87vkmqwcwyh5rjiaavydfn5f4q1lixcsqkphzvj7chxw5";
+       type = "gem";
+     };
 -    version = "2.3.2";
--  };
--  thor = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
++    version = "2.4.1";
+   };
+   thor = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
 -      sha256 = "0inl77jh4ia03jw3iqm5ipr76ghal3hyjrd6r8zqsswwvi9j2xdi";
--      type = "gem";
--    };
++      sha256 = "0wsy88vg2mazl039392hqrcwvs5nb9kq8jhhrrclir2px1gybag3";
+       type = "gem";
+     };
 -    version = "1.2.1";
--  };
--  tomlrb = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
++    version = "1.5.0";
+   };
+   tomlrb = {
+     groups = [ "default" ];
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
 -      sha256 = "0a83cb5xpyzlr651d46rk5xgq37s46hs9nfqy9baawzs31hm9k2g";
--      type = "gem";
--    };
++      sha256 = "168v339gqaly00i4zqg2ag2h10r3rl7999d0cqrrpb63gaa7fbr6";
+       type = "gem";
+     };
 -    version = "2.0.1";
--  };
--  with_env = {
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "1r5ns064mbb99hf1dyxsk9183hznc5i7mn3bi86zka6dlvqf9csh";
--      type = "gem";
--    };
--    version = "1.1.0";
--  };
--  xml-simple = {
--    dependencies = [ "rexml" ];
--    groups = [ "default" ];
--    platforms = [ ];
--    source = {
--      remotes = [ "https://rubygems.org" ];
--      sha256 = "0pb9plyl71mdbjr4kllfy53qx6g68ryxblmnq9dilvy837jk24fj";
--      type = "gem";
--    };
--    version = "1.1.9";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aacd720403d5..bfa69674080b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5713,8 +5713,6 @@ with pkgs;
- 
-   edb = libsForQt5.callPackage ../development/tools/misc/edb { };
- 
--  license_finder = callPackage ../development/tools/license_finder { };
--
-   # NOTE: Override and set useIcon = false to use Awk instead of Icon.
-   fffuu = haskell.lib.compose.justStaticExecutables (
-     haskellPackages.callPackage ../tools/misc/fffuu { }
++    version = "2.0.4";
+   };
+   with_env = {
+     groups = [ "default" ];
