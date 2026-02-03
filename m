@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] floorp-bin: 12.10.2 -> 12.10.3
-Date: Tue, 03 Feb 2026 23:13:16 +0000
-Message-ID: <486503.merged.1770160396@nixpkgs.nixlore.dev>
-In-Reply-To: <486503@nixpkgs.nixlore.dev>
-References: <486503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golazo: init at 0.18.0
+Date: Tue, 03 Feb 2026 23:13:31 +0000
+Message-ID: <486479.c3844309310@nixpkgs.nixlore.dev>
+In-Reply-To: <486479@nixpkgs.nixlore.dev>
+References: <486479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486503
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486479#issuecomment-3844309310
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as fcaf51f2038818aac700d5605de4df71e7d1b6b3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6365
