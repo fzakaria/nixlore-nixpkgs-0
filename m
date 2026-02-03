@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: herbstluftwm
-Date: Tue, 03 Feb 2026 22:34:27 +0000
-Message-ID: <486165.c3844096560@nixpkgs.nixlore.dev>
-In-Reply-To: <486165@nixpkgs.nixlore.dev>
-References: <486165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 2.6.2 -> 2.6.3
+Date: Tue, 03 Feb 2026 22:35:38 +0000
+Message-ID: <486326.merged.1770158138@nixpkgs.nixlore.dev>
+In-Reply-To: <486326@nixpkgs.nixlore.dev>
+References: <486326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486165#issuecomment-3844096560
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486326
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce. Looks like this was fixed in https://github.com/NixOS/nixpkgs/pull/478026.
-
-Hydra also builds the package just fine: https://hydra.nixos.org/build/319731697
+Merged into master as 88e4a08627a8af4944584367f443bf1129999b78.
