@@ -1,10 +1,12 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: update references to `nixfmt-rfc-style` to `treefmt`
-Date: Tue, 03 Feb 2026 20:00:01 +0000
-Message-ID: <486664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: update references to `nixfmt-rfc-style` to `treefmt`
+Date: Tue, 03 Feb 2026 20:00:02 +0000
+Message-ID: <486664.patch.2b115ef0cc14@nixpkgs.nixlore.dev>
+In-Reply-To: <486664@nixpkgs.nixlore.dev>
+References: <486664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486664/commits/2b115ef0cc14ebbc2ce66873873531eb7ba67b44
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,86 @@ Content-Transfer-Encoding: 8bit
 
 This completes https://github.com/NixOS/nixpkgs/issues/425583.
 
-Rather than putting `nixfmt` everywhere, I opted to teach people to use `treefmt` instead. This is more correct, as we have formatting rules for non-nix files, and also may invoke `nixfmt` with non-default options.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Rather than putting `nixfmt` everywhere, I opted to teach people to use
+`treefmt` instead. This is more correct, as we have formatting rules for
+non-nix files, and also may invoke `nixfmt` with non-default options.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486664
-base-commit: 6e8b4ede2f1ff05b9e0fbbd4d68fc3e717695cb0
+ doc/languages-frameworks/python.section.md            | 2 +-
+ pkgs/applications/editors/vscode/extensions/README.md | 2 +-
+ pkgs/by-name/ni/nixfmt-tree/package.nix               | 2 +-
+ pkgs/development/lisp-modules/import/main.lisp        | 2 +-
+ pkgs/development/lisp-modules/shell.nix               | 8 +++++---
+ 5 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index f7a0ba9e4ba9..ce7ac04dd9b1 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2136,7 +2136,7 @@ The following rules are desired to be respected:
+ * `pythonImportsCheck` is set. This is still a good smoke test even if `pytestCheckHook` is set.
+ * `meta.platforms` takes the default value in many cases.
+   It does not need to be set explicitly unless the package requires a specific platform.
+-* The file is formatted with `nixfmt-rfc-style`.
++* The file is formatted correctly (e.g., `nix-shell --run treefmt`).
+ * Commit names of Python libraries must reflect that they are Python
+   libraries (e.g. `python3Packages.numpy: 1.11 -> 1.12` rather than `numpy: 1.11 -> 1.12`).
+   See also [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
+diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
+index 9cbbd2b8f94d..2b36a38de2bb 100644
+--- a/pkgs/applications/editors/vscode/extensions/README.md
++++ b/pkgs/applications/editors/vscode/extensions/README.md
+@@ -7,7 +7,7 @@
+ 
+ * When adding a new extension, place its definition in a `default.nix` file in a directory with the extension's ID (e.g. `publisher.extension-name/default.nix`) and refer to it in `./default.nix`, e.g. `publisher.extension-name = callPackage ./publisher.extension-name { };`.
+ 
+-* Currently `nixfmt-rfc-style` formatter is being used to format the VSCode extensions.
++* Use `nix-shell --run treefmt` to format the VSCode extensions.
+ 
+ * Respect `alphabetical order` whenever adding extensions. If out of order, please kindly open a PR re-establishing the order.
+ 
+diff --git a/pkgs/by-name/ni/nixfmt-tree/package.nix b/pkgs/by-name/ni/nixfmt-tree/package.nix
+index d66d23ef3d2e..2d5c3a7f1422 100644
+--- a/pkgs/by-name/ni/nixfmt-tree/package.nix
++++ b/pkgs/by-name/ni/nixfmt-tree/package.nix
+@@ -95,7 +95,7 @@ treefmtWithConfig.overrideAttrs {
+       You can achieve similar results by manually configuring `treefmt`:
+       ```nix
+       pkgs.treefmt.withConfig {
+-        runtimeInputs = [ pkgs.nixfmt-rfc-style ];
++        runtimeInputs = [ pkgs.nixfmt ];
+ 
+         settings = {
+           # Log level for files treefmt won't format
+diff --git a/pkgs/development/lisp-modules/import/main.lisp b/pkgs/development/lisp-modules/import/main.lisp
+index 6671b8f22b4f..c131dc6efdb5 100644
+--- a/pkgs/development/lisp-modules/import/main.lisp
++++ b/pkgs/development/lisp-modules/import/main.lisp
+@@ -49,7 +49,7 @@
+           (truename "imported.nix")))
+ 
+ (defun run-nix-formatter ()
+-  (uiop:run-program '("nixfmt" "imported.nix")))
++  (uiop:run-program '("treefmt" "imported.nix")))
+ 
+ (defun main ()
+   (format t "~%")
+diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
+index 811e8d3c1d28..02f9f2360828 100644
+--- a/pkgs/development/lisp-modules/shell.nix
++++ b/pkgs/development/lisp-modules/shell.nix
+@@ -1,10 +1,12 @@
+ let
+-  pkgs = import ../../../. { };
+-  inherit (pkgs) mkShellNoCC sbcl nixfmt-rfc-style;
++  # Use CI-pinned (Hydra-cached) packages and formatter,
++  # rather than the local nixpkgs checkout.
++  inherit (import ../../../ci { }) pkgs fmt;
++  inherit (pkgs) mkShellNoCC sbcl;
+ in
+ mkShellNoCC {
+   packages = [
+-    nixfmt-rfc-style
++    fmt.pkg
+     (sbcl.withPackages (
+       ps:
+       builtins.attrValues {
