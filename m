@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] languagetool-rust: 3.0.0 -> 3.0.1
-Date: Tue, 03 Feb 2026 10:53:42 +0000
-Message-ID: <477025.merged.1770116022@nixpkgs.nixlore.dev>
-In-Reply-To: <477025@nixpkgs.nixlore.dev>
-References: <477025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-gpu-tools: 2.2 -> 2.3
+Date: Tue, 03 Feb 2026 11:00:16 +0000
+Message-ID: <476847.c3840626836@nixpkgs.nixlore.dev>
+In-Reply-To: <476847@nixpkgs.nixlore.dev>
+References: <476847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477025
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476847#issuecomment-3840626836
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6eae2ee2110f3d31110d5c222cd395303343b08.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476847`
+Commit: `17120acdb1bd31c07feac3e440261a6ac96d90f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- driversi686Linux.intel-vaapi-driver
+- intel-gpu-tools
+- intel-vaapi-driver
