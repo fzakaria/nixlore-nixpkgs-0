@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazysql: 0.4.6 -> 0.4.7
-Date: Tue, 03 Feb 2026 21:50:59 +0000
-Message-ID: <486552.merged.1770155459@nixpkgs.nixlore.dev>
-In-Reply-To: <486552@nixpkgs.nixlore.dev>
-References: <486552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codex: 0.92.0 -> 0.111.0
+Date: Tue, 03 Feb 2026 21:52:16 +0000
+Message-ID: <486323.rc2761156888@nixpkgs.nixlore.dev>
+In-Reply-To: <486323.r3747788611@nixpkgs.nixlore.dev>
+References: <486323@nixpkgs.nixlore.dev> <486323.r3747788611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486552
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486323#discussion_r2761156888
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 735673e553e91f63414b797b58bbb344b64b706d.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+
+This change should go into a separate PR because this is causing all rust packages to rebuild. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
