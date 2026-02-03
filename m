@@ -1,27 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_opencascade-occt:_7.8.1=E2=86=92_7.9.3?=
-Date: Tue, 03 Feb 2026 20:44:51 +0000
-Message-ID: <486359.rc2760914044@nixpkgs.nixlore.dev>
-In-Reply-To: <486359.rc2760780236@nixpkgs.nixlore.dev>
-References: <486359@nixpkgs.nixlore.dev> <486359.rc2760780236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py-libzfs: fix build by using zfs_2_3 instead of default zfs
+Date: Tue, 03 Feb 2026 21:04:30 +0000
+Message-ID: <486501.c3843676908@nixpkgs.nixlore.dev>
+In-Reply-To: <486501@nixpkgs.nixlore.dev>
+References: <486501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486359#discussion_r2760914044
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486501#issuecomment-3843676908
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-> @@ -15,34 +14,19 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Open-Cascade-SAS";
-> +    repo = "OCCT";
-> +    tag = "V${finalAttrs.version}";
-> +    hash = "sha256-Zp4m+f1wrzynoCrzIwvYELUXsY/NQIBY+HFk5UteufI=";
->    };
->  
-> -  patches = [
+> it only works on stable/15 thanks to an increasing number of version-specific patch files.
 
-yes, 7236e83dcc1e7284e66dc61e612154617ef715d6.patch is essentially the same as 7236e83dcc1e7284e66dc61e612154617ef715d6.diff
+Can't we apply those patches to our py-libzfs rather than use zfs_2_3 which we should remove eventually?
