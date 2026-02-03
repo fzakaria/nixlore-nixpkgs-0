@@ -1,27 +1,20 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilitePlugins.*: add pname
-Date: Tue, 03 Feb 2026 22:00:58 +0000
-Message-ID: <486696.rc2761182856@nixpkgs.nixlore.dev>
-In-Reply-To: <486696.patch.346ae7147c5c@nixpkgs.nixlore.dev>
-References: <486696@nixpkgs.nixlore.dev> <486696.patch.346ae7147c5c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: allow user to configure state dir
+Date: Tue, 03 Feb 2026 22:01:00 +0000
+Message-ID: <486701.c3843905574@nixpkgs.nixlore.dev>
+In-Reply-To: <486701@nixpkgs.nixlore.dev>
+References: <486701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486696#discussion_r2761182856
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486701#issuecomment-3843905574
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reposilite/plugins.nix b/pkgs/by-name/re/reposilite/plugins.nix
-> @@ -18,9 +18,13 @@ makeScopeWithSplicing' {
-> [...]
-> -          { name, hash }:
-> +          {
-> +            name,
-> +            hash,
-> +          }:
->            let
->              inherit (reposilite) version;
-> +            pname = name;
+## `nixpkgs-review` result
 
-Wouldn't it be better to do something like `pname = "reposilite-plugin-${name}"` instead? Given the issue you linked mentioned repology and whatnot, I am led to believe this would make pname a nondescript plugin name
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486701`
+Commit: `2c5a20f1f5ca9363cb53d693456bc5d654084016`
