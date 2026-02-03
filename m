@@ -1,19 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellModules.haskellSrc2nix: move LANG and LOCALE_ARCHIVE into env
-Date: Tue, 03 Feb 2026 10:17:15 +0000
-Message-ID: <484750.r3744381896@nixpkgs.nixlore.dev>
-In-Reply-To: <484750@nixpkgs.nixlore.dev>
-References: <484750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-resty-hmac-ffi: init at 0.06-1
+Date: Tue, 03 Feb 2026 11:02:40 +0000
+Message-ID: <484635.rc2758512364@nixpkgs.nixlore.dev>
+In-Reply-To: <484635.patch.082513d381ec@nixpkgs.nixlore.dev>
+References: <484635@nixpkgs.nixlore.dev> <484635.patch.082513d381ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484750#pullrequestreview-3744381896
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484635#discussion_r2758512364
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+> @@ -56,6 +57,7 @@ lua-iconv,,,,7.0.0,,
+>  lua-lsp,,,,,,
+>  lua-messagepack,,,,,,
+>  lua-protobuf,,,,,,lockejan
+> +lua-resty-hmac-ffi,https://raw.githubusercontent.com/jkeys089/lua-resty-hmac/master/rockspec/lua-resty-hmac-ffi-0.06-1.rockspec,,,,5.1,"de11n despsyched"
 
-Diff LGTM; did not test.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+why de11n is a maintainer as well ? can he agree on this PR ?
