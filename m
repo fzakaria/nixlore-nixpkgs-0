@@ -1,30 +1,51 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noctalia-shell: add meta.changelog
-Date: Tue, 03 Feb 2026 20:57:13 +0000
-Message-ID: <486679.patch.5a7103bc9140@nixpkgs.nixlore.dev>
-In-Reply-To: <486679@nixpkgs.nixlore.dev>
-References: <486679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 0.50.0 -> 0.51.0
+Date: Tue, 03 Feb 2026 20:59:29 +0000
+Message-ID: <486663.c3843653350@nixpkgs.nixlore.dev>
+In-Reply-To: <486663@nixpkgs.nixlore.dev>
+References: <486663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486679/commits/5a7103bc9140faeefaaa900a45487f06f0d3bcd9
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486663#issuecomment-3843653350
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noctalia-shell/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/noctalia-shell/package.nix b/pkgs/by-name/no/noctalia-shell/package.nix
-index 57e6b8e6aed5..2475dc3d3c74 100644
---- a/pkgs/by-name/no/noctalia-shell/package.nix
-+++ b/pkgs/by-name/no/noctalia-shell/package.nix
-@@ -110,6 +110,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-+    changelog = "https://github.com/noctalia-dev/noctalia-shell/releases/tag/v${finalAttrs.version}";
-     description = "Sleek and minimal desktop shell thoughtfully crafted for Wayland, built with Quickshell";
-     homepage = "https://github.com/noctalia-dev/noctalia-shell";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486663`
+Commit: [`0096750772f51ee995ff069cc32bb64e6e32b22b`](https://github.com/NixOS/nixpkgs/commit/0096750772f51ee995ff069cc32bb64e6e32b22b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0096750772f51ee995ff069cc32bb64e6e32b22b..pull/486663/head))
+Merge: [`69c8895f5af74ba19bf6fa44939c5f7127bd3b17`](https://github.com/NixOS/nixpkgs/commit/69c8895f5af74ba19bf6fa44939c5f7127bd3b17)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/21645679711
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
