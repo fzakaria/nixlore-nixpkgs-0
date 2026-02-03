@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-volk: 1.4.335.0 -> 1.4.341.0
-Date: Tue, 03 Feb 2026 13:29:52 +0000
-Message-ID: <486560.closed.1770125392@nixpkgs.nixlore.dev>
-In-Reply-To: <486560@nixpkgs.nixlore.dev>
-References: <486560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-01-18 -> 2026-02-03
+Date: Tue, 03 Feb 2026 13:32:10 +0000
+Message-ID: <486556.r3745299811@nixpkgs.nixlore.dev>
+In-Reply-To: <486556@nixpkgs.nixlore.dev>
+References: <486556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486560
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486556#pullrequestreview-3745299811
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
