@@ -1,84 +1,76 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.doipclient: init at 1.1.8
-Date: Tue, 03 Feb 2026 20:05:15 +0000
-Message-ID: <486665.patch.9d4a74f3385a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] caringcarious: init at 0.6
+Date: Tue, 03 Feb 2026 20:05:16 +0000
+Message-ID: <486665.patch.9f8c04577e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <486665@nixpkgs.nixlore.dev>
 References: <486665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486665/commits/9d4a74f3385aee228453f6606bcab97c8bc64aa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486665/commits/9f8c04577e2ab27d33a5fc3c147a7768dd1d4b1c
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/doipclient/default.nix     | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/doipclient/default.nix
+ pkgs/by-name/ca/caringcaribou/package.nix | 51 +++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ca/caringcaribou/package.nix
 
-diff --git a/pkgs/development/python-modules/doipclient/default.nix b/pkgs/development/python-modules/doipclient/default.nix
+diff --git a/pkgs/by-name/ca/caringcaribou/package.nix b/pkgs/by-name/ca/caringcaribou/package.nix
 new file mode 100644
-index 000000000000..cd26815525bb
+index 000000000000..58f773c66162
 --- /dev/null
-+++ b/pkgs/development/python-modules/doipclient/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ca/caringcaribou/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
-+  udsoncan,
-+  pytestCheckHook,
-+  pytest-mock,
++  fetchpatch,
++  python3Packages,
++  versionCheckHook,
 +}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "doipclient";
-+  version = "1.1.8";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "caringcaribou";
++  version = "0.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "jacobschaer";
-+    repo = "python-doipclient";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Hufp5nKuvURKVFwc0H94PrWg04m6zF+y8gZS0HqQ94g=";
++    owner = "CaringCaribou";
++    repo = "caringcaribou";
++    tag = finalAttrs.version;
++    hash = "sha256-x6yDJtyhzUpRLfmXOHkC+IjIcO+oUBrJbNooBX+g+wc=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    udsoncan
++  patches = [
++    # Backport pyproject.toml with entry points
++    (fetchpatch {
++      url = "https://github.com/CaringCaribou/caringcaribou/commit/8ee77ef127f26ae4121ceb2706bbb49513d39785.patch";
++      hash = "sha256-bVbCORfKciojJkVmnB5vmVS/k4T9tDuthqi5wyAuOXg=";
++    })
++    (fetchpatch {
++      url = "https://github.com/CaringCaribou/caringcaribou/commit/f05c5cec0e643654587fd346378be2ad69ef4d17.patch";
++      hash = "sha256-+XyTpB1HGW1/rzUfn8FuKeOMza5JU11iFWfuzpOzO5c=";
++    })
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  build-system = [
++    python3Packages.setuptools
 +  ];
 +
-+  checkInputs = [
-+    pytest-mock
++  dependencies = with python3Packages; [
++    python-can
++    setuptools
++    doipclient
 +  ];
 +
-+  pythonImportsCheck = [ "doipclient" ];
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
 +
 +  meta = {
-+    description = "Python 3 Diagnostic over IP (DoIP) client which can be used for communicating with modern ECU's over automotive ethernet";
-+    homepage = "https://github.com/jacobschaer/python-doipclient";
-+    changelog = "https://github.com/jacobschaer/python-doipclient/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ RossSmyth ];
++    description = "A friendly automatic security exploration tool";
++    license = lib.licenses.gpl3Only;
++    maintainer = lib.maintainers.RossSmyth;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee088d7fca86..0fcbfbe8e13f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4528,6 +4528,8 @@ self: super: with self; {
- 
-   dohq-artifactory = callPackage ../development/python-modules/dohq-artifactory { };
- 
-+  doipclient = callPackage ../development/python-modules/doipclient { };
-+
-   doit = callPackage ../development/python-modules/doit { };
- 
-   doit-py = callPackage ../development/python-modules/doit-py { };
