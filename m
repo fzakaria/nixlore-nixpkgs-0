@@ -1,48 +1,44 @@
-From: "siphc" <siphc@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-25.11] discordo: 0-unstable-2025-11-17 -> 0-unstable-2026-01-28
-Date: Tue, 03 Feb 2026 23:28:37 +0000
-Message-ID: <486752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] discordo: 0-unstable-2025-11-17 -> 0-unstable-2025-11-24
+Date: Tue, 03 Feb 2026 23:28:38 +0000
+Message-ID: <486752.patch.d715f4700d53@nixpkgs.nixlore.dev>
+In-Reply-To: <486752@nixpkgs.nixlore.dev>
+References: <486752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486752/commits/d715f4700d53eeb1d5f40e24cc7157886d3c2dc3
 X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The automatic backport failed; this manual backport PR updates the package `discordo` to the unstable version (#476153).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 71a90de0cad657b98fb3e5b7d3dcf53be4d8c5fd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486752
-base-commit: eaf4625cfa1fe6ac6812007fbabf525d7b57c2b0
+ pkgs/by-name/di/discordo/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/di/discordo/package.nix b/pkgs/by-name/di/discordo/package.nix
+index b1fcc8eb3355..5638ec95b6d0 100644
+--- a/pkgs/by-name/di/discordo/package.nix
++++ b/pkgs/by-name/di/discordo/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "discordo";
+-  version = "0-unstable-2025-11-17";
++  version = "0-unstable-2025-11-24";
+ 
+   src = fetchFromGitHub {
+     owner = "ayn2op";
+     repo = "discordo";
+-    rev = "9aa853fa6cf29653815fadae7be4c876b5c1cfdb";
+-    hash = "sha256-eu9QorEPjlLMahAnZ+c3P8oTvjAvsanocmoKlKwJUFE=";
++    rev = "ac1436b4d4e132f92b48b3afdf3f430e2846b41a";
++    hash = "sha256-qf7DPl/ZZlrjyX1dV9SP7wBiysqvZKNb+awYk6V+Lj8=";
+   };
+ 
+-  vendorHash = "sha256-nudvu36jBlDrRPvukNuDtv/+XrVZKChn2NHFm0uzUSQ=";
++  vendorHash = "sha256-b5ilZPU6+KwiTj8aC0gqZvgGI+V69gF8LNxCpxwUy7c=";
+ 
+   env.CGO_ENABLED = 0;
+ 
