@@ -1,29 +1,18 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: move top level override into package.nix
-Date: Tue, 03 Feb 2026 12:15:02 +0000
-Message-ID: <485704.rc2758780045@nixpkgs.nixlore.dev>
-In-Reply-To: <485704.rc2756793428@nixpkgs.nixlore.dev>
-References: <485704@nixpkgs.nixlore.dev> <485704.rc2756793428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: fix build for structuredAttrs
+Date: Tue, 03 Feb 2026 12:18:24 +0000
+Message-ID: <485586.c3840970951@nixpkgs.nixlore.dev>
+In-Reply-To: <485586@nixpkgs.nixlore.dev>
+References: <485586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485704#discussion_r2758780045
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485586#issuecomment-3840970951
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbuild/package.nix b/pkgs/by-name/xc/xcbuild/package.nix
-> @@ -8,6 +8,8 @@
->    makeBinaryWrapper,
->    ninja,
->    stdenv,
-> +  # xcbuild is included in the SDK. Avoid an infinite recursion by using a bootstrap stdenv
-> +  stdenv' ? if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv,
+`toGNUCommandLine` is apparently already deprecated.
 
-Yeah, that's essentially the same thought process I had. `'` seems essentially impossible for package-specific names, and only slightly more likely for "hot" names like `stdenv`.
-
-> If we want to be extra safe maybe this could be document not adding top-level packages with `'` and/or add a nixpkgs-vet rule, but I don't think we would see new top level `package'`s anyway.
-
-I agree, adding top-level `'` names to the package set would be a big smell. I would get behind formalising it as guidance if someone took the time to write up a PR 
-
-Not strictly necessary, though. Clearly it's gone without saying until now 😁
+How do I handle multiple arguments to the same flag, like `--prefix "PATH" ":" "<path>"` (with either `toCommandLineShellGNU` or `toCommandLine`)?
+The examples are very unclear / do not cover this as far as I can see.
