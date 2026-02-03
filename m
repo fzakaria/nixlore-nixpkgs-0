@@ -1,60 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.pymeteoclimatic: modernize
-Date: Tue, 03 Feb 2026 00:49:44 +0000
-Message-ID: <486440.patch.bc68c7221104@nixpkgs.nixlore.dev>
-In-Reply-To: <486440@nixpkgs.nixlore.dev>
-References: <486440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.incomfort-client: 0.6.11 -> 0.6.12
+Date: Tue, 03 Feb 2026 00:49:53 +0000
+Message-ID: <486441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486440/commits/bc68c722110462523d9d6f594a8a5e91519a00bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486441
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pymeteoclimatic/default.nix     | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/zxdavb/incomfort-client/compare/v0.6.11...v0.6.12
 
-diff --git a/pkgs/development/python-modules/pymeteoclimatic/default.nix b/pkgs/development/python-modules/pymeteoclimatic/default.nix
-index 912e8fe74cd5..7db70a6145ad 100644
---- a/pkgs/development/python-modules/pymeteoclimatic/default.nix
-+++ b/pkgs/development/python-modules/pymeteoclimatic/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pymeteoclimatic";
-   version = "0.1.1";
-   pyproject = true;
-@@ -16,13 +16,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "adrianmo";
-     repo = "pymeteoclimatic";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Yln+uUwnb5mlPS3uRRzpAH6kSc9hU2jEnhk/3ifiwWI=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     beautifulsoup4
-     lxml
-   ];
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python wrapper around the Meteoclimatic service";
-     homepage = "https://github.com/adrianmo/pymeteoclimatic";
--    changelog = "https://github.com/adrianmo/pymeteoclimatic/releases/tag/${version}";
--    license = with lib.licenses; [ mit ];
-+    changelog = "https://github.com/adrianmo/pymeteoclimatic/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Changelog: https://github.com/jbouwh/incomfort-client/releases/tag/v0.6.12
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486441
+base-commit: e167351e934c4f795b3856dbe7da7ea0de62a09a
