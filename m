@@ -1,19 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidraw: 1.4.5 -> 1.4.11
-Date: Tue, 03 Feb 2026 05:59:55 +0000
-Message-ID: <482780.r3743143354@nixpkgs.nixlore.dev>
-In-Reply-To: <482780@nixpkgs.nixlore.dev>
-References: <482780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
+Date: Tue, 03 Feb 2026 07:58:16 +0000
+Message-ID: <482632.c3839695327@nixpkgs.nixlore.dev>
+In-Reply-To: <482632@nixpkgs.nixlore.dev>
+References: <482632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482780#pullrequestreview-3743143354
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#issuecomment-3839695327
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ > I feel like `lctime` is not because of your changes.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+It's libngspice, testing right now: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/21621843001
