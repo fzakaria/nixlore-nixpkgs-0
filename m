@@ -1,20 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "kimburgess" <kimburgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/websurfx: init module
-Date: Tue, 03 Feb 2026 10:30:19 +0000
-Message-ID: <471684.c3840479551@nixpkgs.nixlore.dev>
-In-Reply-To: <471684@nixpkgs.nixlore.dev>
-References: <471684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-hcl: 1.1.0 -> 1.2.0
+Date: Tue, 03 Feb 2026 11:14:59 +0000
+Message-ID: <471772.r3744661064@nixpkgs.nixlore.dev>
+In-Reply-To: <471772@nixpkgs.nixlore.dev>
+References: <471772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471684#issuecomment-3840479551
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471772#pullrequestreview-3744661064
+X-GitHub-Login: kimburgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It has been a week, any updates on this PR? 😅
+Approved.
 
-Hey again,
-I've got 2 approvals and implemented all the suggestions of the maintainer.
-Now I'm waiting for someone to merge this (usually PRs are getting merged way faster, in my experience).
-Have a great day!
+Reviewed-by: kimburgess <kimburgess@users.noreply.github.com>
