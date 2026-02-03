@@ -1,39 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] spirv-tools: 1.4.335.0 -> 1.4.341.0
-Date: Tue, 03 Feb 2026 14:29:17 +0000
-Message-ID: <486573.patch.f6be906fc418@nixpkgs.nixlore.dev>
-In-Reply-To: <486573@nixpkgs.nixlore.dev>
-References: <486573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity: bump electron to v39
+Date: Tue, 03 Feb 2026 14:31:06 +0000
+Message-ID: <486574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486573/commits/f6be906fc41897f4d0330714d6b962f025489dd6
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486574
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
----
- pkgs/by-name/sp/spirv-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since electron 37 was marked as insecure in #483957 super-productivity no longer builds and needs newer electron version.
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index 602f311daded..e08ae33d33e6 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-tools";
--  version = "1.4.335.0";
-+  version = "1.4.341.0";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "SPIRV-Tools";
-     rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-H+t7ZH4SB+XgWTLj9XaJWZwAWk8M2QeC98Zi5ay8PBc=";
-+    hash = "sha256-8haVqfmTBvNuv5jEc/LaAO34pWjTZAJ04FIxuxfJNUc=";
-   };
- 
-   patches = [
+From what I understand, based on the discussions in [#6208](https://github.com/super-productivity/super-productivity/issues/6208) and [#6264](https://github.com/super-productivity/super-productivity/pull/6264) versions newer than 37 have some issues with wayland, but the general direction was to go with version 39.
+
+Personally I’ve tested super-productivity on X11 and everything works fine. As a partial solution for now I suggest bumping to electron 39 and waiting for upstream to release some fixes.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486574
+base-commit: 8590c8961ba181407bdca72d74c6dec4bd79e821
