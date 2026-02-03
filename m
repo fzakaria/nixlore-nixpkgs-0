@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fava-dashboards: 1.2.0 -> 2.0.0b2
-Date: Tue, 03 Feb 2026 14:28:34 +0000
-Message-ID: <477058.rc2759372891@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 16:01:32 +0000
+Message-ID: <477058.rc2759816101@nixpkgs.nixlore.dev>
 In-Reply-To: <477058.rc2661754396@nixpkgs.nixlore.dev>
 References: <477058@nixpkgs.nixlore.dev> <477058.rc2661754396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477058#discussion_r2759372891
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477058#discussion_r2759816101
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/andreasgerstmayr/fava-dashboards/blob/main/CHANGELOG.md";
 > +    changelog = "https://github.com/andreasgerstmayr/fava-dashboards/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 
-Why?
-
-It links to https://github.com/andreasgerstmayr/fava-dashboards/blob/v2.0.0b2/CHANGELOG.md which is perfect.
+Because of #367739.
