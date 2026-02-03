@@ -1,15 +1,42 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] osslsigncode: 2.11 -> 2.12
-Date: Tue, 03 Feb 2026 09:30:19 +0000
-Message-ID: <486510.merged.1770111019@nixpkgs.nixlore.dev>
-In-Reply-To: <486510@nixpkgs.nixlore.dev>
-References: <486510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 353.1 -> 355
+Date: Tue, 03 Feb 2026 09:30:22 +0000
+Message-ID: <486509.c3840149013@nixpkgs.nixlore.dev>
+In-Reply-To: <486509@nixpkgs.nixlore.dev>
+References: <486509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486510
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486509#issuecomment-3840149013
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 89691a57f5d078e9cd9c04217de4874b21f6a3a1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486509 --package cockpit --package nixosTests.cockpit`
+Commit: `22046fb038598c449bcb271a4043372f63cbe5e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit
+
+  :white_check_mark: 1 package built:
+
+- cockpit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit
+
+  :white_check_mark: 1 package built:
+
+- cockpit
