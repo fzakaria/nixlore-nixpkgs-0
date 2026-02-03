@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ci: typecheck github-script code
-Date: Tue, 03 Feb 2026 14:14:11 +0000
-Message-ID: <485846.rc2759304926@nixpkgs.nixlore.dev>
-In-Reply-To: <485846.rc2751327372@nixpkgs.nixlore.dev>
-References: <485846@nixpkgs.nixlore.dev> <485846.rc2751327372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.0 -> 4.14.1
+Date: Tue, 03 Feb 2026 14:15:01 +0000
+Message-ID: <485768.merged.1770128101@nixpkgs.nixlore.dev>
+In-Reply-To: <485768@nixpkgs.nixlore.dev>
+References: <485768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485846#discussion_r2759304926
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485768
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
-
-Seems like this shebang isn't necessary anymore since it's always imported directly from node
+Merged into master as 4dba7d3d04f66f8c2c331d49bd83c0d5435a8db5.
