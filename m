@@ -1,40 +1,51 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.5.5 -> 4.5.6
-Date: Tue, 03 Feb 2026 15:17:19 +0000
-Message-ID: <486583.patch.4c26f1890d35@nixpkgs.nixlore.dev>
-In-Reply-To: <486583@nixpkgs.nixlore.dev>
-References: <486583@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_knxd:_0.14.73_=E2=86=92_0.14.75?=
+Date: Tue, 03 Feb 2026 15:18:26 +0000
+Message-ID: <486569.c3841958633@nixpkgs.nixlore.dev>
+In-Reply-To: <486569@nixpkgs.nixlore.dev>
+References: <486569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486583/commits/4c26f1890d35f7064fc8847d24cb0bc7a41bf7d6
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486569#issuecomment-3841958633
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.5.6
----
- pkgs/servers/mastodon/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 6c8361141111..70bba321fca5 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -5,14 +5,14 @@
-   patches ? [ ],
- }:
- let
--  version = "4.5.5";
-+  version = "4.5.6";
- in
- applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-3tu7HYrJ+32yIgO6zVBokPTt66zICZOBzRFAeEVidWo=";
-+    hash = "sha256-m2LDNyv2jxsp5zPKOfQWvtBG8bD8iuBWBEoz+L0OvNk=";
-     passthru = {
-       inherit version;
-       yarnHash = "sha256-2MOl6kHidkGU2I/cZaUmbQCiEl9SDfL/j9fT/6eNdFA=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486569`
+Commit: [`b57102eac996b39bf330dc27dbb6ca4da5af652f`](https://github.com/NixOS/nixpkgs/commit/b57102eac996b39bf330dc27dbb6ca4da5af652f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b57102eac996b39bf330dc27dbb6ca4da5af652f..pull/486569/head))
+Merge: [`c70520168189f5f071e036c2d36e491cec300129`](https://github.com/NixOS/nixpkgs/commit/c70520168189f5f071e036c2d36e491cec300129)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/21635386197
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knxd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- knxd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- knxd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- knxd
