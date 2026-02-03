@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] athens: 0.16.1 -> 0.16.2
-Date: Tue, 03 Feb 2026 19:21:05 +0000
-Message-ID: <486653.patch.9b4027135caa@nixpkgs.nixlore.dev>
-In-Reply-To: <486653@nixpkgs.nixlore.dev>
-References: <486653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam*Packages.{lfe,pc,rebar3-nix,rebar3-proper}: set pname
+Date: Tue, 03 Feb 2026 19:21:27 +0000
+Message-ID: <486595.c3843193948@nixpkgs.nixlore.dev>
+In-Reply-To: <486595@nixpkgs.nixlore.dev>
+References: <486595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486653/commits/9b4027135caa5cf8c6c4b579816cdf8193d486e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486595#issuecomment-3843193948
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/athens/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
-index 19f101c14d4d..7a83c294b088 100644
---- a/pkgs/by-name/at/athens/package.nix
-+++ b/pkgs/by-name/at/athens/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "athens";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "gomods";
-     repo = "athens";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qF5sSpWtw1qTxfaZkQse882JjE5idP2Wk0RVsPmzIlY=";
-+    hash = "sha256-Mv0fJ5EiU/Nxakr1sLx2rcJnQ9SEjFMn+2Gf4qsnN3w=";
-   };
- 
-   vendorHash = "sha256-bn3He7ImXxrl+Or2pqzVpM8VxbfqDDupwtZbdSMd4HI=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486595`
+Commit: `fa54261739748387a992282431c600d825cdae39`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- akkoma
+- beam26Packages.elvis-erlang
+- beam26Packages.lfe
+- beam26Packages.pc
+- beam26Packages.rebar3-nix
+- beam26Packages.rebar3-proper
+- beam27Packages.elvis-erlang
+- beam27Packages.lfe
+- beam27Packages.pc
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam28Packages.elvis-erlang
+- beam28Packages.pc
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beamMinimal26Packages.elvis-erlang
+- beamMinimal26Packages.lfe
+- beamMinimal26Packages.pc
+- beamMinimal26Packages.rebar3-nix
+- beamMinimal26Packages.rebar3-proper
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- ejabberd
+- mobilizon
+- nixpkgs-manual
+- pleroma
