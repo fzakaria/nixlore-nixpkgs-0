@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsgolint: 0.11.2 -> 0.11.4
-Date: Tue, 03 Feb 2026 11:43:12 +0000
-Message-ID: <486541.patch.ce5c66cd136e@nixpkgs.nixlore.dev>
-In-Reply-To: <486541@nixpkgs.nixlore.dev>
-References: <486541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: move LD_LIBRARY_PATH into env for structuredAttrs
+Date: Tue, 03 Feb 2026 11:47:44 +0000
+Message-ID: <486104.merged.1770119264@nixpkgs.nixlore.dev>
+In-Reply-To: <486104@nixpkgs.nixlore.dev>
+References: <486104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486541/commits/ce5c66cd136e57a75bfdff1c7ddc25db3e29beef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486104
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tsgolint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ts/tsgolint/package.nix b/pkgs/by-name/ts/tsgolint/package.nix
-index d7ad26cc72d3..d9daa29e6f1a 100644
---- a/pkgs/by-name/ts/tsgolint/package.nix
-+++ b/pkgs/by-name/ts/tsgolint/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tsgolint";
--  version = "0.11.2";
-+  version = "0.11.4";
- 
-   src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "tsgolint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gby8JW3bwVOIuNgLCIIt0y3egdljrR5cgbqAGqqqzpI=";
-+    hash = "sha256-/1od2yijBSTi5PFhEQ95KTjQJYYgXRX4v6M/lIfQXtM=";
-     fetchSubmodules = true;
-   };
- 
+Merged into master as bd536810f8db6559736c5b593a6a9358ae6d309d.
