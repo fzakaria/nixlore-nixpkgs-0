@@ -1,42 +1,26 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.4.9.1 -> 1.5.0
-Date: Tue, 03 Feb 2026 15:24:42 +0000
-Message-ID: <486585.patch.36b3fc6ebf3b@nixpkgs.nixlore.dev>
-In-Reply-To: <486585@nixpkgs.nixlore.dev>
-References: <486585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] byobu: Fixes issue #131353 (automatic launch-failure)
+Date: Tue, 03 Feb 2026 15:25:04 +0000
+Message-ID: <486586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486585/commits/36b3fc6ebf3b216a9460e91c1f572e1399750c80
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #131353
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index 9c72a558ef38..76b72138ce42 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -88,16 +88,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.4.9.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hm0k6N8nSj3nRsppqledtXOKlnWBwG1SjpB4IE5R4vk=";
-+    hash = "sha256-9+a26OnmnjiR0K26YoKMQ2Vq8umJlwpz22a2eVBwaOk=";
-   };
- 
--  cargoHash = "sha256-uXZyAXajWstZ8+fm9BC5ru2BVAXx+vYoe1GXivCOY/8=";
-+  cargoHash = "sha256-Yi+JEo7+17WnpFyblTLecmozfwTwPc20c6MlfSMIFAY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Bot-based backport to `release-25.11`, triggered by a label in #473879.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486586
+base-commit: 38f55a7247f15394d93a60c117d9bf63dc504ec1
