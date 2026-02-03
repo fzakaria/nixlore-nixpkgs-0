@@ -1,42 +1,27 @@
-From: "sweenu" <contact@sweenu.xyz>
+From: "labellson" <labellson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n-nodes-carbonejs: 1.2.0 -> 1.3.0
-Date: Tue, 03 Feb 2026 09:30:53 +0000
-Message-ID: <486512.patch.9269ae2e49f3@nixpkgs.nixlore.dev>
-In-Reply-To: <486512@nixpkgs.nixlore.dev>
-References: <486512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
+Date: Tue, 03 Feb 2026 09:31:59 +0000
+Message-ID: <486506.c3840157901@nixpkgs.nixlore.dev>
+In-Reply-To: <486506@nixpkgs.nixlore.dev>
+References: <486506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486512/commits/9269ae2e49f3e95bfb15b2b3184aa50e4d596176
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3840157901
+X-GitHub-Login: labellson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
-index aa9c3c7b3a3d..d2f86e7797d9 100644
---- a/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
-+++ b/pkgs/by-name/n8/n8n-nodes-carbonejs/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "n8n-nodes-carbonejs";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jreyesr";
-     repo = "n8n-nodes-carbonejs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Dvl+Kc04i+hQ8rciT7n3oS4rtgke+HEqUszJnQa7UA0=";
-+    hash = "sha256-QWErVquOEYCkoHIF6XSaDGzDbbkaNNoE70H/UvdZh6E=";
-   };
- 
--  npmDepsHash = "sha256-3VwejuSFGvJWNsitLKfVVpB8GnkTrrf/LLobNCpy8gU=";
-+  npmDepsHash = "sha256-h780VxvDMUC5tv3JhDxYOZGJ+j40BAhmo4pRczlByKs=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486506`
+Commit: `cdaf5402955a09c7613f805093264292e0eef4e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paisa
