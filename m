@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: z3
-Date: Tue, 03 Feb 2026 08:19:59 +0000
-Message-ID: <486491.c3839790181@nixpkgs.nixlore.dev>
-In-Reply-To: <486491@nixpkgs.nixlore.dev>
-References: <486491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] quickjs{,-ng}: react to CVE-2026-1144 and CVE-2026-1145
+Date: Tue, 03 Feb 2026 08:20:32 +0000
+Message-ID: <486490.r3743756253@nixpkgs.nixlore.dev>
+In-Reply-To: <486490@nixpkgs.nixlore.dev>
+References: <486490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486491#issuecomment-3839790181
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486490#pullrequestreview-3743756253
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a z3 memory corruption: possibly this? https://github.com/Z3Prover/z3/pull/8264
+Changes requested.
+
+Hold on, why did you add the known vulnerabilities meta flag for vulnerabilities that you just patched. The package is now marked vulnerable even though it isn't.
