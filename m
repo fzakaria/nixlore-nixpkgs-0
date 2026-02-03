@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: add rafaelrc to maintainers
-Date: Tue, 03 Feb 2026 23:13:32 +0000
-Message-ID: <486481.c3844309349@nixpkgs.nixlore.dev>
-In-Reply-To: <486481@nixpkgs.nixlore.dev>
-References: <486481@nixpkgs.nixlore.dev>
+Subject: Re: pcsx2: pcsx2-qt binary does not take command-line arguments.
+Date: Tue, 03 Feb 2026 23:18:51 +0000
+Message-ID: <486382.c3844325695@nixpkgs.nixlore.dev>
+In-Reply-To: <486382@nixpkgs.nixlore.dev>
+References: <486382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486481#issuecomment-3844309349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486382#issuecomment-3844325695
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@aktau Works fine from latest `master` - could it be a quirk of your setup?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6365
+https://github.com/user-attachments/assets/d48e276a-9a85-4c13-ad1e-3dab5411df76
