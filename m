@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia-shell: 4.2.5 -> 4.3.0
-Date: Tue, 03 Feb 2026 01:54:50 +0000
-Message-ID: <486206.merged.1770083690@nixpkgs.nixlore.dev>
-In-Reply-To: <486206@nixpkgs.nixlore.dev>
-References: <486206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.17.3 -> 1.17.4
+Date: Tue, 03 Feb 2026 01:55:26 +0000
+Message-ID: <486300.merged.1770083726@nixpkgs.nixlore.dev>
+In-Reply-To: <486300@nixpkgs.nixlore.dev>
+References: <486300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486206
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486300
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18451d41a40765408adb9f3f20e76c151fdfa307.
+Merged into master as 56b7aa5d867e56b117abc1a305d254ba52375b40.
