@@ -1,44 +1,28 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ArchiSteamFarm: 6.2.2.3 -> 6.3.1.4
-Date: Tue, 03 Feb 2026 16:01:42 +0000
-Message-ID: <486593.c3842188712@nixpkgs.nixlore.dev>
-In-Reply-To: <486593@nixpkgs.nixlore.dev>
-References: <486593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valkey: 9.0.1 -> 9.0.2
+Date: Tue, 03 Feb 2026 16:05:25 +0000
+Message-ID: <486588.c3842209310@nixpkgs.nixlore.dev>
+In-Reply-To: <486588@nixpkgs.nixlore.dev>
+References: <486588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486593#issuecomment-3842188712
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486588#issuecomment-3842209310
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 486593 -p ArchiSteamFarm`
-Commit: [`ace897ff26106d1a41875b5e9fe8dc4f42f2af10`](https://github.com/NixOS/nixpkgs/commit/ace897ff26106d1a41875b5e9fe8dc4f42f2af10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ace897ff26106d1a41875b5e9fe8dc4f42f2af10..pull/486593/head))
-Merge: [`8b6878e227b713bf5ee6c5b2c0ddb27c65166510`](https://github.com/NixOS/nixpkgs/commit/8b6878e227b713bf5ee6c5b2c0ddb27c65166510)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21637209590
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ArchiSteamFarm
+Command: `nixpkgs-review pr 486588 --package valkey.passthru.tests`
+Commit: `d3b6651d6f0c9d2d2fb9cc24ec9f3c10bac7adc2`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- ArchiSteamFarm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ArchiSteamFarm
+- valkey.passthru.tests.redis.redis
+- valkey.passthru.tests.redis.valkey
