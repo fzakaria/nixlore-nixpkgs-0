@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bernborgess" <bernborgess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.subarulink: 0.7.17 -> 0.7.18
-Date: Tue, 03 Feb 2026 22:57:23 +0000
-Message-ID: <486127.merged.1770159443@nixpkgs.nixlore.dev>
-In-Reply-To: <486127@nixpkgs.nixlore.dev>
-References: <486127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 2.6.2 -> 2.6.3
+Date: Tue, 03 Feb 2026 22:58:01 +0000
+Message-ID: <486326.c3844249448@nixpkgs.nixlore.dev>
+In-Reply-To: <486326@nixpkgs.nixlore.dev>
+References: <486326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486127
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486326#issuecomment-3844249448
+X-GitHub-Login: bernborgess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9dfb7b940c6f2ec7679e237a08fb3cea7fe2184.
+> Diff: [PCSX2/pcsx2@v2.6.2...v2.6.3](https://github.com/PCSX2/pcsx2/compare/v2.6.2...v2.6.3)
+> 
+> (A good practice is to put a link to the diff in either the commit message or your PR description, it would make reviewer's life much easier)
+> 
+> LGTM, merging after build passes.
+
+Sorry, but isn't this the same as https://github.com/NixOS/nixpkgs/pull/486326/changes ? Where is this diff url from?
