@@ -1,15 +1,15 @@
-From: "clement-roblot" <clement-roblot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plexamp: Media keys stopped working on latest 4.13 build on Plasma Wayland
-Date: Tue, 03 Feb 2026 05:21:50 +0000
-Message-ID: <472462.c3839122646@nixpkgs.nixlore.dev>
-In-Reply-To: <472462@nixpkgs.nixlore.dev>
-References: <472462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exceptiongroup: 1.3.0 -> 1.3.1 (fix build on Python 3.14)
+Date: Tue, 03 Feb 2026 14:30:55 +0000
+Message-ID: <472504.closed.1770129055@nixpkgs.nixlore.dev>
+In-Reply-To: <472504@nixpkgs.nixlore.dev>
+References: <472504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472462#issuecomment-3839122646
-X-GitHub-Login: clement-roblot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472504
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my rough testing, the media keys still work in version 4.11.5 but not in 4.13.0.
+Closed without merging.
