@@ -1,17 +1,17 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] modemmanager: update to 1.24.2
-Date: Tue, 03 Feb 2026 22:38:06 +0000
-Message-ID: <470554.c3844119183@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 22:48:43 +0000
+Message-ID: <470554.r3748008720@nixpkgs.nixlore.dev>
 In-Reply-To: <470554@nixpkgs.nixlore.dev>
 References: <470554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554#issuecomment-3844119183
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470554#pullrequestreview-3748008720
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't seem to be able to edit the title. Odd.
-
-How do I target staging? Is that just a matter of rebasing this against the "staging" branch and creating a new pull request based on "staging" or is there more I need to do?
+The PR's base branch is set to `master`, but this PR causes 6616 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
