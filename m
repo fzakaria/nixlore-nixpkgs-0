@@ -1,48 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.notobuilder: 0-unstable-2026-01-27 -> 0-unstable-2026-01-30
-Date: Tue, 03 Feb 2026 22:55:56 +0000
-Message-ID: <486733.patch.b0c6a6330046@nixpkgs.nixlore.dev>
-In-Reply-To: <486733@nixpkgs.nixlore.dev>
-References: <486733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vc4-newlib: set pname and version
+Date: Tue, 03 Feb 2026 22:56:27 +0000
+Message-ID: <486734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486733/commits/b0c6a6330046a60c811880efdc4403feb8420242
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486734
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notobuilder/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+- #485742
 
-diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
-index 6f4198953ea1..894b71e0712f 100644
---- a/pkgs/development/python-modules/notobuilder/default.nix
-+++ b/pkgs/development/python-modules/notobuilder/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage {
-   pname = "notobuilder";
--  version = "0-unstable-2026-01-27";
-+  version = "0-unstable-2026-01-30";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notobuilder";
--    rev = "5d66754065c6257278d5cb780f6b8dc80d2a686b";
--    hash = "sha256-ba9+X1ybaHW8ZWfrIuZnnJXeFZhkcXO9RXrc37mVz4U=";
-+    rev = "0fa2bd755e02d57630d1f5ff7cda965454e68022";
-+    hash = "sha256-ZqB/jv3KwRIiZST2Ghe3DLxnfeRDpx83LooCAdYwh5E=";
-   };
- 
-   postPatch = ''
-@@ -52,7 +52,6 @@ buildPythonPackage {
-     ufo2ft
-     gftools
-     fontbakery
--    diffenator2
-     chevron
-     sh
-   ]
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486734
+base-commit: 467d9dd941cbbb9023fb197827b3c6edacc3c4dd
