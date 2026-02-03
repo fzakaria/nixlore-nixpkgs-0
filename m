@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.aioswitcher: 6.0.3 -> 6.1.0
+Subject: Re: [PATCH 0/2] python3Packages.xsdata-pydantic: cleanup, disable failing test
 Date: Tue, 03 Feb 2026 23:11:10 +0000
-Message-ID: <486722.merged.1770160270@nixpkgs.nixlore.dev>
-In-Reply-To: <486722@nixpkgs.nixlore.dev>
-References: <486722@nixpkgs.nixlore.dev>
+Message-ID: <486730.merged.1770160270@nixpkgs.nixlore.dev>
+In-Reply-To: <486730@nixpkgs.nixlore.dev>
+References: <486730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486722
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486730
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9648e86c3a0792ed817ad874edf0223758746561.
+Merged into master as e98b2eef5b4f0ddf94d360316f6a8cbb3908ae7e.
