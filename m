@@ -1,15 +1,28 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lockbook: 26.1.27 -> 26.1.31
-Date: Tue, 03 Feb 2026 23:11:51 +0000
-Message-ID: <486666.c3844304097@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 23:15:45 +0000
+Message-ID: <486666.c3844315803@nixpkgs.nixlore.dev>
 In-Reply-To: <486666@nixpkgs.nixlore.dev>
 References: <486666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486666#issuecomment-3844304097
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486666#issuecomment-3844315803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@Parth wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Parth is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
