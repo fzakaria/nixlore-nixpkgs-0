@@ -1,15 +1,19 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: warn to drop in the future
-Date: Tue, 03 Feb 2026 19:39:48 +0000
-Message-ID: <477665.c3843277997@nixpkgs.nixlore.dev>
-In-Reply-To: <477665@nixpkgs.nixlore.dev>
-References: <477665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-legacy: use parsers from main branch
+Date: Tue, 03 Feb 2026 20:36:01 +0000
+Message-ID: <477675.r3747436758@nixpkgs.nixlore.dev>
+In-Reply-To: <477675@nixpkgs.nixlore.dev>
+References: <477675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477665#issuecomment-3843277997
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477675#pullrequestreview-3747436758
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais I tried making these changes, does it look good? thx.
+Approved.
+
+Don't use the legacy plugin, but change makes sense if we can reuse them fine with the legacy branch.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
