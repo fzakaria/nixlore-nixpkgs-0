@@ -1,49 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 1.14.1 -> 1.15.0
-Date: Tue, 03 Feb 2026 17:52:24 +0000
-Message-ID: <486615.c3842779487@nixpkgs.nixlore.dev>
-In-Reply-To: <486615@nixpkgs.nixlore.dev>
-References: <486615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokendiff: init at v0.1.1
+Date: Tue, 03 Feb 2026 18:01:38 +0000
+Message-ID: <486627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486615#issuecomment-3842779487
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486627
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#486615](https://github.com/NixOS/nixpkgs/pull/486615)
+Add new package, https://github.com/dacharyc/tokendiff:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Go library/CLI for human-readable diffs - token-level comparison with configurable delimiters
 
-Command: `nixpkgs-review pr 486615`
-Commit: [`1527fc37c3379f7e8b9de69679d5b8c6c415c49c`](https://github.com/NixOS/nixpkgs/commit/1527fc37c3379f7e8b9de69679d5b8c6c415c49c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1527fc37c3379f7e8b9de69679d5b8c6c415c49c..pull/486615/head))
-Merge: [`3b31a26bbebf419432938eb911a9941e9ae76ae7`](https://github.com/NixOS/nixpkgs/commit/3b31a26bbebf419432938eb911a9941e9ae76ae7)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21640427176
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- plezy
-- plezy.debug
-- plezy.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- plezy
-- plezy.debug
-- plezy.pubcache
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/486627
+base-commit: 41965737c1797c1d83cfb0b644ed0840a6220bd1
