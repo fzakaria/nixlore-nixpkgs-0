@@ -1,30 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.slither-analyzer: fix on darwin
-Date: Tue, 03 Feb 2026 13:45:53 +0000
-Message-ID: <486564.patch.da269b0e3193@nixpkgs.nixlore.dev>
-In-Reply-To: <486564@nixpkgs.nixlore.dev>
-References: <486564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ft2-clone: install .desktop & icon
+Date: Tue, 03 Feb 2026 13:46:46 +0000
+Message-ID: <486565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486564/commits/da269b0e31932977121800ee9496477c8cb1755d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slither-analyzer/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-25.11`, triggered by a label in #486090.
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 1681229f8a42..2f53803f885c 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -52,6 +52,7 @@ buildPythonPackage (finalAttrs: {
-     versionCheckHook
-     writableTmpDirAsHomeHook
-   ];
-+  versionCheckKeepEnvironment = [ "HOME" ];
- 
-   postFixup = lib.optionalString withSolc ''
-     wrapProgram $out/bin/slither \
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486565
+base-commit: b139fdb74f0210344e1aac5d0128c03f19790afd
