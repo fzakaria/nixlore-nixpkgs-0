@@ -1,13 +1,13 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl-impersonate: 1.2.0 -> 1.4.2
-Date: Tue, 03 Feb 2026 20:59:17 +0000
-Message-ID: <477365.c3843652394@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 21:02:45 +0000
+Message-ID: <477365.c3843669520@nixpkgs.nixlore.dev>
 In-Reply-To: <477365@nixpkgs.nixlore.dev>
 References: <477365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477365#issuecomment-3843652394
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477365#issuecomment-3843669520
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,20 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 477365`
+Command: `nixpkgs-review`
 Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- clipgrab
-- stremio
-- tartube
-- tartube.dist
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-readers-docling.dist
+- python313Packages.qiskit-finance
+- python313Packages.qiskit-finance.dist
+- python314Packages.qiskit-finance
+- python314Packages.qiskit-finance.dist
 
-  :white_check_mark: 318 packages built:
+  :white_check_mark: 309 packages built:
 
 - adl
 - aider-chat-full
@@ -119,8 +121,8 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - monophony.dist
 - moodle-dl
 - moodle-dl.dist
-- mopidy-youtube (mopidyPackages.mopidy-youtube)
-- mopidy-youtube.dist (mopidyPackages.mopidy-youtube.dist)
+- mopidy-youtube
+- mopidy-youtube.dist
 - mov-cli
 - mov-cli.dist
 - mpc-qt
@@ -162,8 +164,6 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - python313Packages.gym.dist
 - python313Packages.gymnasium
 - python313Packages.gymnasium.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
 - python313Packages.kokoro
 - python313Packages.kokoro.dist
 - python313Packages.lerobot
@@ -260,8 +260,6 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - python313Packages.textnets.dist
 - python313Packages.tianshou
 - python313Packages.tianshou.dist
-- python313Packages.torchrl
-- python313Packages.torchrl.dist
 - python313Packages.tubeup
 - python313Packages.tubeup.dist
 - python313Packages.vmas
@@ -286,8 +284,6 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - python314Packages.fava-investor.dist
 - python314Packages.gym
 - python314Packages.gym.dist
-- python314Packages.k-diffusion
-- python314Packages.k-diffusion.dist
 - python314Packages.moviepy
 - python314Packages.moviepy.dist
 - python314Packages.mpv
@@ -321,7 +317,6 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - spotdl
 - spotdl.dist
 - subtitleedit
-- svp
 - switchfin
 - szurubooru.server
 - szurubooru.server.dist
@@ -329,8 +324,6 @@ Commit: `6c762fa3e23580dd13dcc25ee3494b2aedfb12c3`
 - tartube-yt-dlp.dist
 - tests.home-assistant-component-tests.media_extractor
 - tomato-c
-- tts
-- tts.dist
 - tuba
 - varia
 - vidcutter
