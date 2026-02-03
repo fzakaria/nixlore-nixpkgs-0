@@ -1,26 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nikolas Garofil" <nikolas@garofil.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] byobu: Fixes issue #131353 (automatic launch-failure)
-Date: Tue, 03 Feb 2026 15:25:04 +0000
-Message-ID: <486586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] byobu: Fixes issue 131353 (automatic launch-failure)
+Date: Tue, 03 Feb 2026 15:25:05 +0000
+Message-ID: <486586.patch.18bbdb29b7c7@nixpkgs.nixlore.dev>
+In-Reply-To: <486586@nixpkgs.nixlore.dev>
+References: <486586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486586/commits/18bbdb29b7c7a7c1324f0430321de343db377221
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #131353
-
-Bot-based backport to `release-25.11`, triggered by a label in #473879.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0af420290b26575a8cddbd428bb2e01474f5443b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486586
-base-commit: 38f55a7247f15394d93a60c117d9bf63dc504ec1
+ pkgs/by-name/by/byobu/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/by/byobu/package.nix b/pkgs/by-name/by/byobu/package.nix
+index df1b769f2b7d..95db27a77ca8 100644
+--- a/pkgs/by-name/by/byobu/package.nix
++++ b/pkgs/by-name/by/byobu/package.nix
+@@ -69,6 +69,13 @@ stdenv.mkDerivation (finalAttrs: {
+       # scripts points to the filename and byobu matches against this to know
+       # which backend to start with
+       bname="$(basename $file)"
++
++      # Don't wrap byobu-launch to fix failing automatic byobu launches
++      # See: https://github.com/NixOS/nixpkgs/issues/131353
++      if [ $bname == "byobu-launch" ]; then
++        continue
++      fi
++
+       mv "$file" "$out/bin/.$bname"
+       makeWrapper "$out/bin/.$bname" "$out/bin/$bname" \
+         --argv0 $bname \
