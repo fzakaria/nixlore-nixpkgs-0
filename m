@@ -1,40 +1,30 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: Disable some flakey aarch64 tests
-Date: Tue, 03 Feb 2026 12:51:40 +0000
-Message-ID: <486554.patch.46947ed1deb5@nixpkgs.nixlore.dev>
-In-Reply-To: <486554@nixpkgs.nixlore.dev>
-References: <486554@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.merkuro: Default binary is wrong
+Date: Tue, 03 Feb 2026 12:53:26 +0000
+Message-ID: <486543.c3841140803@nixpkgs.nixlore.dev>
+In-Reply-To: <486543@nixpkgs.nixlore.dev>
+References: <486543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486554/commits/46947ed1deb561770107853bb4e60c80a16e7db5
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486543#issuecomment-3841140803
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vector/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+This is intended behaviour. `kdePackages.merkuro` provides three binaries, none of which are the "default" for the package, so `mainProgram` is unset. As a fallback, `nix run` will run `${drv}/bin/${drv.pname}`, which in this case is a path that does not exist.
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index ab3eac0ccdae..7ec0a9906f39 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -121,6 +121,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=sources::socket::test::multicast_udp_message"
-     "--skip=sources::socket::test::multiple_multicast_addresses_udp_message"
-     "--skip=sources::syslog::test::test_udp_syslog"
-+
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
-+    # Fails on aarch64-darwin (https://github.com/vectordotdev/vector/issues/23813)
-+    "--skip=sources::file::tests::file_start_position_server_restart_unfinalized"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
-+    # Flakey on aarch64-linux
-+    "--skip=topology::test::backpressure::buffer_drop_fan_out"
-+    "--skip=topology::test::backpressure::default_fan_out"
-+    "--skip=topology::test::backpressure::serial_backpressure"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+As a workaround, please use `nix shell nixpkgs#kdePackages.merkuro --command merkuro-{calendar,contact,mail}` to run the correct binary directly.
+
+CC @NixOS/qt-kde. While lacking `mainProgram` isn't an issue, it may be more ergonomic to have aliases like such:
+```nix
+genAttrs [ "merkuro-calendar" "merkuro-contact" "merkuro-mail" ] (
+  name:
+  merkuro.overrideAttrs (oldAttrs: {
+    meta = oldAttrs.meta // {
+      mainProgram = name;
+    };
+  })
+)
+```
+Happy to PR if such aliases are wanted.
