@@ -1,29 +1,35 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-zpm: init at 6.0.0-rc.13
-Date: Tue, 03 Feb 2026 06:34:23 +0000
-Message-ID: <485402.rc2757434900@nixpkgs.nixlore.dev>
-In-Reply-To: <485402.rc2747438955@nixpkgs.nixlore.dev>
-References: <485402@nixpkgs.nixlore.dev> <485402.rc2747438955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] py3dtiles: init at 12.0.0
+Date: Tue, 03 Feb 2026 08:03:22 +0000
+Message-ID: <485301.rc2757748502@nixpkgs.nixlore.dev>
+In-Reply-To: <485301.patch.987248f56a46@nixpkgs.nixlore.dev>
+References: <485301@nixpkgs.nixlore.dev> <485301.patch.987248f56a46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485402#discussion_r2757434900
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485301#discussion_r2757748502
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yarn-zpm/package.nix b/pkgs/by-name/ya/yarn-zpm/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/py3dtiles/default.nix b/pkgs/development/python-modules/py3dtiles/default.nix
+> @@ -0,0 +1,134 @@
 > [...]
+> +  };
 > +
-> +  cargoBuildFlags = [ "--package=zpm" ];
-> +  cargoTestFlags = [ "--package=zpm" ];
-> +
-> +  # yarn is the Yarn Switch binary (zpm-switch package), yarn-bin is the actual package manager (zpm package)
-> +  # See https://yarn6.netlify.app/getting-started/#:~:text=You%20can%20bypass%20Yarn%20Switch
-> +  postInstall = ''
-> +    mv $out/bin/yarn-bin $out/bin/yarn
+> +  nativeCheckInputs = [
+> +    pytest-benchmark
+> +    pytest-cov-stub
+> +    pytestCheckHook
+> +  ]
+> +  ++ (with finalAttrs.passthru.optional-dependencies; ply ++ las ++ ifc);
 
-> at least while there's no tool calling the `yarn-bin` direcrly
+[The doc says](https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-overview):
 
-In my opinion there shouldn't be, if needed we can easily switch to symlink. Thanks for approving!
+> Dependencies needed only to run tests are similarly classified between native (executed during build) and non-native (executed at runtime):
+> 
+>     nativeCheckInputs for test tools needed on $PATH (such as ctest) and [setup hooks](https://nixos.org/manual/nixpkgs/stable/#ssec-setup-hooks) (for example [pytestCheckHook](https://nixos.org/manual/nixpkgs/stable/#python))
+> 
+>     checkInputs for libraries linked into test executables (for example the qcheck OCaml package)
+
+I'd have added the optional dependencies in `checkInputs` and not `nativeCheckInputs`.
