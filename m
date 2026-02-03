@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scipopt-scip: 10.0.0 -> 10.0.1
-Date: Tue, 03 Feb 2026 16:35:54 +0000
-Message-ID: <486601.patch.09a7a79affe6@nixpkgs.nixlore.dev>
-In-Reply-To: <486601@nixpkgs.nixlore.dev>
-References: <486601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.5.5 -> 4.5.6
+Date: Tue, 03 Feb 2026 16:38:22 +0000
+Message-ID: <486583.r3746320676@nixpkgs.nixlore.dev>
+In-Reply-To: <486583@nixpkgs.nixlore.dev>
+References: <486583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486601/commits/09a7a79affe667087701328c5e9f130be3fce07a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486583#pullrequestreview-3746320676
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scipopt-scip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
-index 1f3413e0f8fa..a390c425bb2b 100644
---- a/pkgs/by-name/sc/scipopt-scip/package.nix
-+++ b/pkgs/by-name/sc/scipopt-scip/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scipopt-scip";
--  version = "10.0.0";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "scip";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KW7N2ORspzkaR/gdU//p38BV4GyuhoSIVb6q9RTrCYQ=";
-+    hash = "sha256-YbPGJl2q9Ja1WRhcmpMJgmfE8crY/dH05ayj/N2pQAY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
