@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rosbags: add missing safelz4 dependency on python >=3.14
-Date: Tue, 03 Feb 2026 15:58:15 +0000
-Message-ID: <477020.c3842166334@nixpkgs.nixlore.dev>
-In-Reply-To: <477020@nixpkgs.nixlore.dev>
-References: <477020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] badgemagic: init
+Date: Tue, 03 Feb 2026 16:37:11 +0000
+Message-ID: <476781.c3842380191@nixpkgs.nixlore.dev>
+In-Reply-To: <476781@nixpkgs.nixlore.dev>
+References: <476781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477020#issuecomment-3842166334
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476781#issuecomment-3842380191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased to retrigger CI
+@MatthewCroughan can you create a PR to update that? Thanks!
