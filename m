@@ -1,27 +1,24 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] arti: 1.7.0 -> 1.9.0
-Date: Tue, 03 Feb 2026 03:25:40 +0000
-Message-ID: <486454.r3742722776@nixpkgs.nixlore.dev>
-In-Reply-To: <486454@nixpkgs.nixlore.dev>
-References: <486454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linyaps: 1.11.0 -> 1.11.1
+Date: Tue, 03 Feb 2026 03:33:49 +0000
+Message-ID: <486464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486454#pullrequestreview-3742722776
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #484392.
 
-Built on x86_64-linux and aarch64-linux, tested on x86_64-linux. Everything seems to work.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Tested:
-- With Tor Browser to connect to clearnet sites and onion services.
-  - command: `arti proxy -p 9150` and then `TOR_PROVIDER=none TOR_SOCKS_PORT=9150 tor-browser`
-- `curl` with Arti as a SOCKS5 proxy for clearnet access
-  - command: `arti proxy -p 9052` and then `curl --socks5-hostname localhost:9052 https://check.torproject.org/api/ip`
-- `curl` with Arti as a SOCKS5 proxy for onion service access
-  - command: `arti proxy -p 9052` and then `curl --socks5-hostname localhost:9052 http://2gzyxa5ihm7nsggfxnu52rck2vv4rvmdlkiu3zzui5du4xyclen53wid.onion/`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486464
+base-commit: c581cd76bf69f6399692c36000a881e80b251a01
