@@ -1,60 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testcontainers: 4.14.0 -> 4.14.1
-Date: Tue, 03 Feb 2026 13:27:54 +0000
-Message-ID: <485768.c3841326021@nixpkgs.nixlore.dev>
-In-Reply-To: <485768@nixpkgs.nixlore.dev>
-References: <485768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various repart image simplifications
+Date: Tue, 03 Feb 2026 13:33:25 +0000
+Message-ID: <485954.r3745307932@nixpkgs.nixlore.dev>
+In-Reply-To: <485954@nixpkgs.nixlore.dev>
+References: <485954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485768#issuecomment-3841326021
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485954#pullrequestreview-3745307932
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+about the most recent commit, 91787ae8ad009084ffe9d9f0b17f98ab03c5a18d:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I don't think there's really a reason not to do this by default?
 
-Command: `nixpkgs-review pr 485768 --package python314Packages.testcontainers --package python3Packages.testcontainers`
-Commit: `1dafd0ff52a34d03fc3503cf78f4626d94de0414`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.testcontainers
-- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.testcontainers
-- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.testcontainers
-- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python314Packages.testcontainers
-- python314Packages.testcontainers.dist (python314Packages.testcontainers.dist.dist)
-- python3Packages.testcontainers
-- python3Packages.testcontainers.dist (python3Packages.testcontainers.dist.dist)
+systemd-repart supports [deriving the size of the verity hash partition from a configured maximum size of the corresponding data partition](https://github.com/systemd/systemd/commit/d3032e651e2131c47d276e3fbdcbdf9fc51c8ef9) since 258. Minimizing the hash partition is not necessarily always a goal, especially when targeting long-lived physical machines making use of some A/B update scheme, rather than virtual machines that are potentially fully replaced on upgrade.
