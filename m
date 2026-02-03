@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
-Date: Tue, 03 Feb 2026 13:27:14 +0000
-Message-ID: <484539.c3841321397@nixpkgs.nixlore.dev>
-In-Reply-To: <484539@nixpkgs.nixlore.dev>
-References: <484539@nixpkgs.nixlore.dev>
+Subject: Re: immich: add rocm support for machine-learning
+Date: Tue, 03 Feb 2026 14:31:15 +0000
+Message-ID: <484093.c3841682269@nixpkgs.nixlore.dev>
+In-Reply-To: <484093@nixpkgs.nixlore.dev>
+References: <484093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#issuecomment-3841321397
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484093#issuecomment-3841682269
+X-GitHub-Login: BlastboomStrice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah we can keep `name` that should work, my assumption was that the `ocaml${ocaml.version}` was already added at package set level thats why i removed it, but i seem to have made an incorrect assumption.
-
-It's added at the `ocamlPackages.build*Package` level.
+Ok I asked in the matrix room and K900 told me that we maybe have to use `pkgsRocm.immich` instead. This sounds like it could work.
