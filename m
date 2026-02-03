@@ -1,47 +1,54 @@
-From: "sinrohit-desco" <sinrohit-desco@users.noreply.github.com>
+From: "Rohit1 Singh" <sinrohit@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chore(inkscape): move tutorials to its own output
-Date: Tue, 03 Feb 2026 08:51:04 +0000
-Message-ID: <486499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chore(inkscape): move tutorials to its own output
+Date: Tue, 03 Feb 2026 08:51:05 +0000
+Message-ID: <486499.patch.f558fadecb5a@nixpkgs.nixlore.dev>
+In-Reply-To: <486499@nixpkgs.nixlore.dev>
+References: <486499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486499/commits/f558fadecb5ad1e944111700995f600ad467488c
 X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486499
-base-commit: 4533d9293756b63904b7238acb84ac8fe4c8c2c4
+ .../applications/graphics/inkscape/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 4b3ad8215705..deb1f1e18b26 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -78,6 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+     "man"
++    "tutorials"
+   ];
+ 
+   src = fetchurl {
+@@ -177,11 +178,18 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   # Make sure PyXML modules can be found at run-time.
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    for f in $out/lib/inkscape/*.dylib; do
+-      ln -s $f $out/lib/$(basename $f)
+-    done
+-  '';
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      for f in $out/lib/inkscape/*.dylib; do
++        ln -s $f $out/lib/$(basename $f)
++      done
++    ''
++    +
++    # Move tutorials to their own output
++    ''
++      mkdir -p $tutorials/share/inkscape/
++      mv $out/share/inkscape/tutorials $tutorials/share/inkscape/
++    '';
+ 
+   passthru = {
+     tests = {
