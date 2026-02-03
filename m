@@ -1,35 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_opencascade-occt:_7.8.1=E2=86=92_7.9.3?=
-Date: Tue, 03 Feb 2026 20:06:34 +0000
-Message-ID: <486359.rc2760787515@nixpkgs.nixlore.dev>
-In-Reply-To: <486359.patch.ccdb233c3647@nixpkgs.nixlore.dev>
-References: <486359@nixpkgs.nixlore.dev> <486359.patch.ccdb233c3647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix link to vimUtils.makeCustomizable
+Date: Tue, 03 Feb 2026 20:16:10 +0000
+Message-ID: <486126.c3843441997@nixpkgs.nixlore.dev>
+In-Reply-To: <486126@nixpkgs.nixlore.dev>
+References: <486126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486359#discussion_r2760787515
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486126#issuecomment-3843441997
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
-> @@ -15,34 +14,19 @@
-> [...]
-> -    (fetchpatch {
-> -      url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
-> -      hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
-> -    })
-> -
-> -    # patch does not apply against 7.9+, it was submitted upstream for future
-> -    # inclusion: https://github.com/Open-Cascade-SAS/OCCT/pull/683
-> -    ./vtk-draw-conditional-glx.patch
-
-Convert vtk-draw-conditional-glx.patch to this postPatch that apply to all occt version (this postPatch is needed to build opencascade-occt.tests.withVtk on darwin)
-```suggestion
-  # https://github.com/Open-Cascade-SAS/OCCT/pull/683
-  # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    substituteInPlace src/Draw/TOOLKITS.cmake \
-      --replace-fail "TKIVtkDraw" ""
-  '';
-```
+> Error: Commit 001f0306743e24d78aceaf8a53ab7f573bf5a91f's message's subject ("Fix link to vimUtils.makeCustomizable") was detected as not meeting our guidelines because it does not contain a colon followed by a whitespace.There are likely other issues as well.
+> Error: Please review the guidelines at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions, as well as the applicable area-specific guidelines linked there.
+> Error: Committers: merging is discouraged.
