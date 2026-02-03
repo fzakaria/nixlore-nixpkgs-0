@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "janhencic" <janhencic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgeraser: 1.4.2 -> 1.5.1
-Date: Tue, 03 Feb 2026 19:15:12 +0000
-Message-ID: <486649.patch.30505cfb96a9@nixpkgs.nixlore.dev>
-In-Reply-To: <486649@nixpkgs.nixlore.dev>
-References: <486649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.3
+Date: Tue, 03 Feb 2026 19:16:27 +0000
+Message-ID: <486650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486649/commits/30505cfb96a9e7e7750f193dbc191bbf95413692
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486650
+X-GitHub-Login: janhencic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tg/tgeraser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/tg/tgeraser/package.nix b/pkgs/by-name/tg/tgeraser/package.nix
-index eb7dc7573e33..faf0808abbcd 100644
---- a/pkgs/by-name/tg/tgeraser/package.nix
-+++ b/pkgs/by-name/tg/tgeraser/package.nix
-@@ -6,14 +6,14 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "tgeraser";
--  version = "1.4.2";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "en9inerd";
-     repo = "tgeraser";
-     tag = "v${version}";
--    hash = "sha256-xB6bdB6ndyS3EOb3D2h9mRbelUXSQXkBkDvzCm7m5TY=";
-+    hash = "sha256-xqims4Xfo7FH5nkq6mffkLhBbfq4lCJW3gBhL8assL8=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Updates fish-lsp from `1.0.10` to `1.1.3`.
+
+Upstream’s build output/layout has changed: `out/` is an intermediate directory, and the bundled entrypoint is produced under `dist/`. This adjusts the derivation to build via `yarn build:npm` and wraps the bundled `dist/fish-lsp` entrypoint.
+
+I've also added a test: `nix build -L .#fish-lsp.tests.version`.
+
+Supersedes: #446470
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (`fish-lsp --help`)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486650
+base-commit: 422cf29382c7d71d39a0627d96e27bded6379b04
