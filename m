@@ -1,15 +1,38 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.3.3 -> 4.4.0
-Date: Tue, 03 Feb 2026 14:55:09 +0000
-Message-ID: <486487.c3841823681@nixpkgs.nixlore.dev>
-In-Reply-To: <486487@nixpkgs.nixlore.dev>
-References: <486487@nixpkgs.nixlore.dev>
+Subject: Re: opencloud: authentication keeps resetting citing tls: internal error
+Date: Tue, 03 Feb 2026 14:57:55 +0000
+Message-ID: <486515.c3841838931@nixpkgs.nixlore.dev>
+In-Reply-To: <486515@nixpkgs.nixlore.dev>
+References: <486515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486487#issuecomment-3841823681
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486515#issuecomment-3841838931
+X-GitHub-Login: NeoTheFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, that's fair enough. I'm not asking for you to do any additional work, all I'm saying is that right in this moment I saw a PR being queued to merge that wasn't exactly following the usual commit history for `fish`, and so I felt there was a need to update the commit to better fit our existing commit conventions. A PR to nixpkgs-update would probably be useful, as it's sort of a coin flip as to whether `fish` or `fishMinimal` will be mentioned in the commit title.
+I think these are the relevant lines with debugging enabled
+
+```
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"Get \"https://redacted.host.name/konnect/v1/jwks.json\": remote error: tls: internal error","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/pkg/oidc/client.go:168","message":"Failed to create JWKS from resource at the given URL."}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"failed to verify access token: error initializing jwks keyfunc","authenticator":"oidc","path":"/ocs/v1.php/cloud/capabilities","user_agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36","client.address":"192.168.185.1","network.peer.address":"","network.peer.port":"","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/middleware/oidc_auth.go:198","message":"failed to authenticate the request"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"info","service":"frontend","host.name":"server2","pkg":"rhttp","traceid":"e9e5bdaac697c558481ef7a34cbc8a9d","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/reva/v2@v2.41.0/internal/http/interceptors/auth/auth.go:195","message":"skipping auth check for: /ocs/v1.php/cloud/capabilities"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"warn","service":"frontend","host.name":"server2","pkg":"rhttp","traceid":"e9e5bdaac697c558481ef7a34cbc8a9d","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/reva/v2@v2.41.0/internal/http/interceptors/auth/auth.go:248","message":"core access token not set"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"frontend","host.name":"server2","pkg":"rhttp","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/reva/v2@v2.41.0/pkg/rhttp/rhttp.go:248","message":"http routing: head=ocs tail=/v1.php/cloud/capabilities svc=ocs"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"frontend","host.name":"server2","pkg":"rhttp","traceid":"e9e5bdaac697c558481ef7a34cbc8a9d","request-id":"4552f67c-aa7b-4b20-8ff5-14635a49348c","path":"/v1.php/cloud/capabilities","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/reva/v2@v2.41.0/internal/http/services/owncloud/ocs/ocs.go:169","message":"ocs routing"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"frontend","host.name":"server2","pkg":"rhttp","traceid":"e9e5bdaac697c558481ef7a34cbc8a9d","host":"127.0.0.1","method":"GET","uri":"/ocs/v1.php/cloud/capabilities?format=json","url":"/v1.php/cloud/capabilities?format=json","proto":"HTTP/1.1","status":200,"size":3323,"start":"03/Feb/2026:18:50:57 +0400","end":"03/Feb/2026:18:50:57 +0400","time_ns":1222755,"time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/reva/v2@v2.41.0/internal/http/interceptors/log/log.go:112","message":"http"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"info","service":"proxy","proto":"HTTP/1.1","request-id":"4552f67c-aa7b-4b20-8ff5-14635a49348c","traceid":"47398d87bfdefa12e7063b86503f611e","remote-addr":"192.168.185.1","method":"GET","status":200,"path":"/ocs/v1.php/cloud/capabilities","duration":16.055068,"bytes":3323,"time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/middleware/accesslog.go:34","message":"access-log"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"proxy","policy":"default","method":"POST","prefix":"/api/v0/settings","path":"/api/v0/settings/roles-list","routeType":"prefix","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/router/router.go:243","message":"rewrite hook found"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"proxy","jwks":"https://redacted.host.name/konnect/v1/jwks.json","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/pkg/oidc/client.go:154","message":"discovered jwks endpoint"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"proxy","policy":"default","method":"GET","prefix":"/graph/","path":"/graph/v1.0/me","routeType":"prefix","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/router/router.go:243","message":"rewrite hook found"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"Get \"https://redacted.host.name/konnect/v1/jwks.json\": remote error: tls: internal error","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/pkg/oidc/client.go:168","message":"Failed to create JWKS from resource at the given URL."}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"failed to verify access token: error initializing jwks keyfunc","authenticator":"oidc","path":"/api/v0/settings/roles-list","user_agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36","client.address":"192.168.185.1","network.peer.address":"","network.peer.port":"","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/middleware/oidc_auth.go:198","message":"failed to authenticate the request"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"debug","service":"proxy","jwks":"https://redacted.host.name/konnect/v1/jwks.json","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/pkg/oidc/client.go:154","message":"discovered jwks endpoint"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"info","service":"proxy","proto":"HTTP/1.1","request-id":"0b369804-f4b7-42f2-a42b-ecdab8f680b0","traceid":"9b54ddd3426cdb4c4bd8f34aeb7745e8","remote-addr":"192.168.185.1","method":"POST","status":401,"path":"/api/v0/settings/roles-list","duration":11.621416,"bytes":0,"time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/middleware/accesslog.go:34","message":"access-log"}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"Get \"https://redacted.host.name/konnect/v1/jwks.json\": remote error: tls: internal error","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/pkg/oidc/client.go:168","message":"Failed to create JWKS from resource at the given URL."}
+Feb 03 18:50:57 server2 opencloud[18805]: {"level":"error","service":"proxy","error":"failed to verify access token: error initializing jwks keyfunc","authenticator":"oidc","path":"/graph/v1.0/me","user_agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36","client.address":"192.168.185.1","network.peer.address":"","network.peer.port":"","time":"2026-02-03T18:50:57+04:00","line":"github.com/opencloud-eu/opencloud/services/proxy/pkg/middleware/oidc_auth.go:198","message":"failed to authenticate the request"}
+
+```
+
+[opncloud.log](https://github.com/user-attachments/files/25049410/opncloud.log)
