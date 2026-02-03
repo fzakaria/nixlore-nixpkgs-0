@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] linyaps: 1.11.0 -> 1.11.1
-Date: Tue, 03 Feb 2026 03:33:49 +0000
-Message-ID: <486464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linyaps: 1.11.0 -> 1.11.1
+Date: Tue, 03 Feb 2026 03:33:50 +0000
+Message-ID: <486464.patch.8f67fa870411@nixpkgs.nixlore.dev>
+In-Reply-To: <486464@nixpkgs.nixlore.dev>
+References: <486464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486464/commits/8f67fa8704116f7bf546b2698422d4e42be65db9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #484392.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7e050e9bf2ee8be4d22359e7160e5685161b9719)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486464
-base-commit: c581cd76bf69f6399692c36000a881e80b251a01
+ pkgs/by-name/li/linyaps/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/linyaps/package.nix b/pkgs/by-name/li/linyaps/package.nix
+index 846a4177bd5d..71f92f72c029 100644
+--- a/pkgs/by-name/li/linyaps/package.nix
++++ b/pkgs/by-name/li/linyaps/package.nix
+@@ -38,13 +38,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "linyaps";
+-  version = "1.11.0";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenAtom-Linyaps";
+     repo = finalAttrs.pname;
+     tag = finalAttrs.version;
+-    hash = "sha256-qPHDAwEQVnHLWGioEfgz11ZWhlEBJynap3a0hgfL050=";
++    hash = "sha256-iGdZc+i1l/+raI7Pjpj3LOtxvSJ37fUth3VsKaV54u0=";
+   };
+ 
+   patches = [
