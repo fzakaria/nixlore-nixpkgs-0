@@ -1,108 +1,75 @@
 From: "OpalAayan" <mineraayan04569@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snappy-switcher: init at 2.0
-Date: Tue, 03 Feb 2026 21:44:32 +0000
-Message-ID: <486697.patch.91e7d76a9dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] style: format code with nixfmt
+Date: Tue, 03 Feb 2026 21:44:33 +0000
+Message-ID: <486697.patch.b10183f3617f@nixpkgs.nixlore.dev>
 In-Reply-To: <486697@nixpkgs.nixlore.dev>
 References: <486697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486697/commits/91e7d76a9dbb91b20dcde491e760d906a9781aa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486697/commits/b10183f3617f1f98b1acdb805d15d66f64ee9b06
 X-GitHub-Login: OpalAayan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snappy-switcher/package.nix | 83 +++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/sn/snappy-switcher/package.nix
+ maintainers/maintainer-list.nix             |  6 ++++++
+ pkgs/by-name/sn/snappy-switcher/package.nix | 18 +++++++++++++++---
+ 2 files changed, 21 insertions(+), 3 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 16e0a385c0b8..da1aa083afe5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19839,6 +19839,12 @@
+     name = "Oops418";
+     githubId = 93655215;
+   };
++  OpalAayan = {
++    email = "YougurtMyFace@proton.me";
++    github = "OpalAayan";
++    githubId = 169937134;
++    name = "OpalAayan";
++  };
+   opeik = {
+     email = "sandro@stikic.com";
+     github = "opeik";
 diff --git a/pkgs/by-name/sn/snappy-switcher/package.nix b/pkgs/by-name/sn/snappy-switcher/package.nix
-new file mode 100644
-index 000000000000..d2301a51d7c3
---- /dev/null
+index d2301a51d7c3..140111457226 100644
+--- a/pkgs/by-name/sn/snappy-switcher/package.nix
 +++ b/pkgs/by-name/sn/snappy-switcher/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wayland-scanner,
-+  makeWrapper,
-+  wayland,
-+  wayland-protocols,
-+  cairo,
-+  pango,
-+  json_c,
-+  libxkbcommon,
-+  glib,
-+  librsvg,
-+  gdk-pixbuf,
-+  coreutils,
-+  gnugrep,
-+  gnused,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "snappy-switcher";
-+  version = "2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpalAayan";
-+    repo = "snappy-switcher";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-yc9oQcEqbnx9GJhNiuvNT9ueUxFAYzQu4WKB9F+ywkE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wayland-scanner
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    cairo
-+    pango
-+    json_c
-+    libxkbcommon
-+    glib
-+    librsvg
-+    gdk-pixbuf
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/snappy-switcher/themes
-+    mkdir -p $out/share/doc/snappy-switcher
-+
-+    install -m 755 snappy-switcher $out/bin/
-+    install -m 644 themes/*.ini $out/share/snappy-switcher/themes/
-+    install -m 644 config.ini.example $out/share/doc/snappy-switcher/
-+    install -m 644 README.md $out/share/doc/snappy-switcher/
-+
-+    # Install and wrap scripts
-+    install -m 755 scripts/snappy-wrapper.sh $out/bin/snappy-wrapper
-+    wrapProgram $out/bin/snappy-wrapper \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep gnused ]}
-+
-+    install -m 755 scripts/install-config.sh $out/bin/snappy-install-config
-+    wrapProgram $out/bin/snappy-install-config \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep gnused ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Fast, animated Alt+Tab window switcher for Hyprland";
-+    homepage = "https://github.com/OpalAayan/snappy-switcher";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [OpalAayan];
-+    mainProgram = "snappy-switcher";
-+  };
-+})
+@@ -63,11 +63,23 @@ stdenv.mkDerivation (finalAttrs: {
+     # Install and wrap scripts
+     install -m 755 scripts/snappy-wrapper.sh $out/bin/snappy-wrapper
+     wrapProgram $out/bin/snappy-wrapper \
+-      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep gnused ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          gnugrep
++          gnused
++        ]
++      }
+ 
+     install -m 755 scripts/install-config.sh $out/bin/snappy-install-config
+     wrapProgram $out/bin/snappy-install-config \
+-      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep gnused ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          gnugrep
++          gnused
++        ]
++      }
+ 
+     runHook postInstall
+   '';
+@@ -77,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/OpalAayan/snappy-switcher";
+     license = lib.licenses.gpl3;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [OpalAayan];
++    maintainers = with lib.maintainers; [ OpalAayan ];
+     mainProgram = "snappy-switcher";
+   };
+ })
