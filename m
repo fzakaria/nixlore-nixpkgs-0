@@ -1,15 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.kanagawa: 0-unstable-2025-12-17 -> 0-unstable-2026-01-29
-Date: Tue, 03 Feb 2026 03:45:48 +0000
-Message-ID: <485092.merged.1770090348@nixpkgs.nixlore.dev>
-In-Reply-To: <485092@nixpkgs.nixlore.dev>
-References: <485092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik,authentik-outposts: 2025.10.1 -> 2025.12.3
+Date: Tue, 03 Feb 2026 04:15:44 +0000
+Message-ID: <485210.c3838952714@nixpkgs.nixlore.dev>
+In-Reply-To: <485210@nixpkgs.nixlore.dev>
+References: <485210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485092
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485210#issuecomment-3838952714
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 597edd526c5eef671792da3376299ca0d1ee05ec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485210`
+Commit: `1c5484ef9b2b3df8ce2ca122453783f9da93f1e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- authentik
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+- python313Packages.python-kadmin-rs
+- python313Packages.python-kadmin-rs.dist
+- python314Packages.python-kadmin-rs
+- python314Packages.python-kadmin-rs.dist
