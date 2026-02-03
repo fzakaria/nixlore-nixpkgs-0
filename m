@@ -1,33 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-azuretools.vscode-containers: 2.4.0 -> 2.4.1
-Date: Tue, 03 Feb 2026 18:26:26 +0000
-Message-ID: <486636.patch.0caca10f7c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <486636@nixpkgs.nixlore.dev>
-References: <486636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datalad: 1.3.0 -> 1.3.1
+Date: Tue, 03 Feb 2026 18:27:11 +0000
+Message-ID: <486625.c3842946225@nixpkgs.nixlore.dev>
+In-Reply-To: <486625@nixpkgs.nixlore.dev>
+References: <486625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486636/commits/0caca10f7c2b410eb5203b437ef9ea4fb584b516
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486625#issuecomment-3842946225
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/ms-azuretools.vscode-containers/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-containers/default.nix b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-containers/default.nix
-index 78afdf0d1dba..a1c5234b2f3d 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-containers/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-azuretools.vscode-containers/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-azuretools";
-     name = "vscode-containers";
--    version = "2.4.0";
--    hash = "sha256-mGS1fppmcELhztvtnWQfW7MbtagQlVkbPtSaBHExzGA=";
-+    version = "2.4.1";
-+    hash = "sha256-OwxJJVW15MivWVeSlbFQNQbrxjDgpXePrPf+r3qb+As=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486625`
+Commit: `678e5d03ad5793623dbc2021f8db653d1b432803`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- datalad (python313Packages.datalad)
+- datalad-gooey (python313Packages.datalad-gooey)
+- datalad-gooey.dist (python313Packages.datalad-gooey.dist)
+- datalad.dist (python313Packages.datalad.dist)
+- python313Packages.datalad-next
+- python313Packages.datalad-next.dist
+- python313Packages.heudiconv
+- python313Packages.heudiconv.dist
+- python314Packages.datalad
+- python314Packages.datalad-gooey
+- python314Packages.datalad-gooey.dist
+- python314Packages.datalad-next
+- python314Packages.datalad-next.dist
+- python314Packages.datalad.dist
+- python314Packages.heudiconv
+- python314Packages.heudiconv.dist
