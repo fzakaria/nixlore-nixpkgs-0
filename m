@@ -1,19 +1,24 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] makemkv: 1.18.2 -> 1.18.3
-Date: Tue, 03 Feb 2026 04:33:16 +0000
-Message-ID: <486388.c3838997207@nixpkgs.nixlore.dev>
-In-Reply-To: <486388@nixpkgs.nixlore.dev>
-References: <486388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] makemkv: 1.18.2 -> 1.18.3
+Date: Tue, 03 Feb 2026 04:34:10 +0000
+Message-ID: <486471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486388#issuecomment-3838997207
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I guess for MakeMKV, we pretty much just always need to backport, don't we?
+Bot-based backport to `release-25.11`, triggered by a label in #483518.
 
-However, I think it would be better to backport via label if possible. I think the NixOS committers have been pretty swamped lately, and if we are able to backport via label it should enable us to automerge provided everything works as expected. I can go kick that off.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-edit: Created #486471 via label. I'll move forward in getting it merged since the diff is identical (unsurprisingly.) I'll try to remember that this needs to be done in the future.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486471
+base-commit: 959e899cf98308703bd28c93c15167a28b38d8af
