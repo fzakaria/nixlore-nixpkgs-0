@@ -1,48 +1,63 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_knxd:_0.14.73_=E2=86=92_0.14.75?=
-Date: Tue, 03 Feb 2026 14:15:04 +0000
-Message-ID: <486569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_knxd:_0.14.73_=E2=86=92_0.14.75?=
+Date: Tue, 03 Feb 2026 14:15:05 +0000
+Message-ID: <486569.patch.b57102eac996@nixpkgs.nixlore.dev>
+In-Reply-To: <486569@nixpkgs.nixlore.dev>
+References: <486569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486569/commits/b57102eac996b39bf330dc27dbb6ca4da5af652f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/knxd/knxd/compare/0.14.73...0.14.75
-fix https://hydra.nixos.org/build/319950148
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486569
-base-commit: 3e5e6780de35016e4027bcce36406a93e320914b
+ pkgs/by-name/kn/knxd/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/kn/knxd/package.nix b/pkgs/by-name/kn/knxd/package.nix
+index ef6f68e33cd5..a1ea965e4622 100644
+--- a/pkgs/by-name/kn/knxd/package.nix
++++ b/pkgs/by-name/kn/knxd/package.nix
+@@ -8,7 +8,7 @@
+   indent,
+   perl,
+   argp-standalone,
+-  fmt_9,
++  fmt,
+   libev,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   systemd,
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "knxd";
+-  version = "0.14.73";
++  version = "0.14.75";
+ 
+   src = fetchFromGitHub {
+     owner = "knxd";
+     repo = "knxd";
+     tag = finalAttrs.version;
+-    hash = "sha256-rBYvwNJ8rIXGv9Hz0xTn+4cUdptdoddCCv6JvF4f1+M=";
++    hash = "sha256-3C88YfUfqTbxL2/SflJ1sIv/R9lLLMyfFZkRRvV59qg=";
+   };
+ 
+   postPatch = ''
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    fmt_9
++    fmt
+     libev
+   ]
+   ++ lib.optional withSystemd systemd
+@@ -65,5 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ sikmir ];
+     platforms = lib.platforms.unix;
++    mainProgram = "knxd";
+   };
+ })
