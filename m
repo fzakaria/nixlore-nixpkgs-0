@@ -1,34 +1,54 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-machines: 346 -> 347
-Date: Tue, 03 Feb 2026 07:41:31 +0000
-Message-ID: <486427.c3839626484@nixpkgs.nixlore.dev>
-In-Reply-To: <486427@nixpkgs.nixlore.dev>
-References: <486427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/taskchampion-sync-server: create user, group, dataDir only when users use default value
+Date: Tue, 03 Feb 2026 07:49:00 +0000
+Message-ID: <486488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486427#issuecomment-3839626484
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486488
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+When users customize the taskchampion-sync-server data directory path, they should handle permissions themselves. When using the default path, systemd's StateDirectory can manage the permissions automatically.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This change:
 
-Command: `nixpkgs-review pr 486427`
-Commit: `5081ea3fe42b079bb3c3f2346d3cb5940d9c0488`
+- Only creates the default user/group when users haven't specified custom ones
+- Removes manual tmpfiles.d configuration for directory creation
+- Uses systemd's StateDirectory for automatic permission handling when using default dataDir
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit-machines
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit-machines
+GitHub: https://github.com/NixOS/nixpkgs/pull/486488
+base-commit: 6ea241d96d589dfd1e3b90c709469b37ec602188
