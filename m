@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petertriho" <petertriho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 26.1.27 -> 26.1.31
-Date: Tue, 03 Feb 2026 20:10:29 +0000
-Message-ID: <486667.patch.99490110278a@nixpkgs.nixlore.dev>
-In-Reply-To: <486667@nixpkgs.nixlore.dev>
-References: <486667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: 1.0.10 -> 1.1.3
+Date: Tue, 03 Feb 2026 20:12:36 +0000
+Message-ID: <486650.r3747347575@nixpkgs.nixlore.dev>
+In-Reply-To: <486650@nixpkgs.nixlore.dev>
+References: <486650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486667/commits/99490110278ae56a234674c7fe24d3125a9b355f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486650#pullrequestreview-3747347575
+X-GitHub-Login: petertriho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index fb20f684f368..19e2ec240c48 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "lockbook-desktop";
--  version = "26.1.27";
-+  version = "26.1.31";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = version;
--    hash = "sha256-Y6l0BX/pW+YWxzW75C0ssBW6rieQx2G1FiYQ868ZnQs=";
-+    hash = "sha256-Bx84e5/foF4XxRZJve0YhiikZJa3mqxOHuk9bsPxjag=";
-   };
- 
--  cargoHash = "sha256-ebq/OOO8ItHx7ayWaeZoqjE1qquVFxuNiL6lMMKy5iI=";
-+  cargoHash = "sha256-D4U58OssBiLnw8KIIaWzYLCS+VoeNk0CCFRFAIO6Ays=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Reviewed-by: petertriho <petertriho@users.noreply.github.com>
