@@ -1,15 +1,28 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use absolute path in thumbnailer files
-Date: Tue, 03 Feb 2026 18:38:37 +0000
-Message-ID: <480060.c3843007422@nixpkgs.nixlore.dev>
-In-Reply-To: <480060@nixpkgs.nixlore.dev>
-References: <480060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Tue, 03 Feb 2026 19:02:10 +0000
+Message-ID: <480103.c3843107930@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480060#issuecomment-3843007422
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3843107930
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @jtojnar, since you are familiar with [pkgs/by-name/gn/gnome-desktop/bubblewrap-paths.patch](https://github.com/NixOS/nixpkgs/blob/41965737c1797c1d83cfb0b644ed0840a6220bd1/pkgs/by-name/gn/gnome-desktop/bubblewrap-paths.patch), do you think it makes sense to add binding `~/.nix-profile/bin` to the patch? This would be an alternative solution to modifying all these packages like this PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 480103`
+Commit: `c1e6f51410c8cd2e27e874f33b8ae59d5f97d61b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- pixinsight
