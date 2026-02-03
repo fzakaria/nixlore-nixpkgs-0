@@ -1,15 +1,38 @@
-From: "Naitrate" <Naitrate@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] helmfile: 1.1.9 -> 1.4.1 (#492464)
-Date: Tue, 03 Feb 2026 01:31:52 +0000
-Message-ID: <486455.patch.c83e71b0e9f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] buildbox: 1.3.53 -> 1.3.54
+Date: Tue, 03 Feb 2026 01:31:53 +0000
+Message-ID: <486455.patch.bdf67e7bad16@nixpkgs.nixlore.dev>
 In-Reply-To: <486455@nixpkgs.nixlore.dev>
 References: <486455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/c83e71b0e9f8b45ead7c1b79a53fd28527f92977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486455/commits/bdf67e7bad16db7ec6cfea92eb79a4c6c5e5f570
 X-GitHub-Login: Naitrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c83e71b0e9f8b45ead7c1b79a53fd28527f92977 is a merge and has no patch of its own.]
+---
+ pkgs/by-name/bu/buildbox/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
+index f4c9533a6bef..1b3513cb66cf 100644
+--- a/pkgs/by-name/bu/buildbox/package.nix
++++ b/pkgs/by-name/bu/buildbox/package.nix
+@@ -23,13 +23,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "buildbox";
+-  version = "1.3.53";
++  version = "1.3.54";
+ 
+   src = fetchFromGitLab {
+     owner = "BuildGrid";
+     repo = "buildbox/buildbox";
+     tag = finalAttrs.version;
+-    hash = "sha256-G4K6KxKAG+BgWtuG7HOxpRr+oa8SJ435zF0wbZCLXTk=";
++    hash = "sha256-5IJHXgDeedh0FMxupokB0BRo0ZrchEo/Lba6ifeeFBg=";
+   };
+ 
+   nativeBuildInputs = [
