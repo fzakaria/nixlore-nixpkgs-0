@@ -1,17 +1,15 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: fix darwin build
-Date: Tue, 03 Feb 2026 02:41:57 +0000
-Message-ID: <486275.c3838684934@nixpkgs.nixlore.dev>
-In-Reply-To: <486275@nixpkgs.nixlore.dev>
-References: <486275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gerrit: 3.13.1 -> 3.13.2
+Date: Tue, 03 Feb 2026 02:45:52 +0000
+Message-ID: <486345.c3838715576@nixpkgs.nixlore.dev>
+In-Reply-To: <486345@nixpkgs.nixlore.dev>
+References: <486345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486275#issuecomment-3838684934
-X-GitHub-Login: rebmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486345#issuecomment-3838715576
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR https://github.com/element-hq/element-desktop/pull/2791 introduces a dependency on `actool` from Xcode.
-
-Using `xcbuild` may not be sufficient to address this issue. Perhaps we should suggest that upstream pre-generate `Assets.car`, following an approach like https://www.hendrik-erz.de/post/supporting-liquid-glass-icons-in-apps-without-xcode.
+@NixOS/nixpkgs-merge-bot merge
