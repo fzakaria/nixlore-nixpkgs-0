@@ -1,10 +1,12 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "Manuel Mendez" <git@i.m.mmlb.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nootka: Add updateScript and other clean ups
-Date: Tue, 03 Feb 2026 17:43:29 +0000
-Message-ID: <486624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nootka: Add updateScript and other clean ups
+Date: Tue, 03 Feb 2026 17:43:30 +0000
+Message-ID: <486624.patch.76d6b891b830@nixpkgs.nixlore.dev>
+In-Reply-To: <486624@nixpkgs.nixlore.dev>
+References: <486624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486624/commits/76d6b891b830c099d951fbda2f7c66ac12b151aa
 X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,61 @@ Content-Transfer-Encoding: 8bit
 * Add updateScript
 * Change to fetchFromGitHub, looks like development moved to GitHub
 * Drop with lib.maintainers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486624
-base-commit: a4b744be79d228075add8ba29fee7377fe22dca9
+ pkgs/by-name/no/nootka/package.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/no/nootka/package.nix b/pkgs/by-name/no/nootka/package.nix
+index 5e0a1fb1436b..bee48355ac54 100644
+--- a/pkgs/by-name/no/nootka/package.nix
++++ b/pkgs/by-name/no/nootka/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+   cmake,
+   alsa-lib,
+   fftwSinglePrec,
+@@ -10,15 +10,19 @@
+   libvorbis,
+   soundtouch,
+   qt5,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nootka";
++  # drop patch when updating to next release
+   version = "2.0.2";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/nootka/nootka-${finalAttrs.version}-source.tar.bz2";
+-    hash = "sha256-ZHdyLZ3+TCpQ77tcNuDlN2124qLDZu9DdH5x7RI1HIs=";
++  src = fetchFromGitHub {
++    owner = "SeeLook";
++    repo = "nootka";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-lRgFCPeIBefwsHMsE8eHLxT9GQUT0iUCyIrJz+mltp0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,13 +54,15 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "cmake_minimum_required(VERSION 3.1.0)" "cmake_minimum_required(VERSION 3.10)"
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Application for practicing playing musical scores and ear training";
+     mainProgram = "nootka";
+     homepage = "https://nootka.sourceforge.io/";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [
+-      mmlb
++    maintainers = [
++      lib.maintainers.mmlb
+     ];
+     platforms = lib.platforms.linux;
+   };
