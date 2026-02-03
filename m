@@ -1,20 +1,19 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Sun, 01 Feb 2026 15:13:47 +0000
-Message-ID: <427528.c3831183294@nixpkgs.nixlore.dev>
+Date: Tue, 03 Feb 2026 15:41:38 +0000
+Message-ID: <427528.c3842078057@nixpkgs.nixlore.dev>
 In-Reply-To: <427528@nixpkgs.nixlore.dev>
 References: <427528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3831183294
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-3842078057
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is not true, see https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2605.section.md?plain=1#L103. I will nontheless improve the documentations and instructions (see #483534) once enableHardening is merged.
-
-My apologies, I stand corrected regarding the release notes. Not sure how I missed this in my original reading.
-
-
-Still, the rest of the argument still stands: it should be possible to opt these changes completely. Deliberately breaking User setups to force feedback is not okay
+This PR breaks using the `iwd` NetworkManager backend in conjunction with `networking.wireless.networks`. I’ve been using this combination fine for the longest time. Now evaluation fails with:
+```
+       - You can not use networking.networkmanager with networking.wireless.networks.
+       Except if you mark some interfaces as <literal>unmanaged</literal> by NetworkManager.
+```
