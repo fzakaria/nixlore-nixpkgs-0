@@ -1,15 +1,15 @@
-From: "mastoca" <mastoca@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
-Date: Tue, 03 Feb 2026 21:22:54 +0000
-Message-ID: <485978.c3843751097@nixpkgs.nixlore.dev>
-In-Reply-To: <485978@nixpkgs.nixlore.dev>
-References: <485978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: remove pkexec setuid wrapper
+Date: Tue, 03 Feb 2026 21:59:18 +0000
+Message-ID: <485657.c3843898318@nixpkgs.nixlore.dev>
+In-Reply-To: <485657@nixpkgs.nixlore.dev>
+References: <485657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#issuecomment-3843751097
-X-GitHub-Login: mastoca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485657#issuecomment-3843898318
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to test the behavior of `.lmstudio-home-pointer` I edited it and moved my `.lmstudio` and both were unchanged after re-running so it. if the pointed directory doesn't exist it creates it at the new path inside the pointer file.
+`pkexec` does still require setuid it seems, but its not part of freedesktop as far as i can tell (only part of the polkit package). as far as i can tell nothing on my system atleast actually tries to call it, so ig the middle ground might be to have the wrapper disabled by default
