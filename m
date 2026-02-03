@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libHX: 5.2 -> 5.3
-Date: Tue, 03 Feb 2026 02:03:38 +0000
-Message-ID: <486361.c3838434640@nixpkgs.nixlore.dev>
-In-Reply-To: <486361@nixpkgs.nixlore.dev>
-References: <486361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wmii: switch to pkgs.wmii
+Date: Tue, 03 Feb 2026 02:06:09 +0000
+Message-ID: <486457.merged.1770084369@nixpkgs.nixlore.dev>
+In-Reply-To: <486457@nixpkgs.nixlore.dev>
+References: <486457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486361#issuecomment-3838434640
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486457
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chillcicada is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as fcb3eb0e80d1e15cb065427e8b872d0cf28e07c2.
