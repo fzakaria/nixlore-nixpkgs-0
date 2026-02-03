@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: disable nova_core and drm_nova
-Date: Tue, 03 Feb 2026 14:44:05 +0000
-Message-ID: <486458.c3841756898@nixpkgs.nixlore.dev>
-In-Reply-To: <486458@nixpkgs.nixlore.dev>
-References: <486458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.3.3 -> 4.4.0
+Date: Tue, 03 Feb 2026 14:47:21 +0000
+Message-ID: <486487.c3841778138@nixpkgs.nixlore.dev>
+In-Reply-To: <486487@nixpkgs.nixlore.dev>
+References: <486487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486458#issuecomment-3841756898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486487#issuecomment-3841778138
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.11
-git worktree add -d .worktree/backport-486458-to-staging-25.11 origin/staging-25.11
-cd .worktree/backport-486458-to-staging-25.11
-git switch --create backport-486458-to-staging-25.11
-git cherry-pick -x 4469240b411d16aaf23c4c21f02870a81c84fdeb
-```
+fishMinimal is a real package, granted it's an override of the fish package. We're already overstretched maintaining packages in nixpkgs that I don't see the value in editing bot bumps in this way. It's close enough for me. If you don't want the bot targeting the minimal package, then feel free to open a PR to nixpkgs-update to skip this package. Otherwise, I can't commit to following your suggestion here.
