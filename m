@@ -1,28 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] lockbook-desktop: 26.1.27 -> 26.1.31
-Date: Tue, 03 Feb 2026 23:54:44 +0000
-Message-ID: <486749.c3844440756@nixpkgs.nixlore.dev>
-In-Reply-To: <486749@nixpkgs.nixlore.dev>
-References: <486749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] archisteamfarm: rename, move to by-name
+Date: Tue, 03 Feb 2026 23:55:12 +0000
+Message-ID: <486744.rc2761550019@nixpkgs.nixlore.dev>
+In-Reply-To: <486744.patch.b619192b1366@nixpkgs.nixlore.dev>
+References: <486744@nixpkgs.nixlore.dev> <486744.patch.b619192b1366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486749#issuecomment-3844440756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486744#discussion_r2761550019
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Parth wants to merge this PR.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -301,6 +301,7 @@ mapAliases {
+>    arc-browser = throw "arc-browser was removed due to being unmaintained"; # Added 2025-09-03
+>    archi = throw "'archi' has been removed, since its upstream maintainers do not want it packaged"; # Added 2025-11-18
+>    archipelago-minecraft = throw "archipelago-minecraft has been removed, as upstream no longer ships minecraft as a default APWorld."; # Added 2025-07-15
+> +  ArchiSteamFarm = warnAlias "ArchiSteamFarm has been renamed to/replaced by 'archisteamfarm'" archisteamfarm; # Added 2026-01-31
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Parth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Parth is a maintainer of all touched packages.
+Given that this is stable:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+```suggestion
+  ArchiSteamFarm = archisteamfarm; # Added 2026-01-31
+```
