@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] mastodon: 4.5.5 -> 4.5.6
-Date: Tue, 03 Feb 2026 20:33:06 +0000
-Message-ID: <486671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.5.5 -> 4.5.6
+Date: Tue, 03 Feb 2026 20:33:07 +0000
+Message-ID: <486671.patch.d666e6cb51dd@nixpkgs.nixlore.dev>
+In-Reply-To: <486671@nixpkgs.nixlore.dev>
+References: <486671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486671/commits/d666e6cb51dd76d643a63cf34489108a13d3796c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486583.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.5.6
+(cherry picked from commit 4c26f1890d35f7064fc8847d24cb0bc7a41bf7d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486671
-base-commit: f1b6ffa2585f2292a6d4093bafc10d28f458f707
+ pkgs/servers/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
+index 6c8361141111..70bba321fca5 100644
+--- a/pkgs/servers/mastodon/source.nix
++++ b/pkgs/servers/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.5.5";
++  version = "4.5.6";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-3tu7HYrJ+32yIgO6zVBokPTt66zICZOBzRFAeEVidWo=";
++    hash = "sha256-m2LDNyv2jxsp5zPKOfQWvtBG8bD8iuBWBEoz+L0OvNk=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-2MOl6kHidkGU2I/cZaUmbQCiEl9SDfL/j9fT/6eNdFA=";
