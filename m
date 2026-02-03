@@ -1,15 +1,15 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrime: init at 0.2.2
-Date: Tue, 03 Feb 2026 21:34:09 +0000
-Message-ID: <482592.c3843794774@nixpkgs.nixlore.dev>
-In-Reply-To: <482592@nixpkgs.nixlore.dev>
-References: <482592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: fix pnpmDeps hash
+Date: Tue, 03 Feb 2026 22:48:48 +0000
+Message-ID: <482586.c3844187865@nixpkgs.nixlore.dev>
+In-Reply-To: <482586@nixpkgs.nixlore.dev>
+References: <482586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482592#issuecomment-3843794774
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482586#issuecomment-3844187865
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also change pr title and commit message to `python3Packages.pyrime: init at 0.2.3`
+Should be resolved in version bump
