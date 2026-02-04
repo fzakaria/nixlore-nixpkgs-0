@@ -1,43 +1,42 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cockpit-zfs: use Python from cockpit, drop firewalld dependency
-Date: Wed, 04 Feb 2026 10:29:48 +0000
-Message-ID: <486802.c3846606113@nixpkgs.nixlore.dev>
-In-Reply-To: <486802@nixpkgs.nixlore.dev>
-References: <486802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] simpledbus: 0.10.4 -> 0.11.0, simplebluez: 0.7.3 -> 0.11.0, zmkbatx: fix build
+Date: Wed, 04 Feb 2026 10:30:01 +0000
+Message-ID: <486879.c3846607277@nixpkgs.nixlore.dev>
+In-Reply-To: <486879@nixpkgs.nixlore.dev>
+References: <486879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486802#issuecomment-3846606113
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486879#issuecomment-3846607277
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you on latest nixos-unstable ?
-I still have : 
-```
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
+## `nixpkgs-review` result
 
-       … while evaluating derivation 'nixos-system-jonquille-26.05.20260203.e6eae2e-patched'
-         whose name attribute is located at /nix/store/xam4rfi6jmbiq3b3f9as60chifvvs6r9-nixpkgs-20260203.e6eae2e-patched/pkgs/stdenv/generic/make-derivation.nix:536:13
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-jonquille-26.05.20260203.e6eae2e-patched'
-         at /nix/store/xam4rfi6jmbiq3b3f9as60chifvvs6r9-nixpkgs-20260203.e6eae2e-patched/nixos/modules/system/activation/top-level.nix:64:7:
-           63|       passAsFile = [ "extraDependencies" ];
-           64|       buildCommand = systemBuilder;
-             |       ^
-           65|
+Command: `nixpkgs-review pr 486879`
+Commit: `e5ec1b783fae2db4b3845e8197ec8015151e1dd6`
 
-       … while evaluating the option `environment.etc."cockpit/bin".source':
+---
+### `x86_64-linux`
 
-       … while evaluating definitions from `/nix/store/xam4rfi6jmbiq3b3f9as60chifvvs6r9-nixpkgs-20260203.e6eae2e-patched/nixos/modules/services/monitoring/cockpit.nix':
+  :white_check_mark: 5 packages built:
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+- simpleBluez
+- simpleBluez.dev
+- simpleDBus
+- simpleDBus.dev
+- zmkBATx
 
-       error: cython-0.29.37.1 not supported for interpreter python3.13
-```
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- simpleBluez
+- simpleBluez.dev
+- simpleDBus
+- simpleDBus.dev
+- zmkBATx
