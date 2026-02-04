@@ -1,19 +1,47 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-02-04
+Subject: [PATCH 3/7] ocis: Migrate to pnpmBuildHook
 Date: Wed, 04 Feb 2026 21:13:58 +0000
-Message-ID: <486991.c3849776104@nixpkgs.nixlore.dev>
-In-Reply-To: <486991@nixpkgs.nixlore.dev>
-References: <486991@nixpkgs.nixlore.dev>
+Message-ID: <487046.patch.e78c0f2e4d58@nixpkgs.nixlore.dev>
+In-Reply-To: <487046@nixpkgs.nixlore.dev>
+References: <487046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486991#issuecomment-3849776104
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046/commits/e78c0f2e4d588646bc4915ee5772ad1f5dfcc0e5
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Building help tags
-       > Error detected while processing command line:
-       > E154: Duplicate tag "Mkdnflow.nvim" in file /nix/store/2bdhm6gbg63zzng0q38d3s81k3sxq8iw-vimplugin-mkdnflow.nvim-2.7.1-unstable-2026-02-04/./doc/mkdnflow.txtFailed to build help tags!
+---
+ pkgs/by-name/oc/ocis/web.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Alright, 2 were missing a new dependency apparently.
+diff --git a/pkgs/by-name/oc/ocis/web.nix b/pkgs/by-name/oc/ocis/web.nix
+index 8aa78a3d340c..c4b1b3df0315 100644
+--- a/pkgs/by-name/oc/ocis/web.nix
++++ b/pkgs/by-name/oc/ocis/web.nix
+@@ -5,6 +5,7 @@
+   pnpm_9,
+   fetchPnpmDeps,
+   pnpmConfigHook,
++  pnpmBuildHook,
+   fetchFromGitHub,
+ }:
+ stdenvNoCC.mkDerivation rec {
+@@ -21,15 +22,10 @@ stdenvNoCC.mkDerivation rec {
+   nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
++    pnpmBuildHook
+     pnpm_9
+   ];
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    pnpm build
+-    runHook postBuild
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/share
