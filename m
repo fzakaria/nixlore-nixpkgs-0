@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libadwaita: 1.8.3 -> 1.8.4
-Date: Wed, 04 Feb 2026 07:25:08 +0000
-Message-ID: <486330.merged.1770189908@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 07:25:39 +0000
+Message-ID: <486330.c3845795791@nixpkgs.nixlore.dev>
 In-Reply-To: <486330@nixpkgs.nixlore.dev>
 References: <486330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486330
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486330#issuecomment-3845795791
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 37f095b899ab4077c39e9e01211ffbdf28c3818e.
+Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.11
+git worktree add -d .worktree/backport-486330-to-staging-25.11 origin/staging-25.11
+cd .worktree/backport-486330-to-staging-25.11
+git switch --create backport-486330-to-staging-25.11
+git cherry-pick -x cae6e21b002dfa46227034617ff55bd81d873145
+```
