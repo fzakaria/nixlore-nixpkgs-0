@@ -1,19 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dbeecham" <dbeecham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openscreen: init at 1.1.0
-Date: Wed, 04 Feb 2026 12:07:15 +0000
-Message-ID: <483633.r3750690267@nixpkgs.nixlore.dev>
-In-Reply-To: <483633@nixpkgs.nixlore.dev>
-References: <483633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.txi2p-tahoe: disable on python 3.14
+Date: Wed, 04 Feb 2026 16:04:01 +0000
+Message-ID: <483830.r3751913722@nixpkgs.nixlore.dev>
+In-Reply-To: <483830@nixpkgs.nixlore.dev>
+References: <483830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483633#pullrequestreview-3750690267
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483830#pullrequestreview-3751913722
+X-GitHub-Login: dbeecham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Reviewed-by: dbeecham <dbeecham@users.noreply.github.com>
