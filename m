@@ -1,23 +1,15 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "siphc" <siphc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
-Date: Wed, 04 Feb 2026 23:36:39 +0000
-Message-ID: <487060.rc2766417622@nixpkgs.nixlore.dev>
-In-Reply-To: <487060.rc2766320791@nixpkgs.nixlore.dev>
-References: <487060@nixpkgs.nixlore.dev> <487060.rc2766320791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] discordo: 0-unstable-2026-01-28 -> 0-unstable-2026-02-01
+Date: Wed, 04 Feb 2026 23:38:05 +0000
+Message-ID: <487071.c3850278428@nixpkgs.nixlore.dev>
+In-Reply-To: <487071@nixpkgs.nixlore.dev>
+References: <487071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060#discussion_r2766417622
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487071#issuecomment-3850278428
+X-GitHub-Login: siphc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/v4/v4l-utils/package.nix b/pkgs/by-name/v4/v4l-utils/package.nix
-> @@ -30,7 +30,7 @@
->  
->  let
->    withQt = withUtils && withGUI;
-> -
-> +  isCrossBuild = stdenv.buildPlatform != stdenv.hostPlatform;
-
-Looks like a tree-wide PR or linter material.
+Unreproduceable(?) error on Eval/compare: trying again.
