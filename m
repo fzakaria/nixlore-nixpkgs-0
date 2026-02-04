@@ -1,22 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototypejs: set pname and version
-Date: Wed, 04 Feb 2026 10:35:28 +0000
-Message-ID: <486756.rc2763323355@nixpkgs.nixlore.dev>
-In-Reply-To: <486756.rc2763317213@nixpkgs.nixlore.dev>
-References: <486756@nixpkgs.nixlore.dev> <486756.rc2763317213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwipe: 0.39 -> 0.40
+Date: Wed, 04 Feb 2026 10:35:47 +0000
+Message-ID: <486872.r3750274291@nixpkgs.nixlore.dev>
+In-Reply-To: <486872@nixpkgs.nixlore.dev>
+References: <486872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486756#discussion_r2763323355
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486872#pullrequestreview-3750274291
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prototypejs/package.nix b/pkgs/by-name/pr/prototypejs/package.nix
-> @@ -1,10 +1,9 @@
->  { lib, fetchurl, ... }:
-> -let
-> +fetchurl (finalAttrs: {
-> +  pname = "prototype-${finalAttrs.version}.js";
+Approved.
 
-Also the file would no longer end with .js which would break stuff trying to load the js file.
+Reviewed-by: vifino <vifino@users.noreply.github.com>
