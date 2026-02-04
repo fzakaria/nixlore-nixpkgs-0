@@ -1,44 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pyrefly: 0.51.0 -> 0.52.0
-Date: Wed, 04 Feb 2026 01:07:38 +0000
-Message-ID: <486788.patch.5bfbefef8718@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] sub-store-frontend: 2.16.12 -> 2.16.13
+Date: Wed, 04 Feb 2026 01:07:39 +0000
+Message-ID: <486788.patch.9ec243d53ff4@nixpkgs.nixlore.dev>
 In-Reply-To: <486788@nixpkgs.nixlore.dev>
 References: <486788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/5bfbefef8718f26452cd0b18b111390b7bb0b2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/9ec243d53ff455dedde36eaec9918fac6bd1b254
 X-GitHub-Login: timblaktu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 531603423780feb6c99e838d21cea07e168dcc51)
+(cherry picked from commit 688c13ab11da2eee0127e4f177860b0920d3b94d)
 ---
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 07e4e672c0f9..0d1b31a0a266 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,17 +10,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "0.51.0";
-+  version = "0.52.0";
+diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
+index 2bf671736cd4..853f2a1586c7 100644
+--- a/pkgs/by-name/su/sub-store-frontend/package.nix
++++ b/pkgs/by-name/su/sub-store-frontend/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "sub-store-frontend";
+-  version = "2.16.12";
++  version = "2.16.13";
  
    src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
+     owner = "sub-store-org";
+     repo = "Sub-Store-Front-End";
      tag = finalAttrs.version;
--    hash = "sha256-Id1HPBJoeNBknuxiAyRSAay89jPaXGHgUe1s4LzrXhc=";
-+    hash = "sha256-UvYM+j26qIe5yQNp0ttEvdrEoYFDvWY6xFGS0bMFXT4=";
+-    hash = "sha256-vX1I62aK6V09QFTKmadkqqldnCC+SO9SZudkbTFHgYU=";
++    hash = "sha256-aqwmuTD2PgMGJgpBhFj2lqRcPqxhir+NHLNsFRLjG98=";
    };
  
-   buildAndTestSubdir = "pyrefly";
--  cargoHash = "sha256-VdF6nUTubF08VfGMHkq9iOvX1UiXOsWck481NgxwzY0=";
-+  cargoHash = "sha256-gzaRZys2F9fyv0Q0gAAg3UdxF9rMMI6+lzZPhnrVC00=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+   nativeBuildInputs = [
