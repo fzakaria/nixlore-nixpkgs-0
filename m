@@ -1,15 +1,15 @@
-From: "NeuerUser" <NeuerUser@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fprintd: package is 3 years old, please update to current stable 1.94.9
+Subject: Re: [PATCH 00/11] Add millennium package
 Date: Wed, 04 Feb 2026 21:14:19 +0000
-Message-ID: <486951.closed.1770239659@nixpkgs.nixlore.dev>
-In-Reply-To: <486951@nixpkgs.nixlore.dev>
-References: <486951@nixpkgs.nixlore.dev>
+Message-ID: <487045.closed.1770239659@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486951
-X-GitHub-Login: NeuerUser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
