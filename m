@@ -1,103 +1,41 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sprite: init at 0.0.1-rc41
-Date: Wed, 04 Feb 2026 19:41:13 +0000
-Message-ID: <486489.c3849392161@nixpkgs.nixlore.dev>
-In-Reply-To: <486489@nixpkgs.nixlore.dev>
-References: <486489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.2.4 -> 7.2.6
+Date: Wed, 04 Feb 2026 19:45:52 +0000
+Message-ID: <486508.r3753023011@nixpkgs.nixlore.dev>
+In-Reply-To: <486508@nixpkgs.nixlore.dev>
+References: <486508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486489#issuecomment-3849392161
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486508#pullrequestreview-3753023011
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+I cherry-picked the commit onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/e6eae2ee2110f3d31110d5c222cd395303343b08):
 
-Command: `nixpkgs-review pr 486489`
-Commit: [`4366b6beff46294c317a4e8737b050c99d1d3d64`](https://github.com/NixOS/nixpkgs/commit/4366b6beff46294c317a4e8737b050c99d1d3d64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4366b6beff46294c317a4e8737b050c99d1d3d64..pull/486489/head))
-Merge: [`e0ed46eeff0e1b544daaf25e00e6576c37f4bcdd`](https://github.com/NixOS/nixpkgs/commit/e0ed46eeff0e1b544daaf25e00e6576c37f4bcdd)
+- [x] `nixosTests.virtualbox.headless` builds/passes
+- [x] `nixosTests.virtualbox.host-usb-permissions` builds/passes
+- [ ] `nixosTests.virtualbox.net-hostonlyif` does not build/pass
+- [x] `nixosTests.virtualbox.simple-cli` builds/passes
+- [ ] `nixosTests.virtualbox.simple-gui` does not build/pass
+- [x] `nixosTests.virtualbox.systemd-detect-virt` builds/passes
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/21685356864
+I cherry-picked the commit onto [current `nixos-25.11`](https://github.com/NixOS/nixpkgs/tree/e576e3c9cf9bad747afcddd9e34f51d18c855b4e):
 
----
-### `x86_64-linux`
+- [x] `nixosTests.virtualbox.headless` builds/passes
+- [x] `nixosTests.virtualbox.host-usb-permissions` builds/passes
+- [ ] `nixosTests.virtualbox.net-hostonlyif` does not build/pass
+- [x] `nixosTests.virtualbox.simple-cli` builds/passes
+- [ ] `nixosTests.virtualbox.simple-gui` does not build/pass
+- [x] `nixosTests.virtualbox.systemd-detect-virt` builds/passes
+- [x] VirtualBox itself starts fine (tested with plasma6/X11)
+- [x] A VM with NixOS 25.11 inside runs fine
+- [x] The problem fixed in https://github.com/NixOS/nixpkgs/pull/472783 no longer exists
+- [x] 3D acceleration works (tested with plasma6 desktop effects inside the guest)
 
-  :white_check_mark: 1 package built:
+Note that the failing vm tests also fail on [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/e6eae2ee2110f3d31110d5c222cd395303343b08) (at least on my machine), so that doesn't indicate a problem.
 
-- sprite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sprite
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sprite
-
----
-
-Error logs: `x86_64-darwin`
-
-sprite
-<pre>  File &quot;/nix/store/2ijfsmm1cggy6lb5x135ml8gn2z1h33q-auto-patchelf-0-unstable-2024-08-14/bin/auto-patchelf&quot;, line 526, in &lt;module&gt;
-    with open_elf(interpreter_path) as interpreter:
-         ~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/xskn78gds5x121x4spkjgma73bxp5zzf-python3-3.13.11-env/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
-    return next(self.gen)
-  File &quot;/nix/store/2ijfsmm1cggy6lb5x135ml8gn2z1h33q-auto-patchelf-0-unstable-2024-08-14/bin/auto-patchelf&quot;, line 30, in open_elf
-    yield ELFFile(stream)
-          ~~~~~~~^^^^^^^^
-  File &quot;/nix/store/xskn78gds5x121x4spkjgma73bxp5zzf-python3-3.13.11-env/lib/python3.13/site-packages/elftools/elf/elffile.py&quot;, line 73, in __init__
-    self._identify_file()
-    ~~~~~~~~~~~~~~~~~~~^^
-  File &quot;/nix/store/xskn78gds5x121x4spkjgma73bxp5zzf-python3-3.13.11-env/lib/python3.13/site-packages/elftools/elf/elffile.py&quot;, line 631, in _identify_file
-    elf_assert(magic == b&#x27;\x7fELF&#x27;, &#x27;Magic number does not match&#x27;)
-    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/xskn78gds5x121x4spkjgma73bxp5zzf-python3-3.13.11-env/lib/python3.13/site-packages/elftools/common/utils.py&quot;, line 80, in elf_assert
-    _assert_with_exception(cond, msg, ELFError)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/xskn78gds5x121x4spkjgma73bxp5zzf-python3-3.13.11-env/lib/python3.13/site-packages/elftools/common/utils.py&quot;, line 143, in _assert_with_exception
-    raise exception_type(msg)
-elftools.common.exceptions.ELFError: Magic number does not match</pre>
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- sprite
-
----
-
-Error logs: `aarch64-darwin`
-
-sprite
-<pre>  File &quot;/nix/store/alb1dd9d6d26z1mmpydgggm7k3nz7j8d-auto-patchelf-0-unstable-2024-08-14/bin/auto-patchelf&quot;, line 526, in &lt;module&gt;
-    with open_elf(interpreter_path) as interpreter:
-         ~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/mgrv4nkq5il492ky7j182w8bsg1lpk6a-python3-3.13.11-env/lib/python3.13/contextlib.py&quot;, line 141, in __enter__
-    return next(self.gen)
-  File &quot;/nix/store/alb1dd9d6d26z1mmpydgggm7k3nz7j8d-auto-patchelf-0-unstable-2024-08-14/bin/auto-patchelf&quot;, line 30, in open_elf
-    yield ELFFile(stream)
-          ~~~~~~~^^^^^^^^
-  File &quot;/nix/store/mgrv4nkq5il492ky7j182w8bsg1lpk6a-python3-3.13.11-env/lib/python3.13/site-packages/elftools/elf/elffile.py&quot;, line 73, in __init__
-    self._identify_file()
-    ~~~~~~~~~~~~~~~~~~~^^
-  File &quot;/nix/store/mgrv4nkq5il492ky7j182w8bsg1lpk6a-python3-3.13.11-env/lib/python3.13/site-packages/elftools/elf/elffile.py&quot;, line 631, in _identify_file
-    elf_assert(magic == b&#x27;\x7fELF&#x27;, &#x27;Magic number does not match&#x27;)
-    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/mgrv4nkq5il492ky7j182w8bsg1lpk6a-python3-3.13.11-env/lib/python3.13/site-packages/elftools/common/utils.py&quot;, line 80, in elf_assert
-    _assert_with_exception(cond, msg, ELFError)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/mgrv4nkq5il492ky7j182w8bsg1lpk6a-python3-3.13.11-env/lib/python3.13/site-packages/elftools/common/utils.py&quot;, line 143, in _assert_with_exception
-    raise exception_type(msg)
-elftools.common.exceptions.ELFError: Magic number does not match</pre>
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
