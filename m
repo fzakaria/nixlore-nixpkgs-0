@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub-store-frontend: 2.16.11 -> 2.16.12
-Date: Wed, 04 Feb 2026 17:32:44 +0000
-Message-ID: <486987.patch.4c3a49e08063@nixpkgs.nixlore.dev>
-In-Reply-To: <486987@nixpkgs.nixlore.dev>
-References: <486987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
+Date: Wed, 04 Feb 2026 17:34:00 +0000
+Message-ID: <486972.rc2765171219@nixpkgs.nixlore.dev>
+In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486987/commits/4c3a49e08063b404bc5a08e2c74b6b6ffd08a881
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r2765171219
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cef3884332b3db1a457d3fe0d0a426462e208b7e)
----
- pkgs/by-name/su/sub-store-frontend/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-KE/kMB620+Eksq21uaqzEeoQVIlJN2cEEkJVh9/ccBE=";
+> +  };
+> +
+> +  pnpmDeps = fetchPnpmDeps {
+> +    inherit (finalAttrs) pname version src;
+> +    pnpm = pnpm_9;
+> +    fetcherVersion = 1;
 
-diff --git a/pkgs/by-name/su/sub-store-frontend/package.nix b/pkgs/by-name/su/sub-store-frontend/package.nix
-index 1ba07eaf8971..2bf671736cd4 100644
---- a/pkgs/by-name/su/sub-store-frontend/package.nix
-+++ b/pkgs/by-name/su/sub-store-frontend/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sub-store-frontend";
--  version = "2.16.11";
-+  version = "2.16.12";
- 
-   src = fetchFromGitHub {
-     owner = "sub-store-org";
-     repo = "Sub-Store-Front-End";
-     tag = finalAttrs.version;
--    hash = "sha256-fPJuWyVjs3Lbd2P4U6r9qb2yvTSYPtqtJoDyP2kRm9c=";
-+    hash = "sha256-vX1I62aK6V09QFTKmadkqqldnCC+SO9SZudkbTFHgYU=";
-   };
- 
-   nativeBuildInputs = [
+is there a reason why you are using `fetcherVersion = 1`? This is the nixpkgs fetcher version, not the pnpm fetch. Since this is a greenfield package setting it to the latest should be fine. 
+```suggestion
+    fetcherVersion = 3;
+```
