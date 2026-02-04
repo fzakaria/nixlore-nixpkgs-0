@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deb: 3.6.2 -> 3.6.3
-Date: Wed, 04 Feb 2026 18:16:53 +0000
-Message-ID: <487004.patch.297329d7abf3@nixpkgs.nixlore.dev>
-In-Reply-To: <487004@nixpkgs.nixlore.dev>
-References: <487004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbake: 1.4.3 -> 1.4.5
+Date: Wed, 04 Feb 2026 18:17:23 +0000
+Message-ID: <486992.c3848998963@nixpkgs.nixlore.dev>
+In-Reply-To: <486992@nixpkgs.nixlore.dev>
+References: <486992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487004/commits/297329d7abf39f467a4a22bfbe880ea14d7f57cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486992#issuecomment-3848998963
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-deb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index ecbeeac8d405..9bdb7d7607e4 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deb";
--  version = "3.6.2";
-+  version = "3.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "kornelski";
-     repo = "cargo-deb";
-     rev = "v${version}";
--    hash = "sha256-MzaZqympQXsqg6Jo8bHGQ3NaZFe+f1rveCH/Yqk0TVI=";
-+    hash = "sha256-qYLJNhxBfSopfaNEh9FnKoKdq1Uu8nfWPOhpqzQH288=";
-   };
- 
--  cargoHash = "sha256-drrSsrySzDHRKy/yYzNR75tTDuT3daJ0hu8mFUGKgrc=";
-+  cargoHash = "sha256-VC116dm4XeR8ofvP3H0R5LiZOMqlUPpVGzZvTc9DhDk=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486992`
+Commit: [`3547e007e3d45ad1be8d147b22ee0a368ca370c6`](https://github.com/NixOS/nixpkgs/commit/3547e007e3d45ad1be8d147b22ee0a368ca370c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3547e007e3d45ad1be8d147b22ee0a368ca370c6..pull/486992/head))
+Merge: [`f77c99b4aff76eddb09de05c0662e2271e908af6`](https://github.com/NixOS/nixpkgs/commit/f77c99b4aff76eddb09de05c0662e2271e908af6)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/21682972176
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mbake
+- mbake.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mbake
+- mbake.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- mbake
+- mbake.dist
