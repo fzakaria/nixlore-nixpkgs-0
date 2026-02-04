@@ -1,171 +1,32 @@
-From: "rafanochi" <zawkindev@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeonitte: init at 0.0.3
-Date: Wed, 04 Feb 2026 11:50:37 +0000
-Message-ID: <486897.patch.d152c8fa4fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <486897@nixpkgs.nixlore.dev>
-References: <486897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update references to `nixfmt-rfc-style` to `treefmt`
+Date: Wed, 04 Feb 2026 11:52:32 +0000
+Message-ID: <486664.rc2763622290@nixpkgs.nixlore.dev>
+In-Reply-To: <486664.patch.2b115ef0cc14@nixpkgs.nixlore.dev>
+References: <486664@nixpkgs.nixlore.dev> <486664.patch.2b115ef0cc14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486897/commits/d152c8fa4fc8082ccd60168c2417533b69dc7c16
-X-GitHub-Login: rafanochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486664#discussion_r2763622290
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xe/xeonitte/convertyml/convertyml.sh      |   4 +
- .../xe/xeonitte/convertyml/default.nix        |  13 ++
- pkgs/by-name/xe/xeonitte/package.nix          | 113 ++++++++++++++++++
- 3 files changed, 130 insertions(+)
- create mode 100644 pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
- create mode 100644 pkgs/by-name/xe/xeonitte/convertyml/default.nix
- create mode 100644 pkgs/by-name/xe/xeonitte/package.nix
+> diff --git a/pkgs/development/lisp-modules/shell.nix b/pkgs/development/lisp-modules/shell.nix
+> @@ -1,10 +1,10 @@
+>  let
+> -  pkgs = import ../../../. { };
+> -  inherit (pkgs) mkShellNoCC sbcl nixfmt-rfc-style;
+> +  inherit (import ../../../ci { }) pkgs fmt;
 
-diff --git a/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh b/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
-new file mode 100644
-index 000000000000..705994f9c246
---- /dev/null
-+++ b/pkgs/by-name/xe/xeonitte/convertyml/convertyml.sh
-@@ -0,0 +1,4 @@
-+#!/usr/bin/env bash
-+export INPUT="$1"
-+export OUTPUT="$2"
-+sed 's/_("\(.*\)")/"\1"/g; s/gettext("\(.*\)")/"\1"/g' $INPUT > $OUTPUT
-diff --git a/pkgs/by-name/xe/xeonitte/convertyml/default.nix b/pkgs/by-name/xe/xeonitte/convertyml/default.nix
-new file mode 100644
-index 000000000000..2270056293c4
---- /dev/null
-+++ b/pkgs/by-name/xe/xeonitte/convertyml/default.nix
-@@ -0,0 +1,13 @@
-+{
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation {
-+  name = "convertyml";
-+  src = [ ./. ];
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp $src/convertyml.sh $out/bin/convertyml
-+    chmod +x $out/bin/convertyml
-+  '';
-+}
-diff --git a/pkgs/by-name/xe/xeonitte/package.nix b/pkgs/by-name/xe/xeonitte/package.nix
-new file mode 100644
-index 000000000000..82d0241f7a2f
---- /dev/null
-+++ b/pkgs/by-name/xe/xeonitte/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cargo,
-+  desktop-file-utils,
-+  gnome-desktop,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  polkit,
-+  rustc,
-+  rustPlatform,
-+  wrapGAppsHook4,
-+  gdk-pixbuf,
-+  glib,
-+  adwaita-icon-theme,
-+  gtk4,
-+  libadwaita,
-+  openssl,
-+  nix-update-script,
-+  callPackage,
-+  parted,
-+  vte-gtk4,
-+  appstream-glib,
-+  gettext,
-+  git,
-+  gnome,
-+  libgweather,
-+  rust-analyzer,
-+  clippy,
-+}:
-+
-+let
-+  convertyml = (callPackage ./convertyml/default.nix { });
-+in
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xeonitte";
-+  version = "0.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "xinux-org";
-+    repo = "xeonitte";
-+    tag = finalAttrs.version;
-+    hash = "sha256-VY3WmsgCiVQyLo7DqjCq8A/GwRjAnImyedbaILgbNIw=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-8Cdg/xiaQnG3PGG5+XCgiCWrjEuGpzngt+KDiH/0A4I=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    cargo
-+    rust-analyzer
-+    clippy
-+    convertyml
-+    desktop-file-utils
-+    gettext
-+    git
-+    meson
-+    ninja
-+    pkg-config
-+    polkit
-+    rustc
-+    rustPlatform.cargoSetupHook
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    polkit
-+    desktop-file-utils
-+    gdk-pixbuf
-+    glib
-+    gnome-desktop
-+    adwaita-icon-theme
-+    gtk4
-+    libadwaita
-+    libgweather
-+    openssl
-+    parted
-+    rustPlatform.bindgenHook
-+    vte-gtk4
-+  ];
-+
-+  propagatedUserEnvPkgs = [ polkit ];
-+
-+  postInstall = ''
-+    gappsWrapperArgs+=(
-+      --suffix PATH : ${lib.makeBinPath finalAttrs.propagatedUserEnvPkgs}
-+    )
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/xinux-org/xeonitte";
-+    mainProgram = "Xeonitte";
-+    description = "A graphical installer for NixOS based distributions";
-+    license = with lib.licenses; [ gpl3 ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      orzklv
-+      shakhzodkudratov
-+      bahrom04
-+      bemeritus
-+    ];
-+  };
-+})
+This is a semantic change: previously the shell pulled packages from the currently checked-out nixpkgs tree; now it uses the CI-pinned package set.
+
+That has a clear upside — the shell benefits from Hydra-cached binaries and works reliably even on staging branches — with the trade-off that it's less convenient to test transient dependency changes in the local repo.
+
+It might be worth making that choice explicit in the code, e.g.:
+
+```suggestion
+  # Use CI-pinned (Hydra-cached) packages and formatter,
+  # rather than the local nixpkgs checkout.
+  inherit (import ../../../ci { }) pkgs fmt;
+```
