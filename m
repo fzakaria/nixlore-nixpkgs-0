@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-spice: 0.22.0 -> 0.23.0
-Date: Wed, 04 Feb 2026 06:56:49 +0000
-Message-ID: <486684.c3845708027@nixpkgs.nixlore.dev>
-In-Reply-To: <486684@nixpkgs.nixlore.dev>
-References: <486684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: disable automatic gain control
+Date: Wed, 04 Feb 2026 06:58:04 +0000
+Message-ID: <486833.c3845711292@nixpkgs.nixlore.dev>
+In-Reply-To: <486833@nixpkgs.nixlore.dev>
+References: <486833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486684#issuecomment-3845708027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486833#issuecomment-3845711292
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vinnymeller wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vinnymeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vinnymeller is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Out of curiosity, any reason why this shouldn't just be the default?
