@@ -1,80 +1,15 @@
-From: "Brian Melton-Grace" <brianmg@Brians-MacBook-Pro.local>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngrok: Update download refs for ngrok, no longer use equinox.io and instead use ngrok.com
-Date: Wed, 04 Feb 2026 00:47:45 +0000
-Message-ID: <486782.patch.1ad9905a9d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <486782@nixpkgs.nixlore.dev>
-References: <486782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] google-chrome: mark as vulnerable on Darwin
+Date: Wed, 04 Feb 2026 00:51:08 +0000
+Message-ID: <486763.c3844621183@nixpkgs.nixlore.dev>
+In-Reply-To: <486763@nixpkgs.nixlore.dev>
+References: <486763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486782/commits/1ad9905a9d1cc5c5434d205fed289bcbcf3ea4e0
-X-GitHub-Login: iambmelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486763#issuecomment-3844621183
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/ngrok/update.sh     |  2 +-
- pkgs/by-name/ng/ngrok/versions.json | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ng/ngrok/update.sh b/pkgs/by-name/ng/ngrok/update.sh
-index 60649faf05cb..c1042114ba2b 100755
---- a/pkgs/by-name/ng/ngrok/update.sh
-+++ b/pkgs/by-name/ng/ngrok/update.sh
-@@ -7,7 +7,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
- 
- get_download_info() {
-     xh --json \
--        https://update.equinox.io/check \
-+        https://update.ngrok-agent.com/check \
-         'Accept:application/json; q=1; version=1; charset=utf-8' \
-         'Content-Type:application/json; charset=utf-8' \
-         app_id=app_c3U4eZcDbjV \
-diff --git a/pkgs/by-name/ng/ngrok/versions.json b/pkgs/by-name/ng/ngrok/versions.json
-index a481d4be6d99..80c0a8616c19 100644
---- a/pkgs/by-name/ng/ngrok/versions.json
-+++ b/pkgs/by-name/ng/ngrok/versions.json
-@@ -1,37 +1,37 @@
- {
-   "linux-386": {
-     "sys": "linux-386",
--    "url": "https://bin.equinox.io/a/nNTqdX4Ydi/ngrok-v3-3.31.0-linux-386",
-+    "url": "https://bin.ngrok.com/a/nNTqdX4Ydi/ngrok-v3-3.31.0-linux-386",
-     "sha256": "df57220616e209b18fad5db27ebab459b79d79431845a9f35e39f5f7b482646d",
-     "version": "3.31.0"
-   },
-   "linux-amd64": {
-     "sys": "linux-amd64",
--    "url": "https://bin.equinox.io/a/mWtsD5CQpnc/ngrok-v3-3.31.0-linux-amd64",
-+    "url": "https://bin.ngrok.com/a/mWtsD5CQpnc/ngrok-v3-3.31.0-linux-amd64",
-     "sha256": "1dab42535428db2a55f44abb0d14f6d9fec7f930f9346c9bd69f0cf5b6529dca",
-     "version": "3.31.0"
-   },
-   "linux-arm": {
-     "sys": "linux-arm",
--    "url": "https://bin.equinox.io/a/dDdHR6qWaFy/ngrok-v3-3.31.0-linux-arm",
-+    "url": "https://bin.ngrok.com/a/dDdHR6qWaFy/ngrok-v3-3.31.0-linux-arm",
-     "sha256": "e713bfc77f2fe0a1225215ce5651a3beefb27773b01f1cce442a271512ee60bd",
-     "version": "3.31.0"
-   },
-   "linux-arm64": {
-     "sys": "linux-arm64",
--    "url": "https://bin.equinox.io/a/2SEt27vYGV3/ngrok-v3-3.31.0-linux-arm64",
-+    "url": "https://bin.ngrok.com/a/2SEt27vYGV3/ngrok-v3-3.31.0-linux-arm64",
-     "sha256": "4bd600d663bcdec42a7d1a6f0c5a042042fecd529b9867b532bd794e62fdb9b4",
-     "version": "3.31.0"
-   },
-   "darwin-amd64": {
-     "sys": "darwin-amd64",
--    "url": "https://bin.equinox.io/a/8YrgUfMJ8FH/ngrok-v3-3.31.0-darwin-amd64",
-+    "url": "https://bin.ngrok.com/a/8YrgUfMJ8FH/ngrok-v3-3.31.0-darwin-amd64",
-     "sha256": "b4855f6d9b170ffe9a77393e43d1e40a4a5ce66a6906fa2cfcddaf5e05938b98",
-     "version": "3.31.0"
-   },
-   "darwin-arm64": {
-     "sys": "darwin-arm64",
--    "url": "https://bin.equinox.io/a/9XVR1UCtCce/ngrok-v3-3.31.0-darwin-arm64",
-+    "url": "https://bin.ngrok.com/a/9XVR1UCtCce/ngrok-v3-3.31.0-darwin-arm64",
-     "sha256": "407f7e88a57f93536d0981544d4132cdf100aa2799a5b56640ec13726febc970",
-     "version": "3.31.0"
-   }
+@NixOS/nixpkgs-merge-bot merge
