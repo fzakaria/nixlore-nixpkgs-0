@@ -1,56 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.28 -> 0.9.29
-Date: Wed, 04 Feb 2026 11:55:53 +0000
-Message-ID: <486889.c3847012582@nixpkgs.nixlore.dev>
-In-Reply-To: <486889@nixpkgs.nixlore.dev>
-References: <486889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.50.0 -> 0.51.0
+Date: Wed, 04 Feb 2026 11:56:16 +0000
+Message-ID: <486772.c3847014574@nixpkgs.nixlore.dev>
+In-Reply-To: <486772@nixpkgs.nixlore.dev>
+References: <486772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486889#issuecomment-3847012582
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486772#issuecomment-3847014574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cybardev wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: cybardev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cybardev is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 486889 --package uv.tests --package uv`
-Commit: `9f81367cab5c8859ff4971d5fc100dc001f44a38`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- uv
-- uv.tests.uv-python
-- uv.tests.uv-python.dist (uv.tests.uv-python.dist.dist)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
