@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] utilmacros: rename references and deprecate alias
-Date: Wed, 04 Feb 2026 17:47:14 +0000
-Message-ID: <486994.patch.50d9a6bd6cd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] {xcbutilcursor,xcb-util-cursor}: rename references and deprecate aliases
+Date: Wed, 04 Feb 2026 17:47:15 +0000
+Message-ID: <486994.patch.d8dee65535b6@nixpkgs.nixlore.dev>
 In-Reply-To: <486994@nixpkgs.nixlore.dev>
 References: <486994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486994/commits/50d9a6bd6cd4ec4f21ed3b85b5774b76c617691d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486994/commits/d8dee65535b6dfd71281efb7dcb9d98afad3ad75
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,169 +14,502 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/in/intel-gpu-tools/package.nix  | 4 ++--
- pkgs/by-name/li/libepoxy/package.nix         | 4 ++--
- pkgs/by-name/xe/xedit/package.nix            | 4 ++--
- pkgs/by-name/xf/xf86-input-cmt/package.nix   | 4 ++--
- pkgs/by-name/xf/xf86-input-wacom/package.nix | 4 ++--
- pkgs/by-name/xo/xorg-server/package.nix      | 4 ++--
- pkgs/top-level/aliases.nix                   | 1 +
- pkgs/top-level/all-packages.nix              | 1 -
- 8 files changed, 13 insertions(+), 13 deletions(-)
+ pkgs/applications/editors/android-studio/common.nix       | 4 ++--
+ pkgs/applications/window-managers/awesome/default.nix     | 4 ++--
+ pkgs/applications/window-managers/hyprwm/hypr/default.nix | 4 ++--
+ pkgs/applications/window-managers/i3/default.nix          | 4 ++--
+ pkgs/by-name/al/alfaview/package.nix                      | 4 ++--
+ pkgs/by-name/be/bespokesynth/package.nix                  | 4 ++--
+ pkgs/by-name/ch/chow-centaur/package.nix                  | 4 ++--
+ pkgs/by-name/dk/dk/package.nix                            | 4 ++--
+ pkgs/by-name/li/librearp-lv2/package.nix                  | 4 ++--
+ pkgs/by-name/li/librearp/package.nix                      | 4 ++--
+ pkgs/by-name/po/polybar/package.nix                       | 4 ++--
+ pkgs/by-name/ro/rofi-unwrapped/package.nix                | 4 ++--
+ pkgs/by-name/su/surge/package.nix                         | 4 ++--
+ pkgs/by-name/we/weston/package.nix                        | 4 ++--
+ pkgs/by-name/wm/wmutils-core/package.nix                  | 4 ++--
+ pkgs/by-name/wm/wmutils-libwm/package.nix                 | 4 ++--
+ pkgs/by-name/xm/xmoji/package.nix                         | 4 ++--
+ pkgs/by-name/xw/xwayland-satellite/package.nix            | 4 ++--
+ pkgs/by-name/ya/yambar/package.nix                        | 4 ++--
+ pkgs/development/python-modules/qtile/default.nix         | 4 ++--
+ pkgs/top-level/aliases.nix                                | 2 ++
+ pkgs/top-level/all-packages.nix                           | 3 ---
+ 22 files changed, 42 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-gpu-tools/package.nix b/pkgs/by-name/in/intel-gpu-tools/package.nix
-index 276c675a0cc1..7ee4a89e01c0 100644
---- a/pkgs/by-name/in/intel-gpu-tools/package.nix
-+++ b/pkgs/by-name/in/intel-gpu-tools/package.nix
-@@ -12,7 +12,7 @@
-   meson,
-   ninja,
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+index 6526006ec5ef..0e46fd0178de 100644
+--- a/pkgs/applications/editors/android-studio/common.nix
++++ b/pkgs/applications/editors/android-studio/common.nix
+@@ -42,7 +42,7 @@
+   xcbutilrenderutil,
+   xcbutilkeysyms,
+   xcbutilimage,
+-  xcbutilcursor,
++  libxcb-cursor,
+   libxkbfile,
+   libXcomposite,
+   libXcursor,
+@@ -175,7 +175,7 @@ let
+             xcbutilrenderutil
+             xcbutilkeysyms
+             xcbutilimage
+-            xcbutilcursor
++            libxcb-cursor
+             libice
+             libsm
+             libxkbfile
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 6c477bec07f2..4be852e0f0f4 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -22,7 +22,7 @@
+   libstartup_notification,
+   libxdg_basedir,
+   libpthreadstubs,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   makeWrapper,
+   pango,
+   gobject-introspection,
+@@ -129,7 +129,7 @@ stdenv.mkDerivation rec {
+     lua
+     net-tools
+     pango
+-    xcb-util-cursor
++    libxcb-cursor
+     libxau
+     libxdmcp
+     libxcb
+diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+index 2d0d0e8209ad..73fc79d4c56a 100644
+--- a/pkgs/applications/window-managers/hyprwm/hypr/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+@@ -13,7 +13,7 @@
+   makeWrapper,
+   pcre2,
    pkg-config,
--  utilmacros,
-+  util-macros,
- 
-   # runtime
-   alsa-lib,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    utilmacros
-+    util-macros
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/by-name/li/libepoxy/package.nix b/pkgs/by-name/li/libepoxy/package.nix
-index ba41e23ae2f1..c10f2392279d 100644
---- a/pkgs/by-name/li/libepoxy/package.nix
-+++ b/pkgs/by-name/li/libepoxy/package.nix
-@@ -5,7 +5,7 @@
-   meson,
-   ninja,
-   pkg-config,
--  utilmacros,
-+  util-macros,
-   python3,
-   libGL,
-   libX11,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   xcbutilwm,
+   xcbutil,
 @@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
--    utilmacros
-+    util-macros
-     python3
+     libXdmcp
+     libxcb
+     pcre2
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilkeysyms
+     xcbutilwm
+     xcbutil
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index 3eba467c0046..b1a2b94df040 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -17,7 +17,7 @@
+   pcre2,
+   libev,
+   yajl,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   perl,
+   pango,
+   perlPackages,
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     libev
+     yajl
+-    xcb-util-cursor
++    libxcb-cursor
+     perl
+     pango
+     perlPackages.AnyEventI3
+diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
+index f75cb18919b2..fe9d38198f42 100644
+--- a/pkgs/by-name/al/alfaview/package.nix
++++ b/pkgs/by-name/al/alfaview/package.nix
+@@ -21,7 +21,7 @@
+   libgbm,
+   openssl,
+   systemd,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   libxcb-wm,
+   libxcb-render-util,
+   libxcb-keysyms,
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     openssl
+     stdenv.cc.cc
+     systemd
+-    xcb-util-cursor
++    libxcb-cursor
+     libx11
+     libxcb-wm
+     libxcb-image
+diff --git a/pkgs/by-name/be/bespokesynth/package.nix b/pkgs/by-name/be/bespokesynth/package.nix
+index fb8395362b05..804deddef8ca 100644
+--- a/pkgs/by-name/be/bespokesynth/package.nix
++++ b/pkgs/by-name/be/bespokesynth/package.nix
+@@ -25,7 +25,7 @@
+   xcbutil,
+   libxkbcommon,
+   xcbutilkeysyms,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   gtk3,
+   webkitgtk_4_1,
+   python3,
+@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xcbutil
+     libxkbcommon
+     xcbutilkeysyms
+-    xcb-util-cursor
++    libxcb-cursor
+     mount
    ];
  
-diff --git a/pkgs/by-name/xe/xedit/package.nix b/pkgs/by-name/xe/xedit/package.nix
-index 136882cd36c1..eae263bfe633 100644
---- a/pkgs/by-name/xe/xedit/package.nix
-+++ b/pkgs/by-name/xe/xedit/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitLab,
-   autoreconfHook,
+diff --git a/pkgs/by-name/ch/chow-centaur/package.nix b/pkgs/by-name/ch/chow-centaur/package.nix
+index 08aae7013add..97fe2d31747e 100644
+--- a/pkgs/by-name/ch/chow-centaur/package.nix
++++ b/pkgs/by-name/ch/chow-centaur/package.nix
+@@ -6,7 +6,7 @@
    pkg-config,
--  utilmacros,
-+  util-macros,
-   libX11,
-   libXaw,
-   libXmu,
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
--    utilmacros
-+    util-macros
-   ];
+   cairo,
+   libxkbcommon,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   xcbutil,
+   libXrandr,
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [
-     libX11
-diff --git a/pkgs/by-name/xf/xf86-input-cmt/package.nix b/pkgs/by-name/xf/xf86-input-cmt/package.nix
-index a5af589101a8..75a7501dd390 100644
---- a/pkgs/by-name/xf/xf86-input-cmt/package.nix
-+++ b/pkgs/by-name/xf/xf86-input-cmt/package.nix
+     cairo
+     libxkbcommon
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilkeysyms
+     xcbutil
+     libXrandr
+diff --git a/pkgs/by-name/dk/dk/package.nix b/pkgs/by-name/dk/dk/package.nix
+index f0bfbba4c528..b357d7333fb5 100644
+--- a/pkgs/by-name/dk/dk/package.nix
++++ b/pkgs/by-name/dk/dk/package.nix
 @@ -5,7 +5,7 @@
-   pkg-config,
-   xorg-server,
-   xorgproto,
--  utilmacros,
-+  util-macros,
-   libgestures,
-   libevdevc,
+   xcbutil,
+   xcbutilkeysyms,
+   xcbutilwm,
+-  xcb-util-cursor,
++  libxcb-cursor,
  }:
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     xorg-server
-     xorgproto
--    utilmacros
-+    util-macros
-     libgestures
-     libevdevc
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xcbutil
+     xcbutilkeysyms
+     xcbutilwm
+-    xcb-util-cursor
++    libxcb-cursor
    ];
-diff --git a/pkgs/by-name/xf/xf86-input-wacom/package.nix b/pkgs/by-name/xf/xf86-input-wacom/package.nix
-index 99e349e54d7e..5b71936462a4 100644
---- a/pkgs/by-name/xf/xf86-input-wacom/package.nix
-+++ b/pkgs/by-name/xf/xf86-input-wacom/package.nix
-@@ -15,7 +15,7 @@
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/li/librearp-lv2/package.nix b/pkgs/by-name/li/librearp-lv2/package.nix
+index c1ee31ca9d1c..a5f920f5f7ed 100644
+--- a/pkgs/by-name/li/librearp-lv2/package.nix
++++ b/pkgs/by-name/li/librearp-lv2/package.nix
+@@ -6,7 +6,7 @@
    pkg-config,
-   udev,
-   udevCheckHook,
--  utilmacros,
-+  util-macros,
-   xorg-server,
+   cairo,
+   libxkbcommon,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   xcbutil,
+   libXrandr,
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     cairo
+     libxkbcommon
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilkeysyms
+     xcbutil
+     libXrandr
+diff --git a/pkgs/by-name/li/librearp/package.nix b/pkgs/by-name/li/librearp/package.nix
+index 72f167fbe727..8c578d1d7f88 100644
+--- a/pkgs/by-name/li/librearp/package.nix
++++ b/pkgs/by-name/li/librearp/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   cairo,
+   libxkbcommon,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   xcbutil,
+   libXrandr,
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     cairo
+     libxkbcommon
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilkeysyms
+     xcbutil
+     libXrandr
+diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
+index 72b4c5017305..df6b9378799b 100644
+--- a/pkgs/by-name/po/polybar/package.nix
++++ b/pkgs/by-name/po/polybar/package.nix
+@@ -16,7 +16,7 @@
+   stdenv,
+   xcbproto,
+   xcbutil,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilimage,
+   xcbutilrenderutil,
+   xcbutilwm,
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
+     xcbproto
+     xcbutil
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilimage
+     xcbutilrenderutil
+     xcbutilwm
+diff --git a/pkgs/by-name/ro/rofi-unwrapped/package.nix b/pkgs/by-name/ro/rofi-unwrapped/package.nix
+index 49c485e1385d..308302dae498 100644
+--- a/pkgs/by-name/ro/rofi-unwrapped/package.nix
++++ b/pkgs/by-name/ro/rofi-unwrapped/package.nix
+@@ -25,7 +25,7 @@
+   which,
+   xcb-imdkit,
+   xcbutil,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   xcbutilwm,
+   xcbutilxrm,
+@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcb
+     xcb-imdkit
+     xcbutil
+-    xcb-util-cursor
++    libxcb-cursor
+     xcbutilkeysyms
+     xcbutilwm
+     xcbutilxrm
+diff --git a/pkgs/by-name/su/surge/package.nix b/pkgs/by-name/su/surge/package.nix
+index 6d8734803635..cedae623458f 100644
+--- a/pkgs/by-name/su/surge/package.nix
++++ b/pkgs/by-name/su/surge/package.nix
+@@ -13,7 +13,7 @@
+   libxcb,
+   libxkbcommon,
+   xcbutil,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilkeysyms,
+   zenity,
+   curl,
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcb
+     libxkbcommon
+     xcbutil
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilkeysyms
+     zenity
+     curl
+diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
+index 1ed7c54d6364..fe1c81ce22a2 100644
+--- a/pkgs/by-name/we/weston/package.nix
++++ b/pkgs/by-name/we/weston/package.nix
+@@ -19,7 +19,7 @@
+   seatd,
+   wayland,
+   wayland-protocols,
+-  xcbutilcursor,
++  libxcb-cursor,
+ 
+   demoSupport ? true,
+   jpegSupport ? true,
+@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional webpSupport libwebp
+   ++ lib.optionals xwaylandSupport [
+     libXcursor
+-    xcbutilcursor
++    libxcb-cursor
+     xwayland
+   ];
+ 
+diff --git a/pkgs/by-name/wm/wmutils-core/package.nix b/pkgs/by-name/wm/wmutils-core/package.nix
+index 2bab3597b7a5..1d4ee12b0484 100644
+--- a/pkgs/by-name/wm/wmutils-core/package.nix
++++ b/pkgs/by-name/wm/wmutils-core/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   libxcb,
+   xcbutil,
+-  xcb-util-cursor,
++  libxcb-cursor,
  }:
  
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libXrender
-     ncurses
-     udev
--    utilmacros
-+    util-macros
-     pixman
-     xorgproto
-     xorg-server
-diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-index 4f1b6a80cdb0..2afcf03a0137 100644
---- a/pkgs/by-name/xo/xorg-server/package.nix
-+++ b/pkgs/by-name/xo/xorg-server/package.nix
-@@ -49,7 +49,7 @@
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     libxcb
+     xcbutil
+-    xcb-util-cursor
++    libxcb-cursor
+   ];
  
-   # darwin specific deps
-   darwin,
--  utilmacros,
-+  util-macros,
-   libapplewm,
+   installFlags = [ "PREFIX=$(out)" ];
+diff --git a/pkgs/by-name/wm/wmutils-libwm/package.nix b/pkgs/by-name/wm/wmutils-libwm/package.nix
+index 2ed91047c2bb..a14c1fc8f03f 100644
+--- a/pkgs/by-name/wm/wmutils-libwm/package.nix
++++ b/pkgs/by-name/wm/wmutils-libwm/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   libxcb,
+-  xcb-util-cursor,
++  libxcb-cursor,
+ }:
  
-   writeScript,
-@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libxcb
+-    xcb-util-cursor
++    libxcb-cursor
+   ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+diff --git a/pkgs/by-name/xm/xmoji/package.nix b/pkgs/by-name/xm/xmoji/package.nix
+index f1152d912ad8..06c4a6e318df 100644
+--- a/pkgs/by-name/xm/xmoji/package.nix
++++ b/pkgs/by-name/xm/xmoji/package.nix
+@@ -10,7 +10,7 @@
+   libXcursor,
+   xcbutilimage,
+   libxkbcommon,
+-  xcb-util-cursor,
++  libxcb-cursor,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXcursor
+     libpng
+     libxkbcommon
+-    xcb-util-cursor
++    libxcb-cursor
+     xcbutil
+     xcbutilimage
+   ];
+diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+index 98a31aff70d4..1a223e7496dc 100644
+--- a/pkgs/by-name/xw/xwayland-satellite/package.nix
++++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
+@@ -6,7 +6,7 @@
+   nix-update-script,
+   pkg-config,
+   rustPlatform,
+-  xcb-util-cursor,
++  libxcb-cursor,
+   xwayland,
+   withSystemd ? true,
+ }:
+@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [
+     libxcb
+-    xcb-util-cursor
++    libxcb-cursor
+   ];
+ 
+   buildNoDefaultFeatures = true;
+diff --git a/pkgs/by-name/ya/yambar/package.nix b/pkgs/by-name/ya/yambar/package.nix
+index aba3516e2259..788c05c86834 100644
+--- a/pkgs/by-name/ya/yambar/package.nix
++++ b/pkgs/by-name/ya/yambar/package.nix
+@@ -22,7 +22,7 @@
+   wayland-protocols,
+   wayland-scanner,
+   xcbutil,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilerrors,
+   xcbutilwm,
+   waylandSupport ? true,
+@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.bootstrap_cmds
--    utilmacros
-+    util-macros
+   ++ lib.optionals x11Support [
+     xcbutil
+-    xcbutilcursor
++    libxcb-cursor
+     xcbutilerrors
+     xcbutilwm
+   ];
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+index 8f059c4ecea5..efb7eb0c4804 100644
+--- a/pkgs/development/python-modules/qtile/default.nix
++++ b/pkgs/development/python-modules/qtile/default.nix
+@@ -29,7 +29,7 @@
+   wayland-protocols,
+   wayland-scanner,
+   wlroots,
+-  xcbutilcursor,
++  libxcb-cursor,
+   xcbutilwm,
+   xcffib,
+   nixosTests,
+@@ -89,7 +89,7 @@ buildPythonPackage (finalAttrs: {
+     "--config-setting=GOBJECT=${lib.getLib glib}/lib/libgobject-2.0.so"
+     "--config-setting=PANGO=${lib.getLib pango}/lib/libpango-1.0.so"
+     "--config-setting=PANGOCAIRO=${lib.getLib pango}/lib/libpangocairo-1.0.so"
+-    "--config-setting=XCBCURSOR=${lib.getLib xcbutilcursor}/lib/libxcb-cursor.so"
++    "--config-setting=XCBCURSOR=${lib.getLib libxcb-cursor}/lib/libxcb-cursor.so"
    ];
  
-   buildInputs = [
+   dependencies = extraPackages ++ [
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d0049e741696..0d8613cddb98 100644
+index 0d8613cddb98..18a6e7f8e01f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1829,6 +1829,7 @@ mapAliases {
-   usync = throw "'usync' has been removed as it is unused and unmaintained upstream"; # Added 2025-12-18
-   util-linuxCurses = throw "'util-linuxCurses' has been renamed to/replaced by 'util-linux'"; # Converted to throw 2025-10-27
-   utillinux = warnAlias "'utillinux' has been renamed to/replaced by 'util-linux'" util-linux; # Converted to warning 2025-10-28
-+  utilmacros = util-macros; # Added 2025-02-04
-   vaapiIntel = throw "'vaapiIntel' has been renamed to/replaced by 'intel-vaapi-driver'"; # Converted to throw 2025-10-27
-   vaapiVdpau = throw "'vaapiVdpau' has been renamed to/replaced by 'libva-vdpau-driver'"; # Converted to throw 2025-10-27
-   valum = throw "'valum' has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-01
+@@ -1906,7 +1906,9 @@ mapAliases {
+   wxGTK33 = wxwidgets_3_3; # Added 2025-07-20
+   xbrightness = throw "'xbrightness' has been removed as it is unmaintained"; # Added 2025-08-28
+   xbursttools = throw "'xbursttools' has been removed as it is broken and unmaintained upstream."; # Added 2025-06-12
++  xcb-util-cursor = libxcb-cursor; # Added 2026-02-04
+   xcb-util-cursor-HEAD = warnAlias "'xcb-util-cursor-HEAD' has been removed; use 'libxcb-cursor' instead" libxcb-cursor; # added 2026-01-12
++  xcbutilcursor = libxcb-cursor; # Added 2026-02-04
+   xcursorthemes = xcursor-themes; # Added 2026-01-19
+   xdragon = throw "'xdragon' has been renamed to/replaced by 'dragon-drop'"; # Converted to throw 2025-10-27
+   xf86_input_cmt = xf86-input-cmt; # Added 2025-12-12
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2daf430b512..aad1e0e11834 100644
+index aad1e0e11834..113be95794e5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8856,7 +8856,6 @@ with pkgs;
-   libXxf86misc = libxxf86misc;
-   libXxf86vm = libxxf86vm;
+@@ -7852,8 +7852,6 @@ with pkgs;
+     libmagic = file;
+   };
+ 
+-  xcb-util-cursor = libxcb-cursor;
+-
+   xgboostWithCuda = xgboost.override { cudaSupport = true; };
+ 
+   zlib = callPackage ../development/libraries/zlib {
+@@ -8858,7 +8856,6 @@ with pkgs;
    mkfontdir = mkfontscale;
--  utilmacros = util-macros;
    xcbproto = xcb-proto;
    xcbutil = libxcb-util;
-   xcbutilcursor = libxcb-cursor;
+-  xcbutilcursor = libxcb-cursor;
+   xcbutilerrors = libxcb-errors;
+   xcbutilimage = libxcb-image;
+   xcbutilkeysyms = libxcb-keysyms;
