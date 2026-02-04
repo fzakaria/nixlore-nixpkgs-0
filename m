@@ -1,23 +1,17 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update references to `nixfmt-rfc-style` to `treefmt`
-Date: Wed, 04 Feb 2026 21:24:52 +0000
-Message-ID: <486664.rc2766040379@nixpkgs.nixlore.dev>
-In-Reply-To: <486664.rc2763584150@nixpkgs.nixlore.dev>
-References: <486664@nixpkgs.nixlore.dev> <486664.rc2763584150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordo: 0-unstable-2026-01-28 -> 0-unstable-2026-02-01
+Date: Wed, 04 Feb 2026 21:25:16 +0000
+Message-ID: <486888.r3753380713@nixpkgs.nixlore.dev>
+In-Reply-To: <486888@nixpkgs.nixlore.dev>
+References: <486888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486664#discussion_r2766040379
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486888#pullrequestreview-3753380713
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/README.md b/pkgs/applications/editors/vscode/extensions/README.md
-> @@ -7,7 +7,7 @@
->  
->  * When adding a new extension, place its definition in a `default.nix` file in a directory with the extension's ID (e.g. `publisher.extension-name/default.nix`) and refer to it in `./default.nix`, e.g. `publisher.extension-name = callPackage ./publisher.extension-name { };`.
->  
-> -* Currently `nixfmt-rfc-style` formatter is being used to format the VSCode extensions.
-> +* Use `nix-shell --run treefmt` to format the VSCode extensions.
+Approved.
 
-Would be nice to recommend a treefmt vscode extension here as well
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
