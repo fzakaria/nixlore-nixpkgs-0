@@ -1,26 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-02-04
-Date: Wed, 04 Feb 2026 20:32:05 +0000
-Message-ID: <486991.c3849602681@nixpkgs.nixlore.dev>
-In-Reply-To: <486991@nixpkgs.nixlore.dev>
-References: <486991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] go_1_24: 1.24.12 -> 1.24.13
+Date: Wed, 04 Feb 2026 20:32:31 +0000
+Message-ID: <487035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486991#issuecomment-3849602681
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ❌ 6 packages failed to build:
-> 
->     vimPlugins.mkdnflow-nvim
->     vimPlugins.nvim-nu
->     vimPlugins.skim
->     vimPlugins.skim-vim
->     vimPlugins.typescript-nvim
->     vimPlugins.vim-clap
+Bot-based backport to `release-25.11`, triggered by a label in #487014.
 
-I know skim has a dependency failure and vim-clap is fixed in https://github.com/NixOS/nixpkgs/pull/486999
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-What were the other few errors?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487035
+base-commit: 39dfe6111bc5b19a710bcf409a9b179688f381eb
