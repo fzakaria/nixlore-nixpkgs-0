@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.7.2 -> 0.7.3
-Date: Wed, 04 Feb 2026 04:57:54 +0000
-Message-ID: <486781.c3845284757@nixpkgs.nixlore.dev>
-In-Reply-To: <486781@nixpkgs.nixlore.dev>
-References: <486781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrefly: 0.50.0 -> 0.51.0
+Date: Wed, 04 Feb 2026 05:02:56 +0000
+Message-ID: <486772.c3845307716@nixpkgs.nixlore.dev>
+In-Reply-To: <486772@nixpkgs.nixlore.dev>
+References: <486772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486781#issuecomment-3845284757
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486772#issuecomment-3845307716
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saadndm wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: saadndm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saadndm is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 486772`
+Commit: [`61dedebda482cb8300af427d2bfe4413fd7d0f91`](https://github.com/NixOS/nixpkgs/commit/61dedebda482cb8300af427d2bfe4413fd7d0f91) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61dedebda482cb8300af427d2bfe4413fd7d0f91..pull/486772/head))
+Merge: [`be199e2381c549a1fd7bd3f8afff40518f9292ec`](https://github.com/NixOS/nixpkgs/commit/be199e2381c549a1fd7bd3f8afff40518f9292ec)
+
+Logs: https://github.com/cybardev/nixpkgs-review-action/actions/runs/21658212849
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pyrefly
