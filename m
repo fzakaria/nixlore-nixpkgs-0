@@ -1,30 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313: 3.13.11 -> 3.13.12; python314: 3.14.2 -> 3.14.3
-Date: Wed, 04 Feb 2026 14:32:27 +0000
-Message-ID: <486806.c3847816309@nixpkgs.nixlore.dev>
-In-Reply-To: <486806@nixpkgs.nixlore.dev>
-References: <486806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-01-28 -> 0-unstable-2026-02-04
+Date: Wed, 04 Feb 2026 14:34:23 +0000
+Message-ID: <486930.c3847827547@nixpkgs.nixlore.dev>
+In-Reply-To: <486930@nixpkgs.nixlore.dev>
+References: <486930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486806#issuecomment-3847816309
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486930#issuecomment-3847827547
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Annoyingly this update fails the tkinter test suite.
+@kachick wants to merge this PR.
 
-```
-======================================================================
-ERROR: setUpClass (test.test_ttk.test_widgets.WidgetTest)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/Python-3.13.12/Lib/test/test_tkinter/support.py", line 23, in setUpClass
-    assert cls.wantobjects == int(support.get_resource_value('wantobjects'))
-                              ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages.
 
-----------------------------------------------------------------------
-```
-
-times 63
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
