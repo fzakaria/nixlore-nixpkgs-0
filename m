@@ -1,17 +1,41 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_nixos/onlyoffice:_`services.onlyoffice.enableExampleServer`?= =?utf-8?q?_option_has_no_effect_=E2=80=93_example_server_missing?=
-Date: Fri, 23 Jan 2026 11:20:21 +0000
-Message-ID: <431301.c3789788812@nixpkgs.nixlore.dev>
-In-Reply-To: <431301@nixpkgs.nixlore.dev>
-References: <431301@nixpkgs.nixlore.dev>
+Subject: Re: sitespeed-io: dependency systemd-minimal-libs-257.6 not available
+Date: Wed, 04 Feb 2026 18:58:23 +0000
+Message-ID: <431110.c3849202617@nixpkgs.nixlore.dev>
+In-Reply-To: <431110@nixpkgs.nixlore.dev>
+References: <431110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431301#issuecomment-3789788812
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431110#issuecomment-3849202617
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue is that `/var/www/onlyoffice/documentserver-example/example` is an executable binary from the APT package, which built against Debian Squeeze.
+The dependency was added in https://github.com/NixOS/nixpkgs/pull/396648 by @antonmosich. Maybe it should be conditional?
 
-This is no longer the case since #473316. I have not looked at the example server at all, so likely there are still things missing. Would you be interested in contributing?
+```patch
+diff --git a/pkgs/by-name/si/sitespeed-io/package.nix b/pkgs/by-name/si/sitespeed-io/package.nix
+index 0173b666fdc6..7b00f7f84f5a 100644
+--- a/pkgs/by-name/si/sitespeed-io/package.nix
++++ b/pkgs/by-name/si/sitespeed-io/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   buildNpmPackage,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
+   systemdLibs,
+   coreutils,
+   ffmpeg-headless,
+@@ -43,9 +44,7 @@ buildNpmPackage (finalAttrs: {
+     EDGEDRIVER_SKIP_DOWNLOAD = true;
+   };
+ 
+-  buildInputs = [
+-    systemdLibs
+-  ];
++  buildInputs = lib.optional systemdSupport systemdLibs;
+ 
+   dontNpmBuild = true;
+   npmInstallFlags = [ "--omit=dev" ];
+```
