@@ -1,112 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.8.0 -> 1.8.1
-Date: Wed, 04 Feb 2026 00:54:06 +0000
-Message-ID: <486736.c3844628765@nixpkgs.nixlore.dev>
-In-Reply-To: <486736@nixpkgs.nixlore.dev>
-References: <486736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fspath: init at 20230629; python3Packages.linuxdoc: init at 20240924
+Date: Wed, 04 Feb 2026 00:55:02 +0000
+Message-ID: <486778.c3844630847@nixpkgs.nixlore.dev>
+In-Reply-To: <486778@nixpkgs.nixlore.dev>
+References: <486778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486736#issuecomment-3844628765
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486778#issuecomment-3844630847
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## `nixpkgs-review` result for [#486778](https://github.com/NixOS/nixpkgs/pull/486778)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 486736`
-Commit: `0750eafb091a0e95e3043e2ceb95ee7762b6fb05`
+Command: `nixpkgs-review pr 486778`
+Commit: [`27f83dc6ceabc9ca24ef28cf2d56c5a2cde74cbc`](https://github.com/NixOS/nixpkgs/commit/27f83dc6ceabc9ca24ef28cf2d56c5a2cde74cbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27f83dc6ceabc9ca24ef28cf2d56c5a2cde74cbc..pull/486778/head))
+Merge: [`b5914d9924369a51daf050ce0e1c0f523c7c116d`](https://github.com/NixOS/nixpkgs/commit/b5914d9924369a51daf050ce0e1c0f523c7c116d)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/21653697313
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python313Packages.qutip
-- python313Packages.qutip.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
-- python314Packages.qutip
-- python314Packages.qutip.dist
+- python313Packages.fspath
+- python313Packages.fspath.dist
+- python313Packages.linuxdoc
+- python313Packages.linuxdoc.dist
+- python314Packages.fspath
+- python314Packages.fspath.dist
+- python314Packages.linuxdoc
+- python314Packages.linuxdoc.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 20 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.bambi
-- python313Packages.bambi.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.brax
-- python313Packages.brax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
+- python313Packages.fspath
+- python313Packages.fspath.dist
+- python313Packages.linuxdoc
+- python313Packages.linuxdoc.dist
+- python314Packages.fspath
+- python314Packages.fspath.dist
+- python314Packages.linuxdoc
+- python314Packages.linuxdoc.dist
 
 ---
-### `x86_64-darwin`
+### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 8 packages built:
 
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
+- python313Packages.fspath
+- python313Packages.fspath.dist
+- python313Packages.linuxdoc
+- python313Packages.linuxdoc.dist
+- python314Packages.fspath
+- python314Packages.fspath.dist
+- python314Packages.linuxdoc
+- python314Packages.linuxdoc.dist
 
 ---
-### `aarch64-darwin`
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.cvxpy
-- python313Packages.cvxpy.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-- python313Packages.pepit
-- python313Packages.pepit.dist
-- python314Packages.blackjax
-- python314Packages.blackjax.dist
-- python314Packages.cvxpy
-- python314Packages.cvxpy.dist
-- python314Packages.jaxopt
-- python314Packages.jaxopt.dist
-- python314Packages.pepit
-- python314Packages.pepit.dist
+- python313Packages.fspath
+- python313Packages.fspath.dist
+- python313Packages.linuxdoc
+- python313Packages.linuxdoc.dist
+- python314Packages.fspath
+- python314Packages.fspath.dist
+- python314Packages.linuxdoc
+- python314Packages.linuxdoc.dist
