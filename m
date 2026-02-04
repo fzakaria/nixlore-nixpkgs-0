@@ -1,11 +1,11 @@
-From: "vitorpavani" <vitorpavani@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] n8n-nodes-1shot: init 1.0.33
-Date: Wed, 04 Feb 2026 23:31:16 +0000
-Message-ID: <487074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] doc: Document npmHooks and nodejs hooks
+Date: Wed, 04 Feb 2026 23:33:17 +0000
+Message-ID: <487075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487074
-X-GitHub-Login: vitorpavani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -42,5 +42,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487074
-base-commit: ab7319eed1038ab925c8ea17bfed026d5985074a
+GitHub: https://github.com/NixOS/nixpkgs/pull/487075
+base-commit: ac0ecacb842a2a93d121b022c4d55c4df08571c8
