@@ -1,19 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luaPackages: update on 2026-02-04
-Date: Wed, 04 Feb 2026 21:16:47 +0000
-Message-ID: <487007.c3849787782@nixpkgs.nixlore.dev>
-In-Reply-To: <487007@nixpkgs.nixlore.dev>
-References: <487007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.15.0 -> 3.16.0
+Date: Wed, 04 Feb 2026 21:17:04 +0000
+Message-ID: <486968.r3753350360@nixpkgs.nixlore.dev>
+In-Reply-To: <486968@nixpkgs.nixlore.dev>
+References: <486968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487007#issuecomment-3849787782
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486968#pullrequestreview-3753350360
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Alright, just a little flakiness still with darwin I think. But, the error for lua51 is incredibly weird. It just dies instantly in checkPhase with no logs.
-> 
-> Hmm, usually that's a sign for a Neovim segfault.
+Approved.
 
-It was just on the lua51Packages set though, we use `luajitPackages` for neovim plugin. Does it matter much here or should we not disable the test for darwin and just let it be broken on those ?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
