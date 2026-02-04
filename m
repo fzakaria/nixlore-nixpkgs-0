@@ -1,23 +1,30 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eas-cli: 16.28.0 -> 16.31.0
-Date: Wed, 04 Feb 2026 22:16:14 +0000
-Message-ID: <485247.rc2766213707@nixpkgs.nixlore.dev>
-In-Reply-To: <485247.rc2751299249@nixpkgs.nixlore.dev>
-References: <485247@nixpkgs.nixlore.dev> <485247.rc2751299249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 147.0.1-3 -> 147.0.3-2
+Date: Wed, 04 Feb 2026 23:17:34 +0000
+Message-ID: <485347.c3850224717@nixpkgs.nixlore.dev>
+In-Reply-To: <485347@nixpkgs.nixlore.dev>
+References: <485347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485247#discussion_r2766213707
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485347#issuecomment-3850224717
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-> @@ -10,18 +10,18 @@
->  }:
->  stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "eas-cli";
-> -  version = "16.28.0";
-> +  version = "16.31.0";
+## `nixpkgs-review` result
 
-Yes no problem it's the good practice no ?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485347`
+Commit: `c386b886b85d281c1947b77243dacaaa06209936`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- librewolf
+- librewolf-unwrapped
+- librewolf-unwrapped.debug
+- nixpkgs-manual
