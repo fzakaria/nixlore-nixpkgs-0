@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
-Date: Wed, 04 Feb 2026 00:19:24 +0000
-Message-ID: <484232.r3748305448@nixpkgs.nixlore.dev>
-In-Reply-To: <484232@nixpkgs.nixlore.dev>
-References: <484232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.xmlm: set pname instead of name
+Date: Wed, 04 Feb 2026 01:32:41 +0000
+Message-ID: <484539.c3844730254@nixpkgs.nixlore.dev>
+In-Reply-To: <484539@nixpkgs.nixlore.dev>
+References: <484539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232#pullrequestreview-3748305448
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484539#issuecomment-3844730254
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > > Yeah we can keep `name` that should work, my assumption was that the `ocaml${ocaml.version}` was already added at package set level thats why i removed it, but i seem to have made an incorrect assumption.
+> > 
+> > It's added at the `ocamlPackages.build*Package` level.
+> 
+> This package does not make use of any special builder; it's using `stdenv.mkDerivation`.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Yes, which is why `name` must be set here.
