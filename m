@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arti: 1.9.0 -> 2.0.0, add self as maintainer
-Date: Wed, 04 Feb 2026 18:23:07 +0000
-Message-ID: <486461.r3752632357@nixpkgs.nixlore.dev>
-In-Reply-To: <486461@nixpkgs.nixlore.dev>
-References: <486461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDubPackage: fix flag arrays not being expanded correctly
+Date: Wed, 04 Feb 2026 18:34:08 +0000
+Message-ID: <486535.merged.1770230048@nixpkgs.nixlore.dev>
+In-Reply-To: <486535@nixpkgs.nixlore.dev>
+References: <486535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486461#pullrequestreview-3752632357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486535
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 07e338b5300a0e1a7f35760f34263c05b339657e.
