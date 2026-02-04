@@ -1,18 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Set pname and version for all packages exposed in `packages.json`
-Date: Wed, 04 Feb 2026 00:12:53 +0000
-Message-ID: <485742.c3844489338@nixpkgs.nixlore.dev>
-In-Reply-To: <485742@nixpkgs.nixlore.dev>
-References: <485742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pywal16: 3.18.13 -> 3.18.14
+Date: Wed, 04 Feb 2026 00:26:13 +0000
+Message-ID: <485814.c3844548734@nixpkgs.nixlore.dev>
+In-Reply-To: <485814@nixpkgs.nixlore.dev>
+References: <485814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3844489338
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485814#issuecomment-3844548734
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@jopejoe1](https://github.com/jopejoe1) We exceeded the pr link limit, can we remove the one that as been done?
-> https://private-user-images.githubusercontent.com/53050011/544624603-ce633532-3917-48f9-b61b-b00b0917cb92.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3NzAxNjQwNzQsIm5iZiI6MTc3MDE2Mzc3NCwicGF0aCI6Ii81MzA1MDAxMS81NDQ2MjQ2MDMtY2U2MzM1MzItMzkxNy00OGY5LWI2MWItYjAwYjA5MTdjYjkyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjAyMDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYwMjA0VDAwMDkzNFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWIzM2YzY2NhNmQ1M2YzMzRmOThhYjM4MjRjY2U0NGFhNmVkYTUxMGNkYzQ4MGVhMjhmNTU2ZGFiOTNhNGZhMjgmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.W99EZ_Fcy5ObelGLQATz5prcUB347ty9g-5lPRXvT5M
+> if the Darwin builds are successful, would this be merged? 
 
-Yeah, no need to track what we have already removed.
+I don't have merge access myself yet, so this will need to be finalized by a nixpkgs committer.
+Since nixpkgs receives a huge volume of contributions, committers are often quite busy, and it might take a little time for them to spot this.
+To help speed things up, feel free to post a link to this PR in the following places to ask for a final merge:
+  * NixOS Discourse: [PR reviews thread](https://discourse.nixos.org/t/prs-ready-for-review/3032)
+  * Matrix: https://matrix.to/#/%23review-requests:nixos.org
+
+> what's the process for changes being backported to the stable branch?
+
+Once this pr has been merged to master, bot will create a backport pr automatically if there is no conflict between it and the stable branch.
+
+> this is my first pr on any repo ever and I am irrationally excited about the two strings I changed
+
+Every bit helps! Thanks for bumping this up.
