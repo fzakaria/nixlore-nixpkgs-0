@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aurelivia" <aurelivia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.a2a-sdk: init at 0.3.22
-Date: Wed, 04 Feb 2026 20:46:39 +0000
-Message-ID: <485455.merged.1770237999@nixpkgs.nixlore.dev>
-In-Reply-To: <485455@nixpkgs.nixlore.dev>
-References: <485455@nixpkgs.nixlore.dev>
+Subject: Re: nixos/uwsm: Could not find entry
+Date: Wed, 04 Feb 2026 21:00:33 +0000
+Message-ID: <485123.c3849718122@nixpkgs.nixlore.dev>
+In-Reply-To: <485123@nixpkgs.nixlore.dev>
+References: <485123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485455
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485123#issuecomment-3849718122
+X-GitHub-Login: aurelivia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1e81b9c11a7ed8a566b531095bd0559cc6c2062.
+Nope! My system is now just completely failing to boot at all with that set to true... I do see the relevant entry in `environment.sessionVariables` again, so perhaps UWSM just needs to set it's own share path independently of displayManager?
+
+EDIT: I did not read the original bug report thorougly enough, as this is exactly what is described there wrt manually enabling displayManager
