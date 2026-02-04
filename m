@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tomcat9: 9.0.113 -> 9.0.115
-Date: Wed, 04 Feb 2026 05:59:39 +0000
-Message-ID: <485139.reopened.1770184779@nixpkgs.nixlore.dev>
-In-Reply-To: <485139@nixpkgs.nixlore.dev>
-References: <485139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.python-roborock: 4.2.1 -> 4.8.0
+Date: Wed, 04 Feb 2026 06:41:34 +0000
+Message-ID: <485147.closed.1770187294@nixpkgs.nixlore.dev>
+In-Reply-To: <485147@nixpkgs.nixlore.dev>
+References: <485147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485139
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
