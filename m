@@ -1,23 +1,21 @@
-From: "cjimti" <cjimti@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubefwd: 1.22.5 -> 1.25.9
-Date: Tue, 03 Feb 2026 22:12:24 +0000
-Message-ID: <476762.c3843949522@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 08:49:59 +0000
+Message-ID: <476762.c3846136024@nixpkgs.nixlore.dev>
 In-Reply-To: <476762@nixpkgs.nixlore.dev>
 References: <476762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3843949522
-X-GitHub-Login: cjimti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476762#issuecomment-3846136024
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, thanks for the review feedback.
+@cjimti I think @SuperSandro2000  meant that you should remove the 3rd commit (the last one at that time) you added to re-trigger the CI. They proposed 2 alternative approaches to trigger the CI in the future:
+- closing & reopening the PR
+- amending the last commit (2nd one in this case) without making any code changes. this will result in a new commit ID and then you can force push this to trigger the CI without introducing dummy commits (to keep the history clean)
 
-I added the maintainer commit at @ilkecan's request, they noted the package currently has no maintainers and suggested I add myself as the upstream developer.
-
-Could you clarify the concern? Happy to:
-1. Split into separate PRs (version bump now, maintainer addition in follow-up), or
-2. Keep them together if there's a different issue I should address
-
-  Just want to make sure I understand the preferred process. Thanks!
+So I think ideally this PR should have 2 commits:
+1. kubefwd: 1.22.5 -> 1.25.9 (your last (4th) commit should be merged into this as a fixup)
+2. kubefwd: add cjimti as maintainer
