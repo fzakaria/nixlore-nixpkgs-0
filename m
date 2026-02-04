@@ -1,15 +1,26 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_24: 1.24.12 -> 1.24.13
-Date: Wed, 04 Feb 2026 20:31:51 +0000
-Message-ID: <487014.merged.1770237111@nixpkgs.nixlore.dev>
-In-Reply-To: <487014@nixpkgs.nixlore.dev>
-References: <487014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-02-04
+Date: Wed, 04 Feb 2026 20:32:05 +0000
+Message-ID: <486991.c3849602681@nixpkgs.nixlore.dev>
+In-Reply-To: <486991@nixpkgs.nixlore.dev>
+References: <486991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487014
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486991#issuecomment-3849602681
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d9d39599120355d5dc143cf752719463b1bf13.
+> ❌ 6 packages failed to build:
+> 
+>     vimPlugins.mkdnflow-nvim
+>     vimPlugins.nvim-nu
+>     vimPlugins.skim
+>     vimPlugins.skim-vim
+>     vimPlugins.typescript-nvim
+>     vimPlugins.vim-clap
+
+I know skim has a dependency failure and vim-clap is fixed in https://github.com/NixOS/nixpkgs/pull/486999
+
+What were the other few errors?
