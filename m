@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ospd-openvas: 22.10.0 -> 22.10.1
-Date: Wed, 04 Feb 2026 21:40:38 +0000
-Message-ID: <486979.r3753436747@nixpkgs.nixlore.dev>
-In-Reply-To: <486979@nixpkgs.nixlore.dev>
-References: <486979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.7.0 -> 5.8.1
+Date: Wed, 04 Feb 2026 21:40:44 +0000
+Message-ID: <486989.c3849882945@nixpkgs.nixlore.dev>
+In-Reply-To: <486989@nixpkgs.nixlore.dev>
+References: <486989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486979#pullrequestreview-3753436747
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486989#issuecomment-3849882945
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
