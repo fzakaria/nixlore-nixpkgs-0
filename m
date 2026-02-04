@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uproot: 5.7.0 -> 5.7.1
-Date: Wed, 04 Feb 2026 18:40:00 +0000
-Message-ID: <487009.patch.1f08a01ad842@nixpkgs.nixlore.dev>
-In-Reply-To: <487009@nixpkgs.nixlore.dev>
-References: <487009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Wed, 04 Feb 2026 18:42:08 +0000
+Message-ID: <486589.rc2765480737@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.patch.1fb1195f2e87@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.patch.1fb1195f2e87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487009/commits/1f08a01ad842970f9fd95d83bd42bec0d09b0476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2765480737
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uproot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  fetchFromCodeberg,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (
+> +  finalAttrs:
+> +  let
+> +    tag = "v${finalAttrs.version}";
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index ebcb284b3953..3c5b8a074377 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.7.0";
-+  version = "5.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     tag = "v${version}";
--    hash = "sha256-G3UP+hz2uz58Col3THATDRIiXX8wczFy6ob75iRP9b0=";
-+    hash = "sha256-06pMcL2o5hHZLEbi8vdYhAAs5BBkHAskNHUB1o48KDU=";
-   };
- 
-   build-system = [
+I would recommend not put in the `tag` in a `let in`. And instead just use finalAttrs to access it.
+See below
