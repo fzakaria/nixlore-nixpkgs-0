@@ -1,50 +1,45 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.msgspec: enable tests
-Date: Wed, 04 Feb 2026 11:39:30 +0000
-Message-ID: <486895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.msgspec: enable tests
+Date: Wed, 04 Feb 2026 11:39:31 +0000
+Message-ID: <486895.patch.0f594fac96e6@nixpkgs.nixlore.dev>
+In-Reply-To: <486895@nixpkgs.nixlore.dev>
+References: <486895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486895/commits/0f594fac96e6f35dd5d711ca700c2732187dbff4
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a good reason to keep them disabled anymore.
-
-This will hopefully also help us catch incompatibilities with new Python versions earlier. There were a quite few `python314Packages` which broke because of msgspec 0.19.0 being incompatible with Python 3.14.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `python3{12,13,14}Packages.msgspec`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486895
-base-commit: 2f06e46b29b61fbc3dbacdb1944e3cb786ecfecf
+ pkgs/development/python-modules/msgspec/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/msgspec/default.nix b/pkgs/development/python-modules/msgspec/default.nix
+index 2120bed89958..c22c2630b14d 100644
+--- a/pkgs/development/python-modules/msgspec/default.nix
++++ b/pkgs/development/python-modules/msgspec/default.nix
+@@ -11,6 +11,7 @@
+   pre-commit,
+   pyright,
+   pytest,
++  pytestCheckHook,
+   pyyaml,
+   setuptools,
+   setuptools-scm,
+@@ -68,8 +69,12 @@ buildPythonPackage rec {
+     yaml = [ pyyaml ];
+   };
+ 
+-  # Requires libasan to be accessible
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # `tests/typing` runs type checkers
++  enabledTestPaths = [ "tests/unit" ];
+ 
+   pythonImportsCheck = [ "msgspec" ];
+ 
