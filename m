@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.28.0 -> 0.28.1
-Date: Wed, 04 Feb 2026 20:57:54 +0000
-Message-ID: <487043.patch.4ec500e36260@nixpkgs.nixlore.dev>
-In-Reply-To: <487043@nixpkgs.nixlore.dev>
-References: <487043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
+Date: Wed, 04 Feb 2026 20:57:58 +0000
+Message-ID: <486983.rc2765949258@nixpkgs.nixlore.dev>
+In-Reply-To: <486983.rc2765755548@nixpkgs.nixlore.dev>
+References: <486983@nixpkgs.nixlore.dev> <486983.rc2765755548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487043/commits/4ec500e36260205e34bb7a392e12cfa4745c09a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983#discussion_r2765949258
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+> @@ -173,7 +173,11 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+>  
+>  
+>  def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index b692b15038ec..241cd98f93a8 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.28.0";
-+  version = "0.28.1";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-w3Z6iP65HASQD79lNXbVVuBbsYLfMl8dFGLzLszF+wE=";
-+  vendorHash = "sha256-Iwfmi9poxubI+l847BYTpE8lpeIHTPwUt8ulfqMGTfQ=";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-h2eNdZw84YgOfPktVVZIFPGPHf4JgEFOaqt1txeLxZ0=";
-+    sha256 = "sha256-kYUy7Dije5Ba2//bosarDO3UgxKFi7YXrH2RhV2NqPA=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+Done — fixed the `mainfest` → `manifest` typo in the helper name and its call sites
