@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] libglycin-gtk4: init (split out of libglycin)
-Date: Wed, 04 Feb 2026 07:24:44 +0000
-Message-ID: <481377.merged.1770189884@nixpkgs.nixlore.dev>
-In-Reply-To: <481377@nixpkgs.nixlore.dev>
-References: <481377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPerlPackage: remove explicit `src` argument
+Date: Wed, 04 Feb 2026 09:40:59 +0000
+Message-ID: <481468.r3750014234@nixpkgs.nixlore.dev>
+In-Reply-To: <481468@nixpkgs.nixlore.dev>
+References: <481468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481377
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481468#pullrequestreview-3750014234
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c9180740abc1b42b2e2a09148262c348b563cf.
+Approved.
+
+LGTM as well, thanks
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
