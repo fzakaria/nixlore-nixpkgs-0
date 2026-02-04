@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] {xcbutilcursor,xcb-util-cursor}: rename references and deprecate aliases
-Date: Wed, 04 Feb 2026 17:47:15 +0000
-Message-ID: <486994.patch.d8dee65535b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] xcbutilwm: rename references and deprecate alias
+Date: Wed, 04 Feb 2026 17:47:16 +0000
+Message-ID: <486994.patch.866aa37ba310@nixpkgs.nixlore.dev>
 In-Reply-To: <486994@nixpkgs.nixlore.dev>
 References: <486994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486994/commits/d8dee65535b6dfd71281efb7dcb9d98afad3ad75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486994/commits/866aa37ba310e7a7ba626bf74acb3be285dac320
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,502 +14,951 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/applications/editors/android-studio/common.nix       | 4 ++--
- pkgs/applications/window-managers/awesome/default.nix     | 4 ++--
- pkgs/applications/window-managers/hyprwm/hypr/default.nix | 4 ++--
- pkgs/applications/window-managers/i3/default.nix          | 4 ++--
- pkgs/by-name/al/alfaview/package.nix                      | 4 ++--
- pkgs/by-name/be/bespokesynth/package.nix                  | 4 ++--
- pkgs/by-name/ch/chow-centaur/package.nix                  | 4 ++--
- pkgs/by-name/dk/dk/package.nix                            | 4 ++--
- pkgs/by-name/li/librearp-lv2/package.nix                  | 4 ++--
- pkgs/by-name/li/librearp/package.nix                      | 4 ++--
- pkgs/by-name/po/polybar/package.nix                       | 4 ++--
- pkgs/by-name/ro/rofi-unwrapped/package.nix                | 4 ++--
- pkgs/by-name/su/surge/package.nix                         | 4 ++--
- pkgs/by-name/we/weston/package.nix                        | 4 ++--
- pkgs/by-name/wm/wmutils-core/package.nix                  | 4 ++--
- pkgs/by-name/wm/wmutils-libwm/package.nix                 | 4 ++--
- pkgs/by-name/xm/xmoji/package.nix                         | 4 ++--
- pkgs/by-name/xw/xwayland-satellite/package.nix            | 4 ++--
- pkgs/by-name/ya/yambar/package.nix                        | 4 ++--
- pkgs/development/python-modules/qtile/default.nix         | 4 ++--
- pkgs/top-level/aliases.nix                                | 2 ++
- pkgs/top-level/all-packages.nix                           | 3 ---
- 22 files changed, 42 insertions(+), 43 deletions(-)
+ pkgs/applications/editors/android-studio/common.nix           | 4 ++--
+ pkgs/applications/version-management/p4v/linux.nix            | 4 ++--
+ pkgs/applications/video/vdr/softhddevice/default.nix          | 4 ++--
+ pkgs/applications/window-managers/2bwm/default.nix            | 4 ++--
+ pkgs/applications/window-managers/hyprwm/hypr/default.nix     | 4 ++--
+ pkgs/applications/window-managers/i3/default.nix              | 4 ++--
+ .../window-managers/wayfire/wayfire-plugins-extra.nix         | 4 ++--
+ pkgs/by-name/ar/arcan/package.nix                             | 4 ++--
+ pkgs/by-name/bi/binaryninja-free/package.nix                  | 4 ++--
+ pkgs/by-name/bs/bspwm/package.nix                             | 4 ++--
+ pkgs/by-name/ca/cage/package.nix                              | 4 ++--
+ pkgs/by-name/ca/cagebreak/package.nix                         | 4 ++--
+ pkgs/by-name/dk/dk/package.nix                                | 4 ++--
+ pkgs/by-name/dw/dwl/package.nix                               | 4 ++--
+ pkgs/by-name/ka/kapitonov-plugins-pack/package.nix            | 4 ++--
+ pkgs/by-name/la/labwc/package.nix                             | 4 ++--
+ pkgs/by-name/lu/luastatus/package.nix                         | 4 ++--
+ pkgs/by-name/ma/mangowc/package.nix                           | 4 ++--
+ pkgs/by-name/nx/nxwitness-client/package.nix                  | 4 ++--
+ pkgs/by-name/po/polybar/package.nix                           | 4 ++--
+ pkgs/by-name/ro/rofi-unwrapped/package.nix                    | 4 ++--
+ pkgs/by-name/sc/scenefx/package.nix                           | 4 ++--
+ pkgs/by-name/sp/spectrwm/package.nix                          | 4 ++--
+ pkgs/by-name/sw/swayfx-unwrapped/package.nix                  | 4 ++--
+ pkgs/by-name/sx/sxhkd/package.nix                             | 4 ++--
+ pkgs/by-name/vk/vkmark/package.nix                            | 4 ++--
+ pkgs/by-name/vu/vulkan-tools-lunarg/package.nix               | 4 ++--
+ pkgs/by-name/we/webex/package.nix                             | 4 ++--
+ pkgs/by-name/we/wechat-uos/package.nix                        | 4 ++--
+ pkgs/by-name/we/wezterm/package.nix                           | 4 ++--
+ pkgs/by-name/wi/windowchef/package.nix                        | 4 ++--
+ pkgs/by-name/xa/xarcan/package.nix                            | 4 ++--
+ pkgs/by-name/xd/xdo/package.nix                               | 4 ++--
+ pkgs/by-name/xt/xtitle/package.nix                            | 4 ++--
+ pkgs/by-name/xv/xvfb/package.nix                              | 4 ++--
+ pkgs/by-name/ya/yambar/package.nix                            | 4 ++--
+ pkgs/development/libraries/qt-5/modules/qtbase.nix            | 4 ++--
+ pkgs/development/libraries/qt-6/modules/qtbase/default.nix    | 4 ++--
+ pkgs/development/python-modules/qtile/default.nix             | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/default.nix                    | 4 ++--
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 1 -
+ 42 files changed, 81 insertions(+), 81 deletions(-)
 
 diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
-index 6526006ec5ef..0e46fd0178de 100644
+index 0e46fd0178de..410b53b78741 100644
 --- a/pkgs/applications/editors/android-studio/common.nix
 +++ b/pkgs/applications/editors/android-studio/common.nix
-@@ -42,7 +42,7 @@
+@@ -38,7 +38,7 @@
+   libxcb,
+   libxkbcommon,
+   mesa-demos,
+-  xcbutilwm,
++  libxcb-wm,
    xcbutilrenderutil,
    xcbutilkeysyms,
    xcbutilimage,
--  xcbutilcursor,
-+  libxcb-cursor,
-   libxkbfile,
-   libXcomposite,
-   libXcursor,
-@@ -175,7 +175,7 @@ let
+@@ -171,7 +171,7 @@ let
+             libX11
+             libxcb
+             libxkbcommon
+-            xcbutilwm
++            libxcb-wm
              xcbutilrenderutil
              xcbutilkeysyms
              xcbutilimage
--            xcbutilcursor
-+            libxcb-cursor
-             libice
-             libsm
-             libxkbfile
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index 6c477bec07f2..4be852e0f0f4 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -22,7 +22,7 @@
-   libstartup_notification,
-   libxdg_basedir,
-   libpthreadstubs,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   makeWrapper,
-   pango,
-   gobject-introspection,
-@@ -129,7 +129,7 @@ stdenv.mkDerivation rec {
-     lua
-     net-tools
-     pango
--    xcb-util-cursor
-+    libxcb-cursor
-     libxau
-     libxdmcp
-     libxcb
-diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
-index 2d0d0e8209ad..73fc79d4c56a 100644
---- a/pkgs/applications/window-managers/hyprwm/hypr/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
-@@ -13,7 +13,7 @@
-   makeWrapper,
-   pcre2,
-   pkg-config,
--  xcbutilcursor,
-+  libxcb-cursor,
+diff --git a/pkgs/applications/version-management/p4v/linux.nix b/pkgs/applications/version-management/p4v/linux.nix
+index f2af8b405600..4b46e0d75e43 100644
+--- a/pkgs/applications/version-management/p4v/linux.nix
++++ b/pkgs/applications/version-management/p4v/linux.nix
+@@ -27,7 +27,7 @@
+   xcbutilimage,
    xcbutilkeysyms,
-   xcbutilwm,
-   xcbutil,
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libXdmcp
-     libxcb
-     pcre2
--    xcbutilcursor
-+    libxcb-cursor
-     xcbutilkeysyms
-     xcbutilwm
-     xcbutil
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 3eba467c0046..b1a2b94df040 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -17,7 +17,7 @@
-   pcre2,
-   libev,
-   yajl,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   perl,
-   pango,
-   perlPackages,
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pcre2
-     libev
-     yajl
--    xcb-util-cursor
-+    libxcb-cursor
-     perl
-     pango
-     perlPackages.AnyEventI3
-diff --git a/pkgs/by-name/al/alfaview/package.nix b/pkgs/by-name/al/alfaview/package.nix
-index f75cb18919b2..fe9d38198f42 100644
---- a/pkgs/by-name/al/alfaview/package.nix
-+++ b/pkgs/by-name/al/alfaview/package.nix
-@@ -21,7 +21,7 @@
-   libgbm,
-   openssl,
-   systemd,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   libxcb-wm,
-   libxcb-render-util,
-   libxcb-keysyms,
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     openssl
-     stdenv.cc.cc
-     systemd
--    xcb-util-cursor
-+    libxcb-cursor
-     libx11
-     libxcb-wm
-     libxcb-image
-diff --git a/pkgs/by-name/be/bespokesynth/package.nix b/pkgs/by-name/be/bespokesynth/package.nix
-index fb8395362b05..804deddef8ca 100644
---- a/pkgs/by-name/be/bespokesynth/package.nix
-+++ b/pkgs/by-name/be/bespokesynth/package.nix
-@@ -25,7 +25,7 @@
-   xcbutil,
-   libxkbcommon,
-   xcbutilkeysyms,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   gtk3,
-   webkitgtk_4_1,
-   python3,
-@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xcbutil
-     libxkbcommon
-     xcbutilkeysyms
--    xcb-util-cursor
-+    libxcb-cursor
-     mount
-   ];
- 
-diff --git a/pkgs/by-name/ch/chow-centaur/package.nix b/pkgs/by-name/ch/chow-centaur/package.nix
-index 08aae7013add..97fe2d31747e 100644
---- a/pkgs/by-name/ch/chow-centaur/package.nix
-+++ b/pkgs/by-name/ch/chow-centaur/package.nix
-@@ -6,7 +6,7 @@
-   pkg-config,
-   cairo,
-   libxkbcommon,
--  xcbutilcursor,
-+  libxcb-cursor,
-   xcbutilkeysyms,
-   xcbutil,
-   libXrandr,
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cairo
-     libxkbcommon
--    xcbutilcursor
-+    libxcb-cursor
-     xcbutilkeysyms
-     xcbutil
-     libXrandr
-diff --git a/pkgs/by-name/dk/dk/package.nix b/pkgs/by-name/dk/dk/package.nix
-index f0bfbba4c528..b357d7333fb5 100644
---- a/pkgs/by-name/dk/dk/package.nix
-+++ b/pkgs/by-name/dk/dk/package.nix
-@@ -5,7 +5,7 @@
-   xcbutil,
-   xcbutilkeysyms,
-   xcbutilwm,
--  xcb-util-cursor,
-+  libxcb-cursor,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     xcbutil
+ {
+@@ -69,7 +69,7 @@ let
+       xcbutilimage
+       xcbutilkeysyms
+       xcbutilrenderutil
+-      xcbutilwm
++      libxcb-wm
+     ];
+ 
+     dontBuild = true;
+diff --git a/pkgs/applications/video/vdr/softhddevice/default.nix b/pkgs/applications/video/vdr/softhddevice/default.nix
+index f6c9e6f274c8..95dc5c5fecf6 100644
+--- a/pkgs/applications/video/vdr/softhddevice/default.nix
++++ b/pkgs/applications/video/vdr/softhddevice/default.nix
+@@ -4,7 +4,7 @@
+   vdr,
+   alsa-lib,
+   fetchFromGitHub,
+-  xcbutilwm,
++  libxcb-wm,
+   xorg-server,
+   ffmpeg,
+   libva,
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     vdr
+-    xcbutilwm
++    libxcb-wm
+     ffmpeg
+     alsa-lib
+     libva
+diff --git a/pkgs/applications/window-managers/2bwm/default.nix b/pkgs/applications/window-managers/2bwm/default.nix
+index 8e8131a0062d..a9317c1bdedc 100644
+--- a/pkgs/applications/window-managers/2bwm/default.nix
++++ b/pkgs/applications/window-managers/2bwm/default.nix
+@@ -5,7 +5,7 @@
+   patches,
+   libxcb,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   libX11,
+   xcbutil,
+   xcbutilxrm,
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libxcb
      xcbutilkeysyms
-     xcbutilwm
--    xcb-util-cursor
-+    libxcb-cursor
+-    xcbutilwm
++    libxcb-wm
+     libX11
+     xcbutil
+     xcbutilxrm
+diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+index 73fc79d4c56a..5e843f9212de 100644
+--- a/pkgs/applications/window-managers/hyprwm/hypr/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+@@ -15,7 +15,7 @@
+   pkg-config,
+   libxcb-cursor,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutil,
+   xmodmap,
+ }:
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pcre2
+     libxcb-cursor
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     xcbutil
    ];
  
-   postPatch = ''
-diff --git a/pkgs/by-name/li/librearp-lv2/package.nix b/pkgs/by-name/li/librearp-lv2/package.nix
-index c1ee31ca9d1c..a5f920f5f7ed 100644
---- a/pkgs/by-name/li/librearp-lv2/package.nix
-+++ b/pkgs/by-name/li/librearp-lv2/package.nix
-@@ -6,7 +6,7 @@
-   pkg-config,
-   cairo,
-   libxkbcommon,
--  xcbutilcursor,
-+  libxcb-cursor,
-   xcbutilkeysyms,
-   xcbutil,
-   libXrandr,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cairo
-     libxkbcommon
--    xcbutilcursor
-+    libxcb-cursor
-     xcbutilkeysyms
-     xcbutil
-     libXrandr
-diff --git a/pkgs/by-name/li/librearp/package.nix b/pkgs/by-name/li/librearp/package.nix
-index 72f167fbe727..8c578d1d7f88 100644
---- a/pkgs/by-name/li/librearp/package.nix
-+++ b/pkgs/by-name/li/librearp/package.nix
-@@ -6,7 +6,7 @@
-   pkg-config,
-   cairo,
-   libxkbcommon,
--  xcbutilcursor,
-+  libxcb-cursor,
-   xcbutilkeysyms,
-   xcbutil,
-   libXrandr,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     cairo
-     libxkbcommon
--    xcbutilcursor
-+    libxcb-cursor
-     xcbutilkeysyms
-     xcbutil
-     libXrandr
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 72b4c5017305..df6b9378799b 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -16,7 +16,7 @@
-   stdenv,
-   xcbproto,
-   xcbutil,
--  xcbutilcursor,
-+  libxcb-cursor,
-   xcbutilimage,
-   xcbutilrenderutil,
-   xcbutilwm,
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     xcbproto
-     xcbutil
--    xcbutilcursor
-+    libxcb-cursor
-     xcbutilimage
-     xcbutilrenderutil
-     xcbutilwm
-diff --git a/pkgs/by-name/ro/rofi-unwrapped/package.nix b/pkgs/by-name/ro/rofi-unwrapped/package.nix
-index 49c485e1385d..308302dae498 100644
---- a/pkgs/by-name/ro/rofi-unwrapped/package.nix
-+++ b/pkgs/by-name/ro/rofi-unwrapped/package.nix
-@@ -25,7 +25,7 @@
-   which,
-   xcb-imdkit,
-   xcbutil,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   xcbutilkeysyms,
-   xcbutilwm,
-   xcbutilxrm,
-@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-     xcb-imdkit
-     xcbutil
--    xcb-util-cursor
-+    libxcb-cursor
-     xcbutilkeysyms
-     xcbutilwm
-     xcbutilxrm
-diff --git a/pkgs/by-name/su/surge/package.nix b/pkgs/by-name/su/surge/package.nix
-index 6d8734803635..cedae623458f 100644
---- a/pkgs/by-name/su/surge/package.nix
-+++ b/pkgs/by-name/su/surge/package.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index b1a2b94df040..78594c879346 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -10,7 +10,7 @@
    libxcb,
-   libxkbcommon,
-   xcbutil,
--  xcbutilcursor,
-+  libxcb-cursor,
    xcbutilkeysyms,
-   zenity,
-   curl,
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutilxrm,
+   libstartup_notification,
+   libX11,
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
      libxcb
-     libxkbcommon
-     xcbutil
--    xcbutilcursor
-+    libxcb-cursor
      xcbutilkeysyms
-     zenity
-     curl
-diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
-index 1ed7c54d6364..fe1c81ce22a2 100644
---- a/pkgs/by-name/we/weston/package.nix
-+++ b/pkgs/by-name/we/weston/package.nix
-@@ -19,7 +19,7 @@
-   seatd,
-   wayland,
-   wayland-protocols,
--  xcbutilcursor,
-+  libxcb-cursor,
+     xcbutil
+-    xcbutilwm
++    libxcb-wm
+     xcbutilxrm
+     libxkbcommon
+     libstartup_notification
+diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+index 2a96830ffef7..6c3177fdae96 100644
+--- a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
++++ b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+@@ -14,7 +14,7 @@
+   libinput,
+   libxkbcommon,
+   vulkan-headers,
+-  xcbutilwm,
++  libxcb-wm,
+   gtkmm3,
+   withFiltersPlugin ? true,
+   withFocusRequestPlugin ? true,
+@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libinput
+     libxkbcommon
+     vulkan-headers
+-    xcbutilwm
++    libxcb-wm
+     gtkmm3
+   ];
  
-   demoSupport ? true,
-   jpegSupport ? true,
-@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional webpSupport libwebp
-   ++ lib.optionals xwaylandSupport [
-     libXcursor
--    xcbutilcursor
-+    libxcb-cursor
+diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
+index 0f723a613e20..a085b71442a1 100644
+--- a/pkgs/by-name/ar/arcan/package.nix
++++ b/pkgs/by-name/ar/arcan/package.nix
+@@ -44,7 +44,7 @@
+   wayland-protocols,
+   wayland-scanner,
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xz,
+   # Boolean flags
+   buildManPages ? true,
+@@ -106,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     xcbutil
+-    xcbutilwm
++    libxcb-wm
+     xz
+   ]
+   ++ lib.optionals (!useBuiltinLua) [ luajit ]
+diff --git a/pkgs/by-name/bi/binaryninja-free/package.nix b/pkgs/by-name/bi/binaryninja-free/package.nix
+index 0675fb730d59..9efd5ca13852 100644
+--- a/pkgs/by-name/bi/binaryninja-free/package.nix
++++ b/pkgs/by-name/bi/binaryninja-free/package.nix
+@@ -15,7 +15,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   libxml2,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xcbutilimage
+     xcbutilkeysyms
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   installPhase = ''
+diff --git a/pkgs/by-name/bs/bspwm/package.nix b/pkgs/by-name/bs/bspwm/package.nix
+index e7052cb87b54..b881e71e08f0 100644
+--- a/pkgs/by-name/bs/bspwm/package.nix
++++ b/pkgs/by-name/bs/bspwm/package.nix
+@@ -6,7 +6,7 @@
+   libXinerama,
+   xcbutil,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   nixosTests,
+ }:
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXinerama
+     xcbutil
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+diff --git a/pkgs/by-name/ca/cage/package.nix b/pkgs/by-name/ca/cage/package.nix
+index 0d7e15158985..8f8e06024e1a 100644
+--- a/pkgs/by-name/ca/cage/package.nix
++++ b/pkgs/by-name/ca/cage/package.nix
+@@ -14,7 +14,7 @@
+   wayland-protocols,
+   pixman,
+   libxkbcommon,
+-  xcbutilwm,
++  libxcb-wm,
+   libGL,
+   libX11,
+   xwayland ? null,
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-protocols
+     pixman
+     libxkbcommon
+-    xcbutilwm
++    libxcb-wm
+     libGL
+     libX11
+   ];
+diff --git a/pkgs/by-name/ca/cagebreak/package.nix b/pkgs/by-name/ca/cagebreak/package.nix
+index 5f4a1d2c5b01..adabf5144bfc 100644
+--- a/pkgs/by-name/ca/cagebreak/package.nix
++++ b/pkgs/by-name/ca/cagebreak/package.nix
+@@ -8,7 +8,7 @@
+   libevdev,
+   libinput,
+   libxkbcommon,
+-  xcbutilwm,
++  libxcb-wm,
+   makeWrapper,
+   meson,
+   ninja,
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libevdev
+     libinput
+     libxkbcommon
+-    xcbutilwm
++    libxcb-wm
+     pango
+     pixman
+     systemd
+diff --git a/pkgs/by-name/dk/dk/package.nix b/pkgs/by-name/dk/dk/package.nix
+index b357d7333fb5..88094a8d9f17 100644
+--- a/pkgs/by-name/dk/dk/package.nix
++++ b/pkgs/by-name/dk/dk/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromBitbucket,
+   xcbutil,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   libxcb-cursor,
+ }:
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     xcbutil
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     libxcb-cursor
+   ];
+ 
+diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
+index 0c28d18fa496..748a464ad63e 100644
+--- a/pkgs/by-name/dw/dwl/package.nix
++++ b/pkgs/by-name/dw/dwl/package.nix
+@@ -16,7 +16,7 @@
+   wayland-scanner,
+   wlroots_0_18,
+   writeText,
+-  xcbutilwm,
++  libxcb-wm,
+   xwayland,
+   # Boolean flags
+   enableXWayland ? true,
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals enableXWayland [
+     libX11
+-    xcbutilwm
++    libxcb-wm
      xwayland
    ];
  
-diff --git a/pkgs/by-name/wm/wmutils-core/package.nix b/pkgs/by-name/wm/wmutils-core/package.nix
-index 2bab3597b7a5..1d4ee12b0484 100644
---- a/pkgs/by-name/wm/wmutils-core/package.nix
-+++ b/pkgs/by-name/wm/wmutils-core/package.nix
+diff --git a/pkgs/by-name/ka/kapitonov-plugins-pack/package.nix b/pkgs/by-name/ka/kapitonov-plugins-pack/package.nix
+index e8ce78821b61..573072b2f013 100644
+--- a/pkgs/by-name/ka/kapitonov-plugins-pack/package.nix
++++ b/pkgs/by-name/ka/kapitonov-plugins-pack/package.nix
+@@ -12,7 +12,7 @@
+   ladspa-sdk,
+   libxcb,
+   lv2,
+-  xcbutilwm,
++  libxcb-wm,
+   libxcb-util,
+   zita-convolver,
+   zita-resampler,
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ladspa-sdk
+     libxcb
+     lv2
+-    xcbutilwm
++    libxcb-wm
+     libxcb-util
+     zita-convolver
+     zita-resampler
+diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
+index 7c7c9bc4db8a..c39d3e161152 100644
+--- a/pkgs/by-name/la/labwc/package.nix
++++ b/pkgs/by-name/la/labwc/package.nix
+@@ -23,7 +23,7 @@
+   wayland-protocols,
+   wayland-scanner,
+   wlroots_0_19,
+-  xcbutilwm,
++  libxcb-wm,
+   xwayland,
+ }:
+ 
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland
+     wayland-protocols
+     wlroots_0_19
+-    xcbutilwm
++    libxcb-wm
+     xwayland
+   ];
+ 
+diff --git a/pkgs/by-name/lu/luastatus/package.nix b/pkgs/by-name/lu/luastatus/package.nix
+index c38a269f0121..725d0c73fd82 100644
+--- a/pkgs/by-name/lu/luastatus/package.nix
++++ b/pkgs/by-name/lu/luastatus/package.nix
+@@ -25,7 +25,7 @@
+   libxcb,
+   libX11,
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcb
+     libX11
+     xcbutil
+-    xcbutilwm
++    libxcb-wm
+     libXdmcp
+     libXau
+     libpulseaudio
+diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
+index 88e87d30d75e..1a0bb75f0a1d 100644
+--- a/pkgs/by-name/ma/mangowc/package.nix
++++ b/pkgs/by-name/ma/mangowc/package.nix
+@@ -12,7 +12,7 @@
+   wayland,
+   wayland-protocols,
+   wayland-scanner,
+-  xcbutilwm,
++  libxcb-wm,
+   xwayland,
+   enableXWayland ? true,
+   meson,
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals enableXWayland [
+     libX11
+-    xcbutilwm
++    libxcb-wm
+     xwayland
+   ];
+ 
+diff --git a/pkgs/by-name/nx/nxwitness-client/package.nix b/pkgs/by-name/nx/nxwitness-client/package.nix
+index e34b7081d4d9..a22eeb8a7277 100644
+--- a/pkgs/by-name/nx/nxwitness-client/package.nix
++++ b/pkgs/by-name/nx/nxwitness-client/package.nix
+@@ -20,7 +20,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+ }:
+ let
+   version = "6.0.6";
+@@ -48,7 +48,7 @@ let
+     xcbutilimage
+     xcbutilkeysyms
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   meta = {
+diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
+index df6b9378799b..74ab0f5e4582 100644
+--- a/pkgs/by-name/po/polybar/package.nix
++++ b/pkgs/by-name/po/polybar/package.nix
+@@ -19,7 +19,7 @@
+   libxcb-cursor,
+   xcbutilimage,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutilxrm,
+   makeWrapper,
+   removeReferencesTo,
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcb-cursor
+     xcbutilimage
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+     xcbutilxrm
+   ]
+   ++ lib.optional alsaSupport alsa-lib
+diff --git a/pkgs/by-name/ro/rofi-unwrapped/package.nix b/pkgs/by-name/ro/rofi-unwrapped/package.nix
+index 308302dae498..cd89ba9b40aa 100644
+--- a/pkgs/by-name/ro/rofi-unwrapped/package.nix
++++ b/pkgs/by-name/ro/rofi-unwrapped/package.nix
+@@ -27,7 +27,7 @@
+   xcbutil,
+   libxcb-cursor,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutilxrm,
+   waylandSupport ? true,
+   x11Support ? true,
+@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xcbutil
+     libxcb-cursor
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     xcbutilxrm
+   ];
+ 
+diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
+index 1ba9df2cf31f..0b0466ea1f43 100644
+--- a/pkgs/by-name/sc/scenefx/package.nix
++++ b/pkgs/by-name/sc/scenefx/package.nix
+@@ -15,7 +15,7 @@
+   libGL,
+   libgbm,
+   libxcb,
+-  xcbutilwm,
++  libxcb-wm,
+   validatePkgConfig,
+   testers,
+   wayland-scanner,
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxkbcommon
+     libgbm
+     libxcb
+-    xcbutilwm
++    libxcb-wm
+     pixman
+     wayland
+     wayland-protocols
+diff --git a/pkgs/by-name/sp/spectrwm/package.nix b/pkgs/by-name/sp/spectrwm/package.nix
+index 97e930bf1fc0..34dcfbe96297 100644
+--- a/pkgs/by-name/sp/spectrwm/package.nix
++++ b/pkgs/by-name/sp/spectrwm/package.nix
+@@ -10,7 +10,7 @@
+   libXt,
+   xcbutil,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   writeShellScript,
+   curl,
+   jq,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXt
+     xcbutil
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     libbsd
+   ];
+ 
+diff --git a/pkgs/by-name/sw/swayfx-unwrapped/package.nix b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+index 6192c86efad2..3fda6fd4c897 100644
+--- a/pkgs/by-name/sw/swayfx-unwrapped/package.nix
++++ b/pkgs/by-name/sw/swayfx-unwrapped/package.nix
+@@ -24,7 +24,7 @@
+   scdoc,
+   scenefx,
+   wayland-scanner,
+-  xcbutilwm,
++  libxcb-wm,
+   wlroots_0_19,
+   testers,
+   nixosTests,
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     wayland-protocols
+     (wlroots_0_19.override { inherit (finalAttrs) enableXWayland; })
+   ]
+-  ++ lib.optionals finalAttrs.enableXWayland [ xcbutilwm ];
++  ++ lib.optionals finalAttrs.enableXWayland [ libxcb-wm ];
+ 
+   mesonFlags =
+     let
+diff --git a/pkgs/by-name/sx/sxhkd/package.nix b/pkgs/by-name/sx/sxhkd/package.nix
+index 3a454b69034e..b426d6866a89 100644
+--- a/pkgs/by-name/sx/sxhkd/package.nix
++++ b/pkgs/by-name/sx/sxhkd/package.nix
+@@ -7,7 +7,7 @@
+   libxcb,
+   xcbutil,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   nixosTests,
+ }:
+ 
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxcb
+     xcbutil
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/by-name/vk/vkmark/package.nix b/pkgs/by-name/vk/vkmark/package.nix
+index 62c1101460f9..bba04b3ba4ad 100644
+--- a/pkgs/by-name/vk/vkmark/package.nix
++++ b/pkgs/by-name/vk/vkmark/package.nix
+@@ -13,7 +13,7 @@
+   glm,
+   assimp,
+   libxcb,
+-  xcbutilwm,
++  libxcb-wm,
+   nix-update-script,
+ }:
+ 
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glm
+     assimp
+     libxcb
+-    xcbutilwm
++    libxcb-wm
+     wayland
+     wayland-protocols
+   ];
+diff --git a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
+index 6e2a6f298ed3..125e63ab5e5a 100644
+--- a/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
++++ b/pkgs/by-name/vu/vulkan-tools-lunarg/package.nix
+@@ -16,7 +16,7 @@
+   wayland,
+   which,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   valijson,
+   vulkan-headers,
+   vulkan-loader,
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vulkan-utility-libraries
+     wayland
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     qt6.qtbase
+     qt6.qtwayland
+   ];
+diff --git a/pkgs/by-name/we/webex/package.nix b/pkgs/by-name/we/webex/package.nix
+index 4514c110313c..0a5f55f571ac 100644
+--- a/pkgs/by-name/we/webex/package.nix
++++ b/pkgs/by-name/we/webex/package.nix
+@@ -48,7 +48,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   p7zip,
+   onetbb,
+   wayland,
+@@ -115,7 +115,7 @@ stdenv.mkDerivation rec {
+     libXScrnSaver
+     xcbutilkeysyms
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+     onetbb
+     wayland
+   ];
+diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
+index 7970ca56c2c5..fdf62e3ee6af 100644
+--- a/pkgs/by-name/we/wechat-uos/package.nix
++++ b/pkgs/by-name/we/wechat-uos/package.nix
+@@ -28,7 +28,7 @@
+   atkmm,
+   libdrm,
+   libxkbcommon,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+@@ -84,7 +84,7 @@ let
+     stdenv.cc.libc
+     pango
+     zlib
+-    xcbutilwm
++    libxcb-wm
+     xcbutilimage
+     xcbutilkeysyms
+     xcbutilrenderutil
+diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
+index 57db01c1ab11..6cbdb1fdcbe1 100644
+--- a/pkgs/by-name/we/wezterm/package.nix
++++ b/pkgs/by-name/we/wezterm/package.nix
+@@ -22,7 +22,7 @@
+   xcbutil,
+   xcbutilimage,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   zlib,
+ }:
+ 
+@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage rec {
+     xcbutil
+     xcbutilimage
+     xcbutilkeysyms
+-    xcbutilwm # contains xcb-ewmh among others
++    libxcb-wm # contains xcb-ewmh among others
+   ];
+ 
+   buildFeatures = [ "distro-defaults" ];
+diff --git a/pkgs/by-name/wi/windowchef/package.nix b/pkgs/by-name/wi/windowchef/package.nix
+index 24c2105d6ff0..ec5ee9cf6471 100644
+--- a/pkgs/by-name/wi/windowchef/package.nix
++++ b/pkgs/by-name/wi/windowchef/package.nix
+@@ -6,7 +6,7 @@
+   libXrandr,
+   xcbutil,
+   xcbutilkeysyms,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbproto,
+ }:
+ 
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libXrandr
+     xcbutil
+     xcbutilkeysyms
+-    xcbutilwm
++    libxcb-wm
+     xcbproto
+   ];
+ 
+diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
+index 331274f75466..20d87cb6cb99 100644
+--- a/pkgs/by-name/xa/xarcan/package.nix
++++ b/pkgs/by-name/xa/xarcan/package.nix
+@@ -31,7 +31,7 @@
+   pkg-config,
+   systemd,
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xcbutilimage,
+   xkbcomp,
+   xkeyboard_config,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalPackages: rec {
+     pixman
+     systemd
+     xcbutil
+-    xcbutilwm
++    libxcb-wm
+     xcbutilimage
+     xkbcomp
+     xkeyboard_config
+diff --git a/pkgs/by-name/xd/xdo/package.nix b/pkgs/by-name/xd/xdo/package.nix
+index c7378e84ef1c..ba37370206b4 100644
+--- a/pkgs/by-name/xd/xdo/package.nix
++++ b/pkgs/by-name/xd/xdo/package.nix
 @@ -4,7 +4,7 @@
    fetchFromGitHub,
    libxcb,
    xcbutil,
--  xcb-util-cursor,
-+  libxcb-cursor,
+-  xcbutilwm,
++  libxcb-wm,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
      libxcb
+-    xcbutilwm
++    libxcb-wm
      xcbutil
--    xcb-util-cursor
-+    libxcb-cursor
    ];
  
-   installFlags = [ "PREFIX=$(out)" ];
-diff --git a/pkgs/by-name/wm/wmutils-libwm/package.nix b/pkgs/by-name/wm/wmutils-libwm/package.nix
-index 2ed91047c2bb..a14c1fc8f03f 100644
---- a/pkgs/by-name/wm/wmutils-libwm/package.nix
-+++ b/pkgs/by-name/wm/wmutils-libwm/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
+diff --git a/pkgs/by-name/xt/xtitle/package.nix b/pkgs/by-name/xt/xtitle/package.nix
+index 6c4893ac1836..c6c0d007b3b6 100644
+--- a/pkgs/by-name/xt/xtitle/package.nix
++++ b/pkgs/by-name/xt/xtitle/package.nix
+@@ -4,7 +4,7 @@
    fetchFromGitHub,
    libxcb,
--  xcb-util-cursor,
-+  libxcb-cursor,
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+   git,
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
      libxcb
--    xcb-util-cursor
-+    libxcb-cursor
-   ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
-diff --git a/pkgs/by-name/xm/xmoji/package.nix b/pkgs/by-name/xm/xmoji/package.nix
-index f1152d912ad8..06c4a6e318df 100644
---- a/pkgs/by-name/xm/xmoji/package.nix
-+++ b/pkgs/by-name/xm/xmoji/package.nix
-@@ -10,7 +10,7 @@
-   libXcursor,
-   xcbutilimage,
-   libxkbcommon,
--  xcb-util-cursor,
-+  libxcb-cursor,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libXcursor
-     libpng
-     libxkbcommon
--    xcb-util-cursor
-+    libxcb-cursor
+     git
      xcbutil
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   meta = {
+diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+index 9629ebc62bdc..bc3aff578674 100644
+--- a/pkgs/by-name/xv/xvfb/package.nix
++++ b/pkgs/by-name/xv/xvfb/package.nix
+@@ -24,7 +24,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xkbcomp,
+   xkeyboard-config,
+   xorgproto,
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
      xcbutilimage
+     xcbutilkeysyms
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+     xorgproto
+     xtrans
    ];
-diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
-index 98a31aff70d4..1a223e7496dc 100644
---- a/pkgs/by-name/xw/xwayland-satellite/package.nix
-+++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
-@@ -6,7 +6,7 @@
-   nix-update-script,
-   pkg-config,
-   rustPlatform,
--  xcb-util-cursor,
-+  libxcb-cursor,
-   xwayland,
-   withSystemd ? true,
- }:
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     libxcb
--    xcb-util-cursor
-+    libxcb-cursor
-   ];
- 
-   buildNoDefaultFeatures = true;
 diff --git a/pkgs/by-name/ya/yambar/package.nix b/pkgs/by-name/ya/yambar/package.nix
-index aba3516e2259..788c05c86834 100644
+index 788c05c86834..bbe16bc6462b 100644
 --- a/pkgs/by-name/ya/yambar/package.nix
 +++ b/pkgs/by-name/ya/yambar/package.nix
-@@ -22,7 +22,7 @@
-   wayland-protocols,
-   wayland-scanner,
+@@ -24,7 +24,7 @@
    xcbutil,
--  xcbutilcursor,
-+  libxcb-cursor,
+   libxcb-cursor,
    xcbutilerrors,
-   xcbutilwm,
+-  xcbutilwm,
++  libxcb-wm,
    waylandSupport ? true,
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals x11Support [
+   x11Support ? true,
+ }:
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
      xcbutil
--    xcbutilcursor
-+    libxcb-cursor
+     libxcb-cursor
      xcbutilerrors
-     xcbutilwm
-   ];
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index 8f059c4ecea5..efb7eb0c4804 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -29,7 +29,7 @@
-   wayland-protocols,
-   wayland-scanner,
-   wlroots,
--  xcbutilcursor,
-+  libxcb-cursor,
-   xcbutilwm,
-   xcffib,
-   nixosTests,
-@@ -89,7 +89,7 @@ buildPythonPackage (finalAttrs: {
-     "--config-setting=GOBJECT=${lib.getLib glib}/lib/libgobject-2.0.so"
-     "--config-setting=PANGO=${lib.getLib pango}/lib/libpango-1.0.so"
-     "--config-setting=PANGOCAIRO=${lib.getLib pango}/lib/libpangocairo-1.0.so"
--    "--config-setting=XCBCURSOR=${lib.getLib xcbutilcursor}/lib/libxcb-cursor.so"
-+    "--config-setting=XCBCURSOR=${lib.getLib libxcb-cursor}/lib/libxcb-cursor.so"
+-    xcbutilwm
++    libxcb-wm
    ];
  
-   dependencies = extraPackages ++ [
+   strictDeps = true;
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 0720a23b8936..4a218f751697 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -46,7 +46,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   zlib,
+   at-spi2-core,
+ 
+@@ -135,7 +135,7 @@ stdenv.mkDerivation (
+           xcbutilimage
+           xcbutilkeysyms
+           xcbutilrenderutil
+-          xcbutilwm
++          libxcb-wm
+         ]
+         ++ lib.optional libGLSupported libGL
+       );
+diff --git a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+index cdbe8f0740d1..26370795cbd2 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtbase/default.nix
+@@ -60,7 +60,7 @@
+   xcbutilimage,
+   xcbutilkeysyms,
+   xcbutilrenderutil,
+-  xcbutilwm,
++  libxcb-wm,
+   zlib,
+   at-spi2-core,
+   unixODBC,
+@@ -157,7 +157,7 @@ stdenv.mkDerivation rec {
+     xcbutilimage
+     xcbutilkeysyms
+     xcbutilrenderutil
+-    xcbutilwm
++    libxcb-wm
+     libxdmcp
+     libxtst
+     libxcb-cursor
+diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+index efb7eb0c4804..e7ed8e255fa8 100644
+--- a/pkgs/development/python-modules/qtile/default.nix
++++ b/pkgs/development/python-modules/qtile/default.nix
+@@ -30,7 +30,7 @@
+   wayland-scanner,
+   wlroots,
+   libxcb-cursor,
+-  xcbutilwm,
++  libxcb-wm,
+   xcffib,
+   nixosTests,
+   extraPackages ? [ ],
+@@ -112,7 +112,7 @@ buildPythonPackage (finalAttrs: {
+     libxkbcommon
+     wayland
+     wlroots
+-    xcbutilwm
++    libxcb-wm
+   ];
+ 
+   propagatedBuildInputs = [
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 4287ee5e00f6..de02a1038ddc 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -30,7 +30,7 @@
+   libdatrie,
+   xcbutilkeysyms,
+   xcbutil,
+-  xcbutilwm,
++  libxcb-wm,
+   xcb-imdkit,
+   libxkbfile,
+   nixosTests,
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+     libXdmcp
+     libxkbcommon
+     xcbutil
+-    xcbutilwm
++    libxcb-wm
+     xcbutilkeysyms
+     xcb-imdkit
+     xkeyboard_config
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 0d8613cddb98..18a6e7f8e01f 100644
+index 18a6e7f8e01f..42a1b4c30d2f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1906,7 +1906,9 @@ mapAliases {
-   wxGTK33 = wxwidgets_3_3; # Added 2025-07-20
-   xbrightness = throw "'xbrightness' has been removed as it is unmaintained"; # Added 2025-08-28
-   xbursttools = throw "'xbursttools' has been removed as it is broken and unmaintained upstream."; # Added 2025-06-12
-+  xcb-util-cursor = libxcb-cursor; # Added 2026-02-04
+@@ -1909,6 +1909,7 @@ mapAliases {
+   xcb-util-cursor = libxcb-cursor; # Added 2026-02-04
    xcb-util-cursor-HEAD = warnAlias "'xcb-util-cursor-HEAD' has been removed; use 'libxcb-cursor' instead" libxcb-cursor; # added 2026-01-12
-+  xcbutilcursor = libxcb-cursor; # Added 2026-02-04
+   xcbutilcursor = libxcb-cursor; # Added 2026-02-04
++  xcbutilwm = libxcb-wm; # Added 2026-02-04
    xcursorthemes = xcursor-themes; # Added 2026-01-19
    xdragon = throw "'xdragon' has been renamed to/replaced by 'dragon-drop'"; # Converted to throw 2025-10-27
    xf86_input_cmt = xf86-input-cmt; # Added 2025-12-12
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aad1e0e11834..113be95794e5 100644
+index 113be95794e5..09149d73317d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7852,8 +7852,6 @@ with pkgs;
-     libmagic = file;
-   };
- 
--  xcb-util-cursor = libxcb-cursor;
--
-   xgboostWithCuda = xgboost.override { cudaSupport = true; };
- 
-   zlib = callPackage ../development/libraries/zlib {
-@@ -8858,7 +8856,6 @@ with pkgs;
-   mkfontdir = mkfontscale;
-   xcbproto = xcb-proto;
-   xcbutil = libxcb-util;
--  xcbutilcursor = libxcb-cursor;
-   xcbutilerrors = libxcb-errors;
+@@ -8860,7 +8860,6 @@ with pkgs;
    xcbutilimage = libxcb-image;
    xcbutilkeysyms = libxcb-keysyms;
+   xcbutilrenderutil = libxcb-render-util;
+-  xcbutilwm = libxcb-wm;
+ 
+   zabbixFor = version: rec {
+     agent = (callPackages ../servers/monitoring/zabbix/agent.nix { }).${version};
