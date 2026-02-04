@@ -1,49 +1,45 @@
-From: "Vikingnope" <aidsch0605@outlook.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.221.5 -> 0.222.2
-Date: Wed, 04 Feb 2026 18:53:34 +0000
-Message-ID: <487011.patch.00c6f9c80c19@nixpkgs.nixlore.dev>
-In-Reply-To: <487011@nixpkgs.nixlore.dev>
-References: <487011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.7.2 -> 0.7.3
+Date: Wed, 04 Feb 2026 18:53:39 +0000
+Message-ID: <486826.c3849181814@nixpkgs.nixlore.dev>
+In-Reply-To: <486826@nixpkgs.nixlore.dev>
+References: <486826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487011/commits/00c6f9c80c1982d4c5c7d2369471f358b9951222
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486826#issuecomment-3849181814
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index f0c58f28b65e..e4a21c188a0e 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -106,7 +106,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.221.5";
-+  version = "0.222.2";
- 
-   outputs = [
-     "out"
-@@ -119,7 +119,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1q0nwNsPbckGivm9MAXvGX8/SC0ioQVEB93W7Zpobcs=";
-+    hash = "sha256-bxf/1vkKu5zu8iU3ayMidRyqVOtBQUkBEcYcb7s3sz0=";
-   };
- 
-   postPatch = ''
-@@ -139,7 +139,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm -r $out/git/*/candle-book/
-   '';
- 
--  cargoHash = "sha256-vmG90W+MNUZ+3IiLltr5ok7h6fP7WfS7gwy3LloIAIw=";
-+  cargoHash = "sha256-hj3jCb+mP9VXKmql/4ALvb568X7nkl2AYGNo0H2KRSA=";
- 
-   nativeBuildInputs = [
-     cmake
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486826`
+Commit: [`a78b0761ff4e827f45b5d9a74da70d99dca9eacb`](https://github.com/NixOS/nixpkgs/commit/a78b0761ff4e827f45b5d9a74da70d99dca9eacb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a78b0761ff4e827f45b5d9a74da70d99dca9eacb..pull/486826/head))
+Merge: [`f8774008eba12260058b685d13b7c86d27dec2d3`](https://github.com/NixOS/nixpkgs/commit/f8774008eba12260058b685d13b7c86d27dec2d3)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/21683790948
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- impala
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- impala
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
