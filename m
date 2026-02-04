@@ -1,99 +1,49 @@
 From: "Josh Godsiff" <josh.godsiff@corro.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] smithy-cli: init at version 1.67.0
-Date: Wed, 04 Feb 2026 03:56:44 +0000
-Message-ID: <486815.patch.12e0d78faf70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] maintainers: add joshgodsiff
+Date: Wed, 04 Feb 2026 03:56:45 +0000
+Message-ID: <486815.patch.d952111294ed@nixpkgs.nixlore.dev>
 In-Reply-To: <486815@nixpkgs.nixlore.dev>
 References: <486815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815/commits/12e0d78faf7090d779b7f5f5f93b1d1dc887ebd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815/commits/d952111294edbc97643242a9b7af7a93c2af3a27
 X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sm/smithy-cli/package.nix | 74 ++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/sm/smithy-cli/package.nix
+ maintainers/maintainer-list.nix        | 6 ++++++
+ pkgs/by-name/sm/smithy-cli/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 385f9323c3a0..d26571cb129d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12925,6 +12925,12 @@
+     github = "joshainglis";
+     githubId = 1281131;
+   };
++  joshgodsiff = {
++    name = "Josh Godsiff";
++    email = "josh.godsiff@gmail.com";
++    github = "joshgodsiff";
++    githubId = 145132;
++  };
+   joshheinrichs-shopify = {
+     name = "Josh Heinrichs";
+     email = "josh.heinrichs@shopify.com";
 diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
-new file mode 100644
-index 000000000000..0209ba2847fc
---- /dev/null
+index 0209ba2847fc..e0717ac0cace 100644
+--- a/pkgs/by-name/sm/smithy-cli/package.nix
 +++ b/pkgs/by-name/sm/smithy-cli/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  jdk17,
-+}:
-+
-+let
-+  version = "1.67.0";
-+
-+  sources = {
-+    x86_64-linux = {
-+      platform = "linux-x86_64";
-+      hash = "sha256-/qCxXC4uUfg10R5MeR7DrvUvAeTPJRt8z47SsAjN424=";
-+    };
-+    aarch64-linux = {
-+      platform = "linux-aarch64";
-+      hash = "sha256-8nat7tp9extvAU0VWIKQ88SGJC/lbt0G0NlIveteh1o=";
-+    };
-+    x86_64-darwin = {
-+      platform = "darwin-x86_64";
-+      hash = "sha256-K6v0o7xkRevwz47Y0PhQhFemzXvOp7Y0ggMRY9kS+iw=";
-+    };
-+    aarch64-darwin = {
-+      platform = "darwin-aarch64";
-+      hash = "sha256-XPFkVPpQjt2f6ifZxGbSTtmAltWpWdqPWlEkijvLio4=";
-+    };
-+  };
-+
-+  source =
-+    sources.${stdenvNoCC.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "smithy-cli";
-+  inherit version;
-+
-+  src = fetchzip {
-+    url = "https://github.com/smithy-lang/smithy/releases/download/${version}/smithy-cli-${source.platform}.zip";
-+    hash = source.hash;
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib
-+
-+    # Copy the launcher script
-+    cp bin/smithy $out/bin/smithy
-+    chmod +x $out/bin/smithy
-+
-+    # Copy lib directory (contains JARs and bundled JRE)
-+    cp -r lib/* $out/lib/
-+
-+    # Replace the bundled java with system java
-+    ln -sf ${jdk17}/bin/java $out/bin/java
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "CLI for the Smithy interface definition language (IDL)";
-+    homepage = "https://smithy.io/";
-+    changelog = "https://github.com/smithy-lang/smithy/releases/tag/${version}";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.asl20;
-+    mainProgram = "smithy";
-+    maintainers = [ ];
-+    platforms = lib.attrNames sources;
-+  };
-+}
+@@ -68,7 +68,7 @@ stdenvNoCC.mkDerivation {
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.asl20;
+     mainProgram = "smithy";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.joshgodsiff ];
+     platforms = lib.attrNames sources;
+   };
+ }
