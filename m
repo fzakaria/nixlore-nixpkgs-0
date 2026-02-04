@@ -1,50 +1,77 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome: 0.59 -> 0.60
-Date: Wed, 04 Feb 2026 02:16:11 +0000
-Message-ID: <486798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.59 -> 0.60
+Date: Wed, 04 Feb 2026 02:16:12 +0000
+Message-ID: <486798.patch.1e37efce361b@nixpkgs.nixlore.dev>
+In-Reply-To: <486798@nixpkgs.nixlore.dev>
+References: <486798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798/commits/1e37efce361b837b7c58889dd15ad5cd283b34ca
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/navidrome/navidrome/releases/tag/v0.60.0
-
-I'll revamp https://github.com/NixOS/nixpkgs/pull/424464 for the updated plugin framework, maybe someday we can merge it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486798
-base-commit: 64c8e2798f9a0171e98e8ad349a71ebd511fb98b
+ nixos/modules/services/audio/navidrome.nix |  3 ++-
+ pkgs/by-name/na/navidrome/package.nix      | 12 ++++++++----
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index 28f9dcdb365b..8fa7e6dc3db5 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -161,7 +161,8 @@ in
+             ];
+             RestrictRealtime = true;
+             LockPersonality = true;
+-            MemoryDenyWriteExecute = true;
++            # 0.60.0 Taglib introduces WASM JIT that requires this
++            MemoryDenyWriteExecute = false;
+             UMask = "0066";
+             ProtectHostname = true;
+           };
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index d1529a52d775..3e6e2d8c1592 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -19,23 +19,23 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "navidrome";
+-  version = "0.59.0";
++  version = "0.60.0";
+ 
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-YXyNnjaLgu4FXvgsbbzCOZRIuN96h+KDrXmJe1607JI=";
++    hash = "sha256-K7Cen0gADYQc0jxd2keBpTJlyQyuYL02j7/yiNtjZvQ=";
+   };
+ 
+-  vendorHash = "sha256-FFtTQuXb5GYxZmUiNjZNO6K8QYF0TLH4JU2JmAzZhqQ=";
++  vendorHash = "sha256-DCz/WKZXnZy109WgStCK7NJg8VpR3IJEaQZLMDXdegk=";
+ 
+   npmRoot = "ui";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     sourceRoot = "${finalAttrs.src.name}/ui";
+-    hash = "sha256-RTye1ZbxLqfkZUvV0NLN7wcRnri3sC5Lfi8RXVG1bLM=";
++    hash = "sha256-Z1kSRNSG1zeLA6rtbcTdLJnNWclsVTS5Xfc4D9M0dl4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -55,6 +55,10 @@ buildGoModule (finalAttrs: {
+     zlib
+   ];
+ 
++  excludedPackages = [
++    "plugins"
++  ];
++
+   ldflags = [
+     "-X github.com/navidrome/navidrome/consts.gitSha=${finalAttrs.src.rev}"
+     "-X github.com/navidrome/navidrome/consts.gitTag=v${finalAttrs.version}"
