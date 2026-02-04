@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
-Date: Wed, 04 Feb 2026 20:00:29 +0000
-Message-ID: <486983.r3753069307@nixpkgs.nixlore.dev>
-In-Reply-To: <486983@nixpkgs.nixlore.dev>
-References: <486983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
+Date: Wed, 04 Feb 2026 20:01:38 +0000
+Message-ID: <486997.c3849475524@nixpkgs.nixlore.dev>
+In-Reply-To: <486997@nixpkgs.nixlore.dev>
+References: <486997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983#pullrequestreview-3753069307
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#issuecomment-3849475524
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
-I left a small change request
+I am breaking this up into commits a bit more.
