@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qcodes-contrib-drivers: 0.23.0 -> 0.24.0
-Date: Wed, 04 Feb 2026 08:13:36 +0000
-Message-ID: <486851.patch.23ba66061a30@nixpkgs.nixlore.dev>
-In-Reply-To: <486851@nixpkgs.nixlore.dev>
-References: <486851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 1.14.1 -> 1.15.0
+Date: Wed, 04 Feb 2026 08:15:10 +0000
+Message-ID: <486615.c3845991937@nixpkgs.nixlore.dev>
+In-Reply-To: <486615@nixpkgs.nixlore.dev>
+References: <486615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486851/commits/23ba66061a309daf1473ea28d96d40104bfc8725
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486615#issuecomment-3845991937
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qcodes-contrib-drivers/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Would you like to be a maintainer of this package?
 
-diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-index 7779e3c04cca..89f14ce5782d 100644
---- a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-+++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "qcodes-contrib-drivers";
--  version = "0.23.0";
-+  version = "0.24.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "QCoDeS";
-     repo = "Qcodes_contrib_drivers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m2idBaQl2OVhrY5hcLTeXY6BycGf0ufa/ySgxaU2L/4=";
-+    hash = "sha256-8XEiBA+WHXrKczvXDIe4033U8JNLatxnHbsBZDorSC4=";
-   };
- 
-   build-system = [
+Yep! I’d be happy to help maintain this package.
+Thanks for the offer! I’ll add the maintainer change to this PR shortly.
