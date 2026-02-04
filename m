@@ -1,30 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
-Date: Wed, 04 Feb 2026 17:34:00 +0000
-Message-ID: <486972.rc2765171219@nixpkgs.nixlore.dev>
-In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
-References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.15 -> 2.21.19
+Date: Wed, 04 Feb 2026 17:34:01 +0000
+Message-ID: <486988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r2765171219
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-KE/kMB620+Eksq21uaqzEeoQVIlJN2cEEkJVh9/ccBE=";
-> +  };
-> +
-> +  pnpmDeps = fetchPnpmDeps {
-> +    inherit (finalAttrs) pname version src;
-> +    pnpm = pnpm_9;
-> +    fetcherVersion = 1;
+Bot-based backport to `release-25.11`, triggered by a label in #486292.
 
-is there a reason why you are using `fetcherVersion = 1`? This is the nixpkgs fetcher version, not the pnpm fetch. Since this is a greenfield package setting it to the latest should be fine. 
-```suggestion
-    fetcherVersion = 3;
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486988
+base-commit: d832bcb049ba9d13a263501f32d09f3fda580cc1
