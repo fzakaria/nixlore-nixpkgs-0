@@ -1,27 +1,28 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
-Date: Wed, 04 Feb 2026 19:30:31 +0000
-Message-ID: <486589.rc2765659774@nixpkgs.nixlore.dev>
-In-Reply-To: <486589.rc2765480890@nixpkgs.nixlore.dev>
-References: <486589@nixpkgs.nixlore.dev> <486589.rc2765480890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] impala: 0.7.2 -> 0.7.3
+Date: Wed, 04 Feb 2026 19:30:34 +0000
+Message-ID: <486826.c3849343312@nixpkgs.nixlore.dev>
+In-Reply-To: <486826@nixpkgs.nixlore.dev>
+References: <486826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2765659774
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486826#issuecomment-3849343312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  {
-> +    pname = "forgejo-mcp";
-> +    version = "2.8.0";
-> +
-> +    src = fetchFromCodeberg {
-> +      owner = "goern";
-> +      repo = "forgejo-mcp";
-> +      rev = tag;
+@saadndm wants to merge this PR.
 
-I believe we are supposed to use rev instead of tag
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: saadndm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saadndm is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
