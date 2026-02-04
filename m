@@ -1,15 +1,16 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.59 -> 0.60
-Date: Wed, 04 Feb 2026 13:17:07 +0000
-Message-ID: <486798.c3847404104@nixpkgs.nixlore.dev>
-In-Reply-To: <486798@nixpkgs.nixlore.dev>
-References: <486798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.2.1 -> 2026.2.2
+Date: Wed, 04 Feb 2026 13:17:17 +0000
+Message-ID: <486690.c3847405146@nixpkgs.nixlore.dev>
+In-Reply-To: <486690@nixpkgs.nixlore.dev>
+References: <486690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798#issuecomment-3847404104
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486690#issuecomment-3847405146
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DieracDelta looks like your builder is missing the cpu type for aarch64 based on the error
+A new version was just published. https://github.com/jdx/mise/releases/tag/v2026.2.3
+Is is better to merge each bump by itself, or to go to the latest directly with this pr ?
