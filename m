@@ -1,16 +1,27 @@
-From: "d4g" <d4g@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/nextcloud-notify=5Fpush:_assert_that_not_?= =?utf-8?q?the_sqlite_db_backend_is=E2=80=A6?=
-Date: Wed, 04 Feb 2026 00:23:36 +0000
-Message-ID: <478869.c3844528774@nixpkgs.nixlore.dev>
-In-Reply-To: <478869@nixpkgs.nixlore.dev>
-References: <478869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
+Date: Wed, 04 Feb 2026 05:23:13 +0000
+Message-ID: <478650.rc2762260138@nixpkgs.nixlore.dev>
+In-Reply-To: <478650.patch.6f9dccc89ff8@nixpkgs.nixlore.dev>
+References: <478650@nixpkgs.nixlore.dev> <478650.patch.6f9dccc89ff8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478869#issuecomment-3844528774
-X-GitHub-Login: d4g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#discussion_r2762260138
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As i commented - according to upstream, sqlite support is *NOT* only for testing, but also for minimal installations.
-https://docs.nextcloud.com/server/33/admin_manual/installation/system_requirements.html#server
+> diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
+> @@ -0,0 +1,217 @@
+> [...]
+> +  # On Linux, let CMake + wrapQtAppsHook install/wrap "mscore", then rename it
+> +  # and adjust the .desktop file so it doesn't clash with the main musescore package.
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    mv "$out/bin/mscore" "$out/bin/mscore-evo"
+> +
+> +    # 2) Fix desktop entry to point to mscore-evo and avoid ID clash
+> +    desktop="$out/share/applications/mscore.desktop"
+> +    substitute "$desktop" "$out/share/applications/mscore-evo.desktop" \
+
+remove $desktop after this
