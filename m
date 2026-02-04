@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
-Date: Wed, 04 Feb 2026 06:52:03 +0000
-Message-ID: <486294.c3845694705@nixpkgs.nixlore.dev>
-In-Reply-To: <486294@nixpkgs.nixlore.dev>
-References: <486294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.todoist-api-python: 2.1.7 -> 3.2.1
+Date: Wed, 04 Feb 2026 06:52:26 +0000
+Message-ID: <486400.merged.1770187946@nixpkgs.nixlore.dev>
+In-Reply-To: <486400@nixpkgs.nixlore.dev>
+References: <486400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#issuecomment-3845694705
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486400
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given this is my first time making changes to the NixOS manual, if I missed anything, please let me know!
+Merged into wip-home-assistant as 697e2aedd08304a195ecbf8793721631a708b493.
