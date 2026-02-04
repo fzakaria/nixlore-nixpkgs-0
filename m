@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.25 -> 2.1.29
-Date: Wed, 04 Feb 2026 06:53:33 +0000
-Message-ID: <486337.closed.1770188013@nixpkgs.nixlore.dev>
-In-Reply-To: <486337@nixpkgs.nixlore.dev>
-References: <486337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [25.11] luaPackages.image-nvim: 1.3.0-1 -> 1.4.0
+Date: Wed, 04 Feb 2026 06:54:33 +0000
+Message-ID: <486451.merged.1770188073@nixpkgs.nixlore.dev>
+In-Reply-To: <486451@nixpkgs.nixlore.dev>
+References: <486451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486337
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486451
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as b1c5615568f0733b675add8a824be475f088b19f.
