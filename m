@@ -1,12 +1,12 @@
 From: "Andrea Ciceri" <andrea.ciceri@autistici.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] simplebluez: rename from simpleBluez
-Date: Wed, 04 Feb 2026 10:22:54 +0000
-Message-ID: <486879.patch.a747d5bcdbae@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] zmkbatx: rename from zmkBATx
+Date: Wed, 04 Feb 2026 10:22:55 +0000
+Message-ID: <486879.patch.d0d4254e2557@nixpkgs.nixlore.dev>
 In-Reply-To: <486879@nixpkgs.nixlore.dev>
 References: <486879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486879/commits/a747d5bcdbaece5bc2383205e1814b47594c8586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486879/commits/d0d4254e25570bbda83250c7b6efbb5d408244a7
 X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,157 +14,162 @@ Content-Transfer-Encoding: 8bit
 
 Rename to lowercase to fit package naming conventions
 ---
- pkgs/by-name/si/simpleBluez/package.nix | 47 -------------------------
- pkgs/by-name/si/simplebluez/package.nix | 47 +++++++++++++++++++++++++
- pkgs/by-name/zm/zmkBATx/package.nix     |  6 ++--
- pkgs/top-level/aliases.nix              |  1 +
- 4 files changed, 51 insertions(+), 50 deletions(-)
- delete mode 100644 pkgs/by-name/si/simpleBluez/package.nix
- create mode 100644 pkgs/by-name/si/simplebluez/package.nix
+ pkgs/by-name/zm/zmkBATx/package.nix | 64 -----------------------------
+ pkgs/by-name/zm/zmkbatx/package.nix | 64 +++++++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix          |  1 +
+ 3 files changed, 65 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/by-name/zm/zmkBATx/package.nix
+ create mode 100644 pkgs/by-name/zm/zmkbatx/package.nix
 
-diff --git a/pkgs/by-name/si/simpleBluez/package.nix b/pkgs/by-name/si/simpleBluez/package.nix
+diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
 deleted file mode 100644
-index ce34edefc01e..000000000000
---- a/pkgs/by-name/si/simpleBluez/package.nix
+index 449ce0c9ed78..000000000000
+--- a/pkgs/by-name/zm/zmkBATx/package.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
+@@ -1,64 +0,0 @@
 -{
 -  stdenv,
 -  fetchFromGitHub,
--  cmake,
+-  lib,
+-  qt6,
 -  pkg-config,
 -  dbus,
--  fmt_9,
--  lib,
+-  simplebluez,
+-  simpledbus,
 -}:
+-let
+-  # zmkBATx is incompatible against the new ABI
+-  simplebluez' = simplebluez.overrideAttrs rec {
+-    version = "0.7.3";
+-    src = fetchFromGitHub {
+-      owner = "OpenBluetoothToolbox";
+-      repo = "SimpleBLE";
+-      rev = "v${version}";
+-      hash = "sha256-CPBdPnBeQ0c3VjSX0Op6nCHF3w0MdXGULbk1aavr+LM=";
+-    };
+-  };
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "simpleBluez";
+-  pname = "zmkBATx";
 -
--  version = "0.11.0";
+-  version = "1.0.1";
 -
 -  src = fetchFromGitHub {
--    owner = "OpenBluetoothToolbox";
--    repo = "SimpleBLE";
+-    owner = "mh4x0f";
+-    repo = "zmkBATx";
 -    rev = "v${finalAttrs.version}";
--    hash = "sha256-SWZdVWBC8udwkn195FdvsXSniMtzd8+WfnMsARLYSQ4=";
+-    hash = "sha256-xbiwRHVTuaZDH3RZlMK2CpKBThtS8g6q5r3C+OccDZg=";
 -  };
 -
--  outputs = [
--    "out"
--    "dev"
--  ];
--
--  sourceRoot = "${finalAttrs.src.name}/simplebluez";
--
--  cmakeFlags = [ "-DLIBFMT_LOCAL_PATH=${fmt_9.src}" ];
--
 -  nativeBuildInputs = [
--    cmake
+-    qt6.wrapQtAppsHook
 -    pkg-config
+-    qt6.qmake
 -  ];
 -
 -  buildInputs = [
--    dbus
+-    qt6.qtbase
+-    qt6.qtconnectivity
+-    dbus.lib
+-    simpledbus
+-    simplebluez'
 -  ];
 -
+-  postPatch = ''
+-    substituteInPlace zmkBATx.pro --replace-fail "/usr/include/dbus-1.0" "${dbus.dev}/include/dbus-1.0"
+-    substituteInPlace zmkBATx.pro --replace-fail "/usr/lib/x86_64-linux-gnu/dbus-1.0/include" "${dbus.lib}/lib/dbus-1.0/include"
+-  '';
+-
 -  meta = {
--    description = "C++ abstraction layer for BlueZ over DBus";
--    homepage = "https://github.com/OpenBluetoothToolbox/SimpleBLE";
--    license = lib.licenses.gpl3Only;
+-    description = "Battery monitoring for ZMK split keyboards";
+-    longDescription = "Opensource tool for peripheral battery monitoring zmk split keyboard over BLE for linux.";
+-    homepage = "https://github.com/mh4x0f/zmkBATx";
+-    changelog = "https://github.com/mh4x0f/zmkBATx/releases/tag/${finalAttrs.src.rev}";
+-    license = lib.licenses.mit;
+-    mainProgram = "zmkbatx";
 -    platforms = lib.platforms.linux;
 -    maintainers = with lib.maintainers; [ aciceri ];
 -  };
 -})
-diff --git a/pkgs/by-name/si/simplebluez/package.nix b/pkgs/by-name/si/simplebluez/package.nix
+diff --git a/pkgs/by-name/zm/zmkbatx/package.nix b/pkgs/by-name/zm/zmkbatx/package.nix
 new file mode 100644
-index 000000000000..7d61526657de
+index 000000000000..c3ef149ed40e
 --- /dev/null
-+++ b/pkgs/by-name/si/simplebluez/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/zm/zmkbatx/package.nix
+@@ -0,0 +1,64 @@
 +{
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  lib,
++  qt6,
 +  pkg-config,
 +  dbus,
-+  fmt_9,
-+  lib,
++  simplebluez,
++  simpledbus,
 +}:
++let
++  # zmkBATx is incompatible against the new ABI
++  simplebluez' = simplebluez.overrideAttrs rec {
++    version = "0.7.3";
++    src = fetchFromGitHub {
++      owner = "OpenBluetoothToolbox";
++      repo = "SimpleBLE";
++      rev = "v${version}";
++      hash = "sha256-CPBdPnBeQ0c3VjSX0Op6nCHF3w0MdXGULbk1aavr+LM=";
++    };
++  };
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "simplebluez";
++  pname = "zmkbatx";
 +
-+  version = "0.11.0";
++  version = "1.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "OpenBluetoothToolbox";
-+    repo = "SimpleBLE";
++    owner = "mh4x0f";
++    repo = "zmkBATx";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-SWZdVWBC8udwkn195FdvsXSniMtzd8+WfnMsARLYSQ4=";
++    hash = "sha256-xbiwRHVTuaZDH3RZlMK2CpKBThtS8g6q5r3C+OccDZg=";
 +  };
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  sourceRoot = "${finalAttrs.src.name}/simplebluez";
-+
-+  cmakeFlags = [ "-DLIBFMT_LOCAL_PATH=${fmt_9.src}" ];
-+
 +  nativeBuildInputs = [
-+    cmake
++    qt6.wrapQtAppsHook
 +    pkg-config
++    qt6.qmake
 +  ];
 +
 +  buildInputs = [
-+    dbus
++    qt6.qtbase
++    qt6.qtconnectivity
++    dbus.lib
++    simpledbus
++    simplebluez'
 +  ];
 +
++  postPatch = ''
++    substituteInPlace zmkBATx.pro --replace-fail "/usr/include/dbus-1.0" "${dbus.dev}/include/dbus-1.0"
++    substituteInPlace zmkBATx.pro --replace-fail "/usr/lib/x86_64-linux-gnu/dbus-1.0/include" "${dbus.lib}/lib/dbus-1.0/include"
++  '';
++
 +  meta = {
-+    description = "C++ abstraction layer for BlueZ over DBus";
-+    homepage = "https://github.com/OpenBluetoothToolbox/SimpleBLE";
-+    license = lib.licenses.gpl3Only;
++    description = "Battery monitoring for ZMK split keyboards";
++    longDescription = "Opensource tool for peripheral battery monitoring zmk split keyboard over BLE for linux.";
++    homepage = "https://github.com/mh4x0f/zmkBATx";
++    changelog = "https://github.com/mh4x0f/zmkBATx/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.mit;
++    mainProgram = "zmkbatx";
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ aciceri ];
 +  };
 +})
-diff --git a/pkgs/by-name/zm/zmkBATx/package.nix b/pkgs/by-name/zm/zmkBATx/package.nix
-index c715bc24d0d5..449ce0c9ed78 100644
---- a/pkgs/by-name/zm/zmkBATx/package.nix
-+++ b/pkgs/by-name/zm/zmkBATx/package.nix
-@@ -5,12 +5,12 @@
-   qt6,
-   pkg-config,
-   dbus,
--  simpleBluez,
-+  simplebluez,
-   simpledbus,
- }:
- let
-   # zmkBATx is incompatible against the new ABI
--  simpleBluez' = simpleBluez.overrideAttrs rec {
-+  simplebluez' = simplebluez.overrideAttrs rec {
-     version = "0.7.3";
-     src = fetchFromGitHub {
-       owner = "OpenBluetoothToolbox";
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtconnectivity
-     dbus.lib
-     simpledbus
--    simpleBluez'
-+    simplebluez'
-   ];
- 
-   postPatch = ''
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 828c2207e76c..c428977c9628 100644
+index c428977c9628..d583ce391778 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1726,6 +1726,7 @@ mapAliases {
-   siduck76-st = throw "'siduck76-st' has been renamed to/replaced by 'st-snazzy'"; # Converted to throw 2025-10-27
-   sierra-breeze-enhanced = throw "'sierra-breeze-enhanced' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
-   signal-desktop-source = throw "'signal-desktop-source' has been renamed to/replaced by 'signal-desktop'"; # Converted to throw 2025-10-27
-+  simpleBluez = warnAlias "'simpleBluez' has been renamed to 'simplebluez'" simplebluez; # Added 2026-02-18
-   simpleDBus = warnAlias "'simpleDBus' has been renamed to 'simpledbus'" simpledbus; # Added 2026-02-12
-   simplesamlphp = throw "'simplesamlphp' was removed because it was unmaintained in nixpkgs"; # Added 2025-10-17
-   simpleTpmPk11 = warnAlias "'simpleTpmPk11' has been renamed to 'simple-tpm-pk11'" simple-tpm-pk11; # Added 2026-02-12
+@@ -2391,6 +2391,7 @@ mapAliases {
+   zigbee2mqtt_2 = zigbee2mqtt; # Added 2025-08-11
+   zinc = throw "'zinc' has been renamed to/replaced by 'zincsearch'"; # Converted to throw 2025-10-27
+   zint = throw "'zint' has been renamed to/replaced by 'zint-qt'"; # Converted to throw 2025-10-27
++  zmkBATx = warnAlias "'zmkBATx' has been renamed to 'zmkbatx'" zmkbatx; # Added 2026-02-18
+   zombietrackergps = throw "'zombietrackergps' has been dropped, as it depends on KDE Gear 5 and is unmaintained"; # Added 2025-08-20
+   zotero_7 = throw "'zotero_7' has been renamed to/replaced by 'zotero'"; # Added 2025-12-09
+   zotify = throw "zotify has been removed due to lack of upstream maintenance"; # Added 2025-09-26
