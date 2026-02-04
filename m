@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adminneo: fix adminer devenv service when using adminneo pkg
-Date: Wed, 04 Feb 2026 17:09:14 +0000
-Message-ID: <486883.closed.1770224954@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 17:09:17 +0000
+Message-ID: <486883.reopened.1770224957@nixpkgs.nixlore.dev>
 In-Reply-To: <486883@nixpkgs.nixlore.dev>
 References: <486883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
