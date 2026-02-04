@@ -1,51 +1,23 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noaa-apt: 1.4.0 -> 1.4.1
-Date: Wed, 04 Feb 2026 15:18:04 +0000
-Message-ID: <486932.c3848058910@nixpkgs.nixlore.dev>
-In-Reply-To: <486932@nixpkgs.nixlore.dev>
-References: <486932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: migrate to by-name
+Date: Wed, 04 Feb 2026 15:19:13 +0000
+Message-ID: <486941.rc2764547766@nixpkgs.nixlore.dev>
+In-Reply-To: <486941.patch.1711fcc6770e@nixpkgs.nixlore.dev>
+References: <486941@nixpkgs.nixlore.dev> <486941.patch.1711fcc6770e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486932#issuecomment-3848058910
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486941#discussion_r2764547766
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gn/gnome-extensions-cli/package.nix b/pkgs/by-name/gn/gnome-extensions-cli/package.nix
+> @@ -26,7 +19,7 @@ buildPythonApplication rec {
+>  
+>    nativeBuildInputs = [
+>      gobject-introspection
+> -    poetry-core
+> +    python3Packages.poetry-core
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 486932`
-Commit: [`3d9610280f0fec91c46bd48d5e80d322df0218be`](https://github.com/NixOS/nixpkgs/commit/3d9610280f0fec91c46bd48d5e80d322df0218be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9610280f0fec91c46bd48d5e80d322df0218be..pull/486932/head))
-Merge: [`fee1f4a0c0e22163ba5fef49441b68307f83bc57`](https://github.com/NixOS/nixpkgs/commit/fee1f4a0c0e22163ba5fef49441b68307f83bc57)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/21676566762
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noaa-apt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- noaa-apt
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- noaa-apt
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- noaa-apt
+Consider moving poetry-core to `build-system`.
