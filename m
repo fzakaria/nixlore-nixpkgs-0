@@ -1,52 +1,89 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Vikingnope" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: specify electron version
-Date: Wed, 04 Feb 2026 08:58:00 +0000
-Message-ID: <486865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: specify electron version
+Date: Wed, 04 Feb 2026 08:58:01 +0000
+Message-ID: <486865.patch.0f06b79ea2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <486865@nixpkgs.nixlore.dev>
+References: <486865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486865/commits/0f06b79ea2e90d160e9bf21b64616be4b402fd7f
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the `vesktop` package definition to use `electron_40` instead of the previously used `electron` version, and introduces a check to ensure the Electron version in the Nix expression matches the one specified in `package.json`. It also adds `jq` as a build input to facilitate this validation.
-
-This PR came after I noticed that `vesktop` on my pc tends to use already preinstalled `electron` versions that do not match the one's used by `vesktop` itself.
-
-https://github.com/user-attachments/assets/9c25db87-9d79-4c39-8072-9ca5fd56a5c2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486865
-base-commit: 23568aaa7d2824b5a481967b1c80a9c9829ba540
+ pkgs/by-name/ve/vesktop/package.nix | 32 ++++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 775c186e145d..41508c70122f 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -8,7 +8,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   vencord,
+-  electron,
++  electron_40,
+   libicns,
+   pipewire,
+   libpulseaudio,
+@@ -17,6 +17,7 @@
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   nodejs,
++  jq,
+   nix-update-script,
+   withTTS ? true,
+   withMiddleClickScroll ? false,
+@@ -24,6 +25,9 @@
+   # letting vesktop manage it's own version
+   withSystemVencord ? false,
+ }:
++let
++  electron = electron_40;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+   version = "1.6.4";
+@@ -51,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+     pnpmConfigHook
+     pnpm_10
++    jq
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     # vesktop uses venmic, which is a shipped as a prebuilt node module
+@@ -89,15 +94,22 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   # electron builds must be writable
+-  preBuild =
+-    lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      cp -r ${electron.dist}/Electron.app .
+-      chmod -R u+w Electron.app
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isLinux ''
+-      cp -r ${electron.dist} electron-dist
+-      chmod -R u+w electron-dist
+-    '';
++  preBuild = ''
++    # Validate electron version matches upstream package.json
++    if [ "`jq -r '.devDependencies.electron' < package.json | cut -d. -f1 | tr -d '^'`" != "${lib.versions.major electron.version}" ]
++    then
++      echo "ERROR: electron version mismatch between package.json and nixpkgs"
++      exit 1
++    fi
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    cp -r ${electron.dist}/Electron.app .
++    chmod -R u+w Electron.app
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    cp -r ${electron.dist} electron-dist
++    chmod -R u+w electron-dist
++  '';
+ 
+   buildPhase = ''
+     runHook preBuild
