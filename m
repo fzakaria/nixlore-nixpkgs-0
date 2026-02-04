@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inkscape: Add missing dependencies
-Date: Wed, 04 Feb 2026 07:29:08 +0000
-Message-ID: <474995.c3845806912@nixpkgs.nixlore.dev>
-In-Reply-To: <474995@nixpkgs.nixlore.dev>
-References: <474995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morse_cli: init at 1.16.4
+Date: Wed, 04 Feb 2026 15:31:57 +0000
+Message-ID: <475017.rc2764612414@nixpkgs.nixlore.dev>
+In-Reply-To: <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
+References: <475017@nixpkgs.nixlore.dev> <475017.patch.715e1b2e1aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474995#issuecomment-3845806912
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475017#discussion_r2764612414
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #486839
+> diff --git a/pkgs/by-name/mo/morse_cli/package.nix b/pkgs/by-name/mo/morse_cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  openssl,
+> +  libnl,
+> +  zstd,
+> +  libusb1,
+> +  pkg-config,
+> +  pkgconf,
+
+nitpick: unused.
