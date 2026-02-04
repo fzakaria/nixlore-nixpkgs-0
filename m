@@ -1,12 +1,12 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
-Date: Wed, 04 Feb 2026 10:47:55 +0000
-Message-ID: <482632.rc2763372544@nixpkgs.nixlore.dev>
-In-Reply-To: <482632.rc2759693669@nixpkgs.nixlore.dev>
-References: <482632@nixpkgs.nixlore.dev> <482632.rc2759693669@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 10:48:06 +0000
+Message-ID: <482632.rc2763373333@nixpkgs.nixlore.dev>
+In-Reply-To: <482632.rc2759695339@nixpkgs.nixlore.dev>
+References: <482632@nixpkgs.nixlore.dev> <482632.rc2759695339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#discussion_r2763372544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#discussion_r2763373333
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/klayout/default.nix b/pkgs/development/python-modules/klayout/default.nix
 > @@ -1,50 +1,59 @@
 > [...]
-> +  zlib,
->  }:
+> +    rev = "v${version}";
+> +    hash = "sha256-WigRictn6CxOPId2YitlEm43vEw+dSRWdoareD9HtMc=";
+>    };
 >  
->  buildPythonPackage rec {
->    pname = "klayout";
-> -  version = "0.30.4.post1";
-> -  pyproject = true;
-> +  version = "0.30.5";
+> -  build-system = [
+> -    cython
+> +  nativeBuildInputs = [
+>      setuptools
 
 Done.
