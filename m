@@ -1,39 +1,21 @@
-From: "Karl Beecken" <karl@beecken.berlin>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2026.1.3 -> 2026.1.4
-Date: Wed, 04 Feb 2026 21:59:44 +0000
-Message-ID: <487053.patch.fa2186da92d3@nixpkgs.nixlore.dev>
-In-Reply-To: <487053@nixpkgs.nixlore.dev>
-References: <487053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentrack: fix desktop icon & window title
+Date: Wed, 04 Feb 2026 22:00:03 +0000
+Message-ID: <486900.c3849963513@nixpkgs.nixlore.dev>
+In-Reply-To: <486900@nixpkgs.nixlore.dev>
+References: <486900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487053/commits/fa2186da92d36376604e20162db57effdb0863a1
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486900#issuecomment-3849963513
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/esphome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmm, yeah, without your patch looking glass reports an empty `wm_class`. I'm guessing is that's why `startupWMClass` won't work. Might be worth reporting upstream.
 
-diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
-index c0edfc6bfcbe..dbf958a64a7e 100644
---- a/pkgs/by-name/es/esphome/package.nix
-+++ b/pkgs/by-name/es/esphome/package.nix
-@@ -33,14 +33,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2026.1.3";
-+  version = "2026.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "esphome";
-     tag = version;
--    hash = "sha256-Y9n8nwHQeU7rWwgIXu93ufP1dTDIhJbSWPAnYVA3ZdI=";
-+    hash = "sha256-j7PlHGLBY9M5jxzvOt6H+zr3nCNPpM/FCMLgevt6MnM=";
-   };
- 
-   patches = [
+I'm getting a new warning when running opentrack with the patch, though:
+
+```
+WARN Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID")
+```
