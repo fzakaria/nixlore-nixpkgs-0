@@ -1,27 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
-Date: Wed, 04 Feb 2026 17:31:35 +0000
-Message-ID: <486972.rc2765158071@nixpkgs.nixlore.dev>
-In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
-References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.11 -> 2.16.12
+Date: Wed, 04 Feb 2026 17:32:43 +0000
+Message-ID: <486987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r2765158071
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    patchelf
-> +  ];
-> +
-> +  buildInputs = [ nodejs ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    NODE_ENV="production" pnpm run build
+Bot-based backport to `release-25.11`, triggered by a label in #486293.
 
-I'd recommend moving `NODE_ENV` to `env.NODE_ENV` instead
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486987
+base-commit: d832bcb049ba9d13a263501f32d09f3fda580cc1
