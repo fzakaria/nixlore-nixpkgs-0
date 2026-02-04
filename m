@@ -1,31 +1,19 @@
-From: "Marius DAVID" <git@mariusdavid.fr>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.redbaron: disable failing test
-Date: Wed, 04 Feb 2026 17:13:25 +0000
-Message-ID: <486978.patch.1acb6191d574@nixpkgs.nixlore.dev>
-In-Reply-To: <486978@nixpkgs.nixlore.dev>
-References: <486978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_25: 1.25.6 -> 1.25.7
+Date: Wed, 04 Feb 2026 17:15:52 +0000
+Message-ID: <486964.r3752294106@nixpkgs.nixlore.dev>
+In-Reply-To: <486964@nixpkgs.nixlore.dev>
+References: <486964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486978/commits/1acb6191d5741283a4f799a6951e2f22f243535d
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486964#pullrequestreview-3752294106
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/redbaron/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/redbaron/default.nix b/pkgs/development/python-modules/redbaron/default.nix
-index 2e8a90f8eef5..46b210956c46 100644
---- a/pkgs/development/python-modules/redbaron/default.nix
-+++ b/pkgs/development/python-modules/redbaron/default.nix
-@@ -23,6 +23,8 @@ buildPythonPackage rec {
-     rm tests/test_bounding_box.py
-   ''; # error about fixtures
- 
-+  disabledTests = [ "test_no_pygments" ]; # some tests about formatting of the help message
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
