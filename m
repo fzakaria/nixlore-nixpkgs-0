@@ -1,17 +1,15 @@
-From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curlFull: option --dns-servers: the installed libcurl version does not support this
-Date: Wed, 04 Feb 2026 04:24:00 +0000
-Message-ID: <451543.c3845168606@nixpkgs.nixlore.dev>
-In-Reply-To: <451543@nixpkgs.nixlore.dev>
-References: <451543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 11.0.1 -> 13.1.0
+Date: Wed, 04 Feb 2026 23:08:36 +0000
+Message-ID: <451327.merged.1770246516@nixpkgs.nixlore.dev>
+In-Reply-To: <451327@nixpkgs.nixlore.dev>
+References: <451327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451543#issuecomment-3845168606
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451327
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c-ares support has been removed again because it was causing issues in Nixpkgs: https://github.com/NixOS/nixpkgs/pull/462692
-
-You can get the option back by using `nix-shell -p "curlFull.override { c-aresSupport = true; }"`
+Merged into master as a5eef4aa1c1b1a6b6755fe024165ab2927a8ba97.
