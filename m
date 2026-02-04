@@ -1,47 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "timblaktu" <timblaktu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] sudo-rs: 0.2.11 -> 0.2.12
-Date: Wed, 04 Feb 2026 01:06:40 +0000
-Message-ID: <486788.patch.ded7c0dd594a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] [Backport release-25.11] sudo-rs: 0.2.11 -> 0.2.12 (#488832)
+Date: Wed, 04 Feb 2026 01:06:41 +0000
+Message-ID: <486788.patch.3346ca3c2620@nixpkgs.nixlore.dev>
 In-Reply-To: <486788@nixpkgs.nixlore.dev>
 References: <486788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/ded7c0dd594aaa98634ea863724f6a0a19cd4c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/3346ca3c26209bc9ffbe9fcfd7ff766373be401a
 X-GitHub-Login: timblaktu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.12
-Diff:
-https://github.com/trifectatechfoundation/sudo-rs/compare/v0.2.11...v0.2.12
-(cherry picked from commit 9521943d7adf3d974ab14cb14e102221a3e45b7e)
----
- pkgs/by-name/su/sudo-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-index f112b9b1309a..3814ea01a8d3 100644
---- a/pkgs/by-name/su/sudo-rs/package.nix
-+++ b/pkgs/by-name/su/sudo-rs/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sudo-rs";
--  version = "0.2.11";
-+  version = "0.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "trifectatechfoundation";
-     repo = "sudo-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F1JwVP2GDzKCfiJXh8PXTBghNwWeD8a+TMiEaPx6wGg=";
-+    hash = "sha256-VTqjsbd5CsvsNEItl8tTWnfyKHZVlYQpOQXpah68VH8=";
-   };
- 
--  cargoHash = "sha256-6NhyPdOAk2va8Vibsfpfq3xGLIzDBRmqxj4bZhQT9bY=";
-+  cargoHash = "sha256-2h7ObKcrhtbJyoIinA1sawfpbY3Kt/8tEyZzjEdSQBI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 3346ca3c26209bc9ffbe9fcfd7ff766373be401a is a merge and has no patch of its own.]
