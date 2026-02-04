@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.6 -> 1.25.7
-Date: Wed, 04 Feb 2026 17:15:52 +0000
-Message-ID: <486964.r3752294106@nixpkgs.nixlore.dev>
-In-Reply-To: <486964@nixpkgs.nixlore.dev>
-References: <486964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl2-compat: 2.32.62 -> 2.32.64
+Date: Wed, 04 Feb 2026 17:18:08 +0000
+Message-ID: <486910.closed.1770225488@nixpkgs.nixlore.dev>
+In-Reply-To: <486910@nixpkgs.nixlore.dev>
+References: <486910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486964#pullrequestreview-3752294106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486910
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed without merging.
