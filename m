@@ -1,29 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
-Date: Wed, 04 Feb 2026 17:37:02 +0000
-Message-ID: <486972.rc2765184506@nixpkgs.nixlore.dev>
-In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
-References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.koda-nvim: init at 2.6.0-unstable-2026-02-04
+Date: Wed, 04 Feb 2026 17:40:13 +0000
+Message-ID: <486906.merged.1770226813@nixpkgs.nixlore.dev>
+In-Reply-To: <486906@nixpkgs.nixlore.dev>
+References: <486906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r2765184506
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486906
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  buildInputs = [ nodejs ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    NODE_ENV="production" pnpm run build
-> +    runHook postBuild
-> +  '';
-
-This can entirely be replaced with `npmBuildHook` and `npmBuildScript = "build"`. 
-```suggestion
-```
+Merged into master as 0c2d2ae10594db06a51433bfee1fb84d651ea714.
