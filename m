@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pycontrol4: 1.5.0 -> 1.6.0
-Date: Wed, 04 Feb 2026 00:44:03 +0000
-Message-ID: <486766.rc2761655548@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 00:44:56 +0000
+Message-ID: <486766.rc2761657136@nixpkgs.nixlore.dev>
 In-Reply-To: <486766.rc2761643768@nixpkgs.nixlore.dev>
 References: <486766@nixpkgs.nixlore.dev> <486766.rc2761643768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486766#discussion_r2761655548
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486766#discussion_r2761657136
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  disabled = pythonOlder "3.11";
 
-Yeah but do we really need to keep this around?
+I don't really care.
