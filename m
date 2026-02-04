@@ -1,15 +1,60 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] COSMIC stable 1.0.5
+Subject: =?utf-8?q?Update_Request:_gns3-gui_2.2.55_=E2=86=92_2.2.56?=
 Date: Wed, 04 Feb 2026 14:37:58 +0000
-Message-ID: <486901.c3847847463@nixpkgs.nixlore.dev>
-In-Reply-To: <486901@nixpkgs.nixlore.dev>
-References: <486901@nixpkgs.nixlore.dev>
+Message-ID: <486937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486901#issuecomment-3847847463
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486937
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested an ISO. Nothing seems broken on the surface.
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+gns3-gui
+
+### Upstream version
+
+2.2.56
+
+### Nixpkgs version
+
+2.2.55
+
+### Changelog
+
+https://github.com/GNS3/gns3-gui/releases/tag/v2.2.56
+
+### Additional context
+
+`gns3-server` is already on 2.2.56 which leads to the GUI not wanting to start
+
+### Notify maintainers
+
+@anthonyroussel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/486937
