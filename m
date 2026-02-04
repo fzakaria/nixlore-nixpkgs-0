@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_tls: 4.1.0 -> 4.2.1
-Date: Wed, 04 Feb 2026 11:18:42 +0000
-Message-ID: <486892.patch.257e3bd86be5@nixpkgs.nixlore.dev>
-In-Reply-To: <486892@nixpkgs.nixlore.dev>
-References: <486892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdnsgrep: init at 1.1.2
+Date: Wed, 04 Feb 2026 11:18:51 +0000
+Message-ID: <486875.c3846850637@nixpkgs.nixlore.dev>
+In-Reply-To: <486875@nixpkgs.nixlore.dev>
+References: <486875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486892/commits/257e3bd86be52eb914ae1659ce99133856667dc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486875#issuecomment-3846850637
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0a31220c47c8..e98868a842f3 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -670,13 +670,13 @@
-     "vendorHash": "sha256-4XCCzB5Va1jtTn5vgIVKjQq4g8sKe0SIw3ynZExz/Vg="
-   },
-   "hashicorp_tls": {
--    "hash": "sha256-t/nUt0deyckP8opNiPZc5rbC1SleZwkrFXuQFw47sqA=",
-+    "hash": "sha256-r7nthgw7MycME+edQ4jHQQ33mmpNv3t/LDbD5IkXDYA=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tls",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tls",
--    "rev": "v4.1.0",
-+    "rev": "v4.2.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-tYvQURTrFtr+rgSMGq2zi/5p5jJVGIse7+hj95gz68U="
-+    "vendorHash": "sha256-OvotUEh+P2b3ngaD/8lVbemnM3lrtwqduPXPjF/bqVA="
-   },
-   "hashicorp_vault": {
-     "hash": "sha256-7vcggk2Sh4z/6CCyeL8XAzk82K5jaFjiDGBEG+5ftEg=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486875`
+Commit: [`3bb47345fbf0aa86679070b8489becea587b41cc`](https://github.com/NixOS/nixpkgs/commit/3bb47345fbf0aa86679070b8489becea587b41cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb47345fbf0aa86679070b8489becea587b41cc..pull/486875/head))
+Merge: [`5bc9aabfa15ba2743e75aa61d8226bdc2743b630`](https://github.com/NixOS/nixpkgs/commit/5bc9aabfa15ba2743e75aa61d8226bdc2743b630)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21669246170
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
