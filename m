@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 299.250725.1 -> 301.250806.1
-Date: Fri, 30 Jan 2026 23:09:21 +0000
-Message-ID: <432506.closed.1769814561@nixpkgs.nixlore.dev>
-In-Reply-To: <432506@nixpkgs.nixlore.dev>
-References: <432506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Contracts RFC 189
+Date: Wed, 04 Feb 2026 17:05:16 +0000
+Message-ID: <432529.c3848659347@nixpkgs.nixlore.dev>
+In-Reply-To: <432529@nixpkgs.nixlore.dev>
+References: <432529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432506
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432529#issuecomment-3848659347
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FYI I created a new draft PR with an alternative implementation which is IMO better than the first. It has less weird quirks at least. I added a comparison in the description of the PR. https://github.com/NixOS/nixpkgs/pull/485453
