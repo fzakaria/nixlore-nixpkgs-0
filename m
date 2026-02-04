@@ -1,191 +1,117 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc: Add documentation on npmHooks.npmBuildHook
-Date: Wed, 04 Feb 2026 23:33:18 +0000
-Message-ID: <487075.patch.41d8cf69e510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc: Add npmHooks.npmConfigHook to reference
+Date: Wed, 04 Feb 2026 23:33:19 +0000
+Message-ID: <487075.patch.987a91a6273c@nixpkgs.nixlore.dev>
 In-Reply-To: <487075@nixpkgs.nixlore.dev>
 References: <487075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075/commits/41d8cf69e510f9ef3ca6ea724cfe786c0abd844d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075/commits/987a91a6273c4bbf0d5277961a9c5c1b0b43975b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/hooks/index.md                            |  1 +
- doc/hooks/npm-build-hook.section.md           | 84 +++++++++++++++++++
- .../javascript.section.md                     |  4 +-
- doc/redirects.json                            | 33 ++++++++
- 4 files changed, 120 insertions(+), 2 deletions(-)
- create mode 100644 doc/hooks/npm-build-hook.section.md
+ doc/hooks/index.md                   |  1 +
+ doc/hooks/npm-config-hook.section.md | 41 ++++++++++++++++++++++++++++
+ doc/redirects.json                   | 27 ++++++++++++++++++
+ 3 files changed, 69 insertions(+)
+ create mode 100644 doc/hooks/npm-config-hook.section.md
 
 diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index cd769cec0373..e08766352032 100644
+index e08766352032..6a16b4e65170 100644
 --- a/doc/hooks/index.md
 +++ b/doc/hooks/index.md
-@@ -27,6 +27,7 @@ libxml2.section.md
- meson.section.md
+@@ -28,6 +28,7 @@ meson.section.md
  mpi-check-hook.section.md
  ninja.section.md
-+npm-build-hook.section.md
+ npm-build-hook.section.md
++npm-config-hook.section.md
  patch-rc-path-hooks.section.md
  perl.section.md
  pkg-config.section.md
-diff --git a/doc/hooks/npm-build-hook.section.md b/doc/hooks/npm-build-hook.section.md
+diff --git a/doc/hooks/npm-config-hook.section.md b/doc/hooks/npm-config-hook.section.md
 new file mode 100644
-index 000000000000..d044b3118870
+index 000000000000..0b1298457605
 --- /dev/null
-+++ b/doc/hooks/npm-build-hook.section.md
-@@ -0,0 +1,84 @@
-+# npmHooks.npmBuildHook {#npm-build-hook}
++++ b/doc/hooks/npm-config-hook.section.md
+@@ -0,0 +1,41 @@
++# npmHooks.npmConfigHook {#npm-config-hook}
 +
-+Hook for building packages that use npm. Can be used in multi-language environments.
++Hook for configuring packages that use npm.
++Primarily made for a multi-language environment.
 +
-+## Examples {#npm-build-hook-snippet}
++## Examples {#npm-config-hook-snippet}
 +
-+:::{.example #npm-build-hook-example-snippet}
++[](#npm-build-hook-example-snippet)
 +
-+# Using `npmHooks`
++## Variables controlling `npmConfigHook` {#npm-config-hook-variables}
 +
-+```nix
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  npmHooks,
-+  nodejs,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "some-npm-project";
-+  version = "1.0";
++### `npmConfigHook` Exclusive Variables {#npm-config-hook-exclusive-variables}
 +
-+  src = fetchFromGitHub {
-+    owner = "JohnNpm";
-+    repo = "SomeProject";
-+    tag = finalAttrs.version;
-+    hash = "...";
-+  };
++#### `npmDeps` {#npm-config-hook-deps}
 +
-+  strictDeps = true;
++Derivation that contains the NPM package dependencies.
++Usually built with `fetchNpmDeps`.
++This attribute is required or the hook will abort the build.
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+    npmHooks.npmBuildHook
-+    npmHooks.npmInstallHook
-+  ];
++#### `makeCacheWritable` {#npm-config-hook-writable-cache}
 +
-+  npmBuildScript = "build";
++Whether to make the dependency cache writable prior to installing the dependencies.
++Don't set this unless npm tries to write to the cache directory.
 +
-+  npmBuildFlags = [
-+    "--prod"
-+  ];
++#### `npmInstallFlags` {#npm-config-hook-install-flags}
 +
-+  npmFlags = [
-+    "--ignore-scripts"
-+  ];
++Flags to pass to the {command}`npm ci` call for installing the dependencies to the build environment.
++Defaults to `--ignore-scripts`, which cannot be removed.
++This does not control anything with the `npmInstallHook`.
 +
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) src;
-+    hash = "...";
-+  };
++#### `npmRebuildFlags` {#npm-config-hook-rebuild-flags}
 +
-+  meta = {
-+    description = "npm project";
-+  };
-+})
++Flags to pass to the {command}`npm rebuild` command after the dependencies are installed to the environment.
 +
-+```
-+:::
++### Honored Variables {#npm-config-hook-honored-variables}
 +
-+## Variables controlling `npmBuildHook` {#npm-build-hook-variables}
-+
-+### `npmBuildHook` Exclusive Variables {#npm-build-hook-exclusive-variables}
-+
-+#### `npmBuildScript` {#npm-build-hook-script}
-+
-+Controls the script ran to build the npm package within the `package.json` file.
-+Required to be set, usually to `build`, but can vary between packages.
-+
-+#### `npmBuildFlags` {#npm-build-hook-flags}
-+
-+Controls the arguments to the {command}`npm run $npmBuildScript` command.
-+
-+#### `dontNpmBuild` {#npm-build-hook-dont}
-+
-+Disables `npmBuildHook` when enabled
-+
-+### Honored Variables {#npm-build-hook-honored-variables}
-+
-+The following variables are honored by the `npmBuildHook`.
++The following variables are honored by the `npmConfigHook`.
 +
 +- [`npmWorkspace`](#javascript-buildNpmPackage-npmWorkspace)
 +- [`npmFlags`](#javascript-buildNpmPackage-npmFlags)
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 3af4d1d86099..d6ee39da6c33 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -147,10 +147,10 @@ If these are not defined, `npm pack` may miss some files, and no binaries will b
- * `npmDepsHash`: The output hash of the dependencies for this project. Can be calculated in advance with [`prefetch-npm-deps`](#javascript-buildNpmPackage-prefetch-npm-deps).
- * `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies. Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
- * `npmBuildScript`: The script to run to build the project. Defaults to `"build"`.
--* `npmWorkspace`: The workspace directory within the project to build and install.
-+* []{#javascript-buildNpmPackage-npmWorkspace} `npmWorkspace`: The workspace directory within the project to build and install.
- * `dontNpmBuild`: Option to disable running the build script. Set to `true` if the package does not have a build script. Defaults to `false`. Alternatively, setting `buildPhase` explicitly also disables this.
- * `dontNpmInstall`: Option to disable running `npm install`. Defaults to `false`. Alternatively, setting `installPhase` explicitly also disables this.
--* `npmFlags`: Flags to pass to all npm commands.
-+* []{#javascript-buildNpmPackage-npmFlags} `npmFlags`: Flags to pass to all npm commands.
- * `npmInstallFlags`: Flags to pass to `npm ci`.
- * `npmBuildFlags`: Flags to pass to `npm run ${npmBuildScript}`.
- * `npmPackFlags`: Flags to pass to `npm pack`.
++- `npmRoot`
 diff --git a/doc/redirects.json b/doc/redirects.json
-index 05275eb771a0..e23ebc0ad514 100644
+index e23ebc0ad514..16aea31242aa 100644
 --- a/doc/redirects.json
 +++ b/doc/redirects.json
-@@ -125,6 +125,12 @@
-   "inkscape-plugins": [
-     "index.html#inkscape-plugins"
+@@ -233,6 +233,33 @@
+   "npm-build-hook-variables": [
+     "index.html#npm-build-hook-variables"
    ],
-+  "javascript-buildNpmPackage-npmFlags": [
-+    "index.html#javascript-buildNpmPackage-npmFlags"
++  "npm-config-hook": [
++    "index.html#npm-config-hook"
 +  ],
-+  "javascript-buildNpmPackage-npmWorkspace": [
-+    "index.html#javascript-buildNpmPackage-npmWorkspace"
++  "npm-config-hook-deps": [
++    "index.html#npm-config-hook-deps"
 +  ],
-   "libcxxhardeningextensive": [
-     "index.html#libcxxhardeningextensive"
-   ],
-@@ -200,6 +206,33 @@
-   "nostrictaliasing": [
-     "index.html#nostrictaliasing"
-   ],
-+  "npm-build-hook": [
-+    "index.html#npm-build-hook"
++  "npm-config-hook-exclusive-variables": [
++    "index.html#npm-config-hook-exclusive-variables"
 +  ],
-+  "npm-build-hook-dont": [
-+    "index.html#npm-build-hook-dont"
++  "npm-config-hook-honored-variables": [
++    "index.html#npm-config-hook-honored-variables"
 +  ],
-+  "npm-build-hook-example-snippet": [
-+    "index.html#npm-build-hook-example-snippet"
++  "npm-config-hook-install-flags": [
++    "index.html#npm-config-hook-install-flags"
 +  ],
-+  "npm-build-hook-exclusive-variables": [
-+    "index.html#npm-build-hook-exclusive-variables"
++  "npm-config-hook-rebuild-flags": [
++    "index.html#npm-config-hook-rebuild-flags"
 +  ],
-+  "npm-build-hook-flags": [
-+    "index.html#npm-build-hook-flags"
++  "npm-config-hook-snippet": [
++    "index.html#npm-config-hook-snippet"
 +  ],
-+  "npm-build-hook-honored-variables": [
-+    "index.html#npm-build-hook-honored-variables"
++  "npm-config-hook-variables": [
++    "index.html#npm-config-hook-variables"
 +  ],
-+  "npm-build-hook-script": [
-+    "index.html#npm-build-hook-script"
-+  ],
-+  "npm-build-hook-snippet": [
-+    "index.html#npm-build-hook-snippet"
-+  ],
-+  "npm-build-hook-variables": [
-+    "index.html#npm-build-hook-variables"
++  "npm-config-hook-writable-cache": [
++    "index.html#npm-config-hook-writable-cache"
 +  ],
    "pkgs-replacevars": [
      "index.html#pkgs-replacevars",
