@@ -1,17 +1,46 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] x16-emulator, x16-rom: disable nixpkgs-update
-Date: Wed, 04 Feb 2026 03:54:28 +0000
-Message-ID: <486757.c3845099593@nixpkgs.nixlore.dev>
-In-Reply-To: <486757@nixpkgs.nixlore.dev>
-References: <486757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] smithy-cli: init at version 1.67.0
+Date: Wed, 04 Feb 2026 03:56:43 +0000
+Message-ID: <486815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486757#issuecomment-3845099593
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815
+X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be better if different packages support synchronized updates but for now this would do
+## Things done
 
-There are various ways to do this, e.g. [buildbot](https://github.com/NixOS/nixpkgs/blob/64c8e2798f9a0171e98e8ad349a71ebd511fb98b/pkgs/development/tools/continuous-integration/buildbot/update.sh), [pulumi](https://github.com/NixOS/nixpkgs/blob/46c4feda31da2310464e348d0a29b15746e34b5a/pkgs/by-name/pu/pulumi/package.nix#L144)
+Init smithy-cli at version 1.67.0
+
+Homepage: https://smithy.io/index.html
+Docs: https://smithy.io/2.0/quickstart.html
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486815
+base-commit: 46c4feda31da2310464e348d0a29b15746e34b5a
