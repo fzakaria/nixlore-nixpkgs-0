@@ -1,51 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdnsgrep: init at 1.1.2
-Date: Wed, 04 Feb 2026 11:18:51 +0000
-Message-ID: <486875.c3846850637@nixpkgs.nixlore.dev>
-In-Reply-To: <486875@nixpkgs.nixlore.dev>
-References: <486875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfreebuds: set pname
+Date: Wed, 04 Feb 2026 11:20:59 +0000
+Message-ID: <486715.r3750480651@nixpkgs.nixlore.dev>
+In-Reply-To: <486715@nixpkgs.nixlore.dev>
+References: <486715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486875#issuecomment-3846850637
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486715#pullrequestreview-3750480651
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 486875`
-Commit: [`3bb47345fbf0aa86679070b8489becea587b41cc`](https://github.com/NixOS/nixpkgs/commit/3bb47345fbf0aa86679070b8489becea587b41cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bb47345fbf0aa86679070b8489becea587b41cc..pull/486875/head))
-Merge: [`5bc9aabfa15ba2743e75aa61d8226bdc2743b630`](https://github.com/NixOS/nixpkgs/commit/5bc9aabfa15ba2743e75aa61d8226bdc2743b630)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21669246170
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pdnsgrep
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pdnsgrep
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pdnsgrep
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pdnsgrep
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>
