@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver-manager_6: 6.1.0 -> 6.2.0
-Date: Wed, 04 Feb 2026 12:36:36 +0000
-Message-ID: <486532.c3847194325@nixpkgs.nixlore.dev>
-In-Reply-To: <486532@nixpkgs.nixlore.dev>
-References: <486532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
+Date: Wed, 04 Feb 2026 12:43:41 +0000
+Message-ID: <486506.c3847231548@nixpkgs.nixlore.dev>
+In-Reply-To: <486506@nixpkgs.nixlore.dev>
+References: <486506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486532#issuecomment-3847194325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3847231548
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #486905
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486506`
+Commit: `cdaf5402955a09c7613f805093264292e0eef4e1`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- paisa
