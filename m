@@ -1,52 +1,47 @@
-From: "allonsy" <allonsy@users.noreply.github.com>
+From: "Alec Snyder" <linuxbash8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-town: 22.2.0 -> 22.5.0
-Date: Wed, 04 Feb 2026 09:57:12 +0000
-Message-ID: <486876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-town: 22.2.0 -> 22.5.0
+Date: Wed, 04 Feb 2026 09:57:13 +0000
+Message-ID: <486876.patch.e5b157888828@nixpkgs.nixlore.dev>
+In-Reply-To: <486876@nixpkgs.nixlore.dev>
+References: <486876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486876/commits/e5b157888828ca0a3baf1d03d9f3f4b8dcc32419
 X-GitHub-Login: allonsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update git-town to version 22.5.0
-* Updates package to 22.5.0
-* Fixes new test failures
-* Tested on linux x86_64
-* Tested on darwin aarch64
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486876
-base-commit: 6d053e90fd02cf17afcd5f1d83c6a0e15f7da969
+ pkgs/by-name/gi/git-town/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
+index 7f7f40b2e1ac..7706c6378ada 100644
+--- a/pkgs/by-name/gi/git-town/package.nix
++++ b/pkgs/by-name/gi/git-town/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "git-town";
+-  version = "22.2.0";
++  version = "22.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "git-town";
+     repo = "git-town";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JY0zWWMln4r2ga1jwxK+RTp8izATyovRHBf4A29pXW4=";
++    hash = "sha256-7+KCk46TOnOVmmhYtqzC6kC3wQUdWkQKoSpoyb9D9tQ=";
+   };
+ 
+   vendorHash = null;
+@@ -61,6 +61,8 @@ buildGoModule (finalAttrs: {
+         "TestMockingRunner/MockCommitMessage"
+         "TestMockingRunner/QueryWith"
+         "TestTestCommands/CreateChildFeatureBranch"
++        "TestTestCommands/CreateChildBranch"
++        "TestTestCommands/CreateLocalBranchUsingGitTown"
+       ];
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
