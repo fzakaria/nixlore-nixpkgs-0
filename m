@@ -1,20 +1,28 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.koda-nvim: init at 2.6.0-unstable-2026-02-04
-Date: Wed, 04 Feb 2026 12:48:38 +0000
-Message-ID: <486906.c3847256103@nixpkgs.nixlore.dev>
-In-Reply-To: <486906@nixpkgs.nixlore.dev>
-References: <486906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.28 -> 0.9.29
+Date: Wed, 04 Feb 2026 12:49:25 +0000
+Message-ID: <486889.c3847259903@nixpkgs.nixlore.dev>
+In-Reply-To: <486889@nixpkgs.nixlore.dev>
+References: <486889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486906#issuecomment-3847256103
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486889#issuecomment-3847259903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@bengsparks wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 486906`
-Commit: `029d041a01003baa40b4e2e08eb4c56b2b1bb1ba`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
