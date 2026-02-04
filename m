@@ -1,17 +1,15 @@
-From: "AiroPi" <AiroPi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/uwsm: Could not find entry
-Date: Wed, 04 Feb 2026 20:43:53 +0000
-Message-ID: <485123.c3849654508@nixpkgs.nixlore.dev>
-In-Reply-To: <485123@nixpkgs.nixlore.dev>
-References: <485123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.a2a-sdk: init at 0.3.22
+Date: Wed, 04 Feb 2026 20:46:39 +0000
+Message-ID: <485455.merged.1770237999@nixpkgs.nixlore.dev>
+In-Reply-To: <485455@nixpkgs.nixlore.dev>
+References: <485455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485123#issuecomment-3849654508
-X-GitHub-Login: AiroPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485455
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was defined to true before this commit by uwsm : https://github.com/NixOS/nixpkgs/commit/65a8d3d7b679ab1a091146c3dff072f2e92b678c
-
-Have you tried to set this to true explicitly ? Does it fix the issue ?
+Merged into master as e1e81b9c11a7ed8a566b531095bd0559cc6c2062.
