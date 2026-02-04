@@ -1,25 +1,28 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update references to `nixfmt-rfc-style` to `treefmt`
-Date: Wed, 04 Feb 2026 11:40:04 +0000
-Message-ID: <486664.rc2763573332@nixpkgs.nixlore.dev>
-In-Reply-To: <486664.patch.2b115ef0cc14@nixpkgs.nixlore.dev>
-References: <486664@nixpkgs.nixlore.dev> <486664.patch.2b115ef0cc14@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: 4.2 -> 4.3
+Date: Wed, 04 Feb 2026 11:40:25 +0000
+Message-ID: <486891.c3846944147@nixpkgs.nixlore.dev>
+In-Reply-To: <486891@nixpkgs.nixlore.dev>
+References: <486891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486664#discussion_r2763573332
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486891#issuecomment-3846944147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -2136,7 +2136,7 @@ The following rules are desired to be respected:
->  * `pythonImportsCheck` is set. This is still a good smoke test even if `pytestCheckHook` is set.
->  * `meta.platforms` takes the default value in many cases.
->    It does not need to be set explicitly unless the package requires a specific platform.
-> -* The file is formatted with `nixfmt-rfc-style`.
-> +* The file is formatted with `nix-shell --run treefmt`.
+@linuxissuper wants to merge this PR.
 
-```suggestion
-* The file is formatted correctly (e.g., `nix-shell --run treefmt`).
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: linuxissuper is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: linuxissuper is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
