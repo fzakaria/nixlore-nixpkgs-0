@@ -1,48 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.pywemo: 1.4.0 -> 2.1.1
-Date: Wed, 04 Feb 2026 08:32:32 +0000
-Message-ID: <486856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.pywemo: 1.4.0 -> 2.1.1
+Date: Wed, 04 Feb 2026 08:32:33 +0000
+Message-ID: <486856.patch.d16ed9a99727@nixpkgs.nixlore.dev>
+In-Reply-To: <486856@nixpkgs.nixlore.dev>
+References: <486856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486856/commits/d16ed9a99727c4457efddd4d3b9cfcf268cde4ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pywemo/pywemo/releases/tag/2.1.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486856
-base-commit: 23568aaa7d2824b5a481967b1c80a9c9829ba540
+ pkgs/development/python-modules/pywemo/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
+index 7149e4493e48..b5e6f7543970 100644
+--- a/pkgs/development/python-modules/pywemo/default.nix
++++ b/pkgs/development/python-modules/pywemo/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  cryptography,
+   fetchFromGitHub,
+   hypothesis,
+   ifaddr,
+@@ -14,19 +15,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "pywemo";
+-  version = "1.4.0";
++  version = "2.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pywemo";
+     repo = "pywemo";
+     tag = version;
+-    hash = "sha256-XpCRrCJYHv1so5/aHoGrtkgp3RX1NUKPUawJqK/FaG0=";
++    hash = "sha256-IyUahdExD6YNl4vG/bogiLlO8JaRUEslmc5/ZAUMomQ=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    cryptography
+     ifaddr
+     lxml
+     requests
+@@ -47,7 +49,7 @@ buildPythonPackage rec {
+     description = "Python module to discover and control WeMo devices";
+     homepage = "https://github.com/pywemo/pywemo";
+     changelog = "https://github.com/pywemo/pywemo/releases/tag/${version}";
+-    license = with lib.licenses; [ mit ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
