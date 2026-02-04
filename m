@@ -1,27 +1,19 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.87.0 -> 7.88.0
-Date: Wed, 04 Feb 2026 22:42:27 +0000
-Message-ID: <487041.c3850107285@nixpkgs.nixlore.dev>
-In-Reply-To: <487041@nixpkgs.nixlore.dev>
-References: <487041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smbclient-ng: 2.1.7 -> 3.0.0
+Date: Wed, 04 Feb 2026 22:44:04 +0000
+Message-ID: <486927.r3753651465@nixpkgs.nixlore.dev>
+In-Reply-To: <486927@nixpkgs.nixlore.dev>
+References: <486927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487041#issuecomment-3850107285
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486927#pullrequestreview-3753651465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 487041`
-Commit: `96a4c7eb129983528e800ded22db9b552db61e08`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
