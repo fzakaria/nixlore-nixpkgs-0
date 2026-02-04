@@ -1,27 +1,27 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
-Date: Wed, 04 Feb 2026 10:41:12 +0000
-Message-ID: <482846.rc2763345637@nixpkgs.nixlore.dev>
-In-Reply-To: <482846.rc2751994136@nixpkgs.nixlore.dev>
-References: <482846@nixpkgs.nixlore.dev> <482846.rc2751994136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
+Date: Wed, 04 Feb 2026 10:47:44 +0000
+Message-ID: <482632.rc2763371859@nixpkgs.nixlore.dev>
+In-Reply-To: <482632.rc2759691823@nixpkgs.nixlore.dev>
+References: <482632@nixpkgs.nixlore.dev> <482632.rc2759691823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2763345637
-X-GitHub-Login: samemrecebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#discussion_r2763371859
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
-> @@ -0,0 +1,207 @@
+> diff --git a/pkgs/development/python-modules/klayout/default.nix b/pkgs/development/python-modules/klayout/default.nix
+> @@ -1,50 +1,59 @@
 > [...]
-> +
-> +  passthru = {
-> +    withOptimsation = callPackage ./package.nix (args // { withOptitmization = true; });
-> +  };
-> +
-> +  meta = {
-> +    homepage = "https://citron-emu.org";
-> +    changelog = "https://git.citron-emu.org/";
+>    setuptools,
+> -  stdenv,
+> -  fixDarwinDylibNames,
+> +  which,
+> +  zlib,
+>  }:
+>  
+>  buildPythonPackage rec {
 
-fixed
+Done.
