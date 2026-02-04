@@ -1,47 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sish: migrate to versionCheckHook
-Date: Wed, 04 Feb 2026 17:35:42 +0000
-Message-ID: <486990.patch.66ff5a29b437@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sish: add support for darwin
+Date: Wed, 04 Feb 2026 17:35:43 +0000
+Message-ID: <486990.patch.d03949a62a2d@nixpkgs.nixlore.dev>
 In-Reply-To: <486990@nixpkgs.nixlore.dev>
 References: <486990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486990/commits/66ff5a29b4378c5eabb9fd1f37470811269a5d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486990/commits/d03949a62a2dd064286b6204553e74c181799f00
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sish/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/si/sish/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/si/sish/package.nix b/pkgs/by-name/si/sish/package.nix
-index ca569d5c0def..4ed884652cd4 100644
+index 4ed884652cd4..e7558bb40237 100644
 --- a/pkgs/by-name/si/sish/package.nix
 +++ b/pkgs/by-name/si/sish/package.nix
-@@ -2,8 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  testers,
--  sish,
-+  versionCheckHook,
- }:
+@@ -16,6 +16,8 @@ buildGoModule (finalAttrs: {
+     hash = "sha256-AHMga+5JLowaBJ2BvCWWamSrQNem4unIwuxd8D8vDsQ=";
+   };
  
- buildGoModule (finalAttrs: {
-@@ -27,11 +26,9 @@ buildGoModule (finalAttrs: {
-     "-X=github.com/antoniomika/sish/cmd.Version=${finalAttrs.src.tag}"
-   ];
- 
--  passthru.tests = {
--    version = testers.testVersion {
--      package = sish;
--    };
--  };
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  __darwinAllowLocalNetworking = true;
 +
-+  doInstallCheck = true;
+   vendorHash = "sha256-1MojbM5MsJzhrUWLyQuTw7rBvDdAaQonpkCpuJz9EHA=";
  
-   meta = {
-     description = "HTTP(S)/WS(S)/TCP Tunnels to localhost";
+   ldflags = [
