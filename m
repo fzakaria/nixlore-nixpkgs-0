@@ -1,40 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/37] lib/systems/platforms: Drop powernv extraConfig
-Date: Wed, 04 Feb 2026 09:28:07 +0000
-Message-ID: <486873.patch.2a6945e55370@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/37] Merge master into staging-nixos
+Date: Wed, 04 Feb 2026 09:28:08 +0000
+Message-ID: <486873.patch.6b98d100ae75@nixpkgs.nixlore.dev>
 In-Reply-To: <486873@nixpkgs.nixlore.dev>
 References: <486873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486873/commits/2a6945e55370a8673e67e8a0221826503e282c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486873/commits/6b98d100ae7508c2eb159b1fd4ef4f59e318dac7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Settings are covered by ppc64 changes in common-config.
----
- lib/systems/platforms.nix | 10 ----------
- 1 file changed, 10 deletions(-)
-
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 225ad16bfdc4..81baea4fdb76 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -33,16 +33,6 @@ rec {
-       baseConfig = "powernv_defconfig";
-       target = "vmlinux";
-       autoModules = true;
--      # avoid driver/FS trouble arising from unusual page size
--      extraConfig = ''
--        PPC_64K_PAGES n
--        PPC_4K_PAGES y
--        IPV6 y
--
--        ATA_BMDMA y
--        ATA_SFF y
--        VIRTIO_MENU y
--      '';
-     };
-   };
- 
+[nixlore: commit 6b98d100ae7508c2eb159b1fd4ef4f59e318dac7 is a merge and has no patch of its own.]
