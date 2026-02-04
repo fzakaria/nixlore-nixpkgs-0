@@ -1,56 +1,60 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
-Date: Wed, 04 Feb 2026 17:25:33 +0000
-Message-ID: <486983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
+Date: Wed, 04 Feb 2026 17:25:34 +0000
+Message-ID: <486983.patch.804f0b0f7cd2@nixpkgs.nixlore.dev>
+In-Reply-To: <486983@nixpkgs.nixlore.dev>
+References: <486983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983/commits/804f0b0f7cd2977e675e3e472375b5882d2e954a
 X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Summary
-
-Make Cargo.toml discovery deterministic and avoid aborting the scan when `cargo metadata` fails for unrelated manifests.
-
-### Context
-
-This addresses non-deterministic behavior observed when scanning large Rust trees with multiple Cargo.toml files, where filesystem traversal order differs across systems.
-
-The approach (sorting manifests and skipping invalid ones with a warning) was suggested during review of #486323
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Sort Cargo.toml paths by depth/name for traversal.
+Skip manifests where cargo metadata fails to avoid aborting on
+invalid or unsupported example crates.
+Fix mainfest/manifest typo in helper name.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486983
-base-commit: e6fe4680a6d40e1ddf0061cd6c5e49f230bebfea
+ .../rust/fetch-cargo-vendor-util.py            | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 183b587c4217..eed3675f3186 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -172,8 +172,12 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+     return json.loads(output)
+ 
+ 
+-def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
+-    metadata = get_manifest_metadata(manifest_path)
++def try_get_crate_manifest_path_from_manifest_path(manifest_path: Path, crate_name: str) -> Path | None:
++    try:
++        metadata = get_manifest_metadata(manifest_path)
++    except subprocess.CalledProcessError:
++        eprint(f"Warning: cargo metadata failed for {manifest_path}, skipping")
++        return None
+ 
+     for pkg in metadata["packages"]:
+         if pkg["name"] == crate_name:
+@@ -183,11 +187,15 @@ def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_na
+ 
+ 
+ def find_crate_manifest_in_tree(tree: Path, crate_name: str) -> Path:
+-    # in some cases Cargo.toml is not located at the top level, so we also look at subdirectories
+-    manifest_paths = tree.glob("**/Cargo.toml")
++    # Scan all Cargo.toml files; sort by depth/path to make ordering deterministic
++    # and prefer less-nested manifests first.
++    manifest_paths = sorted(
++        tree.glob("**/Cargo.toml"),
++        key=lambda path: (len(path.parts), str(path)),
++    )
+ 
+     for manifest_path in manifest_paths:
+-        res = try_get_crate_manifest_path_from_mainfest_path(manifest_path, crate_name)
++        res = try_get_crate_manifest_path_from_manifest_path(manifest_path, crate_name)
+         if res is not None:
+             return res
+ 
