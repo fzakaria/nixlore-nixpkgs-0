@@ -1,52 +1,31 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jsoncons: fixed -W option to fix build
-Date: Wed, 04 Feb 2026 07:37:43 +0000
-Message-ID: <486840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jsoncons: fixed -W option to fix build
+Date: Wed, 04 Feb 2026 07:37:44 +0000
+Message-ID: <486840.patch.5a57de56d203@nixpkgs.nixlore.dev>
+In-Reply-To: <486840@nixpkgs.nixlore.dev>
+References: <486840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486840/commits/5a57de56d203da5ad2b7fba54e1a7023525cb831
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Some warnings that cause the build to fail and the -Wno-error option is not efficient without a value:
-```
-/build/source/include/jsoncons/utility/bigint.hpp:299:13: error: '<anonymous>' may be used uninitialized [-Werror=maybe-uninitialized]                                                                             
-  299 |             ::new (&allocated_) allocated_storage(other.allocated_, get_allocator());                                                                                                                      
-      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                 
-```- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486840
-base-commit: 99f29934500103aecd773e3eddf5de87232037c4
+ pkgs/by-name/js/jsoncons/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/js/jsoncons/package.nix b/pkgs/by-name/js/jsoncons/package.nix
+index 0b92bd2cdf2a..622c0cfa656a 100644
+--- a/pkgs/by-name/js/jsoncons/package.nix
++++ b/pkgs/by-name/js/jsoncons/package.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-std=c++20 -Wno-error";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=tautological-overlap-compare";
+ 
+   meta = {
+     description = "C++, header-only library for constructing JSON and JSON-like data formats";
