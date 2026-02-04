@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.19.39 -> 8.19.70
-Date: Wed, 04 Feb 2026 19:38:18 +0000
-Message-ID: <486795.merged.1770233898@nixpkgs.nixlore.dev>
-In-Reply-To: <486795@nixpkgs.nixlore.dev>
-References: <486795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.12 -> 1.24.13
+Date: Wed, 04 Feb 2026 19:38:51 +0000
+Message-ID: <487014.r3752997641@nixpkgs.nixlore.dev>
+In-Reply-To: <487014@nixpkgs.nixlore.dev>
+References: <487014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486795
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487014#pullrequestreview-3752997641
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3444a05a1c433c56784ef8d7b78dccf8cd056c36.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
