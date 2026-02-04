@@ -1,32 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blast: 2.14.1 -> 2.17.0
-Date: Wed, 04 Feb 2026 03:20:59 +0000
-Message-ID: <484505.c3845022198@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 04:14:09 +0000
+Message-ID: <484505.c3845147530@nixpkgs.nixlore.dev>
 In-Reply-To: <484505@nixpkgs.nixlore.dev>
 References: <484505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484505#issuecomment-3845022198
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484505#issuecomment-3845147530
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Those phylophan tests are failing due to GCC 15 incompatibility or madft, raxml.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Do these issues need to be resolved before merging this branch?
 
-Command: `nixpkgs-review pr 484505`
-Commit: `7d6605f80db84d08867a47cb90a70cb52cc88d7d`
+Also, would it be acceptable for me to add myself as a maintainer of this package?
 
----
-### `x86_64-linux`
+I already added myself in PR #479574, but it has not been merged yet.
 
-  :x: 2 packages failed to build:
-
-- phylophlan
-- phylophlan.dist
-
-  :white_check_mark: 1 package built:
-
-- blast
+If that is fine, I can add myself as a maintainer in this package and update PR #479574 accordingly.
