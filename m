@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mlx-lm: 0.30.5 -> 0.30.6
-Date: Wed, 04 Feb 2026 21:32:25 +0000
-Message-ID: <487048.closed.1770240745@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 21:32:27 +0000
+Message-ID: <487048.reopened.1770240747@nixpkgs.nixlore.dev>
 In-Reply-To: <487048@nixpkgs.nixlore.dev>
 References: <487048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
