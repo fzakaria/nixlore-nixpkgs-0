@@ -1,49 +1,92 @@
 From: "Josh Godsiff" <josh.godsiff@corro.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers: add joshgodsiff
-Date: Wed, 04 Feb 2026 03:56:45 +0000
-Message-ID: <486815.patch.d952111294ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] smithy-cli: Add passthrough tests
+Date: Wed, 04 Feb 2026 03:56:46 +0000
+Message-ID: <486815.patch.0eb3bd759eca@nixpkgs.nixlore.dev>
 In-Reply-To: <486815@nixpkgs.nixlore.dev>
 References: <486815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815/commits/d952111294edbc97643242a9b7af7a93c2af3a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815/commits/0eb3bd759eca517b50a63786cee3c9190249d4a7
 X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix        | 6 ++++++
- pkgs/by-name/sm/smithy-cli/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/sm/smithy-cli/package.nix | 45 ++++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 385f9323c3a0..d26571cb129d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12925,6 +12925,12 @@
-     github = "joshainglis";
-     githubId = 1281131;
-   };
-+  joshgodsiff = {
-+    name = "Josh Godsiff";
-+    email = "josh.godsiff@gmail.com";
-+    github = "joshgodsiff";
-+    githubId = 145132;
-+  };
-   joshheinrichs-shopify = {
-     name = "Josh Heinrichs";
-     email = "josh.heinrichs@shopify.com";
 diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
-index 0209ba2847fc..e0717ac0cace 100644
+index e0717ac0cace..ebee4d926684 100644
 --- a/pkgs/by-name/sm/smithy-cli/package.nix
 +++ b/pkgs/by-name/sm/smithy-cli/package.nix
-@@ -68,7 +68,7 @@ stdenvNoCC.mkDerivation {
-     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-     license = lib.licenses.asl20;
-     mainProgram = "smithy";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.joshgodsiff ];
+@@ -3,6 +3,9 @@
+   stdenvNoCC,
+   fetchzip,
+   jdk17,
++  testers,
++  runCommand,
++  writeText,
+ }:
+ 
+ let
+@@ -31,7 +34,7 @@ let
+     sources.${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+ in
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "smithy-cli";
+   inherit version;
+ 
+@@ -61,6 +64,44 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = {
++    version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
++    validate =
++      let
++        sampleModel = writeText "example.smithy" ''
++          $version: "2.0"
++
++          namespace example
++
++          service ExampleService {
++              version: "2023-01-01"
++              operations: [GetUser]
++          }
++
++          operation GetUser {
++              input: GetUserInput
++              output: GetUserOutput
++          }
++
++          structure GetUserInput {
++              @required
++              userId: String
++          }
++
++          structure GetUserOutput {
++              @required
++              name: String
++          }
++        '';
++      in
++      runCommand "smithy-cli-validate-test" { } ''
++        ${lib.getExe finalAttrs.finalPackage} validate ${sampleModel}
++        touch $out
++      '';
++  };
++
+   meta = {
+     description = "CLI for the Smithy interface definition language (IDL)";
+     homepage = "https://smithy.io/";
+@@ -71,4 +112,4 @@ stdenvNoCC.mkDerivation {
+     maintainers = [ lib.maintainers.joshgodsiff ];
      platforms = lib.attrNames sources;
    };
- }
+-}
++})
