@@ -1,40 +1,49 @@
-From: "eryngion" <eryngion@protonmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libv4l: don't pull qtbase into cross-compiled builds
-Date: Wed, 04 Feb 2026 22:21:20 +0000
-Message-ID: <487060.patch.cf8640a35b65@nixpkgs.nixlore.dev>
-In-Reply-To: <487060@nixpkgs.nixlore.dev>
-References: <487060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf_29: 29.5 -> 29.6
+Date: Wed, 04 Feb 2026 22:22:53 +0000
+Message-ID: <487061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060/commits/cf8640a35b65ff7da10778fc7835cc5817e8ea5c
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487061
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v4/v4l-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/v4/v4l-utils/package.nix b/pkgs/by-name/v4/v4l-utils/package.nix
-index d565f8de3fc9..06c7db58d0f5 100644
---- a/pkgs/by-name/v4/v4l-utils/package.nix
-+++ b/pkgs/by-name/v4/v4l-utils/package.nix
-@@ -30,7 +30,7 @@
- 
- let
-   withQt = withUtils && withGUI;
--
-+  isCrossBuild = !(lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform);
- in
- # we need to use stdenv.mkDerivation in order not to pollute the libv4l’s closure with Qt
- stdenv.mkDerivation (finalAttrs: {
-@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Meson unable to find moc/uic/rcc in case of cross-compilation
-   # https://github.com/mesonbuild/meson/issues/13018
--  preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+  preConfigure = lib.optionalString (isCrossBuild && withQt) ''
-     export PATH=${buildPackages.qt6Packages.qtbase}/libexec:$PATH
-   '';
- 
+Diff: https://github.com/protocolbuffers/protobuf/compare/v29.5...v29.6
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v29.6
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487061
+base-commit: 1b8430a80f22c2ddaf3c3d24980c0d6b88dba873
