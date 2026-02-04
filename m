@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pynina: 0.3.6 -> 1.0.2
-Date: Wed, 04 Feb 2026 06:43:29 +0000
-Message-ID: <480797.merged.1770187409@nixpkgs.nixlore.dev>
-In-Reply-To: <480797@nixpkgs.nixlore.dev>
-References: <480797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonschema-rs: 0.38.1 -> 0.39.0
+Date: Wed, 04 Feb 2026 08:41:10 +0000
+Message-ID: <480990.r3749702804@nixpkgs.nixlore.dev>
+In-Reply-To: <480990@nixpkgs.nixlore.dev>
+References: <480990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480990#pullrequestreview-3749702804
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 81bf7de09bd9c47198b7ddfaafa56d6dcb35c9c9.
+Approved.
+
+Reviewed-by: friedow <friedow@users.noreply.github.com>
