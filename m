@@ -1,17 +1,60 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jasper-war" <jasper-war@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: 1.6.2 -> 1.6.3
-Date: Wed, 04 Feb 2026 10:48:58 +0000
-Message-ID: <486871.c3846704500@nixpkgs.nixlore.dev>
-In-Reply-To: <486871@nixpkgs.nixlore.dev>
-References: <486871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_azure-functions-core-tools_4.0.7030_=E2=86=92_4?= =?utf-8?q?.6.0?=
+Date: Wed, 04 Feb 2026 10:50:05 +0000
+Message-ID: <486887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486871#issuecomment-3846704500
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486887
+X-GitHub-Login: jasper-war
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A test defined in `passthru.tests` did not pass.
+### Nixpkgs version
 
-Whole `libbpf.tests` passed for me.  (this picked atop nixpkgs master, on x86_64-linux)
+- Unstable (26.05)
+
+### Package name
+
+azure-functions-core-tools
+
+### Upstream version
+
+4.6.0
+
+### Nixpkgs version
+
+4.0.7030
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+Running the current version gives compatibility issues with recent project versions
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/486887
