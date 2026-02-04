@@ -1,57 +1,67 @@
 From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] kissat: use finalAttrs
-Date: Wed, 04 Feb 2026 14:40:43 +0000
-Message-ID: <486938.patch.5d04ea306255@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] release-plz: use finalAttrs
+Date: Wed, 04 Feb 2026 14:40:44 +0000
+Message-ID: <486938.patch.3d460ad39777@nixpkgs.nixlore.dev>
 In-Reply-To: <486938@nixpkgs.nixlore.dev>
 References: <486938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486938/commits/5d04ea3062555470d30c94a2f41c77c1dfddf43d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486938/commits/3d460ad397775ba106f10122c7f43a4c2ccbd720
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kissat/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/re/release-plz/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kissat/package.nix b/pkgs/by-name/ki/kissat/package.nix
-index d4f113a724dd..1983bc6b312e 100644
---- a/pkgs/by-name/ki/kissat/package.nix
-+++ b/pkgs/by-name/ki/kissat/package.nix
-@@ -26,14 +26,14 @@ let
-     homepage = "https://fmv.jku.at/kissat";
-   };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "kissat";
-   version = "4.0.4";
+diff --git a/pkgs/by-name/re/release-plz/package.nix b/pkgs/by-name/re/release-plz/package.nix
+index 32f66c72dcf8..7d4798a8e026 100644
+--- a/pkgs/by-name/re/release-plz/package.nix
++++ b/pkgs/by-name/re/release-plz/package.nix
+@@ -9,14 +9,14 @@
+   openssl,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "release-plz";
+   version = "0.3.154";
  
    src = fetchFromGitHub {
-     owner = "arminbiere";
-     repo = "kissat";
--    rev = "rel-${version}";
-+    rev = "rel-${finalAttrs.version}";
-     sha256 = "sha256-hgB1U2Pmh1hEyNA3ej3fXxxf0YjCRgtOuSddRl6s0eo=";
+     owner = "MarcoIeni";
+     repo = "release-plz";
+-    rev = "release-plz-v${version}";
++    rev = "release-plz-v${finalAttrs.version}";
+     hash = "sha256-sg5i7JwDkhvEBYZtm6USCDDWWnI97IIKeXHhpDP3V/o=";
    };
  
-@@ -90,9 +90,9 @@ stdenv.mkDerivation rec {
-     libdir=${placeholder "lib"}/lib
-     includedir=\''${prefix}/include
+@@ -36,16 +36,16 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
  
--    Name: ${pname}
-+    Name: ${finalAttrs.pname}
-     Description: ${meta.description}
--    Version: ${version}
-+    Version: ${finalAttrs.version}
-     Libs: -L\''${libdir} -lkissat
-     Cflags: -I\''${includedir}
-     EOF
-@@ -101,4 +101,4 @@ stdenv.mkDerivation rec {
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd ${meta.mainProgram} \
+-      --bash <($out/bin/${meta.mainProgram} generate-completions bash) \
+-      --fish <($out/bin/${meta.mainProgram} generate-completions fish) \
+-      --zsh <($out/bin/${meta.mainProgram} generate-completions zsh)
++    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
++      --bash <($out/bin/${finalAttrs.meta.mainProgram} generate-completions bash) \
++      --fish <($out/bin/${finalAttrs.meta.mainProgram} generate-completions fish) \
++      --zsh <($out/bin/${finalAttrs.meta.mainProgram} generate-completions zsh)
    '';
  
-   inherit meta;
+   meta = {
+     description = "Publish Rust crates from CI with a Release PR";
+     homepage = "https://release-plz.ieni.dev";
+-    changelog = "https://github.com/MarcoIeni/release-plz/blob/release-plz-v${version}/CHANGELOG.md";
++    changelog = "https://github.com/MarcoIeni/release-plz/blob/release-plz-v${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       asl20
+       mit
+@@ -57,4 +57,4 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "release-plz";
+     broken = stdenv.hostPlatform.isDarwin;
+   };
 -}
 +})
