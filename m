@@ -1,15 +1,17 @@
-From: "remyvv" <remyvv@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: 1.24.10 -> 1.25.0
-Date: Wed, 04 Feb 2026 19:51:31 +0000
-Message-ID: <486776.c3849434269@nixpkgs.nixlore.dev>
-In-Reply-To: <486776@nixpkgs.nixlore.dev>
-References: <486776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins: update on 2026-02-04
+Date: Wed, 04 Feb 2026 19:51:42 +0000
+Message-ID: <487008.r3753045862@nixpkgs.nixlore.dev>
+In-Reply-To: <487008@nixpkgs.nixlore.dev>
+References: <487008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486776#issuecomment-3849434269
-X-GitHub-Login: remyvv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487008#pullrequestreview-3753045862
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
