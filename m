@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] newlib: Fix i386 libgloss support
-Date: Wed, 04 Feb 2026 22:01:41 +0000
-Message-ID: <487055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] newlib: Fix i386 libgloss support
+Date: Wed, 04 Feb 2026 22:01:42 +0000
+Message-ID: <487055.patch.cbb66eac3f4c@nixpkgs.nixlore.dev>
+In-Reply-To: <487055@nixpkgs.nixlore.dev>
+References: <487055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487055/commits/cbb66eac3f4c0b78b7a0a44e38fbae5eda40dab7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #474725.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a0e4ce1e858665ea89d18d6cd42cc03db935de42)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487055
-base-commit: c059ca2cf32ea7375a90c4b85499bea390b1c414
+ pkgs/by-name/ne/newlib/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ne/newlib/package.nix b/pkgs/by-name/ne/newlib/package.nix
+index 1946dac7cbdc..c7b3ccbe8a85 100644
+--- a/pkgs/by-name/ne/newlib/package.nix
++++ b/pkgs/by-name/ne/newlib/package.nix
+@@ -26,6 +26,11 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
+       url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
+       hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
+     })
++    (fetchpatch {
++      name = "0002-newlib-Fix-i386-libgloss-support.patch";
++      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=351842d55ee50fab672818b72f2c6bf3be1772bd;hp=4a1144dc540423b422dbec27eb433bc7dc725ae8";
++      hash = "sha256-GMx9nQKJEnXbA5HFczp3xjrrU94j1oXq4lIjEf0um9Y=";
++    })
+   ]
+   ++ lib.optionals nanoizeNewlib [
+     # https://bugs.gentoo.org/723756
