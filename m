@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.heatzypy: 2.5.7 -> 2.5.9
-Date: Wed, 04 Feb 2026 17:22:09 +0000
-Message-ID: <486980.patch.c90472e496d5@nixpkgs.nixlore.dev>
-In-Reply-To: <486980@nixpkgs.nixlore.dev>
-References: <486980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tg-timer: Use strictDeps, structuredAttrs, wrapGApps
+Date: Wed, 04 Feb 2026 17:23:29 +0000
+Message-ID: <486971.c3848745742@nixpkgs.nixlore.dev>
+In-Reply-To: <486971@nixpkgs.nixlore.dev>
+References: <486971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486980/commits/c90472e496d516832013962efd0e9faf8d370e3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486971#issuecomment-3848745742
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/heatzypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/heatzypy/default.nix b/pkgs/development/python-modules/heatzypy/default.nix
-index ec1fa4d54017..3762e35ceb6d 100644
---- a/pkgs/development/python-modules/heatzypy/default.nix
-+++ b/pkgs/development/python-modules/heatzypy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "heatzypy";
--  version = "2.5.7";
-+  version = "2.5.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Cyr-ius";
-     repo = "heatzypy";
-     tag = version;
--    hash = "sha256-MPieUg5p8j1OTWDwV/IY3dKz8bKcPrRy9tK2iKleEoM=";
-+    hash = "sha256-6vdzxQGNQSMCFYA/nQ2T72RUWmBRvb9v0YcxVbjtG94=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486971`
+Commit: [`c2f6f53da49f904ad854ff50d0db7f83b7f2b10b`](https://github.com/NixOS/nixpkgs/commit/c2f6f53da49f904ad854ff50d0db7f83b7f2b10b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2f6f53da49f904ad854ff50d0db7f83b7f2b10b..pull/486971/head))
+Merge: [`0de2ebe2277012b5b930fd5cd60721eb7eeb7862`](https://github.com/NixOS/nixpkgs/commit/0de2ebe2277012b5b930fd5cd60721eb7eeb7862)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21681254167
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tg-timer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tg-timer
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
