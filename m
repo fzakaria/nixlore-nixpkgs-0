@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrar: 7.2.3 -> 7.2.4
-Date: Wed, 04 Feb 2026 12:45:48 +0000
-Message-ID: <486908.patch.991e987b8411@nixpkgs.nixlore.dev>
-In-Reply-To: <486908@nixpkgs.nixlore.dev>
-References: <486908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.koda-nvim: init at 2.6.0-unstable-2026-02-04
+Date: Wed, 04 Feb 2026 12:48:38 +0000
+Message-ID: <486906.c3847256103@nixpkgs.nixlore.dev>
+In-Reply-To: <486906@nixpkgs.nixlore.dev>
+References: <486906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486908/commits/991e987b8411949afa95f6936a697f1e66975f9b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486906#issuecomment-3847256103
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/un/unrar/package.nix b/pkgs/by-name/un/unrar/package.nix
-index ff6860d68a87..16fefd106161 100644
---- a/pkgs/by-name/un/unrar/package.nix
-+++ b/pkgs/by-name/un/unrar/package.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unrar";
--  version = "7.2.3";
-+  version = "7.2.4";
- 
-   src = fetchzip {
-     url = "https://www.rarlab.com/rar/unrarsrc-${finalAttrs.version}.tar.gz";
-     stripRoot = false;
--    hash = "sha256-AMaJ0PfnqUVPF2rdxWNtBfYu1oVFEqvSdnDaiNtmRAo=";
-+    hash = "sha256-Rzab8jvER5fJpNXHCSi5FCYR9LfMX2Y/kP5JshYqTU0=";
-   };
- 
-   sourceRoot = finalAttrs.src.name;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486906`
+Commit: `029d041a01003baa40b4e2e08eb4c56b2b1bb1ba`
