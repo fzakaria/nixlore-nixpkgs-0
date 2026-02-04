@@ -1,27 +1,15 @@
-From: "aurelivia" <aurelivia@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/uwsm: Could not find entry
-Date: Wed, 04 Feb 2026 21:28:25 +0000
-Message-ID: <485123.c3849834732@nixpkgs.nixlore.dev>
-In-Reply-To: <485123@nixpkgs.nixlore.dev>
-References: <485123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] styx-cli: init at 1.0.1
+Date: Wed, 04 Feb 2026 21:33:30 +0000
+Message-ID: <485133.merged.1770240810@nixpkgs.nixlore.dev>
+In-Reply-To: <485133@nixpkgs.nixlore.dev>
+References: <485133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485123#issuecomment-3849834732
-X-GitHub-Login: aurelivia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485133
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, *a* solution to this is to just tell UWSM to launch the relevant WM directly, instead of looking for a desktop file, so instead of something like
-```nix
-programs.uwsm.waylandCompositors.niri = {
-  # ...
-  binPath = "/run/current-system/sw/bin/niri";
-  extraArgs = [ "--session" ];
-};
-```
-which is then launched via `uwsm start niri-uwsm.desktop`, one can just do
-```
-uwsm start -F -- /run/current-system/sw/bin/niri --session
-```
-which bypasses this issue entirely. I'm unclear what the actual solution would be going forward regarding UWSM's config options, though, because I don't think the `waylandCompositors` option works anymore.
+Merged into master as 9912787c0ce7bd8ef7bac895899ce6b976f9947e.
