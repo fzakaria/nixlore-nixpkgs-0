@@ -1,109 +1,133 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] doc: Document npmHooks.npmInstallHook
-Date: Wed, 04 Feb 2026 23:33:20 +0000
-Message-ID: <487075.patch.d76f3f174182@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] doc: Add documentation on nodejsInstallExecutables
+Date: Wed, 04 Feb 2026 23:33:21 +0000
+Message-ID: <487075.patch.471dfbe96cd2@nixpkgs.nixlore.dev>
 In-Reply-To: <487075@nixpkgs.nixlore.dev>
 References: <487075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075/commits/d76f3f174182070c077da090dc96c65f6f19e7d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487075/commits/471dfbe96cd2be7279821c33918daf3a5aebcc61
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/hooks/index.md                    |  1 +
- doc/hooks/npm-install-hook.section.md | 35 +++++++++++++++++++++++++++
- doc/redirects.json                    | 24 ++++++++++++++++++
- 3 files changed, 60 insertions(+)
- create mode 100644 doc/hooks/npm-install-hook.section.md
+ doc/hooks/index.md                            |  1 +
+ .../nodejs-install-executables.section.md     | 29 +++++++++++++++++++
+ doc/hooks/npm-build-hook.section.md           |  9 +++++-
+ doc/redirects.json                            | 15 ++++++++++
+ 4 files changed, 53 insertions(+), 1 deletion(-)
+ create mode 100644 doc/hooks/nodejs-install-executables.section.md
 
 diff --git a/doc/hooks/index.md b/doc/hooks/index.md
-index 6a16b4e65170..2cd155ccf173 100644
+index 2cd155ccf173..d0b039217a35 100644
 --- a/doc/hooks/index.md
 +++ b/doc/hooks/index.md
-@@ -29,6 +29,7 @@ mpi-check-hook.section.md
+@@ -27,6 +27,7 @@ libxml2.section.md
+ meson.section.md
+ mpi-check-hook.section.md
  ninja.section.md
++nodejs-install-executables.section.md
  npm-build-hook.section.md
  npm-config-hook.section.md
-+npm-install-hook.section.md
- patch-rc-path-hooks.section.md
- perl.section.md
- pkg-config.section.md
-diff --git a/doc/hooks/npm-install-hook.section.md b/doc/hooks/npm-install-hook.section.md
+ npm-install-hook.section.md
+diff --git a/doc/hooks/nodejs-install-executables.section.md b/doc/hooks/nodejs-install-executables.section.md
 new file mode 100644
-index 000000000000..f099aec13b4a
+index 000000000000..7cf1f9ef20e6
 --- /dev/null
-+++ b/doc/hooks/npm-install-hook.section.md
-@@ -0,0 +1,35 @@
-+# npmHooks.npmInstallHook {#npm-install-hook}
++++ b/doc/hooks/nodejs-install-executables.section.md
+@@ -0,0 +1,29 @@
++# nodejsInstallExecutables {#nodejs-install-executables}
 +
-+Hook to install node_modules for npm packages.
-+Does not create wrappers for executable npm projects
-+Primarily made for a multi-language environment.
++Hook for wrapping Node.js executables.
++Primarily created for a multi-language environment.
 +
-+## Examples {#npm-install-hook-snippet}
++## Examples {#nodejs-install-executables-example}
 +
 +[](#npm-build-hook-example-snippet)
 +
-+## Variables controlling `npmInstallHook` {#npm-install-hook-variables}
++## Variables controlling `nodejsInstallExecutables` {#nodejs-install-executables-variables}
 +
-+### `npmInstallHook` Exclusive Variables {#npm-install-hook-exclusive-variables}
++### `nodejsInstallExecutables` Exclusive Variables {#nodejs-install-executables-exclusive-variables}
 +
-+#### `dontNpmPrune` {#npm-install-hook-dont-prune}
++#### `makeWrapperArgs` {#nodejs-install-executables-wrapper-args}
 +
-+Whether to run {command}`npm prune` on the `node_modules` or not.
-+Defaults to `true`.
++Flags to pass to the call to [`makeWrapper`](#fun-makeWrapper).
++To avoid double-wrapping, this flag can also be accessed in Bash.
 +
-+#### `npmInstallFlags` {#npm-install-hook-prune-flags}
++```nix
++stdenv.mkDerivation (finalAttrs: {
++  #...
++  dontWrapGApps = true;
 +
-+Flags to pass to the {command}`npm prune` call for the `node_modules` of the package.
-+Defaults to `--omit=dev --no-save` which cannot be modified.
++  postInstall = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++  #...
++})
++```
+diff --git a/doc/hooks/npm-build-hook.section.md b/doc/hooks/npm-build-hook.section.md
+index d044b3118870..9e09af3589be 100644
+--- a/doc/hooks/npm-build-hook.section.md
++++ b/doc/hooks/npm-build-hook.section.md
+@@ -14,6 +14,7 @@ Hook for building packages that use npm. Can be used in multi-language environme
+   fetchFromGitHub,
+   fetchNpmDeps,
+   npmHooks,
++  nodejsInstallExecutables,
+   nodejs,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     nodejs
++    nodejsInstallExecutables
+     npmHooks.npmConfigHook
+     npmHooks.npmBuildHook
+     npmHooks.npmInstallHook
+@@ -51,11 +53,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "...";
+   };
+ 
++  makeWrapperArgs = [
++    "--set"
++    "NODE_ENV"
++    "production"
++  ];
 +
-+#### `dontNpmInstall` {#npm-install-hook-dont}
-+
-+Controls whether `npmInstallHook` is enabled or not.
-+Defaults to `true`, so the hook will run.
-+
-+### Honored Variables {#npm-install-hook-honored-variables}
-+
-+The following variables are honored by the `npmInstallHook`.
-+
-+- [`npmWorkspace`](#javascript-buildNpmPackage-npmWorkspace)
-+- [`npmFlags`](#javascript-buildNpmPackage-npmFlags)
+   meta = {
+     description = "npm project";
+   };
+ })
+-
+ ```
+ :::
+ 
 diff --git a/doc/redirects.json b/doc/redirects.json
-index 16aea31242aa..498b60182b6b 100644
+index 498b60182b6b..d69908cb6bad 100644
 --- a/doc/redirects.json
 +++ b/doc/redirects.json
-@@ -260,6 +260,30 @@
-   "npm-config-hook-writable-cache": [
-     "index.html#npm-config-hook-writable-cache"
+@@ -203,6 +203,21 @@
+   "no-broken-symlinks.sh": [
+     "index.html#no-broken-symlinks.sh"
    ],
-+  "npm-install-hook": [
-+    "index.html#npm-install-hook"
++  "nodejs-install-executables": [
++    "index.html#nodejs-install-executables"
 +  ],
-+  "npm-install-hook-dont": [
-+    "index.html#npm-install-hook-dont"
++  "nodejs-install-executables-example": [
++    "index.html#nodejs-install-executables-example"
 +  ],
-+  "npm-install-hook-dont-prune": [
-+    "index.html#npm-install-hook-dont-prune"
++  "nodejs-install-executables-exclusive-variables": [
++    "index.html#nodejs-install-executables-exclusive-variables"
 +  ],
-+  "npm-install-hook-exclusive-variables": [
-+    "index.html#npm-install-hook-exclusive-variables"
++  "nodejs-install-executables-variables": [
++    "index.html#nodejs-install-executables-variables"
 +  ],
-+  "npm-install-hook-honored-variables": [
-+    "index.html#npm-install-hook-honored-variables"
++  "nodejs-install-executables-wrapper-args": [
++    "index.html#nodejs-install-executables-wrapper-args"
 +  ],
-+  "npm-install-hook-prune-flags": [
-+    "index.html#npm-install-hook-prune-flags"
-+  ],
-+  "npm-install-hook-snippet": [
-+    "index.html#npm-install-hook-snippet"
-+  ],
-+  "npm-install-hook-variables": [
-+    "index.html#npm-install-hook-variables"
-+  ],
-   "pkgs-replacevars": [
-     "index.html#pkgs-replacevars",
-     "index.html#pkgs-substituteall",
+   "nostrictaliasing": [
+     "index.html#nostrictaliasing"
+   ],
