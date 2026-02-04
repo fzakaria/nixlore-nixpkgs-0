@@ -1,95 +1,19 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pnpmBuildHook: init
-Date: Wed, 04 Feb 2026 21:13:57 +0000
-Message-ID: <487046.patch.93f0ac6a3b49@nixpkgs.nixlore.dev>
-In-Reply-To: <487046@nixpkgs.nixlore.dev>
-References: <487046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2026-02-04
+Date: Wed, 04 Feb 2026 21:13:58 +0000
+Message-ID: <486991.c3849776104@nixpkgs.nixlore.dev>
+In-Reply-To: <486991@nixpkgs.nixlore.dev>
+References: <486991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487046/commits/93f0ac6a3b4951140d72fa6a854910d35f7b119c
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486991#issuecomment-3849776104
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pn/pnpmBuildHook/package.nix     | 10 ++++
- .../pn/pnpmBuildHook/pnpm-build-hook.sh       | 52 +++++++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/pn/pnpmBuildHook/package.nix
- create mode 100644 pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
+> Building help tags
+       > Error detected while processing command line:
+       > E154: Duplicate tag "Mkdnflow.nvim" in file /nix/store/2bdhm6gbg63zzng0q38d3s81k3sxq8iw-vimplugin-mkdnflow.nvim-2.7.1-unstable-2026-02-04/./doc/mkdnflow.txtFailed to build help tags!
 
-diff --git a/pkgs/by-name/pn/pnpmBuildHook/package.nix b/pkgs/by-name/pn/pnpmBuildHook/package.nix
-new file mode 100644
-index 000000000000..361c15a16b99
---- /dev/null
-+++ b/pkgs/by-name/pn/pnpmBuildHook/package.nix
-@@ -0,0 +1,10 @@
-+{
-+  makeSetupHook,
-+}:
-+makeSetupHook {
-+  # Shouldn't need to propagate anything because for this to do anything useful,
-+  # the config hook must also be used.
-+  name = "pnpm-build-hook";
-+
-+  __structuredAttrs = true;
-+} ./pnpm-build-hook.sh
-diff --git a/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-new file mode 100644
-index 000000000000..69f5fa4ed2ef
---- /dev/null
-+++ b/pkgs/by-name/pn/pnpmBuildHook/pnpm-build-hook.sh
-@@ -0,0 +1,52 @@
-+# shellcheck shell=bash
-+
-+pnpmBuildHook() {
-+    echo "Executing pnpmBuildHook"
-+
-+    if [[ $pnpmRoot ]]; then
-+      pushd "$pnpmRoot"
-+    fi
-+
-+    # Add workspace flags before the other flags
-+    local -a pnpmWorkspacesArray
-+    concatTo pnpmWorkspacesArray pnpmWorkspaces
-+
-+    local -a pnpmBuildFlagsArray
-+    concatTo pnpmBuildFlagsArray pnpmFlags pnpmBuildFlags
-+
-+
-+    echo
-+    echo "Running"
-+    echo "pnpm run ${pnpmWorkspacesArray[*]/#/--filter=} ${pnpmBuildScript:-build} ${pnpmBuildFlagsArray[*]}"
-+    echo
-+
-+    if ! pnpm run "${pnpmWorkspacesArray[@]/#/--filter=}" "${pnpmBuildScript:-build}" "${pnpmBuildFlagsArray[@]}"; then
-+        echo
-+        echo "ERROR: 'pnpm run ${pnpmBuildScript:-build}' failed"
-+        echo
-+        echo "Here are a few things you can try, depending on the error:"
-+        echo "1. Make sure your build script (${pnpmBuildScript:-build}) exists"
-+        echo '   If there isnt one, set `dontPnpmBuild = true`.'
-+        echo
-+
-+        exit 1
-+    fi
-+
-+    if [[ $pnpmRoot ]]; then
-+      popd
-+    fi
-+
-+    echo "Finished pnpmBuildHook"
-+}
-+
-+pnpmBuildPhase() {
-+  runHook preBuild
-+
-+  pnpmBuildHook
-+
-+  runHook postBuild
-+}
-+
-+if [ -z "${dontPnpmBuild-}" ] && [ -z "${buildPhase-}" ]; then
-+    buildPhase=pnpmBuildPhase
-+fi
+Alright, 2 were missing a new dependency apparently.
