@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] luaPackages.rocks-nvim: 2.47.2-1 -> 2.47.3-1
-Date: Wed, 04 Feb 2026 18:35:59 +0000
-Message-ID: <487007.patch.65705422accb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] luaPackages.rocks-nvim: 2.47.3-1 -> 2.47.4-1
+Date: Wed, 04 Feb 2026 18:36:00 +0000
+Message-ID: <487007.patch.3946fd58bb2b@nixpkgs.nixlore.dev>
 In-Reply-To: <487007@nixpkgs.nixlore.dev>
 References: <487007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487007/commits/65705422accb928ed54709db842440a975c0468b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487007/commits/3946fd58bb2bac1f1505ba8426c082a5352b44d1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 5a74a11b0542..3f045a2ab6f4 100644
+index 3f045a2ab6f4..2232c1e45cd3 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
 @@ -4575,15 +4575,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
        pname = "rocks.nvim";
--      version = "2.47.2-1";
-+      version = "2.47.3-1";
+-      version = "2.47.3-1";
++      version = "2.47.4-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/rocks.nvim-2.47.2-1.rockspec";
--          sha256 = "01h368ckrpdq8yrczb0lx6bmj3vv1hlj22y784p6isypxma5iyrf";
-+          url = "mirror://luarocks/rocks.nvim-2.47.3-1.rockspec";
-+          sha256 = "1a4bcbrmf77wdsly4czc21h3v4sdmpph4j1m263sfm0vdbrw1ny3";
+-          url = "mirror://luarocks/rocks.nvim-2.47.3-1.rockspec";
+-          sha256 = "1a4bcbrmf77wdsly4czc21h3v4sdmpph4j1m263sfm0vdbrw1ny3";
++          url = "mirror://luarocks/rocks.nvim-2.47.4-1.rockspec";
++          sha256 = "0wc3ddd926qq186yvsh5ylyxygr1wg5a72p1ch4d8hrgnddpb3ii";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.2.zip";
--        sha256 = "1kzhn02zhydb0shha6lhb2ddqhbvldjhpk3h4fmr0kcfv7sf0r99";
-+        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.3.zip";
-+        sha256 = "0smk9vk402wxnx0fksl0dh3s0wa564d1szi5lgwsa9ywysld1nxs";
+-        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.3.zip";
+-        sha256 = "0smk9vk402wxnx0fksl0dh3s0wa564d1szi5lgwsa9ywysld1nxs";
++        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.4.zip";
++        sha256 = "1gzy55m1d86wg5skf6pczd9d6wxrmh9bly32asw6rbs6k4fz0lpb";
        };
  
        disabled = lua.luaversion != "5.1";
