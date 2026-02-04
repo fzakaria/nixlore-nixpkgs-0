@@ -1,15 +1,29 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blast: 2.14.1 -> 2.17.0
-Date: Wed, 04 Feb 2026 01:34:43 +0000
-Message-ID: <484505.r3748489438@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 02:28:16 +0000
+Message-ID: <484505.c3844886268@nixpkgs.nixlore.dev>
 In-Reply-To: <484505@nixpkgs.nixlore.dev>
 References: <484505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484505#pullrequestreview-3748489438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484505#issuecomment-3844886268
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff seems good to me. The curl path could probably use `lib.getBin` but that's not blocking.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 484505`
+Commit: `7d6605f80db84d08867a47cb90a70cb52cc88d7d`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- blast
+- phylophlan
+- phylophlan.dist
