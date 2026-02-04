@@ -1,52 +1,42 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "Malik" <abdelmalik.najhi@stud.hs-kempten.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crush: 0.36.0 -> 0.39.2
-Date: Wed, 04 Feb 2026 13:07:18 +0000
-Message-ID: <486913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Crush: 0.36.0 -> 0.39.2
+Date: Wed, 04 Feb 2026 13:07:19 +0000
+Message-ID: <486913.patch.9a57fc3b608a@nixpkgs.nixlore.dev>
+In-Reply-To: <486913@nixpkgs.nixlore.dev>
+References: <486913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486913/commits/9a57fc3b608a56e616d90380511f916b88d096b6
 X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump to *0.39.2*
-
-Resolves #486794
-
-## Things done
-
-Bump crush
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486913
-base-commit: 0e89619c459cc438e9da6faf1f3c943645d564a7
+ pkgs/by-name/cr/crush/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
+index 3f2b9a2f8a32..7175f27d524e 100644
+--- a/pkgs/by-name/cr/crush/package.nix
++++ b/pkgs/by-name/cr/crush/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "crush";
+-  version = "0.36.0";
++  version = "0.39.2";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "crush";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-xitCvejiVts9kkvtcVwh/zaeWIzDj0jx9xQMh2h+9Ns=";
++    hash = "sha256-2Y9hxrqFQmKR6BaKP0fHTW5h5P8bnlyCKL/vy1ZqsOE=";
+   };
+ 
+-  vendorHash = "sha256-8Tw+O57E5aKFO2bKimiXRK9tGnAAQr3qsuP6P9LgBjw=";
++  vendorHash = "sha256-Y7QterJ5Mmjg/kMqFGbeSvd+3UwG8uGFTrdIBET5yRI=";
+ 
+   ldflags = [
+     "-s"
