@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/37] Merge master into staging-nixos
-Date: Wed, 04 Feb 2026 09:28:40 +0000
-Message-ID: <486873.patch.136c6b28f40b@nixpkgs.nixlore.dev>
-In-Reply-To: <486873@nixpkgs.nixlore.dev>
-References: <486873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbpf: 1.6.2 -> 1.6.3
+Date: Wed, 04 Feb 2026 09:38:08 +0000
+Message-ID: <486871.merged.1770197888@nixpkgs.nixlore.dev>
+In-Reply-To: <486871@nixpkgs.nixlore.dev>
+References: <486871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486873/commits/136c6b28f40bdc4cbd19eea11f123b3a8e59f6c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486871
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 136c6b28f40bdc4cbd19eea11f123b3a8e59f6c1 is a merge and has no patch of its own.]
+Merged into staging as 2fa765e5de7b0b911ced18f0a3ab62b25c32a10f.
