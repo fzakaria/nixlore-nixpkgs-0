@@ -1,39 +1,24 @@
-From: "rwxd" <git@rwxd.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] oxidized-exporter: add passthru.updateScript
-Date: Wed, 04 Feb 2026 15:32:12 +0000
-Message-ID: <486949.patch.1d320592b5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <486949@nixpkgs.nixlore.dev>
-References: <486949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/pretalx: Add support for secrets
+Date: Wed, 04 Feb 2026 15:32:32 +0000
+Message-ID: <486950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486949/commits/1d320592b5dc490394563750d45169ab378b9261
-X-GitHub-Login: rwxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxidized-exporter/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-25.11`, triggered by a label in #486936.
 
-diff --git a/pkgs/by-name/ox/oxidized-exporter/package.nix b/pkgs/by-name/ox/oxidized-exporter/package.nix
-index 40ab896b3d77..92522d8cf4b6 100644
---- a/pkgs/by-name/ox/oxidized-exporter/package.nix
-+++ b/pkgs/by-name/ox/oxidized-exporter/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- buildGoModule rec {
-@@ -17,6 +18,8 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-+PwVigu/9rDkFlGtgr+OOL+N+EOgcLab2Rla33HYBGI=";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Prometheus exporter for Oxidized";
-     homepage = "https://github.com/akquinet/oxidized-exporter";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486950
+base-commit: 581271ae70b4040c101281d2ee0a4fdce7febb6b
