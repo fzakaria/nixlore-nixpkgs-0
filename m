@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.3.29 -> 8.3.30, 8.4.16 -> 8.4.17
-Date: Wed, 04 Feb 2026 19:47:40 +0000
-Message-ID: <486372.r3753029677@nixpkgs.nixlore.dev>
-In-Reply-To: <486372@nixpkgs.nixlore.dev>
-References: <486372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.2.4 -> 7.2.6
+Date: Wed, 04 Feb 2026 19:49:38 +0000
+Message-ID: <486508.c3849426533@nixpkgs.nixlore.dev>
+In-Reply-To: <486508@nixpkgs.nixlore.dev>
+References: <486508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486372#pullrequestreview-3753029677
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486508#issuecomment-3849426533
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Diff LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2770
