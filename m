@@ -1,89 +1,48 @@
-From: "Marijn" <25235249+2zqa@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simplenote: init at version 2.27.1
-Date: Wed, 04 Feb 2026 20:48:46 +0000
-Message-ID: <487039.patch.a47007f6b29f@nixpkgs.nixlore.dev>
-In-Reply-To: <487039@nixpkgs.nixlore.dev>
-References: <487039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.marimo: 0.19.4 -> 0.20.4
+Date: Wed, 04 Feb 2026 20:51:24 +0000
+Message-ID: <487040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487039/commits/a47007f6b29fc98fedd8b8e53f94b98f797358c5
-X-GitHub-Login: 2zqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487040
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplenote/package.nix | 64 ++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/si/simplenote/package.nix
+Sorry for the noise supersedes #443053
 
-diff --git a/pkgs/by-name/si/simplenote/package.nix b/pkgs/by-name/si/simplenote/package.nix
-new file mode 100644
-index 000000000000..3818dfb1e247
---- /dev/null
-+++ b/pkgs/by-name/si/simplenote/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  appimageTools,
-+  lib,
-+  fetchurl,
-+  nix-update-script,
-+  makeDesktopItem,
-+}:
-+
-+let
-+  pname = "simplenote";
-+  version = "2.27.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Automattic/simplenote-electron/releases/download/v${version}/Simplenote-linux-${version}-x86_64.AppImage";
-+    hash = "sha512-jf9mnmf+5Xcowxgx7uizWVmv88gPdYwojQ2f+xhbqnXaHD3dSbcW2YdxiV3qjmFsRzUgwZvBVOGpOMvnSHuQDA==";
-+  };
-+
-+  appimageContents = appimageTools.extract { inherit pname version src; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+  '';
-+
-+  extraPkgs =
-+    pkgs: with pkgs; [
-+      libsecret
-+      libnotify
-+      libappindicator-gtk3
-+    ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = pname;
-+      icon = "simplenote";
-+      genericName = "Note Taking Application";
-+      comment = "Simplenote for Linux";
-+      categories = [ "Utility" ];
-+      startupNotify = true;
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    mainProgram = "simplenote";
-+    description = "The simplest way to keep notes";
-+    homepage = "https://github.com/Automattic/simplenote-electron";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ _2zqa ];
-+    changelog = "https://github.com/Automattic/simplenote-electron/releases/tag/v${version}/RELEASE-NOTES.md";
-+  };
-+}
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487040
+base-commit: f37c899fb77b410798df0e626f49f051e498bd77
