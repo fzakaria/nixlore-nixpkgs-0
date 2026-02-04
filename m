@@ -1,48 +1,73 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tg-timer: Use strictDeps, structuredAttrs, wrapGApps
-Date: Wed, 04 Feb 2026 16:51:24 +0000
-Message-ID: <486971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tg-timer: Use strictDeps, structuredAttrs, wrapGApps
+Date: Wed, 04 Feb 2026 16:51:25 +0000
+Message-ID: <486971.patch.c2f6f53da49f@nixpkgs.nixlore.dev>
+In-Reply-To: <486971@nixpkgs.nixlore.dev>
+References: <486971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486971/commits/c2f6f53da49f904ad854ff50d0db7f83b7f2b10b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also fix the mainProgram
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486971
-base-commit: a3554cb76dceea25308601d1e7ecee590809157f
+ pkgs/by-name/tg/tg-timer/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/tg/tg-timer/package.nix b/pkgs/by-name/tg/tg-timer/package.nix
+index ab41af1a0bd5..08a842132ce0 100644
+--- a/pkgs/by-name/tg/tg-timer/package.nix
++++ b/pkgs/by-name/tg/tg-timer/package.nix
+@@ -6,6 +6,7 @@
+   autoreconfHook,
+   # Build binaries
+   pkg-config,
++  wrapGAppsHook3,
+   # Build libraries
+   gtk3,
+   portaudio,
+@@ -30,9 +31,19 @@ stdenv.mkDerivation (finalAttrs: {
+     ./audio.patch
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
++    wrapGAppsHook3
+     autoreconfHook
+     pkg-config
++    (python3.pythonOnBuildForHost.withPackages (p: [
++      p.numpy
++      p.matplotlib
++      p.libtfr
++      p.scipy
++    ]))
+   ];
+ 
+   buildInputs = [
+@@ -40,12 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
+     portaudio
+     fftwFloat
+     libjack2
+-    (python3.withPackages (p: [
+-      p.numpy
+-      p.matplotlib
+-      p.libtfr
+-      p.scipy
+-    ]))
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -68,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/xyzzy42/tg";
+     changelog = "https://github.com/xyzzy42/tg/releases/tag/v${finalAttrs.version}-tpiepho";
+     license = lib.licenses.gpl2Plus;
+-    mainProgram = "tg";
++    mainProgram = "tg-timer";
+     maintainers = with lib.maintainers; [ RossSmyth ];
+   };
+ })
