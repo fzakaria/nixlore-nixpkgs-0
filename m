@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] remark42: init at 1.15.0
-Date: Wed, 04 Feb 2026 23:27:11 +0000
-Message-ID: <483661.rc2766397728@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 23:27:57 +0000
+Message-ID: <483661.rc2766399398@nixpkgs.nixlore.dev>
 In-Reply-To: <483661.patch.cc7774848774@nixpkgs.nixlore.dev>
 References: <483661@nixpkgs.nixlore.dev> <483661.patch.cc7774848774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483661#discussion_r2766397728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483661#discussion_r2766399398
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/re/remark42/package.nix b/pkgs/by-name/re/remark42/package.nix
 > @@ -0,0 +1,128 @@
 > [...]
-> +      fetcherVersion = 3;
-> +      hash = "sha256-E2tUZXhcufuztXS+Z//uZk9omvaPrevNbGqVd41Lwhw=";
-> +    };
+> +      popd
+> +      runHook postBuild
+> +    '';
 > +
-> +    buildPhase = ''
-> +      runHook preBuild
-> +      pushd "$pnpmRoot"
-> +      pnpm --filter ${frontendApp} --fail-if-no-match run build
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir -p $out/web
+> +      cp -r "$pnpmRoot/${frontendPublicDir}/." $out/web/
 
 ```suggestion
-      pnpm --filter ./apps/remark42 --fail-if-no-match run build
+      cp -r "$pnpmRoot/apps/remark42/public/." $out/web/
 ```
