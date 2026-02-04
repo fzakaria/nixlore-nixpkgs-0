@@ -1,27 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
-Date: Wed, 04 Feb 2026 12:43:36 +0000
-Message-ID: <482632.rc2763827752@nixpkgs.nixlore.dev>
-In-Reply-To: <482632.rc2763646020@nixpkgs.nixlore.dev>
-References: <482632@nixpkgs.nixlore.dev> <482632.rc2763646020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patch-shebangs: optimize bash and add ANSI C implementation
+Date: Wed, 04 Feb 2026 12:56:48 +0000
+Message-ID: <482713.c3847294314@nixpkgs.nixlore.dev>
+In-Reply-To: <482713@nixpkgs.nixlore.dev>
+References: <482713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#discussion_r2763827752
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482713#issuecomment-3847294314
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/klayout/default.nix b/pkgs/development/python-modules/klayout/default.nix
-> @@ -1,46 +1,74 @@
-> [...]
-> +    #libpng
-> +    #zlib
-> +    #curl
-> +  ]
-> +  ++
-> +    # libpng-config is needed for the build on Darwin
-> +    lib.optionals stdenv.hostPlatform.isDarwin [
-> +      libpng.dev
+Do we really need to have source in separate repository? patchShebangs is a lot simpler than patchElf and we also will not have trust issues.
 
-Done.
+Yes this pr have been assisted by Claude opus
