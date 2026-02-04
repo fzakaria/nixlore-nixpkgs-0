@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
-Date: Wed, 04 Feb 2026 17:48:59 +0000
-Message-ID: <486972.rc2765234615@nixpkgs.nixlore.dev>
-In-Reply-To: <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
-References: <486972@nixpkgs.nixlore.dev> <486972.patch.09431a1de04d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysigma-backend-opensearch: 2.0.0 -> 2.0.1
+Date: Wed, 04 Feb 2026 17:49:06 +0000
+Message-ID: <486902.merged.1770227346@nixpkgs.nixlore.dev>
+In-Reply-To: <486902@nixpkgs.nixlore.dev>
+References: <486902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#discussion_r2765234615
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486902
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tracearr/package.nix b/pkgs/by-name/tr/tracearr/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  pnpm_9,
-> +  fetchPnpmDeps,
-> +  pnpmConfigHook,
-> +  makeWrapper,
-> +  nodejs,
-> +  fetchFromGitHub,
-> +  turbo,
-> +  patchelf,
-
-What's patchelf doing here?
+Merged into master as a71f0b3f24720e6bd4e17313a9e24d6bad07caed.
