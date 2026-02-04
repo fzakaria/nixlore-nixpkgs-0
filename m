@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.24.0 -> 1.24.1
-Date: Wed, 04 Feb 2026 14:13:50 +0000
-Message-ID: <486868.c3847711533@nixpkgs.nixlore.dev>
-In-Reply-To: <486868@nixpkgs.nixlore.dev>
-References: <486868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.1.4 -> 13.1.8
+Date: Wed, 04 Feb 2026 14:13:51 +0000
+Message-ID: <486926.c3847711626@nixpkgs.nixlore.dev>
+In-Reply-To: <486926@nixpkgs.nixlore.dev>
+References: <486926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486868#issuecomment-3847711533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486926#issuecomment-3847711626
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
