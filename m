@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: 0.0.56 -> 0.0.61
-Date: Wed, 04 Feb 2026 19:21:32 +0000
-Message-ID: <470070.merged.1770232892@nixpkgs.nixlore.dev>
-In-Reply-To: <470070@nixpkgs.nixlore.dev>
-References: <470070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: remove nixosTests
+Date: Wed, 04 Feb 2026 22:23:00 +0000
+Message-ID: <470182.closed.1770243780@nixpkgs.nixlore.dev>
+In-Reply-To: <470182@nixpkgs.nixlore.dev>
+References: <470182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470070
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470182
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a295fd5404def99d4d1e5a874fa939fe56979e8.
+Closed without merging.
