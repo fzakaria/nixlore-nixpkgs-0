@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wpprobe: 0.8.0 -> 0.10.12
-Date: Wed, 04 Feb 2026 22:25:16 +0000
-Message-ID: <485590.c3850053150@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 22:38:30 +0000
+Message-ID: <485590.r3753636654@nixpkgs.nixlore.dev>
 In-Reply-To: <485590@nixpkgs.nixlore.dev>
 References: <485590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485590#issuecomment-3850053150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485590#pullrequestreview-3753636654
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 485590`
-Commit: `3406be4938f15c2f130e46c5a2997a9ffb4655c3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wpprobe
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
