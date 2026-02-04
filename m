@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blast: 2.14.1 -> 2.17.0
-Date: Wed, 04 Feb 2026 04:26:52 +0000
-Message-ID: <484505.merged.1770179212@nixpkgs.nixlore.dev>
-In-Reply-To: <484505@nixpkgs.nixlore.dev>
-References: <484505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/git: support system-wide gitattributes
+Date: Wed, 04 Feb 2026 09:14:40 +0000
+Message-ID: <484471.c3846249215@nixpkgs.nixlore.dev>
+In-Reply-To: <484471@nixpkgs.nixlore.dev>
+References: <484471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484505
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484471#issuecomment-3846249215
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9559b9ae72bc28b4cada820acc86102e7a8ddeb.
+apologies for the big big delay on this - life got in the way!
+i think i buy the argument of home-manager compatibility - it's probably best not to change the interface between hm and nixos. so i think the PR is ok as-is
