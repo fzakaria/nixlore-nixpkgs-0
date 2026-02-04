@@ -1,31 +1,56 @@
-From: "Linus Benjamin Warnatz" <linus@libewa.xyz>
+From: "CatCraftYT" <CatCraftYT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badgemagic-rs: change meta.mainProgram
-Date: Wed, 04 Feb 2026 08:10:33 +0000
-Message-ID: <486849.patch.e907efb85409@nixpkgs.nixlore.dev>
-In-Reply-To: <486849@nixpkgs.nixlore.dev>
-References: <486849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ddclient: remove 'password=' from secretsFile placeholder
+Date: Wed, 04 Feb 2026 08:11:01 +0000
+Message-ID: <486850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486849/commits/e907efb8540962150f52fd5e051603feebd6e5a7
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486850
+X-GitHub-Login: CatCraftYT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The executable should be (according to upstream) and is (as evident by the program not running on current nixpkgs) called `badgemagic`, without the `-rs` suffix.
----
- pkgs/by-name/ba/badgemagic-rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Removes the 'password=' prefix on the `secretsFile` placeholder added in #468051, because it prevents adding protocol-specific secrets without specifying an unnecessary password option. The option was originally added in #423898 which provides more context.
 
-diff --git a/pkgs/by-name/ba/badgemagic-rs/package.nix b/pkgs/by-name/ba/badgemagic-rs/package.nix
-index 40b18e765ed5..028882981ea4 100644
---- a/pkgs/by-name/ba/badgemagic-rs/package.nix
-+++ b/pkgs/by-name/ba/badgemagic-rs/package.nix
-@@ -36,6 +36,6 @@ rustPlatform.buildRustPackage {
-     homepage = "https://github.com/fossasia/badgemagic-rs";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ matthewcroughan ];
--    mainProgram = "badgemagic-rs";
-+    mainProgram = "badgemagic";
-   };
- }
+It can be worked around by putting something like this in the secrets file:
+```
+null
+secret1=****
+secret2=****
+```
+but it's a bit of a hack which shouldn't be necessary considering the original purpose of the `secretsFile` option.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486850
+base-commit: 86c234c1ee8ec814f39e11f72d32b4a7f2e9eb58
