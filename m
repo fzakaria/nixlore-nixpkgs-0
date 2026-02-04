@@ -1,22 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
-Date: Wed, 04 Feb 2026 19:36:53 +0000
-Message-ID: <486997.rc2765683873@nixpkgs.nixlore.dev>
-In-Reply-To: <486997.patch.84f8a8a12f83@nixpkgs.nixlore.dev>
-References: <486997@nixpkgs.nixlore.dev> <486997.patch.84f8a8a12f83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab-timelogs: 0.6.0 -> 0.7.0
+Date: Wed, 04 Feb 2026 19:37:51 +0000
+Message-ID: <487017.merged.1770233871@nixpkgs.nixlore.dev>
+In-Reply-To: <487017@nixpkgs.nixlore.dev>
+References: <487017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#discussion_r2765683873
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12998,51 +12998,29 @@ with pkgs;
->  
->    wibo = pkgsi686Linux.callPackage ../applications/emulators/wibo { };
->  
-> -  winePackagesFor =
-
-This function was a lie in that it wasn't actually open-ended: if one passed a string which was not an attribute of a map inside --- one that that could *not* be extended in any easy manner --- it would fail.
+Merged into release-25.11 as 8c659f20983415beec83e0f26e8b2a07ddb3677d.
