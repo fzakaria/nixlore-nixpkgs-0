@@ -1,15 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sse2neon: disable fortify
-Date: Wed, 04 Feb 2026 21:23:41 +0000
-Message-ID: <487020.c3849815778@nixpkgs.nixlore.dev>
-In-Reply-To: <487020@nixpkgs.nixlore.dev>
-References: <487020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sish: 2.20.0 -> 2.21.1
+Date: Wed, 04 Feb 2026 21:24:27 +0000
+Message-ID: <486877.r3753377868@nixpkgs.nixlore.dev>
+In-Reply-To: <486877@nixpkgs.nixlore.dev>
+References: <486877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487020#issuecomment-3849815778
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486877#pullrequestreview-3753377868
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thanks!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
