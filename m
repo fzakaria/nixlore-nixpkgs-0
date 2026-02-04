@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-backend-opensearch: 2.0.0 -> 2.0.1
-Date: Wed, 04 Feb 2026 12:21:56 +0000
-Message-ID: <486902.patch.93a8ae37b302@nixpkgs.nixlore.dev>
-In-Reply-To: <486902@nixpkgs.nixlore.dev>
-References: <486902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uv: 0.9.28 -> 0.9.29
+Date: Wed, 04 Feb 2026 12:25:33 +0000
+Message-ID: <486889.c3847146856@nixpkgs.nixlore.dev>
+In-Reply-To: <486889@nixpkgs.nixlore.dev>
+References: <486889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486902/commits/93a8ae37b3024438b51bf1b938f108b1abadcc2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486889#issuecomment-3847146856
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-backend-opensearch/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-index c84fd76e9847..80377f029908 100644
---- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pysigma-backend-opensearch";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-opensearch";
-     tag = "v${version}";
--    hash = "sha256-N1Gs/L2kCcKkhHYXCyfmentvl1RORUrWIEyxTEsvNKg=";
-+    hash = "sha256-lYTaE4ar7VjyA/tnjiXQJtjHPP9bCjdYuPHYjbZEuxY=";
-   };
- 
-   pythonRelaxDeps = [ "pysigma" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486889`
+Commit: `9f81367cab5c8859ff4971d5fc100dc001f44a38`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 30 packages built:
+
+- anki
+- anki.doc
+- anki.lib
+- anki.man
+- fromager
+- fromager.dist
+- gcovr
+- gcovr.dist
+- hatch
+- hatch.dist
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist
+- prefect (python312Packages.prefect, python313Packages.prefect)
+- prefect.dist (python312Packages.prefect.dist, python313Packages.prefect.dist)
+- prek
+- python312Packages.bentoml
+- python312Packages.bentoml.dist
+- python312Packages.nox
+- python312Packages.nox.dist
+- python312Packages.uv
+- python312Packages.uv.dist
+- python313Packages.bentoml
+- python313Packages.bentoml.dist
+- python313Packages.nox
+- python313Packages.nox.dist
+- python313Packages.uv
+- python313Packages.uv.dist
+- uv
