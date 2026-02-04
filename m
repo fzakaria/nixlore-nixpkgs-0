@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.apify-fingerprint-datapoints: init at 0.10.0, python314Packages.browserforge: 1.2.3 -> 1.2.4
-Date: Wed, 04 Feb 2026 07:51:52 +0000
-Message-ID: <486725.merged.1770191512@nixpkgs.nixlore.dev>
-In-Reply-To: <486725@nixpkgs.nixlore.dev>
-References: <486725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.mypy-boto3-*: updates
+Date: Wed, 04 Feb 2026 07:52:52 +0000
+Message-ID: <486695.merged.1770191572@nixpkgs.nixlore.dev>
+In-Reply-To: <486695@nixpkgs.nixlore.dev>
+References: <486695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486695
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1ef29569e2c8baacc08bf7660a83125e2bdfaa6.
+Merged into master as 84fb8a18a6fa65e4e38b426da851a442b26aa052.
