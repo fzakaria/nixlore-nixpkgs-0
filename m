@@ -1,30 +1,48 @@
-From: "Samuel Holland" <samuel@sholland.org>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-bootstrap-tools-cross: add powerpc64le-unknown-linux-musl
-Date: Wed, 04 Feb 2026 02:44:22 +0000
-Message-ID: <486804.patch.393cf2741051@nixpkgs.nixlore.dev>
-In-Reply-To: <486804@nixpkgs.nixlore.dev>
-References: <486804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2026.01.31 -> 2026.02.04
+Date: Wed, 04 Feb 2026 02:45:24 +0000
+Message-ID: <486805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486804/commits/393cf27410517e3fb781e141c7d24a3053571e90
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486805
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/linux/make-bootstrap-tools-cross.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://github.com/yt-dlp/yt-dlp/blob/2026.02.04/Changelog.md
 
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index 09e29f081b39..6f13a810d8f9 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -42,6 +42,7 @@ lib.mapAttrs (n: make) (
-     # musl
-     aarch64-unknown-linux-musl = aarch64-multiplatform-musl;
-     armv6l-unknown-linux-musleabihf = muslpi;
-+    powerpc64le-unknown-linux-musl = musl-power;
-     riscv64-unknown-linux-musl = riscv64-musl;
-     x86_64-unknown-linux-musl = musl64;
-   }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486805
+base-commit: 2be222e5512ae5a7a4766e6ad1ce24b24be7ea74
