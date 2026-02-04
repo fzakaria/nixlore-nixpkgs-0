@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "d-goldin" <d-goldin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.2.22 -> 1.3.10
-Date: Wed, 04 Feb 2026 18:20:31 +0000
-Message-ID: <482769.c3849013810@nixpkgs.nixlore.dev>
-In-Reply-To: <482769@nixpkgs.nixlore.dev>
-References: <482769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: adding assertion for use of googleAuthenticator
+Date: Wed, 04 Feb 2026 19:43:46 +0000
+Message-ID: <483040.c3849402573@nixpkgs.nixlore.dev>
+In-Reply-To: <483040@nixpkgs.nixlore.dev>
+References: <483040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482769#issuecomment-3849013810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483040#issuecomment-3849402573
+X-GitHub-Login: d-goldin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6366
+cc @infinisil, do you maybe have an opinion on this, considering you worked a lot on that module? I have a hard time figuring out who could decide if we want such a "footgun prevention" or not.
