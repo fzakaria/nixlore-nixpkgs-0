@@ -1,39 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313: 3.13.11 -> 3.13.12
-Date: Wed, 04 Feb 2026 02:46:18 +0000
-Message-ID: <486806.patch.b428db0f4811@nixpkgs.nixlore.dev>
-In-Reply-To: <486806@nixpkgs.nixlore.dev>
-References: <486806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.5 -> 4.1.6
+Date: Wed, 04 Feb 2026 02:47:19 +0000
+Message-ID: <486793.c3844931351@nixpkgs.nixlore.dev>
+In-Reply-To: <486793@nixpkgs.nixlore.dev>
+References: <486793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486806/commits/b428db0f48114136aafab971f9295226a23a167c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486793#issuecomment-3844931351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.13.12/whatsnew/changelog.html
+@toast003 wants to merge this PR.
 
-Fixes: CVE-2026-1299, CVE-2025-11468, CVE-2025-15282, CVE-2026-0672,
-       CVE-2026-0865
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: toast003 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: toast003 is a maintainer of all touched packages.
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 46124f4e933f..0a7a500dd244 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -20,10 +20,10 @@
-         sourceVersion = {
-           major = "3";
-           minor = "13";
--          patch = "11";
-+          patch = "12";
-           suffix = "";
-         };
--        hash = "sha256-Fu3nu3zb+oldEbBkL6DlI/KR5khxlNU89tOzOMOhfqI=";
-+        hash = "sha256-KoTNMd2Njqiq/3XeZvwbSwEn3VeZqlCmSumjE4hbRZM=";
-       };
-     };
- 
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
