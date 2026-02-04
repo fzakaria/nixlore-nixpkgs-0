@@ -1,71 +1,51 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "rwxd" <rwxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vhs: use `finalAttrs` pattern
-Date: Wed, 04 Feb 2026 16:03:04 +0000
-Message-ID: <486956.patch.d33d3428c86a@nixpkgs.nixlore.dev>
-In-Reply-To: <486956@nixpkgs.nixlore.dev>
-References: <486956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdnsgrep: init at 1.1.2
+Date: Wed, 04 Feb 2026 16:04:01 +0000
+Message-ID: <486875.c3848319726@nixpkgs.nixlore.dev>
+In-Reply-To: <486875@nixpkgs.nixlore.dev>
+References: <486875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486956/commits/d33d3428c86a6e14c0ab2c06bfc157bd30cd1d04
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486875#issuecomment-3848319726
+X-GitHub-Login: rwxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vh/vhs/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vh/vhs/package.nix b/pkgs/by-name/vh/vhs/package.nix
-index ec2bc8bce860..649d2e3d989e 100644
---- a/pkgs/by-name/vh/vhs/package.nix
-+++ b/pkgs/by-name/vh/vhs/package.nix
-@@ -10,14 +10,14 @@
-   makeBinaryWrapper,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "vhs";
-   version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "vhs";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ZnE5G8kfj7qScsT+bZg90ze4scpUxeC6xF8dAhdUUCo=";
-   };
- 
-@@ -31,17 +31,17 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=main.Version=${version}"
-+    "-X=main.Version=${finalAttrs.version}"
-   ];
- 
-   postInstall = ''
-     wrapProgram $out/bin/vhs --prefix PATH : ${
-       lib.makeBinPath (
--        lib.optionals stdenv.hostPlatform.isLinux [ chromium ]
--        ++ [
-+        [
-           ffmpeg
-           ttyd
-         ]
-+        ++ lib.optionals stdenv.hostPlatform.isLinux [ chromium ]
-       )
-     }
-   ''
-@@ -58,8 +58,8 @@ buildGoModule rec {
-     description = "Tool for generating terminal GIFs with code";
-     mainProgram = "vhs";
-     homepage = "https://github.com/charmbracelet/vhs";
--    changelog = "https://github.com/charmbracelet/vhs/releases/tag/v${version}";
-+    changelog = "https://github.com/charmbracelet/vhs/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486875`
+Commit: [`a941e305b297dd589e3d68189fbe8c709d51fe77`](https://github.com/NixOS/nixpkgs/commit/a941e305b297dd589e3d68189fbe8c709d51fe77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a941e305b297dd589e3d68189fbe8c709d51fe77..pull/486875/head))
+Merge: [`18750c4e6e47e30ecc4e034eb782d3bca59d7210`](https://github.com/NixOS/nixpkgs/commit/18750c4e6e47e30ecc4e034eb782d3bca59d7210)
+
+Logs: https://github.com/rwxd/nixpkgs-review-gha/actions/runs/21678492531
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pdnsgrep
