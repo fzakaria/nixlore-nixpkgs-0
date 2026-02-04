@@ -1,46 +1,39 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar-app-font: 2.0.52 -> 2.0.53
-Date: Wed, 04 Feb 2026 23:45:11 +0000
-Message-ID: <487078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar-app-font: 2.0.52 -> 2.0.53
+Date: Wed, 04 Feb 2026 23:45:12 +0000
+Message-ID: <487078.patch.cf4c6d680352@nixpkgs.nixlore.dev>
+In-Reply-To: <487078@nixpkgs.nixlore.dev>
+References: <487078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487078/commits/cf4c6d6803527f01ce2c87c0a2123b5f689aa898
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487078
-base-commit: 1b8430a80f22c2ddaf3c3d24980c0d6b88dba873
+ pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
+index 854fa4cf8d7c..71a55def26b7 100644
+--- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
++++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sketchybar-app-font";
+-  version = "2.0.52";
++  version = "2.0.53";
+ 
+   src = fetchFromGitHub {
+     owner = "kvndrsslr";
+     repo = "sketchybar-app-font";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rxqAzqOL8tB6QbJoYBGwxnxWAEmUZaxapIGTIAaRUhk=";
++    hash = "sha256-4ZiFJDNb/VyQhxCbvp1H/BZG0Kc0zffYc3xtUJ6W/IU=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
