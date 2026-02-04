@@ -1,19 +1,24 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.25 -> 2.1.31
-Date: Wed, 04 Feb 2026 07:27:37 +0000
-Message-ID: <486834.c3845802148@nixpkgs.nixlore.dev>
-In-Reply-To: <486834@nixpkgs.nixlore.dev>
-References: <486834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] inkscape: Add missing dependencies
+Date: Wed, 04 Feb 2026 07:29:07 +0000
+Message-ID: <486839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486834#issuecomment-3845802148
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486839
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error seems unrelated:
+Bot-based backport to `release-25.11`, triggered by a label in #474995.
 
->  $ nix-build --dry-run nixpkgs/untrusted/ci --arg nixpkgs ./nixpkgs/untrusted-pinned -A shell --argstr system aarch64-darwin
-unpacking 'https://github.com/numtide/treefmt-nix/archive/e96d59dff5c0d7fddb9d113ba108f03c3ef99eca.tar.gz' into the Git cache...
-warning: error: unable to download 'https://github.com/numtide/treefmt-nix/archive/e96d59dff5c0d7fddb9d113ba108f03c3ef99eca.tar.gz': HTTP error 502
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486839
+base-commit: b1c5615568f0733b675add8a824be475f088b19f
