@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcptrace: drop
-Date: Wed, 04 Feb 2026 19:09:09 +0000
-Message-ID: <486092.merged.1770232149@nixpkgs.nixlore.dev>
-In-Reply-To: <486092@nixpkgs.nixlore.dev>
-References: <486092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odhcp6c: 0-unstable-2025-12-29 -> 0-unstable-2026-01-25
+Date: Wed, 04 Feb 2026 19:25:48 +0000
+Message-ID: <486310.r3752943870@nixpkgs.nixlore.dev>
+In-Reply-To: <486310@nixpkgs.nixlore.dev>
+References: <486310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486092
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486310#pullrequestreview-3752943870
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27ef23b32c0ae5ff328d96876ae15459bb589f69.
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
