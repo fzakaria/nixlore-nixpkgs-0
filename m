@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pyroscope: init
-Date: Wed, 04 Feb 2026 23:16:42 +0000
-Message-ID: <434658.rc2766374868@nixpkgs.nixlore.dev>
-In-Reply-To: <434658.patch.8d367a5f2b3c@nixpkgs.nixlore.dev>
-References: <434658@nixpkgs.nixlore.dev> <434658.patch.8d367a5f2b3c@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 23:32:37 +0000
+Message-ID: <434658.rc2766409454@nixpkgs.nixlore.dev>
+In-Reply-To: <434658.rc2766372270@nixpkgs.nixlore.dev>
+References: <434658@nixpkgs.nixlore.dev> <434658.rc2766372270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434658#discussion_r2766374868
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434658#discussion_r2766409454
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/pyroscope.nix b/nixos/modules/services/monitoring/pyroscope.nix
-> @@ -0,0 +1,110 @@
+> diff --git a/nixos/tests/pyroscope.nix b/nixos/tests/pyroscope.nix
+> @@ -0,0 +1,18 @@
 > [...]
-> +          server = {
-> +            http_listen_address = lib.mkOption {
-> +              type = lib.types.str;
-> +              default = "";
-> +              description = "The server listen address";
-> +            };
-> +            http_listen_port = lib.mkOption {
-> +              type = lib.types.int;
+> +      services.pyroscope.enable = true;
+> +    };
+> +
+> +  testScript = ''
+> +    machine.wait_for_unit("pyroscope.service")
+> +    machine.wait_for_open_port(4040)
+> +    machine.succeed("curl --fail http://localhost:4040/")
+> +  '';
 
-```suggestion
-              type = lib.types.port;
-```
+This was in response to https://github.com/NixOS/nixpkgs/pull/434658#pullrequestreview-3223587737 which asked for a basic test.
+
+I'll remove the test but this is contrary to that.
