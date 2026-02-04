@@ -1,27 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
-Date: Wed, 04 Feb 2026 10:02:43 +0000
-Message-ID: <484232.rc2763185090@nixpkgs.nixlore.dev>
-In-Reply-To: <484232.rc2761595458@nixpkgs.nixlore.dev>
-References: <484232@nixpkgs.nixlore.dev> <484232.rc2761595458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.3.1 -> 3.4.3
+Date: Wed, 04 Feb 2026 15:54:58 +0000
+Message-ID: <484393.merged.1770220498@nixpkgs.nixlore.dev>
+In-Reply-To: <484393@nixpkgs.nixlore.dev>
+References: <484393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232#discussion_r2763185090
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  pkg-config,
-> +  rustPlatform,
-> +  useMoldLinker,
-> +  versionCheckHook,
-> +  withMold ? with clangStdenv.hostPlatform; isUnix && !isDarwin,
-> +}:
-> +let
-> +  stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
-
-This follows the [official "Installation > From source" guide](https://docs.pgdog.dev/installation/#__tabbed_1_2), where mold is used for Linux targets.
+Merged into master as 06493976634fbb741c2b2162e69d7b9c6e7ada26.
