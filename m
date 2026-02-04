@@ -1,40 +1,40 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-minimal-bootstrap-sources: fix build
-Date: Wed, 04 Feb 2026 14:53:24 +0000
-Message-ID: <486942.patch.f58e4db7270d@nixpkgs.nixlore.dev>
-In-Reply-To: <486942@nixpkgs.nixlore.dev>
-References: <486942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: migrate to by-name
+Date: Wed, 04 Feb 2026 14:56:13 +0000
+Message-ID: <486941.c3847943644@nixpkgs.nixlore.dev>
+In-Reply-To: <486941@nixpkgs.nixlore.dev>
+References: <486941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486942/commits/f58e4db7270d931a448e34fcbcee089d2cf669de
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486941#issuecomment-3847943644
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
-index 89c6ca17e3f3..6faf4a175f51 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
-@@ -27,6 +27,7 @@ fetchFromGitHub {
-   owner = "oriansj";
-   repo = "stage0-posix";
-   sha256 = expected.outputHash;
-+  deepClone = true;
-   fetchSubmodules = true;
-   postFetch = ''
-     # Seed binaries will be fetched separately
-@@ -40,6 +41,9 @@ fetchFromGitHub {
-       $out/M2-Planet/M2libc \
-       $out/mescc-tools/M2libc \
-       $out/mescc-tools-extra/M2libc
-+
-+    # deepClone causes .git to be present, remove
-+    rm -rf $out/*/.git $out/.git
-   '';
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486941`
+Commit: [`770773e8ce709278c74ef0506f8afa55bee6dc3b`](https://github.com/NixOS/nixpkgs/commit/770773e8ce709278c74ef0506f8afa55bee6dc3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/770773e8ce709278c74ef0506f8afa55bee6dc3b..pull/486941/head))
+Merge: [`275e3b95f9b56564271f1360c62d2f9d3e66d6a0`](https://github.com/NixOS/nixpkgs/commit/275e3b95f9b56564271f1360c62d2f9d3e66d6a0)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21676137764
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
