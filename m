@@ -1,48 +1,35 @@
-From: "davidweisse" <davidweisse@users.noreply.github.com>
+From: =?utf-8?q?David_Wei=C3=9Fe?= <david.weisse@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] json-patch: init at 5.9.11
-Date: Wed, 04 Feb 2026 15:07:56 +0000
-Message-ID: <486944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add davidweisse
+Date: Wed, 04 Feb 2026 15:07:57 +0000
+Message-ID: <486944.patch.1bf2f2ee94f9@nixpkgs.nixlore.dev>
+In-Reply-To: <486944@nixpkgs.nixlore.dev>
+References: <486944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486944/commits/1bf2f2ee94f917d8a2a02a748edd30dbd054f451
 X-GitHub-Login: davidweisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add CLI tool to apply RFC6902 JSON Patches (https://github.com/evanphx/json-patch).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486944
-base-commit: 1e3af391e311047ed84b7eb939f4f61d4a44ee02
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58100f94b444..d1b95ac5de0a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6094,6 +6094,12 @@
+     name = "David Wood";
+     keys = [ { fingerprint = "5B08 313C 6853 E5BF FA91  A817 0176 0B4F 9F53 F154"; } ];
+   };
++  davidweisse = {
++    name = "David Weiße";
++    github = "davidweisse";
++    githubId = 98460960;
++    email = "david.weisse@gmx.net";
++  };
+   davisrichard437 = {
+     email = "davisrichard437@gmail.com";
+     github = "davisrichard437";
