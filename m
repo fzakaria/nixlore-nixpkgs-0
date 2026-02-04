@@ -1,60 +1,24 @@
-From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
-Date: Wed, 04 Feb 2026 17:25:34 +0000
-Message-ID: <486983.patch.804f0b0f7cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <486983@nixpkgs.nixlore.dev>
-References: <486983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] yt-dlp: 2026.01.31 -> 2026.02.04
+Date: Wed, 04 Feb 2026 17:25:43 +0000
+Message-ID: <486984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983/commits/804f0b0f7cd2977e675e3e472375b5882d2e954a
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486984
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sort Cargo.toml paths by depth/name for traversal.
-Skip manifests where cargo metadata fails to avoid aborting on
-invalid or unsupported example crates.
-Fix mainfest/manifest typo in helper name.
----
- .../rust/fetch-cargo-vendor-util.py            | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #486805.
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index 183b587c4217..eed3675f3186 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -172,8 +172,12 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
-     return json.loads(output)
- 
- 
--def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
--    metadata = get_manifest_metadata(manifest_path)
-+def try_get_crate_manifest_path_from_manifest_path(manifest_path: Path, crate_name: str) -> Path | None:
-+    try:
-+        metadata = get_manifest_metadata(manifest_path)
-+    except subprocess.CalledProcessError:
-+        eprint(f"Warning: cargo metadata failed for {manifest_path}, skipping")
-+        return None
- 
-     for pkg in metadata["packages"]:
-         if pkg["name"] == crate_name:
-@@ -183,11 +187,15 @@ def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_na
- 
- 
- def find_crate_manifest_in_tree(tree: Path, crate_name: str) -> Path:
--    # in some cases Cargo.toml is not located at the top level, so we also look at subdirectories
--    manifest_paths = tree.glob("**/Cargo.toml")
-+    # Scan all Cargo.toml files; sort by depth/path to make ordering deterministic
-+    # and prefer less-nested manifests first.
-+    manifest_paths = sorted(
-+        tree.glob("**/Cargo.toml"),
-+        key=lambda path: (len(path.parts), str(path)),
-+    )
- 
-     for manifest_path in manifest_paths:
--        res = try_get_crate_manifest_path_from_mainfest_path(manifest_path, crate_name)
-+        res = try_get_crate_manifest_path_from_manifest_path(manifest_path, crate_name)
-         if res is not None:
-             return res
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/486984
+base-commit: d832bcb049ba9d13a263501f32d09f3fda580cc1
