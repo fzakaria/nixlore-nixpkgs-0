@@ -1,48 +1,41 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "kdePackages.kdenlive: add workaround for broken shaderc pc file"
-Date: Wed, 04 Feb 2026 16:14:06 +0000
-Message-ID: <486958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "kdePackages.kdenlive: add workaround for broken shaderc pc file"
+Date: Wed, 04 Feb 2026 16:14:07 +0000
+Message-ID: <486958.patch.d2ad4927791a@nixpkgs.nixlore.dev>
+In-Reply-To: <486958@nixpkgs.nixlore.dev>
+References: <486958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486958/commits/d2ad4927791a61485a2324a3cb3a3d8518c48712
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit e848373e2c049b8df7dd5d350e2d1ea32f850e4a.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486958
-base-commit: aba80eebd4fe8f6d5f6cb31c55277a7e1fc3204f
+ pkgs/kde/gear/kdenlive/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/kde/gear/kdenlive/default.nix b/pkgs/kde/gear/kdenlive/default.nix
+index b4a64e85b363..50ffa2dc4b4b 100644
+--- a/pkgs/kde/gear/kdenlive/default.nix
++++ b/pkgs/kde/gear/kdenlive/default.nix
+@@ -16,7 +16,6 @@
+   kio-extras,
+   opentimelineio,
+   frei0r,
+-  shaderc,
+ }:
+ mkKdeDerivation {
+   pname = "kdenlive";
+@@ -32,9 +31,6 @@ mkKdeDerivation {
+     "-DFETCH_OTIO=0"
+   ];
+ 
+-  # Workaround until https://github.com/NixOS/nixpkgs/pull/480475 hits master
+-  NIX_LDFLAGS = [ "-L${shaderc.lib}/lib -lshaderc_shared" ];
+-
+   extraNativeBuildInputs = [
+     pkg-config
+     shared-mime-info
