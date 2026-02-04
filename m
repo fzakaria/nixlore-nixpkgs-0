@@ -1,15 +1,15 @@
-From: "sharpchen" <sharpchen@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dotnet10: `dotnet new gitattributes` emits no file
-Date: Tue, 03 Feb 2026 21:29:50 +0000
-Message-ID: <482328.closed.1770154190@nixpkgs.nixlore.dev>
-In-Reply-To: <482328@nixpkgs.nixlore.dev>
-References: <482328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdarr: init at 2.58.02
+Date: Wed, 04 Feb 2026 04:09:25 +0000
+Message-ID: <482166.c3845136999@nixpkgs.nixlore.dev>
+In-Reply-To: <482166@nixpkgs.nixlore.dev>
+References: <482166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482328
-X-GitHub-Login: sharpchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482166#issuecomment-3845136999
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+all fixed and merge issues resolved
