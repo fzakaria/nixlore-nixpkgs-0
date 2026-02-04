@@ -1,36 +1,28 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck: 5.18.0 -> 5.19.0
-Date: Wed, 04 Feb 2026 08:55:20 +0000
-Message-ID: <486864.patch.9a891155e1be@nixpkgs.nixlore.dev>
-In-Reply-To: <486864@nixpkgs.nixlore.dev>
-References: <486864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whosthere: 0.5.0 -> 0.5.1
+Date: Wed, 04 Feb 2026 08:55:45 +0000
+Message-ID: <486562.c3846160045@nixpkgs.nixlore.dev>
+In-Reply-To: <486562@nixpkgs.nixlore.dev>
+References: <486562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486864/commits/9a891155e1beaaedf29747ddabc206c4ade97b20
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486562#issuecomment-3846160045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rundeck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
-index 01a0ab82591d..0f4a8b99ac9b 100644
---- a/pkgs/by-name/ru/rundeck/package.nix
-+++ b/pkgs/by-name/ru/rundeck/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rundeck";
--  version = "5.18.0-20251216";
-+  version = "5.19.0-20260202";
- 
-   src = fetchurl {
-     url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
--    hash = "sha256-VCxOD54gMgMSDhEgkDI1FDaK8RDGxKwtUwXrfK4JmpM=";
-+    hash = "sha256-KUITEp0aq1fg531VUwBnCdY8o9wMUe3daAVfNYzuPVI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
