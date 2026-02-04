@@ -1,15 +1,15 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amazon-ion: missing dependencies for c_ext module
-Date: Wed, 04 Feb 2026 20:43:05 +0000
-Message-ID: <461284.closed.1770237785@nixpkgs.nixlore.dev>
-In-Reply-To: <461284@nixpkgs.nixlore.dev>
-References: <461284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gretl: 2025b -> 2026a
+Date: Wed, 04 Feb 2026 22:08:36 +0000
+Message-ID: <461096.merged.1770242916@nixpkgs.nixlore.dev>
+In-Reply-To: <461096@nixpkgs.nixlore.dev>
+References: <461096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461284
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461096
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f053f6fb2a47e9b582d1420827da5c0d074e249c.
