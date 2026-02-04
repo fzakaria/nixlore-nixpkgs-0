@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meteo-qt: 4.2 -> 4.3
-Date: Wed, 04 Feb 2026 11:14:50 +0000
-Message-ID: <486891.patch.35b53de5d158@nixpkgs.nixlore.dev>
-In-Reply-To: <486891@nixpkgs.nixlore.dev>
-References: <486891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.13 -> 0.3.14
+Date: Wed, 04 Feb 2026 11:16:50 +0000
+Message-ID: <486881.c3846841423@nixpkgs.nixlore.dev>
+In-Reply-To: <486881@nixpkgs.nixlore.dev>
+References: <486881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486891/commits/35b53de5d15869b92a0c81e173c2fbd30fc2652a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486881#issuecomment-3846841423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meteo-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
-index a967175c6a30..23c7c40c8362 100644
---- a/pkgs/by-name/me/meteo-qt/package.nix
-+++ b/pkgs/by-name/me/meteo-qt/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "meteo-qt";
--  version = "4.2";
-+  version = "4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dglent";
-     repo = "meteo-qt";
-     tag = "v${version}";
--    hash = "sha256-s02A5WwJffjbB497sXyugkIolqyK3OpEY7aBgnOBdbM=";
-+    hash = "sha256-ksG5cnVV/4QOCzK+UWwe7LjPncIeFElAuTK60KaHgrY=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
