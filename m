@@ -1,15 +1,16 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
-Date: Wed, 04 Feb 2026 11:27:22 +0000
-Message-ID: <486506.c3846887691@nixpkgs.nixlore.dev>
-In-Reply-To: <486506@nixpkgs.nixlore.dev>
-References: <486506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver-manager_6: 6.1.0 -> 6.2.0
+Date: Wed, 04 Feb 2026 12:36:36 +0000
+Message-ID: <486532.c3847194325@nixpkgs.nixlore.dev>
+In-Reply-To: <486532@nixpkgs.nixlore.dev>
+References: <486532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3846887691
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486532#issuecomment-3847194325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is once again a `node_gyp` error, i will look into it, so it builds on darwin.
+Successfully created backport PR for `release-25.11`:
+- #486905
