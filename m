@@ -1,17 +1,17 @@
-From: "FelisNivalis" <FelisNivalis@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: 146.0.1 -> 147.0.1
-Date: Wed, 04 Feb 2026 13:03:17 +0000
-Message-ID: <485645.c3847336162@nixpkgs.nixlore.dev>
-In-Reply-To: <485645@nixpkgs.nixlore.dev>
-References: <485645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2025-08-02 -> 2025-12-27
+Date: Wed, 04 Feb 2026 14:12:05 +0000
+Message-ID: <485560.r3751292687@nixpkgs.nixlore.dev>
+In-Reply-To: <485560@nixpkgs.nixlore.dev>
+References: <485560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485645#issuecomment-3847336162
-X-GitHub-Login: FelisNivalis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485560#pullrequestreview-3751292687
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nice if some other calendar user could confirm.
+Approved.
 
-I use calendar and I didn't see any problem when upgrading to 147 on my machine.
+Reviewed-by: Icy-Thought <Icy-Thought@users.noreply.github.com>
