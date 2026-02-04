@@ -1,51 +1,68 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python314Pacakges.asdf-coordinates-schemas: migrate to finalAttrs
-Date: Wed, 04 Feb 2026 07:46:06 +0000
-Message-ID: <486843.patch.94020cdf02f8@nixpkgs.nixlore.dev>
-In-Reply-To: <486843@nixpkgs.nixlore.dev>
-References: <486843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.mypy-boto3-*: updates
+Date: Wed, 04 Feb 2026 07:47:34 +0000
+Message-ID: <486695.c3845867637@nixpkgs.nixlore.dev>
+In-Reply-To: <486695@nixpkgs.nixlore.dev>
+References: <486695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486843/commits/94020cdf02f8c8e7ba82541aff11841b238d92cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486695#issuecomment-3845867637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asdf-coordinates-schemas/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/asdf-coordinates-schemas/default.nix b/pkgs/development/python-modules/asdf-coordinates-schemas/default.nix
-index 2acec1125382..053e3b08cbf2 100644
---- a/pkgs/development/python-modules/asdf-coordinates-schemas/default.nix
-+++ b/pkgs/development/python-modules/asdf-coordinates-schemas/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asdf-coordinates-schemas";
-   version = "0.5.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "asdf-format";
-     repo = "asdf-coordinates-schemas";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-gz4SmhPHevcn+40ODcSEdmzlGQFSQaoME64dWCNJKFI=";
-   };
- 
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "ASDF schemas for coordinates";
-     homepage = "https://github.com/asdf-format/asdf-coordinates-schemas";
--    changelog = "https://github.com/asdf-format/asdf-coordinates-schemas/blob/${version}/CHANGES.rst";
-+    changelog = "https://github.com/asdf-format/asdf-coordinates-schemas/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486695`
+Commit: `3a48e1b54fc190efc152cf485d1d8159ca200e53`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 42 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-batch
+- python313Packages.mypy-boto3-batch.dist
+- python313Packages.mypy-boto3-cloudfront
+- python313Packages.mypy-boto3-cloudfront.dist
+- python313Packages.mypy-boto3-dynamodb
+- python313Packages.mypy-boto3-dynamodb.dist
+- python313Packages.mypy-boto3-kinesis
+- python313Packages.mypy-boto3-kinesis.dist
+- python313Packages.mypy-boto3-marketplace-catalog
+- python313Packages.mypy-boto3-marketplace-catalog.dist
+- python313Packages.mypy-boto3-organizations
+- python313Packages.mypy-boto3-organizations.dist
+- python313Packages.mypy-boto3-sso-admin
+- python313Packages.mypy-boto3-sso-admin.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist
+- python314Packages.boto3-stubs
+- python314Packages.boto3-stubs.dist
+- python314Packages.botocore-stubs
+- python314Packages.botocore-stubs.dist
+- python314Packages.mypy-boto3-batch
+- python314Packages.mypy-boto3-batch.dist
+- python314Packages.mypy-boto3-cloudfront
+- python314Packages.mypy-boto3-cloudfront.dist
+- python314Packages.mypy-boto3-dynamodb
+- python314Packages.mypy-boto3-dynamodb.dist
+- python314Packages.mypy-boto3-kinesis
+- python314Packages.mypy-boto3-kinesis.dist
+- python314Packages.mypy-boto3-marketplace-catalog
+- python314Packages.mypy-boto3-marketplace-catalog.dist
+- python314Packages.mypy-boto3-organizations
+- python314Packages.mypy-boto3-organizations.dist
+- python314Packages.mypy-boto3-sso-admin
+- python314Packages.mypy-boto3-sso-admin.dist
+- python314Packages.types-aiobotocore
+- python314Packages.types-aiobotocore.dist
