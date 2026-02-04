@@ -1,47 +1,49 @@
 From: "SkohTV" <contact@skoh.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fspath: init at 20230629
-Date: Wed, 04 Feb 2026 00:42:59 +0000
-Message-ID: <486778.patch.ce9129b9d7a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.linuxdoc: init at 20240924
+Date: Wed, 04 Feb 2026 00:43:00 +0000
+Message-ID: <486778.patch.27f83dc6ceab@nixpkgs.nixlore.dev>
 In-Reply-To: <486778@nixpkgs.nixlore.dev>
 References: <486778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486778/commits/ce9129b9d7a106e4018ef22c8f7f3e62c8db125f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486778/commits/27f83dc6ceabc9ca24ef28cf2d56c5a2cde74cbc
 X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fspath/default.nix         | 37 +++++++++++++++++++
+ .../python-modules/linuxdoc/default.nix       | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/fspath/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/linuxdoc/default.nix
 
-diff --git a/pkgs/development/python-modules/fspath/default.nix b/pkgs/development/python-modules/fspath/default.nix
+diff --git a/pkgs/development/python-modules/linuxdoc/default.nix b/pkgs/development/python-modules/linuxdoc/default.nix
 new file mode 100644
-index 000000000000..ba113cea68c9
+index 000000000000..9e394c43e7c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/fspath/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/linuxdoc/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  six,
++  fspath,
++  docutils,
++  sphinx,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "fspath";
-+  version = "20230629";
++  pname = "linuxdoc";
++  version = "20240924";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "return42";
-+    repo = "fspath";
++    repo = "linuxdoc";
 +    tag = finalAttrs.version;
-+    hash = "sha256-OtJ6PODEYEiUnJriTAKTThSsEtiF7sjMFEu7wFqRR54=";
++    hash = "sha256-UOOIl+HWI7bK6iWrADTgrGvom++178yPYmyI+qTwVlg=";
 +  };
 +
 +  build-system = [
@@ -49,28 +51,30 @@ index 000000000000..ba113cea68c9
 +  ];
 +
 +  dependencies = [
-+    six
++    fspath
++    docutils
++    sphinx
 +  ];
 +
-+  pythonImportsCheck = [ "fspath" ];
++  pythonImportsCheck = [ "linuxdoc" ];
 +
 +  meta = {
-+    description = "Handling path names and executables more comfortable";
-+    homepage = "https://github.com/return42/fspath";
++    description = "Sphinx-doc extensions for sophisticated C developer";
++    homepage = "https://github.com/return42/linuxdoc";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ skohtv ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 87656818e948..03aa206edc69 100644
+index 03aa206edc69..8e1d05d23630 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5851,6 +5851,8 @@ self: super: with self; {
+@@ -8838,6 +8838,8 @@ self: super: with self; {
  
-   fslpy = callPackage ../development/python-modules/fslpy { };
+   linode-metadata = callPackage ../development/python-modules/linode-metadata { };
  
-+  fspath = callPackage ../development/python-modules/fspath { };
++  linuxdoc = callPackage ../development/python-modules/linuxdoc { };
 +
-   fsspec = callPackage ../development/python-modules/fsspec { };
+   linuxfd = callPackage ../development/python-modules/linuxfd { };
  
-   fsspec-xrootd = callPackage ../development/python-modules/fsspec-xrootd { };
+   linuxpy = callPackage ../development/python-modules/linuxpy { };
