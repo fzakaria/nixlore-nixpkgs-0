@@ -1,27 +1,17 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
-Date: Wed, 04 Feb 2026 12:43:41 +0000
-Message-ID: <486506.c3847231548@nixpkgs.nixlore.dev>
-In-Reply-To: <486506@nixpkgs.nixlore.dev>
-References: <486506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vrcx: 2026.01.04 -> 2026.01.28
+Date: Wed, 04 Feb 2026 12:54:50 +0000
+Message-ID: <486519.c3847285113@nixpkgs.nixlore.dev>
+In-Reply-To: <486519@nixpkgs.nixlore.dev>
+References: <486519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3847231548
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486519#issuecomment-3847285113
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> it looks fine, but there's a lot of things being moved around that are unrelated to the update, what's up with that?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 486506`
-Commit: `cdaf5402955a09c7613f805093264292e0eef4e1`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- paisa
+That would be my odd affliction of having lines be in ascending length whenever possible, if needed i can revert the formatting and just include the package bump.
