@@ -1,44 +1,17 @@
-From: "Trevor Opiyo" <trevoropiyo@trevoropiyo.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eas-cli: 16.28.0 -> 16.32.0
-Date: Wed, 04 Feb 2026 03:54:18 +0000
-Message-ID: <486814.patch.3cb20296c842@nixpkgs.nixlore.dev>
-In-Reply-To: <486814@nixpkgs.nixlore.dev>
-References: <486814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x16-emulator, x16-rom: disable nixpkgs-update
+Date: Wed, 04 Feb 2026 03:54:28 +0000
+Message-ID: <486757.c3845099593@nixpkgs.nixlore.dev>
+In-Reply-To: <486757@nixpkgs.nixlore.dev>
+References: <486757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486814/commits/3cb20296c84267daaf6a140e1590d04b677d749f
-X-GitHub-Login: motheki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486757#issuecomment-3845099593
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eas-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Would be better if different packages support synchronized updates but for now this would do
 
-diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-index 99055b943342..68020250b2f4 100644
---- a/pkgs/by-name/ea/eas-cli/package.nix
-+++ b/pkgs/by-name/ea/eas-cli/package.nix
-@@ -10,18 +10,18 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "eas-cli";
--  version = "16.28.0";
-+  version = "16.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "expo";
-     repo = "eas-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/1E26CDD+vXR6/v9zOFOcJEuU/evUSVovQwnuyoV4SA=";
-+    hash = "sha256-FP3vZKiJeQmIh2zEMWJcgsJJfUI+YhB9IyQlfnbl7ys=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock"; # Point to the root lockfile
--    hash = "sha256-W2FuU4J28/qtXUa+eqirpc7bjRdL1fk6mgGxR50icYI=";
-+    hash = "sha256-IG13BEOH7BUi1HTcXebMQjXZJgIaWJ7hgX3GcmRB8hA=";
-   };
- 
-   nativeBuildInputs = [
+There are various ways to do this, e.g. [buildbot](https://github.com/NixOS/nixpkgs/blob/64c8e2798f9a0171e98e8ad349a71ebd511fb98b/pkgs/development/tools/continuous-integration/buildbot/update.sh), [pulumi](https://github.com/NixOS/nixpkgs/blob/46c4feda31da2310464e348d0a29b15746e34b5a/pkgs/by-name/pu/pulumi/package.nix#L144)
