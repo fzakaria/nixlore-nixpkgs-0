@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainfrog: 0.3.13 -> 0.3.14
-Date: Wed, 04 Feb 2026 10:27:13 +0000
-Message-ID: <486881.patch.ad1e994d7f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <486881@nixpkgs.nixlore.dev>
-References: <486881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtsm: 4.4.1 -> 4.4.2
+Date: Wed, 04 Feb 2026 10:29:19 +0000
+Message-ID: <486874.c3846602955@nixpkgs.nixlore.dev>
+In-Reply-To: <486874@nixpkgs.nixlore.dev>
+References: <486874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486881/commits/ad1e994d7f9cf92d9654ebc7c1142b6d6bedfb37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486874#issuecomment-3846602955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rainfrog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ccicnce113424 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
-index bb8fa3555131..66ae2c5acc74 100644
---- a/pkgs/by-name/ra/rainfrog/package.nix
-+++ b/pkgs/by-name/ra/rainfrog/package.nix
-@@ -7,7 +7,7 @@
-   rainfrog,
- }:
- let
--  version = "0.3.13";
-+  version = "0.3.14";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "achristmascarl";
-     repo = "rainfrog";
-     tag = "v${version}";
--    hash = "sha256-0+zlEBjyQLauaLyojdo1mIaauHNyRW9x32yPrpgb4qE=";
-+    hash = "sha256-DeLcn+0L3e1SXG5oIwUzbsNHtQeyF8o+OMbGcFJX2KY=";
-   };
- 
--  cargoHash = "sha256-EJWhs9oVMBT5qRPAbiaW5sG52cSLXDmbntWpBKVORyM=";
-+  cargoHash = "sha256-0IV3OyREYPFsgGuG+RIr5dPPhha2RktjiUHSFpRofx8=";
- 
-   passthru = {
-     tests.version = testers.testVersion {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
