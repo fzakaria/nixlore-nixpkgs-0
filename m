@@ -1,51 +1,74 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] isle-portable: 0-unstable-2025-11-15 -> 0-unstable-2026-01-31, add wrapper that configures the game
-Date: Wed, 04 Feb 2026 03:05:47 +0000
-Message-ID: <486810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libweaver: init at 0-unstable-2025-12-18
+Date: Wed, 04 Feb 2026 03:05:48 +0000
+Message-ID: <486810.patch.6a24706da134@nixpkgs.nixlore.dev>
+In-Reply-To: <486810@nixpkgs.nixlore.dev>
+References: <486810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486810/commits/6a24706da13451c8ba15d51e7daad59a154e35dd
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-1. Update, required adding a new library, libweaver
-2. Add a wrapper. This uses `requireFile` so that the game mostly Just Works
-
-Works pretty easily now :)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486810
-base-commit: 8d427ffbff1c4ed83a00be02f8a2c05b79053b76
+ pkgs/by-name/li/libweaver/package.nix | 49 +++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/li/libweaver/package.nix
+
+diff --git a/pkgs/by-name/li/libweaver/package.nix b/pkgs/by-name/li/libweaver/package.nix
+new file mode 100644
+index 000000000000..bea881edb092
+--- /dev/null
++++ b/pkgs/by-name/li/libweaver/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  testers,
++  unstableGitUpdater,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libweaver";
++  version = "0-unstable-2025-12-18";
++
++  src = fetchFromGitHub {
++    owner = "isledecomp";
++    repo = "SIEdit";
++    rev = "2c32d65dbab577bf3a8701bc8bcae9034a7815d9";
++    hash = "sha256-qtE7c/LCQBhVWgbdmu4e5mCo+4Pz6QkAY29dHG/Fi/U=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "LIBWEAVER_BUILD_APP" false)
++  ];
++
++  passthru = {
++    updateScript = unstableGitUpdater { harcodeZeroVersion = true; };
++    tests.cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++      moduleNames = [ "libweaver" ];
++    };
++  };
++
++  meta = {
++    description = "library for interacting with SI files";
++    homepage = "https://github.com/isledecomp/SIEdit/tree/master/include/libweaver";
++    license = lib.licenses.gpl3Only;
++    maintainers = [
++      lib.maintainers.RossSmyth
++    ];
++  };
++})
