@@ -1,21 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: make manifest discovery deterministic
-Date: Wed, 04 Feb 2026 19:57:38 +0000
-Message-ID: <486983.rc2765755548@nixpkgs.nixlore.dev>
-In-Reply-To: <486983.patch.804f0b0f7cd2@nixpkgs.nixlore.dev>
-References: <486983@nixpkgs.nixlore.dev> <486983.patch.804f0b0f7cd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-clap: 0.54 -> 0.55
+Date: Wed, 04 Feb 2026 19:57:59 +0000
+Message-ID: <486999.rc2765756625@nixpkgs.nixlore.dev>
+In-Reply-To: <486999.patch.a76ae39b0632@nixpkgs.nixlore.dev>
+References: <486999@nixpkgs.nixlore.dev> <486999.patch.a76ae39b0632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486983#discussion_r2765755548
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486999#discussion_r2765756625
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-> @@ -173,7 +173,11 @@ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
->  
->  
->  def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
+> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/vim-clap/default.nix
+> @@ -33,21 +33,21 @@ let
+> [...]
+>      cargoPatches = [
+> +      # TODO: remove after next release
+> +      # https://github.com/liuchengxu/vim-clap/issues/1121
+>        (fetchpatch {
+> -        name = "rust-1.80";
+> -        url = "https://github.com/liuchengxu/vim-clap/commit/3e8d001f5c9be10e4bb680a1d409326902c96c10.patch";
+> -        hash = "sha256-qMflfQEssH4OGXmLFUcQwzbYWgPD0S/pClb35ZRUaPM=";
+> +        url = "https://github.com/liuchengxu/vim-clap/commit/b95d4a3f9371271096553df1240b3f59a2dc99ec.patch";
 
-Since you're touching this part of the code, could you fix the `mainfest`/`manifest` typo in the function name (and the function call)?
+Without that, the patch may be slightly different in the future
+
+```suggestion
+        url = "https://github.com/liuchengxu/vim-clap/commit/b95d4a3f9371271096553df1240b3f59a2dc99ec.patch?full_index=1";
+```
