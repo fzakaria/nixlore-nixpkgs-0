@@ -1,48 +1,35 @@
-From: "Trivaris" <Trivaris@users.noreply.github.com>
+From: "trivaris" <git@trivaris.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Add millennium package
-Date: Wed, 04 Feb 2026 21:13:23 +0000
-Message-ID: <487045@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers: add trivaris
+Date: Wed, 04 Feb 2026 21:13:24 +0000
+Message-ID: <487045.patch.26b470bcf13e@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045/commits/26b470bcf13e80ea05f0523e511fb27b81091c6e
 X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `programs.steam` now supports **Millennium**, a Steam patcher and theme framework, via `programs.steam.millennium.enable`.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [X] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487045
-base-commit: c1876b89fd024c1c3d0f1a58f49d999fdbf1f23f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 16e0a385c0b8..1015fd940b2f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27122,6 +27122,12 @@
+     githubId = 5356506;
+     name = "Tricia Tan";
+   };
++  trivaris = {
++    email = "git@trivaris.org";
++    github = "trivaris";
++    githubId = 102437240;
++    name = "Torben Joneit";
++  };
+   trobert = {
+     email = "thibaut.robert@gmail.com";
+     github = "trobert";
