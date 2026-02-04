@@ -1,67 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zammad-py: 3.2.0 -> 3.2.1
-Date: Wed, 04 Feb 2026 14:06:15 +0000
-Message-ID: <486929.patch.6a347dd8a282@nixpkgs.nixlore.dev>
-In-Reply-To: <486929@nixpkgs.nixlore.dev>
-References: <486929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.59 -> 0.60
+Date: Wed, 04 Feb 2026 14:06:50 +0000
+Message-ID: <486798.c3847677104@nixpkgs.nixlore.dev>
+In-Reply-To: <486798@nixpkgs.nixlore.dev>
+References: <486798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486929/commits/6a347dd8a28234fdaf7ebfb737380a0ab95182ee
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798#issuecomment-3847677104
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/joeirimpan/zammad_py/blob/v3.2.1/HISTORY.md
----
- .../python-modules/zammad-py/default.nix          | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/zammad-py/default.nix b/pkgs/development/python-modules/zammad-py/default.nix
-index 656c153ac682..b7249c9b4416 100644
---- a/pkgs/development/python-modules/zammad-py/default.nix
-+++ b/pkgs/development/python-modules/zammad-py/default.nix
-@@ -7,16 +7,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "zammad-py";
--  version = "3.2.0";
-+  version = "3.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "joeirimpan";
-     repo = "zammad_py";
--    tag = "v${version}";
--    hash = "sha256-gU5OA5m8X03GM7ImXZZVLkEyoAXRCoFskfop8oXJFH0=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-idPT3H2mlHoC8gHAQHOAcQJKciPZyagVEmojcKbj8ls=";
-   };
- 
-   build-system = [
-@@ -37,6 +37,9 @@ buildPythonPackage rec {
-     "test_tickets"
-     "test_groups"
-     "test_pagination"
-+    "test_knowledge_bases"
-+    "test_knowledge_bases_answers"
-+    "test_knowledge_bases_categories"
-   ];
- 
-   pythonImportsCheck = [
-@@ -44,10 +47,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/joeirimpan/zammad_py/blob/${src.tag}/HISTORY.rst";
-+    changelog = "https://github.com/joeirimpan/zammad_py/blob/${finalAttrs.src.tag}/HISTORY.md";
-     description = "Python API client for accessing zammad REST API";
-     homepage = "https://github.com/joeirimpan/zammad_py";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hexa ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 486798`
+Commit: [`1e37efce361b837b7c58889dd15ad5cd283b34ca`](https://github.com/NixOS/nixpkgs/commit/1e37efce361b837b7c58889dd15ad5cd283b34ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e37efce361b837b7c58889dd15ad5cd283b34ca..pull/486798/head))
+Merge: [`245f63dae816458631b107ea813e6d69c4fcfbde`](https://github.com/NixOS/nixpkgs/commit/245f63dae816458631b107ea813e6d69c4fcfbde)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/21674307115
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- navidrome
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- navidrome
