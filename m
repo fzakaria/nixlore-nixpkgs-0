@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.xorg: deprecate package set
-Date: Wed, 04 Feb 2026 16:48:55 +0000
-Message-ID: <479724.c3848556777@nixpkgs.nixlore.dev>
-In-Reply-To: <479724@nixpkgs.nixlore.dev>
-References: <479724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kdePackages: Plasma 6.5.5 -> 6.6
+Date: Wed, 04 Feb 2026 19:10:16 +0000
+Message-ID: <479797.c3849251644@nixpkgs.nixlore.dev>
+In-Reply-To: <479797@nixpkgs.nixlore.dev>
+References: <479797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479724#issuecomment-3848556777
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479797#issuecomment-3849251644
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke eval on staging due to new `xorg` usage in https://github.com/NixOS/nixpkgs/commit/9b91a9c6dd8aed7b95f6218716efccc4823b2b88.
+I haven't looked into why but this PR seems to fix this issue for me: #126590 :tada: I don't seem to need the workaround anymore!
