@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 5.4.0 -> 5.5.0
-Date: Wed, 04 Feb 2026 21:04:41 +0000
-Message-ID: <486791.r3753305988@nixpkgs.nixlore.dev>
-In-Reply-To: <486791@nixpkgs.nixlore.dev>
-References: <486791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-exploitdb: 0.6.3 -> 0.7.0
+Date: Wed, 04 Feb 2026 21:05:22 +0000
+Message-ID: <486792.r3753308344@nixpkgs.nixlore.dev>
+In-Reply-To: <486792@nixpkgs.nixlore.dev>
+References: <486792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486791#pullrequestreview-3753305988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486792#pullrequestreview-3753308344
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
