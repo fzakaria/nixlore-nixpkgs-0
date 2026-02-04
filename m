@@ -1,39 +1,28 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: 2.0.52 -> 2.0.53
-Date: Wed, 04 Feb 2026 23:45:12 +0000
-Message-ID: <487078.patch.cf4c6d680352@nixpkgs.nixlore.dev>
-In-Reply-To: <487078@nixpkgs.nixlore.dev>
-References: <487078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circup: 2.3.0 -> 3.0.1
+Date: Wed, 04 Feb 2026 23:47:47 +0000
+Message-ID: <487073.c3850303627@nixpkgs.nixlore.dev>
+In-Reply-To: <487073@nixpkgs.nixlore.dev>
+References: <487073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487078/commits/cf4c6d6803527f01ce2c87c0a2123b5f689aa898
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487073#issuecomment-3850303627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Horstman <khaneliman12@gmail.com>
----
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index 854fa4cf8d7c..71a55def26b7 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
--  version = "2.0.52";
-+  version = "2.0.53";
- 
-   src = fetchFromGitHub {
-     owner = "kvndrsslr";
-     repo = "sketchybar-app-font";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rxqAzqOL8tB6QbJoYBGwxnxWAEmUZaxapIGTIAaRUhk=";
-+    hash = "sha256-4ZiFJDNb/VyQhxCbvp1H/BZG0Kc0zffYc3xtUJ6W/IU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487073`
+Commit: `d0c29e89fd626917913bf9c0ff0b3bdc8df82e12`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- circup
+- circup.dist
