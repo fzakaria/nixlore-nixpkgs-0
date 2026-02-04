@@ -1,19 +1,28 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: bump electron to v39
-Date: Wed, 04 Feb 2026 04:56:58 +0000
-Message-ID: <486574.c3845281979@nixpkgs.nixlore.dev>
-In-Reply-To: <486574@nixpkgs.nixlore.dev>
-References: <486574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.7.2 -> 0.7.3
+Date: Wed, 04 Feb 2026 04:57:54 +0000
+Message-ID: <486781.c3845284757@nixpkgs.nixlore.dev>
+In-Reply-To: <486781@nixpkgs.nixlore.dev>
+References: <486781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486574#issuecomment-3845281979
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486781#issuecomment-3845284757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel  Thank you for the detailed comment and for the work on the upstream fix.
+@saadndm wants to merge this PR.
 
-Regarding the Electron version, that’s a valid concern. I initially assumed Electron upgrades would mostly be Chromium/runtime changes, but after looking into it a bit more, it’s clear there can be quite a few breaking changes between major versions.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: saadndm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saadndm is a maintainer of all touched packages.
 
-So I agree it makes sense to pin explicitly to the target version (Electron 39) to avoid unexpected issues.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
