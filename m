@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lichess-bot: 2026.1.11.1 -> 2026.1.28.1
-Date: Wed, 04 Feb 2026 21:15:16 +0000
-Message-ID: <486758.merged.1770239716@nixpkgs.nixlore.dev>
-In-Reply-To: <486758@nixpkgs.nixlore.dev>
-References: <486758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayest-workstyle: 1.3.6 -> 1.3.8
+Date: Wed, 04 Feb 2026 21:15:38 +0000
+Message-ID: <486959.r3753345282@nixpkgs.nixlore.dev>
+In-Reply-To: <486959@nixpkgs.nixlore.dev>
+References: <486959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486959#pullrequestreview-3753345282
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15747cb586048b3c4a00ec3ad8ed01d040c90304.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
