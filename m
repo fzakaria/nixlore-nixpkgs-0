@@ -1,15 +1,51 @@
-From: "timblaktu" <timblaktu@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [Backport release-25.11] rke2: update all packages (#488679)
-Date: Wed, 04 Feb 2026 01:06:26 +0000
-Message-ID: <486788.patch.633afa9bacfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] uutils-coreutils: 0.5.0 -> 0.6.0
+Date: Wed, 04 Feb 2026 01:06:27 +0000
+Message-ID: <486788.patch.a6214a689d51@nixpkgs.nixlore.dev>
 In-Reply-To: <486788@nixpkgs.nixlore.dev>
 References: <486788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/633afa9bacfde2bc7371e619c74e0af842c532ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486788/commits/a6214a689d5151e9477798e36e72e4a3c91cd9a8
 X-GitHub-Login: timblaktu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 633afa9bacfde2bc7371e619c74e0af842c532ee is a merge and has no patch of its own.]
+Diff: https://github.com/uutils/coreutils/compare/0.5.0...0.6.0
+
+Changelog: https://github.com/uutils/coreutils/releases/tag/0.6.0
+(cherry picked from commit ddd76027c31e4f1b92ff93a85e89227171db85c5)
+---
+ pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
+index 6cbb5551d226..13f8e19a8963 100644
+--- a/pkgs/by-name/uu/uutils-coreutils/package.nix
++++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
+@@ -21,13 +21,13 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uutils-coreutils";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "coreutils";
+     tag = finalAttrs.version;
+-    hash = "sha256-U9godsxtyWOFhrE8CaQesWoeKWmitADp2jyJU/1fPKA=";
++    hash = "sha256-/GLDcqbNRO2NV+tW5yRZ0BdGJ+R3S3CPBPuBXpCIWuU=";
+   };
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-V53qD7SujN8bEdNwcBshdkNeYdk+4Whr+XiYHO1iLXs=";
++    hash = "sha256-DrDfbf7UMEeNRvCHsu1Kbr+4PWkckmMvy8sEpjEgJfg=";
+   };
+ 
+   buildInputs =
