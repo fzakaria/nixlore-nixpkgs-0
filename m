@@ -1,15 +1,19 @@
-From: "THS-on" <THS-on@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spdk: 25.05 -> 26.01
-Date: Wed, 04 Feb 2026 08:57:03 +0000
-Message-ID: <486858.c3846165460@nixpkgs.nixlore.dev>
-In-Reply-To: <486858@nixpkgs.nixlore.dev>
-References: <486858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio-for-platform: set pname and version instead name
+Date: Wed, 04 Feb 2026 08:57:38 +0000
+Message-ID: <486669.r3749787076@nixpkgs.nixlore.dev>
+In-Reply-To: <486669@nixpkgs.nixlore.dev>
+References: <486669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486858#issuecomment-3846165460
-X-GitHub-Login: THS-on
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486669#pullrequestreview-3749787076
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 or  @SuperSandro2000 can you have a look?
+Approved.
+
+Thanks!
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
