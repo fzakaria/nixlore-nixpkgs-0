@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 147.0.1-3 -> 147.0.2-1
-Date: Wed, 04 Feb 2026 13:10:48 +0000
-Message-ID: <486176.r3750993891@nixpkgs.nixlore.dev>
-In-Reply-To: <486176@nixpkgs.nixlore.dev>
-References: <486176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: 1.3.0 -> 1.4.0
+Date: Wed, 04 Feb 2026 14:01:32 +0000
+Message-ID: <486158.c3847641748@nixpkgs.nixlore.dev>
+In-Reply-To: <486158@nixpkgs.nixlore.dev>
+References: <486158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486176#pullrequestreview-3750993891
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486158#issuecomment-3847641748
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Considering the other PR, I'll take the liberty to close this PR then.
