@@ -1,24 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vc4-newlib: set pname and version
-Date: Wed, 04 Feb 2026 21:12:43 +0000
-Message-ID: <486734.rc2765998248@nixpkgs.nixlore.dev>
-In-Reply-To: <486734.rc2765579186@nixpkgs.nixlore.dev>
-References: <486734@nixpkgs.nixlore.dev> <486734.rc2765579186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: 1.24.0 -> 1.24.2
+Date: Wed, 04 Feb 2026 21:12:52 +0000
+Message-ID: <486732.c3849771900@nixpkgs.nixlore.dev>
+In-Reply-To: <486732@nixpkgs.nixlore.dev>
+References: <486732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486734#discussion_r2765998248
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486732#issuecomment-3849771900
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/vc4/newlib.nix b/pkgs/development/misc/vc4/newlib.nix
-> @@ -9,7 +9,9 @@
->  }:
->  
->  stdenvNoLibc.mkDerivation {
-> -  name = "newlib";
-> +  pname = "vc4-newlib";
-> +  version = "0-unstable-01-08";
+> [github-merge-queue](https://github.com/apps/github-merge-queue) "removed this pull request from the [merge queue](https://github.com/NixOS/nixpkgs/queue/staging) due to failed status checks"
 
-I think i hit my limit with theses tiny prs :sweat_smile:
+Is that something I need to deal with?
