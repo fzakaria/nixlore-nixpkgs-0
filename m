@@ -1,31 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-timelogs: 0.6.0 -> 0.7.0
-Date: Wed, 04 Feb 2026 16:56:47 +0000
-Message-ID: <486934.c3848600295@nixpkgs.nixlore.dev>
-In-Reply-To: <486934@nixpkgs.nixlore.dev>
-References: <486934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 144.0.7559.109 -> 144.0.7559.132
+Date: Wed, 04 Feb 2026 16:56:51 +0000
+Message-ID: <486945.r3752183873@nixpkgs.nixlore.dev>
+In-Reply-To: <486945@nixpkgs.nixlore.dev>
+References: <486945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486934#issuecomment-3848600295
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486945#pullrequestreview-3752183873
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phip1611 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phip1611 is a maintainer of all touched packages.
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/sb17sf55g4nvr4pq6x4zy847r0z9980c-vm-test-run-chromium-stable
+~~~
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+## `nixpkgs-review` result
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486945`
+Commit: `52513de7e37f31ddf33c21221d4c0f6e27ef7bbd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- decktape
+- fast-cli (nodePackages.fast-cli)
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- gotenberg.hyphen
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- nodePackages_latest.fast-cli
+- percollate
+- puppeteer-cli
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
