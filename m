@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgread: init at 0-unstable-2026-01-18
-Date: Wed, 04 Feb 2026 08:17:41 +0000
-Message-ID: <486853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgread: init at 0-unstable-2026-01-18
+Date: Wed, 04 Feb 2026 08:17:42 +0000
+Message-ID: <486853.patch.3f8a54eece12@nixpkgs.nixlore.dev>
+In-Reply-To: <486853@nixpkgs.nixlore.dev>
+References: <486853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486853/commits/3f8a54eece1283bd4535a55491340e780380834d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,47 @@ Content-Transfer-Encoding: 8bit
 Tools to read PostgreSQL data files without credentials
 
 https://github.com/Chocapikk/pgread
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/486853
-base-commit: 23568aaa7d2824b5a481967b1c80a9c9829ba540
+ pkgs/by-name/pg/pgread/package.nix | 33 ++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/pg/pgread/package.nix
+
+diff --git a/pkgs/by-name/pg/pgread/package.nix b/pkgs/by-name/pg/pgread/package.nix
+new file mode 100644
+index 000000000000..92518d70f79d
+--- /dev/null
++++ b/pkgs/by-name/pg/pgread/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "pgread";
++  version = "0-unstable-2026-01-18";
++
++  src = fetchFromGitHub {
++    owner = "Chocapikk";
++    repo = "pgread";
++    rev = "48a71943fd1fed407a2bf6c9e0afaefabb7e26fc";
++    hash = "sha256-Z9fXFygc7ftP3+6K8JMmaVjoMw1+dgHRvzM2TUhySwM=";
++  };
++
++  vendorHash = "sha256-rF9neBKy8HZQBKAaNiA0uAmVLtX93oblkZTowbfnUzs=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/Chocapikk/pgread/pgdump.Version=${finalAttrs.version}"
++  ];
++
++  meta = {
++    description = "Tools to read PostgreSQL data files without credentials";
++    homepage = "https://github.com/Chocapikk/pgread";
++    license = lib.licenses.wtfpl;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "pgread";
++  };
++})
