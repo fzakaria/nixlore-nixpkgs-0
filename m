@@ -1,24 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordo: 0-unstable-2025-12-06 -> 0-unstable-2026-01-23
-Date: Tue, 03 Feb 2026 23:11:15 +0000
-Message-ID: <476153.c3844302319@nixpkgs.nixlore.dev>
-In-Reply-To: <476153@nixpkgs.nixlore.dev>
-References: <476153@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud32: notify_push broken with sqlite
+Date: Wed, 04 Feb 2026 00:20:43 +0000
+Message-ID: <476262.c3844513251@nixpkgs.nixlore.dev>
+In-Reply-To: <476262@nixpkgs.nixlore.dev>
+References: <476262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476153#issuecomment-3844302319
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3844513251
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+@SuperSandro2000 @provokateurin where do you get it from, that sqlite is not meant to be used at all?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-476153-to-release-25.11 origin/release-25.11
-cd .worktree/backport-476153-to-release-25.11
-git switch --create backport-476153-to-release-25.11
-git cherry-pick -x 5032bf8a832c50130e5d3d5908ef378ad5f09418 e5d12e124cd5f35a812f7bf608282c3d12c7ea25
-```
+Looking at the official documentation https://docs.nextcloud.com/server/33/admin_manual/installation/system_requirements.html#server it says that other DBs are prefered - but there is no mention that this is unsupported. It says its supported for minimal instances - not testing only.
+
+The assert does not solve the underlying issue - why not fix it?
+
+Just reference "sqlite://${services.nextcloud.datadir}/nextcloud.db" if sqlite is used?
+
+The assert will not solve the problem but instead kill my fix.
