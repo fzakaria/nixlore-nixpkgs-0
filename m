@@ -1,15 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avbroot: 3.24.0 -> 3.24.1
-Date: Wed, 04 Feb 2026 02:50:59 +0000
-Message-ID: <486799.c3844940213@nixpkgs.nixlore.dev>
-In-Reply-To: <486799@nixpkgs.nixlore.dev>
-References: <486799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.5 -> 4.1.6
+Date: Wed, 04 Feb 2026 02:52:14 +0000
+Message-ID: <486793.merged.1770173534@nixpkgs.nixlore.dev>
+In-Reply-To: <486793@nixpkgs.nixlore.dev>
+References: <486793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486799#issuecomment-3844940213
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486793
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 47cefec8df53257313e0d6a79ca19cf724b2762c.
