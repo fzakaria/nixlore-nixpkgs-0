@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.txi2p-tahoe: disable on python 3.14
-Date: Wed, 04 Feb 2026 18:53:17 +0000
-Message-ID: <483830.merged.1770231197@nixpkgs.nixlore.dev>
-In-Reply-To: <483830@nixpkgs.nixlore.dev>
-References: <483830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-25.11 iteration 3 - 2026-01-25
+Date: Wed, 04 Feb 2026 20:20:07 +0000
+Message-ID: <483601.c3849553820@nixpkgs.nixlore.dev>
+In-Reply-To: <483601@nixpkgs.nixlore.dev>
+References: <483601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483830
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483601#issuecomment-3849553820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e1534517c8e31933a0295f953027f2fe143a4ca.
+https://github.com/NixOS/nixpkgs/commit/652c49568846f7cc9bf354c6b25950efd9c7eb5f was not supposed to be picked. I disabled the failing test because we need to support DJango 4 throughout 25.11, because it is the default Django on the default Python.
