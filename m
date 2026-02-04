@@ -1,39 +1,15 @@
-From: "Eduwardo Horibe" <eduhoribe@gmail.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2026.01.31 -> 2026.02.04
-Date: Wed, 04 Feb 2026 02:45:25 +0000
-Message-ID: <486805.patch.8bc799816ffd@nixpkgs.nixlore.dev>
-In-Reply-To: <486805@nixpkgs.nixlore.dev>
-References: <486805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove maintainership of arthsmn
+Date: Wed, 04 Feb 2026 02:45:26 +0000
+Message-ID: <486800.c3844925998@nixpkgs.nixlore.dev>
+In-Reply-To: <486800@nixpkgs.nixlore.dev>
+References: <486800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486805/commits/8bc799816ffd2b3ff1ad49ecddc7b432b23b5a8a
-X-GitHub-Login: eduhoribe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486800#issuecomment-3844925998
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 9178e8c41027..e11c590de095 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -21,14 +21,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2026.01.31";
-+  version = "2026.02.04";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-3sXXyWuQI6KTOQIkkOfJhCTBBh3Zkv59ENhkrz9Sgxc=";
-+    hash = "sha256-KXnz/ocHBftenDUkCiFoBRBxi6yWt0fNuRX+vKFWDQw=";
-   };
- 
-   postPatch = ''
+Again, you don't need to drop any packages unless they're broken. Unmaintained packages can still be useful.
