@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] smbclient-ng: 2.1.7 -> 3.0.0
-Date: Wed, 04 Feb 2026 14:02:45 +0000
-Message-ID: <486927.patch.24195421748d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] smbclient-ng: migrate to finalAttrs
+Date: Wed, 04 Feb 2026 14:02:46 +0000
+Message-ID: <486927.patch.0ddf2f6330b2@nixpkgs.nixlore.dev>
 In-Reply-To: <486927@nixpkgs.nixlore.dev>
 References: <486927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486927/commits/24195421748d0d9b9486e69c9cdae7c890f18779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486927/commits/0ddf2f6330b2b29a264f8192d2b11bcf72844210
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sm/smbclient-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sm/smbclient-ng/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sm/smbclient-ng/package.nix b/pkgs/by-name/sm/smbclient-ng/package.nix
-index eb79e6f28a16..6b527c52e956 100644
+index 6b527c52e956..43724f3c4a5d 100644
 --- a/pkgs/by-name/sm/smbclient-ng/package.nix
 +++ b/pkgs/by-name/sm/smbclient-ng/package.nix
-@@ -6,14 +6,14 @@
+@@ -4,7 +4,7 @@
+   python3,
+ }:
  
- python3.pkgs.buildPythonApplication rec {
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication (finalAttrs: {
    pname = "smbclient-ng";
--  version = "2.1.7";
-+  version = "3.0.0";
+   version = "3.0.0";
    pyproject = true;
- 
+@@ -12,7 +12,7 @@ python3.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
      owner = "p0dalirius";
      repo = "smbclient-ng";
-     tag = version;
--    hash = "sha256-gZbXtgxB5GkypU6U2oe9miobBbwnz/eXs/yWkzVUCcc=";
-+    hash = "sha256-W0f+PxPjI5raIjUNK7fcfPvFugrJxLZTWZPpX/6P56w=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-W0f+PxPjI5raIjUNK7fcfPvFugrJxLZTWZPpX/6P56w=";
    };
  
-   pythonRelaxDeps = [
+@@ -39,9 +39,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = {
+     description = "Tool to interact with SMB shares";
+     homepage = "https://github.com/p0dalirius/smbclient-ng";
+-    changelog = "https://github.com/p0dalirius/smbclient-ng/releases/tag/${version}";
++    changelog = "https://github.com/p0dalirius/smbclient-ng/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "smbclientng";
+   };
+-}
++})
