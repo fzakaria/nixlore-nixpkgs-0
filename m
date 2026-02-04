@@ -1,35 +1,15 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newlib: Fix i386 libgloss support
-Date: Wed, 04 Feb 2026 22:01:42 +0000
-Message-ID: <487055.patch.cbb66eac3f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <487055@nixpkgs.nixlore.dev>
-References: <487055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
+Date: Wed, 04 Feb 2026 22:02:56 +0000
+Message-ID: <486972.c3849973357@nixpkgs.nixlore.dev>
+In-Reply-To: <486972@nixpkgs.nixlore.dev>
+References: <486972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487055/commits/cbb66eac3f4c0b78b7a0a44e38fbae5eda40dab7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#issuecomment-3849973357
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0e4ce1e858665ea89d18d6cd42cc03db935de42)
----
- pkgs/by-name/ne/newlib/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/ne/newlib/package.nix b/pkgs/by-name/ne/newlib/package.nix
-index 1946dac7cbdc..c7b3ccbe8a85 100644
---- a/pkgs/by-name/ne/newlib/package.nix
-+++ b/pkgs/by-name/ne/newlib/package.nix
-@@ -26,6 +26,11 @@ stdenvNoLibc.mkDerivation (finalAttrs: {
-       url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=8a8fb570d7c5310a03a34b3dd6f9f8bb35ee9f40";
-       hash = "sha256-hWS/X0jf/ZFXIR39NvNDVhkR8F81k9UWpsqDhZFxO5o=";
-     })
-+    (fetchpatch {
-+      name = "0002-newlib-Fix-i386-libgloss-support.patch";
-+      url = "https://sourceware.org/git/?p=newlib-cygwin.git;a=patch;h=351842d55ee50fab672818b72f2c6bf3be1772bd;hp=4a1144dc540423b422dbec27eb433bc7dc725ae8";
-+      hash = "sha256-GMx9nQKJEnXbA5HFczp3xjrrU94j1oXq4lIjEf0um9Y=";
-+    })
-   ]
-   ++ lib.optionals nanoizeNewlib [
-     # https://bugs.gentoo.org/723756
+Yeah, but it shouldn't matter since turbo will call pnpm regardless I believe.
