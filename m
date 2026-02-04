@@ -1,35 +1,57 @@
 From: "Dan Habot" <dan.habot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: added danhab99
-Date: Wed, 04 Feb 2026 04:38:04 +0000
-Message-ID: <486822.patch.1b8f300889f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ev-cmd: init at 1.0.1
+Date: Wed, 04 Feb 2026 04:38:05 +0000
+Message-ID: <486822.patch.acbbf73f52ab@nixpkgs.nixlore.dev>
 In-Reply-To: <486822@nixpkgs.nixlore.dev>
 References: <486822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486822/commits/1b8f300889f9ffb27cccf0bb7a4b7310aeb1ba78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486822/commits/acbbf73f52ab74a26e68c2b5be7de8366dfa1859
 X-GitHub-Login: danhab99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ev/ev-cmd/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ev/ev-cmd/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 44811202a450..72fd7dcb4328 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5832,6 +5832,12 @@
-     githubId = 24708079;
-     name = "Dan Eads";
-   };
-+  danhab99 = {
-+    email = "dan.habot@gmail.com";
-+    github = "danhab99";
-+    githubId = 13894263;
-+    name = "Dan Habot";
+diff --git a/pkgs/by-name/ev/ev-cmd/package.nix b/pkgs/by-name/ev/ev-cmd/package.nix
+new file mode 100644
+index 000000000000..0a4b9e2f5dac
+--- /dev/null
++++ b/pkgs/by-name/ev/ev-cmd/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ev-cmd";
++  version = "1.0.1";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  src = fetchFromGitHub {
++    owner = "danhab99";
++    repo = "ev-cmd";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-zGawHgJx/KPbM8T5jKXAPOvhbNwzMa8acCgNaIyg1Fs=";
 +  };
-   danid3v = {
-     email = "sch220233@spengergasse.at";
-     github = "DaniD3v";
++
++  cargoHash = "sha256-YTVw1w+pr+G7c+1edKtul72n8q71R2+kheHIV/KTybg=";
++
++  meta = {
++    description = "Simple keyboard based command runner";
++    homepage = "https://github.com/danhab99/ev-cmd";
++    changelog = "https://github.com/danhab99/ev-cmd/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ danhab99 ];
++    mainProgram = "ev-cmd";
++  };
++})
