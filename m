@@ -1,42 +1,31 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "samemrecebi" <samemrecebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] citron-emu: init at version 0.12.25
-Date: Wed, 04 Feb 2026 09:46:52 +0000
-Message-ID: <482846.c3846401921@nixpkgs.nixlore.dev>
-In-Reply-To: <482846@nixpkgs.nixlore.dev>
-References: <482846@nixpkgs.nixlore.dev>
+Date: Wed, 04 Feb 2026 10:34:18 +0000
+Message-ID: <482846.rc2763318741@nixpkgs.nixlore.dev>
+In-Reply-To: <482846.rc2751993301@nixpkgs.nixlore.dev>
+References: <482846@nixpkgs.nixlore.dev> <482846.rc2751993301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#issuecomment-3846401921
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482846#discussion_r2763318741
+X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/citron-emu/package.nix b/pkgs/by-name/ci/citron-emu/package.nix
+> @@ -0,0 +1,207 @@
+> [...]
+> +  '';
+> +
+> +  postInstall = ''
+> +    install -Dm444 $src/dist/72-citron-input.rules $out/lib/udev/rules.d/72-citron-input.rules
+> +  '';
+> +
+> +  passthru = {
+> +    withOptimsation = callPackage ./package.nix (args // { withOptitmization = true; });
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Yes that 
 
-Command: `nixpkgs-review pr 482846`
-Commit: [`251ccb05fe68d5a7d5647c2376e958d786f1e707`](https://github.com/NixOS/nixpkgs/commit/251ccb05fe68d5a7d5647c2376e958d786f1e707) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/251ccb05fe68d5a7d5647c2376e958d786f1e707..pull/482846/head))
-Merge: [`0271b4d8b8b614178ce47699de7fdb5f4065e72f`](https://github.com/NixOS/nixpkgs/commit/0271b4d8b8b614178ce47699de7fdb5f4065e72f)
+> How i understand it is that we don't build and distribute optimized versions of packages on hydra due to hardware compatibility, but easy access to an optimized build overlay like this could be maintainable if it is also put in `passthru.tests`
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21665777139
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- citron-emu
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+yes that was my intention.
