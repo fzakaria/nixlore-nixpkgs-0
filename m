@@ -2,29 +2,35 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add millennium package
 Date: Wed, 04 Feb 2026 21:18:06 +0000
-Message-ID: <487045.rc2766015866@nixpkgs.nixlore.dev>
-In-Reply-To: <487045.patch.475e36b859c4@nixpkgs.nixlore.dev>
-References: <487045@nixpkgs.nixlore.dev> <487045.patch.475e36b859c4@nixpkgs.nixlore.dev>
+Message-ID: <487045.rc2766015880@nixpkgs.nixlore.dev>
+In-Reply-To: <487045.r3753353633@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev> <487045.r3753353633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#discussion_r2766015866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#discussion_r2766015880
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/millennium/sources.json b/pkgs/by-name/mi/millennium/sources.json
-> @@ -0,0 +1,98 @@
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -66,25 +70,74 @@ in
 > [...]
-> +        "repo": "LuaJIT",
-> +        "rev": "v2.1",
-> +        "hash" : "sha256-oYD86MqmlJpiCuEs4LwVtxvarPtz1RPWm8nJqNE0sBs="
-> +    },
-> +    "luajson-src" : {
-> +        "owner": "SteamClientHomebrew",
-> +        "repo": "LuaJSON",
-> +        "rev": "master",
+> +                ''
+> +                  MILLENNIUM_VENV="$HOME/.local/share/millennium/.venv"
+> +                  VENV_PYTHON="$MILLENNIUM_VENV/bin/python3.11"
+> +                  EXPECTED_PYTHON=$(readlink -f "${pkgs.millennium.python}/bin/python3.11")
+> +
+> +                  if [ -d "$MILLENNIUM_VENV" ]; then
+> +                    if [ ! -x "$VENV_PYTHON" ] || [ "$(readlink -f "$VENV_PYTHON")" != "$EXPECTED_PYTHON" ]; then
+> +                      rm -rf "$MILLENNIUM_VENV"
 
-Using 'master' and 'main' as revision values pins the build to moving targets rather than specific commits or version tags. This violates reproducibility principles as the content at these branch names can change over time. Consider using specific commit hashes or version tags instead. For example, 'luajson-src' uses 'master' (line 23) and 'incbin-src' uses 'main' (line 77).
+The shell script logic removes the Millennium venv if the Python version doesn't match, but there's a potential issue: if the directory exists but VENV_PYTHON doesn't exist (not executable), the readlink command on line 120 will fail. Consider adding error handling or checking if the file exists before attempting to readlink it. The condition should handle the case where the venv is corrupted or incomplete.
 ```suggestion
-        "rev": "f2d9e2c8b1b9b6c0e3e2d9fa9e5c45a1b2c3d4e",
+                    if [ ! -x "$VENV_PYTHON" ]; then
+                      rm -rf "$MILLENNIUM_VENV"
+                    else
+                      CURRENT_PYTHON=$(readlink -f "$VENV_PYTHON" || true)
+                      if [ "$CURRENT_PYTHON" != "$EXPECTED_PYTHON" ]; then
+                        rm -rf "$MILLENNIUM_VENV"
+                      fi
 ```
