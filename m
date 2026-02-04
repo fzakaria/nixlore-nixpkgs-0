@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfpm: 2.44.2 -> 2.45.0
+Subject: Re: [PATCH 0/1] sse2neon: disable fortify
 Date: Wed, 04 Feb 2026 21:23:41 +0000
-Message-ID: <486870.r3753374426@nixpkgs.nixlore.dev>
-In-Reply-To: <486870@nixpkgs.nixlore.dev>
-References: <486870@nixpkgs.nixlore.dev>
+Message-ID: <487020.c3849815778@nixpkgs.nixlore.dev>
+In-Reply-To: <487020@nixpkgs.nixlore.dev>
+References: <487020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486870#pullrequestreview-3753374426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487020#issuecomment-3849815778
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+LGTM, thanks!
