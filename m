@@ -1,48 +1,43 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/26] cosmic-settings-daemon: 1.0.3 -> 1.0.5
-Date: Wed, 04 Feb 2026 12:08:10 +0000
-Message-ID: <486901.patch.fc45adfde455@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/26] cosmic-store: 1.0.3 -> 1.0.5
+Date: Wed, 04 Feb 2026 12:08:11 +0000
+Message-ID: <486901.patch.11c9cf8c5071@nixpkgs.nixlore.dev>
 In-Reply-To: <486901@nixpkgs.nixlore.dev>
 References: <486901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486901/commits/fc45adfde455c44dbe8c0ce905538ceb70125e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486901/commits/11c9cf8c5071abb5f08a7edb0eb988f613d03ec0
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-store/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 81306035d0be..c93f2fbe0fdf 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 34d1096550d3..426e4ccf66e5 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -15,17 +15,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-store";
 -  version = "1.0.3";
 +  version = "1.0.5";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings-daemon";
+     repo = "cosmic-store";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-4BXsjcAzu4twwIGqHQ4jvewO5oUns6yqY1n26KbIygQ=";
-+    hash = "sha256-4YozCuj6lF9GmsV9eRD4HEb3G8tYKjQc3+ghYHxKrhE=";
+-    hash = "sha256-61O6TY41raQ1+EhCLrCC8Krzt6pWM/BFL61KHkxou2M=";
++    hash = "sha256-5PXOg0HE2Q/mP8QzYP1iA4/Qg8h6+gUAvPtHixS3xzA=";
    };
  
-   postPatch = ''
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/share/themes/adw-gtk3' '${adw-gtk3}/share/themes/adw-gtk3'
-   '';
+-  cargoHash = "sha256-VapIpvjtBo+oSUWtilPR0v5crjDVt0OGdHlx73Gb6Jk=";
++  cargoHash = "sha256-CF8gbrWaAlBJ+siqN1eTiqpLLxcLWZ0NsXWlRT9O5HU=";
  
--  cargoHash = "sha256-1YQ7eQ6L6OHvVihUUnZCDWXXtVOyaI1pFN7YD/OBcfo=";
-+  cargoHash = "sha256-KRV9WKOf9W0g4d2uKrAFEuDqJgr+CTpvtVLn7TIYuBw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   nativeBuildInputs = [
+     just
