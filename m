@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] php: 8.3.29 -> 8.3.30, 8.4.16 -> 8.4.17
-Date: Wed, 04 Feb 2026 19:54:21 +0000
-Message-ID: <487030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php83: 8.3.29 -> 8.3.30
+Date: Wed, 04 Feb 2026 19:54:22 +0000
+Message-ID: <487030.patch.6f80019690a0@nixpkgs.nixlore.dev>
+In-Reply-To: <487030@nixpkgs.nixlore.dev>
+References: <487030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487030/commits/6f80019690a02901cb59b4ae2b67d6f9ea4e1eb3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486372.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.3.30
+(cherry picked from commit 3880252d52d4c784639c45641f414f60d26b47c0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487030
-base-commit: 8c659f20983415beec83e0f26e8b2a07ddb3677d
+ pkgs/development/interpreters/php/8.3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
+index 1d72efb4be84..5421559bc7f2 100644
+--- a/pkgs/development/interpreters/php/8.3.nix
++++ b/pkgs/development/interpreters/php/8.3.nix
+@@ -4,8 +4,8 @@ let
+   base = callPackage ./generic.nix (
+     _args
+     // {
+-      version = "8.3.29";
+-      hash = "sha256-xzNyEuZVMl1JnqgQj6dvad3eL/98sPrTaqY+7VQMuKU=";
++      version = "8.3.30";
++      hash = "sha256-gAt7btULc8jueETuXy98xhL6p4daCqfEUp6O1YZqUDA=";
+     }
+   );
+ in
