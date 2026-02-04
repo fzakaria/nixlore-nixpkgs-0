@@ -1,15 +1,23 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-01-23 -> 2.0.0-unstable-2026-02-04
-Date: Wed, 04 Feb 2026 15:07:26 +0000
-Message-ID: <486832.c3848001901@nixpkgs.nixlore.dev>
-In-Reply-To: <486832@nixpkgs.nixlore.dev>
-References: <486832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pretalx: Add support for secrets
+Date: Wed, 04 Feb 2026 15:07:31 +0000
+Message-ID: <486936.rc2764494634@nixpkgs.nixlore.dev>
+In-Reply-To: <486936.rc2764387164@nixpkgs.nixlore.dev>
+References: <486936@nixpkgs.nixlore.dev> <486936.rc2764387164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486832#issuecomment-3848001901
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486936#discussion_r2764494634
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/services/web-apps/pretalx.nix b/nixos/modules/services/web-apps/pretalx.nix
+> @@ -53,6 +53,13 @@ in
+>        '';
+>      };
+>  
+> +    environmentFiles = lib.mkOption {
+> +      description = "Environment files to load into pretalx";
+
+Yes this is currently running. For the CLI tool, it was necessary for me to test the SMTP connection ;)
