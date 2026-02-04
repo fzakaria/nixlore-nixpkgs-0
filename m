@@ -1,28 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mdns-scanner: 0.26.0 -> 0.26.1
-Date: Wed, 04 Feb 2026 01:45:31 +0000
-Message-ID: <486704.c3844767953@nixpkgs.nixlore.dev>
-In-Reply-To: <486704@nixpkgs.nixlore.dev>
-References: <486704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.5 -> 4.1.6
+Date: Wed, 04 Feb 2026 01:46:53 +0000
+Message-ID: <486793.c3844773385@nixpkgs.nixlore.dev>
+In-Reply-To: <486793@nixpkgs.nixlore.dev>
+References: <486793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486704#issuecomment-3844767953
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486793#issuecomment-3844773385
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Cameo007 wants to merge this PR.
+@NixOS/nixpkgs-merge-bot merge
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Cameo007 is a maintainer of all touched packages.
+Feb 4, 2026, 2:43 AM by ***@***.***:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+>
+>
+>
+> @nixpkgs-ci[bot] requested your review on: > NixOS/nixpkgs#486793 <https://github.com/NixOS/nixpkgs/pull/486793>>  handheld-daemon: 4.1.5 -&gt; 4.1.6.
+>
+>
+> —
+> Reply to this email directly, > view it on GitHub <https://github.com/NixOS/nixpkgs/pull/486793#event-22514511414>> , or > unsubscribe <https://github.com/notifications/unsubscribe-auth/AJJUMAWUJTL4ISPPNS67J634KFFFBAVCNFSM6AAAAACT4UUQ26VHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMRSGUYTINJRGE2DCNA>> .
+> You are receiving this because your review was requested.> Message ID: > <NixOS/nixpkgs/pull/486793/issue_event/22514511414> @> github> .> com>
+>
+>
+>
