@@ -1,79 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencloud: 4.1.0 -> 5.0.1, opencloud.web: 4.3.0 -> 5.0.0
-Date: Thu, 05 Feb 2026 16:53:04 +0000
-Message-ID: <487346.patch.38ad9624a7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <487346@nixpkgs.nixlore.dev>
-References: <487346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krita: 5.2.14 -> 6.0.0, switch to Qt6
+Date: Thu, 05 Feb 2026 16:54:23 +0000
+Message-ID: <487214.rc2770174404@nixpkgs.nixlore.dev>
+In-Reply-To: <487214.patch.56569b288102@nixpkgs.nixlore.dev>
+References: <487214@nixpkgs.nixlore.dev> <487214.patch.56569b288102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487346/commits/38ad9624a7b9b3b147636f4cf6af1c9b6bccac64
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487214#discussion_r2770174404
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/opencloud/compare/v4.1.0...v5.0.1
+> diff --git a/pkgs/by-name/kr/krita-plugin-gmic/package.nix b/pkgs/by-name/kr/krita-plugin-gmic/package.nix
+> @@ -28,14 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    extra-cmake-modules
+> -    libsForQt5.qttools
+> +    kdePackages.extra-cmake-modules
+> +    qt6.qttools
+>    ];
+>  
+>    buildInputs = [
+> +    curl
 
-Changelog: https://github.com/opencloud-eu/opencloud/blob/v5.0.1/CHANGELOG.md
----
- pkgs/by-name/op/opencloud/package.nix | 6 ++++--
- pkgs/by-name/op/opencloud/web.nix     | 6 +++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index 1bac191843ad..14342ffd7b1a 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule rec {
-   pname = "opencloud";
--  version = "4.1.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${version}";
--    hash = "sha256-sZcGDE/CwB/u9LxsfFY/m4o58NjXMgTX0yx719R+wjc=";
-+    hash = "sha256-q0K73j69ZzMK2IGHRt8nDaeLxubky62MyKnziNKHiMw=";
-   };
- 
-   postPatch = ''
-@@ -96,6 +96,8 @@ buildGoModule rec {
-     # avoids 'make generate' calling `git`, otherwise no-op
-     STRING = version;
-     VERSION = version;
-+    # avoids weird test failure
-+    AUTOMEMLIMIT = "off";
-   };
- 
-   excludedPackages = [ "tests/*" ];
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 8dddf3e58737..b2d5a4a68660 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "4.3.0";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oLGmktFeDykpaK8YqMoIl7RrkPvHw2EULkbn1XDS/Yk=";
-+    hash = "sha256-ZeIcWeKYa43dyhg8xXdx1vQTPOjqSRPqcoaBRtbnzRc=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 1;
--    hash = "sha256-+oCoK6u46oPVtsvUEksuFFtjogirN370IsM33H5oOA4=";
-+    hash = "sha256-KRoZOc61cklG2MflfHpCd9I5fOIuHPuiRR+w6sdRa2U=";
-   };
- 
-   nativeBuildInputs = [
+What's up here? Is curl necessary for some filter?
