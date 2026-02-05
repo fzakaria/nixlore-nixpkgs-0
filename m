@@ -1,21 +1,51 @@
-From: "pixel-87" <pixel-87@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torcs: make it build on hydra, clean up derivation
-Date: Thu, 05 Feb 2026 13:53:49 +0000
-Message-ID: <487209.c3853816810@nixpkgs.nixlore.dev>
-In-Reply-To: <487209@nixpkgs.nixlore.dev>
-References: <487209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: 3.1.11 -> 3.1.13
+Date: Thu, 05 Feb 2026 13:54:10 +0000
+Message-ID: <487230.c3853818335@nixpkgs.nixlore.dev>
+In-Reply-To: <487230@nixpkgs.nixlore.dev>
+References: <487230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487209#issuecomment-3853816810
-X-GitHub-Login: pixel-87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487230#issuecomment-3853818335
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pr @langsjo! If the `datainstall` target is that complex then lets just stick with your clean up for this pr.
+## `nixpkgs-review` result
 
-I've built and ran this pr locally and all seems to work fine.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-If you can remove the change to the `meta.hydraPlatforms` line I'm happy to approve this review. As noted by @7c6f434c we don't want to bloat the cache with game assets
+Command: `nixpkgs-review pr 487230`
+Commit: [`385a520e7efc504ea6e4e7664b2b1dd61da3ff08`](https://github.com/NixOS/nixpkgs/commit/385a520e7efc504ea6e4e7664b2b1dd61da3ff08) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/385a520e7efc504ea6e4e7664b2b1dd61da3ff08..pull/487230/head))
+Merge: [`22fbd72d53f20649ea31b882f9163283f1db134a`](https://github.com/NixOS/nixpkgs/commit/22fbd72d53f20649ea31b882f9163283f1db134a)
 
-The split with `datainstall` can be left to another time.
+Logs: https://github.com/Bot-wxt1221/nixpkgs-review-gha/actions/runs/21713557277
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slackdump
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- slackdump
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- slackdump
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- slackdump
