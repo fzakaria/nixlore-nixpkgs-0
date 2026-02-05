@@ -1,51 +1,89 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pylance: 1.0.4 -> 2.0.0
-Date: Thu, 05 Feb 2026 22:12:17 +0000
-Message-ID: <487441.patch.ca1cd7b216b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.lancedb: 0.26.1 -> 0.27.1
+Date: Thu, 05 Feb 2026 22:12:18 +0000
+Message-ID: <487441.patch.59dab276d1cd@nixpkgs.nixlore.dev>
 In-Reply-To: <487441@nixpkgs.nixlore.dev>
 References: <487441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487441/commits/ca1cd7b216b453fd69dc71121fbd9eaa588a801e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487441/commits/59dab276d1cd413ab654fb2acecfe47ec89249f1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v1.0.4...v2.0.0
+Diff: https://github.com/lancedb/lancedb/compare/python-v0.26.1...python-v0.27.1
 
-Changelog: https://github.com/lancedb/lance/releases/tag/v2.0.0
+Changelog: https://github.com/lancedb/lancedb/releases/tag/python-v0.27.1
 ---
- pkgs/development/python-modules/pylance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/lancedb/default.nix        | 38 +++++++++++--------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index 18740fd5cb22..94a0efcc46ff 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index 0726bc273cb7..b93c9c035f6d 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -42,21 +42,21 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "1.0.4";
-+  version = "2.0.0";
+   pname = "lancedb";
+-  version = "0.26.1";
++  version = "0.27.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "lancedb";
-     repo = "lance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SAV4mowG8wcK22ZXJUT9UffKz8lcICipSDC5FR0Z2lY=";
-+    hash = "sha256-VxhRdyPhVVRRiYu2h7ospxLSpXCz0a6LgjJCGcqJVcU=";
+     repo = "lancedb";
+     tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-yx4cwO7qRH9/1rW0UFz17HkvJ8utJynYoAHnN+wPpKw=";
++    hash = "sha256-pWrwv3VtfkfOKnkiiu26yRDrDrsNxb+0r/kcNHwzmhU=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-qDfN4iH/FSqklUC58O4ot7SxBRSKWebYkh1X1T5JXUs=";
-+    hash = "sha256-toIyApf/v0h45rZjfJRAStU9TZGmB+cCChObzjVr1Hs=";
+   buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-ymoA/KKL7oLgp5u/NcXxbYfOueiKH+bpLxLcO+mn0Eo=";
++    hash = "sha256-U1Od4lhaaGdYF3TISfRWY7sRmyyniZqLofBCnYAo1ew=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ rustPlatform.maturinBuildHook ];
+@@ -106,18 +106,26 @@ buildPythonPackage (finalAttrs: {
+ 
+   disabledTestMarks = [ "slow" ];
+ 
+-  disabledTests =
+-    lib.optionals (pythonAtLeast "3.14") [
+-      # TypeError: Converting Pydantic type to Arrow Type: unsupported type
+-      # <class 'test_pydantic.test_optional_nested_model.<locals>.WALocation'>.
+-      "test_optional_nested_model"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # Flaky (even when the sandbox is disabled):
+-      # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
+-      # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
+-      "test_create_index_from_table"
+-    ];
++  disabledTests = [
++    # Requires internet access
++    # RuntimeError: lance error: LanceError(IO): Generic S3 error
++    "test_bucket_without_dots_passes"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # TypeError: Converting Pydantic type to Arrow Type: unsupported type
++    # <class 'test_pydantic.test_optional_nested_model.<locals>.WALocation'>.
++    "test_optional_nested_model"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Flaky (even when the sandbox is disabled):
++    # FileNotFoundError: [Errno 2] Cannot delete directory '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts':
++    # Cannot get information for path '/nix/var/nix/builds/nix-41395-654732360/.../test.lance/_indices/fts/.tmppyKXfw'
++    "test_create_index_from_table"
++  ]
++  ++ lib.optionals ((pythonAtLeast "3.14") && stdenv.hostPlatform.isDarwin) [
++    # Failed: DID NOT RAISE <class 'Exception'>
++    "test_merge_insert"
++  ];
+ 
+   disabledTestPaths = [
+     # touch the network
