@@ -1,50 +1,35 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: =?utf-8?q?Markus_Partheym=C3=BCller?= <markus.partheymueller@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualboxKvm: 20251103 -> 20260201
-Date: Thu, 05 Feb 2026 06:20:59 +0000
-Message-ID: <487141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualboxKvm: 20251103 -> 20260201
+Date: Thu, 05 Feb 2026 06:21:00 +0000
+Message-ID: <487141.patch.5e40fb4d5988@nixpkgs.nixlore.dev>
+In-Reply-To: <487141@nixpkgs.nixlore.dev>
+References: <487141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487141/commits/5e40fb4d5988ea5527a70bd4b4637225da226bbe
 X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#486508 updated VirtualBox to 7.2.6, which requires an update of the KVM backend patch for `virtualboxKvm` to build successfully.
-
-@SuperSandro2000 @FriedrichAltheide
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487141
-base-commit: ff85c18b93879af37ece3545a40ebaa12c228c39
+ pkgs/applications/virtualization/virtualbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 2f12f6db51c0..2d493e887ce4 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -76,9 +76,9 @@ let
+   virtualboxSubVersion = "";
+   virtualboxSha256 = "c58443a0e6fcc7fc7e84c1011a10823b3540c6a2b8f2e27c4d8971272baf09f7";
+ 
+-  kvmPatchVboxVersion = "7.2.4";
+-  kvmPatchVersion = "20251103";
+-  kvmPatchHash = "sha256-VhSuRYiZLg8hIGatf27u/nBBBtB1zz4ePxtiRYy84Hw=";
++  kvmPatchVboxVersion = "7.2.6";
++  kvmPatchVersion = "20260201";
++  kvmPatchHash = "sha256-pq4DPLwHRRAMJjmfXympDxJK9+d+LwTOxBqxAm0pl3o=";
+ 
+   # The KVM build is not compatible to VirtualBox's kernel modules. So don't export
+   # modsrc at all.
