@@ -1,42 +1,51 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libsoup: http request smuggling via malformed chunk headers
-Date: Thu, 05 Feb 2026 16:19:10 +0000
-Message-ID: <487325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 1.0.5 -> 1.1.4
+Date: Thu, 05 Feb 2026 16:23:27 +0000
+Message-ID: <487314.c3854743364@nixpkgs.nixlore.dev>
+In-Reply-To: <487314@nixpkgs.nixlore.dev>
+References: <487314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487325
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487314#issuecomment-3854743364
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-1801](https://nvd.nist.gov/vuln/detail/CVE-2026-1801)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0132)
-- affected package maintainers: cc @hedning, @jtojnar, @bobby285271, @dasj19, @lovek323, @7c6f434c
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-A flaw was found in libsoup, an HTTP client/server library. This HTTP Request Smuggling vulnerability arises from non-RFC-compliant parsing in the soup_filter_input_stream_read_line() logic, where libsoup accepts malformed chunk headers, such as lone line feed (LF) characters instead of the required carriage return and line feed (CRLF). A remote attacker can exploit this without authentication or user interaction by sending specially crafted chunked requests. This allows libsoup to parse and process multiple HTTP requests from a single network message, potentially leading to information disclosure.
+Command: `nixpkgs-review pr 487314`
+Commit: [`0074cdf299ad6f7d2be1b5f80d18b5176308467b`](https://github.com/NixOS/nixpkgs/commit/0074cdf299ad6f7d2be1b5f80d18b5176308467b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0074cdf299ad6f7d2be1b5f80d18b5176308467b..pull/487314/head))
+Merge: [`d2f508a9763614c083448977fa354048aeeaf6fd`](https://github.com/NixOS/nixpkgs/commit/d2f508a9763614c083448977fa354048aeeaf6fd)
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-
-Affected packages
-- `libsoup_3` (3.6.5@nixos-25.05, 3.6.5@nixos-unstable)
-- `libsoup_2_4` (2.74.3@nixos-25.05, 2.74.3@nixos-unstable)
-
-## Additional comment
-```
-Upstream patch: https://gitlab.gnome.org/GNOME/libsoup/-/commit/b9a1c0663ff8ab6e79715db4b35b54f560416ddd
-```
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/21718885981
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487325
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apko
