@@ -1,27 +1,27 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wpewebkit: init at 2.50.4
-Date: Mon, 02 Feb 2026 15:33:27 +0000
-Message-ID: <449108.rc2754942884@nixpkgs.nixlore.dev>
-In-Reply-To: <449108.patch.b37091ea4b8a@nixpkgs.nixlore.dev>
-References: <449108@nixpkgs.nixlore.dev> <449108.patch.b37091ea4b8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.polaris-mqtt: init at 1.0.10
+Date: Thu, 05 Feb 2026 04:39:45 +0000
+Message-ID: <449205.rc2767075147@nixpkgs.nixlore.dev>
+In-Reply-To: <449205.patch.f9db11fac23c@nixpkgs.nixlore.dev>
+References: <449205@nixpkgs.nixlore.dev> <449205.patch.f9db11fac23c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449108#discussion_r2754942884
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449205#discussion_r2767075147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wp/wpewebkit/package.nix b/pkgs/by-name/wp/wpewebkit/package.nix
-> @@ -0,0 +1,207 @@
+> diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +    ruby
-> +    unifdef
-> +    wayland-protocols
-> +    wayland-scanner
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    cctools
-> +  ];
+> +  src = fetchFromGitHub {
+> +    owner = "samoswall";
+> +    repo = "polaris-mqtt";
+> +    tag = "v${version}";
+> +    hash = "sha256-GxNGZISV/YjMLH2hpoyuyKGvRDiZ3ejI2eJ7o00dqK8=";
+> +  };
+> +
+> +  meta = {
 
-Since this package only supports Linux (see the platforms issue), the Darwin-specific cctools dependency and the conditional check are unnecessary and should be removed. All the dependencies and build tools in this package are Linux-specific.
+Please add `meta.changelog`.
