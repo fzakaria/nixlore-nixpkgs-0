@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.scipp: 25.12.0 -> 26.2.0
-Date: Thu, 05 Feb 2026 01:53:08 +0000
-Message-ID: <485891.merged.1770256388@nixpkgs.nixlore.dev>
-In-Reply-To: <485891@nixpkgs.nixlore.dev>
-References: <485891@nixpkgs.nixlore.dev>
+Subject: Re: celestegame (withEverest = true): Unable to load shared library 'fmodstudio' or one of its dependencies
+Date: Thu, 05 Feb 2026 03:52:55 +0000
+Message-ID: <485874.c3850918374@nixpkgs.nixlore.dev>
+In-Reply-To: <485874@nixpkgs.nixlore.dev>
+References: <485874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485891
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485874#issuecomment-3850918374
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a996ba9dc042f5a23fc8f85260241cae875043.
+I reproduced this bug on a non-NixOS machine, so I reported it to the upstream (EverestAPI/Everest#1084).
