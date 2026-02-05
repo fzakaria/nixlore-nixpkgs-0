@@ -1,34 +1,34 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] beam28Packages.erlang: 28.5.0.9 -> 28.5.0.10
-Date: Thu, 05 Feb 2026 16:52:35 +0000
-Message-ID: <487343.patch.6d2209747d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] beam27Packages.erlang: 27.3.4.20 -> 27.3.4.21
+Date: Thu, 05 Feb 2026 16:52:36 +0000
+Message-ID: <487343.patch.ce29bdb5f8e9@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/6d2209747d85fd0dca2e615f427c178d01701630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/ce29bdb5f8e91c9d41384819dcc67b742e1b22b6
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/erlang/otp/compare/OTP-28.5.0.9...OTP-28.5.0.10
+Diff: https://github.com/erlang/otp/compare/OTP-27.3.4.20...OTP-27.3.4.21
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-28.5.0.10
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.21
 ---
- pkgs/development/interpreters/erlang/28.nix | 4 ++--
+ pkgs/development/interpreters/erlang/27.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/28.nix b/pkgs/development/interpreters/erlang/28.nix
-index fe1ef2c6bb0f..9ed7b58cc78a 100644
---- a/pkgs/development/interpreters/erlang/28.nix
-+++ b/pkgs/development/interpreters/erlang/28.nix
+diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
+index ae8f1cde20b7..03ca99cf5662 100644
+--- a/pkgs/development/interpreters/erlang/27.nix
++++ b/pkgs/development/interpreters/erlang/27.nix
 @@ -1,6 +1,6 @@
  genericBuilder:
  
  genericBuilder {
--  version = "28.5.0.9";
--  hash = "sha256-B1WaKO6qCSn/P+c8vShivC1LoRXV/AHGtlG7M7jwWIk=";
-+  version = "28.5.0.10";
-+  hash = "sha256-tB5sO++NGkFfU3rJrPNThhmOcmtPjlVgbdVMk/ZKQWQ=";
+-  version = "27.3.4.20";
+-  hash = "sha256-HPuiLm2mH+KlWOvtLufcn81sxEqNqc2XZ1fhazf98mA=";
++  version = "27.3.4.21";
++  hash = "sha256-7OspnJ7vUVw/OpfAjRuRmHzsIzlwGOIVMcfKxqBCw6s=";
  }
