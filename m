@@ -1,51 +1,69 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] acltoolkit: update to use python3Packages and enable pyproject support
-Date: Thu, 05 Feb 2026 15:55:10 +0000
-Message-ID: <487310.patch.ec10b3828493@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] acltoolkit: migrate to finalAttrs
+Date: Thu, 05 Feb 2026 15:55:11 +0000
+Message-ID: <487310.patch.10c05ee10494@nixpkgs.nixlore.dev>
 In-Reply-To: <487310@nixpkgs.nixlore.dev>
 References: <487310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487310/commits/ec10b38284934dbde4f175962dec96c9e42d0187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487310/commits/10c05ee10494b4bb06d1560d3658c0163a432daa
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/acltoolkit/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ac/acltoolkit/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ac/acltoolkit/package.nix b/pkgs/by-name/ac/acltoolkit/package.nix
-index 67505709888f..1988da37dd21 100644
+index 1988da37dd21..835995193872 100644
 --- a/pkgs/by-name/ac/acltoolkit/package.nix
 +++ b/pkgs/by-name/ac/acltoolkit/package.nix
-@@ -1,15 +1,15 @@
- {
-   lib,
--  python3,
-+  python3Packages,
+@@ -4,16 +4,15 @@
    fetchFromGitHub,
  }:
  
--python3.pkgs.buildPythonPackage {
-+python3Packages.buildPythonPackage {
+-python3Packages.buildPythonPackage {
++python3Packages.buildPythonPackage (finalAttrs: {
    pname = "acltoolkit";
--  version = "0-unstable-2023-02-03";
-+  version = "0.2.2-unstable-2023-02-03";
+   version = "0.2.2-unstable-2023-02-03";
    pyproject = true;
  
--  build-system = with python3.pkgs; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
- 
+-  build-system = with python3Packages; [ setuptools ];
+-
    src = fetchFromGitHub {
      owner = "zblurx";
-@@ -23,7 +23,7 @@ python3.pkgs.buildPythonPackage {
+     repo = "acltoolkit";
++    # https://github.com/zblurx/acltoolkit/issues/6
+     rev = "a5219946aa445c0a3b4a406baea67b33f78bca7c";
+     hash = "sha256-97cbkGyIkq2Pk1hydMcViXWoh+Ipi3m0YvEYiaV4zcM=";
+   };
+@@ -23,6 +22,8 @@ python3Packages.buildPythonPackage {
      sed -i -e "s/==[0-9.]*//" setup.py
    '';
  
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
++  build-system = with python3Packages; [ setuptools ];
++
+   dependencies = with python3Packages; [
      asn1crypto
      dnspython
-     impacket
+@@ -35,15 +36,13 @@ python3Packages.buildPythonPackage {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "acltoolkit"
+-  ];
++  pythonImportsCheck = [ "acltoolkit" ];
+ 
+   meta = {
+     description = "ACL abuse swiss-knife";
+-    mainProgram = "acltoolkit";
+     homepage = "https://github.com/zblurx/acltoolkit";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "acltoolkit";
+   };
+-}
++})
