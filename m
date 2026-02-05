@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rebmit" <rebmit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vkmark: fix build with vulkan-headers >= 1.4.333
-Date: Thu, 05 Feb 2026 14:13:53 +0000
-Message-ID: <485052.rc2769398978@nixpkgs.nixlore.dev>
-In-Reply-To: <485052.patch.b6f20537edba@nixpkgs.nixlore.dev>
-References: <485052@nixpkgs.nixlore.dev> <485052.patch.b6f20537edba@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 14:47:52 +0000
+Message-ID: <485052.rc2769562188@nixpkgs.nixlore.dev>
+In-Reply-To: <485052.rc2769398978@nixpkgs.nixlore.dev>
+References: <485052@nixpkgs.nixlore.dev> <485052.rc2769398978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485052#discussion_r2769398978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485052#discussion_r2769562188
+X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch2 {
 > +      url = "https://github.com/vkmark/vkmark/commit/ab3f3d709e2f93859b528b1ace56423675940290.patch?full_index=1";
 
-Those are not merged PRs, please vendor the patches
+Fixed
