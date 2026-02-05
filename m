@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.elegoo_printer: 2.5.1 -> 2.6.0b9
-Date: Thu, 05 Feb 2026 18:07:52 +0000
-Message-ID: <487371.patch.7a9730192f69@nixpkgs.nixlore.dev>
-In-Reply-To: <487371@nixpkgs.nixlore.dev>
-References: <487371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm-oss: 2025.3.1.1 -> 2025.3.2.1
+Date: Thu, 05 Feb 2026 18:09:22 +0000
+Message-ID: <487130.r3758634302@nixpkgs.nixlore.dev>
+In-Reply-To: <487130@nixpkgs.nixlore.dev>
+References: <487130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487371/commits/7a9730192f693c2f35a6770b9e3263f324993326
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487130#pullrequestreview-3758634302
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/elegoo_printer/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-index 5272edf01d74..8b5863958e1a 100644
---- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-@@ -19,13 +19,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielcherubini";
-   domain = "elegoo_printer";
--  version = "2.5.1";
-+  version = "2.6.0b9";
- 
-   src = fetchFromGitHub {
-     owner = "danielcherubini";
-     repo = "elegoo-homeassistant";
-     tag = "v${version}";
--    hash = "sha256-qug2UsLPhBL9LobUr+Tns1cmg+Z0rVaLS4J8jGCF79M=";
-+    hash = "sha256-dFbj982JVFLiAdzm6Tc6OPw/PRDxVNlGQiyEtmXW1Dg=";
-   };
- 
-   dependencies = [
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
