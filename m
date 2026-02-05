@@ -1,34 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: neo4j: Unredacted data exposure in query.log
-Date: Thu, 05 Feb 2026 15:16:05 +0000
-Message-ID: <487283@nixpkgs.nixlore.dev>
+Subject: terraform-provider-proxmox has insecure sudo recommendation in the documentation
+Date: Thu, 05 Feb 2026 15:16:06 +0000
+Message-ID: <487284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487284
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-1622](https://nvd.nist.gov/vuln/detail/CVE-2026-1622)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0108)
-- affected package maintainers: cc @offlinehacker
+- [CVE-2026-25499](https://nvd.nist.gov/vuln/detail/CVE-2026-25499)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0109)
 
 ## Description
 
-Neo4j Enterprise and Community editions versions prior to 2026.01.3 and 5.26.21 are vulnerable to a potential information disclosure by a user who has ability to access the local log files.
-
-The "obfuscate_literals" option in the query logs does not redact error information, exposing unredacted data in the query log when a customer writes a query that fails. It can allow a user with legitimate access to the local log files to obtain information they are not authorised to see. If this user is also in a position to run queries and trigger errors, this vulnerability can potentially help them to infer information they are not authorised to see through their intended database access.
-
-We recommend upgrading to versions 2026.01.3 (or 5.26.21) where the issue is fixed, and reviewing query log files permissions to ensure restricted access. If your configuration had db.logs.query.obfuscate_literals enabled, and you wish the obfuscation to cover the error messages as well, you need to enable the new configuration setting db.logs.query.obfuscate_errors once you have upgraded Neo4j.
+Terraform / OpenTofu Provider adds support for Proxmox Virtual Environment. Prior to version 0.93.1, in the SSH configuration documentation, the sudoer line suggested is insecure and can result in escaping the folder using ../, allowing any files on the system to be edited. This issue has been patched in version 0.93.1.
 
 Affected packages
-- `neo4j` (5.26.1@nixos-25.11, 2025.10.1@nixos-unstable)
+- `terraform-providers.bpg_proxmox` (0.87.0@nixos-25.11, 0.93.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://neo4j.com/security/CVE-2026-1622/
+Upstream advisory: https://github.com/bpg/terraform-provider-proxmox/security/advisories/GHSA-gwch-7m8v-7544
+Upstream patch: https://github.com/bpg/terraform-provider-proxmox/commit/bd604c41a31e2a55dd6acc01b0608be3ea49c023
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487283
+GitHub: https://github.com/NixOS/nixpkgs/issues/487284
