@@ -1,92 +1,143 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python3Packages.ailment: remove
-Date: Thu, 05 Feb 2026 16:45:07 +0000
-Message-ID: <487341.patch.8738e23d19b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python3Packages.pyxdia: init at 0.1.0
+Date: Thu, 05 Feb 2026 16:45:08 +0000
+Message-ID: <487341.patch.9e3f5bcc5da2@nixpkgs.nixlore.dev>
 In-Reply-To: <487341@nixpkgs.nixlore.dev>
 References: <487341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/8738e23d19b8b068b9ee48394e765dac8f3e0582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/9e3f5bcc5da23e7e44b4bb410d7c8337020c117c
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ailment/default.nix        | 40 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ailment/default.nix
+ .../python-modules/pyxdia/default.nix         | 104 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 106 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-deleted file mode 100644
-index 1163d72f6f5e..000000000000
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pyvex,
--  setuptools,
--  typing-extensions,
--}:
--
--buildPythonPackage rec {
--  pname = "ailment";
--  version = "9.2.158";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "angr";
--    repo = "ailment";
--    tag = "v${version}";
--    hash = "sha256-WnDtJaEpka6IhYOfOb2DZY0Hd8ghIn8mY5AuF/JktLg=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    pyvex
--    typing-extensions
--  ];
--
--  # Tests depend on angr (possibly a circular dependency)
--  doCheck = false;
--
--  pythonImportsCheck = [ "ailment" ];
--
--  meta = {
--    description = "Angr Intermediate Language";
--    homepage = "https://github.com/angr/ailment";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index ab1aada943de..35fc7c8cb47e 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -76,6 +76,7 @@ mapAliases {
- 
-   # keep-sorted start case=no numeric=yes
-   abodepy = throw "'abodepy' has been renamed to/replaced by 'jaraco-abode'"; # Converted to throw 2025-10-29
-+  ailment = throw "'ailment' has been merged with 'angr'."; # Added 2026-02-04
-   aioinflux = throw "'aioinflux' was removed because it is abandonned upstream. For InfluxDB v2+ support, please use the official Python client library"; # Added 2026-01-15
-   aiosenz = throw "aiosenz was removed because Home Assistant switched to pysenz"; # added 2025-12-29
-   aioshutil = throw "'aioshutil' was removed because uiprotect no longer depends on it"; # added 2026-02-16
+diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
+new file mode 100644
+index 000000000000..9ce14413e09b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyxdia/default.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  stdenv,
++  pkgsCross,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchzip,
++  fetchpatch,
++  pytestCheckHook,
++  setuptools,
++  blink,
++}:
++let
++  version = "0.1.0";
++  src = fetchFromGitHub {
++    owner = "mborgerson";
++    repo = "xdia";
++    tag = "v${version}";
++    hash = "sha256-VfA4xaszdd8ZhPdbEsawDzzl2F4tM4vk8uQIuDpULE0=";
++  };
++
++  xdia = fetchzip {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
++    hash = "sha256-/r60NLacyL92drPpligmom5Eb3wNfzTJ0M0cieu7Ouw=";
++    stripRoot = false;
++  };
++
++  xdialdr =
++    {
++      stdenv,
++      cmake,
++      icu,
++    }:
++    stdenv.mkDerivation {
++      pname = "xdialdr";
++      inherit version src;
++
++      nativeBuildInputs = [ cmake ];
++
++      cmakeFlags = [
++        (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-Wl,-z,common-page-size=65536,-z,max-page-size=65536")
++      ];
++
++      buildInputs = [ icu ];
++
++      patches = [
++        (fetchpatch {
++          url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-pyproject.patch?h=python-pyxdia";
++          hash = "sha256-WnerNR3VRJqLNSfTgXaCmYfCfhzLXvA8dsVL46DofIM=";
++        })
++        (fetchpatch {
++          url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake.patch?h=python-pyxdia";
++          hash = "sha256-Hj+HYlYOCkOpNSnHjn0wHSadJSH7iNUqYLkCCtzHIsI=";
++        })
++      ];
++
++      postPatch = ''
++        for f in src/{pe-loader/common.h,xdia/PrintSymbol.cpp,DIA2Dump/PrintSymbol.cpp}; do
++            substituteInPlace $f --replace-fail "<malloc.h>" "<stdlib.h>"
++        done
++      '';
++    };
++in
++buildPythonPackage {
++  pname = "pyxdia";
++  inherit version src;
++  pyproject = true;
++
++  sourceRoot = "source/pyxdia";
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  preBuild = ''
++    mkdir -p pyxdia/bin
++    ln -s ${xdia}/{msdia140.dll,xdia.exe} pyxdia/bin/
++    ln -s ${pkgsCross.musl64.pkgsStatic.callPackage xdialdr { }}/xdialdr pyxdia/bin/
++  ''
++  + lib.optionalString (stdenv.hostPlatform.system != "x86_64-linux") ''
++    ln -s ${lib.getExe' blink "blink"} pyxdia/bin/
++  '';
++
++  preCheck = ''
++    export PDB_TEST_FILES=$src/tests
++  '';
++
++  pythonImportsCheck = [ "pyxdia" ];
++
++  meta = {
++    description = "Tool to extract data from PDB files";
++    homepage = "https://github.com/mborgerson/xdia";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
++    license = with lib.licenses; [
++      mit
++      lgpl21Only
++    ];
++    maintainers = with lib.maintainers; [ feyorsh ];
++    broken = stdenv.hostPlatform.isDarwin;
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a3f353bd20a..a947827ad93c 100644
+index a947827ad93c..8bc0412b4540 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -162,8 +162,6 @@ self: super: with self; {
+@@ -16348,6 +16348,8 @@ self: super: with self; {
  
-   aigpy = callPackage ../development/python-modules/aigpy { };
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
  
--  ailment = callPackage ../development/python-modules/ailment { };
--
-   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
++  pyxdia = callPackage ../development/python-modules/pyxdia { };
++
+   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
  
-   aio-geojson-generic-client =
+   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };
