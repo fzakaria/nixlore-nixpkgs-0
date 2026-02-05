@@ -1,15 +1,27 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: fix wordlists not available in file picker
-Date: Thu, 05 Feb 2026 18:40:53 +0000
-Message-ID: <486993.c3855489144@nixpkgs.nixlore.dev>
-In-Reply-To: <486993@nixpkgs.nixlore.dev>
-References: <486993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Thu, 05 Feb 2026 18:41:10 +0000
+Message-ID: <486589.rc2770593954@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.rc2769148303@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.rc2769148303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486993#issuecomment-3855489144
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2770593954
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also add the Wordlists Package in targetPkgs and add it to /usr/share/wordlists in the bubblewrap directly so no configuration on the host is needed, what do you think of that?
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  buildGoModule,
+> +  fetchFromCodeberg,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "forgejo-mcp";
+> +  version = "2.8.0";
+
+Yea ok, not that important anyway
