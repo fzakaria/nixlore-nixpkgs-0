@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Alist has Insecure TLS Config
-Date: Thu, 05 Feb 2026 15:22:08 +0000
-Message-ID: <487289@nixpkgs.nixlore.dev>
+Subject: melange affected by potential host command execution via license-check YAML mode patch pipeline
+Date: Thu, 05 Feb 2026 15:22:10 +0000
+Message-ID: <487290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487290
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25160](https://nvd.nist.gov/vuln/detail/CVE-2026-25160)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0111)
-- affected package maintainers: cc @Moraxyc
+- [CVE-2026-25143](https://nvd.nist.gov/vuln/detail/CVE-2026-25143)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0112)
+- affected package maintainers: cc @developer-guy
 
 ## Description
 
-Alist is a file list program that supports multiple storages, powered by Gin and Solidjs. Prior to version 3.57.0, the application disables TLS certificate verification by default for all outgoing storage driver communications, making the system vulnerable to Man-in-the-Middle (MitM) attacks. This enables the complete decryption, theft, and manipulation of all data transmitted during storage operations, severely compromising the confidentiality and integrity of user data. This issue has been patched in version 3.57.0.
+melange allows users to build apk packages using declarative pipelines. From version 0.10.0 to before 0.40.3, an attacker who can influence inputs to the patch pipeline could execute arbitrary shell commands on the build host. The patch pipeline in pkg/build/pipelines/patch.yaml embeds input-derived values (series paths, patch filenames, and numeric parameters) into shell scripts without proper quoting or validation, allowing shell metacharacters to break out of their intended context. The vulnerability affects the built-in patch pipeline which can be invoked through melange build and melange license-check operations. An attacker who can control patch-related inputs (e.g., through pull request-driven CI, build-as-a-service, or by influencing melange configurations) can inject shell metacharacters such as backticks, command substitutions $(…), semicolons, pipes, or redirections to execute arbitrary commands with the privileges of the melange build process. This issue has been patched in version 0.40.3.
 
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
 - CVSS version: 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- User Interaction (UI): Required (R)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
 - Integrity (I): High (H)
-- Availability (A): None (N)
+- Availability (A): High (H)
 
 Affected packages
-- `alist` (3.45.0@nixos-25.11, 3.55.0@nixos-unstable)
+- `melange` (0.31.8@nixos-25.11, 0.34.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/AlistGo/alist/security/advisories/GHSA-8jmm-3xwx-w974
-Upstream patch: https://github.com/AlistGo/alist/commit/69629ca76a8f2c8c973ede3b616f93aa26ff23fb
+Upstream advisory: https://github.com/chainguard-dev/melange/security/advisories/GHSA-rf4g-89h5-crcr
+Upstream patch: https://github.com/chainguard-dev/melange/commit/bd132535cd9f57d4bd39d9ead0633598941af030
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487289
+GitHub: https://github.com/NixOS/nixpkgs/issues/487290
