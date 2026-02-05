@@ -1,45 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] stratisd: 3.9.4 -> 3.9.5
-Date: Thu, 05 Feb 2026 16:52:20 +0000
-Message-ID: <487343.patch.5352030020aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.segyio: 1.9.15 -> 1.9.16
+Date: Thu, 05 Feb 2026 16:52:21 +0000
+Message-ID: <487343.patch.1085b0135390@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/5352030020aa4066156abeaa4564756fc88373de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/1085b0135390ca5b15e81309b395081c02a8b256
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stratis-storage/stratisd/compare/stratisd-v3.9.4...stratisd-v3.9.5
 ---
- pkgs/by-name/st/stratisd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/segyio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stratisd/package.nix b/pkgs/by-name/st/stratisd/package.nix
-index c1aa50721292..c36e8c0aebf5 100644
---- a/pkgs/by-name/st/stratisd/package.nix
-+++ b/pkgs/by-name/st/stratisd/package.nix
-@@ -30,18 +30,18 @@
+diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
+index 81c243cb6cdc..881baf7e7c74 100644
+--- a/pkgs/development/python-modules/segyio/default.nix
++++ b/pkgs/development/python-modules/segyio/default.nix
+@@ -11,7 +11,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stratisd";
--  version = "3.9.4";
-+  version = "3.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = "stratisd";
-     tag = "stratisd-v${finalAttrs.version}";
--    hash = "sha256-SMYYAyPElgRh2cCwLzviv0ydn1aUq70/9cNqx+fOGUA=";
-+    hash = "sha256-wbbGsv++FRqRoBamIMWAKrCzPrmsL6S/Kvh9XSNyEPg=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-cFsX5iUv3RfxwWuBeiM/nVZKwUeP3zlWV+BlxuUfG0Q=";
-+    hash = "sha256-oIxRS7YsopqgZKXDfgHtwllbyY9ZMYjHokIZkgPXTHc=";
-   };
+ buildPythonPackage rec {
+   pname = "segyio";
+-  version = "1.9.15";
++  version = "1.9.16";
+   pyproject = false; # Built with cmake
  
    postPatch = ''
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "equinor";
+     repo = "segyio";
+     tag = "v${version}";
+-    hash = "sha256-1qbpbJcyxgm//E+ehcij655lDoqGDbxyEVaBiso0P2c=";
++    hash = "sha256-sIiyiwS6MF8QEMvNfu5Lh9GqR3elHzKdXImNkacx7vY=";
+   };
+ 
+   nativeBuildInputs = [
