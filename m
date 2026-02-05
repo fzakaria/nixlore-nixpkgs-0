@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.18.7 -> 6.18.8
-Date: Thu, 05 Feb 2026 11:32:05 +0000
-Message-ID: <487129.r3756425209@nixpkgs.nixlore.dev>
-In-Reply-To: <487129@nixpkgs.nixlore.dev>
-References: <487129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whosthere: fix version display, add shell completions
+Date: Thu, 05 Feb 2026 11:34:46 +0000
+Message-ID: <487197.c3853047254@nixpkgs.nixlore.dev>
+In-Reply-To: <487197@nixpkgs.nixlore.dev>
+References: <487197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487129#pullrequestreview-3756425209
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487197#issuecomment-3853047254
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487197`
+Commit: `4c330a12dbbe72254a094889694f84d6aaf7f2a6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- whosthere
