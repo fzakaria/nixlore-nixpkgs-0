@@ -1,28 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.3 -> 15.5.4
-Date: Thu, 05 Feb 2026 15:54:09 +0000
-Message-ID: <487288.c3854540690@nixpkgs.nixlore.dev>
-In-Reply-To: <487288@nixpkgs.nixlore.dev>
-References: <487288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whosthere: fix version display, add shell completions
+Date: Thu, 05 Feb 2026 15:54:35 +0000
+Message-ID: <487197.r3757974265@nixpkgs.nixlore.dev>
+In-Reply-To: <487197@nixpkgs.nixlore.dev>
+References: <487197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487288#issuecomment-3854540690
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487197#pullrequestreview-3757974265
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages.
+Very cool!
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
