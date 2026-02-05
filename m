@@ -1,43 +1,38 @@
-From: "Daniel Hwang" <whadmia@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] gopodder: 1.4.4 -> 1.4.5
-Date: Thu, 05 Feb 2026 16:52:02 +0000
-Message-ID: <487343.patch.cdf2a22ff4bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.types-tabulate: 0.10.0.20261006 -> 0.10.0.20261206
+Date: Thu, 05 Feb 2026 16:52:03 +0000
+Message-ID: <487343.patch.6fc163d4d0b7@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/cdf2a22ff4bf6d9e444a72468e58d02d5b2a19b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/6fc163d4d0b70d9a378a1496c2e6fbe2a3ee0da7
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gopodder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/types-tabulate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/gopodder/package.nix b/pkgs/by-name/go/gopodder/package.nix
-index 7640ecf353e0..56e1e5442a4b 100644
---- a/pkgs/by-name/go/gopodder/package.nix
-+++ b/pkgs/by-name/go/gopodder/package.nix
-@@ -8,17 +8,17 @@
+diff --git a/pkgs/development/python-modules/types-tabulate/default.nix b/pkgs/development/python-modules/types-tabulate/default.nix
+index fa8841602948..cee060715662 100644
+--- a/pkgs/development/python-modules/types-tabulate/default.nix
++++ b/pkgs/development/python-modules/types-tabulate/default.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "gopodder";
--  version = "1.4.4";
-+  version = "1.4.5";
-   __structuredAttrs = true;
+ buildPythonPackage rec {
+   pname = "types-tabulate";
+-  version = "0.10.0.20261006";
++  version = "0.10.0.20261206";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cbrgm";
-     repo = "gopodder";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yu9cbUoorRUnerUKH6ShYMw2RAXdluucJk8uyWIx2FA=";
-+    hash = "sha256-MCC1jehLvh1Vy9VwM/Qc7KbW7XPZLQwobYfuII0zuYU=";
+   src = fetchPypi {
+     pname = "types_tabulate";
+     inherit version;
+-    hash = "sha256-UFu0VeM36F8s8d+lbCUyLvcAWfCVZzhhEURE+uPp6Nc=";
++    hash = "sha256-Xc0czwcmyRqRVL7hA5emzBsrGhdkQAm9ZoIxJpo+5qE=";
    };
  
--  vendorHash = "sha256-3hhXSwnS+NaonupkVuCy9uVUTnYBEXHpinWnYNF0UxI=";
-+  vendorHash = "sha256-I4setuCnEKSiyN2uObyHGeHU5YQfOJWWOQe7KifXypQ=";
- 
-   dontPatchELF = true;
- 
+   build-system = [ setuptools ];
