@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nengo: 4.0.0 -> 4.1.0, fix build; nengo-gui: 0.4.9 -> 0.6.0, use pyproject = true
-Date: Tue, 20 Jan 2026 18:42:29 +0000
-Message-ID: <426873.closed.1768934549@nixpkgs.nixlore.dev>
-In-Reply-To: <426873@nixpkgs.nixlore.dev>
-References: <426873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx-ui: init at 2.1.17
+Date: Thu, 05 Feb 2026 18:56:42 +0000
+Message-ID: <427034.closed.1770317802@nixpkgs.nixlore.dev>
+In-Reply-To: <427034@nixpkgs.nixlore.dev>
+References: <427034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426873
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427034
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
