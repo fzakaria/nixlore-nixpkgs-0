@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/31] various: rename references from libXau to libxau
-Date: Thu, 05 Feb 2026 21:15:57 +0000
-Message-ID: <487427.patch.239fcc219cff@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/31] various: rename references from libXaw to libxaw
+Date: Thu, 05 Feb 2026 21:15:58 +0000
+Message-ID: <487427.patch.070e26c60402@nixpkgs.nixlore.dev>
 In-Reply-To: <487427@nixpkgs.nixlore.dev>
 References: <487427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427/commits/239fcc219cffd94f241eb4c302070fbc6e4e07e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427/commits/070e26c604021e89b7a34e0567c38b03c5da331f
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,796 +14,603 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/applications/audio/mmlgui/default.nix                  | 4 ++--
- pkgs/applications/display-managers/sddm/unwrapped.nix       | 4 ++--
- pkgs/applications/editors/vim/full.nix                      | 4 ++--
- pkgs/applications/graphics/rawtherapee/default.nix          | 4 ++--
- .../applications/video/obs-studio/plugins/obs-vkcapture.nix | 4 ++--
- pkgs/applications/window-managers/jwm/default.nix           | 4 ++--
- pkgs/by-name/ar/arcan/package.nix                           | 4 ++--
- pkgs/by-name/ar/argyllcms/package.nix                       | 4 ++--
- pkgs/by-name/ar/art/package.nix                             | 4 ++--
- pkgs/by-name/fr/fricas/package.nix                          | 4 ++--
- pkgs/by-name/in/intel-media-sdk/package.nix                 | 4 ++--
- pkgs/by-name/li/libclipboard/package.nix                    | 4 ++--
- pkgs/by-name/li/libvdpau-va-gl/package.nix                  | 4 ++--
- pkgs/by-name/li/links2/package.nix                          | 4 ++--
- pkgs/by-name/li/linux-wallpaperengine/package.nix           | 4 ++--
- pkgs/by-name/lu/luastatus/package.nix                       | 4 ++--
- pkgs/by-name/mo/monado/package.nix                          | 4 ++--
- pkgs/by-name/mo/motif/package.nix                           | 4 ++--
- pkgs/by-name/mu/mutter/package.nix                          | 4 ++--
- pkgs/by-name/mu/mutter48/package.nix                        | 4 ++--
- pkgs/by-name/na/nas/package.nix                             | 4 ++--
- pkgs/by-name/op/openbox/package.nix                         | 4 ++--
- pkgs/by-name/pi/piglit/package.nix                          | 4 ++--
- pkgs/by-name/sl/slstatus/package.nix                        | 4 ++--
- pkgs/by-name/vu/vulkan-cts/package.nix                      | 4 ++--
- pkgs/by-name/vu/vulkan-tools/package.nix                    | 4 ++--
- pkgs/by-name/vu/vulkan-validation-layers/package.nix        | 4 ++--
- pkgs/by-name/wl/wlay/package.nix                            | 4 ++--
- pkgs/by-name/xa/xarcan/package.nix                          | 4 ++--
- pkgs/by-name/xs/xss-lock/package.nix                        | 4 ++--
- pkgs/by-name/xv/xvfb/package.nix                            | 4 ++--
- pkgs/by-name/xw/xwayland/package.nix                        | 4 ++--
- pkgs/data/themes/qtcurve/default.nix                        | 4 ++--
- pkgs/development/interpreters/clisp/default.nix             | 6 +++---
- 34 files changed, 69 insertions(+), 69 deletions(-)
+ pkgs/applications/editors/emacs/make-emacs.nix | 4 ++--
+ pkgs/applications/editors/vim/full.nix         | 4 ++--
+ pkgs/by-name/au/autocutsel/package.nix         | 4 ++--
+ pkgs/by-name/cd/cdesktopenv/package.nix        | 4 ++--
+ pkgs/by-name/da/darcnes/package.nix            | 4 ++--
+ pkgs/by-name/gp/gpsd/package.nix               | 4 ++--
+ pkgs/by-name/gr/groff/package.nix              | 4 ++--
+ pkgs/by-name/li/libngspice/package.nix         | 4 ++--
+ pkgs/by-name/na/nas/package.nix                | 4 ++--
+ pkgs/by-name/ne/nethack/package.nix            | 4 ++--
+ pkgs/by-name/si/sil/package.nix                | 4 ++--
+ pkgs/by-name/vn/vncrec/package.nix             | 4 ++--
+ pkgs/by-name/x3/x3270/package.nix              | 4 ++--
+ pkgs/by-name/xa/xawtv/package.nix              | 4 ++--
+ pkgs/by-name/xb/xboard/package.nix             | 4 ++--
+ pkgs/by-name/xb/xbomb/package.nix              | 4 ++--
+ pkgs/by-name/xc/xconq/package.nix              | 4 ++--
+ pkgs/by-name/xc/xcruiser/package.nix           | 4 ++--
+ pkgs/by-name/xe/xedit/package.nix              | 4 ++--
+ pkgs/by-name/xf/xfig/package.nix               | 4 ++--
+ pkgs/by-name/xs/xsok/package.nix               | 4 ++--
+ pkgs/by-name/xv/xvkbd/package.nix              | 4 ++--
+ pkgs/by-name/xw/xwayland/package.nix           | 4 ++--
+ pkgs/development/compilers/gcl/default.nix     | 4 ++--
+ pkgs/development/libraries/ogre/default.nix    | 4 ++--
+ pkgs/tools/graphics/gnuplot/default.nix        | 4 ++--
+ 26 files changed, 52 insertions(+), 52 deletions(-)
 
-diff --git a/pkgs/applications/audio/mmlgui/default.nix b/pkgs/applications/audio/mmlgui/default.nix
-index 03d9d49d30b1..335c5eeb82a1 100644
---- a/pkgs/applications/audio/mmlgui/default.nix
-+++ b/pkgs/applications/audio/mmlgui/default.nix
-@@ -7,7 +7,7 @@
-   glfw,
-   libvgm,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   cppunit,
- }:
-@@ -56,7 +56,7 @@ stdenv.mkDerivation {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-   ];
- 
-diff --git a/pkgs/applications/display-managers/sddm/unwrapped.nix b/pkgs/applications/display-managers/sddm/unwrapped.nix
-index 09fa4c71998d..64296db0c33d 100644
---- a/pkgs/applications/display-managers/sddm/unwrapped.nix
-+++ b/pkgs/applications/display-managers/sddm/unwrapped.nix
-@@ -7,7 +7,7 @@
-   pkg-config,
-   qttools,
-   libxcb,
--  libXau,
-+  libxau,
-   pam,
-   qtbase,
-   qtdeclarative,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libxcb
--    libXau
-+    libxau
-     pam
-     qtbase
-     qtdeclarative
+diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+index f9e5c7367dcd..cf3e020bf5b7 100644
+--- a/pkgs/applications/editors/emacs/make-emacs.nix
++++ b/pkgs/applications/editors/emacs/make-emacs.nix
+@@ -30,7 +30,7 @@
+   harfbuzz,
+   imagemagick,
+   jansson,
+-  libXaw,
++  libxaw,
+   libXcursor,
+   libXft,
+   libXi,
+@@ -335,7 +335,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals withX [
+     Xaw3d
+     giflib
+-    libXaw
++    libxaw
+     libXpm
+     libXrandr
+     libjpeg
 diff --git a/pkgs/applications/editors/vim/full.nix b/pkgs/applications/editors/vim/full.nix
-index b2306e8966ea..6c782ae019b9 100644
+index 6c782ae019b9..38663a7debf2 100644
 --- a/pkgs/applications/editors/vim/full.nix
 +++ b/pkgs/applications/editors/vim/full.nix
-@@ -22,7 +22,7 @@
+@@ -21,7 +21,7 @@
+   libsm,
    libXpm,
    libXt,
-   libXaw,
--  libXau,
-+  libxau,
+-  libXaw,
++  libxaw,
+   libxau,
    libXmu,
    libsodium,
-   libice,
-@@ -184,7 +184,7 @@ stdenv.mkDerivation {
+@@ -183,7 +183,7 @@ stdenv.mkDerivation {
+     libXext
      libXpm
      libXt
-     libXaw
--    libXau
-+    libxau
+-    libXaw
++    libxaw
+     libxau
      libXmu
    ]
-   ++ lib.optional (guiSupport == "gtk2") gtk2-x11
-diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
-index 644aa457acba..25a39b95fed5 100644
---- a/pkgs/applications/graphics/rawtherapee/default.nix
-+++ b/pkgs/applications/graphics/rawtherapee/default.nix
-@@ -18,7 +18,7 @@
-   pixman,
-   libpthread-stubs,
-   gtkmm3,
--  libXau,
-+  libxau,
-   libXdmcp,
-   lcms2,
-   libiptcdata,
-@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
-     pixman
-     libpthread-stubs
-     gtkmm3
--    libXau
-+    libxau
-     libXdmcp
-     lcms2
-     libiptcdata
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-index 94d29865da20..871e13c15b50 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-@@ -10,7 +10,7 @@
-   obs-studio,
-   libffi,
+diff --git a/pkgs/by-name/au/autocutsel/package.nix b/pkgs/by-name/au/autocutsel/package.nix
+index 335b77118e38..9a38dbb09557 100644
+--- a/pkgs/by-name/au/autocutsel/package.nix
++++ b/pkgs/by-name/au/autocutsel/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
    libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libxcb,
-   vulkan-headers,
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libGL
-     libffi
+-  libXaw,
++  libxaw,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
      libx11
--    libXau
-+    libxau
+-    libXaw
++    libxaw
+   ];
+   installPhase = ''
+     mkdir -p $out/bin
+diff --git a/pkgs/by-name/cd/cdesktopenv/package.nix b/pkgs/by-name/cd/cdesktopenv/package.nix
+index 7cd6a9b00807..add750491586 100644
+--- a/pkgs/by-name/cd/cdesktopenv/package.nix
++++ b/pkgs/by-name/cd/cdesktopenv/package.nix
+@@ -21,7 +21,7 @@
+   ncompress,
+   mkfontdir,
+   tcl,
+-  libXaw,
++  libxaw,
+   libxcrypt,
+   glibcLocales,
+   autoPatchelfHook,
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
      libXdmcp
-     libxcb
-     vulkan-headers
-diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
-index 90dab643b15d..1fd59dfcbef9 100644
---- a/pkgs/applications/window-managers/jwm/default.nix
-+++ b/pkgs/applications/window-managers/jwm/default.nix
-@@ -9,7 +9,7 @@
-   freetype,
-   gettext,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libXext,
-   libXft,
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-     fontconfig
-     freetype
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libXext
-     libXft
-diff --git a/pkgs/by-name/ar/arcan/package.nix b/pkgs/by-name/ar/arcan/package.nix
-index c2d8f44c0e8b..60bddc6b74d7 100644
---- a/pkgs/by-name/ar/arcan/package.nix
-+++ b/pkgs/by-name/ar/arcan/package.nix
-@@ -14,7 +14,7 @@
-   leptonica,
-   libGL,
-   libx11,
--  libXau,
-+  libxau,
-   libXcomposite,
-   libXdmcp,
-   libXfixes,
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     leptonica
-     libGL
-     libx11
--    libXau
-+    libxau
-     libXcomposite
-     libXdmcp
-     libXfixes
-diff --git a/pkgs/by-name/ar/argyllcms/package.nix b/pkgs/by-name/ar/argyllcms/package.nix
-index db57166f1356..9cb572b3190b 100644
---- a/pkgs/by-name/ar/argyllcms/package.nix
-+++ b/pkgs/by-name/ar/argyllcms/package.nix
-@@ -15,7 +15,7 @@
-   libXScrnSaver,
-   writeText,
-   libXdmcp,
--  libXau,
-+  libxau,
-   lib,
-   openssl,
-   buildPackages,
-@@ -144,7 +144,7 @@ stdenv.mkDerivation rec {
-     libXrender
      libXScrnSaver
-     libXdmcp
--    libXau
-+    libxau
-     openssl
-   ];
- 
-diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-index 72ab394c00dc..7df07a292a7f 100644
---- a/pkgs/by-name/ar/art/package.nix
-+++ b/pkgs/by-name/ar/art/package.nix
-@@ -17,7 +17,7 @@
-   pixman,
-   libpthread-stubs,
-   gtkmm3,
--  libXau,
-+  libxau,
-   libXdmcp,
-   lcms2,
-   libraw,
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     libpthread-stubs
-     gtkmm3
--    libXau
-+    libxau
-     libXdmcp
-     lcms2
-     libraw
-diff --git a/pkgs/by-name/fr/fricas/package.nix b/pkgs/by-name/fr/fricas/package.nix
-index ac07c2a27237..708d93756e7c 100644
---- a/pkgs/by-name/fr/fricas/package.nix
-+++ b/pkgs/by-name/fr/fricas/package.nix
-@@ -8,7 +8,7 @@
-   libice,
-   libsm,
+     tcl
+-    libXaw
++    libxaw
+     mksh
+     libxcrypt
+     libXpm
+diff --git a/pkgs/by-name/da/darcnes/package.nix b/pkgs/by-name/da/darcnes/package.nix
+index 5fff3d26ce1e..893552456ab8 100644
+--- a/pkgs/by-name/da/darcnes/package.nix
++++ b/pkgs/by-name/da/darcnes/package.nix
+@@ -5,7 +5,7 @@
+   libx11,
    libXt,
--  libXau,
-+  libxau,
-   libXdmcp,
- }:
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libice
-     libsm
-     libXt
--    libXau
-+    libxau
-     libXdmcp
-   ];
- 
-diff --git a/pkgs/by-name/in/intel-media-sdk/package.nix b/pkgs/by-name/in/intel-media-sdk/package.nix
-index b189fe9143f0..d1e20d59cc56 100644
---- a/pkgs/by-name/in/intel-media-sdk/package.nix
-+++ b/pkgs/by-name/in/intel-media-sdk/package.nix
-@@ -9,7 +9,7 @@
-   libpciaccess,
-   libva,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libpthread-stubs,
-   fetchpatch,
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     libva
-     libpciaccess
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libpthread-stubs
-   ];
-diff --git a/pkgs/by-name/li/libclipboard/package.nix b/pkgs/by-name/li/libclipboard/package.nix
-index b58a54f0e8e0..adb082d8edb9 100644
---- a/pkgs/by-name/li/libclipboard/package.nix
-+++ b/pkgs/by-name/li/libclipboard/package.nix
-@@ -4,7 +4,7 @@
-   cmake,
-   pkg-config,
-   libxcb,
--  libXau,
-+  libxau,
-   libXdmcp,
-   lib,
- }:
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libxcb
--    libXau
-+    libxau
-     libXdmcp
-   ];
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/li/libvdpau-va-gl/package.nix b/pkgs/by-name/li/libvdpau-va-gl/package.nix
-index de3f11777d26..443f6c46a877 100644
---- a/pkgs/by-name/li/libvdpau-va-gl/package.nix
-+++ b/pkgs/by-name/li/libvdpau-va-gl/package.nix
-@@ -6,7 +6,7 @@
-   pkg-config,
-   libx11,
-   libpthread-stubs,
--  libXau,
-+  libxau,
-   libXdmcp,
    libXext,
-   libvdpau,
-@@ -34,7 +34,7 @@ stdenv.mkDerivation {
-   buildInputs = [
+-  libXaw,
++  libxaw,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
      libx11
-     libpthread-stubs
--    libXau
-+    libxau
-     libXdmcp
+     libXt
      libXext
-     libvdpau
-diff --git a/pkgs/by-name/li/links2/package.nix b/pkgs/by-name/li/links2/package.nix
-index 0012a1a60937..bbaa62fd4b79 100644
---- a/pkgs/by-name/li/links2/package.nix
-+++ b/pkgs/by-name/li/links2/package.nix
-@@ -20,7 +20,7 @@
-   enableX11 ? (!stdenv.hostPlatform.isDarwin),
+-    libXaw
++    libxaw
+   ];
+   installPhase = "install -Dt $out/bin darcnes";
+ 
+diff --git a/pkgs/by-name/gp/gpsd/package.nix b/pkgs/by-name/gp/gpsd/package.nix
+index 9cbb3e3c2a85..360d18767ad7 100644
+--- a/pkgs/by-name/gp/gpsd/package.nix
++++ b/pkgs/by-name/gp/gpsd/package.nix
+@@ -21,7 +21,7 @@
    libx11,
    libXt,
--  libXau, # GUI support
-+  libxau, # GUI support
+   libXpm,
+-  libXaw,
++  libxaw,
+   libXext,
+   gobject-introspection,
+   pango,
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dbus-glib
+     gdk-pixbuf
+     libx11
+-    libXaw
++    libxaw
+     libXext
+     libXpm
+     libXt
+diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
+index ee3b6016c96f..bb0161c27140 100644
+--- a/pkgs/by-name/gr/groff/package.nix
++++ b/pkgs/by-name/gr/groff/package.nix
+@@ -7,7 +7,7 @@
+   ghostscript,
+   gawk,
+   libx11,
+-  libXaw,
++  libxaw,
+   libXt,
+   libXmu, # for postscript and html output
+   enableHtml ? false,
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+     ghostscript
+     gawk
+     libx11
+-    libXaw
++    libxaw
+     libXt
+     libXmu
+   ]
+diff --git a/pkgs/by-name/li/libngspice/package.nix b/pkgs/by-name/li/libngspice/package.nix
+index 8ea656c325cc..6adca2c57c8c 100644
+--- a/pkgs/by-name/li/libngspice/package.nix
++++ b/pkgs/by-name/li/libngspice/package.nix
+@@ -6,7 +6,7 @@
+   bison,
+   fftw,
+   withNgshared ? true,
+-  libXaw,
++  libxaw,
+   libXext,
+   llvmPackages,
+   readline,
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     readline
+   ]
+   ++ lib.optionals (!withNgshared) [
+-    libXaw
++    libxaw
+     libXext
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+diff --git a/pkgs/by-name/na/nas/package.nix b/pkgs/by-name/na/nas/package.nix
+index 65c27bd7f875..81b4db71b868 100644
+--- a/pkgs/by-name/na/nas/package.nix
++++ b/pkgs/by-name/na/nas/package.nix
+@@ -7,7 +7,7 @@
+   gccmakedep,
+   imake,
+   libxau,
+-  libXaw,
++  libxaw,
+   libXext,
+   libXpm,
+   libXt,
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libxau
+-    libXaw
++    libxaw
+     libXext
+     libXpm
+     libXt
+diff --git a/pkgs/by-name/ne/nethack/package.nix b/pkgs/by-name/ne/nethack/package.nix
+index 4f1f7b44ccc2..8c8434847394 100644
+--- a/pkgs/by-name/ne/nethack/package.nix
++++ b/pkgs/by-name/ne/nethack/package.nix
+@@ -12,7 +12,7 @@
+   buildPackages,
+   x11Mode ? false,
+   qtMode ? false,
+-  libXaw,
++  libxaw,
+   libXext,
+   libXpm,
+   bdftopcf,
+@@ -76,7 +76,7 @@ stdenvUsed.mkDerivation (finalAttrs: {
+     ncurses
+   ]
+   ++ lib.optionals x11Mode [
+-    libXaw
++    libxaw
+     libXext
+     libXpm
+   ]
+diff --git a/pkgs/by-name/si/sil/package.nix b/pkgs/by-name/si/sil/package.nix
+index 351aa9e5c14e..bb17e74b8a7a 100644
+--- a/pkgs/by-name/si/sil/package.nix
++++ b/pkgs/by-name/si/sil/package.nix
+@@ -5,7 +5,7 @@
+   fetchzip,
+   ncurses,
+   libx11,
+-  libXaw,
++  libxaw,
+   libXt,
+   libXext,
+   libXmu,
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     ncurses
+     libx11
+-    libXaw
++    libxaw
+     libXt
+     libXext
+     libXmu
+diff --git a/pkgs/by-name/vn/vncrec/package.nix b/pkgs/by-name/vn/vncrec/package.nix
+index 0d0bd5728e5d..624cc7f74260 100644
+--- a/pkgs/by-name/vn/vncrec/package.nix
++++ b/pkgs/by-name/vn/vncrec/package.nix
+@@ -8,7 +8,7 @@
+   gccmakedep,
+   libXt,
+   libXmu,
+-  libXaw,
++  libxaw,
+   libXext,
+   libsm,
+   libice,
+@@ -45,7 +45,7 @@ stdenv.mkDerivation {
+     xorgproto
+     libXt
+     libXmu
+-    libXaw
++    libxaw
+     libXext
+     libsm
+     libice
+diff --git a/pkgs/by-name/x3/x3270/package.nix b/pkgs/by-name/x3/x3270/package.nix
+index a595e8ec32f5..ebdc23addc39 100644
+--- a/pkgs/by-name/x3/x3270/package.nix
++++ b/pkgs/by-name/x3/x3270/package.nix
+@@ -7,7 +7,7 @@
+   expat,
+   libx11,
+   libXt,
+-  libXaw,
++  libxaw,
+   libXmu,
+   bdftopcf,
+   mkfontdir,
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     expat
+     libx11
+     libXt
+-    libXaw
++    libxaw
+     libXmu
+     bdftopcf
+     mkfontdir
+diff --git a/pkgs/by-name/xa/xawtv/package.nix b/pkgs/by-name/xa/xawtv/package.nix
+index 00025501e149..58dfba9b8fd6 100644
+--- a/pkgs/by-name/xa/xawtv/package.nix
++++ b/pkgs/by-name/xa/xawtv/package.nix
+@@ -12,7 +12,7 @@
+   xorgproto,
+   libv4l,
+   libfs,
+-  libXaw,
++  libxaw,
+   libXpm,
+   libXext,
+   libsm,
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+     alsa-lib
+     aalib
+-    libXaw
++    libxaw
+     libXpm
+     libXext
+     libsm
+diff --git a/pkgs/by-name/xb/xboard/package.nix b/pkgs/by-name/xb/xboard/package.nix
+index 1c51bf51383a..803df69f0bc8 100644
+--- a/pkgs/by-name/xb/xboard/package.nix
++++ b/pkgs/by-name/xb/xboard/package.nix
+@@ -6,7 +6,7 @@
+   libx11,
+   xorgproto,
+   libXt,
+-  libXaw,
++  libxaw,
+   libsm,
+   libice,
+   libXmu,
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libx11
+     xorgproto
+     libXt
+-    libXaw
++    libxaw
+     libsm
+     libice
+     libXmu
+diff --git a/pkgs/by-name/xb/xbomb/package.nix b/pkgs/by-name/xb/xbomb/package.nix
+index 1038deda5ae1..db4863dede5e 100644
+--- a/pkgs/by-name/xb/xbomb/package.nix
++++ b/pkgs/by-name/xb/xbomb/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
+   libx11,
+-  libXaw,
++  libxaw,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ gpm ]
-   ++ lib.optionals enableX11 [
-     libx11
--    libXau
-+    libxau
-     libXt
-   ]
-   ++ lib.optionals enableDirectFB [ directfb ];
-diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-index 8ae41a2c0c0d..b28058e76703 100644
---- a/pkgs/by-name/li/linux-wallpaperengine/package.nix
-+++ b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-@@ -18,7 +18,7 @@
-   glm,
-   gmp,
-   kissfftFloat,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libXpm,
-   libXrandr,
-@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glm
-     gmp
-     kissfftFloat
--    libXau
-+    libxau
-     libXdmcp
-     libXpm
-     libXrandr
-diff --git a/pkgs/by-name/lu/luastatus/package.nix b/pkgs/by-name/lu/luastatus/package.nix
-index 91c639135370..ab549472e20d 100644
---- a/pkgs/by-name/lu/luastatus/package.nix
-+++ b/pkgs/by-name/lu/luastatus/package.nix
-@@ -13,7 +13,7 @@
-   glib,
-   libnl,
-   udev,
--  libXau,
-+  libxau,
-   libXdmcp,
-   pcre2,
-   pcre,
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb-util
-     libxcb-wm
-     libXdmcp
--    libXau
-+    libxau
-     libpulseaudio
-     libnl
-     libselinux
-diff --git a/pkgs/by-name/mo/monado/package.nix b/pkgs/by-name/mo/monado/package.nix
-index c6485a846c2b..09cd685c6a69 100644
---- a/pkgs/by-name/mo/monado/package.nix
-+++ b/pkgs/by-name/mo/monado/package.nix
-@@ -26,7 +26,7 @@
-   libuv,
-   libuvc,
-   libv4l,
--  libXau,
-+  libxau,
-   libxcb,
-   libXdmcp,
-   libXext,
-@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libuv
-     libuvc
-     libv4l
--    libXau
-+    libxau
-     libxcb
-     libXdmcp
-     libXext
-diff --git a/pkgs/by-name/mo/motif/package.nix b/pkgs/by-name/mo/motif/package.nix
-index bd7e3ef456a8..9fb937335b9e 100644
---- a/pkgs/by-name/mo/motif/package.nix
-+++ b/pkgs/by-name/mo/motif/package.nix
-@@ -18,7 +18,7 @@
-   libiconv,
-   flex,
-   libXp,
--  libXau,
-+  libxau,
-   demoSupport ? false,
- }:
- # refer to the gentoo package
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   propagatedBuildInputs = [
-     libXp
--    libXau
-+    libxau
+   buildInputs = [
+     libx11
+-    libXaw
++    libxaw
    ];
  
-   strictDeps = true;
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 66a20fab862b..12fe3f2bfb65 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -31,7 +31,7 @@
-   libxcb,
-   libXrandr,
-   libXinerama,
--  libXau,
-+  libxau,
-   libinput,
-   libdrm,
-   libgbm,
-@@ -173,7 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-     libXrandr
-     libXinerama
--    libXau
-+    libxau
- 
-     # for gdctl and gnome-service-client shebangs
-     (python3.withPackages (pp: [
-diff --git a/pkgs/by-name/mu/mutter48/package.nix b/pkgs/by-name/mu/mutter48/package.nix
-index fa8cb92c9490..110aa3c1f460 100644
---- a/pkgs/by-name/mu/mutter48/package.nix
-+++ b/pkgs/by-name/mu/mutter48/package.nix
-@@ -33,7 +33,7 @@
-   libxcb,
-   libXrandr,
-   libXinerama,
--  libXau,
-+  libxau,
-   libinput,
-   libdrm,
-   libgbm,
-@@ -173,7 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-     libXrandr
-     libXinerama
--    libXau
-+    libxau
- 
-     # for gdctl shebang
-     (python3.withPackages (pp: [
-diff --git a/pkgs/by-name/na/nas/package.nix b/pkgs/by-name/na/nas/package.nix
-index 7bdcdad85e25..65c27bd7f875 100644
---- a/pkgs/by-name/na/nas/package.nix
-+++ b/pkgs/by-name/na/nas/package.nix
+   makeFlags = [
+diff --git a/pkgs/by-name/xc/xconq/package.nix b/pkgs/by-name/xc/xconq/package.nix
+index c12977e76cf8..5e6c3f56b674 100644
+--- a/pkgs/by-name/xc/xconq/package.nix
++++ b/pkgs/by-name/xc/xconq/package.nix
 @@ -6,7 +6,7 @@
-   flex,
+   xorgproto,
+   libx11,
+   libXmu,
+-  libXaw,
++  libxaw,
+   libXt,
+   tcl,
+   tk,
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     xorgproto
+     libx11
+     libXmu
+-    libXaw
++    libxaw
+     libXt
+     tcl
+     tk
+diff --git a/pkgs/by-name/xc/xcruiser/package.nix b/pkgs/by-name/xc/xcruiser/package.nix
+index e37436dc7552..82d0b772d4bd 100644
+--- a/pkgs/by-name/xc/xcruiser/package.nix
++++ b/pkgs/by-name/xc/xcruiser/package.nix
+@@ -5,7 +5,7 @@
    gccmakedep,
    imake,
--  libXau,
-+  libxau,
-   libXaw,
-   libXext,
+   libXt,
+-  libXaw,
++  libxaw,
    libXpm,
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   libXext,
+   copyDesktopItems,
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   buildInputs = [
+     libXt
+-    libXaw
++    libxaw
+     libXpm
+     libXext
+   ];
+diff --git a/pkgs/by-name/xe/xedit/package.nix b/pkgs/by-name/xe/xedit/package.nix
+index 091596c69031..8a5fb5fa7d71 100644
+--- a/pkgs/by-name/xe/xedit/package.nix
++++ b/pkgs/by-name/xe/xedit/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   util-macros,
+   libx11,
+-  libXaw,
++  libxaw,
+   libXmu,
+   libXt,
+ }:
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     libx11
+-    libXaw
++    libxaw
+     libXmu
+     libXt
+   ];
+diff --git a/pkgs/by-name/xf/xfig/package.nix b/pkgs/by-name/xf/xfig/package.nix
+index fd2e3ca1b263..6838533ee7bd 100644
+--- a/pkgs/by-name/xf/xfig/package.nix
++++ b/pkgs/by-name/xf/xfig/package.nix
+@@ -10,7 +10,7 @@
+   libXi,
+   libXp,
+   Xaw3d,
+-  libXaw,
++  libxaw,
+   libXft,
+   fig2dev,
+ }:
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+     libXi
+     libXp
+     Xaw3d
+-    libXaw
++    libxaw
+     libXft
    ];
  
+diff --git a/pkgs/by-name/xs/xsok/package.nix b/pkgs/by-name/xs/xsok/package.nix
+index a28d7eb8c254..964e224090b1 100644
+--- a/pkgs/by-name/xs/xsok/package.nix
++++ b/pkgs/by-name/xs/xsok/package.nix
+@@ -5,7 +5,7 @@
+   libx11,
+   imake,
+   libXt,
+-  libXaw,
++  libxaw,
+   libXpm,
+   libXext,
+   withNethackLevels ? true,
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
    buildInputs = [
--    libXau
-+    libxau
-     libXaw
-     libXext
+     libx11
+     libXt
+-    libXaw
++    libxaw
      libXpm
-diff --git a/pkgs/by-name/op/openbox/package.nix b/pkgs/by-name/op/openbox/package.nix
-index 0929d85f8aef..aeaa261b473c 100644
---- a/pkgs/by-name/op/openbox/package.nix
-+++ b/pkgs/by-name/op/openbox/package.nix
-@@ -9,7 +9,7 @@
-   libxml2,
-   libXinerama,
-   libXcursor,
--  libXau,
-+  libxau,
-   libXrandr,
-   libice,
-   libsm,
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     libxml2
-     libXinerama
-     libXcursor
--    libXau
-+    libxau
-     libXrandr
-     libice
-     libsm
-diff --git a/pkgs/by-name/pi/piglit/package.nix b/pkgs/by-name/pi/piglit/package.nix
-index 6c4261eb6998..9ed60149e094 100644
---- a/pkgs/by-name/pi/piglit/package.nix
-+++ b/pkgs/by-name/pi/piglit/package.nix
-@@ -19,7 +19,7 @@
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  libXau,
-+  libxau,
-   libx11,
-   libXrender,
-   libxcb,
-@@ -47,7 +47,7 @@ stdenv.mkDerivation {
-     libGL
-     libGLU
-     libglvnd
--    libXau
-+    libxau
-     libx11
-     libXrender
-     libxcb
-diff --git a/pkgs/by-name/sl/slstatus/package.nix b/pkgs/by-name/sl/slstatus/package.nix
-index 7ca2cf104a94..cc2a2faf72e5 100644
---- a/pkgs/by-name/sl/slstatus/package.nix
-+++ b/pkgs/by-name/sl/slstatus/package.nix
-@@ -6,7 +6,7 @@
-   writeText,
-   libx11,
-   libxcb,
--  libXau,
-+  libxau,
-   libXdmcp,
-   config,
-   conf ? config.slstatus.conf or null,
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     libx11
-     libxcb
--    libXau
-+    libxau
-     libXdmcp
-   ]
-   ++ extraLibs;
-diff --git a/pkgs/by-name/vu/vulkan-cts/package.nix b/pkgs/by-name/vu/vulkan-cts/package.nix
-index 3456f0e8dc42..ba53fb8ddd14 100644
---- a/pkgs/by-name/vu/vulkan-cts/package.nix
-+++ b/pkgs/by-name/vu/vulkan-cts/package.nix
-@@ -12,7 +12,7 @@
-   libffi,
-   libpng,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libxcb,
-   makeWrapper,
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libglvnd
-     libpng
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libxcb
-     vulkan-headers
-diff --git a/pkgs/by-name/vu/vulkan-tools/package.nix b/pkgs/by-name/vu/vulkan-tools/package.nix
-index d604caece680..841e6a093f3e 100644
---- a/pkgs/by-name/vu/vulkan-tools/package.nix
-+++ b/pkgs/by-name/vu/vulkan-tools/package.nix
-@@ -9,7 +9,7 @@
-   glslang,
-   libffi,
-   libx11,
--  libXau,
-+  libxau,
-   libxcb,
-   libXdmcp,
-   libXrandr,
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     libffi
-     libx11
--    libXau
-+    libxau
-     libxcb
-     libXdmcp
-     libXrandr
-diff --git a/pkgs/by-name/vu/vulkan-validation-layers/package.nix b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
-index 114d09c0138e..54fa6621ecb1 100644
---- a/pkgs/by-name/vu/vulkan-validation-layers/package.nix
-+++ b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
-@@ -10,7 +10,7 @@
-   glslang,
-   libffi,
-   libx11,
--  libXau,
-+  libxau,
-   libxcb,
-   libXdmcp,
-   libXrandr,
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libXrandr
-     libffi
-diff --git a/pkgs/by-name/wl/wlay/package.nix b/pkgs/by-name/wl/wlay/package.nix
-index 3eadc883f15f..e4bf50cc8194 100644
---- a/pkgs/by-name/wl/wlay/package.nix
-+++ b/pkgs/by-name/wl/wlay/package.nix
-@@ -6,7 +6,7 @@
-   extra-cmake-modules,
-   glfw3,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libepoxy,
-   libffi,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-   buildInputs = [
-     glfw3
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libepoxy
-     libffi
-diff --git a/pkgs/by-name/xa/xarcan/package.nix b/pkgs/by-name/xa/xarcan/package.nix
-index ec3791ad49c9..74cc0bbce65a 100644
---- a/pkgs/by-name/xa/xarcan/package.nix
-+++ b/pkgs/by-name/xa/xarcan/package.nix
-@@ -10,7 +10,7 @@
-   font-util,
-   libGL,
-   libx11,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libXfont2,
-   libdrm,
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalPackages: rec {
-     font-util
-     libGL
-     libx11
--    libXau
-+    libxau
-     libXdmcp
-     libXfont2
-     libdrm
-diff --git a/pkgs/by-name/xs/xss-lock/package.nix b/pkgs/by-name/xs/xss-lock/package.nix
-index 24602a98cb13..9801cdc633ef 100644
---- a/pkgs/by-name/xs/xss-lock/package.nix
-+++ b/pkgs/by-name/xs/xss-lock/package.nix
-@@ -7,7 +7,7 @@
-   pkg-config,
-   glib,
-   libpthread-stubs,
--  libXau,
-+  libxau,
-   libXdmcp,
-   libxcb-util,
-   nixosTests,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-   buildInputs = [
-     glib
-     libpthread-stubs
--    libXau
-+    libxau
-     libXdmcp
-     libxcb-util
+     libXext
    ];
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index dff26201c09d..df80cfbc9126 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -9,7 +9,7 @@
-   libdrm,
-   libGL,
-   libx11,
--  libXau,
-+  libxau,
-   libxcb,
-   libxcvt,
-   libxdmcp,
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libdrm
-     libGL
-     libx11
--    libXau
-+    libxau
-     libxcb
-     libxcvt
-     libxdmcp
+diff --git a/pkgs/by-name/xv/xvkbd/package.nix b/pkgs/by-name/xv/xvkbd/package.nix
+index 84c65b6f53e1..5547a86b0ce1 100644
+--- a/pkgs/by-name/xv/xvkbd/package.nix
++++ b/pkgs/by-name/xv/xvkbd/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchurl,
+   libXt,
+-  libXaw,
++  libxaw,
+   libXtst,
+   libXi,
+   libXpm,
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     libXt
+-    libXaw
++    libxaw
+     libXtst
+     xorgproto
+     libXi
 diff --git a/pkgs/by-name/xw/xwayland/package.nix b/pkgs/by-name/xw/xwayland/package.nix
-index 388323de1fa7..82921f77ad79 100644
+index 82921f77ad79..55a8e39345c4 100644
 --- a/pkgs/by-name/xw/xwayland/package.nix
 +++ b/pkgs/by-name/xw/xwayland/package.nix
-@@ -12,7 +12,7 @@
-   libGL,
+@@ -13,7 +13,7 @@
    libGLU,
    libx11,
--  libXau,
-+  libxau,
-   libXaw,
+   libxau,
+-  libXaw,
++  libxaw,
    libXdmcp,
    libXext,
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
-     libGL
+   libXfixes,
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
      libGLU
      libx11
--    libXau
-+    libxau
-     libXaw
+     libxau
+-    libXaw
++    libxaw
      libXdmcp
      libXext
-diff --git a/pkgs/data/themes/qtcurve/default.nix b/pkgs/data/themes/qtcurve/default.nix
-index 74aeeae6921f..df15b5379b9a 100644
---- a/pkgs/data/themes/qtcurve/default.nix
-+++ b/pkgs/data/themes/qtcurve/default.nix
-@@ -24,7 +24,7 @@
-   pcre,
-   libXdmcp,
-   libx11,
--  libXau, # X11 dependencies
-+  libxau, # X11 dependencies
-   fetchpatch,
+     libXfixes
+diff --git a/pkgs/development/compilers/gcl/default.nix b/pkgs/development/compilers/gcl/default.nix
+index 0af447c1bf42..43aef9d7d085 100644
+--- a/pkgs/development/compilers/gcl/default.nix
++++ b/pkgs/development/compilers/gcl/default.nix
+@@ -15,7 +15,7 @@
+   gmp,
+   libXext,
+   libXt,
+-  libXaw,
++  libxaw,
+   libXmu,
  }:
  
-@@ -80,7 +80,7 @@ mkDerivation rec {
-     pcre
-     libXdmcp
-     libx11
--    libXau
-+    libxau
-   ]
-   ++ lib.optional gtk2Support gtk2;
- 
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index f04e5c8134ec..7cb9b7c992bf 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -20,7 +20,7 @@
-   libffi,
-   libffcall,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     libXi
+     libXext
+     libXt
+-    libXaw
++    libxaw
+     libXmu
+     zlib
+     which
+diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
+index 1a1e05086cce..55e3059a86dc 100644
+--- a/pkgs/development/libraries/ogre/default.nix
++++ b/pkgs/development/libraries/ogre/default.nix
+@@ -19,7 +19,7 @@
+   libice,
+   libsm,
    libx11,
--  libXau,
-+  libxau,
+-  libXaw,
++  libxaw,
+   libXmu,
+   libXrandr,
+   libXrender,
+@@ -87,7 +87,7 @@ let
+         libice
+         libsm
+         libx11
+-        libXaw
++        libxaw
+         libXmu
+         libXrandr
+         libXrender
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index 571a71418577..950652d1971c 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -20,7 +20,7 @@
+   libx11,
    libXt,
    libXpm,
-   libXext,
-@@ -46,7 +46,7 @@ assert
-   x11Support
-   -> (
-     libx11 != null
--    && libXau != null
-+    && libxau != null
-     && libXt != null
-     && libXpm != null
-     && xorgproto != null
-@@ -87,7 +87,7 @@ stdenv.mkDerivation {
-   ++ lib.optional ffcallAvailable libffcall
-   ++ lib.optionals x11Support [
+-  libXaw,
++  libxaw,
+   aquaterm ? false,
+   withWxGTK ? false,
+   wxGTK32,
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
      libx11
--    libXau
-+    libxau
-     libXt
      libXpm
-     xorgproto
+     libXt
+-    libXaw
++    libxaw
+   ]
+   ++ lib.optionals withQt [
+     qtbase
