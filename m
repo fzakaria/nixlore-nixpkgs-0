@@ -1,57 +1,51 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] acltoolkit: update to use python3Packages and enable pyproject support
-Date: Thu, 05 Feb 2026 15:55:09 +0000
-Message-ID: <487310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] acltoolkit: update to use python3Packages and enable pyproject support
+Date: Thu, 05 Feb 2026 15:55:10 +0000
+Message-ID: <487310.patch.ec10b3828493@nixpkgs.nixlore.dev>
+In-Reply-To: <487310@nixpkgs.nixlore.dev>
+References: <487310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487310/commits/ec10b38284934dbde4f175962dec96c9e42d0187
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request updates the packaging for `acltoolkit` in `pkgs/by-name/ac/acltoolkit/package.nix` to use modern Python packaging conventions and improves dependency management.
-
-**Packaging modernization:**
-
-* Switched from using `python3.pkgs.buildPythonPackage` to `python3Packages.buildPythonPackage`, and enabled PEP 517 build backend with `pyproject = true`.
-* Replaced the deprecated `format = "setuptools"` with explicit `build-system` declaration using `python3Packages.setuptools`.
-
-**Dependency management improvements:**
-
-* Migrated from `propagatedBuildInputs` to the new `dependencies` attribute for runtime dependencies, using the updated `python3Packages` namespace.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487310
-base-commit: 00bbc8eb00d9f2cfd918776ec3b996cc4f3f326b
+ pkgs/by-name/ac/acltoolkit/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ac/acltoolkit/package.nix b/pkgs/by-name/ac/acltoolkit/package.nix
+index 67505709888f..1988da37dd21 100644
+--- a/pkgs/by-name/ac/acltoolkit/package.nix
++++ b/pkgs/by-name/ac/acltoolkit/package.nix
+@@ -1,15 +1,15 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.buildPythonPackage {
++python3Packages.buildPythonPackage {
+   pname = "acltoolkit";
+-  version = "0-unstable-2023-02-03";
++  version = "0.2.2-unstable-2023-02-03";
+   pyproject = true;
+ 
+-  build-system = with python3.pkgs; [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+   src = fetchFromGitHub {
+     owner = "zblurx";
+@@ -23,7 +23,7 @@ python3.pkgs.buildPythonPackage {
+     sed -i -e "s/==[0-9.]*//" setup.py
+   '';
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     asn1crypto
+     dnspython
+     impacket
