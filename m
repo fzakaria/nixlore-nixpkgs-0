@@ -1,34 +1,45 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dub-to-nix: set pname, version
-Date: Thu, 05 Feb 2026 16:48:13 +0000
-Message-ID: <487342.patch.4a57974db809@nixpkgs.nixlore.dev>
-In-Reply-To: <487342@nixpkgs.nixlore.dev>
-References: <487342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.pycharm: 2025.3.2 -> 2025.3.3
+Date: Thu, 05 Feb 2026 16:48:32 +0000
+Message-ID: <487128.c3854882194@nixpkgs.nixlore.dev>
+In-Reply-To: <487128@nixpkgs.nixlore.dev>
+References: <487128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487342/commits/4a57974db809e8bef6550c8e8b6fafd743d8b18c
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487128#issuecomment-3854882194
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In an effort to set pname + version for all packages
+## `nixpkgs-review` result
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487128`
+Commit: [`777237afddcc8f7819256d2075ed26781218d048`](https://github.com/NixOS/nixpkgs/commit/777237afddcc8f7819256d2075ed26781218d048) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/777237afddcc8f7819256d2075ed26781218d048..pull/487128/head))
+Merge: [`0a23dfbdfc7111c3a2d081364dec1a6534559c0c`](https://github.com/NixOS/nixpkgs/commit/0a23dfbdfc7111c3a2d081364dec1a6534559c0c)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21720181812
+
 ---
- pkgs/build-support/dlang/dub-to-nix/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/dlang/dub-to-nix/default.nix b/pkgs/build-support/dlang/dub-to-nix/default.nix
-index 87db7eed0933..ca947e7f6050 100644
---- a/pkgs/build-support/dlang/dub-to-nix/default.nix
-+++ b/pkgs/build-support/dlang/dub-to-nix/default.nix
-@@ -15,6 +15,8 @@ let
- in
- runCommand "dub-to-nix"
-   {
-+    pname = "dub-to-nix";
-+    version = lib.trivial.version;
-     nativeBuildInputs = [ makeWrapper ];
-     buildInputs = [ python3 ];
-   }
+  :white_check_mark: 1 package built:
+
+- jetbrains.pycharm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.pycharm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
