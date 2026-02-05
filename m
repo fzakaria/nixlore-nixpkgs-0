@@ -1,19 +1,27 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
-Date: Thu, 05 Feb 2026 17:25:18 +0000
-Message-ID: <486700.c3855076326@nixpkgs.nixlore.dev>
-In-Reply-To: <486700@nixpkgs.nixlore.dev>
-References: <486700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Thu, 05 Feb 2026 17:30:37 +0000
+Message-ID: <486589.rc2770323041@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.rc2769148303@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.rc2769148303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#issuecomment-3855076326
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2770323041
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this PR looks very very good overall. nice work.
-> 
-> i will say, the upstream code is just straight-up vibe-coded. personally, I wouldn't want vibe-coded software running on my machines, but I guess every person has to make their own decisions.
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  buildGoModule,
+> +  fetchFromCodeberg,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "forgejo-mcp";
+> +  version = "2.8.0";
 
-Is there a written guideline for an AI policy? Because this just seems to be enforcing an AI policy that doesn't exist.
+I am not able. I never had this issue befor. it started yesterday for all my PRs on every Repo. The edit button just vanished
