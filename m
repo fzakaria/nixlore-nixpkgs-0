@@ -1,15 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.92.0 -> 0.97.0
-Date: Thu, 05 Feb 2026 18:16:58 +0000
-Message-ID: <487157.closed.1770315418@nixpkgs.nixlore.dev>
-In-Reply-To: <487157@nixpkgs.nixlore.dev>
-References: <487157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl2: Fix
+Date: Thu, 05 Feb 2026 18:18:30 +0000
+Message-ID: <487351.c3855381637@nixpkgs.nixlore.dev>
+In-Reply-To: <487351@nixpkgs.nixlore.dev>
+References: <487351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487157
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487351#issuecomment-3855381637
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Is #482629 the same commits in the end?
+
+Seems like it.
