@@ -1,64 +1,46 @@
-From: "Meow" <github@xela.codes>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] colloid-cursors: init at 2025-07-19
-Date: Thu, 05 Feb 2026 08:55:23 +0000
-Message-ID: <487168.patch.819c818085af@nixpkgs.nixlore.dev>
-In-Reply-To: <487168@nixpkgs.nixlore.dev>
-References: <487168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calligraplan: 3.3.0 -> 4.0.1
+Date: Thu, 05 Feb 2026 09:00:39 +0000
+Message-ID: <487169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487168/commits/819c818085af709f9607aea1999044c4d9f8e75d
-X-GitHub-Login: itzTheMeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487169
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/colloid-cursors/package.nix | 39 +++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/co/colloid-cursors/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/co/colloid-cursors/package.nix b/pkgs/by-name/co/colloid-cursors/package.nix
-new file mode 100644
-index 000000000000..2939b6a03ce6
---- /dev/null
-+++ b/pkgs/by-name/co/colloid-cursors/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gitUpdater,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "colloid-cursors";
-+  version = "2025-07-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "vinceliuice";
-+    repo = "Colloid-icon-theme";
-+    tag = finalAttrs.version;
-+    hash = "sha256-x2SSaIkKm1415avO7R6TPkpghM30HmMdjMFUUyPWZsk=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Loosely based on the install script: https://github.com/vinceliuice/Colloid-icon-theme/blob/main/cursors/install.sh
-+    mkdir -p $out/share/icons
-+    cp -r cursors/dist $out/share/icons/Colloid-cursors
-+    cp -r cursors/dist-dark $out/share/icons/Colloid-dark-cursors
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Colloid cursor theme";
-+    homepage = "https://github.com/vinceliuice/Colloid-icon-theme/tree/main/cursors#readme";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ xelacodes ];
-+  };
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487169
+base-commit: b6e654e8e6ee33b70eeff14e8985bed306cc0181
