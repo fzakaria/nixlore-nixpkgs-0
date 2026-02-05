@@ -1,39 +1,47 @@
 From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyjwt: 2.10.1 -> 2.11.0
-Date: Thu, 05 Feb 2026 12:40:37 +0000
-Message-ID: <487220.patch.d28a04e08d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apache-airflow: 3.1.6 -> 3.1.7
+Date: Thu, 05 Feb 2026 12:40:38 +0000
+Message-ID: <487220.patch.1742225c30ad@nixpkgs.nixlore.dev>
 In-Reply-To: <487220@nixpkgs.nixlore.dev>
 References: <487220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487220/commits/d28a04e08d33a6b4064cd1672bef1a8ba53aa18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487220/commits/1742225c30ad8e3facaba46442e2f5268e359cb4
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyjwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ap/apache-airflow/python-package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index 2337feddb5f9..af492673be25 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyjwt";
--  version = "2.10.1";
-+  version = "2.11.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+index d08ed53b8079..43f5a4ac6ea8 100644
+--- a/pkgs/by-name/ap/apache-airflow/python-package.nix
++++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
+@@ -88,13 +88,13 @@
+   enabledProviders,
+ }:
+ let
+-  version = "3.1.6";
++  version = "3.1.7";
  
    src = fetchFromGitHub {
-     owner = "jpadilla";
-     repo = "pyjwt";
+     owner = "apache";
+     repo = "airflow";
      tag = version;
--    hash = "sha256-BPVythRLpglYtpLEoaC7+Q4l9izYXH2M9JEbxdyQZqU=";
-+    hash = "sha256-Sves+/Mkk9O8rF/yRD6gID120diF1m+lt0exQ83LA1A=";
+-    hash = "sha256-wC6C0jhCA76/+KhBQbe3WeSGqR6FwaudCT5xPV39Z6c=";
++    hash = "sha256-qFgI65wAttERPCHn7ezSdNGB0sclEV7zYIBqaC0Gs4A=";
    };
  
-   outputs = [
+   airflowUi = stdenv.mkDerivation rec {
+@@ -112,7 +112,7 @@ let
+       pname = "airflow-ui";
+       inherit sourceRoot src version;
+       fetcherVersion = 1;
+-      hash = "sha256-UcEFQkDZ9Ye+VfyJ9rdZKe0wilTgO4dMsULABWfL2Co=";
++      hash = "sha256-t39aatMfqyHtP+kdszyTQs+w7EojNGX0zVmlxqtY1jk=";
+     };
+ 
+     buildPhase = ''
