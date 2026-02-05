@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Imapsync: 2.290 -> 2.314
-Date: Thu, 05 Feb 2026 13:09:50 +0000
-Message-ID: <471264.c3853554428@nixpkgs.nixlore.dev>
-In-Reply-To: <471264@nixpkgs.nixlore.dev>
-References: <471264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: 1.45.0 -> 1.45.1
+Date: Thu, 05 Feb 2026 16:32:50 +0000
+Message-ID: <471135.merged.1770309170@nixpkgs.nixlore.dev>
+In-Reply-To: <471135@nixpkgs.nixlore.dev>
+References: <471135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471264#issuecomment-3853554428
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `procps`
-
-thanks for the note, added it as a runtime dependency
+Merged into master as ec57e782751e30b7b97907a4b14a7b584e14f3ec.
