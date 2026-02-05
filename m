@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocketbase: 0.36.1 -> 0.36.2
-Date: Thu, 05 Feb 2026 18:55:09 +0000
-Message-ID: <487382.patch.75d587b5f673@nixpkgs.nixlore.dev>
-In-Reply-To: <487382@nixpkgs.nixlore.dev>
-References: <487382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.3.0 -> 2.3.10
+Date: Thu, 05 Feb 2026 18:55:29 +0000
+Message-ID: <487251.r3758825164@nixpkgs.nixlore.dev>
+In-Reply-To: <487251@nixpkgs.nixlore.dev>
+References: <487251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487382/commits/75d587b5f673261b6ad34a6b44a9c095bb21c4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487251#pullrequestreview-3758825164
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pocketbase/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/po/pocketbase/package.nix b/pkgs/by-name/po/pocketbase/package.nix
-index f09dbe0f1410..5cc0d0a26afb 100644
---- a/pkgs/by-name/po/pocketbase/package.nix
-+++ b/pkgs/by-name/po/pocketbase/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "pocketbase";
--  version = "0.36.1";
-+  version = "0.36.2";
- 
-   src = fetchFromGitHub {
-     owner = "pocketbase";
-     repo = "pocketbase";
-     rev = "v${version}";
--    hash = "sha256-mDQhsVvO6rj5zkbFOKdM/d0+BWa0Flfdx2kEGqjFeWg=";
-+    hash = "sha256-+gayRZ9iwKSb4xW3LVvd6CFms0koHrv7DF1J5O8FvGY=";
-   };
- 
--  vendorHash = "sha256-8Y5nYDR2RKd2S41yelvz0EooPJkZGv+xp7JA4QQGDA8=";
-+  vendorHash = "sha256-OZ2jAOdi/g7yVAPfXTPRxsjBtUi43i8B1k2ANet1SO8=";
- 
-   # This is the released subpackage from upstream repo
-   subPackages = [ "examples/base" ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487251`
+Commit: `c2f89fd03ff922af7f4544231c9f3869df3ca5cb`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- kotlin
+- pkl
+
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
