@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.36.0 -> 0.39.2
-Date: Thu, 05 Feb 2026 15:38:19 +0000
-Message-ID: <486913.c3854454326@nixpkgs.nixlore.dev>
-In-Reply-To: <486913@nixpkgs.nixlore.dev>
-References: <486913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313: 3.13.11 -> 3.13.12; python314: 3.14.2 -> 3.14.3
+Date: Thu, 05 Feb 2026 15:40:19 +0000
+Message-ID: <486806.merged.1770306019@nixpkgs.nixlore.dev>
+In-Reply-To: <486806@nixpkgs.nixlore.dev>
+References: <486806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486913#issuecomment-3854454326
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486806
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest release is `0.39.3` now by the way. Might be good to update to that.
+Merged into staging as 1e00f2a8b775b98a249b531ed7d33f265128d560.
