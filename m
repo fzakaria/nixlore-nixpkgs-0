@@ -1,39 +1,44 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] openvswitch: fix bash completion autoloading
-Date: Thu, 05 Feb 2026 16:51:38 +0000
-Message-ID: <487343.patch.7a55e51962a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] zfs: enable strictDeps and structuredAttrs
+Date: Thu, 05 Feb 2026 16:51:39 +0000
+Message-ID: <487343.patch.e5b6db608b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/7a55e51962a831634dde4f7181a1379bcea49249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/e5b6db608b7ddf457af3d787450ba81d2ea45820
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex, GPT-6.1-Sol high
 ---
- pkgs/by-name/op/openvswitch/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zfs/generic.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvswitch/package.nix b/pkgs/by-name/op/openvswitch/package.nix
-index 0cf56e84bd81..29ed0b5e82c7 100644
---- a/pkgs/by-name/op/openvswitch/package.nix
-+++ b/pkgs/by-name/op/openvswitch/package.nix
-@@ -102,8 +102,13 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     # Install bash completions in correct location
-     rm -f $out/etc/bash_completion.d/ovs-*.bash
--    installShellCompletion utilities/ovs-appctl-bashcomp.bash
--    installShellCompletion utilities/ovs-vsctl-bashcomp.bash
-+    installShellCompletion --cmd ovs-appctl utilities/ovs-appctl-bashcomp.bash
-+    installShellCompletion --cmd ovs-vsctl utilities/ovs-vsctl-bashcomp.bash
-+
-+    # These commands share the ovs-appctl completion script.
-+    for command in ovs-dpctl ovs-ofctl ovsdb-tool; do
-+      ln -s ovs-appctl.bash "$out/share/bash-completion/completions/$command.bash"
-+    done
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index e2b064493a44..b6209b5e4f24 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -127,8 +127,9 @@ let
+             })
+           }/bin/exportfs"
+           substituteInPlace ./lib/libshare/smb.h        --replace-fail "/usr/bin/net"            "/run/current-system/sw/bin/net"
+-          # Disable dynamic loading of libcurl
+-          substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true"
++          # Disable dynamic loading of libcurl and run the host curl-config, which is not on PATH
++          substituteInPlace ./config/user-libfetch.m4   --replace-fail "curl-config --built-shared" "true" \
++                                                        --replace-fail "curl-config --" "${lib.getDev curl}/bin/curl-config --"
+           substituteInPlace ./config/user-systemd.m4    --replace-fail "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
+           substituteInPlace ./config/zfs-build.m4       --replace-fail "\$sysconfdir/init.d"     "$out/etc/init.d" \
+                                                         --replace-fail "/etc/default"            "$out/etc/default"
+@@ -174,6 +175,9 @@ let
+           grep --quiet '^Linux-Maximum: *${lib.escapeRegex kernelMaxSupportedMajorMinor}$' META
+         '';
  
-     mkdir -p $tools/{bin,share/openvswitch/scripts}
-     mv $out/share/openvswitch/scripts/ovs-{check-dead-ifs,monitor-ipsec,vtep} $tools/share/openvswitch/scripts
++      strictDeps = true;
++      __structuredAttrs = true;
++
+       nativeBuildInputs = [
+         autoreconfHook269
+         nukeReferences
