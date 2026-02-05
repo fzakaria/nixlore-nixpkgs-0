@@ -1,15 +1,27 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminneo: fix adminer devenv service when using adminneo pkg
-Date: Thu, 05 Feb 2026 11:52:34 +0000
-Message-ID: <486883.closed.1770292354@nixpkgs.nixlore.dev>
-In-Reply-To: <486883@nixpkgs.nixlore.dev>
-References: <486883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
+Date: Thu, 05 Feb 2026 12:04:23 +0000
+Message-ID: <486700.rc2768792885@nixpkgs.nixlore.dev>
+In-Reply-To: <486700.rc2767365102@nixpkgs.nixlore.dev>
+References: <486700@nixpkgs.nixlore.dev> <486700.rc2767365102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486883
-X-GitHub-Login: Necoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#discussion_r2768792885
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  cargoHash = "sha256-ic/3a+8AMV4tfoV1fkrMvIBQBsDODhsmotJE81gtx60=";
+> +
+> +  cargoBuildFlags = [
+> +    "-p"
+> +    "tirith"
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ apple-sdk ];
+
+So what you are saying is that nix figures out the apple-sdk is needed automatically, so i can just remove line 25 entirely?
