@@ -1,49 +1,43 @@
-From: "Ilosariph" <Ilosariph@users.noreply.github.com>
+From: "Ilosariph" <71074737+Ilosariph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny-dfr: 0.3.5 -> commit a04f1ab
-Date: Thu, 05 Feb 2026 19:49:29 +0000
-Message-ID: <487402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny-dfr: 0.3.6 -> 0.3.5-unstable-2025-08-11
+Date: Thu, 05 Feb 2026 19:49:30 +0000
+Message-ID: <487402.patch.fe2bb056fbaf@nixpkgs.nixlore.dev>
+In-Reply-To: <487402@nixpkgs.nixlore.dev>
+References: <487402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487402/commits/fe2bb056fbaf05bf1d3640a53d6ca5ace51659ac
 X-GitHub-Login: Ilosariph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There hasn't been a release in a long time (>1 year). This change updates the package to a version that's been running on my MacBook for 4 months without issues.
-Many improvements have been made to tiny-dfr in the year since the last release, among other things the introduction of a battery status widget and the ability to customize the date/time widget.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487402
-base-commit: 7c33b603fc9baa60caef3d52bf33a6d327a3d3f8
+ pkgs/by-name/ti/tiny-dfr/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tiny-dfr/package.nix b/pkgs/by-name/ti/tiny-dfr/package.nix
+index 0d5c65ef41e1..e2877c582c43 100644
+--- a/pkgs/by-name/ti/tiny-dfr/package.nix
++++ b/pkgs/by-name/ti/tiny-dfr/package.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tiny-dfr";
+-  version = "0.3.5";
++  version = "0.3.5-unstable-2025-08-11";
+ 
+   src = fetchFromGitHub {
+     owner = "AsahiLinux";
+     repo = "tiny-dfr";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-G4OeYZH3VF6fKWxHYLTmwzQmQ4JupgYNH/6aJSgINvg=";
++    rev = "a04f1abf4179d0e3c2ddf5c9b1a442b923680ef9";
++    hash = "sha256-dUqF1ct/ioR5+cA06S8BIA8yc3FksLC0vj+FQEUfpXI=";
+   };
+ 
+-  cargoHash = "sha256-/PtoAc2ZNJfW5gegcFQAAlEmjSMysZ+QebVfHtW35Nk=";
++  cargoHash = "sha256-ObE4aYHfCeQdamhSZmZbgNSHawRyUl5xFWdIhor16pI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
