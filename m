@@ -1,30 +1,42 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
-Date: Thu, 05 Feb 2026 16:16:05 +0000
-Message-ID: <487060.r3758096712@nixpkgs.nixlore.dev>
-In-Reply-To: <487060@nixpkgs.nixlore.dev>
-References: <487060@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Heap_buffer_overflow_in_libvpx_in_Google_Chrome_prior_to_?= =?utf-8?q?=E2=80=A6?=
+Date: Thu, 05 Feb 2026 16:17:51 +0000
+Message-ID: <487322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060#pullrequestreview-3758096712
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487322
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+- [CVE-2026-1861](https://nvd.nist.gov/vuln/detail/CVE-2026-1861)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0129)
+- affected package maintainers: cc @JohnRTitor
 
-Hi @eryngion, and thanks for your contribution!
+## Description
 
-I did some tests, on my `x86_64-linux` machine:
+Heap buffer overflow in libvpx in Google Chrome prior to 144.0.7559.132 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)
 
-- [x] `v4l-utils` yields the same derivation hash as before
-- [x] `libv4l` yields the same derivation hash as before
-- [x] `pkgsCross.aarch64-multiplatform.v4l-utils` builds without error
-- [x] `pkgsCross.aarch64-multiplatform.libv4l` builds without error
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
 
-I can't test those cross-compiled packages, unfortunatelly, but I expect them to work.
+Affected packages
+- `google-chrome` (142.0.7444.175@nixos-25.05, 144.0.7559.109@nixos-unstable)
+- `undetected-chromedriver` (142.0.7444.175@nixos-25.05, 144.0.7559.109@nixos-unstable)
 
-I approve this pull request being merged.
+## Additional comment
+```
+https://chromereleases.googleblog.com/2026/02/stable-channel-update-for-desktop.html
+```
 
-It is good that you picked `staging` as the target branch, since `v4l-utils` usually causes mass rebuild.  However, in this case, only cross-compilation is affected, so I suggest to retarget the pull request to `master`.  Please have a look at https://github.com/NixOS/nixpkgs/blob/00c21e4c93d963c50d4c0c89bfa84ed6e0694df2/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging, as changing the target branch can lead to a mess if not done right.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487322
