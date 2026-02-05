@@ -1,59 +1,31 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnuplot: Add info output
-Date: Thu, 05 Feb 2026 16:51:24 +0000
-Message-ID: <487343.patch.786a910e3dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnuplot: add myself as a maintainer
+Date: Thu, 05 Feb 2026 16:51:25 +0000
+Message-ID: <487343.patch.a9f17504cd56@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/786a910e3dbeebc717ee914be26c94e7b7a62288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/a9f17504cd567cc782ee4cd0747f6935ea8d02dd
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnuplot/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/gn/gnuplot/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gn/gnuplot/package.nix b/pkgs/by-name/gn/gnuplot/package.nix
-index 8c215a88c03f..7f89391d1dd5 100644
+index 7f89391d1dd5..e381af6dbb7d 100644
 --- a/pkgs/by-name/gn/gnuplot/package.nix
 +++ b/pkgs/by-name/gn/gnuplot/package.nix
-@@ -29,6 +29,7 @@
-   coreutils,
-   withQt ? false,
-   qt5,
-+  emacs,
- }:
- 
- let
-@@ -44,10 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-nTnYSZyVM1UBRAkjdarEW6i/DBjJzuUIl/5BG22TAE4=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "info"
-+  ];
-+
-   nativeBuildInputs = [
-     makeWrapper
-     pkg-config
-     texinfo
-+    emacs
-   ]
-   ++ lib.optionals withQt [
-     qt5.qttools
-@@ -121,6 +128,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  installTargets = [
-+    "install"
-+    "install-info"
-+  ];
-+
-   meta = {
-     homepage = "http://www.gnuplot.info/";
+@@ -138,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
      description = "Portable command-line driven graphing utility for many platforms";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     license = lib.licenses.gnuplot;
+-    maintainers = with lib.maintainers; [ xiaoxiangmoe ];
++    maintainers = with lib.maintainers; [ xiaoxiangmoe wentasah ];
+     mainProgram = "gnuplot";
+   };
+ })
