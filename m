@@ -1,15 +1,16 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache-airflow: 3.1.6 -> 3.1.7
-Date: Thu, 05 Feb 2026 12:47:17 +0000
-Message-ID: <487220.closed.1770295637@nixpkgs.nixlore.dev>
-In-Reply-To: <487220@nixpkgs.nixlore.dev>
-References: <487220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser-qt5: drop
+Date: Thu, 05 Feb 2026 12:47:34 +0000
+Message-ID: <487217.c3853430016@nixpkgs.nixlore.dev>
+In-Reply-To: <487217@nixpkgs.nixlore.dev>
+References: <487217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487220
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487217#issuecomment-3853430016
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+there is also:
+- https://github.com/NixOS/nixpkgs/pull/486693
