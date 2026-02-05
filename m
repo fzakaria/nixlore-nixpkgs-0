@@ -1,12 +1,12 @@
 From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.fastapi-users{,-db-sqlalchemy)}: init at 15.0.3, 7.0.0
-Date: Thu, 05 Feb 2026 03:39:09 +0000
-Message-ID: <487106.c3850890211@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 03:39:37 +0000
+Message-ID: <487106.c3850891277@nixpkgs.nixlore.dev>
 In-Reply-To: <487106@nixpkgs.nixlore.dev>
 References: <487106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487106#issuecomment-3850890211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487106#issuecomment-3850891277
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 487106`
 Commit: `c6fed18974e4c030b62d210e6b4e5371dae7cdf2`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 8 packages built:
 
