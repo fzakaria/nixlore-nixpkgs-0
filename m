@@ -1,23 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
-Date: Thu, 05 Feb 2026 00:22:58 +0000
-Message-ID: <487060.rc2766514395@nixpkgs.nixlore.dev>
-In-Reply-To: <487060.rc2766320791@nixpkgs.nixlore.dev>
-References: <487060@nixpkgs.nixlore.dev> <487060.rc2766320791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.plopp: 25.11.0 -> 26.2.0
+Date: Thu, 05 Feb 2026 00:24:33 +0000
+Message-ID: <487066.rc2766517492@nixpkgs.nixlore.dev>
+In-Reply-To: <487066.patch.a148f6439794@nixpkgs.nixlore.dev>
+References: <487066@nixpkgs.nixlore.dev> <487066.patch.a148f6439794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060#discussion_r2766514395
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487066#discussion_r2766517492
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/v4/v4l-utils/package.nix b/pkgs/by-name/v4/v4l-utils/package.nix
-> @@ -30,7 +30,7 @@
->  
->  let
->    withQt = withUtils && withGUI;
-> -
-> +  isCrossBuild = stdenv.buildPlatform != stdenv.hostPlatform;
+> diff --git a/pkgs/development/python-modules/plopp/default.nix b/pkgs/development/python-modules/plopp/default.nix
 
-We should really revert #44367 instead, people keep reinventing wheel
+```suggestion
+    "test_move_cut"
+    "test_value_cuts"
+```
