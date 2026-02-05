@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Thu, 05 Feb 2026 23:17:05 +0000
-Message-ID: <487341.r3759855371@nixpkgs.nixlore.dev>
-In-Reply-To: <487341@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torcs: make it build on hydra, clean up derivation
+Date: Thu, 05 Feb 2026 23:18:38 +0000
+Message-ID: <487209.merged.1770333518@nixpkgs.nixlore.dev>
+In-Reply-To: <487209@nixpkgs.nixlore.dev>
+References: <487209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#pullrequestreview-3759855371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487209
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your effort.
-
-Please add yourself as maintainer.
+Merged into master as 8eb9dabb9527532e7e463b1b6ab43dffd57eb57c.
