@@ -1,58 +1,41 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] protobuf_37: init at 37.0
-Date: Thu, 05 Feb 2026 16:52:31 +0000
-Message-ID: <487343.patch.f13cceed08b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] nginxStable: 1.30.8 -> 1.30.9
+Date: Thu, 05 Feb 2026 16:52:32 +0000
+Message-ID: <487343.patch.547981cd8dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/f13cceed08b834512bc984191ae722e1dd738383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/547981cd8dfe56f0ec62ccce0c326a008007e36a
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/protocolbuffers/protobuf/compare/v36.2...v37.0
+fixes:
+  - CVE-2026-137663
+  - CVE-2026-141128
+  - CVE-2026-141132
+  - CVE-2026-141133
+  - CVE-2026-141135
+  - CVE-2026-141138
 
-Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v37.0
+https://nginx.org/en/CHANGES-1.30
 ---
- pkgs/development/libraries/protobuf/37.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix            | 2 ++
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/development/libraries/protobuf/37.nix
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/protobuf/37.nix b/pkgs/development/libraries/protobuf/37.nix
-new file mode 100644
-index 000000000000..50ccb5cf2cbf
---- /dev/null
-+++ b/pkgs/development/libraries/protobuf/37.nix
-@@ -0,0 +1,9 @@
-+{ callPackage, ... }@args:
-+
-+callPackage ./generic.nix (
-+  {
-+    version = "37.0";
-+    hash = "sha256-2n1Iz7TkbwMCZZBRxKCIfv5HPEaZffS4KV25E9oS4R8=";
-+  }
-+  // args
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b81ae5b6b9a9..12ca86f3d728 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5906,6 +5906,7 @@ with pkgs;
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 621c4916d740..deca2b162a03 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,7 +1,7 @@
+ { callPackage, ... }@args:
  
-   inherit
-     ({
-+      protobuf_37 = callPackage ../development/libraries/protobuf/37.nix { };
-       protobuf_36 = callPackage ../development/libraries/protobuf/36.nix { };
-       protobuf_35 = callPackage ../development/libraries/protobuf/35.nix { };
-       protobuf_34 = callPackage ../development/libraries/protobuf/34.nix { };
-@@ -5926,6 +5927,7 @@ with pkgs;
-         abseil-cpp = abseil-cpp_202103;
-       };
-     })
-+    protobuf_37
-     protobuf_36
-     protobuf_35
-     protobuf_34
+ callPackage ./generic.nix args {
+-  version = "1.30.8";
+-  hash = "sha256-+GcxStoy5xe5SZMIWWVsSKctxmV67FmNtYry+YpA4cE=";
++  version = "1.30.9";
++  hash = "sha256-rJ0r3ubaH5jhLu3yV3UEjassoiU6SXn1TwQC6q9BQDk=";
+   flavor = "stable";
+ }
