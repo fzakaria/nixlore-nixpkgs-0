@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.segyio: 1.9.15 -> 1.9.16
-Date: Thu, 05 Feb 2026 16:52:21 +0000
-Message-ID: <487343.patch.1085b0135390@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] ctags: add mattpolzin as maintainer
+Date: Thu, 05 Feb 2026 16:52:22 +0000
+Message-ID: <487343.patch.9181ce513888@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/1085b0135390ca5b15e81309b395081c02a8b256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/9181ce513888585fbc2c3f9c4d94e69372449f18
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/segyio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ct/ctags/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/segyio/default.nix b/pkgs/development/python-modules/segyio/default.nix
-index 81c243cb6cdc..881baf7e7c74 100644
---- a/pkgs/development/python-modules/segyio/default.nix
-+++ b/pkgs/development/python-modules/segyio/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/ct/ctags/package.nix b/pkgs/by-name/ct/ctags/package.nix
+index 445cb77b1931..691c58ea86b0 100644
+--- a/pkgs/by-name/ct/ctags/package.nix
++++ b/pkgs/by-name/ct/ctags/package.nix
+@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://ctags.sourceforge.net/";
+     license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.mattpolzin ];
+     platforms = lib.platforms.unix;
  
- buildPythonPackage rec {
-   pname = "segyio";
--  version = "1.9.15";
-+  version = "1.9.16";
-   pyproject = false; # Built with cmake
- 
-   postPatch = ''
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "equinor";
-     repo = "segyio";
-     tag = "v${version}";
--    hash = "sha256-1qbpbJcyxgm//E+ehcij655lDoqGDbxyEVaBiso0P2c=";
-+    hash = "sha256-sIiyiwS6MF8QEMvNfu5Lh9GqR3elHzKdXImNkacx7vY=";
-   };
- 
-   nativeBuildInputs = [
+     # So that Exuberant ctags is preferred over emacs's ctags
