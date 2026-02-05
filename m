@@ -1,10 +1,12 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencloud: 4.1.0 -> 5.0.1, opencloud.web: 4.3.0 -> 5.0.0
-Date: Thu, 05 Feb 2026 16:53:03 +0000
-Message-ID: <487346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencloud: 4.1.0 -> 5.0.1, opencloud.web: 4.3.0 -> 5.0.0
+Date: Thu, 05 Feb 2026 16:53:04 +0000
+Message-ID: <487346.patch.38ad9624a7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <487346@nixpkgs.nixlore.dev>
+References: <487346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487346/commits/38ad9624a7b9b3b147636f4cf6af1c9b6bccac64
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,65 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/opencloud-eu/opencloud/compare/v4.1.0...v5.0.1
 
 Changelog: https://github.com/opencloud-eu/opencloud/blob/v5.0.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487346
-base-commit: 65bf8db7d1c207260dde2041a9ff43a93d77ce6e
+ pkgs/by-name/op/opencloud/package.nix | 6 ++++--
+ pkgs/by-name/op/opencloud/web.nix     | 6 +++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index 1bac191843ad..14342ffd7b1a 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "opencloud";
+-  version = "4.1.0";
++  version = "5.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "opencloud";
+     tag = "v${version}";
+-    hash = "sha256-sZcGDE/CwB/u9LxsfFY/m4o58NjXMgTX0yx719R+wjc=";
++    hash = "sha256-q0K73j69ZzMK2IGHRt8nDaeLxubky62MyKnziNKHiMw=";
+   };
+ 
+   postPatch = ''
+@@ -96,6 +96,8 @@ buildGoModule rec {
+     # avoids 'make generate' calling `git`, otherwise no-op
+     STRING = version;
+     VERSION = version;
++    # avoids weird test failure
++    AUTOMEMLIMIT = "off";
+   };
+ 
+   excludedPackages = [ "tests/*" ];
+diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
+index 8dddf3e58737..b2d5a4a68660 100644
+--- a/pkgs/by-name/op/opencloud/web.nix
++++ b/pkgs/by-name/op/opencloud/web.nix
+@@ -10,20 +10,20 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "opencloud-web";
+-  version = "4.3.0";
++  version = "5.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "web";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oLGmktFeDykpaK8YqMoIl7RrkPvHw2EULkbn1XDS/Yk=";
++    hash = "sha256-ZeIcWeKYa43dyhg8xXdx1vQTPOjqSRPqcoaBRtbnzRc=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 1;
+-    hash = "sha256-+oCoK6u46oPVtsvUEksuFFtjogirN370IsM33H5oOA4=";
++    hash = "sha256-KRoZOc61cklG2MflfHpCd9I5fOIuHPuiRR+w6sdRa2U=";
+   };
+ 
+   nativeBuildInputs = [
