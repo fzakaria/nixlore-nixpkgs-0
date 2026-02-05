@@ -1,27 +1,50 @@
-From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: 1.29.4 -> 1.29.5, 1.28.0 -> 1.28.2
-Date: Thu, 05 Feb 2026 11:21:35 +0000
-Message-ID: <487198.rc2768538397@nixpkgs.nixlore.dev>
-In-Reply-To: <487198.patch.a71a5c9f293f@nixpkgs.nixlore.dev>
-References: <487198@nixpkgs.nixlore.dev> <487198.patch.a71a5c9f293f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubevirt: add johanot as maintainer
+Date: Thu, 05 Feb 2026 11:22:25 +0000
+Message-ID: <487203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487198#discussion_r2768538397
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487203
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-> @@ -1,13 +1,6 @@
-> [...]
-> -  hash = "sha256-xrXGsIbA3508o/9eCEwdDvkJ5gOCecccHD6YX1dv92o=";
-> -  extraPatches = [
-> -    (fetchpatch {
-> -      name = "CVE-2025-53859.patch";
-> -      url = "https://nginx.org/download/patch.2025.smtp.txt";
-> -      hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
-> -    })
-> -  ];
+## Things done
 
-Just a sanity check from my side, that patch is included through [Mail: improved error handling in plain/login/cram-md5 auth methods.](https://github.com/nginx/nginx/commit/fbbbf189dadf3bd59c2462af68c16f2c2874d4ee.patch) in 1.28.2.
+We use kubevirt actively now, so I would like to offer myself as co-maintainer here.
+
+cc @haslersn
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487203
+base-commit: d3c70b17855cff17bf99e0e1629893105a6c2777
