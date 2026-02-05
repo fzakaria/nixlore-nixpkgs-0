@@ -1,41 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "jolheiser" <git@jolheiser.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] dhcpdump: 2.01 -> 2.02
-Date: Thu, 05 Feb 2026 16:51:50 +0000
-Message-ID: <487343.patch.39189f5066dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] woodpecker-server: add sqlite tag
+Date: Thu, 05 Feb 2026 16:51:51 +0000
+Message-ID: <487343.patch.0901c0d8ef20@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/39189f5066dddf04f02c84e9dbdeb02e63cd4318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/0901c0d8ef20f02f6a35bad2b8a707e71e16c57b
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dhcpdump-org/dhcpdump/compare/v2.01...v2.02
-
-Changelog: https://github.com/dhcpdump-org/dhcpdump/releases/tag/v2.02
+Signed-off-by: jolheiser <git@jolheiser.com>
 ---
- pkgs/by-name/dh/dhcpdump/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/continuous-integration/woodpecker/server.nix          | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/dh/dhcpdump/package.nix b/pkgs/by-name/dh/dhcpdump/package.nix
-index 89040a9dfe1e..bb05cd1c1a08 100644
---- a/pkgs/by-name/dh/dhcpdump/package.nix
-+++ b/pkgs/by-name/dh/dhcpdump/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker/server.nix b/pkgs/development/tools/continuous-integration/woodpecker/server.nix
+index 6cdea0d7de64..d109b4a2e1f2 100644
+--- a/pkgs/development/tools/continuous-integration/woodpecker/server.nix
++++ b/pkgs/development/tools/continuous-integration/woodpecker/server.nix
+@@ -17,6 +17,8 @@ buildGo127Module (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dhcpdump";
--  version = "2.01";
-+  version = "2.02";
+   subPackages = "cmd/server";
  
-   src = fetchFromGitHub {
-     owner = "dhcpdump-org";
-     repo = "dhcpdump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M65Ho/WgWJI6LQOvCM5lfTFcBqSh22oNiK3mWoQLKEM=";
-+    hash = "sha256-3kss5cS/XA8/h6cej8XzNQErVoFzq1XQvSPFNKP84AM=";
-   };
++  tags = [ "sqlite" ];
++
+   env.CGO_ENABLED = 1;
  
-   strictDeps = true;
+   postPatch = ''
