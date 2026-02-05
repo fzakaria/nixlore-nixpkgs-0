@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.11] mediawiki: 1.44.2 -> 1.44.3
-Date: Thu, 05 Feb 2026 16:37:47 +0000
-Message-ID: <487333.closed.1770309467@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 16:37:48 +0000
+Message-ID: <487333.reopened.1770309468@nixpkgs.nixlore.dev>
 In-Reply-To: <487333@nixpkgs.nixlore.dev>
 References: <487333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
