@@ -1,47 +1,52 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apache-airflow: 3.1.6 -> 3.1.7
-Date: Thu, 05 Feb 2026 12:40:38 +0000
-Message-ID: <487220.patch.1742225c30ad@nixpkgs.nixlore.dev>
-In-Reply-To: <487220@nixpkgs.nixlore.dev>
-References: <487220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r2modman: 3.2.13 -> 3.2.14, adopt
+Date: Thu, 05 Feb 2026 12:43:08 +0000
+Message-ID: <487216.c3853404819@nixpkgs.nixlore.dev>
+In-Reply-To: <487216@nixpkgs.nixlore.dev>
+References: <487216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487220/commits/1742225c30ad8e3facaba46442e2f5268e359cb4
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487216#issuecomment-3853404819
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apache-airflow/python-package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index d08ed53b8079..43f5a4ac6ea8 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -88,13 +88,13 @@
-   enabledProviders,
- }:
- let
--  version = "3.1.6";
-+  version = "3.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "airflow";
-     tag = version;
--    hash = "sha256-wC6C0jhCA76/+KhBQbe3WeSGqR6FwaudCT5xPV39Z6c=";
-+    hash = "sha256-qFgI65wAttERPCHn7ezSdNGB0sclEV7zYIBqaC0Gs4A=";
-   };
- 
-   airflowUi = stdenv.mkDerivation rec {
-@@ -112,7 +112,7 @@ let
-       pname = "airflow-ui";
-       inherit sourceRoot src version;
-       fetcherVersion = 1;
--      hash = "sha256-UcEFQkDZ9Ye+VfyJ9rdZKe0wilTgO4dMsULABWfL2Co=";
-+      hash = "sha256-t39aatMfqyHtP+kdszyTQs+w7EojNGX0zVmlxqtY1jk=";
-     };
- 
-     buildPhase = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487216`
+Commit: [`f6ae63fed9dd4567a1a8bf8062dbe8b251ae3769`](https://github.com/NixOS/nixpkgs/commit/f6ae63fed9dd4567a1a8bf8062dbe8b251ae3769) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6ae63fed9dd4567a1a8bf8062dbe8b251ae3769..pull/487216/head))
+Merge: [`31a3e1614673cf8074799f6ed4603462f9ad2066`](https://github.com/NixOS/nixpkgs/commit/31a3e1614673cf8074799f6ed4603462f9ad2066)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21711567593
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- r2modman
