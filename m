@@ -1,101 +1,103 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacetimedb: 1.11.3 -> 1.12.0
-Date: Thu, 05 Feb 2026 20:15:13 +0000
-Message-ID: <487408.patch.2698f7085251@nixpkgs.nixlore.dev>
-In-Reply-To: <487408@nixpkgs.nixlore.dev>
-References: <487408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud: 5.0.1 -> 5.0.2
+Date: Thu, 05 Feb 2026 20:17:12 +0000
+Message-ID: <487391.c3855978682@nixpkgs.nixlore.dev>
+In-Reply-To: <487391@nixpkgs.nixlore.dev>
+References: <487391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487408/commits/2698f7085251eefda93b3219440454a6bcce6c6c
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487391#issuecomment-3855978682
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacetimedb/librusty_v8.nix | 10 ++++----
- pkgs/by-name/sp/spacetimedb/package.nix     | 27 ++++++++++++++++++---
- 2 files changed, 28 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spacetimedb/librusty_v8.nix b/pkgs/by-name/sp/spacetimedb/librusty_v8.nix
-index d44e299628a3..c990394b5441 100644
---- a/pkgs/by-name/sp/spacetimedb/librusty_v8.nix
-+++ b/pkgs/by-name/sp/spacetimedb/librusty_v8.nix
-@@ -2,11 +2,11 @@
- { fetchLibrustyV8 }:
- 
- fetchLibrustyV8 {
--  version = "137.2.1";
-+  version = "145.0.0";
-   shas = {
--    x86_64-linux = "sha256-1mV+UjvJsIyLFpBGVDrGxr/rqUgKzRRFwgnMyYTb/pM=";
--    aarch64-linux = "sha256-Rp7chA+GjsozCkMQrDnOoi4VhVJdrFZd1BuLfcRhGjw=";
--    x86_64-darwin = "sha256-tDMk+F6D/h4osYlzT2qAhqfHYUSDk3nL4RxEKjhBhD0=";
--    aarch64-darwin = "sha256-1eBUjKFalb/CIPfHYP8SvqIaxRep8vU6u9QFShOMUsQ=";
-+    x86_64-linux = "sha256-chV1PAx40UH3Ute5k3lLrgfhih39Rm3KqE+mTna6ysE=";
-+    aarch64-linux = "sha256-4IivYskhUSsMLZY97+g23UtUYh4p5jk7CzhMbMyqXyY=";
-+    x86_64-darwin = "sha256-1jUuC+z7saQfPYILNyRJanD4+zOOhXU2ac/LFoytwho=";
-+    aarch64-darwin = "sha256-yHa1eydVCrfYGgrZANbzgmmf25p7ui1VMas2A7BhG6k=";
-   };
- }
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index 9b7cdfaa5a94..d229cb16ac21 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   callPackage,
-   fetchFromGitHub,
-   rustPlatform,
-@@ -14,20 +15,21 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spacetimedb";
--  version = "1.11.3";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "clockworklabs";
-     repo = "spacetimedb";
--    rev = "02449737ca3b29e7e39679fccbef541a50f32094";
--    hash = "sha256-3e/uxyvxWsEpKV0ynDZ2rqLNIeuBtiG8EEoawswg+0o=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JuZ9odvMTIOIG4G0M4IBS9I9mWV+dk6qltIgn2a/W9I=";
-   };
- 
--  cargoHash = "sha256-dV9Advw5Q+zeoMHloYtvRuhx0E3FAfmxjtgoien6ll4=";
-+  cargoHash = "sha256-yAXcTNBITuBm7NPCTiS/RDaxMYgH6mq+ud3VsOELEqE=";
- 
-   nativeBuildInputs = [
-     pkg-config
-     perl
-+    rustPlatform.bindgenHook
-   ];
- 
-   buildInputs = [
-@@ -45,6 +47,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # require wasm32-unknown-unknown target
-     "--skip=codegen"
-     "--skip=publish"
-+  ]
-+  ++ lib.optionals stdenv.isDarwin [
-+    # flakes on darwin in nix build sandbox, timing out waiting for listen addr
-+    "--skip=cli_can_ping_spacetimedb_on_disk"
-+    "--skip=cli_can_publish_spacetimedb_on_disk"
-+    "--skip=cli_can_publish_no_conflict_does_not_delete_data"
-+    "--skip=cli_can_publish_no_conflict_with_delete_data_flag"
-+    "--skip=cli_can_publish_no_conflict_without_delete_data_flag"
-+    "--skip=cli_can_publish_with_automigration_change"
-+    "--skip=cli_cannot_publish_automigration_change_without_yes_break_clients"
-+    "--skip=cli_can_publish_automigration_change_with_on_conflict_and_yes_break_clients"
-+    "--skip=cli_cannot_publish_automigration_change_with_on_conflict_without_yes_break_clients"
-+    "--skip=cli_can_publish_automigration_change_with_delete_data_always_without_yes_break_clients"
-+    "--skip=cli_can_publish_automigration_change_with_delete_data_always_and_yes_break_clients"
-+    "--skip=cli_cannot_publish_breaking_change_without_flag"
-+    "--skip=cli_can_publish_breaking_change_with_delete_data_flag"
-+    "--skip=cli_can_publish_breaking_change_with_on_conflict_flag"
-   ];
- 
-   doInstallCheck = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487391`
+Commit: [`46ce70b27cd7427add229600ca416669071534e6`](https://github.com/NixOS/nixpkgs/commit/46ce70b27cd7427add229600ca416669071534e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46ce70b27cd7427add229600ca416669071534e6..pull/487391/head))
+Merge: [`5a7935c238e606d565a36e5f036f109ca06eaa14`](https://github.com/NixOS/nixpkgs/commit/5a7935c238e606d565a36e5f036f109ca06eaa14)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21725325278
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencloud
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencloud
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- opencloud
+
+---
+
+Error logs: `x86_64-darwin`
+
+opencloud
+<pre>------------------------------
+
+Summarizing 5 Failures:
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity simple should match the expected activities
+  /nix/store/bwdahzajhqd5x14dbvkqww5f1wpsxif3-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity two activities on same resource should match the expected activities
+  /nix/store/bwdahzajhqd5x14dbvkqww5f1wpsxif3-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity debounces activities
+  /nix/store/bwdahzajhqd5x14dbvkqww5f1wpsxif3-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity adheres to the MaxActivities setting
+  /nix/store/bwdahzajhqd5x14dbvkqww5f1wpsxif3-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer Activities combines multiple batches
+  /nix/store/bwdahzajhqd5x14dbvkqww5f1wpsxif3-go-1.25.5/share/go/src/runtime/panic.go:262
+
+Ran 5 of 5 Specs in 1.040 seconds
+FAIL! -- 0 Passed | 5 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestService (1.05s)
+FAIL
+FAIL	github.com/opencloud-eu/opencloud/services/activitylog/pkg/service	3.089s
+FAIL</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- opencloud
+
+---
+
+Error logs: `aarch64-darwin`
+
+opencloud
+<pre>------------------------------
+
+Summarizing 5 Failures:
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity simple should match the expected activities
+  /nix/store/wh88zz6r1ihcp2mm7ys1f2anp8aga6n2-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a noop debouncer AddActivity two activities on same resource should match the expected activities
+  /nix/store/wh88zz6r1ihcp2mm7ys1f2anp8aga6n2-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity debounces activities
+  /nix/store/wh88zz6r1ihcp2mm7ys1f2anp8aga6n2-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer addActivity adheres to the MaxActivities setting
+  /nix/store/wh88zz6r1ihcp2mm7ys1f2anp8aga6n2-go-1.25.5/share/go/src/runtime/panic.go:262
+  [PANICKED!] ActivitylogService [JustBeforeEach] with a debouncing debouncer Activities combines multiple batches
+  /nix/store/wh88zz6r1ihcp2mm7ys1f2anp8aga6n2-go-1.25.5/share/go/src/runtime/panic.go:262
+
+Ran 5 of 5 Specs in 1.008 seconds
+FAIL! -- 0 Passed | 5 Failed | 0 Pending | 0 Skipped
+--- FAIL: TestService (1.01s)
+FAIL
+FAIL	github.com/opencloud-eu/opencloud/services/activitylog/pkg/service	1.033s
+FAIL</pre>
