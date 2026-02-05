@@ -1,24 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] npmHooks: Use concatTo for better structuredAttrs handling
-Date: Thu, 05 Feb 2026 01:24:11 +0000
-Message-ID: <487095.r3754074973@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.requests-mock: fix tests
+Date: Thu, 05 Feb 2026 01:24:12 +0000
+Message-ID: <487095.patch.e1c240c003a3@nixpkgs.nixlore.dev>
 In-Reply-To: <487095@nixpkgs.nixlore.dev>
 References: <487095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487095#pullrequestreview-3754074973
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487095/commits/e1c240c003a32611e1ac4b1de7ef504f99cf10f5
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+ pkgs/development/python-modules/requests-mock/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-The PR's base branch is set to `master`, but 2053 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto d03c4f8db69c22c9603da69a8df445f78c69a522 5e5888f1d3a384ce52ef1407e91c21d998c2c8e5
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/development/python-modules/requests-mock/default.nix b/pkgs/development/python-modules/requests-mock/default.nix
+index 0f159f2a2020..0a3b3d33a087 100644
+--- a/pkgs/development/python-modules/requests-mock/default.nix
++++ b/pkgs/development/python-modules/requests-mock/default.nix
+@@ -22,6 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-6eEuMztSUVboKjyFLyIBa5FYIg0vR0VN6crop303FAE=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace tests/test_mocker.py \
++      --replace-fail assertEquals assertEqual
++  '';
++
+   build-system = [
+     setuptools
+     setuptools-scm
