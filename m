@@ -1,35 +1,43 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] npmHooks.npmInstallHook: Improve structuredAttrs support
-Date: Thu, 05 Feb 2026 01:27:28 +0000
-Message-ID: <487096.patch.05623f3d6ace@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nodejsInstallExecutabled: Improve structuresAttrs support
+Date: Thu, 05 Feb 2026 01:27:29 +0000
+Message-ID: <487096.patch.2ac63f61bfce@nixpkgs.nixlore.dev>
 In-Reply-To: <487096@nixpkgs.nixlore.dev>
 References: <487096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487096/commits/05623f3d6aceb19071965ac2b71fbf36b85d2193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487096/commits/2ac63f61bfce328534a65561e44a40ad406b799a
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so npmPruneFlags can be structured
+just use concatTo
 ---
- .../node/build-npm-package/hooks/npm-install-hook.sh         | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/no/nodejsInstallExecutables/hook.sh | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index d495caf2d048..c773eb53597d 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -22,7 +22,10 @@ npmInstallHook() {
+diff --git a/pkgs/by-name/no/nodejsInstallExecutables/hook.sh b/pkgs/by-name/no/nodejsInstallExecutables/hook.sh
+index ab2a8e372da4..760da631cd40 100644
+--- a/pkgs/by-name/no/nodejsInstallExecutables/hook.sh
++++ b/pkgs/by-name/no/nodejsInstallExecutables/hook.sh
+@@ -5,15 +5,10 @@ nodejsInstallExecutables() {
  
-     if [ ! -d "$nodeModulesPath" ]; then
-         if [ -z "${dontNpmPrune-}" ]; then
--            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} $npmPruneFlags "${npmPruneFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"; then
-+            local -a pruneFlagsArray
-+            concatTo pruneFlagsArray npmPruneFlags npmPruneFlagsArray npmFlags npmFlagsArray
+     local -r packageOut="$out/lib/node_modules/$(@jq@ --raw-output '.name' package.json)"
+ 
+-    # Based on code from Python's buildPythonPackage wrap.sh script, for
+-    # supporting both the case when makeWrapperArgs is an array and a
+-    # IFS-separated string.
+-    #
+-    # TODO: remove the string branch when __structuredAttrs are used.
+-    if [[ "${makeWrapperArgs+defined}" == "defined" && "$(declare -p makeWrapperArgs)" =~ ^'declare -a makeWrapperArgs=' ]]; then
+-        local -a user_args=("${makeWrapperArgs[@]}")
+-    else
+-        local -a user_args="(${makeWrapperArgs:-})"
++    local -a user_args=()
 +
-+            if ! npm prune --omit=dev --no-save ${npmWorkspace+--workspace=$npmWorkspace} "${pruneFlagsArray[@]}"; then
-               echo
-               echo
-               echo "ERROR: npm prune step failed"
++    if [[ -v makeWrapperArgs ]]; then
++      concatTo user_args makeWrapperArgs
+     fi
+ 
+     while IFS=" " read -ra bin; do
