@@ -1,22 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gopro-tool: move overrides to package.nix, modernize
-Date: Thu, 05 Feb 2026 15:21:27 +0000
-Message-ID: <485675.r3757785930@nixpkgs.nixlore.dev>
-In-Reply-To: <485675@nixpkgs.nixlore.dev>
-References: <485675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec-blocklist-import: init at 3.7.1
+Date: Thu, 05 Feb 2026 15:25:09 +0000
+Message-ID: <486054.rc2769746384@nixpkgs.nixlore.dev>
+In-Reply-To: <486054.rc2754295106@nixpkgs.nixlore.dev>
+References: <486054@nixpkgs.nixlore.dev> <486054.rc2754295106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485675#pullrequestreview-3757785930
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486054#discussion_r2769746384
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compared with when I last reviewed, the commit now mixes several unrelated changes. Per the [nixpkgs commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), each logical change should be split into its own commit. That keeps the history clean and makes the review process much easier. In this case, it could be separated roughly as:
+> diff --git a/nixos/modules/services/security/crowdsec-blocklist-import.nix b/nixos/modules/services/security/crowdsec-blocklist-import.nix
+> @@ -0,0 +1,275 @@
+> [...]
+> +
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        ExecStart = "${cfg.package}/bin/crowdsec-blocklist-import";
+> +
+> +        Environment = [
+> +          "PATH=\"/run/current-system/sw/bin/\"" # use the wrapped `cscli`
+> +        ];
 
-1. Moving the package into `pkgs/by-name`
-2. Enabling `strictDeps` and `structuredAttrs`
-3. Adding `passthru.tests`
-4. Updating `0-unstable-2024-04-18` → `1.18`
-
-Once that's resolved, the overall diff looks good to me. However, since the scope has grown from “move to by-name” into a broader “update and cleanup,” I'd prefer to get the maintainer's ACK before merging.
+Fixed it by using `script = `
