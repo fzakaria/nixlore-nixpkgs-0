@@ -1,18 +1,21 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: fix wordlists not available in file picker
-Date: Thu, 05 Feb 2026 11:37:50 +0000
-Message-ID: <486993.c3853064992@nixpkgs.nixlore.dev>
-In-Reply-To: <486993@nixpkgs.nixlore.dev>
-References: <486993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminneo: fix adminer devenv service when using adminneo pkg
+Date: Thu, 05 Feb 2026 11:52:34 +0000
+Message-ID: <486883.c3853149785@nixpkgs.nixlore.dev>
+In-Reply-To: <486883@nixpkgs.nixlore.dev>
+References: <486883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486993#issuecomment-3853064992
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486883#issuecomment-3853149785
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the best way forward would be to define a default: `wordlistDir ? "/usr/share/wordlists"` and for more complex scenarios like bundling it directly with the wordlists package we can do it in our home-manager module:
-https://github.com/Red-Flake/burpsuite-nix
+> Nice, this works perfectly. thx! 🙂 So I'm fine with closing the PR if you want.
 
-Let me know what you think!
+Thanks for the feedback, will do.
+
+> Not important, just fyi: I don't have a clue why devenv couldn't build your first suggestion:
+
+Well, that's a helpful error messagen ^^'. But I have to admit that using `symlinkJoin` feels hacky, I just couldn't remember the way via `overrideAttrs` yesterday.
