@@ -1,31 +1,54 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] fetchPnpmDeps: Use strictDeps and structuredAttrs
-Date: Thu, 05 Feb 2026 22:16:38 +0000
-Message-ID: <487443.patch.363ae7adb687@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] fetchPnpmDeps: Make defaults in the arg attrset
+Date: Thu, 05 Feb 2026 22:16:39 +0000
+Message-ID: <487443.patch.0950c398ceb5@nixpkgs.nixlore.dev>
 In-Reply-To: <487443@nixpkgs.nixlore.dev>
 References: <487443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443/commits/363ae7adb6878c751be59eb64aca1e96825d61f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443/commits/0950c398ceb504f681a9faf33750448bbe901261
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../node/fetch-pnpm-deps/pnpm-fetch-deps.nix           | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
-index 5e145e654b29..d62647e090d2 100644
+index d62647e090d2..bb7542091d41 100644
 --- a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
 +++ b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
-@@ -63,6 +63,8 @@ lib.extendMkDerivation {
-       "fetchPnpmDeps `fetcherVersion` is not set to a supported value (${lib.concatStringsSep ", " (map toString supportedFetcherVersions)}), see https://nixos.org/manual/nixpkgs/stable/#javascript-pnpm-fetcherVersion.";
-     {
-       name = "${pname}-pnpm-deps";
-+      strictDeps = true;
-+      __structuredAttrs = true;
+@@ -37,6 +37,9 @@ lib.extendMkDerivation {
+       prePnpmInstall ? "",
+       pnpmInstallFlags ? [ ],
+       fetcherVersion ? null,
++      nativeBuildInputs ? [ ],
++      impureEnvVars ? [ ],
++      passthru ? { },
+       ...
+     }@args:
+     let
+@@ -75,10 +78,9 @@ lib.extendMkDerivation {
+         yq
+         zstd
+       ]
+-      ++ args.nativeBuildInputs or [ ];
++      ++ nativeBuildInputs;
  
-       nativeBuildInputs = [
-         cacert
+-      impureEnvVars =
+-        lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_REGISTRY" ] ++ args.impureEnvVars or [ ];
++      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_REGISTRY" ] ++ impureEnvVars;
+ 
+       installPhase = ''
+         runHook preInstall
+@@ -176,7 +178,7 @@ lib.extendMkDerivation {
+         runHook postFixup
+       '';
+ 
+-      passthru = args.passthru or { } // {
++      passthru = passthru // {
+         inherit fetcherVersion;
+         serve = callPackage ./serve.nix {
+           inherit pnpm; # from args
