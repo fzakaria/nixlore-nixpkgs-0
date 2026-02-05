@@ -1,28 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.1.0 -> 26.2.0
-Date: Thu, 05 Feb 2026 13:24:21 +0000
-Message-ID: <486286.c3853637969@nixpkgs.nixlore.dev>
-In-Reply-To: <486286@nixpkgs.nixlore.dev>
-References: <486286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Thu, 05 Feb 2026 13:49:09 +0000
+Message-ID: <486412.c3853790233@nixpkgs.nixlore.dev>
+In-Reply-To: <486412@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486286#issuecomment-3853637969
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-3853790233
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Yash-Garg wants to merge this PR.
+> > > There should be two commits only. The first will be adding you as a maintainer, the second adding the package.
+> > 
+> > 
+> > Should I delete the pr and make a new one?
+> 
+> No, just rebase or change history another way and force push.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Yash-Garg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Yash-Garg is a maintainer of all touched packages.
-
-:x: Pull Request could not be merged (#305350)
+I squashed six commits into two. Did I do it correctly?
