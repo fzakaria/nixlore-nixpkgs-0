@@ -1,28 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.155.0 -> 0.155.2
-Date: Thu, 05 Feb 2026 00:53:58 +0000
-Message-ID: <487082.c3850489016@nixpkgs.nixlore.dev>
-In-Reply-To: <487082@nixpkgs.nixlore.dev>
-References: <487082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] wrangler: 4.61.1 -> 4.62.0
+Date: Thu, 05 Feb 2026 00:54:03 +0000
+Message-ID: <487087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487082#issuecomment-3850489016
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #486542.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 487082`
-Commit: `4f6fa86f44b495e0918e24ccbb116acd4519bbd7`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- blowfish-tools
-- hugo
+GitHub: https://github.com/NixOS/nixpkgs/pull/487087
+base-commit: abc216127a8abd74d5445e2d31118f4b5d0bd8d9
