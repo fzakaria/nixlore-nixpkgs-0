@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-cnpg: 1.28.0 -> 1.28.1
-Date: Thu, 05 Feb 2026 20:02:12 +0000
-Message-ID: <487406.patch.9a6919bf1ba5@nixpkgs.nixlore.dev>
-In-Reply-To: <487406@nixpkgs.nixlore.dev>
-References: <487406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abc-verifier: 0.61 -> 0.62
+Date: Thu, 05 Feb 2026 20:02:43 +0000
+Message-ID: <487359.rc2770923794@nixpkgs.nixlore.dev>
+In-Reply-To: <487359.patch.4e570292fb11@nixpkgs.nixlore.dev>
+References: <487359@nixpkgs.nixlore.dev> <487359.patch.4e570292fb11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487406/commits/9a6919bf1ba55d3cf7ad7e9f98c229ef4e8d4e5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487359#discussion_r2770923794
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-cnpg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/acl2/default.nix b/pkgs/development/interpreters/acl2/default.nix
+> @@ -50,6 +51,12 @@ stdenv.mkDerivation rec {
+>    libipasir = callPackage ./libipasirglucose4 { };
+>  
+>    patches = [
+> +    # The upstream fix for the input-files macro regression
+> +    (fetchpatch {
+> +      url = "https://github.com/acl2/acl2/commit/be39e7835f1c68008c17188d2f65eeaef61632fa.patch";
+> +      sha256 = "sha256-pZ/r0vlyJz7ymYfrVtHDxsLdw0M/MJStBH42ZLO7Fs4=";
 
-diff --git a/pkgs/by-name/ku/kubectl-cnpg/package.nix b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-index 4382a9bbc792..811fae0ec5be 100644
---- a/pkgs/by-name/ku/kubectl-cnpg/package.nix
-+++ b/pkgs/by-name/ku/kubectl-cnpg/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-cnpg";
--  version = "1.28.0";
-+  version = "1.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudnative-pg";
-     repo = "cloudnative-pg";
-     rev = "v${version}";
--    hash = "sha256-uIIy4zSf6ply859aHVvlujqBWpN18FLZh+Vye3fbSoY=";
-+    hash = "sha256-9NfjrVF0OtDLaGD5PPFSZcI8V3Vy/yOTm/JwnE3kMZE=";
-   };
- 
--  vendorHash = "sha256-Hl7cYZbs+rDS2+1ojgCUhLfBVGQ+ZhAApRczkUYOwVY=";
-+  vendorHash = "sha256-QNtKtHTxOgm6EbOSvA2iUE0hjltwTBNkA1mIC3N+AbM=";
- 
-   subPackages = [ "cmd/kubectl-cnpg" ];
- 
+```suggestion
+      hash = "sha256-pZ/r0vlyJz7ymYfrVtHDxsLdw0M/MJStBH42ZLO7Fs4=";
+```
+nit
