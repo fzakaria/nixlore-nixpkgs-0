@@ -1,13 +1,13 @@
-From: "andrew" <andrew@users.noreply.github.com>
+From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-pkgs: init at 0.11.0
-Date: Thu, 05 Feb 2026 18:03:21 +0000
-Message-ID: <478226.rc2770456350@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 18:19:32 +0000
+Message-ID: <478226.rc2770515164@nixpkgs.nixlore.dev>
 In-Reply-To: <478226.rc2770239973@nixpkgs.nixlore.dev>
 References: <478226@nixpkgs.nixlore.dev> <478226.rc2770239973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478226#discussion_r2770456350
-X-GitHub-Login: andrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478226#discussion_r2770515164
+X-GitHub-Login: bnjmnt4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Git subcommand for analyzing package/dependency usage in git repositories over time";
 > +    license = lib.licenses.agpl3Only;
 
-Yes the previous ruby version was agpl, the go version is MIT
+Updated. I missed this because the original repository was using AGPL3
