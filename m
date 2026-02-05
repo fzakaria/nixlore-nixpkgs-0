@@ -1,19 +1,29 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.87.0 -> 7.88.0
-Date: Thu, 05 Feb 2026 19:33:48 +0000
-Message-ID: <487041.r3759021808@nixpkgs.nixlore.dev>
-In-Reply-To: <487041@nixpkgs.nixlore.dev>
-References: <487041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Thu, 05 Feb 2026 20:10:41 +0000
+Message-ID: <486589.rc2770950812@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.patch.1fb1195f2e87@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.patch.1fb1195f2e87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487041#pullrequestreview-3759021808
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2770950812
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "forgejo-mcp";
+> +  version = "2.8.0";
+> +
+> +  src = fetchFromCodeberg {
+> +    owner = "goern";
+> +    repo = "forgejo-mcp";
+> +    rev = "v${finalAttrs.version}";
 
-Tested on aarch64-linux.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
