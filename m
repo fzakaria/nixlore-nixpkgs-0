@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistral-inference: init at 1.6.0
-Date: Thu, 05 Feb 2026 21:54:54 +0000
-Message-ID: <487034.r3759668902@nixpkgs.nixlore.dev>
-In-Reply-To: <487034@nixpkgs.nixlore.dev>
-References: <487034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: set pname
+Date: Thu, 05 Feb 2026 21:58:01 +0000
+Message-ID: <486680.merged.1770328681@nixpkgs.nixlore.dev>
+In-Reply-To: <486680@nixpkgs.nixlore.dev>
+References: <486680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487034#pullrequestreview-3759668902
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486680
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Let's test it for real before merging.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 173bf6caf5e3b397dd404188773c24c460dad222.
