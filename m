@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n Arbitrary File Write leading to RCE in n8n Merge Node
-Date: Thu, 05 Feb 2026 15:22:00 +0000
-Message-ID: <487287.closed.1770304920@nixpkgs.nixlore.dev>
-In-Reply-To: <487287@nixpkgs.nixlore.dev>
-References: <487287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.3 -> 15.5.4
+Date: Thu, 05 Feb 2026 15:22:04 +0000
+Message-ID: <487288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487287
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Bot-based backport to `release-25.11`, triggered by a label in #485115.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487288
+base-commit: 2f57fef63b521a6e6c7d863481edf8b97b56b2b4
