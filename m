@@ -1,164 +1,21 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] indilib: 2.1.6 -> 2.1.9; indi-3rdparty: 2.1.6.2 -> 2.1.9
-Date: Wed, 04 Feb 2026 23:45:44 +0000
-Message-ID: <472825.c3850297645@nixpkgs.nixlore.dev>
-In-Reply-To: <472825@nixpkgs.nixlore.dev>
-References: <472825@nixpkgs.nixlore.dev>
+Subject: Re: Support of Cyber Resilience Act
+Date: Thu, 05 Feb 2026 10:18:52 +0000
+Message-ID: <472828.c3852572101@nixpkgs.nixlore.dev>
+In-Reply-To: <472828@nixpkgs.nixlore.dev>
+References: <472828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472825#issuecomment-3850297645
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472828#issuecomment-3852572101
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The requirement also is not limited to CPEs and PURLs. For example, other identifiers fulfilling those requirements can be sufficient.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The requirement is to match vulnerabilities, the way how to achieve this / which identifier to use is implementation detail.
 
-Command: `nixpkgs-review pr 472825`
-Commit: [`b7f29318fb7bdda45d57333ed30a3eaaaf83ec88`](https://github.com/NixOS/nixpkgs/commit/b7f29318fb7bdda45d57333ed30a3eaaaf83ec88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7f29318fb7bdda45d57333ed30a3eaaaf83ec88..pull/472825/head))
-Merge: [`b4e17d5e8ec71a914db8e9274732c2ff667bfbfa`](https://github.com/NixOS/nixpkgs/commit/b4e17d5e8ec71a914db8e9274732c2ff667bfbfa)
+Once the identifier is not known to be correct, it must not get included - so from the other angle: just include identifier which are known to be correct. Once no identifier is included anymore, you can not match vulnerabilities.
 
-Logs: https://github.com/returntoreality/nixpkgs-review-gha/actions/runs/21691095063
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 56 packages built:
-
-- indi-3rdparty.indi-aagcloudwatcher-ng
-- indi-3rdparty.indi-aok
-- indi-3rdparty.indi-apogee
-- indi-3rdparty.indi-armadillo-platypus
-- indi-3rdparty.indi-asi
-- indi-3rdparty.indi-astarbox
-- indi-3rdparty.indi-astroasis
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-avalon
-- indi-3rdparty.indi-avalonud
-- indi-3rdparty.indi-beefocus
-- indi-3rdparty.indi-bresserexos2
-- indi-3rdparty.indi-celestronaux
-- indi-3rdparty.indi-dsi
-- indi-3rdparty.indi-duino
-- indi-3rdparty.indi-eqmod
-- indi-3rdparty.indi-ffmv
-- indi-3rdparty.indi-fishcamp
-- indi-3rdparty.indi-fli
-- indi-3rdparty.indi-gige
-- indi-3rdparty.indi-gphoto
-- indi-3rdparty.indi-gpio
-- indi-3rdparty.indi-gpsd
-- indi-3rdparty.indi-gpsnmea
-- indi-3rdparty.indi-inovaplx
-- indi-3rdparty.indi-limesdr
-- indi-3rdparty.indi-maxdomeii
-- indi-3rdparty.indi-mgen
-- indi-3rdparty.indi-mi
-- indi-3rdparty.indi-nexdome
-- indi-3rdparty.indi-nightscape
-- indi-3rdparty.indi-nut
-- indi-3rdparty.indi-ocs
-- indi-3rdparty.indi-orion-ssg3
-- indi-3rdparty.indi-pentax
-- indi-3rdparty.indi-playerone
-- indi-3rdparty.indi-qhy
-- indi-3rdparty.indi-qsi
-- indi-3rdparty.indi-rolloffino
-- indi-3rdparty.indi-rtklib
-- indi-3rdparty.indi-sbig
-- indi-3rdparty.indi-shelyak
-- indi-3rdparty.indi-starbook
-- indi-3rdparty.indi-starbook-ten
-- indi-3rdparty.indi-svbony
-- indi-3rdparty.indi-sx
-- indi-3rdparty.indi-talon6
-- indi-3rdparty.indi-toupbase
-- indi-3rdparty.indi-webcam
-- indi-3rdparty.indi-weewx-json
-- indi-full
-- indi-full-nonfree
-- indi-with-drivers
-- indilib
-- kstars
-- stellarium
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 55 packages built:
-
-- indi-3rdparty.indi-aagcloudwatcher-ng
-- indi-3rdparty.indi-aok
-- indi-3rdparty.indi-apogee
-- indi-3rdparty.indi-armadillo-platypus
-- indi-3rdparty.indi-asi
-- indi-3rdparty.indi-astarbox
-- indi-3rdparty.indi-astroasis
-- indi-3rdparty.indi-atik
-- indi-3rdparty.indi-avalon
-- indi-3rdparty.indi-avalonud
-- indi-3rdparty.indi-beefocus
-- indi-3rdparty.indi-bresserexos2
-- indi-3rdparty.indi-celestronaux
-- indi-3rdparty.indi-dsi
-- indi-3rdparty.indi-duino
-- indi-3rdparty.indi-eqmod
-- indi-3rdparty.indi-ffmv
-- indi-3rdparty.indi-fishcamp
-- indi-3rdparty.indi-fli
-- indi-3rdparty.indi-gige
-- indi-3rdparty.indi-gphoto
-- indi-3rdparty.indi-gpio
-- indi-3rdparty.indi-gpsd
-- indi-3rdparty.indi-gpsnmea
-- indi-3rdparty.indi-inovaplx
-- indi-3rdparty.indi-limesdr
-- indi-3rdparty.indi-maxdomeii
-- indi-3rdparty.indi-mgen
-- indi-3rdparty.indi-mi
-- indi-3rdparty.indi-nexdome
-- indi-3rdparty.indi-nightscape
-- indi-3rdparty.indi-nut
-- indi-3rdparty.indi-ocs
-- indi-3rdparty.indi-orion-ssg3
-- indi-3rdparty.indi-playerone
-- indi-3rdparty.indi-qhy
-- indi-3rdparty.indi-qsi
-- indi-3rdparty.indi-rolloffino
-- indi-3rdparty.indi-rtklib
-- indi-3rdparty.indi-sbig
-- indi-3rdparty.indi-shelyak
-- indi-3rdparty.indi-starbook
-- indi-3rdparty.indi-starbook-ten
-- indi-3rdparty.indi-svbony
-- indi-3rdparty.indi-sx
-- indi-3rdparty.indi-talon6
-- indi-3rdparty.indi-toupbase
-- indi-3rdparty.indi-webcam
-- indi-3rdparty.indi-weewx-json
-- indi-full
-- indi-full-nonfree
-- indi-with-drivers
-- indilib
-- kstars
-- stellarium
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- indi-full
-- indi-with-drivers
-- indilib
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- indi-full
-- indi-with-drivers
-- indilib
+@samueldr How do you want to match CVE which do not include a CPE but just a PURL instead? The CVE spec allows setting PURL only.
