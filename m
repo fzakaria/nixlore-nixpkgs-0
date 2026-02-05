@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-with-extensions: set pname, version
-Date: Thu, 05 Feb 2026 20:01:01 +0000
-Message-ID: <487395.closed.1770321661@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 20:01:04 +0000
+Message-ID: <487395.reopened.1770321664@nixpkgs.nixlore.dev>
 In-Reply-To: <487395@nixpkgs.nixlore.dev>
 References: <487395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
