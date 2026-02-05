@@ -1,40 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.elementary-default-settings: 8.1.0 -> 8.1.1
-Date: Thu, 05 Feb 2026 16:09:41 +0000
-Message-ID: <487320.patch.973709e2d721@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.elementary-gsettings-schemas: Add evolution-data-server
+Date: Thu, 05 Feb 2026 16:09:42 +0000
+Message-ID: <487320.patch.dc083cc952ee@nixpkgs.nixlore.dev>
 In-Reply-To: <487320@nixpkgs.nixlore.dev>
 References: <487320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487320/commits/973709e2d7218c921cf7512fd5b9056da8702cec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487320/commits/dc083cc952ee38c88bc419155670513355808438
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/default-settings/compare/8.1.0...8.1.1
+https://github.com/elementary/default-settings/commit/e91cdb0f4ba80cb09d823fbfa5556e3473c76997
 ---
- .../desktop/elementary-default-settings/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../pantheon/desktop/elementary-gsettings-schemas/default.nix   | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
-index dba91d295408..1e2ee79dfba9 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+index 345ebfa20fb3..1b9945ca77be 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-gsettings-schemas/default.nix
+@@ -8,6 +8,7 @@
+   gnome-settings-daemon,
+   gtk3,
+   elementary-dock,
++  evolution-data-server,
+   gsettings-desktop-schemas,
+   extraGSettingsOverrides ? "",
+   extraGSettingsOverridePackages ? [ ],
+@@ -19,6 +20,7 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "elementary-default-settings";
--  version = "8.1.0";
-+  version = "8.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "default-settings";
--    rev = version;
--    sha256 = "sha256-GUq7kXaidzvqbyeVh4ihcxRqZXOzZO3WMXEe8lf477I=";
-+    tag = version;
-+    hash = "sha256-eH8bnfncyBMD7qPkdBy3zSBb79s1ALDLM58wae9hzPg=";
-   };
- 
-   nativeBuildInputs = [
+   gsettingsOverridePackages = [
+     elementary-dock
++    evolution-data-server
+     gnome-settings-daemon
+     gala
+     gsettings-desktop-schemas
