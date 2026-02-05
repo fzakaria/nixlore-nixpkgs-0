@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "andrew" <andrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] git-pkgs: init at 0.11.0
-Date: Thu, 05 Feb 2026 17:10:19 +0000
-Message-ID: <478226.c3855005106@nixpkgs.nixlore.dev>
-In-Reply-To: <478226@nixpkgs.nixlore.dev>
-References: <478226@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 18:03:21 +0000
+Message-ID: <478226.rc2770456350@nixpkgs.nixlore.dev>
+In-Reply-To: <478226.rc2770239973@nixpkgs.nixlore.dev>
+References: <478226@nixpkgs.nixlore.dev> <478226.rc2770239973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478226#issuecomment-3855005106
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478226#discussion_r2770456350
+X-GitHub-Login: andrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems 0.11.6 was recently released, can you bump the version here?
+> diff --git a/pkgs/by-name/gi/git-pkgs/package.nix b/pkgs/by-name/gi/git-pkgs/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +      --fish <($out/bin/git-pkgs completion fish) \
+> +      --zsh <($out/bin/git-pkgs completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/git-pkgs/git-pkgs";
+> +    description = "Git subcommand for analyzing package/dependency usage in git repositories over time";
+> +    license = lib.licenses.agpl3Only;
+
+Yes the previous ruby version was agpl, the go version is MIT
