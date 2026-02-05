@@ -1,46 +1,40 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jenkins-job-builder: 6.4.1 -> 6.4.4
-Date: Thu, 05 Feb 2026 09:11:10 +0000
-Message-ID: <487173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins-job-builder: 6.4.1 -> 6.4.4
+Date: Thu, 05 Feb 2026 09:11:11 +0000
+Message-ID: <487173.patch.97a8ceb48bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <487173@nixpkgs.nixlore.dev>
+References: <487173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487173/commits/97a8ceb48bc6521983b405e89661c1fcba83d369
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487173
-base-commit: 898c266d16db167ec16ce39ac4c8ebc54441976e
+ .../python-modules/jenkins-job-builder/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
+index 3f4c2cb1fc92..fcb9bab4db5b 100644
+--- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
++++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "jenkins-job-builder";
+-  version = "6.4.2";
+-  format = "setuptools";
++  version = "6.4.4";
++  pyproject = true;
+ 
+   build-system = [ setuptools ];
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-G+DVRd6o3GwTdFNnJkotIidrxexJZSdgCGXTA4KnJJA=";
++    hash = "sha256-7PpCDpe3KLRpt+R/Nu+qxdDxLKWVqTiCPK3j+nNaum8=";
+   };
+ 
+   postPatch = ''
