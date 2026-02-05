@@ -1,42 +1,32 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apko is vulnerable to path traversal in apko dirFS which allows filesystem writes outside base
-Date: Thu, 05 Feb 2026 15:02:45 +0000
-Message-ID: <487265@nixpkgs.nixlore.dev>
+Subject: Wagtail has improper permission handling on admin preview endpoints
+Date: Thu, 05 Feb 2026 15:02:50 +0000
+Message-ID: <487266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487266
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25121](https://nvd.nist.gov/vuln/detail/CVE-2026-25121)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0093)
-- affected package maintainers: cc @emilylange, @developer-guy, @06kellyjac
+- [CVE-2026-25517](https://nvd.nist.gov/vuln/detail/CVE-2026-25517)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0094)
+- affected package maintainers: cc @sephii
 
 ## Description
 
-apko allows users to build and publish OCI container images built from apk packages. From version 0.14.8 to before 1.1.1, a path traversal vulnerability was discovered in apko's dirFS filesystem abstraction. An attacker who can supply a malicious APK package (e.g., via a compromised or typosquatted repository) could create directories or symlinks outside the intended installation root. The MkdirAll, Mkdir, and Symlink methods in pkg/apk/fs/rwosfs.go use filepath.Join() without validating that the resulting path stays within the base directory. This issue has been patched in version 1.1.1.
-
-CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+Wagtail is an open source content management system built on Django. Prior to versions 6.3.6, 7.0.4, 7.1.3, 7.2.2, and 7.3, due to a missing permission check on the preview endpoints, a user with access to the Wagtail admin and knowledge of a model's fields can craft a form submission to obtain a preview rendering of any page, snippet or site setting object for which previews are enabled, consisting of any data of the user's choosing. The existing data of the object itself is not exposed, but depending on the nature of the template being rendered, this may expose other database contents that would otherwise only be accessible to users with edit access over the model. The vulnerability is not exploitable by an ordinary site visitor without access to the Wagtail admin. This issue has been patched in versions 6.3.6, 7.0.4, 7.1.3, 7.2.2, and 7.3.
 
 Affected packages
-- `apko` (0.30.22@nixos-25.11, 1.0.5@nixos-unstable)
+- `python312Packages.wagtail` (7.2@nixos-25.11)
+- `python313Packages.wagtail` (7.2@nixos-25.11, 7.2.1@nixos-unstable)
+- `python314Packages.wagtail` (7.2.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/chainguard-dev/apko/security/advisories/GHSA-5g94-c2wx-8pxw
-Upstream patch: https://github.com/chainguard-dev/apko/commit/d8b7887a968a527791b3c591ae83928cb49a9f14
+Upstream advisory: https://github.com/wagtail/wagtail/security/advisories/GHSA-4qvv-g3vr-m348
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487265
+GitHub: https://github.com/NixOS/nixpkgs/issues/487266
