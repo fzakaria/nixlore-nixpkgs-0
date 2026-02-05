@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.5.0 -> 5.5.1
-Date: Thu, 05 Feb 2026 22:53:13 +0000
-Message-ID: <487451.merged.1770331993@nixpkgs.nixlore.dev>
-In-Reply-To: <487451@nixpkgs.nixlore.dev>
-References: <487451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Thu, 05 Feb 2026 22:54:41 +0000
+Message-ID: <487435.merged.1770332081@nixpkgs.nixlore.dev>
+In-Reply-To: <487435@nixpkgs.nixlore.dev>
+References: <487435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487451
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487435
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d955263949136299d481fea749ca6d145678dc49.
+Merged into master as 558eea35d8a078e43fd8794f2b3c29a95354edbb.
