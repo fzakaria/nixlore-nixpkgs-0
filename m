@@ -1,89 +1,55 @@
-From: "Lin Jian" <me@linj.tech>
+From: "MasterEvarior" <MasterEvarior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-{settings-daemon,shell,control-center}: fix duplicated sinks
-Date: Thu, 05 Feb 2026 07:52:12 +0000
-Message-ID: <487154.patch.1dee87202dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <487154@nixpkgs.nixlore.dev>
-References: <487154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 1.5.1 -> 1.6.0
+Date: Thu, 05 Feb 2026 07:58:39 +0000
+Message-ID: <487056.c3851649698@nixpkgs.nixlore.dev>
+In-Reply-To: <487056@nixpkgs.nixlore.dev>
+References: <487056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487154/commits/1dee87202dbe3691385e0aaae331184f8f1075ec
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487056#issuecomment-3851649698
+X-GitHub-Login: MasterEvarior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This cherry-picks a commit to fix libgnome-volume-control#39.
----
- pkgs/by-name/gn/gnome-control-center/package.nix  | 10 ++++++++++
- pkgs/by-name/gn/gnome-settings-daemon/package.nix |  9 +++++++++
- pkgs/by-name/gn/gnome-shell/package.nix           |  9 +++++++++
- 3 files changed, 28 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 2d84429ee513..e76f7ea14188 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   stdenv,
-   replaceVars,
-+  fetchpatch,
-   accountsservice,
-   adwaita-icon-theme,
-   blueprint-compiler,
-@@ -89,6 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
-       inherit glibc tzdata shadow;
-       inherit cups networkmanagerapplet;
-     })
-+
-+    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
-+    (fetchpatch {
-+      name = "fix-duplicated-virtual-sinks.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
-+      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/gvc/";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-index d7930ca5a4c0..d6458bdcbe1a 100644
---- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-+++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
-@@ -66,6 +66,15 @@ stdenv.mkDerivation (finalAttrs: {
-       stripLen = 1;
-       extraPrefix = "subprojects/gvc/";
-     })
-+
-+    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
-+    (fetchpatch {
-+      name = "fix-duplicated-virtual-sinks.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
-+      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/gvc/";
-+    })
-   ];
- 
-   depsBuildBuild = [
-diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
-index 3ffad3a901a7..bb45efa6a830 100644
---- a/pkgs/by-name/gn/gnome-shell/package.nix
-+++ b/pkgs/by-name/gn/gnome-shell/package.nix
-@@ -120,6 +120,15 @@ stdenv.mkDerivation (finalAttrs: {
-       stripLen = 1;
-       extraPrefix = "subprojects/gvc/";
-     })
-+
-+    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
-+    (fetchpatch {
-+      name = "fix-duplicated-virtual-sinks.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
-+      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
-+      stripLen = 1;
-+      extraPrefix = "subprojects/gvc/";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487056`
+Commit: [`afc6529874e7b0b23d9f009adfdaf95a90b41046`](https://github.com/NixOS/nixpkgs/commit/afc6529874e7b0b23d9f009adfdaf95a90b41046) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afc6529874e7b0b23d9f009adfdaf95a90b41046..pull/487056/head))
+Merge: [`a2a0a671e99f1caf01b080a13dd8ce897bf7cd55`](https://github.com/NixOS/nixpkgs/commit/a2a0a671e99f1caf01b080a13dd8ce897bf7cd55)
+
+Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/21702867673
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- harper
+- vscode-extensions.elijah-potter.harper
