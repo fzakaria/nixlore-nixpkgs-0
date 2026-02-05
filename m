@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatekeeper: 3.21.0 -> 3.21.1
-Date: Thu, 05 Feb 2026 01:22:42 +0000
-Message-ID: <487093.patch.4f1e51fffabc@nixpkgs.nixlore.dev>
-In-Reply-To: <487093@nixpkgs.nixlore.dev>
-References: <487093@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openssl_3.6.0_=E2=86=92_3.6.1?=
+Date: Thu, 05 Feb 2026 01:22:55 +0000
+Message-ID: <487094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487093/commits/4f1e51fffabca01fb4f52d2d132b2f600040e555
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487094
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gatekeeper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ga/gatekeeper/package.nix b/pkgs/by-name/ga/gatekeeper/package.nix
-index c6f041d2e2c5..21fe3df940a4 100644
---- a/pkgs/by-name/ga/gatekeeper/package.nix
-+++ b/pkgs/by-name/ga/gatekeeper/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "gatekeeper";
--  version = "3.21.0";
-+  version = "3.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "gatekeeper";
-     tag = "v${version}";
--    hash = "sha256-lnnV5JhaBH2hZFSWUJPewmPpOmBFvUZwrbY/NSbap48=";
-+    hash = "sha256-KzddaF334jhrIyJlfU2iTGBi+Oi67PK2dkIBkHk8oLY=";
-   };
- 
-   vendorHash = null;
+- Unstable (26.05)
+
+### Package name
+
+openssl
+
+### Upstream version
+
+3.6.1
+
+### Nixpkgs version
+
+3.6.0
+
+### Changelog
+
+https://github.com/openssl/openssl/releases/tag/openssl-3.6.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@thillux 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [ ] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487094
