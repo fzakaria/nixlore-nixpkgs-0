@@ -1,27 +1,22 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/n8n: package n8n runners and enable them in the module
-Date: Thu, 05 Feb 2026 20:53:10 +0000
-Message-ID: <485285.rc2771107977@nixpkgs.nixlore.dev>
-In-Reply-To: <485285.patch.f8ec773b6058@nixpkgs.nixlore.dev>
-References: <485285@nixpkgs.nixlore.dev> <485285.patch.f8ec773b6058@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 20:58:55 +0000
+Message-ID: <485285.r3759223541@nixpkgs.nixlore.dev>
+In-Reply-To: <485285@nixpkgs.nixlore.dev>
+References: <485285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485285#discussion_r2771107977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485285#pullrequestreview-3759223541
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
-> @@ -123,26 +161,213 @@ in
-> [...]
-> +            and take precedence over common environment variables.
-> +
-> +            See <https://docs.n8n.io/hosting/configuration/environment-variables/task-runners/#javascript-task-runner-configuration>.
-> +          '';
-> +        };
-> +      };
-> +
-> +      python = {
+Thanks!
 
-Can we deduplicate the python and javascript options? If there will be task runners in other languages, this can get hard to maintain.
+I appreciate the testing section and will try it out later :)
+(I'm slightly short on time and don't have `boot.enableContainers = true` set)
+
+This is my first pass review, I've only glanced at the module. Overall it looks good, but I'll read the n8n to understand what is actually needed for task runners.
+
+Can you please split your changes into multiple commits? Each package (or package update) could be separate commits and since the NixOS module diff is quite big, perhaps refactors like the env partitioning can be a new commit. (Extracting the packages to separate PRs would be nice and could result in a quicker merge, but it's not a hard request from me.)
