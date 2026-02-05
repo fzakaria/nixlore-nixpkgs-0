@@ -1,51 +1,48 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.dataspell: 2025.3.1 -> 2025.3.2
+Subject: [PATCH 0/1] hello-cpp: set pname, version=0.0.1
 Date: Thu, 05 Feb 2026 16:51:27 +0000
-Message-ID: <487124.c3854898156@nixpkgs.nixlore.dev>
-In-Reply-To: <487124@nixpkgs.nixlore.dev>
-References: <487124@nixpkgs.nixlore.dev>
+Message-ID: <487344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487124#issuecomment-3854898156
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487344
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Related: https://github.com/NixOS/nixpkgs/issues/485742
 
-Command: `nixpkgs-review pr 487124`
-Commit: [`51e522afa85f7af123c3c69794f871db645150e3`](https://github.com/NixOS/nixpkgs/commit/51e522afa85f7af123c3c69794f871db645150e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51e522afa85f7af123c3c69794f871db645150e3..pull/487124/head))
-Merge: [`8136cd9a38ce245f5653cd8f72fdf962b448bd9e`](https://github.com/NixOS/nixpkgs/commit/8136cd9a38ce245f5653cd8f72fdf962b448bd9e)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21720176742
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.dataspell
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.dataspell
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.dataspell
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- jetbrains.dataspell
+GitHub: https://github.com/NixOS/nixpkgs/pull/487344
+base-commit: cb10e635338f8025597b742269f07a7b8a3739b3
