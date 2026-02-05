@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-extensions: set pname, version
-Date: Thu, 05 Feb 2026 20:01:04 +0000
-Message-ID: <487395.reopened.1770321664@nixpkgs.nixlore.dev>
-In-Reply-To: <487395@nixpkgs.nixlore.dev>
-References: <487395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: 0.21.0 -> 0.22.0
+Date: Thu, 05 Feb 2026 20:02:07 +0000
+Message-ID: <487185.merged.1770321727@nixpkgs.nixlore.dev>
+In-Reply-To: <487185@nixpkgs.nixlore.dev>
+References: <487185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487395
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487185
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as f523176e68c2cb6bad6381c08632ffcc8cfa58bc.
