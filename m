@@ -1,41 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drafolin" <drafolin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wkg: 0.13.0 -> 0.14.0
-Date: Thu, 05 Feb 2026 21:03:08 +0000
-Message-ID: <487417.patch.8a4495546d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <487417@nixpkgs.nixlore.dev>
-References: <487417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tonearm: init at 1.2.0
+Date: Thu, 05 Feb 2026 21:03:25 +0000
+Message-ID: <487418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487417/commits/8a4495546d7ae17a2c2bd4a499f5b6ec087810ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487418
+X-GitHub-Login: drafolin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wk/wkg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added tonearm to nix packages
 
-diff --git a/pkgs/by-name/wk/wkg/package.nix b/pkgs/by-name/wk/wkg/package.nix
-index 7c9dccb8dd73..1b677d44571b 100644
---- a/pkgs/by-name/wk/wkg/package.nix
-+++ b/pkgs/by-name/wk/wkg/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wkg";
--  version = "0.13.0";
-+  version = "0.14.0";
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-pkg-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6adUBw3jtmEq1y+hdnE7EBMgF5KChXr2MtOiSEPi1Ao=";
-+    hash = "sha256-nFPfDVs/C7GtmLKy4V+ECsZvsABNfaxR3iDbDrnlMek=";
-   };
- 
--  cargoHash = "sha256-BAHdOrLrSspSN1WsCtglCOQebI39zw6Byj9EgvU3onA=";
-+  cargoHash = "sha256-KfF9VePqkWVdDU5C8b7x9u+uXPnrO5wVxQQZz8eJ4vM=";
- 
-   # A large number of tests require Internet access in order to function.
-   doCheck = false;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487418
+base-commit: e1487cf35045d0b565b67fdfdbc5b4ed4fb1ddfb
