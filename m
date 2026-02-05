@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] atuin-desktop: 0.2.11 -> 0.2.19
-Date: Thu, 05 Feb 2026 19:24:48 +0000
-Message-ID: <487330.c3855752324@nixpkgs.nixlore.dev>
-In-Reply-To: <487330@nixpkgs.nixlore.dev>
-References: <487330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.drag: init at 0-unstable-2025-08-29
+Date: Thu, 05 Feb 2026 19:25:19 +0000
+Message-ID: <487240.c3855755389@nixpkgs.nixlore.dev>
+In-Reply-To: <487240@nixpkgs.nixlore.dev>
+References: <487240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487330#issuecomment-3855752324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487240#issuecomment-3855755389
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Adda0 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Adda0 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Command: `nixpkgs-review pr 487240`
+Commit: `48f64511fcee95532ac6cdd8e3a45be515f4c040`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.drag
