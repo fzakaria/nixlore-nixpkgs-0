@@ -1,72 +1,46 @@
-From: "wxt" <3264117476@qq.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnote: 0.15.1 -> 0.16.0
-Date: Thu, 05 Feb 2026 09:03:12 +0000
-Message-ID: <487171.patch.7235e9c773f5@nixpkgs.nixlore.dev>
-In-Reply-To: <487171@nixpkgs.nixlore.dev>
-References: <487171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bilibili: 1.17.4-1 -> 1.17.5-1
+Date: Thu, 05 Feb 2026 09:03:23 +0000
+Message-ID: <487172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487171/commits/7235e9c773f542b842b0f9f8569b0ab17937e6cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487172
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnote/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/dn/dnote/package.nix b/pkgs/by-name/dn/dnote/package.nix
-index 87e65f1f5cd0..2a4e15380060 100644
---- a/pkgs/by-name/dn/dnote/package.nix
-+++ b/pkgs/by-name/dn/dnote/package.nix
-@@ -15,20 +15,25 @@
- 
- buildGoModule rec {
-   pname = "dnote";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "dnote";
-     repo = "dnote";
-     tag = "cli-v${version}";
--    hash = "sha256-2vVopuFf9bx8U3+U4wznC/9nlLtan+fU5v9HUCEI1R4=";
-+    hash = "sha256-so86Pit8/JeO/qwoOCZp8gY/E/HwhiDi6nzye2AM33A=";
-   };
- 
-+  postPatch = ''
-+    # This is not used and compile error
-+    rm -rf pkg/e2e
-+  '';
-+
-   npmDeps = fetchNpmDeps {
-     inherit version src;
-     pname = "${pname}-webui";
-     sourceRoot = "${src.name}/pkg/server/assets";
--    hash = "sha256-gUr8ptPsE7uw/F52CZi1P2L7eLgGiELEz6tI+fwAN0I=";
-+    hash = "sha256-yq55iO3Svqbjah9HdWfSicJISNEipxUkNDD1KJ7ZUhY=";
-   };
- 
-   overrideModAttrs = oldAttrs: {
-@@ -94,17 +99,14 @@ buildGoModule rec {
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/dnote-cli
--    mv $out/bin/migrate $out/bin/dnote-migrate
-     mv $out/bin/server $out/bin/dnote-server
--    mv $out/bin/templates $out/bin/dnote-templates
-+    mv $out/bin/schema $out/bin/dnote-schema
-     mv $out/bin/watcher $out/bin/dnote-watcher
-   '';
- 
--  checkFlags = [
--    "-p 1"
--  ];
-+  checkFlags = [ "-p 1" ];
- 
--  vendorHash = "sha256-4mP5z3ZVlHYhItRjkbXvcOxVm6PuZ6viL2GHqzCH9tA=";
-+  vendorHash = "sha256-PExF+1SWcCROmthzo1e8Y7zqhW780GufYe35l0FRhxY=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487172
+base-commit: b6e654e8e6ee33b70eeff14e8985bed306cc0181
