@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.51.0 -> 2.52.0
-Date: Thu, 05 Feb 2026 21:05:31 +0000
-Message-ID: <487018.r3759465779@nixpkgs.nixlore.dev>
-In-Reply-To: <487018@nixpkgs.nixlore.dev>
-References: <487018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tracearr: init at 2.5.1
+Date: Thu, 05 Feb 2026 21:07:10 +0000
+Message-ID: <486972.c3856208744@nixpkgs.nixlore.dev>
+In-Reply-To: <486972@nixpkgs.nixlore.dev>
+References: <486972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487018#pullrequestreview-3759465779
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486972#issuecomment-3856208744
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Looks like `mainProgram` and `changelog` in the meta block got missed somewhere in the refactors. I'll give it a test on my machine as well.
