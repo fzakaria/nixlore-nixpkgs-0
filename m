@@ -1,27 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.drag: init at 0-unstable-2025-08-29
-Date: Thu, 05 Feb 2026 19:25:19 +0000
-Message-ID: <487240.c3855755389@nixpkgs.nixlore.dev>
-In-Reply-To: <487240@nixpkgs.nixlore.dev>
-References: <487240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction: fix build by disabling a test
+Date: Thu, 05 Feb 2026 19:25:29 +0000
+Message-ID: <487335.r3758984669@nixpkgs.nixlore.dev>
+In-Reply-To: <487335@nixpkgs.nixlore.dev>
+References: <487335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487240#issuecomment-3855755389
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487335#pullrequestreview-3758984669
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487240`
-Commit: `48f64511fcee95532ac6cdd8e3a45be515f4c040`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.drag
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
