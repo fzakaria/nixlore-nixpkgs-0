@@ -1,31 +1,87 @@
-From: "nicegamer7" <nicegamer7@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ente-web: 1.2.22 -> 1.3.10
-Date: Wed, 04 Feb 2026 23:42:58 +0000
-Message-ID: <482769.rc2766432115@nixpkgs.nixlore.dev>
-In-Reply-To: <482769.rc2766130463@nixpkgs.nixlore.dev>
-References: <482769@nixpkgs.nixlore.dev> <482769.rc2766130463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.klayout: 0.30.4.post1 -> 0.30.5
+Date: Thu, 05 Feb 2026 02:30:24 +0000
+Message-ID: <482632.c3850733199@nixpkgs.nixlore.dev>
+In-Reply-To: <482632@nixpkgs.nixlore.dev>
+References: <482632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482769#discussion_r2766432115
-X-GitHub-Login: nicegamer7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482632#issuecomment-3850733199
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -19,43 +25,74 @@
-> [...]
-> +    # just a wrapper that tries to download the actual binary
-> +    ''
-> +      substituteInPlace \
-> +        packages/wasm/package.json \
-> +        --replace-fail "wasm-pack " ${lib.escapeShellArg "${wasm-pack}/bin/wasm-pack "}
-> +    ''
-> +    # Replace hardcoded ente.io urls if desired
-> +    (lib.optionalString (enteMainUrl != null) ''
+Ok, I updated nix.conf:
+```
+max-jobs = 8
+cores = 0
+```
+and configured Cachix.
 
-I see. I think I took this idea from another package... so something like this might be living in nixpkgs somewhere. 
+Running
+```
+nixpkgs-review pr 482632 --checkout commit
+```
+a few times to make sure Cachix is used, revealed a XCircuit error that was already fixed upstream so I added the fix.
+Finally, I got:
 
-I actually did this because I was under the impression that the double single quote strings are trimmed for excess whitespace, so I thought concatenating them wouldn't work.
+## `nixpkgs-review` result
 
-Also I saw a `getBin` or `getExecutable` function recently (something along those lines). Should I be using that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 482632 --checkout commit`
+Commit: `ecbac368e4ba258debb8bbd899afca570c9b8c60`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 47 packages built:
+
+- atopile (python313Packages.atopile)
+- atopile.dist (python313Packages.atopile.dist)
+- fritzing
+- interactive-html-bom
+- interactive-html-bom.dist
+- kicad
+- kicad-small
+- kicad-testing
+- kicad-testing-small
+- kicad-unstable
+- kicad-unstable-small
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- lctime
+- lctime.dist
+- libngspice
+- librelane
+- librelane.dist
+- ngspice
+- python313Packages.gdsfactory
+- python313Packages.gdsfactory.dist
+- python313Packages.kfactory
+- python313Packages.kfactory.dist
+- python313Packages.kicad
+- python313Packages.kicadcliwrapper
+- python313Packages.kicadcliwrapper.dist
+- python313Packages.klayout
+- python313Packages.klayout.dist
+- python313Packages.pcbnewtransition
+- python313Packages.pcbnewtransition.dist
+- python313Packages.pyspice
+- python313Packages.pyspice.dist
+- python314Packages.atopile
+- python314Packages.atopile.dist
+- python314Packages.kicad
+- python314Packages.kicadcliwrapper
+- python314Packages.kicadcliwrapper.dist
+- python314Packages.klayout
+- python314Packages.klayout.dist
+- python314Packages.pcbnewtransition
+- python314Packages.pcbnewtransition.dist
+- python314Packages.pyspice
+- python314Packages.pyspice.dist
+- qucs-s
+- xcircuit
