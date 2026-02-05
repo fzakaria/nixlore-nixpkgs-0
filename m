@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frescobaldi: 3.3.0 -> 4.0.4, switch to qt6
-Date: Thu, 05 Feb 2026 19:26:53 +0000
-Message-ID: <487224.c3855763699@nixpkgs.nixlore.dev>
-In-Reply-To: <487224@nixpkgs.nixlore.dev>
-References: <487224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2026-01-13 -> 0-unstable-2026-02-05
+Date: Thu, 05 Feb 2026 19:29:45 +0000
+Message-ID: <487368.merged.1770319785@nixpkgs.nixlore.dev>
+In-Reply-To: <487368@nixpkgs.nixlore.dev>
+References: <487368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487224#issuecomment-3855763699
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could default it false and override on use in frescobaldi/package.nix, iirc that's allowed with frescobaldi not being in the python-packages set but not very confident on that.
-
-Doesn't feel necessary to me though, could see if anyone else has input there.
+Merged into master as da0cca2bf959a846f26f599aa8b13af6cdd7a829.
