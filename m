@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] sftpgo: 2.7.6 -> 2.8.0
-Date: Thu, 05 Feb 2026 16:52:17 +0000
-Message-ID: <487343.patch.79669b95b9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] mackup: 0.11.3 -> 0.11.4
+Date: Thu, 05 Feb 2026 16:52:18 +0000
+Message-ID: <487343.patch.96a96b86a2e5@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/79669b95b9ab993dce34d555eb97e719c2dd9ea1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/96a96b86a2e5ae32b550591a3592e79c93f63e9b
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sf/sftpgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mackup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sf/sftpgo/package.nix b/pkgs/by-name/sf/sftpgo/package.nix
-index 057504699c9a..9a815d824018 100644
---- a/pkgs/by-name/sf/sftpgo/package.nix
-+++ b/pkgs/by-name/sf/sftpgo/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "sftpgo";
--  version = "2.7.6";
-+  version = "2.8.0";
+diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
+index 8c7992231855..f7fb8b5095a1 100644
+--- a/pkgs/by-name/ma/mackup/package.nix
++++ b/pkgs/by-name/ma/mackup/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mackup";
+-  version = "0.11.3";
++  version = "0.11.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "drakkan";
-     repo = "sftpgo";
-     tag = "v${version}";
--    hash = "sha256-BuCKn6Y0ORBKPYPqf8gCOr9/i+f2wv0/SnnumP6XpBs=";
-+    hash = "sha256-L8cX+h3dNIYV+XI2Pr6rvM/pU/TYHQOaPVSFIhT8LMg=";
+     owner = "lra";
+     repo = "mackup";
+     rev = "${finalAttrs.version}";
+-    hash = "sha256-RwAvb/uMMuDzogIVq2kKpYf4Zd2UfztjHD9qiMs94NE=";
++    hash = "sha256-VgtHZwORkia52/bB1w/hH38FFpbsgpRFO1/RVLP1U5M=";
    };
  
--  vendorHash = "sha256-iIpYKuHkLB7wzpTIgz9W2L7bnVHvs21ich8omsc0J+c=";
-+  vendorHash = "sha256-OO7f4Hkrp1A0GcslGhe52/ebvCQHBgqU6TQK98KBAlk=";
- 
-   ldflags = [
-     "-s"
+   postPatch = ''
