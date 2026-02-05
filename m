@@ -1,54 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rauthy: 0.34.2 -> 0.34.3
-Date: Thu, 05 Feb 2026 02:51:59 +0000
-Message-ID: <487112.patch.8fd6caefe4fd@nixpkgs.nixlore.dev>
-In-Reply-To: <487112@nixpkgs.nixlore.dev>
-References: <487112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraqm: 0.10.3 -> 0.10.4
+Date: Thu, 05 Feb 2026 02:53:01 +0000
+Message-ID: <487097.c3850784060@nixpkgs.nixlore.dev>
+In-Reply-To: <487097@nixpkgs.nixlore.dev>
+References: <487097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487112/commits/8fd6caefe4fd402bd9a82feab1f63400b407c2b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487097#issuecomment-3850784060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rauthy/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@sifmelcara wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-index b71b7e440dee..4277dd469d50 100644
---- a/pkgs/by-name/ra/rauthy/package.nix
-+++ b/pkgs/by-name/ra/rauthy/package.nix
-@@ -13,19 +13,19 @@
-   lld,
- }:
- let
--  version = "0.34.2";
-+  version = "0.34.3";
-   pname = "rauthy";
- 
-   src = fetchFromGitHub {
-     owner = "sebadob";
-     repo = "rauthy";
-     tag = "v${version}";
--    hash = "sha256-h7Nd17l/BR7p+b+9AqX8IYf0mfcc9QI9LQnR2cBc2s4=";
-+    hash = "sha256-ey6y/EGmz/80s0nbxsk6li9KCJV5IAtBp5QqAj7a6R0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src pname version;
--    hash = "sha256-jhli1axBU/UV6k5apxbE7g9+F6dsHzY30/QKSgJ22Ws=";
-+    hash = "sha256-mkIHup/6aA9QDPlekhdZiXWryhetsJMxl3HAXsabACQ=";
-   };
- 
-   # Wasm modules are needed to build the frontend and are part of the main Rust repo.
-@@ -77,7 +77,7 @@ let
-       "-p2"
-     ];
- 
--    npmDepsHash = "sha256-pfrT2cXZWOetoquaMMNslo8nTy9DBornLCp48pGHRIM=";
-+    npmDepsHash = "sha256-N/tFwQNWMudFtetIKfirXDvWH3CfRwjdpBcxkXZsVig=";
- 
-     preBuild = ''
-       mkdir -p ./src/wasm/
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: sifmelcara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sifmelcara is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging) for merge (#306934)
