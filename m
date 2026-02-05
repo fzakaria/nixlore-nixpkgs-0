@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yosys: 0.61 -> 0.62
-Date: Thu, 05 Feb 2026 15:08:34 +0000
-Message-ID: <487272.patch.41c6b26e0fdc@nixpkgs.nixlore.dev>
-In-Reply-To: <487272@nixpkgs.nixlore.dev>
-References: <487272@nixpkgs.nixlore.dev>
+Subject: n8n Vulnerable to Command Injection in Community Package Installation
+Date: Thu, 05 Feb 2026 15:08:40 +0000
+Message-ID: <487273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487272/commits/41c6b26e0fdc3345aa0317ed4fabe3abe710bb30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487273
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/yosys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-21893](https://nvd.nist.gov/vuln/detail/CVE-2026-21893)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0100)
 
-diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-index ee43be1a537a..915812d9f7d0 100644
---- a/pkgs/by-name/yo/yosys/package.nix
-+++ b/pkgs/by-name/yo/yosys/package.nix
-@@ -64,13 +64,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yosys";
--  version = "0.61";
-+  version = "0.62";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo = "yosys";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p7QewbeJtJRRkqYqWW1QzIe71OR5LD+0qsHHgl/cq2w=";
-+    hash = "sha256-FzvdjdAURB5iCkGwsYY6A2wP/Je/IW4AOd4kVOEOeVc=";
-     fetchSubmodules = true;
-   };
- 
+## Description
+
+n8n is an open source workflow automation platform. From version 0.187.0 to before 1.120.3, a command injection vulnerability was identified in n8n’s community package installation functionality. The issue allowed authenticated users with administrative permissions to execute arbitrary system commands on the n8n host under specific conditions. This issue has been patched in version 1.120.3.
+
+Affected packages
+- `n8n` (1.123.11@nixos-25.11, 2.4.6@nixos-unstable)
+
+## Additional comment
+```
+Fixed in https://github.com/NixOS/nixpkgs/pull/477990 (25.11) and https://github.com/NixOS/nixpkgs/pull/477422 (unstable)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487273
