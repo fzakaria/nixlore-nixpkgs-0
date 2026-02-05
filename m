@@ -1,8 +1,8 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] whosthere: fix version display, add shell completions
-Date: Thu, 05 Feb 2026 10:55:28 +0000
-Message-ID: <487197.closed.1770288928@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 10:55:32 +0000
+Message-ID: <487197.reopened.1770288932@nixpkgs.nixlore.dev>
 In-Reply-To: <487197@nixpkgs.nixlore.dev>
 References: <487197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
