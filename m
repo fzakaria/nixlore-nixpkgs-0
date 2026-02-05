@@ -1,51 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beszel: 0.18.2 -> 0.18.3
-Date: Thu, 05 Feb 2026 22:16:49 +0000
-Message-ID: <487444.patch.c592e23b8474@nixpkgs.nixlore.dev>
-In-Reply-To: <487444@nixpkgs.nixlore.dev>
-References: <487444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPnpmDeps: to extendMkDerivation, structuredAttrs, pname & version
+Date: Thu, 05 Feb 2026 22:16:52 +0000
+Message-ID: <487443.c3856587423@nixpkgs.nixlore.dev>
+In-Reply-To: <487443@nixpkgs.nixlore.dev>
+References: <487443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487444/commits/c592e23b8474be8984b0fe9315d78bc5896f4e70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443#issuecomment-3856587423
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beszel/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
-index 5d87c316e8fd..bf90aba94d43 100644
---- a/pkgs/by-name/be/beszel/package.nix
-+++ b/pkgs/by-name/be/beszel/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule rec {
-   pname = "beszel";
--  version = "0.18.2";
-+  version = "0.18.3";
- 
-   src = fetchFromGitHub {
-     owner = "henrygd";
-     repo = "beszel";
-     tag = "v${version}";
--    hash = "sha256-7jXhlstGuQc3EP4fm5k9FD22nge0ecXVZAk8mXdyKc0=";
-+    hash = "sha256-/rFVH3kWf9OB3/iJNOARG85y1WH03hW8LvsIRzq1vnU=";
-   };
- 
-   webui = buildNpmPackage {
-@@ -48,10 +48,10 @@ buildGoModule rec {
- 
-     sourceRoot = "${src.name}/internal/site";
- 
--    npmDepsHash = "sha256-Ks78fCJeHoLCImkyEHo1fSRJqIOEEvL6Zyydpy5LlTw=";
-+    npmDepsHash = "sha256-509/n5OH4z6LZH+jlmDLl2DlqKrD7M5ajtalmF/4n1o=";
-   };
- 
--  vendorHash = "sha256-OnCX/0DGtkcACuWxGfIreS6SSx9dKq+feWKSymtkABs=";
-+  vendorHash = "sha256-O5gFpQ90AQFSAidPTWPrODZ4LWuwrOMpzEH/8HrjBig=";
- 
-   preBuild = ''
-     mkdir -p internal/site/dist
+Unsure if this needs to point at staging. We shall see.
