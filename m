@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: update meta.homepage/changelog
-Date: Wed, 04 Feb 2026 23:59:39 +0000
-Message-ID: <486260.merged.1770249579@nixpkgs.nixlore.dev>
-In-Reply-To: <486260@nixpkgs.nixlore.dev>
-References: <486260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.61.1 -> 4.62.0
+Date: Thu, 05 Feb 2026 00:01:22 +0000
+Message-ID: <486542.c3850339333@nixpkgs.nixlore.dev>
+In-Reply-To: <486542@nixpkgs.nixlore.dev>
+References: <486542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486260
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486542#issuecomment-3850339333
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe12a6b21df7e782b38d8f5587cdf5d3e29e944.
+@NixOS/nixpkgs-merge-bot merge
