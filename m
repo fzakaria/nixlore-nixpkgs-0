@@ -1,46 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] android-cli: 1.1.16919734 -> 1.1.17123800
-Date: Thu, 05 Feb 2026 16:52:30 +0000
-Message-ID: <487343.patch.728b63235ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] protobuf_37: init at 37.0
+Date: Thu, 05 Feb 2026 16:52:31 +0000
+Message-ID: <487343.patch.f13cceed08b8@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/728b63235ccb4ac78dc1d3c4225f42e8877247e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/f13cceed08b834512bc984191ae722e1dd738383
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/protocolbuffers/protobuf/compare/v36.2...v37.0
 
-diff --git a/pkgs/by-name/an/android-cli/package.nix b/pkgs/by-name/an/android-cli/package.nix
-index 28f453e4daaa..c69c9b8e5618 100644
---- a/pkgs/by-name/an/android-cli/package.nix
-+++ b/pkgs/by-name/an/android-cli/package.nix
-@@ -9,19 +9,19 @@
- }:
+Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v37.0
+---
+ pkgs/development/libraries/protobuf/37.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix            | 2 ++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/37.nix
+
+diff --git a/pkgs/development/libraries/protobuf/37.nix b/pkgs/development/libraries/protobuf/37.nix
+new file mode 100644
+index 000000000000..50ccb5cf2cbf
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/37.nix
+@@ -0,0 +1,9 @@
++{ callPackage, ... }@args:
++
++callPackage ./generic.nix (
++  {
++    version = "37.0";
++    hash = "sha256-2n1Iz7TkbwMCZZBRxKCIfv5HPEaZffS4KV25E9oS4R8=";
++  }
++  // args
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b81ae5b6b9a9..12ca86f3d728 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5906,6 +5906,7 @@ with pkgs;
  
- let
--  version = "1.1.16919734";
-+  version = "1.1.17123800";
-   platformData = {
-     x86_64-linux = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/linux_x86_64/android-cli";
--      hash = "sha256-mAN4Td8k1GmZKe7OUZ/6iwZq+pork71YdJs8bSyq7uw=";
-+      hash = "sha256-E1Dk8YIBW4M/Xp6AynzejRT59geNEQ1E+++HshVWyT8=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/linux_arm64/android-cli";
--      hash = "sha256-qmCxPQ7yLmci3oVn4GbOYDtasRFX2jsh162I7v4gTD0=";
-+      hash = "sha256-quCFDc/fdTB7ynD2+U3/+3WuvaNEH8TRnfrrHsBrRtw=";
-     };
-     aarch64-darwin = fetchurl {
-       url = "https://dl.google.com/android/cli/${version}/darwin_arm64/android-cli";
--      hash = "sha256-tVnIuHNztDvTtLukVkyICJgcG3S8fhiqQfVb9q88P1s=";
-+      hash = "sha256-sE4Mpa2cqavV7zNqnPZZmSrCNEHQ6v76Akegq9eKzoM=";
-     };
-   };
- 
+   inherit
+     ({
++      protobuf_37 = callPackage ../development/libraries/protobuf/37.nix { };
+       protobuf_36 = callPackage ../development/libraries/protobuf/36.nix { };
+       protobuf_35 = callPackage ../development/libraries/protobuf/35.nix { };
+       protobuf_34 = callPackage ../development/libraries/protobuf/34.nix { };
+@@ -5926,6 +5927,7 @@ with pkgs;
+         abseil-cpp = abseil-cpp_202103;
+       };
+     })
++    protobuf_37
+     protobuf_36
+     protobuf_35
+     protobuf_34
