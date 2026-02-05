@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runn: 1.2.0 -> 1.3.0
-Date: Thu, 05 Feb 2026 19:11:33 +0000
-Message-ID: <487385.patch.38be298d89ec@nixpkgs.nixlore.dev>
-In-Reply-To: <487385@nixpkgs.nixlore.dev>
-References: <487385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaookctl: 0-unstable-2026-01-13 -> 0-unstable-2026-02-05
+Date: Thu, 05 Feb 2026 19:13:46 +0000
+Message-ID: <487368.r3758925013@nixpkgs.nixlore.dev>
+In-Reply-To: <487368@nixpkgs.nixlore.dev>
+References: <487368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487385/commits/38be298d89ec7ac7d15225affdc1bb6c7b9f3d9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487368#pullrequestreview-3758925013
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ru/runn/package.nix b/pkgs/by-name/ru/runn/package.nix
-index bb8bab72812c..ddba8128ee62 100644
---- a/pkgs/by-name/ru/runn/package.nix
-+++ b/pkgs/by-name/ru/runn/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runn";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "runn";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rwKz/jFkmB7F4CoeRPgCBCvls3ovEdp907G3NzcY9tY=";
-+    hash = "sha256-hDPXYGKDTvVFyMU08OeIxp70w9gimgY9qp9j38Ea5bc=";
-   };
- 
--  vendorHash = "sha256-XFPiTyOoFfbfkhE/UekulsUc2lwoVJskO8ZxcBmiOU0=";
-+  vendorHash = "sha256-gLemeaNAmFVm9Ld2b3QTjdlKMye0TpKVSuQHj0ToMN4=";
- 
-   subPackages = [ "cmd/runn" ];
- 
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
