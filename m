@@ -1,42 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] gogcli: 0.48.2 -> 0.48.3
-Date: Thu, 05 Feb 2026 16:51:57 +0000
-Message-ID: <487343.patch.edf20e8bfb0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] gokrazy: 0-unstable-2026-11-28 -> 0-unstable-2026-12-03
+Date: Thu, 05 Feb 2026 16:51:58 +0000
+Message-ID: <487343.patch.8b4498518038@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/edf20e8bfb0c3835635d973a0dcb572eb545f48d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/8b449851803846dc6e76ee9a0fa16ad2e9d3661b
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gogcli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/gokrazy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/go/gogcli/package.nix b/pkgs/by-name/go/gogcli/package.nix
-index fa44aa8fe5f4..88e720d0b20f 100644
---- a/pkgs/by-name/go/gogcli/package.nix
-+++ b/pkgs/by-name/go/gogcli/package.nix
+diff --git a/pkgs/by-name/go/gokrazy/package.nix b/pkgs/by-name/go/gokrazy/package.nix
+index 6bdb664e381a..07948a9eac78 100644
+--- a/pkgs/by-name/go/gokrazy/package.nix
++++ b/pkgs/by-name/go/gokrazy/package.nix
 @@ -7,16 +7,16 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "gogcli";
--  version = "0.48.2";
-+  version = "0.48.3";
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "gokrazy";
+-  version = "0-unstable-2026-11-28";
++  version = "0-unstable-2026-12-03";
  
    src = fetchFromGitHub {
-     owner = "openclaw";
-     repo = "gogcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M6Dt5IzpWPbjrJ0Iryeub0l5uCMCxzeyiw1u0drKOK8=";
-+    hash = "sha256-nxEKqIr4bjzxsM7xMl6wdvgl5TONPkVy+KS2/zh8w+0=";
+     owner = "gokrazy";
+     repo = "tools";
+-    rev = "b4ef2ac2af212632a9e6ca98f81802a346fd6f11";
+-    hash = "sha256-XA9kMdfX1YRnXRQa2OgckUFuBVeKea+L55PE1GHbZM8=";
++    rev = "0f250056ba65aefcf3cb78b39e2c30e5d0925ba4";
++    hash = "sha256-Ju9Ap3m8EI95zb/R3vQvjhU4/8222V5TGYJdSXknnrQ=";
    };
  
--  vendorHash = "sha256-ZDKRGXRFfjMp1z/aV4gBjmHY8AjCfFU3Ath8t4bwjNA=";
-+  vendorHash = "sha256-lEBAVLdjfEqE9s/E2rVxtnFaptO7+wwiPHxhR8ltO+8=";
+-  vendorHash = "sha256-ybPt8ZhbBQ/MGVUc/gnwCEeD0UW4DiXj6LOw5WKprjc=";
++  vendorHash = "sha256-zd9jBCspfLFUhIHnOrqbuxGoJAIgDmBuQuLf3mSlSRg=";
  
-   subPackages = [ "cmd/gog" ];
- 
+   ldflags = [
+     "-s"
