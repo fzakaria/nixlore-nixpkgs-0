@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-meet{,-frontend}: 1.3.0 -> 1.5.0
-Date: Thu, 05 Feb 2026 17:11:23 +0000
-Message-ID: <487350.merged.1770311483@nixpkgs.nixlore.dev>
-In-Reply-To: <487350@nixpkgs.nixlore.dev>
-References: <487350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.timetagger: 26.1.1 -> 26.1.3
+Date: Thu, 05 Feb 2026 17:12:30 +0000
+Message-ID: <487276.merged.1770311550@nixpkgs.nixlore.dev>
+In-Reply-To: <487276@nixpkgs.nixlore.dev>
+References: <487276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487350
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487276
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 722b26ad4774d85400f6eed646b77e6a36fe8a26.
+Merged into master as caec997dbd8ac754194ae15f59d0504c9285fb6b.
