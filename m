@@ -1,27 +1,40 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Theoretical i18n XSS in mediawiki.page.preview.js when a page has multiple protection levels
-Date: Thu, 05 Feb 2026 15:37:18 +0000
-Message-ID: <487305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adafruit-ampy: modernize derivation, use pep517, use hash
+Date: Thu, 05 Feb 2026 15:38:33 +0000
+Message-ID: <487300.c3854456367@nixpkgs.nixlore.dev>
+In-Reply-To: <487300@nixpkgs.nixlore.dev>
+References: <487300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487305
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487300#issuecomment-3854456367
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-67483](https://nvd.nist.gov/vuln/detail/CVE-2025-67483)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0124)
-- affected package maintainers: cc @SuperSandro2000, @gshipunov, @tanneberger, @astro
+## `nixpkgs-review` result
 
-## Description
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files resources/src/mediawiki.Page.Preview.Js.
+Command: `nixpkgs-review pr 487300`
+Commit: [`912ac616eb36d04afb598323b95057f4f936f21e`](https://github.com/NixOS/nixpkgs/commit/912ac616eb36d04afb598323b95057f4f936f21e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/912ac616eb36d04afb598323b95057f4f936f21e..pull/487300/head))
+Merge: [`b05782d98457f6f40d3c3a6912192aafbd722a1f`](https://github.com/NixOS/nixpkgs/commit/b05782d98457f6f40d3c3a6912192aafbd722a1f)
 
-This issue affects MediaWiki: from * before 1.43.6, 1.44.3, 1.45.1.
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21717614142
 
-Affected packages
-- `mediawiki` (1.43.5@nixos-25.05, 1.45.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487305
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
