@@ -1,19 +1,29 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
-Date: Thu, 05 Feb 2026 16:06:42 +0000
-Message-ID: <486700.r3758041577@nixpkgs.nixlore.dev>
-In-Reply-To: <486700@nixpkgs.nixlore.dev>
-References: <486700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.25 -> 2.1.31
+Date: Thu, 05 Feb 2026 16:17:18 +0000
+Message-ID: <486834.c3854709650@nixpkgs.nixlore.dev>
+In-Reply-To: <486834@nixpkgs.nixlore.dev>
+References: <486834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#pullrequestreview-3758041577
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486834#issuecomment-3854709650
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-this PR looks very very good overall. nice work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-i will say, the upstream code is just straight-up vibe-coded. personally, I wouldn't want vibe-coded software running on my machines, but I guess every person has to make their own decisions.
+Command: `nixpkgs-review pr 486834`
+Commit: `b0b16445f145e4322d312b102a71e8feefdaf26f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
