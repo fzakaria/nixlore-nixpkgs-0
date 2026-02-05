@@ -1,15 +1,15 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] js8call: replace with js8call-improved
-Date: Thu, 05 Feb 2026 17:19:20 +0000
-Message-ID: <486609.c3855049944@nixpkgs.nixlore.dev>
-In-Reply-To: <486609@nixpkgs.nixlore.dev>
-References: <486609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaleway-cli: 2.51.0 -> 2.52.0
+Date: Thu, 05 Feb 2026 17:19:46 +0000
+Message-ID: <487018.c3855051833@nixpkgs.nixlore.dev>
+In-Reply-To: <487018@nixpkgs.nixlore.dev>
+References: <487018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486609#issuecomment-3855049944
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487018#issuecomment-3855051833
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mattmelling @sarcasticadmin I'd be happy to have your feedback.
+@NixOS/nixpkgs-merge-bot merge
