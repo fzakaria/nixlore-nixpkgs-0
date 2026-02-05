@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] neovim-unwrapped: 0.11.5 -> 0.11.6
-Date: Thu, 05 Feb 2026 22:28:24 +0000
-Message-ID: <487295.r3759781141@nixpkgs.nixlore.dev>
-In-Reply-To: <487295@nixpkgs.nixlore.dev>
-References: <487295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torcs: make it build on hydra, clean up derivation
+Date: Thu, 05 Feb 2026 22:28:31 +0000
+Message-ID: <487209.c3856683843@nixpkgs.nixlore.dev>
+In-Reply-To: <487209@nixpkgs.nixlore.dev>
+References: <487209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487295#pullrequestreview-3759781141
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487209#issuecomment-3856683843
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+CI flaking, but otherwise should be good to go now. Thanks to you both for speedy reviews!
