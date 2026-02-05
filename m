@@ -1,31 +1,17 @@
-From: "Bruno Hoffmann" <0xbruno.hoffmann@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/crowdsec: Add use of lib.getExe to cat call
-Date: Thu, 05 Feb 2026 21:11:15 +0000
-Message-ID: <487422.patch.881d48d486d7@nixpkgs.nixlore.dev>
-In-Reply-To: <487422@nixpkgs.nixlore.dev>
-References: <487422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.geequlim.godot-tools: 2.6.0 -> 2.6.1
+Date: Thu, 05 Feb 2026 21:11:23 +0000
+Message-ID: <487252.r3759489959@nixpkgs.nixlore.dev>
+In-Reply-To: <487252@nixpkgs.nixlore.dev>
+References: <487252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487422/commits/881d48d486d7a92f00adc3991cb0595cb3dc3208
-X-GitHub-Login: Robotix-00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487252#pullrequestreview-3759489959
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/crowdsec.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-index 7d89659f5dd1..78d861604dad 100644
---- a/nixos/modules/services/security/crowdsec.nix
-+++ b/nixos/modules/services/security/crowdsec.nix
-@@ -602,7 +602,7 @@ in
-       ++ lib.optionals (cfg.settings.console.tokenFile != null) [
-         ''
-           if [ ! -e "${cfg.settings.console.tokenFile}" ]; then
--            ${lib.getExe cscli} console enroll "$(cat ${cfg.settings.console.tokenFile})" --name ${cfg.name}
-+            ${lib.getExe cscli} console enroll "$(${lib.getExe' pkgs.coreutils "cat"} ${cfg.settings.console.tokenFile})" --name ${cfg.name}
-           fi
-         ''
-       ];
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
