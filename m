@@ -1,52 +1,18 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adafruit-ampy: modernize derivation, use pep517, use hash
-Date: Thu, 05 Feb 2026 15:31:50 +0000
-Message-ID: <487300.patch.cb580c85bbe3@nixpkgs.nixlore.dev>
-In-Reply-To: <487300@nixpkgs.nixlore.dev>
-References: <487300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] neovim-unwrapped: 0.11.5 -> 0.11.6
+Date: Thu, 05 Feb 2026 15:32:00 +0000
+Message-ID: <487295.r3757841810@nixpkgs.nixlore.dev>
+In-Reply-To: <487295@nixpkgs.nixlore.dev>
+References: <487295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487300/commits/cb580c85bbe3397a21368b9039ede28df4a895a8
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487295#pullrequestreview-3757841810
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adafruit-ampy/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adafruit-ampy/package.nix b/pkgs/by-name/ad/adafruit-ampy/package.nix
-index 19158a050969..e3a2e8308ebc 100644
---- a/pkgs/by-name/ad/adafruit-ampy/package.nix
-+++ b/pkgs/by-name/ad/adafruit-ampy/package.nix
-@@ -1,24 +1,24 @@
- {
-   lib,
--  python3,
-+  python3Packages,
-   fetchPypi,
- }:
- 
--python3.pkgs.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "adafruit-ampy";
-   version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "f4cba36f564096f2aafd173f7fbabb845365cc3bb3f41c37541edf98b58d3976";
-+    hash = "sha256-9Mujb1ZAlvKq/Rc/f7q7hFNlzDuz9Bw3VB7fmLWNOXY=";
-   };
- 
--  build-system = with python3.pkgs; [
-+  build-system = with python3Packages; [
-     setuptools
-   ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
-     click
-     python-dotenv
-     pyserial
+The PR's base branch is set to `release-25.11`, and this PR causes 503 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
+If it does not cause a mass rebuild, this message can be ignored.
