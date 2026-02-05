@@ -1,56 +1,101 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [Backport release-25.11] various: use finalAttrs
-Date: Thu, 05 Feb 2026 08:32:45 +0000
-Message-ID: <487163@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] cadical: use finalAttrs
+Date: Thu, 05 Feb 2026 08:32:46 +0000
+Message-ID: <487163.patch.8e16234ae06f@nixpkgs.nixlore.dev>
+In-Reply-To: <487163@nixpkgs.nixlore.dev>
+References: <487163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163/commits/8e16234ae06f253803fdaaf5b5aa7660194b6e17
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Warning
-
-This will *most likely* conflict with the normal package updates being backported.
-
-I think it is worth it though.
-
-Let's see what my CI run tells us about this patchset.
-
-(And thanks to the original contributor at https://github.com/NixOS/nixpkgs/pull/486938 - @chrjabs :heart: )
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 95b818aef4928a61bdc842f442ffb1eac1963cbb)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487163
-base-commit: ce8d7e361f2a0555e8454ebad45018f675f0724d
+ pkgs/by-name/ca/cadical/package.nix | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cadical/package.nix b/pkgs/by-name/ca/cadical/package.nix
+index 8cca4752544c..141a161f379c 100644
+--- a/pkgs/by-name/ca/cadical/package.nix
++++ b/pkgs/by-name/ca/cadical/package.nix
+@@ -7,21 +7,21 @@
+   version ? "2.2.0",
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "cadical";
+   inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "arminbiere";
+     repo = "cadical";
+-    rev = "rel-${version}";
++    rev = "rel-${finalAttrs.version}";
+     hash =
+       {
+         "2.2.0" = "sha256-6O0lz0YJzk1eJblQ0/f9PnSYqD8WoendIZioQiGUpCg=";
+         "2.1.3" = "sha256-W3kO+6nVzkmJXyHJU+NZWP0oatK3gon4EWF1/03rgL4=";
+         "2.0.0" = "sha256-qoeEM9SdpuFuBPeQlCzuhPLcJ+bMQkTUTGiT8QdU8rc=";
+       }
+-      .${version};
++      .${finalAttrs.version};
+   };
+ 
+   outputs = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+   pkgconfigItems = [
+     (makePkgconfigItem {
+       name = "cadical";
+-      inherit version;
++      inherit (finalAttrs) version;
+       cflags = [ "-I\${includedir}" ];
+       libs = [
+         "-L\${libdir}"
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+         includedir = "@includedir@";
+         libdir = "@libdir@";
+       };
+-      inherit (meta) description;
++      inherit (finalAttrs.meta) description;
+     })
+   ];
+ 
+@@ -63,10 +63,12 @@ stdenv.mkDerivation rec {
+     substituteInPlace makefile.in --replace-fail "ar rc" '$(AR) rc'
+   ''
+   # Racy/flaky tests that sometimes spontaneously combust on darwin.
+-  + lib.optionalString (stdenv.hostPlatform.isDarwin && (lib.versionAtLeast version "2.1.1")) ''
+-    substituteInPlace test/api/run.sh --replace-fail 'run parcompwrite' ""
+-    substituteInPlace test/api/run.sh --replace-fail 'run example_tracer' ""
+-  '';
++  +
++    lib.optionalString (stdenv.hostPlatform.isDarwin && (lib.versionAtLeast finalAttrs.version "2.1.1"))
++      ''
++        substituteInPlace test/api/run.sh --replace-fail 'run parcompwrite' ""
++        substituteInPlace test/api/run.sh --replace-fail 'run example_tracer' ""
++      '';
+ 
+   # the configure script is not generated by autotools and does not accept the
+   # arguments that the default configurePhase passes like --prefix and --libdir
+@@ -88,8 +90,8 @@ stdenv.mkDerivation rec {
+     install -Dm0644 src/cadical.hpp "$dev/include/cadical/cadical.hpp"
+     install -Dm0644 src/tracer.hpp "$dev/include/cadical/tracer.hpp"
+     install -Dm0644 build/libcadical.a "$lib/lib/libcadical.a"
+-    mkdir -p "$out/share/doc/${pname}/"
+-    install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}/"
++    mkdir -p "$out/share/doc/${finalAttrs.pname}/"
++    install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${finalAttrs.pname}/"
+ 
+     runHook postInstall
+   '';
+@@ -101,4 +103,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.mit;
+     homepage = "https://fmv.jku.at/cadical/";
+   };
+-}
++})
