@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
-Date: Thu, 05 Feb 2026 08:31:57 +0000
-Message-ID: <486997.c3851863500@nixpkgs.nixlore.dev>
-In-Reply-To: <486997@nixpkgs.nixlore.dev>
-References: <486997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: fix wordlists not available in file picker
+Date: Thu, 05 Feb 2026 08:37:10 +0000
+Message-ID: <486993.c3851898838@nixpkgs.nixlore.dev>
+In-Reply-To: <486993@nixpkgs.nixlore.dev>
+References: <486993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#issuecomment-3851863500
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486993#issuecomment-3851898838
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine; but there are now dangling staging.nix references?
+I think hardcoding spesific dirs is a bit arbitrarry. wouldnt it be better to expose an empty by default attr like `wordlistDirs ? []` ?
