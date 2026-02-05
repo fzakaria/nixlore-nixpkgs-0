@@ -1,17 +1,18 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.221.5 -> 0.222.2
-Date: Thu, 05 Feb 2026 11:23:49 +0000
-Message-ID: <487011.c3852984210@nixpkgs.nixlore.dev>
-In-Reply-To: <487011@nixpkgs.nixlore.dev>
-References: <487011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: fix wordlists not available in file picker
+Date: Thu, 05 Feb 2026 11:37:50 +0000
+Message-ID: <486993.c3853064992@nixpkgs.nixlore.dev>
+In-Reply-To: <486993@nixpkgs.nixlore.dev>
+References: <486993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487011#issuecomment-3852984210
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486993#issuecomment-3853064992
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to be fixed by [zed-industries/zed#48280](https://github.com/zed-industries/zed/pull/48280)
+I guess the best way forward would be to define a default: `wordlistDir ? "/usr/share/wordlists"` and for more complex scenarios like bundling it directly with the wordlists package we can do it in our home-manager module:
+https://github.com/Red-Flake/burpsuite-nix
 
-I tried doing a patch file for https://github.com/zed-industries/zed/blob/main/crates/title_bar/Cargo.toml, where I add the remote with tests but it did not work, let me try it again and see
+Let me know what you think!
