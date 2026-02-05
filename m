@@ -1,389 +1,527 @@
 From: "Ashley Mensah" <ashleyamo982@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nixos/netbird: add relay server module
-Date: Thu, 05 Feb 2026 18:04:02 +0000
-Message-ID: <487367.patch.e553447c272f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] nixos/netbird: expand management server options
+Date: Thu, 05 Feb 2026 18:04:03 +0000
+Message-ID: <487367.patch.5e5258caad33@nixpkgs.nixlore.dev>
 In-Reply-To: <487367@nixpkgs.nixlore.dev>
 References: <487367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367/commits/e553447c272fad5edfd60c4c744d588ad8b0569e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367/commits/5e5258caad33831608e69e7e4cd3dc06c5c98dd6
 X-GitHub-Login: shuuri-labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a minimal relay server module with correct CLI flags matching
-upstream netbird/relay/cmd/root.go:
-- Use --enable-stun (not --stun)
-- Use --stun-ports (plural, comma-separated, not singular)
-- Use LoadCredential + NB_AUTH_SECRET env var for secret handling
-  instead of passing secrets via CLI args visible in /proc
+Add relay, database backend, TLS, and embedded IDP support to the
+management server module:
 
-Also update server.nix to import the relay module and add useRelay /
-relayAuthSecretFile orchestration options.
+- Relay: relayAddresses, relaySecretFile options with secret handling
+  via _secret pattern in generated config
+- Database: store.engine (sqlite/postgres/mysql) with dsnFile options
+  for postgres and mysql, plus assertions
+- TLS: letsencrypt.domain, certFile, certKey with assertions
+- Embedded IDP: minimal idp.embedded.enable toggle that switches
+  IdpManagerConfig.ManagerType to "integrated" and provides default
+  ProviderConfig; customization via freeform settings
+- singleAccountMode: restructured into singleAccountMode.enable/domain
+  with backwards-compat aliases for the old singleAccountModeDomain
+  and disableSingleAccountMode options
+- Privacy: hardcode --disable-geolite-update in ExecStart
 ---
- .../services/networking/netbird/relay.nix     | 250 ++++++++++++++++++
- .../services/networking/netbird/server.nix    |  50 +++-
- 2 files changed, 298 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/networking/netbird/relay.nix
+ .../networking/netbird/management.nix         | 336 +++++++++++++++---
+ 1 file changed, 283 insertions(+), 53 deletions(-)
 
-diff --git a/nixos/modules/services/networking/netbird/relay.nix b/nixos/modules/services/networking/netbird/relay.nix
-new file mode 100644
-index 000000000000..ff0a2ac08bd4
---- /dev/null
-+++ b/nixos/modules/services/networking/netbird/relay.nix
-@@ -0,0 +1,250 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
-+
-+let
-+  inherit (lib)
-+    concatStringsSep
-+    getExe'
-+    mkEnableOption
-+    mkIf
-+    mkMerge
-+    mkOption
-+    mkPackageOption
+diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
+index 8d65e2e20aa6..db35678b2d98 100644
+--- a/nixos/modules/services/networking/netbird/management.nix
++++ b/nixos/modules/services/networking/netbird/management.nix
+@@ -17,6 +17,8 @@ let
+     mkOption
+     mkPackageOption
+     optional
 +    optionals
-+    ;
-+
-+  inherit (lib.types)
-+    bool
-+    listOf
++    optionalAttrs
+     recursiveUpdate
+     ;
+ 
+@@ -24,6 +26,8 @@ let
+     bool
+     enum
+     listOf
 +    nullOr
-+    enum
 +    path
-+    port
-+    str
-+    ;
-+
-+  inherit (utils) escapeSystemdExecArgs;
-+
-+  cfg = config.services.netbird.server.relay;
-+  stateDir = "/var/lib/netbird-relay";
-+in
-+
-+{
-+  options.services.netbird.server.relay = {
-+    enable = mkEnableOption "NetBird Relay Server";
-+
-+    package = mkPackageOption pkgs "netbird" { };
-+
-+    port = mkOption {
-+      type = port;
-+      default = 33080;
-+      description = ''
-+        Port the relay server listens on.
-+        When behind nginx (enableNginx), this is the internal port that nginx proxies to.
-+      '';
+     port
+     str
+     ;
+@@ -59,6 +63,12 @@ let
+       TimeBasedCredentials = false;
+     };
+ 
++    Relay = {
++      Addresses = cfg.relayAddresses;
++      CredentialsTTL = "24h";
++      Secret = if cfg.relaySecretFile != null then { _secret = cfg.relaySecretFile; } else "";
 +    };
 +
-+    exposedAddress = mkOption {
-+      type = str;
-+      description = ''
-+        The public URL where clients can reach this relay server.
-+        This is advertised to clients via the management server.
-+      '';
-+      example = "rels://relay.example.com:443";
-+    };
-+
-+    authSecretFile = mkOption {
-+      type = path;
-+      description = ''
-+        Path to a file containing the relay authentication secret.
-+        The file should contain only the raw secret value.
-+        This must match the relaySecretFile configured in the management server.
-+      '';
-+    };
-+
-+    logLevel = mkOption {
-+      type = enum [
-+        "panic"
-+        "fatal"
-+        "error"
-+        "warn"
-+        "info"
-+        "debug"
-+        "trace"
+     Signal = {
+       Proto = "https";
+       URI = "${cfg.domain}:443";
+@@ -75,7 +85,17 @@ let
+     Datadir = "${stateDir}/data";
+     DataStoreEncryptionKey = "very-insecure-key";
+     StoreConfig = {
+-      Engine = "sqlite";
++      Engine = cfg.store.engine;
++    }
++    // optionalAttrs (cfg.store.engine == "postgres" && cfg.store.postgres.dsnFile != null) {
++      DataSourcePath = {
++        _secret = cfg.store.postgres.dsnFile;
++      };
++    }
++    // optionalAttrs (cfg.store.engine == "mysql" && cfg.store.mysql.dsnFile != null) {
++      DataSourcePath = {
++        _secret = cfg.store.mysql.dsnFile;
++      };
+     };
+ 
+     HttpConfig = {
+@@ -84,22 +104,39 @@ let
+       OIDCConfigEndpoint = cfg.oidcConfigEndpoint;
+     };
+ 
+-    IdpManagerConfig = {
+-      ManagerType = "none";
+-      ClientConfig = {
+-        Issuer = "";
+-        TokenEndpoint = "";
+-        ClientID = "netbird";
+-        ClientSecret = "";
+-        GrantType = "client_credentials";
+-      };
+-
+-      ExtraConfig = { };
+-      Auth0ClientCredentials = null;
+-      AzureClientCredentials = null;
+-      KeycloakClientCredentials = null;
+-      ZitadelClientCredentials = null;
+-    };
++    IdpManagerConfig =
++      if cfg.idp.embedded.enable then
++        {
++          ManagerType = "integrated";
++          ClientConfig = {
++            Issuer = "https://${cfg.domain}/oauth2";
++            TokenEndpoint = "";
++            ClientID = "netbird";
++            ClientSecret = "";
++            GrantType = "client_credentials";
++          };
++          ExtraConfig = { };
++          Auth0ClientCredentials = null;
++          AzureClientCredentials = null;
++          KeycloakClientCredentials = null;
++          ZitadelClientCredentials = null;
++        }
++      else
++        {
++          ManagerType = "none";
++          ClientConfig = {
++            Issuer = "";
++            TokenEndpoint = "";
++            ClientID = "netbird";
++            ClientSecret = "";
++            GrantType = "client_credentials";
++          };
++          ExtraConfig = { };
++          Auth0ClientCredentials = null;
++          AzureClientCredentials = null;
++          KeycloakClientCredentials = null;
++          ZitadelClientCredentials = null;
++        };
+ 
+     DeviceAuthorizationFlow = {
+       Provider = "none";
+@@ -126,6 +163,28 @@ let
+         UseIDToken = false;
+       };
+     };
++  }
++  // optionalAttrs cfg.idp.embedded.enable {
++    ProviderConfig = {
++      Issuer = "https://${cfg.domain}/oauth2";
++      Storage = {
++        Type = "sqlite3";
++        File = "${stateDir}/idp.db";
++      };
++      DashboardRedirectURIs = [
++        "https://${cfg.domain}/nb-auth"
++        "https://${cfg.domain}/nb-silent-auth"
 +      ];
-+      default = "info";
-+      description = "Log level for the relay server.";
++      CLIRedirectURIs = [
++        "http://localhost:53000/"
++        "http://localhost:54000/"
++      ];
++      Owner = {
++        Email = "";
++        Password = "";
++        Username = "";
++      };
 +    };
+   };
+ 
+   managementConfig = recursiveUpdate defaultSettings cfg.settings;
+@@ -136,6 +195,33 @@ let
+ in
+ 
+ {
++  imports = [
++    (lib.mkRenamedOptionModule
++      [
++        "services"
++        "netbird"
++        "server"
++        "management"
++        "singleAccountModeDomain"
++      ]
++      [
++        "services"
++        "netbird"
++        "server"
++        "management"
++        "singleAccountMode"
++        "domain"
++      ]
++    )
++    (lib.mkRemovedOptionModule [
++      "services"
++      "netbird"
++      "server"
++      "management"
++      "disableSingleAccountMode"
++    ] "Use services.netbird.server.management.singleAccountMode.enable = false instead.")
++  ];
 +
-+    stun = {
+   options.services.netbird.server.management = {
+     enable = mkEnableOption "Netbird Management Service";
+ 
+@@ -165,14 +251,24 @@ in
+       description = "Domain used for peer resolution.";
+     };
+ 
+-    singleAccountModeDomain = mkOption {
+-      type = str;
+-      default = "netbird.selfhosted";
+-      description = ''
+-        Enables single account mode.
+-        This means that all the users will be under the same account grouped by the specified domain.
+-        If the installation has more than one account, the property is ineffective.
+-      '';
++    singleAccountMode = {
 +      enable = mkOption {
 +        type = bool;
 +        default = true;
 +        description = ''
-+          Enable the embedded STUN server.
-+          This provides STUN functionality alongside the relay server.
++          Enable single account mode where all users are grouped under a single account.
++          If the installation already has more than one account, this setting is ineffective.
 +        '';
 +      };
 +
-+      ports = mkOption {
-+        type = listOf port;
-+        default = [ 3478 ];
-+        description = "UDP ports for the embedded STUN server.";
++      domain = mkOption {
++        type = str;
++        default = "netbird.selfhosted";
++        description = ''
++          Domain used to group users in single account mode.
++          Only used when `singleAccountMode.enable` is true.
++        '';
 +      };
-+    };
-+
-+    openFirewall = mkOption {
-+      type = bool;
-+      default = false;
-+      description = ''
-+        Whether to open the relay and STUN ports in the firewall.
-+      '';
-+    };
-+
-+    enableNginx = mkEnableOption "Nginx reverse-proxy for the relay server";
-+
-+    domain = mkOption {
-+      type = nullOr str;
-+      default = null;
-+      description = "Domain name for nginx virtual host configuration.";
-+    };
-+
-+    extraOptions = mkOption {
+     };
+ 
+     disableAnonymousMetrics = mkOption {
+@@ -181,15 +277,6 @@ in
+       description = "Disables push of anonymous usage metrics to NetBird.";
+     };
+ 
+-    disableSingleAccountMode = mkOption {
+-      type = bool;
+-      default = false;
+-      description = ''
+-        If set to true, disables single account mode.
+-        The `singleAccountModeDomain` property will be ignored and every new user will have a separate NetBird account.
+-      '';
+-    };
+-
+     port = mkOption {
+       type = port;
+       default = 8011;
+@@ -212,10 +299,105 @@ in
+ 
+     oidcConfigEndpoint = mkOption {
+       type = str;
+-      description = "The oidc discovery endpoint.";
++      default = "";
++      description = "The oidc discovery endpoint. Not required when using embedded IDP.";
+       example = "https://example.eu.auth0.com/.well-known/openid-configuration";
+     };
+ 
++    # Relay configuration
++    relayAddresses = mkOption {
 +      type = listOf str;
 +      default = [ ];
 +      description = ''
-+        Additional command-line options passed to the relay server.
-+        Use this for advanced settings like TLS configuration
-+        (e.g. `["--tls-cert-file" "/path/to/cert" "--tls-key-file" "/path/to/key"]`).
++        List of relay server addresses to advertise to clients.
 +      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable (mkMerge [
-+    {
-+      assertions = [
-+        {
-+          assertion = cfg.enableNginx -> cfg.domain != null;
-+          message = "domain must be set when enableNginx is true";
-+        }
-+      ];
-+
-+      systemd.services.netbird-relay = {
-+        description = "NetBird Relay Server";
-+        documentation = [ "https://docs.netbird.io/" ];
-+
-+        after = [ "network.target" ];
-+        wantedBy = [ "multi-user.target" ];
-+        restartTriggers = [
-+          cfg.port
-+          cfg.logLevel
-+          cfg.exposedAddress
-+          cfg.stun.enable
-+        ];
-+
-+        serviceConfig = {
-+          # Secret handling: write EnvironmentFile in preStart from LoadCredential,
-+          # then ExecStart reads it. This avoids exposing the secret in /proc
-+          # and gives systemd proper process tracking (unlike a script wrapper).
-+          LoadCredential = [ "auth-secret:${cfg.authSecretFile}" ];
-+
-+          ExecStart = escapeSystemdExecArgs (
-+            [
-+              (getExe' cfg.package "netbird-relay")
-+              "--listen-address"
-+              ":${toString cfg.port}"
-+              "--exposed-address"
-+              cfg.exposedAddress
-+              "--log-level"
-+              cfg.logLevel
-+              "--log-file"
-+              "console"
-+            ]
-+            ++ optionals cfg.stun.enable [
-+              "--enable-stun"
-+              "--stun-ports"
-+              (concatStringsSep "," (map toString cfg.stun.ports))
-+            ]
-+            ++ cfg.extraOptions
-+          );
-+
-+          Restart = "always";
-+          RuntimeDirectory = "netbird-relay";
-+          RuntimeDirectoryMode = "0750";
-+          StateDirectory = "netbird-relay";
-+          StateDirectoryMode = "0750";
-+          WorkingDirectory = stateDir;
-+          DynamicUser = true;
-+
-+          # hardening
-+          LockPersonality = true;
-+          MemoryDenyWriteExecute = true;
-+          NoNewPrivileges = true;
-+          PrivateMounts = true;
-+          PrivateTmp = true;
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectHome = true;
-+          ProtectHostname = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectKernelTunables = true;
-+          ProtectSystem = "strict";
-+          RemoveIPC = true;
-+          RestrictNamespaces = true;
-+          RestrictRealtime = true;
-+          RestrictSUIDSGID = true;
-+
-+          # Relay may need to bind to privileged ports when not behind nginx
-+          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-+          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-+        };
-+
-+        # Inject the auth secret via EnvironmentFile.
-+        # LoadCredential makes the file available at $CREDENTIALS_DIRECTORY/auth-secret,
-+        # then preStart writes an EnvironmentFile that ExecStart picks up.
-+        # The relay binary reads NB_AUTH_SECRET from the environment via setFlagsFromEnvVars().
-+        preStart = ''
-+          umask 077
-+          echo "NB_AUTH_SECRET=$(< "$CREDENTIALS_DIRECTORY/auth-secret")" > "$RUNTIME_DIRECTORY/env"
-+        '';
-+
-+        stopIfChanged = false;
-+      };
-+
-+      systemd.services.netbird-relay.serviceConfig.EnvironmentFile = "/run/netbird-relay/env";
-+    }
-+
-+    (mkIf cfg.openFirewall {
-+      networking.firewall = {
-+        allowedTCPPorts = [ cfg.port ];
-+        allowedUDPPorts = mkIf cfg.stun.enable cfg.stun.ports;
-+      };
-+    })
-+
-+    (mkIf cfg.enableNginx {
-+      services.nginx = {
-+        enable = true;
-+
-+        virtualHosts.${cfg.domain} = {
-+          locations."/relay".extraConfig = ''
-+            proxy_pass http://127.0.0.1:${toString cfg.port};
-+            proxy_http_version 1.1;
-+            proxy_set_header Upgrade $http_upgrade;
-+            proxy_set_header Connection "upgrade";
-+            proxy_set_header Host $host;
-+            proxy_set_header X-Real-IP $remote_addr;
-+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-+            proxy_set_header X-Forwarded-Proto $scheme;
-+            proxy_read_timeout 86400;
-+          '';
-+        };
-+      };
-+    })
-+  ]);
-+}
-diff --git a/nixos/modules/services/networking/netbird/server.nix b/nixos/modules/services/networking/netbird/server.nix
-index c555e5dd789e..1db7fa64c5f5 100644
---- a/nixos/modules/services/networking/netbird/server.nix
-+++ b/nixos/modules/services/networking/netbird/server.nix
-@@ -9,7 +9,11 @@ let
-     optionalAttrs
-     ;
- 
--  inherit (lib.types) str;
-+  inherit (lib.types)
-+    nullOr
-+    path
-+    str
-+    ;
- 
-   cfg = config.services.netbird.server;
- in
-@@ -25,6 +29,7 @@ in
-     ./coturn.nix
-     ./dashboard.nix
-     ./management.nix
-+    ./relay.nix
-     ./signal.nix
-   ];
- 
-@@ -37,22 +42,51 @@ in
-       type = str;
-       description = "The domain under which the netbird server runs.";
-     };
-+
-+    useRelay = mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Use the modern relay server instead of (or in addition to) Coturn.
-+        When enabled, the relay server will be configured automatically.
-+      '';
++      example = [ "rels://relay.example.com:443" ];
 +    };
 +
-+    relayAuthSecretFile = mkOption {
++    relaySecretFile = mkOption {
 +      type = nullOr path;
 +      default = null;
 +      description = ''
-+        Path to the shared authentication secret for the relay server.
-+        This secret must be provided when useRelay is enabled.
-+        It will be used by both the relay server and management server.
++        Path to file containing the shared secret for relay authentication.
++        This must match the auth-secret configured on the relay server.
 +      '';
 +    };
-   };
- 
-   config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.useRelay -> cfg.relayAuthSecretFile != null;
-+        message = "relayAuthSecretFile must be set when useRelay is enabled";
-+      }
-+    ];
 +
-     services.netbird.server = {
-       dashboard = {
-         domain = mkDefault cfg.domain;
-         enable = mkDefault cfg.enable;
-         enableNginx = mkDefault cfg.enableNginx;
- 
--        managementServer = "https://${cfg.domain}";
-+        managementServer = mkDefault "https://${cfg.domain}";
-       };
- 
-       management = {
-         domain = mkDefault cfg.domain;
-         enable = mkDefault cfg.enable;
-         enableNginx = mkDefault cfg.enableNginx;
-+        # When using relay without coturn, turnDomain still needs a value.
-+        # Default to the server domain so the management config evaluates.
-+        turnDomain = mkDefault cfg.domain;
-       }
-       // (optionalAttrs cfg.coturn.enable rec {
-         turnDomain = cfg.domain;
-@@ -72,6 +106,10 @@ in
-             }
-           ];
-         };
-+      })
-+      // (optionalAttrs cfg.useRelay {
-+        relayAddresses = mkDefault [ "rels://${cfg.domain}:443" ];
-+        relaySecretFile = mkDefault cfg.relayAuthSecretFile;
-       });
- 
-       signal = {
-@@ -80,6 +118,14 @@ in
-         enableNginx = mkDefault cfg.enableNginx;
-       };
- 
-+      relay = mkIf cfg.useRelay {
-+        enable = mkDefault true;
-+        domain = mkDefault cfg.domain;
-+        enableNginx = mkDefault cfg.enableNginx;
-+        exposedAddress = mkDefault "rels://${cfg.domain}:443";
-+        authSecretFile = mkDefault cfg.relayAuthSecretFile;
++    # TLS configuration
++    tls = {
++      enable = mkEnableOption "TLS for the management server";
++
++      letsencrypt = {
++        domain = mkOption {
++          type = nullOr str;
++          default = null;
++          description = ''
++            Domain for automatic Let's Encrypt certificate.
++            When set, the management server will automatically obtain and renew certificates.
++          '';
++        };
 +      };
 +
-       coturn = {
-         domain = mkDefault cfg.domain;
-       };
++      certFile = mkOption {
++        type = nullOr path;
++        default = null;
++        description = "Path to the TLS certificate file.";
++      };
++
++      certKey = mkOption {
++        type = nullOr path;
++        default = null;
++        description = "Path to the TLS certificate key file.";
++      };
++    };
++
++    # Embedded IDP
++    idp.embedded.enable = mkEnableOption ''
++      the embedded identity provider.
++      When enabled, sets IdpManagerConfig.ManagerType to "integrated" and provides
++      default ProviderConfig values derived from the domain.
++      Customize the embedded IDP via the `settings` freeform option
++      (e.g. `settings.ProviderConfig.Owner.Email = "admin@example.com"`)
++    '';
++
++    # Database backend configuration
++    store = {
++      engine = mkOption {
++        type = enum [
++          "sqlite"
++          "postgres"
++          "mysql"
++        ];
++        default = "sqlite";
++        description = ''
++          Database engine for the management server.
++          Use postgres or mysql for larger deployments.
++        '';
++      };
++
++      postgres = {
++        dsnFile = mkOption {
++          type = nullOr path;
++          default = null;
++          description = ''
++            Path to file containing the PostgreSQL connection DSN.
++            Example content: postgres://user:password@localhost:5432/netbird?sslmode=disable
++          '';
++        };
++      };
++
++      mysql = {
++        dsnFile = mkOption {
++          type = nullOr path;
++          default = null;
++          description = ''
++            Path to file containing the MySQL connection DSN.
++            Example content: user:password@tcp(localhost:3306)/netbird
++          '';
++        };
++      };
++    };
++
+     settings = mkOption {
+       inherit (settingsFormat) type;
+ 
+@@ -245,6 +427,12 @@ in
+             TimeBasedCredentials = false;
+           };
+ 
++          Relay = {
++            Addresses = cfg.relayAddresses;
++            CredentialsTTL = "24h";
++            Secret = "";
++          };
++
+           Signal = {
+             Proto = "https";
+             URI = "''${cfg.domain}:443";
+@@ -259,7 +447,7 @@ in
+           };
+ 
+           Datadir = "''${stateDir}/data";
+-          DataStoreEncryptionKey = "genEVP6j/Yp2EeVujm0zgqXrRos29dQkpvX0hHdEUlQ=";
++          DataStoreEncryptionKey = "very-insecure-key";
+           StoreConfig = { Engine = "sqlite"; };
+ 
+           HttpConfig = {
+@@ -293,7 +481,7 @@ in
+               ClientID = "netbird";
+               TokenEndpoint = null;
+               DeviceAuthEndpoint = "";
+-              Scope = "openid profile email offline_access api";
++              Scope = "openid profile email";
+               UseIDToken = false;
+             };
+           };
+@@ -305,8 +493,8 @@ in
+               ClientSecret = "";
+               AuthorizationEndpoint = "";
+               TokenEndpoint = "";
+-              Scope = "openid profile email offline_access api";
+-              RedirectURLs = "http://localhost:53000";
++              Scope = "openid profile email";
++              RedirectURLs = [ "http://localhost:53000" ];
+               UseIDToken = false;
+             };
+           };
+@@ -354,7 +542,7 @@ in
+         [
+           {
+             check = builtins.isString managementConfig.TURNConfig.Secret;
+-            name = "The TURNConfig.secret";
++            name = "The TURNConfig.Secret";
+           }
+           {
+             check = builtins.isString managementConfig.DataStoreEncryptionKey;
+@@ -362,7 +550,14 @@ in
+           }
+           {
+             check = any (T: (T ? Password) && builtins.isString T.Password) managementConfig.TURNConfig.Turns;
+-            name = "A Turn configuration's password";
++            name = "A TURNConfig.Turns password";
++          }
++          {
++            check =
++              cfg.relayAddresses != [ ]
++              && managementConfig ? Relay
++              && builtins.isString (managementConfig.Relay.Secret or "");
++            name = "The Relay.Secret";
+           }
+         ];
+ 
+@@ -371,6 +566,32 @@ in
+         assertion = cfg.port != cfg.metricsPort;
+         message = "The primary listen port cannot be the same as the listen port for the metrics endpoint";
+       }
++      {
++        assertion =
++          cfg.tls.enable
++          -> (cfg.tls.letsencrypt.domain != null || (cfg.tls.certFile != null && cfg.tls.certKey != null));
++        message = "When TLS is enabled, either letsencrypt.domain or both certFile and certKey must be set";
++      }
++      {
++        assertion = cfg.tls.certFile != null -> cfg.tls.certKey != null;
++        message = "certKey must be set when certFile is set";
++      }
++      {
++        assertion = cfg.tls.certKey != null -> cfg.tls.certFile != null;
++        message = "certFile must be set when certKey is set";
++      }
++      {
++        assertion = cfg.store.engine == "postgres" -> cfg.store.postgres.dsnFile != null;
++        message = "store.postgres.dsnFile must be set when using postgres engine";
++      }
++      {
++        assertion = cfg.store.engine == "mysql" -> cfg.store.mysql.dsnFile != null;
++        message = "store.mysql.dsnFile must be set when using mysql engine";
++      }
++      {
++        assertion = !cfg.idp.embedded.enable || cfg.oidcConfigEndpoint == "";
++        message = "oidcConfigEndpoint should not be set when using embedded IDP";
++      }
+     ];
+ 
+     systemd.services.netbird-management = {
+@@ -388,35 +609,44 @@ in
+           [
+             (getExe' cfg.package "netbird-mgmt")
+             "management"
+-            # Config file
+             "--config"
+             "${stateDir}/management.json"
+-            # Data directory
+             "--datadir"
+             "${stateDir}/data"
+-            # DNS domain
+             "--dns-domain"
+             cfg.dnsDomain
+-            # Port to listen on
+             "--port"
+             cfg.port
+-            # Port the internal prometheus server listens on
+             "--metrics-port"
+             cfg.metricsPort
+-            # Log to stdout
+             "--log-file"
+             "console"
+-            # Log level
+             "--log-level"
+             cfg.logLevel
+-            #
+             "--idp-sign-key-refresh-enabled"
+-            # Domain for internal resolution
++          ]
++          # Single account mode
++          ++ optionals cfg.singleAccountMode.enable [
+             "--single-account-mode-domain"
+-            cfg.singleAccountModeDomain
++            cfg.singleAccountMode.domain
+           ]
++          ++ (optional (!cfg.singleAccountMode.enable) "--disable-single-account-mode")
+           ++ (optional cfg.disableAnonymousMetrics "--disable-anonymous-metrics")
+-          ++ (optional cfg.disableSingleAccountMode "--disable-single-account-mode")
++          # Always disable GeoLite updates for self-hosted (privacy default)
++          ++ [ "--disable-geolite-update" ]
++          # TLS options
++          ++ optionals (cfg.tls.letsencrypt.domain != null) [
++            "--letsencrypt-domain"
++            cfg.tls.letsencrypt.domain
++          ]
++          ++ optionals (cfg.tls.certFile != null) [
++            "--cert-file"
++            cfg.tls.certFile
++          ]
++          ++ optionals (cfg.tls.certKey != null) [
++            "--cert-key"
++            cfg.tls.certKey
++          ]
+           ++ cfg.extraOptions
+         );
+         Restart = "always";
+@@ -442,7 +672,7 @@ in
+         ProtectKernelLogs = true;
+         ProtectKernelModules = true;
+         ProtectKernelTunables = true;
+-        ProtectSystem = true;
++        ProtectSystem = "strict";
+         RemoveIPC = true;
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
