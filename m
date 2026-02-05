@@ -1,25 +1,31 @@
-From: "devloberto" <devloberto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminneo: fix adminer devenv service when using adminneo pkg
-Date: Thu, 05 Feb 2026 09:47:59 +0000
-Message-ID: <486883.c3852362459@nixpkgs.nixlore.dev>
-In-Reply-To: <486883@nixpkgs.nixlore.dev>
-References: <486883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 2.0.0
+Date: Thu, 05 Feb 2026 09:56:56 +0000
+Message-ID: <486919.c3852425515@nixpkgs.nixlore.dev>
+In-Reply-To: <486919@nixpkgs.nixlore.dev>
+References: <486919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486883#issuecomment-3852362459
-X-GitHub-Login: devloberto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486919#issuecomment-3852425515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You probably should replace your `package = pkgs.adminneo` by
-> 
-> ```nix
-> package = pkgs.symlinkJoin {
->    name = "adminneo-wrapper";
->    paths = [ pkgs.adminneo ];
->    postBuild = "ln -s adminneo.php $out/adminer.php";
-> }
-> ```
+@matthiasbeyer wants to merge this PR.
 
-thx, I'm gonna give this a try and will come back with feedback then.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
