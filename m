@@ -1,65 +1,54 @@
 From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] cargo-semver-checks: use finalAttrs
-Date: Thu, 05 Feb 2026 08:32:50 +0000
-Message-ID: <487163.patch.9e4dbb131080@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] cargo-show-asm: use finalAttrs
+Date: Thu, 05 Feb 2026 08:32:51 +0000
+Message-ID: <487163.patch.215359e1cfb5@nixpkgs.nixlore.dev>
 In-Reply-To: <487163@nixpkgs.nixlore.dev>
 References: <487163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163/commits/9e4dbb131080577cf4ec902e1d423fdbcf95682d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163/commits/215359e1cfb50eb5d487ca2b29953936835b7a4f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a52bbaaa50303ba431850f46673f309a11993e9)
+(cherry picked from commit 35a0098b984216bf0ca7f32f8392ca9c80a2734a)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ca/cargo-semver-checks/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ca/cargo-show-asm/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-semver-checks/package.nix b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-index 005ba3e2a6f2..e79c983475be 100644
---- a/pkgs/by-name/ca/cargo-semver-checks/package.nix
-+++ b/pkgs/by-name/ca/cargo-semver-checks/package.nix
-@@ -9,14 +9,14 @@
-   nix-update-script,
+diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
+index 9e6f15f78155..ab9f40a62cd3 100644
+--- a/pkgs/by-name/ca/cargo-show-asm/package.nix
++++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
+@@ -8,12 +8,12 @@
+   callPackage,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-semver-checks";
-   version = "0.45.0";
+   pname = "cargo-show-asm";
+   version = "0.2.54";
  
-   src = fetchFromGitHub {
-     owner = "obi1kenobi";
-     repo = "cargo-semver-checks";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-sDx449IXsFUeNL7rXbGC+HUshwqcbpjvGwl0WIJZmwo=";
+   src = fetchCrate {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-AF8fFPdiSZ/odPg3Kp72+LlJ+ox0PU+dH1fhPSt61n8=";
    };
  
-@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
-     substituteInPlace test_outputs/integration_snapshots__bugreport.snap \
-       --replace-fail \
-         'cargo-semver-checks [VERSION] ([HASH])' \
--        'cargo-semver-checks ${version}'
-+        'cargo-semver-checks ${finalAttrs.version}'
-   '';
- 
-   passthru = {
-@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Tool to scan your Rust crate for semver violations";
-     mainProgram = "cargo-semver-checks";
-     homepage = "https://github.com/obi1kenobi/cargo-semver-checks";
--    changelog = "https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v${version}";
-+    changelog = "https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v${finalAttrs.version}";
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Cargo subcommand showing the assembly, LLVM-IR and MIR generated for Rust code";
+     homepage = "https://github.com/pacak/cargo-show-asm";
+-    changelog = "https://github.com/pacak/cargo-show-asm/blob/${version}/Changelog.md";
++    changelog = "https://github.com/pacak/cargo-show-asm/blob/${finalAttrs.version}/Changelog.md";
      license = with lib.licenses; [
-       mit # or
        asl20
-@@ -69,4 +69,4 @@ rustPlatform.buildRustPackage rec {
-       matthiasbeyer
+       mit
+@@ -51,4 +51,4 @@ rustPlatform.buildRustPackage rec {
      ];
+     mainProgram = "cargo-asm";
    };
 -}
 +})
