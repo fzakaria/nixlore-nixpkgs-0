@@ -1,51 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] autobrr: 1.91.1 -> 1.92.0
-Date: Thu, 05 Feb 2026 16:52:43 +0000
-Message-ID: <487343.patch.0613d6962399@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.uproot: 5.7.7 -> 5.7.9
+Date: Thu, 05 Feb 2026 16:52:44 +0000
+Message-ID: <487343.patch.35192bc33127@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/0613d6962399262ae2af32e8b345c0d3768b5c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/35192bc33127d867662fa709860093bb2fd38f84
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/scikit-hep/uproot5/compare/v5.7.7...v5.7.9
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index 4f373e136d10..d6ffcc1f92e7 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -18,16 +18,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "autobrr";
--  version = "1.91.1";
-+  version = "1.92.0";
+Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.7.9
+---
+ .../python-modules/uproot/default.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index a675fc5b9b85..91283132db48 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -27,20 +27,25 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "uproot";
+-  version = "5.7.7";
++  version = "5.7.9";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "autobrr";
-     repo = "autobrr";
+     owner = "scikit-hep";
+-    repo = "uproot5";
++    repo = "uproot";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-L5fo77TFnanhIgTQQDQH27W88lIoanj1b6lL/7k+U5o=";
-+    hash = "sha256-bGSYI2l1+Vu8A9/QlDYyvfmJNUCgKPRc0K9v+OlNAkc=";
+-    hash = "sha256-uEFX5VRG6baA0NPubjTQLJo3zxOrc+rISiQUAKRDbjw=";
++    hash = "sha256-XxSPZ/XeogozwthHRDM4szgVIf5yf5Iqg/fopnuBnDM=";
    };
  
--  vendorHash = "sha256-tHcO0+ZlXxZfqygsoDqORuYRyGsvvqQFNfRfmH23Gx4=";
-+  vendorHash = "sha256-mLlO+6JQtiwBibqUxc9MsZ//LqQlRS2ICtPozr7JevY=";
+   # shutil.copy preserves the read-only permissions of the test files from the nix store,
+   # which then cannot be opened in update mode.
+   postPatch = ''
+-    substituteInPlace tests/test_1687_rntuple_update.py tests/test_1690_ttree_inplace.py \
++    substituteInPlace \
++      tests/test_1687_rntuple_update.py \
++      tests/test_1690_ttree_inplace.py \
++      tests/test_1764_add_branches_jagged.py \
++      tests/test_1827_fix_writing.py \
++      tests/test_1833_cov_writing_writable.py \
+       --replace-fail \
+         "shutil.copy(" \
+         "shutil.copyfile("
+@@ -112,8 +117,8 @@ buildPythonPackage (finalAttrs: {
  
-   excludedPackages = [
-     "cmd/autobrr-desktop"
-@@ -80,7 +80,7 @@ buildGoModule (finalAttrs: {
-           ;
-         inherit pnpm;
-         fetcherVersion = 5;
--        hash = "sha256-JYD+zmxx/kWijYjwHpjLeMgH/Lk61R/3xpgxVtjN+EI=";
-+        hash = "sha256-0xD5qTGnGarCT4zWAvnAdmYGPCiuSjzwCflFFN7WDvc=";
-       };
- 
-       installPhase = ''
+   meta = {
+     description = "ROOT I/O in pure Python and Numpy";
+-    homepage = "https://github.com/scikit-hep/uproot5";
+-    changelog = "https://github.com/scikit-hep/uproot5/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/scikit-hep/uproot";
++    changelog = "https://github.com/scikit-hep/uproot/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ veprbl ];
+   };
