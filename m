@@ -1,34 +1,17 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastapi-users{,-db-sqlalchemy)}: init at 15.0.3, 7.0.0
-Date: Thu, 05 Feb 2026 03:39:37 +0000
-Message-ID: <487106.c3850891277@nixpkgs.nixlore.dev>
-In-Reply-To: <487106@nixpkgs.nixlore.dev>
-References: <487106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats: 1.12.0 -> 1.13.0
+Date: Thu, 05 Feb 2026 03:43:26 +0000
+Message-ID: <487076.c3850898926@nixpkgs.nixlore.dev>
+In-Reply-To: <487076@nixpkgs.nixlore.dev>
+References: <487076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487106#issuecomment-3850891277
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487076#issuecomment-3850898926
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487106`
-Commit: `c6fed18974e4c030b62d210e6b4e5371dae7cdf2`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.fastapi-users
-- python313Packages.fastapi-users-db-sqlalchemy
-- python313Packages.fastapi-users-db-sqlalchemy.dist
-- python313Packages.fastapi-users.dist
-- python314Packages.fastapi-users
-- python314Packages.fastapi-users-db-sqlalchemy
-- python314Packages.fastapi-users-db-sqlalchemy.dist
-- python314Packages.fastapi-users.dist
+Thanks for the PR, though note that: 
+- #459569 is already open for this, but has not moved due to test failures documented in my comment there. A fix for the issue upstream with bats should be included in the next release, so I am inclined to wait for them to cut one. If this strikes you as urgent, you'll likely need to include a patch from that PR in yours. (You can run the tests with `nix-build -A bats.tests`.) 
+- For future reference: It isn't enough to just update the version number. The hash needs to be updated as well.
