@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: 1.24.36 -> 1.24.46
-Date: Thu, 05 Feb 2026 00:02:15 +0000
-Message-ID: <487077.merged.1770249735@nixpkgs.nixlore.dev>
-In-Reply-To: <487077@nixpkgs.nixlore.dev>
-References: <487077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] bolt-launcher: update meta.homepage/changelog
+Date: Thu, 05 Feb 2026 00:07:01 +0000
+Message-ID: <487080.c3850355133@nixpkgs.nixlore.dev>
+In-Reply-To: <487080@nixpkgs.nixlore.dev>
+References: <487080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487077
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487080#issuecomment-3850355133
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d03c4f8db69c22c9603da69a8df445f78c69a522.
+@NixOS/nixpkgs-merge-bot merge
