@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.2-1 -> 147.0.3-2
-Date: Thu, 05 Feb 2026 19:11:54 +0000
-Message-ID: <487051.closed.1770318714@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 19:12:01 +0000
+Message-ID: <487051.reopened.1770318721@nixpkgs.nixlore.dev>
 In-Reply-To: <487051@nixpkgs.nixlore.dev>
 References: <487051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
