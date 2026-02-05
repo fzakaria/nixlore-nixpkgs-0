@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.glymur: 0.14.6 -> 0.14.7
+Subject: Re: [PATCH 0/1] python3Packages.pymongo-search-utils: 0.2.1 -> 0.3.0
 Date: Thu, 05 Feb 2026 21:09:12 +0000
-Message-ID: <487110.merged.1770325752@nixpkgs.nixlore.dev>
-In-Reply-To: <487110@nixpkgs.nixlore.dev>
-References: <487110@nixpkgs.nixlore.dev>
+Message-ID: <487111.merged.1770325752@nixpkgs.nixlore.dev>
+In-Reply-To: <487111@nixpkgs.nixlore.dev>
+References: <487111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487111
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8fd0beca7a7d36b9866db87e5ca9a1493e57947.
+Merged into master as cd3fafd2799454b4d517dabaa929cc07e9e93583.
