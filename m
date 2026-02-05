@@ -1,50 +1,35 @@
-From: "Multipixelone" <Multipixelone@users.noreply.github.com>
+From: "Multipixelone" <finn@cnwr.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init soundshow
-Date: Thu, 05 Feb 2026 04:03:54 +0000
-Message-ID: <487119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tunnelmaker
+Date: Thu, 05 Feb 2026 04:03:55 +0000
+Message-ID: <487119.patch.d2a209abf7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <487119@nixpkgs.nixlore.dev>
+References: <487119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487119/commits/d2a209abf7d4e2c1fe8208d8058585052b02193e
 X-GitHub-Login: Multipixelone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-init soundshow, a live soundboard application.
-
-This is a Unity binary application, so I based my package off of the `clonehero` package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487119
-base-commit: 36da836b1cd9fcf51b1dacd1f4ba39163649ed13
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58100f94b444..7e383897cd39 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27238,6 +27238,12 @@
+     github = "Tungsten842";
+     githubId = 24614168;
+   };
++  tunnelmaker = {
++    email = "nix@finnrut.is";
++    github = "Multipixelone";
++    githubId = 505116;
++    name = "Finn Rutis";
++  };
+   turbomack = {
+     email = "marek.faj@gmail.com";
+     github = "turboMaCk";
