@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: switch builder to use extendMkDerivation pattern
-Date: Wed, 04 Feb 2026 11:25:26 +0000
-Message-ID: <478575.merged.1770204326@nixpkgs.nixlore.dev>
-In-Reply-To: <478575@nixpkgs.nixlore.dev>
-References: <478575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore-evolution: init at 3.7.0
+Date: Thu, 05 Feb 2026 02:18:15 +0000
+Message-ID: <478650.c3850703045@nixpkgs.nixlore.dev>
+In-Reply-To: <478650@nixpkgs.nixlore.dev>
+References: <478650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478575
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478650#issuecomment-3850703045
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d96826b3881a751f9895b08b8e585dfb21a343a8.
+please squash to one commit and force push
