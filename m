@@ -1,86 +1,100 @@
-From: "strangeglyph" <strangeglyph@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nextcloud: secrets declared via services.nextcloud.secrets are overridden by setting defaults
-Date: Thu, 05 Feb 2026 15:19:26 +0000
-Message-ID: <487286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.37.0 -> 0.38.0
+Date: Thu, 05 Feb 2026 15:20:14 +0000
+Message-ID: <487261.c3854346128@nixpkgs.nixlore.dev>
+In-Reply-To: <487261@nixpkgs.nixlore.dev>
+References: <487261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487286
-X-GitHub-Login: strangeglyph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487261#issuecomment-3854346128
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (25.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-### Describe the bug
+Command: `nixpkgs-review pr 487261`
+Commit: [`80d2eb6b739def1b8a86d58fdae14bb26d0db0fe`](https://github.com/NixOS/nixpkgs/commit/80d2eb6b739def1b8a86d58fdae14bb26d0db0fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80d2eb6b739def1b8a86d58fdae14bb26d0db0fe..pull/487261/head))
+Merge: [`2879a0dbbcdc510e62bb5a7a0c0ecd572c54c2e6`](https://github.com/NixOS/nixpkgs/commit/2879a0dbbcdc510e62bb5a7a0c0ecd572c54c2e6)
 
-Nixos currently generates an override config for nextcloud that loads credentials declared via `services.nextcloud.secrets` first and then merges the general module settings `services.nextcloud.secrets` into them (https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/web-apps/nextcloud.nix#L302). This causes secrets to be overwritten where the settings have default values.
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/21716168941
 
-### Steps to reproduce
+Download packages from cache:
 
-1. Create a file `/tmp/mail_smtpname` containing `test@example.com`
-2. Set `services.nextcloud.secrets.mail_smtpname = "/tmp/mail_smtpname";`
-3. Run `occ config:system:get mail_smtpname`
-4. Observe that the returned value is an empty string, not test@example.com
-
-### Expected behaviour
-
-Secrets should take precedence over plain-text settings
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-487261-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/y1lny93ghf196hg9b6rmsw061k7rf1xq-ctags-lsp-0.10.2 \
+  /nix/store/9ngldfz0fp5iphnh7b2mgjbgn8i18bn0-jujutsu-0.38.0 \
+  /nix/store/l8dy4i2w3qy3w6qrzyfc1hcrvrn0711v-lazyjj-0.6.1
 ```
-
-### Additional context
-
-_No response_
-
-### System metadata
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-487261-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/68gmss387cfzi2nd15p0ml60nw9hhsfg-ctags-lsp-0.10.2 \
+  /nix/store/n4w217082spc4v3m64axqkvk14bwg7l5-jujutsu-0.38.0 \
+  /nix/store/fgsxpih803xb7i3shrxxgm30dklml27s-lazyjj-0.6.1
 ```
-> nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.57, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.94.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /root/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/root/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/root/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/root/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/hpy2frfbn8azc3819gy889pfxfblvicq-lix-2.94.0/share`
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-487261-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/8v2gk9gj8b2rlqs88gqh5mxzr1qbsl6m-ctags-lsp-0.10.2 \
+  /nix/store/jjyhca8bymk8zvgc65q5cy19wm9pqkmd-jujutsu-0.38.0 \
+  /nix/store/ka697v39fmyxk3r0mxk71m3x7nxrikps-lazyjj-0.6.1
 ```
-### Notify maintainers
+---
+### `x86_64-linux`
 
-@provokateurin @Ma27 @dotlambda @britter @bachp 
+  :x: 1 package still failing to build (also failed on master):
+
+- jj-fzf
+
+  :white_check_mark: 3 packages built:
+
+- ctags-lsp
+- jujutsu
+- lazyjj
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :x: 1 package still failing to build (also failed on master):
 
+- jj-fzf
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 3 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- ctags-lsp
+- jujutsu
+- lazyjj
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487286
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package still failing to build (also failed on master):
+
+- jj-fzf
+
+  :white_check_mark: 3 packages built:
+
+- ctags-lsp
+- jujutsu
+- lazyjj
