@@ -1,39 +1,22 @@
-From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxStable: 1.28.0 -> 1.28.2
-Date: Thu, 05 Feb 2026 10:53:10 +0000
-Message-ID: <487198.patch.a71a5c9f293f@nixpkgs.nixlore.dev>
-In-Reply-To: <487198@nixpkgs.nixlore.dev>
-References: <487198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whosthere: fix version display, add shell completions
+Date: Thu, 05 Feb 2026 10:55:28 +0000
+Message-ID: <487197.c3852788228@nixpkgs.nixlore.dev>
+In-Reply-To: <487197@nixpkgs.nixlore.dev>
+References: <487197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487198/commits/a71a5c9f293ff60dad8189e8e0bb77656ee62915
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487197#issuecomment-3852788228
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/stable.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+https://github.com/NixOS/nixpkgs/actions/runs/21708655494/job/62606252955?pr=487197
 
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 458d907357ea..baead60d7658 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -1,13 +1,6 @@
--{ callPackage, fetchpatch, ... }@args:
-+{ callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.28.0";
--  hash = "sha256-xrXGsIbA3508o/9eCEwdDvkJ5gOCecccHD6YX1dv92o=";
--  extraPatches = [
--    (fetchpatch {
--      name = "CVE-2025-53859.patch";
--      url = "https://nginx.org/download/patch.2025.smtp.txt";
--      hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
--    })
--  ];
-+  version = "1.28.2";
-+  hash = "sha256-IOXg8skXrPtREg7sL7qaS6Th4Q/ShGUGfMh6fYGoKaM=";
- }
+```
+GitHub is still computing whether this PR can be merged, waiting 80 seconds before trying again...
+Error: Unhandled error: Error: Not retrying anymore. It's likely that GitHub is having internal issues: check https://www.githubstatus.com./
+Error: Not retrying anymore. It's likely that GitHub is having internal issues: check https://www.githubstatus.com./
+    at module.exports (/home/runner/work/nixpkgs/nixpkgs/ci/github-script/prepare.js:228:9)
+```
