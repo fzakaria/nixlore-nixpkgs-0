@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxctl: 4.9.2 -> 4.9.3
-Date: Thu, 05 Feb 2026 21:07:35 +0000
-Message-ID: <487107.merged.1770325655@nixpkgs.nixlore.dev>
-In-Reply-To: <487107@nixpkgs.nixlore.dev>
-References: <487107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniz: 3.1.0 -> 3.1.1
+Date: Thu, 05 Feb 2026 21:07:49 +0000
+Message-ID: <487312.r3759476239@nixpkgs.nixlore.dev>
+In-Reply-To: <487312@nixpkgs.nixlore.dev>
+References: <487312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487312#pullrequestreview-3759476239
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d834dd732c826a3059ba46c4b64d65740eea97b9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
