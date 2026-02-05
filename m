@@ -1,54 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python313Packages.anthropic: migrate to finalAttrs
-Date: Thu, 05 Feb 2026 23:28:36 +0000
-Message-ID: <487464.patch.7a08af2ec926@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python313Packages.anthropic: adjust options-dependencies
+Date: Thu, 05 Feb 2026 23:28:37 +0000
+Message-ID: <487464.patch.9d47822f0f44@nixpkgs.nixlore.dev>
 In-Reply-To: <487464@nixpkgs.nixlore.dev>
 References: <487464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487464/commits/7a08af2ec9267f7edf05d611e4c6712019bc25fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487464/commits/9d47822f0f44ac9afb75a3afe8b1dd58ce57632f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/anthropic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/anthropic/default.nix           | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index 2544d1fbc39c..ee0e03de351c 100644
+index ee0e03de351c..9fd45085942c 100644
 --- a/pkgs/development/python-modules/anthropic/default.nix
 +++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -32,7 +32,7 @@
-   respx,
- }:
+@@ -21,6 +21,10 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "anthropic";
-   version = "0.78.0";
-   pyproject = true;
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-IN+vlP10KxkuzTgGRKr2k7hBnGTGFWdsW9ams6W+7Ak=";
+   # optional dependencies
+   google-auth,
++  boto3,
++  botocore,
++  aiohttp,
++  httpx-aiohttp,
+ 
+   # test
+   dirty-equals,
+@@ -67,7 +71,15 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   optional-dependencies = {
+-    vertex = [ google-auth ];
++    aiohttp = [
++      aiohttp
++      httpx-aiohttp
++    ];
++    bedrock = [
++      boto3
++      botocore
++    ];
++    vertex = [ google-auth ] ++ google-auth.optional-dependencies.requests;
    };
  
-@@ -105,11 +105,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Anthropic's safety-first language model APIs";
-     homepage = "https://github.com/anthropics/anthropic-sdk-python";
--    changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [
-       lib.maintainers.natsukium
-       lib.maintainers.sarahec
-     ];
-   };
--}
-+})
+   nativeCheckInputs = [
