@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pywemo: 1.4.0 -> 2.1.1
-Date: Thu, 05 Feb 2026 08:31:30 +0000
-Message-ID: <486856.merged.1770280290@nixpkgs.nixlore.dev>
-In-Reply-To: <486856@nixpkgs.nixlore.dev>
-References: <486856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] winePackages: Untangle, remove a lot of indirection
+Date: Thu, 05 Feb 2026 08:31:57 +0000
+Message-ID: <486997.c3851863500@nixpkgs.nixlore.dev>
+In-Reply-To: <486997@nixpkgs.nixlore.dev>
+References: <486997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486856
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486997#issuecomment-3851863500
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37bdbec4cb0cf9c95a80182e70c8f7a5d63bafd4.
+Looks fine; but there are now dangling staging.nix references?
