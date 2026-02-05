@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
-Date: Thu, 05 Feb 2026 00:39:34 +0000
-Message-ID: <485978.r3753916779@nixpkgs.nixlore.dev>
-In-Reply-To: <485978@nixpkgs.nixlore.dev>
-References: <485978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.scipp: 25.12.0 -> 26.2.0
+Date: Thu, 05 Feb 2026 00:41:13 +0000
+Message-ID: <485891.c3850448018@nixpkgs.nixlore.dev>
+In-Reply-To: <485891@nixpkgs.nixlore.dev>
+References: <485891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#pullrequestreview-3753916779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485891#issuecomment-3850448018
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minor initial feedback. If you want, I can test this on a CUDA system :)
+FYI this also builds on Darwin (with `NIXPKGS_ALLOW_BROKEN=1`). It may be better for me to submit that as its own PR incase there are downstream breakages from that.
