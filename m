@@ -1,39 +1,15 @@
-From: "eryngion" <eryngion@protonmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] qt5.qmake: make it usable again for packages that pass file names in qmakeFlags
-Date: Thu, 05 Feb 2026 18:12:32 +0000
-Message-ID: <487372.patch.e04ba2746ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <487372@nixpkgs.nixlore.dev>
-References: <487372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl2: Fix
+Date: Thu, 05 Feb 2026 18:13:31 +0000
+Message-ID: <487351.merged.1770315211@nixpkgs.nixlore.dev>
+In-Reply-To: <487351@nixpkgs.nixlore.dev>
+References: <487351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487372/commits/e04ba2746ca89ee7c9bfffd2fa609e781076bbb7
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487351
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but don't use __structuredAttrs
----
- pkgs/development/libraries/qt-5/hooks/qmake-hook.sh | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-index 855efb5e6c0f..c0f2b3916b22 100644
---- a/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-+++ b/pkgs/development/libraries/qt-5/hooks/qmake-hook.sh
-@@ -1,5 +1,15 @@
- . @fix_qmake_libtool@
- 
-+# Split qmakeFlags if it's not an array already (i.e. comes from a derivation
-+# with __structuredAttrs disabled). This will be important later when we pass
-+# it to qmake: qmakeFlags can contain file names and other options that must
-+# be separate words in the command.
-+local type=$(declare -p qmakeFlags)
-+local typeArray='declare -a'
-+if [[ "${type:0:${#typeArray}}" == "$typeArray" ]]; then
-+    qmakeFlags=( ${qmakeFlags-} )
-+fi
-+
- qmakePrePhase() {
-     # These flags must be added _before_ the flags specified in the derivation.
-     prependToVar qmakeFlags \
+Merged into master as a42867b3e71193c296808af8e8b19fcce19f4eec.
