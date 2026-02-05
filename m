@@ -1,19 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
-Date: Thu, 05 Feb 2026 16:33:17 +0000
-Message-ID: <486700.r3758194343@nixpkgs.nixlore.dev>
-In-Reply-To: <486700@nixpkgs.nixlore.dev>
-References: <486700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: Update to 1.3.49
+Date: Thu, 05 Feb 2026 16:36:50 +0000
+Message-ID: <486922.c3854822032@nixpkgs.nixlore.dev>
+In-Reply-To: <486922@nixpkgs.nixlore.dev>
+References: <486922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#pullrequestreview-3758194343
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486922#issuecomment-3854822032
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+@Bot-wxt1221 Can you review https://github.com/NixOS/nixpkgs/pull/487331 please? Thanks!
