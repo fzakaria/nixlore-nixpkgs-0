@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-25.11] nps: 0.2.9 -> 0.2.12; add mdaniels5757 as co-maintainer; set updateScript
-Date: Thu, 05 Feb 2026 22:26:43 +0000
-Message-ID: <469328.closed.1770330403@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 22:26:48 +0000
+Message-ID: <469328.reopened.1770330408@nixpkgs.nixlore.dev>
 In-Reply-To: <469328@nixpkgs.nixlore.dev>
 References: <469328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
