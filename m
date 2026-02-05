@@ -1,50 +1,37 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/31] various: rename references to old xorg package names to their new names
-Date: Thu, 05 Feb 2026 21:15:53 +0000
-Message-ID: <487427@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/31] plplot: passthu libx11 as libx11
+Date: Thu, 05 Feb 2026 21:15:54 +0000
+Message-ID: <487427.patch.aeaba4e98ab4@nixpkgs.nixlore.dev>
+In-Reply-To: <487427@nixpkgs.nixlore.dev>
+References: <487427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427/commits/aeaba4e98ab49485091d95eb16bef5405cad6c28
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of https://github.com/NixOS/nixpkgs/issues/479553
-
-this shouldn't create any rebuilds
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487427
-base-commit: b9585574e50fbf4ee6dc23fd2647fa8683d80b2b
+ pkgs/by-name/pl/plplot/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pl/plplot/package.nix b/pkgs/by-name/pl/plplot/package.nix
+index 19ee4b47b317..b9edce149bcc 100644
+--- a/pkgs/by-name/pl/plplot/package.nix
++++ b/pkgs/by-name/pl/plplot/package.nix
+@@ -36,11 +36,13 @@ stdenv.mkDerivation rec {
+     ];
+ 
+   passthru = {
+-    libX11 = libx11;
+     inherit
+       enableWX
+       enableXWin
++      libx11
+       ;
++    # backwards compat
++    libX11 = libx11;
+   };
+ 
+   cmakeFlags = [
