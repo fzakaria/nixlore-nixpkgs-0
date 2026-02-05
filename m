@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libnetfilter_conntrack: 1.1.0 -> 1.1.1
-Date: Thu, 05 Feb 2026 00:48:13 +0000
-Message-ID: <486903.closed.1770252493@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 00:48:18 +0000
+Message-ID: <486903.reopened.1770252498@nixpkgs.nixlore.dev>
 In-Reply-To: <486903@nixpkgs.nixlore.dev>
 References: <486903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
