@@ -1,42 +1,34 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apko is vulnerable to unbounded resource consumption in expandapk.Split on attacker-controlled .apk streams
-Date: Thu, 05 Feb 2026 15:16:02 +0000
-Message-ID: <487282@nixpkgs.nixlore.dev>
+Subject: neo4j: Unredacted data exposure in query.log
+Date: Thu, 05 Feb 2026 15:16:05 +0000
+Message-ID: <487283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487283
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25122](https://nvd.nist.gov/vuln/detail/CVE-2026-25122)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0107)
-- affected package maintainers: cc @emilylange, @developer-guy, @06kellyjac
+- [CVE-2026-1622](https://nvd.nist.gov/vuln/detail/CVE-2026-1622)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0108)
+- affected package maintainers: cc @offlinehacker
 
 ## Description
 
-apko allows users to build and publish OCI container images built from apk packages. From version 0.14.8 to before 1.1.0, expandapk.Split drains the first gzip stream of an APK archive via io.Copy(io.Discard, gzi) without explicit bounds. With an attacker-controlled input stream, this can force large gzip inflation work and lead to resource exhaustion (availability impact). The Split function reads the first tar header, then drains the remainder of the gzip stream by reading from the gzip reader directly without any maximum uncompressed byte limit or inflate-ratio cap. A caller that parses attacker-controlled APK streams may be forced to spend excessive CPU time inflating gzip data, leading to timeouts or process slowdown. This issue has been patched in version 1.1.0.
+Neo4j Enterprise and Community editions versions prior to 2026.01.3 and 5.26.21 are vulnerable to a potential information disclosure by a user who has ability to access the local log files.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+The "obfuscate_literals" option in the query logs does not redact error information, exposing unredacted data in the query log when a customer writes a query that fails. It can allow a user with legitimate access to the local log files to obtain information they are not authorised to see. If this user is also in a position to run queries and trigger errors, this vulnerability can potentially help them to infer information they are not authorised to see through their intended database access.
+
+We recommend upgrading to versions 2026.01.3 (or 5.26.21) where the issue is fixed, and reviewing query log files permissions to ensure restricted access. If your configuration had db.logs.query.obfuscate_literals enabled, and you wish the obfuscation to cover the error messages as well, you need to enable the new configuration setting db.logs.query.obfuscate_errors once you have upgraded Neo4j.
 
 Affected packages
-- `apko` (0.30.22@nixos-25.11, 1.0.5@nixos-unstable)
+- `neo4j` (5.26.1@nixos-25.11, 2025.10.1@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/chainguard-dev/apko/security/advisories/GHSA-6p9p-q6wh-9j89
-Upstream patch: https://github.com/chainguard-dev/apko/commit/2be3903fe194ad46351840f0569b35f5ac965f09
+Upstream advisory: https://neo4j.com/security/CVE-2026-1622/
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487282
+GitHub: https://github.com/NixOS/nixpkgs/issues/487283
