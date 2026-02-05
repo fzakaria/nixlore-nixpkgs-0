@@ -1,51 +1,19 @@
 From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apko: 1.0.5 -> 1.1.4
-Date: Thu, 05 Feb 2026 16:33:50 +0000
-Message-ID: <487314.c3854804968@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 16:33:52 +0000
+Message-ID: <487314.r3758197275@nixpkgs.nixlore.dev>
 In-Reply-To: <487314@nixpkgs.nixlore.dev>
 References: <487314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487314#issuecomment-3854804968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487314#pullrequestreview-3758197275
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 487314`
-Commit: [`0074cdf299ad6f7d2be1b5f80d18b5176308467b`](https://github.com/NixOS/nixpkgs/commit/0074cdf299ad6f7d2be1b5f80d18b5176308467b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0074cdf299ad6f7d2be1b5f80d18b5176308467b..pull/487314/head))
-Merge: [`d2f508a9763614c083448977fa354048aeeaf6fd`](https://github.com/NixOS/nixpkgs/commit/d2f508a9763614c083448977fa354048aeeaf6fd)
-
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21719308444
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apko
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apko
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- apko
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- apko
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
