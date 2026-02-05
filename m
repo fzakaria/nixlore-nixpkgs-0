@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] bbedit: 15.5.3 -> 15.5.4
-Date: Thu, 05 Feb 2026 15:22:04 +0000
-Message-ID: <487288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bbedit: 15.5.3 -> 15.5.4
+Date: Thu, 05 Feb 2026 15:22:05 +0000
+Message-ID: <487288.patch.3b89b6fd9cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <487288@nixpkgs.nixlore.dev>
+References: <487288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487288/commits/3b89b6fd9cfcaf7c15a1eb978e83a0c363090a73
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485115.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7793bfc0b8ac6d1c2a33f825653aca8f74fd7d6a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487288
-base-commit: 2f57fef63b521a6e6c7d863481edf8b97b56b2b4
+ pkgs/by-name/bb/bbedit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
+index 2c39f1e6ca57..4609b860fbef 100644
+--- a/pkgs/by-name/bb/bbedit/package.nix
++++ b/pkgs/by-name/bb/bbedit/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "bbedit";
+-  version = "15.5.3";
++  version = "15.5.4";
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/BBSW-download/BBEdit_${finalAttrs.version}.dmg";
+-    hash = "sha256-8TSn0+mbvv+55Jh1VCvTfl+rNSzG9TjlQq5vA71wVmw=";
++    hash = "sha256-GMPgnT14L7bTQ8XlUlV8syrspW1mzUs8yyqr148NLq8=";
+   };
+ 
+   sourceRoot = ".";
