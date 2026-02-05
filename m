@@ -1,43 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] updatecli: 0.125.0 -> 0.126.0
-Date: Thu, 05 Feb 2026 16:51:43 +0000
-Message-ID: <487343.patch.b223fe699108@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.cobs: 1.2.2 -> 1.2.3
+Date: Thu, 05 Feb 2026 16:51:44 +0000
+Message-ID: <487343.patch.0c930ff724fd@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/b223fe6991087cc8bc4cc4c22caace429391d142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/0c930ff724fdee7bb6b7ee01d2ff6af4aa575c20
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/up/updatecli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cobs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/up/updatecli/package.nix b/pkgs/by-name/up/updatecli/package.nix
-index 394d141b0482..855293cb32a8 100644
---- a/pkgs/by-name/up/updatecli/package.nix
-+++ b/pkgs/by-name/up/updatecli/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/development/python-modules/cobs/default.nix b/pkgs/development/python-modules/cobs/default.nix
+index 2c9a30c7454e..b83410552cee 100644
+--- a/pkgs/development/python-modules/cobs/default.nix
++++ b/pkgs/development/python-modules/cobs/default.nix
+@@ -7,12 +7,12 @@
  
- buildGoLatestModule (finalAttrs: {
-   pname = "updatecli";
--  version = "0.125.0";
-+  version = "0.126.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "cobs";
+-  version = "1.2.2";
++  version = "1.2.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "updatecli";
-     repo = "updatecli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ijtTHFfoIspdqO7gIVM4dAZd9vZO3yA9VYF7hUE7Eko=";
-+    hash = "sha256-U+ud63358XF0tPI4mJE6MknFrJzDK9M7DPmgySrkkOM=";
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-291eMhEdcnhvg9DCaSFdzWrGKbGsGWLGh4Ih87LKmNo=";
++    hash = "sha256-0uDByZrRBdM/GGzU6gayXjvhMPapEAwKEPh/wMEP8ps=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-ZQjJRUjmxFfwdpqqcEGhv8G/YLLHvK+zvSrsh3AYOHc=";
-+  vendorHash = "sha256-h5CIJXYhHOKJRzKIR1oE8m9m9C8NevkQDxjnZJ5nHaI=";
- 
-   # tests require network access
-   doCheck = false;
+   build-system = [ setuptools ];
