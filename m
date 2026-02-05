@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.drag: init at 0-unstable-2025-08-29
+Subject: Re: [PATCH 0/1] python3Packages.timetagger: 26.1.1 -> 26.1.3
 Date: Thu, 05 Feb 2026 16:18:46 +0000
-Message-ID: <487240.c3854718603@nixpkgs.nixlore.dev>
-In-Reply-To: <487240@nixpkgs.nixlore.dev>
-References: <487240@nixpkgs.nixlore.dev>
+Message-ID: <487276.c3854718633@nixpkgs.nixlore.dev>
+In-Reply-To: <487276@nixpkgs.nixlore.dev>
+References: <487276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487240#issuecomment-3854718603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487276#issuecomment-3854718633
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a committer.
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
+  - :white_check_mark: Opened by r-ryantm.
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
 :x: Pull Request could not be merged (#305350)
