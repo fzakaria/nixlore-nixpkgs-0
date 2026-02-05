@@ -1,25 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.plugins.*: set pname
-Date: Thu, 05 Feb 2026 21:42:59 +0000
-Message-ID: <486594.rc2771278410@nixpkgs.nixlore.dev>
-In-Reply-To: <486594.patch.9e31aa9ff90d@nixpkgs.nixlore.dev>
-References: <486594@nixpkgs.nixlore.dev> <486594.patch.9e31aa9ff90d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] php: 8.3.29 -> 8.3.30, 8.4.16 -> 8.4.17
+Date: Thu, 05 Feb 2026 21:45:38 +0000
+Message-ID: <487030.merged.1770327938@nixpkgs.nixlore.dev>
+In-Reply-To: <487030@nixpkgs.nixlore.dev>
+References: <487030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486594#discussion_r2771278410
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487030
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
-> @@ -119,7 +119,7 @@ rec {
->      );
->  
->    acejump = buildEclipsePlugin rec {
-> -    name = "acejump-${version}";
-> +    pluginName = "acejump";
-
-```suggestion
-    pname = "acejump";
-```
+Merged into release-25.11 as 7f107864fdf6be6528e54a76940096d26e1b5185.
