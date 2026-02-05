@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mediawiki: fix installer when using postgres with unix domain sockets
-Date: Thu, 05 Feb 2026 16:38:59 +0000
-Message-ID: <481340.rc2770112173@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 16:46:10 +0000
+Message-ID: <481340.rc2770141535@nixpkgs.nixlore.dev>
 In-Reply-To: <481340.rc2702557210@nixpkgs.nixlore.dev>
 References: <481340@nixpkgs.nixlore.dev> <481340.rc2702557210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481340#discussion_r2770112173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481340#discussion_r2770141535
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                && cfg.database.type == "postgres"
 > +                && cfg.database.dbserver == "/run/postgresql"
 
-> And just to clarify, there doesn't seem to exist a `dbserver` option in `mediawiki.database`:
-
-I think I invented that from the args 😅
+Eval's now again
