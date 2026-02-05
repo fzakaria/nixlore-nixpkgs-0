@@ -1,31 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyenphase: 2.4.3 -> 2.4.5
-Date: Thu, 05 Feb 2026 23:44:50 +0000
-Message-ID: <487467.c3857009183@nixpkgs.nixlore.dev>
-In-Reply-To: <487467@nixpkgs.nixlore.dev>
-References: <487467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] z3: version macos compat patches
+Date: Thu, 05 Feb 2026 23:45:34 +0000
+Message-ID: <487470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487467#issuecomment-3857009183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487470
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+patches fix a bug only present in the latest versions of z3 fixes the vampire build, which requires an older version of z3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+(cherry picked from commit ee06439c43fdcafbecf098e7d7f8ce1e06da09ac)
 
-Command: `nixpkgs-review pr 487467`
-Commit: `7dd2100c60471d150180611d89df65c4a8acd54f`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pyenphase
-- python313Packages.pyenphase.dist
-- python314Packages.pyenphase
-- python314Packages.pyenphase.dist
-- tests.home-assistant-component-tests.enphase_envoy
+GitHub: https://github.com/NixOS/nixpkgs/pull/487470
+base-commit: 27e3b547f0fa27eb5ef636066ddad777069b62c3
