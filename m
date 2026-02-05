@@ -1,18 +1,21 @@
-From: "hideyosh1" <hideyosh1@users.noreply.github.com>
+From: "awebeer256" <awebeer256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
-Date: Wed, 04 Feb 2026 23:32:41 +0000
-Message-ID: <484145.c3850264898@nixpkgs.nixlore.dev>
-In-Reply-To: <484145@nixpkgs.nixlore.dev>
-References: <484145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add marktext tkaixiang
+Date: Thu, 05 Feb 2026 02:49:05 +0000
+Message-ID: <484102.c3850775952@nixpkgs.nixlore.dev>
+In-Reply-To: <484102@nixpkgs.nixlore.dev>
+References: <484102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145#issuecomment-3850264898
-X-GitHub-Login: hideyosh1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484102#issuecomment-3850775952
+X-GitHub-Login: awebeer256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sadly having trouble understanding why eval is still failing on `ghc` of all things...
-anyways, i have fixed the remaining packages that depend on wine (`vtfedit`, `yabridge`) and hopefully those work now. my laptop is unfortunately puny and having trouble testing all of these binaries.
+I believe `nixpkgs` policy is that packages must be built from source if possible. From [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), at the bottom of the bulleted list which is at the top of the "Quick Start to Adding a Package" section:
 
-also i changed the mainprogram of the wine64packages and winewowpackages to be `wine` as opposed to `wine64`, as they have apparently removed the wine64 binary. still need to test whether this works on all packages affected
+> - Source-available software should be built from source where possible. Binary blobs risk supply chain attacks and vendored outdated libraries.
+
+The original Marktext is MIT-licensed, which is a subset of source-available, and it looks like this fork is fully MIT as well.
+
+So: is there a reason we can't build it from source?
