@@ -1,33 +1,57 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "guylamar2006" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] gams: use strictDeps and structuredAttrs
-Date: Thu, 05 Feb 2026 16:51:31 +0000
-Message-ID: <487343.patch.4968bfbab51d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] gams: add postInstall hook, move assertion to top-level of derivation
+Date: Thu, 05 Feb 2026 16:51:32 +0000
+Message-ID: <487343.patch.eafa24cd4364@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/4968bfbab51d7a34b762920b8a76137000936052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/eafa24cd43645db99221d85943a259afce1cfc34
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: jack rosenberg <56937175+jackrosenberg@users.noreply.github.com>
 ---
- pkgs/by-name/ga/gams/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/ga/gams/package.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ga/gams/package.nix b/pkgs/by-name/ga/gams/package.nix
-index 5e57d580f833..01385fdc5d7f 100644
+index 01385fdc5d7f..640fe480e871 100644
 --- a/pkgs/by-name/ga/gams/package.nix
 +++ b/pkgs/by-name/ga/gams/package.nix
-@@ -15,6 +15,10 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${finalAttrs.version}/linux/linux_x64_64_sfx.exe";
-     hash = "sha256-nLt8EdoLzlGCXD5nmFuxSSFKekFcjELCxjmgkZobS9I=";
-   };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   unpackCmd = "unzip $src";
-   nativeBuildInputs = [ unzip ];
+@@ -24,18 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [ file ];
+   dontBuild = true;
+ 
+-  installPhase =
+-    assert licenseFile != null;
+-    ''
+-      mkdir -p "$out/bin" "$out/share/gams"
+-      cp -a * "$out/share/gams"
+-
+-      cp ${licenseFile} $out/share/gams/gamslice.txt
+-    ''
+-    + lib.optionalString (optgamsFile != null) ''
+-      cp ${optgamsFile} $out/share/gams/optgams.def
+-      ln -s $out/share/gams/optgams.def $out/bin/optgams.def
+-    '';
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out/bin" "$out/share/gams"
++    cp -a * "$out/share/gams"
++  ''
++  + lib.optionalString (licenseFile != null) ''
++    cp ${licenseFile} $out/share/gams/gamslice.txt
++  ''
++  + lib.optionalString (optgamsFile != null) ''
++    cp ${optgamsFile} $out/share/gams/optgams.def
++    ln -s $out/share/gams/optgams.def $out/bin/optgams.def
++  ''
++  + ''
++    runHook postInstall
++  '';
+ 
+   postFixup = ''
+     for f in $out/share/gams/*; do
