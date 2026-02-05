@@ -1,19 +1,24 @@
-From: "eduhoribe" <eduhoribe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: remove
-Date: Thu, 05 Feb 2026 17:44:44 +0000
-Message-ID: <487308.c3855183457@nixpkgs.nixlore.dev>
-In-Reply-To: <487308@nixpkgs.nixlore.dev>
-References: <487308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] fluffychat: 2.3.1 -> 2.4.1
+Date: Thu, 05 Feb 2026 17:45:58 +0000
+Message-ID: <487365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487308#issuecomment-3855183457
-X-GitHub-Login: eduhoribe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know that it was possible to mark a package as broken, sorry.
+Bot-based backport to `release-25.11`, triggered by a label in #486170.
 
-Did a quick search on it and, just be sure, are you talking about the [`meta.broken`](https://github.com/NixOS/nixpkgs/blob/096ea1d691463b8d5a20e6b27ea31297930a913d/doc/stdenv/meta.chapter.md#broken-var-meta-broken) attribute?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Seems like an interesting way to go, since `lunarvim` does work partially (for now at least).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487365
+base-commit: aa6b62e085cb0d0548b63d8ae1b2230f131cd71e
