@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangareader: 2.2.2 -> 2.3.0
-Date: Thu, 05 Feb 2026 16:40:55 +0000
-Message-ID: <487339.patch.b5f23d095b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <487339@nixpkgs.nixlore.dev>
-References: <487339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: Update to 1.3.53
+Date: Thu, 05 Feb 2026 16:41:06 +0000
+Message-ID: <487331.c3854842233@nixpkgs.nixlore.dev>
+In-Reply-To: <487331@nixpkgs.nixlore.dev>
+References: <487331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487339/commits/b5f23d095b6ef7d63a6cdae0169a8fa551e45085
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487331#issuecomment-3854842233
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangareader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Lgtm
 
-diff --git a/pkgs/by-name/ma/mangareader/package.nix b/pkgs/by-name/ma/mangareader/package.nix
-index d754ce16c6e0..debf400bfec0 100644
---- a/pkgs/by-name/ma/mangareader/package.nix
-+++ b/pkgs/by-name/ma/mangareader/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mangareader";
--  version = "2.2.2";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "g-fb";
-     repo = "mangareader";
-     rev = finalAttrs.version;
--    hash = "sha256-e5mG286Pj4Ey1/VzRxzXsY3bqI3XA0IBtnFTXwas/0s=";
-+    hash = "sha256-G/X8iJxEMNCSI0whxIpmzFh/Y/Hbr9vvzcGsbb8arig=";
-   };
- 
-   nativeBuildInputs = [
+Thanks! Sorry for the run-round. When I ran `nix-shell maintainers/scripts/update.nix --argstr package buildbox` in my Nixpkgs checkout on `master`, it reported a different version.
+
+Still not sure why the bots weren't creating PRs, given manual runs of the script worked fine.
