@@ -1,28 +1,54 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: 1.12.0 -> 1.13.0
-Date: Thu, 05 Feb 2026 19:01:58 +0000
-Message-ID: <487076.c3855611602@nixpkgs.nixlore.dev>
-In-Reply-To: <487076@nixpkgs.nixlore.dev>
-References: <487076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ausweisapp: 2.4.0 -> 2.4.1
+Date: Thu, 05 Feb 2026 19:06:57 +0000
+Message-ID: <487384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487076#issuecomment-3855611602
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487384
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the feedback @abathur. It did seem odd that the hash didn't get updated.
-> 
-> I used nix-update and nix-review to do the update, so I expected the had to be updated. 
+Closes #486659
 
-I haven't used `nix-update`, but this recent issue sounds like what you're seeing:
-- https://github.com/Mic92/nix-update/issues/537
+Running different versions of this after another results in a broken `qmlcache` folder and the GUI can fail to load.
 
-> That said, where is the documentation on how to correctly author and locally test an update to a nix package?
+Removing the `NO_CACHEGEN` argument from the `CMakeLists.txt`'s results in compile-time caching which fixes this issue.
 
-I'm not sure if there's a terse, official guide focused on version bumps. I know there's broad information in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md and some more situational detail in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md, but the update-related sections in the latter focus on how automated updates work, and on how to _review_ package updates.
+## Things done
 
-> Lastly, has a bug been filed on bats-core to fix the test issue? The linked PR was created on 11/05/2025, but I don't see any issues on bats-core around that time that seem to be related, but I might have missed them.
+Tested smartphone as card reader.
 
-There's no dedicated issue. The first link in the second bullet in my comment leads to the question I posted about what we were seeing in the tests (to figure out if it was our fault, or something I should open an issue for) and they opened the PR in response.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487384
+base-commit: 07743d36615480a5edb2733381069b9ac63f4079
