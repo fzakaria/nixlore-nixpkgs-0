@@ -1,15 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello-cpp: set pname, version=0.0.1
-Date: Thu, 05 Feb 2026 21:53:38 +0000
-Message-ID: <487344.merged.1770328418@nixpkgs.nixlore.dev>
-In-Reply-To: <487344@nixpkgs.nixlore.dev>
-References: <487344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jarl: 0.3.0 -> 0.4.0
+Date: Thu, 05 Feb 2026 21:55:57 +0000
+Message-ID: <487242.c3856489838@nixpkgs.nixlore.dev>
+In-Reply-To: <487242@nixpkgs.nixlore.dev>
+References: <487242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487344
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487242#issuecomment-3856489838
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc1a6c1aed87d5e142ed828a4807d4a2590c84a.
+@Kupac wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Kupac is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Kupac is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
