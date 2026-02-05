@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vampire: allow z3 override and add update script
-Date: Thu, 05 Feb 2026 23:41:20 +0000
-Message-ID: <487238.c3857000723@nixpkgs.nixlore.dev>
-In-Reply-To: <487238@nixpkgs.nixlore.dev>
-References: <487238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.qfctl-nvim: init at 0-unstable-2026-01-07
+Date: Thu, 05 Feb 2026 23:42:23 +0000
+Message-ID: <487456.c3857003388@nixpkgs.nixlore.dev>
+In-Reply-To: <487456@nixpkgs.nixlore.dev>
+References: <487456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487238#issuecomment-3857000723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487456#issuecomment-3857003388
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-487238-to-release-25.11 origin/release-25.11
-cd .worktree/backport-487238-to-release-25.11
-git switch --create backport-487238-to-release-25.11
-git cherry-pick -x c8167fca350c79c61ac79dbd379302fa3c49dabb 03613923463aae5be24cd58a3d9cfe45771f0e27 1c1bf1b8dabacac016819661592ea756b41453c5 ee06439c43fdcafbecf098e7d7f8ce1e06da09ac
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487456 --package vimPlugins.qfctl-nvim`
+Commit: `443434b81e3292803ae7f1934cca6e6971a8a719`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.qfctl-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.qfctl-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.qfctl-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.qfctl-nvim
