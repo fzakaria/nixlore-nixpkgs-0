@@ -1,60 +1,61 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whosthere: fix version display, add shell completions
-Date: Thu, 05 Feb 2026 10:51:43 +0000
-Message-ID: <487197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whosthere: fix version display
+Date: Thu, 05 Feb 2026 10:51:44 +0000
+Message-ID: <487197.patch.37c369c6f847@nixpkgs.nixlore.dev>
+In-Reply-To: <487197@nixpkgs.nixlore.dev>
+References: <487197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487197/commits/37c369c6f847e8a87b11e5a3560ed5d0f73aeeca
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ref: https://github.com/NixOS/nixpkgs/pull/486562#issuecomment-3843777825
-
-Before
-```console
-> ./result/bin/whosthere --version
-whosthere version dev
-```
-After
-```console
-> ./result/bin/whosthere --version
-whosthere version 0.5.1
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-cc: @matthiasbeyer
-
+Switched to `versionCheckHook` to prevent similar issues,
+as we easily miss running `passthru.tests`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487197
-base-commit: 464f0e09af8a2b48a349fdd4b08db196abef24e5
+ pkgs/by-name/wh/whosthere/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
+index bb64af813231..f45311d62f01 100644
+--- a/pkgs/by-name/wh/whosthere/package.nix
++++ b/pkgs/by-name/wh/whosthere/package.nix
+@@ -3,8 +3,7 @@
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
+-  testers,
+-  whosthere,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -20,6 +19,12 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-YVPsWpIXC5SLm+T2jEGqF4MBcKOAAk0Vpc7zCIFkNw8=";
+ 
++  ldflags = [
++    "-s"
++    "-X"
++    "main.versionStr=${finalAttrs.version}"
++  ];
++
+   checkFlags =
+     let
+       # Skip tests that require filesystem access
+@@ -30,8 +35,12 @@ buildGoModule (finalAttrs: {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+-  passthru.tests.version = testers.testVersion { package = whosthere; };
+ 
+   meta = {
+     description = "Local Area Network discovery tool";
