@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jarl: 0.3.0 -> 0.4.0
-Date: Thu, 05 Feb 2026 13:55:21 +0000
-Message-ID: <487242.patch.09a81881251a@nixpkgs.nixlore.dev>
-In-Reply-To: <487242@nixpkgs.nixlore.dev>
-References: <487242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.4 -> 1.10.6
+Date: Thu, 05 Feb 2026 13:56:26 +0000
+Message-ID: <487243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487242/commits/09a81881251a986b151f5e3c2d7ace19d655a8d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487243
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jarl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #487033.
 
-diff --git a/pkgs/by-name/ja/jarl/package.nix b/pkgs/by-name/ja/jarl/package.nix
-index 742c082e073a..918c701766c5 100644
---- a/pkgs/by-name/ja/jarl/package.nix
-+++ b/pkgs/by-name/ja/jarl/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jarl";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "etiennebacher";
-     repo = "jarl";
-     tag = finalAttrs.version;
--    hash = "sha256-bfN6HkrGzONbJJzJNDan+txh4eSqLDMJtlRutZHzcCs=";
-+    hash = "sha256-96ekjR0lcNhcmkEILYZd/QpeJl1pXJ2OBP4WyJ3AX90=";
-   };
- 
-   postPatch = ''
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-                    '(?:/nix)?/(?:build)/(?:nix[\-0-9]+/)?'
-   '';
- 
--  cargoHash = "sha256-4pXIbrwtSwRfBgS1XGj/X25bgrLuMTYqlFlhRPEw6o4=";
-+  cargoHash = "sha256-FfoYed147pR8fa2176vvFJmAiXMTGE/UVtT57rKuj9s=";
- 
-   # Don't run integration_tests for jarl-lsp, because it doesn't see
-   # the CARGO_BIN_EXE_jarl env var even if exported in preCheck
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487243
+base-commit: bf86946a5c436615486d90d09b8961f735813101
