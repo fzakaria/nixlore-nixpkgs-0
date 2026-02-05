@@ -1,37 +1,17 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/31] plplot: passthu libx11 as libx11
-Date: Thu, 05 Feb 2026 21:15:54 +0000
-Message-ID: <487427.patch.aeaba4e98ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <487427@nixpkgs.nixlore.dev>
-References: <487427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hermitcli: 0.47.0 -> 0.48.0
+Date: Thu, 05 Feb 2026 21:15:55 +0000
+Message-ID: <487183.r3759505111@nixpkgs.nixlore.dev>
+In-Reply-To: <487183@nixpkgs.nixlore.dev>
+References: <487183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427/commits/aeaba4e98ab49485091d95eb16bef5405cad6c28
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487183#pullrequestreview-3759505111
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plplot/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pl/plplot/package.nix b/pkgs/by-name/pl/plplot/package.nix
-index 19ee4b47b317..b9edce149bcc 100644
---- a/pkgs/by-name/pl/plplot/package.nix
-+++ b/pkgs/by-name/pl/plplot/package.nix
-@@ -36,11 +36,13 @@ stdenv.mkDerivation rec {
-     ];
- 
-   passthru = {
--    libX11 = libx11;
-     inherit
-       enableWX
-       enableXWin
-+      libx11
-       ;
-+    # backwards compat
-+    libX11 = libx11;
-   };
- 
-   cmakeFlags = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
