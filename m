@@ -1,15 +1,19 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "alkasm" <alkasm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.5.0 -> 14.5.2
-Date: Thu, 05 Feb 2026 04:46:45 +0000
-Message-ID: <482429.c3851067303@nixpkgs.nixlore.dev>
-In-Reply-To: <482429@nixpkgs.nixlore.dev>
-References: <482429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nominal: update packages to latest versions 2026-01-21
+Date: Thu, 05 Feb 2026 04:55:21 +0000
+Message-ID: <482317.r3754571089@nixpkgs.nixlore.dev>
+In-Reply-To: <482317@nixpkgs.nixlore.dev>
+References: <482317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482429#issuecomment-3851067303
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482317#pullrequestreview-3754571089
+X-GitHub-Login: alkasm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+just approving the addition of @watwea-nominal as maintainer
+
+Reviewed-by: alkasm <alkasm@users.noreply.github.com>
