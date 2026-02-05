@@ -1,45 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] descent3-unwrapped: 1.5.0-beta-unstable-2026-11-10 -> 1.5.0-beta-unstable-2026-11-24
-Date: Thu, 05 Feb 2026 16:51:27 +0000
-Message-ID: <487343.patch.19b98a9aee53@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gams: 25.0.2 -> 54.7.0, use SRI hash format
+Date: Thu, 05 Feb 2026 16:51:28 +0000
+Message-ID: <487343.patch.bbcfa220d05f@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/19b98a9aee53e1cca8f235b5ccaa75d61a85c253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/bbcfa220d05fdd9c4e67c8a94c0bc0631d66607d
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/descent3-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/gams/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/descent3-unwrapped/package.nix b/pkgs/by-name/de/descent3-unwrapped/package.nix
-index 08a586a25785..ad11a5b9b9e2 100644
---- a/pkgs/by-name/de/descent3-unwrapped/package.nix
-+++ b/pkgs/by-name/de/descent3-unwrapped/package.nix
-@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
-   # the wrapped version of Descent 3. Once there’s a stable version of Descent
-   # 3 that supports the -additionaldir command-line option, we can stop using
-   # an unstable version of Descent 3.
--  version = "1.5.0-beta-unstable-2026-11-10";
-+  version = "1.5.0-beta-unstable-2026-11-24";
-   src = fetchFromGitHub {
-     owner = "DescentDevelopers";
-     repo = "Descent3";
--    rev = "de4bebf5f2d2523261956d0f28603e426eb88c63";
-+    rev = "f5ba8c2379dbf955a4d1578a4988e2253221af5e";
-     leaveDotGit = true;
-     # Descent 3 is supposed to display its Git commit hash in the bottom right
-     # corner of the main menu. That feature only works if either the .git
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-       git rev-parse --verify HEAD | tr --delete '\n' > git-hash.txt
-       rm -r .git
-     '';
--    hash = "sha256-SJQDfAgEqECT1byLOBQtfPW2zpPATBgWLEt/i/qdMLg=";
-+    hash = "sha256-kJbBRxE3aShXohn7MPQmLBiD4ucqh2aLqPeYN/XE/zQ=";
-   };
+diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
+index 9c4c9f976d2f..2ede57cfa086 100644
+--- a/pkgs/tools/misc/gams/default.nix
++++ b/pkgs/tools/misc/gams/default.nix
+@@ -9,11 +9,11 @@
+ }:
  
-   hardeningDisable = [ "format" ];
+ stdenv.mkDerivation rec {
+-  version = "25.0.2";
++  version = "54.7.0";
+   pname = "gams";
+   src = fetchurl {
+     url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${version}/linux/linux_x64_64_sfx.exe";
+-    sha256 = "4f95389579f33ff7c2586838a2c19021aa0746279555cbb51aa6e0efd09bd297";
++    hash = "sha256-nLt8EdoLzlGCXD5nmFuxSSFKekFcjELCxjmgkZobS9I=";
+   };
+   unpackCmd = "unzip $src";
+   nativeBuildInputs = [ unzip ];
