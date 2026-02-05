@@ -1,15 +1,26 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "willfish" <willfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immich: add rocm support for machine-learning
-Date: Thu, 05 Feb 2026 20:47:45 +0000
-Message-ID: <484093.c3856108136@nixpkgs.nixlore.dev>
-In-Reply-To: <484093@nixpkgs.nixlore.dev>
-References: <484093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add willfish
+Date: Thu, 05 Feb 2026 21:19:18 +0000
+Message-ID: <484441.rc2771204337@nixpkgs.nixlore.dev>
+In-Reply-To: <484441.rc2738881617@nixpkgs.nixlore.dev>
+References: <484441@nixpkgs.nixlore.dev> <484441.rc2738881617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484093#issuecomment-3856108136
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484441#discussion_r2771204337
+X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BlastboomStrice, `rocmPackages.immich` doesn't exist
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -28343,6 +28297,11 @@
+>      githubId = 5185341;
+>      name = "Will Cohen";
+>    };
+> +  willfish = {
+> +    github = "willfish";
+> +    githubId = 8156884;
+> +    name = "William Fish";
+> +  };
+
+Done — added my GitHub noreply email. Thanks for the review!
