@@ -1,57 +1,40 @@
-From: "guylamar2006" <guychronister@outlook.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] gams: add postInstall hook, move assertion to top-level of derivation
-Date: Thu, 05 Feb 2026 16:51:32 +0000
-Message-ID: <487343.patch.eafa24cd4364@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] recon: adjust to changed binary name
+Date: Thu, 05 Feb 2026 16:51:33 +0000
+Message-ID: <487343.patch.4d707f5ffb76@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/eafa24cd43645db99221d85943a259afce1cfc34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/4d707f5ffb7671f3172f2f911ce285c891c89607
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: jack rosenberg <56937175+jackrosenberg@users.noreply.github.com>
 ---
- pkgs/by-name/ga/gams/package.nix | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ pkgs/by-name/re/recon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gams/package.nix b/pkgs/by-name/ga/gams/package.nix
-index 01385fdc5d7f..640fe480e871 100644
---- a/pkgs/by-name/ga/gams/package.nix
-+++ b/pkgs/by-name/ga/gams/package.nix
-@@ -24,18 +24,21 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [ file ];
-   dontBuild = true;
- 
--  installPhase =
--    assert licenseFile != null;
--    ''
--      mkdir -p "$out/bin" "$out/share/gams"
--      cp -a * "$out/share/gams"
--
--      cp ${licenseFile} $out/share/gams/gamslice.txt
--    ''
--    + lib.optionalString (optgamsFile != null) ''
--      cp ${optgamsFile} $out/share/gams/optgams.def
--      ln -s $out/share/gams/optgams.def $out/bin/optgams.def
--    '';
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out/bin" "$out/share/gams"
-+    cp -a * "$out/share/gams"
-+  ''
-+  + lib.optionalString (licenseFile != null) ''
-+    cp ${licenseFile} $out/share/gams/gamslice.txt
-+  ''
-+  + lib.optionalString (optgamsFile != null) ''
-+    cp ${optgamsFile} $out/share/gams/optgams.def
-+    ln -s $out/share/gams/optgams.def $out/bin/optgams.def
-+  ''
-+  + ''
-+    runHook postInstall
-+  '';
- 
-   postFixup = ''
-     for f in $out/share/gams/*; do
+diff --git a/pkgs/by-name/re/recon/package.nix b/pkgs/by-name/re/recon/package.nix
+index ae4a00d509bb..093f78163816 100644
+--- a/pkgs/by-name/re/recon/package.nix
++++ b/pkgs/by-name/re/recon/package.nix
+@@ -34,7 +34,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
+     (makeDesktopItem {
+       name = "recon";
+       icon = "recon";
+-      exec = "recon %u";
++      exec = "ReCon %u";
+       terminal = false;
+       desktopName = "Recon";
+       comment = "Contacts app for Resonite, built with flutter";
+@@ -45,7 +45,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
+   meta = {
+     description = "Contacts app for Resonite, built with flutter";
+     homepage = "https://github.com/Nutcake/Recon";
+-    mainProgram = "recon";
++    mainProgram = "ReCon";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ bddvlpr ];
