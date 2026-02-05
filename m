@@ -1,54 +1,43 @@
-From: "Cobalt" <cobalt@cobalt.rocks>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] flyctl: 0.5.19 -> 0.5.28
-Date: Thu, 05 Feb 2026 16:51:45 +0000
-Message-ID: <487343.patch.38c1ab0789f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] davinci-resolve: 21.2 -> 21.2.1
+Date: Thu, 05 Feb 2026 16:51:46 +0000
+Message-ID: <487343.patch.5e3b9d4938e0@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/38c1ab0789f0a36605f5482e702f93d41d6277e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/5e3b9d4938e04ec37200889af00009c14e11ab3f
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/superfly/flyctl/releases/tag/v0.5.28
-https://github.com/superfly/flyctl/releases/tag/v0.5.27
-https://github.com/superfly/flyctl/releases/tag/v0.5.26
-https://github.com/superfly/flyctl/releases/tag/v0.5.25
-https://github.com/superfly/flyctl/releases/tag/v0.5.24
-https://github.com/superfly/flyctl/releases/tag/v0.5.23
-https://github.com/superfly/flyctl/releases/tag/v0.5.22
-https://github.com/superfly/flyctl/releases/tag/v0.5.21
-https://github.com/superfly/flyctl/releases/tag/v0.5.20
 ---
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
+ pkgs/by-name/da/davinci-resolve/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 63d9eaa75516..5e8bb670bd6b 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
+index 3084dd8dfa9b..dc1d48debd2e 100644
+--- a/pkgs/by-name/da/davinci-resolve/package.nix
++++ b/pkgs/by-name/da/davinci-resolve/package.nix
+@@ -56,7 +56,7 @@ let
+   davinci = (
+     stdenv.mkDerivation rec {
+       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+-      version = "21.2";
++      version = "21.2.1";
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.5.19";
-+  version = "0.5.28";
+       nativeBuildInputs = [
+         appimageTools.appimage-exec
+@@ -78,9 +78,9 @@ let
+             outputHashAlgo = "sha256";
+             outputHash =
+               if studioVariant then
+-                "sha256-t4vrDa2LmDoBd0NVV+jQkg68X9KmQbuUXquRgjVLYGM="
++                "sha256-/6CFl4cybpEnJ6sCkXOZsmEXn3ccJRQZDD7O6iBo44I="
+               else
+-                "sha256-H4LJV9J0tI1XE3yTd2n2r6eIM2VWQGQrPerEkKlHMtU=";
++                "sha256-sIL8Mb2Yemggn48zX92YbUsm1McwVWfdXK9tSgoJ5Ec=";
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-@@ -22,11 +22,11 @@ buildGoModule rec {
-       cd "$out"
-       git rev-parse HEAD > COMMIT
-     '';
--    hash = "sha256-BqlLBFRRZXGuhcANITw9VVPQiqO+DK3/7pO+IkZoqHk=";
-+    hash = "sha256-etEwAcmg8oJxr3/1aQokQrpd89IZICT4EokDswHdOn8=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-hiOtNJHP7h73FCnIYHCahSRppkjmJvyKBnp8wLgkaVA=";
-+  vendorHash = "sha256-3Ttn1M5oAgInkZ2pwJVYmDvTKgfOA1bMv/o1VlaK/N4=";
- 
-   subPackages = [ "." ];
+             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
  
