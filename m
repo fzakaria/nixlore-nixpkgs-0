@@ -1,46 +1,58 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Gon Solo" <gonsolo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] acl2: Fix
-Date: Thu, 05 Feb 2026 17:03:20 +0000
-Message-ID: <487351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] abc-verifier: 0.55 -> 0.61
+Date: Thu, 05 Feb 2026 17:03:21 +0000
+Message-ID: <487351.patch.194603aacb61@nixpkgs.nixlore.dev>
+In-Reply-To: <487351@nixpkgs.nixlore.dev>
+References: <487351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487351/commits/194603aacb61cf5398981521e42c18149f5be67d
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/yosyshq/abc/compare/v0.55...v0.61
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487351
-base-commit: e0b3e2d34cdff11b11739b122a2b2d05abd09f28
+ pkgs/by-name/ab/abc-verifier/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ab/abc-verifier/package.nix b/pkgs/by-name/ab/abc-verifier/package.nix
+index be78f1d38f68..6c25ed6dd5ab 100644
+--- a/pkgs/by-name/ab/abc-verifier/package.nix
++++ b/pkgs/by-name/ab/abc-verifier/package.nix
+@@ -8,18 +8,23 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "abc-verifier";
+-  version = "0.55";
++  version = "0.61";
+ 
+   src = fetchFromGitHub {
+     owner = "yosyshq";
+     repo = "abc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Ib6bZSPQmpI1UOsUG733TH6W6v+UnLyagdjUc8MreKw=";
++    hash = "sha256-j/JmEJa29mT/XQmVL/adVbj4S+AAgpga1jbEinCN16w=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ readline ];
+ 
++  cmakeFlags = [
++    # This prevents CMake from trying to download googletest during the build
++    (lib.cmakeBool "ABC_SKIP_TESTS" true)
++  ];
++
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 'abc' "$out/bin/abc"
+@@ -30,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.rev = finalAttrs.src.rev;
+ 
+   meta = {
+-    description = "Tool for squential logic synthesis and formal verification";
++    description = "Tool for sequential logic synthesis and formal verification";
+     homepage = "https://people.eecs.berkeley.edu/~alanmi/abc";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
