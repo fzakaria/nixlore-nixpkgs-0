@@ -1,30 +1,39 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "Tobias Frischmann" <tobias.frischmann@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] ctags: add mattpolzin as maintainer
-Date: Thu, 05 Feb 2026 16:52:22 +0000
-Message-ID: <487343.patch.9181ce513888@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] drawy: 1.0.2 -> 1.1.0
+Date: Thu, 05 Feb 2026 16:52:23 +0000
+Message-ID: <487343.patch.6f8edc32f7b8@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/9181ce513888585fbc2c3f9c4d94e69372449f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/6f8edc32f7b859a5f3345a25a3e2d3666a259f3c
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ct/ctags/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/dr/drawy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ct/ctags/package.nix b/pkgs/by-name/ct/ctags/package.nix
-index 445cb77b1931..691c58ea86b0 100644
---- a/pkgs/by-name/ct/ctags/package.nix
-+++ b/pkgs/by-name/ct/ctags/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://ctags.sourceforge.net/";
-     license = lib.licenses.gpl2Plus;
-+    maintainers = [ lib.maintainers.mattpolzin ];
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/dr/drawy/package.nix b/pkgs/by-name/dr/drawy/package.nix
+index 8b38a0af1e16..02234ee7f61e 100644
+--- a/pkgs/by-name/dr/drawy/package.nix
++++ b/pkgs/by-name/dr/drawy/package.nix
+@@ -12,14 +12,14 @@
  
-     # So that Exuberant ctags is preferred over emacs's ctags
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "drawy";
+-  version = "1.0.2";
++  version = "1.1.0";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "graphics";
+     repo = "drawy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lFI4q5/RKA49rcI2iSJuwYfShgOjM+EAfXM+5ZSG8SA=";
++    hash = "sha256-7eINJjzG7tQGfoUpDsNbhoLexpj5lL6e/qeEhkeMW2g=";
+   };
+ 
+   __structuredAttrs = true;
