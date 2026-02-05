@@ -1,23 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dub-to-nix: set pname, version=0.0.1
-Date: Thu, 05 Feb 2026 21:20:45 +0000
-Message-ID: <487342.rc2771209833@nixpkgs.nixlore.dev>
-In-Reply-To: <487342.rc2771201617@nixpkgs.nixlore.dev>
-References: <487342@nixpkgs.nixlore.dev> <487342.rc2771201617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ariadne: 0.27.1 -> 0.28.0
+Date: Thu, 05 Feb 2026 21:20:46 +0000
+Message-ID: <487340.merged.1770326446@nixpkgs.nixlore.dev>
+In-Reply-To: <487340@nixpkgs.nixlore.dev>
+References: <487340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487342#discussion_r2771209833
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487340
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dlang/dub-to-nix/default.nix b/pkgs/build-support/dlang/dub-to-nix/default.nix
-> @@ -15,6 +15,8 @@ let
->  in
->  runCommand "dub-to-nix"
->    {
-> +    pname = "dub-to-nix";
-> +    version = "0.0.1";
-
-ah interesting. good to know. will change. thanks!
+Merged into master as 9b5ad832b1811f668ce7ca4603314b46ccad7452.
