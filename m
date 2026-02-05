@@ -1,35 +1,19 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.20 -> 2.1.25
-Date: Thu, 05 Feb 2026 16:38:25 +0000
-Message-ID: <487336.patch.85dc5a56c9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <487336@nixpkgs.nixlore.dev>
-References: <487336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: Update to 1.3.53
+Date: Thu, 05 Feb 2026 16:38:29 +0000
+Message-ID: <487331.r3758218300@nixpkgs.nixlore.dev>
+In-Reply-To: <487331@nixpkgs.nixlore.dev>
+References: <487331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487336/commits/85dc5a56c9bbde7e8cc50184ecce91473e4d271e
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487331#pullrequestreview-3758218300
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-(cherry picked from commit 41bff5f204dff9d944e78c4134084ed779012101)
----
- .../vscode/extensions/anthropic.claude-code/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 8a694b8b9fa0..dffee832e208 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "claude-code";
-     publisher = "anthropic";
--    version = "2.0.50";
--    hash = "sha256-wYDJPzqWPUTdVnba35BioFgV6jeBiZlagQ5L8gzwVF0=";
-+    version = "2.1.25";
-+    hash = "sha256-9x9wDngiHfjUHTsUEraF7pUjbHlmcT7VotiPV9bPwIo=";
-   };
- 
-   meta = {
+Lgtm
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
