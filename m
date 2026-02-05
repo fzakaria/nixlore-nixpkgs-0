@@ -1,43 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-01-28 -> 0.0.1-unstable-2026-02-04
-Date: Thu, 05 Feb 2026 15:58:39 +0000
-Message-ID: <487313.patch.50043e5ed402@nixpkgs.nixlore.dev>
-In-Reply-To: <487313@nixpkgs.nixlore.dev>
-References: <487313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apko: 1.0.5 -> 1.1.4
+Date: Thu, 05 Feb 2026 15:58:48 +0000
+Message-ID: <487314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487313/commits/50043e5ed4026d9f61982e0f656a1234caa1df6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487314
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Update apko to v1.1.4
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 9ad528bf700f..d5291f563ff4 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-01-28";
-+  version = "0.0.1-unstable-2026-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "0e758a54ff243fbcf3ae6ec1f1761798b148de3a";
--    hash = "sha256-IhnxiPDJ+FStCdNQc19C2SwBXQ1qN8VYFGxR8b4o48o=";
-+    rev = "99bc7776eb666b2b9592ed31b58917d80b75dabe";
-+    hash = "sha256-gKv+P0AGP0E0hjF70s8OYkYH5vFovaNkfyoGR/973MI=";
-   };
- 
--  cargoHash = "sha256-sdmZGJYvuQaagEX+ve/1gXveUV7nphDIi5gY8apKGWE=";
-+  cargoHash = "sha256-bQneJ0rScnz6KsDLBBzv5s9pzC6V5f1p4kxSe6FSPS4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Diff: https://github.com/chainguard-dev/apko/compare/v1.0.5...v1.1.4
+
+Changelog: https://github.com/chainguard-dev/apko/releases/tag/v1.1.4
+
+Removed internal gen-jsonschema bin.
+
+Resolves: #487265
+Resolves: #487282
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487314
+base-commit: 392416a77d5447b29a350729513b793524ed290f
