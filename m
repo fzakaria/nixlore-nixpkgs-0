@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2025-09-27 -> 1.0-unstable-2025-11-20
-Date: Thu, 05 Feb 2026 11:06:17 +0000
-Message-ID: <463094.merged.1770289577@nixpkgs.nixlore.dev>
-In-Reply-To: <463094@nixpkgs.nixlore.dev>
-References: <463094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symbolicator: 25.10.0 -> 26.1.0
+Date: Thu, 05 Feb 2026 11:18:14 +0000
+Message-ID: <463070.merged.1770290294@nixpkgs.nixlore.dev>
+In-Reply-To: <463070@nixpkgs.nixlore.dev>
+References: <463070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463070
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80ab8868b0509e4e9c2b3d131b78f177ede054e6.
+Merged into master as d3c70b17855cff17bf99e0e1629893105a6c2777.
