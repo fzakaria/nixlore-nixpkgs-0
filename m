@@ -1,21 +1,21 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: fix desktop icon & window title
-Date: Thu, 05 Feb 2026 13:10:41 +0000
-Message-ID: <486900.c3853559042@nixpkgs.nixlore.dev>
-In-Reply-To: <486900@nixpkgs.nixlore.dev>
-References: <486900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Thu, 05 Feb 2026 13:23:45 +0000
+Message-ID: <486589.r3757068064@nixpkgs.nixlore.dev>
+In-Reply-To: <486589@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486900#issuecomment-3853559042
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#pullrequestreview-3757068064
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason you get the warning is running the app with `nix run` or `nix-build ... && ./result/bin/opentrack`, when its added to `environment.systemPackages`, Qt will be able to find the desktop entry file in `$XDG_DATA_DIRS`.
+## Pull request overview
 
-re
-> Might be worth reporting upstream.
+Copilot reviewed 1 out of 1 changed files in this pull request and generated 2 comments.
 
-I think this only happens on NixOS because of the `.opentrack-wrapped` wrapper stuff, Qt uses `/proc/self/exe` when not explicitly setting an appid, which is the wrapped binary name instead of `opentrack`.
-I installed opentrack on Fedora Gnome and the upstream code sets `xdg_toplevel#39.set_app_id("opentrack")` just fine without patches there.
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master/.github/instructions?filename=*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
