@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] home-assistant: 2026.1.3 -> 2026.2.0
-Date: Thu, 05 Feb 2026 15:58:12 +0000
-Message-ID: <486830.merged.1770307092@nixpkgs.nixlore.dev>
-In-Reply-To: <486830@nixpkgs.nixlore.dev>
-References: <486830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 2.0.0
+Date: Thu, 05 Feb 2026 15:59:17 +0000
+Message-ID: <486919.merged.1770307157@nixpkgs.nixlore.dev>
+In-Reply-To: <486919@nixpkgs.nixlore.dev>
+References: <486919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486830
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 392416a77d5447b29a350729513b793524ed290f.
+Merged into master as b67f37efefe23f1de6a26e4f9587cb8559bd1873.
