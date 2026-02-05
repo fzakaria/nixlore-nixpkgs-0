@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Robotix-00" <Robotix-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: 0-unstable-2025-12-24 -> 0-unstable-2026-01-29
-Date: Thu, 05 Feb 2026 21:14:25 +0000
-Message-ID: <487211.r3759500282@nixpkgs.nixlore.dev>
-In-Reply-To: <487211@nixpkgs.nixlore.dev>
-References: <487211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: Add use of lib.getExe to cat call
+Date: Thu, 05 Feb 2026 21:14:27 +0000
+Message-ID: <487422.closed.1770326067@nixpkgs.nixlore.dev>
+In-Reply-To: <487422@nixpkgs.nixlore.dev>
+References: <487422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487211#pullrequestreview-3759500282
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487422
+X-GitHub-Login: Robotix-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Closed without merging.
