@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "collinfunk" <collinfunk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-tar: 0-unstable-2026-01-28 -> 0-unstable-2026-02-04
-Date: Thu, 05 Feb 2026 00:59:09 +0000
-Message-ID: <487088.patch.ab9b662b74da@nixpkgs.nixlore.dev>
-In-Reply-To: <487088@nixpkgs.nixlore.dev>
-References: <487088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coreutils: 9.9 -> 9.10
+Date: Thu, 05 Feb 2026 01:00:33 +0000
+Message-ID: <487081.c3850507864@nixpkgs.nixlore.dev>
+In-Reply-To: <487081@nixpkgs.nixlore.dev>
+References: <487081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487088/commits/ab9b662b74da86e44af80b41d7437b91f0e61c71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487081#issuecomment-3850507864
+X-GitHub-Login: collinfunk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-tar/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@mdaniels5757 FYI, we did start uploading the tarball to GitHub recently [1].
 
-diff --git a/pkgs/by-name/uu/uutils-tar/package.nix b/pkgs/by-name/uu/uutils-tar/package.nix
-index 7e296e5dd65b..20110032a130 100644
---- a/pkgs/by-name/uu/uutils-tar/package.nix
-+++ b/pkgs/by-name/uu/uutils-tar/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-tar";
--  version = "0-unstable-2026-01-28";
-+  version = "0-unstable-2026-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "tar";
--    rev = "113912e981c979efb95b4112d218563fa0ef6329";
--    hash = "sha256-ZNK3dpdJx4L8un35LQPZgtXiPC6hcOTFIJ26YKAqSNg=";
-+    rev = "7c563ac2bad0527558dabd82b57a2c72a458a812";
-+    hash = "sha256-XYSCqXUxtE07o/elHKUnP6hDzWYP1XIfifU31mQ/z2o=";
-   };
- 
--  cargoHash = "sha256-cpYhIH6aYaWCcD8IA4iYuHMrcDCkLvkiwkwPc+UJw3g=";
-+  cargoHash = "sha256-4PFGlgkosF3qU9GnyR34tlarYxiG+ek4VERK1ZI/2pg=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
+GNU's ftp mirrors are also good, assuming Nix has a mechanism to use them.
+
+[1] https://github.com/coreutils/coreutils/releases/tag/v9.10
