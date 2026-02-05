@@ -1,45 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oboete: 0.2.2 -> 0.2.3
-Date: Thu, 05 Feb 2026 11:14:05 +0000
-Message-ID: <487202.patch.03b85a4b4d96@nixpkgs.nixlore.dev>
-In-Reply-To: <487202@nixpkgs.nixlore.dev>
-References: <487202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicati: 2.2.0.1 -> 2.2.0.3
+Date: Thu, 05 Feb 2026 11:19:53 +0000
+Message-ID: <487175.c3852964190@nixpkgs.nixlore.dev>
+In-Reply-To: <487175@nixpkgs.nixlore.dev>
+References: <487175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487202/commits/03b85a4b4d966735fc098c3f2e10243cc02ce846
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487175#issuecomment-3852964190
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mariinkys/oboete/compare/0.2.2...0.2.3
+# [nixpkgs-reviewd](https://github.com/Bot-wxt1221/nixpkgs-reviewd) workflow finished
 
-Changelog: https://github.com/mariinkys/oboete/releases/tag/0.2.3
+**Status and logs**: https://github.com/Bot-wxt1221/nixpkgs-reviewd/actions/runs/21705929346
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487175`
+Commit: `9823547b7ab898e377d1723f1f5f015bbd18d16b`
+
 ---
- pkgs/by-name/ob/oboete/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/ob/oboete/package.nix b/pkgs/by-name/ob/oboete/package.nix
-index 27198218a00a..088dd0f2f246 100644
---- a/pkgs/by-name/ob/oboete/package.nix
-+++ b/pkgs/by-name/ob/oboete/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oboete";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "mariinkys";
-     repo = "oboete";
-     tag = finalAttrs.version;
--    hash = "sha256-MBWqAQekGdJHQhyObjnR8AUV+yjM++R11ALpE5BuUHc=";
-+    hash = "sha256-Ydl6gVlE/6dN/qp348wc626TSG8FIBv2U7H/FVahrOs=";
-   };
- 
--  cargoHash = "sha256-deQeX1hVwJvzwCmtACiugEpRbzVP4Z2OBi2y2PPLVCM=";
-+  cargoHash = "sha256-R8y0UpSY8K5yMZK719eXb+R9ABllpRV/QoAcISV138w=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+  :x: 1 package failed to build:
+
+- duplicati
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+
+Error logs: `aarch64-darwin`
+
+duplicati
+<pre>Running phase: unpackPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
+unpacking source archive /nix/store/r8n3w1g8nrpankvnsaj6x5s50n6540m5-source
+source root is source
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+applying patch /nix/store/3lgq26x2zdpia63gnambain25yvl1l2z-fix-unit-tests.patch
+patching file Duplicati/UnitTest/Issue6504.cs
+Reversed (or previously applied) patch detected!  Assume -R? [n]
+Apply anyway? [n]
+Skipping patch.
+2 out of 2 hunks ignored -- saving rejects to file Duplicati/UnitTest/Issue6504.cs.rej</pre>
