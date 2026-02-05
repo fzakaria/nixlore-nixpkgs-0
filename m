@@ -1,52 +1,89 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-{settings-daemon,shell,control-center}: fix duplicated sinks
-Date: Thu, 05 Feb 2026 07:52:11 +0000
-Message-ID: <487154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-{settings-daemon,shell,control-center}: fix duplicated sinks
+Date: Thu, 05 Feb 2026 07:52:12 +0000
+Message-ID: <487154.patch.1dee87202dbe@nixpkgs.nixlore.dev>
+In-Reply-To: <487154@nixpkgs.nixlore.dev>
+References: <487154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487154/commits/1dee87202dbe3691385e0aaae331184f8f1075ec
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This cherry-picks a commit to fix libgnome-volume-control#39.
-
-A follow-up of #482791
-
-My systems have been running with this patch for a few days.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487154
-base-commit: feb0a690655b2ef4c35843eb88c4ba415e1e8c61
+ pkgs/by-name/gn/gnome-control-center/package.nix  | 10 ++++++++++
+ pkgs/by-name/gn/gnome-settings-daemon/package.nix |  9 +++++++++
+ pkgs/by-name/gn/gnome-shell/package.nix           |  9 +++++++++
+ 3 files changed, 28 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 2d84429ee513..e76f7ea14188 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   stdenv,
+   replaceVars,
++  fetchpatch,
+   accountsservice,
+   adwaita-icon-theme,
+   blueprint-compiler,
+@@ -89,6 +90,15 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit glibc tzdata shadow;
+       inherit cups networkmanagerapplet;
+     })
++
++    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
++    (fetchpatch {
++      name = "fix-duplicated-virtual-sinks.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
++      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/gn/gnome-settings-daemon/package.nix b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+index d7930ca5a4c0..d6458bdcbe1a 100644
+--- a/pkgs/by-name/gn/gnome-settings-daemon/package.nix
++++ b/pkgs/by-name/gn/gnome-settings-daemon/package.nix
+@@ -66,6 +66,15 @@ stdenv.mkDerivation (finalAttrs: {
+       stripLen = 1;
+       extraPrefix = "subprojects/gvc/";
+     })
++
++    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
++    (fetchpatch {
++      name = "fix-duplicated-virtual-sinks.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
++      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
+ 
+   depsBuildBuild = [
+diff --git a/pkgs/by-name/gn/gnome-shell/package.nix b/pkgs/by-name/gn/gnome-shell/package.nix
+index 3ffad3a901a7..bb45efa6a830 100644
+--- a/pkgs/by-name/gn/gnome-shell/package.nix
++++ b/pkgs/by-name/gn/gnome-shell/package.nix
+@@ -120,6 +120,15 @@ stdenv.mkDerivation (finalAttrs: {
+       stripLen = 1;
+       extraPrefix = "subprojects/gvc/";
+     })
++
++    # fix https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/issues/39
++    (fetchpatch {
++      name = "fix-duplicated-virtual-sinks.patch";
++      url = "https://gitlab.gnome.org/GNOME/libgnome-volume-control/-/commit/3e68238ed7c9d3f26f8bfaf03780f79ce7c7043e.patch";
++      hash = "sha256-miOtI0Y/dUCLtTU5Wckp34k1JEJ87wyoDWAt8Cc1BOI=";
++      stripLen = 1;
++      extraPrefix = "subprojects/gvc/";
++    })
+   ];
+ 
+   nativeBuildInputs = [
