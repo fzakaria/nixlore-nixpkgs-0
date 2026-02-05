@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.dbt-snowflake: 1.12.5 -> 1.12.6
-Date: Thu, 05 Feb 2026 16:51:52 +0000
-Message-ID: <487343.patch.61f33606bf9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.torch: remove obsolete USE_FBGEMM_GENAI
+Date: Thu, 05 Feb 2026 16:51:53 +0000
+Message-ID: <487343.patch.e1704ef945ea@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/61f33606bf9e4acb479631106fd55bad669423c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/e1704ef945ea8b5d7019c37472ff3b47c5ae3d14
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbt-snowflake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The option was renamed USE_MSLK in torch 2.11 (pytorch/pytorch#172224), so
+setting it had no effect: MSLK is already enabled by default for gfx942/gfx950.
+It builds fine for both targets.
 
-diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
-index 61c131302e69..e67c755609ce 100644
---- a/pkgs/development/python-modules/dbt-snowflake/default.nix
-+++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "dbt-snowflake";
--  version = "1.12.5";
-+  version = "1.12.6";
-   pyproject = true;
- 
-   # missing tags on GitHub
-   src = fetchPypi {
-     pname = "dbt_snowflake";
-     inherit (finalAttrs) version;
--    hash = "sha256-Ysm6Sujp3YecPBpkJwncIVripkS97fUu3zklCmdh3I0=";
-+    hash = "sha256-SADOKq/yz9fggSCufxq8GTYkRoGmJJPqgy2k6GAjwzo=";
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/development/python-modules/torch/source/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index cf054210a34b..3c7e7a92fc86 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -575,9 +575,6 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+     AOTRITON_INSTALLED_PREFIX = "${rocmPackages.aotriton}";
+     # Don't copy AOTriton to output, load from AOTriton package
+     BUILD_AOTRITON_INTO_WHEEL = false;
+-    # Broken HIP flag setup, fails to compile due to not finding rocthrust
+-    # Only supports gfx942 so let's turn it off for now
+-    USE_FBGEMM_GENAI = setBool false;
    };
  
-   pythonRelaxDeps = [
+   cmakeFlags = [
