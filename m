@@ -1,15 +1,27 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pywal16: 3.18.13 -> 3.18.14
-Date: Thu, 05 Feb 2026 06:10:54 +0000
-Message-ID: <485814.c3851281652@nixpkgs.nixlore.dev>
-In-Reply-To: <485814@nixpkgs.nixlore.dev>
-References: <485814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gopro-tool: move overrides to package.nix, modernize
+Date: Thu, 05 Feb 2026 08:52:53 +0000
+Message-ID: <485675.c3852000998@nixpkgs.nixlore.dev>
+In-Reply-To: <485675@nixpkgs.nixlore.dev>
+References: <485675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485814#issuecomment-3851281652
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485675#issuecomment-3852000998
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the details! :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485675`
+Commit: `550574761780f58f6e6e28ec2a4a40e6b28b275e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gopro-tool
