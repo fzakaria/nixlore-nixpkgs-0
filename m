@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pixel-87" <pixel-87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.195 -> 2.15.200
-Date: Thu, 05 Feb 2026 13:53:25 +0000
-Message-ID: <487241.patch.e889c24547f6@nixpkgs.nixlore.dev>
-In-Reply-To: <487241@nixpkgs.nixlore.dev>
-References: <487241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torcs: make it build on hydra, clean up derivation
+Date: Thu, 05 Feb 2026 13:53:49 +0000
+Message-ID: <487209.c3853816810@nixpkgs.nixlore.dev>
+In-Reply-To: <487209@nixpkgs.nixlore.dev>
+References: <487209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487241/commits/e889c24547f6b9be2c69d0b0ac4440dff32078a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487209#issuecomment-3853816810
+X-GitHub-Login: pixel-87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the pr @langsjo! If the `datainstall` target is that complex then lets just stick with your clean up for this pr.
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index 63bdcc535478..f3c8f3c0fcc0 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "files-cli";
--  version = "2.15.195";
-+  version = "2.15.200";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${version}";
--    hash = "sha256-tr1l+5JcGIKsT4EvoYM4Nb9KS8DEoSiFRANNSb4lKBY=";
-+    hash = "sha256-z3Zcrb9cPhiKe/Pj2W4Mr7QVOwBaDNq3AwjruioiHJI=";
-   };
- 
--  vendorHash = "sha256-ctld8euKWNwmfk9qfwSAdkBeuPGcklbIBaIs+r9nHT4=";
-+  vendorHash = "sha256-bkLHprUxr14LmkEEVzFYtTxTXhSESadjm1y32xzHaJY=";
- 
-   ldflags = [
-     "-s"
+I've built and ran this pr locally and all seems to work fine.
+
+If you can remove the change to the `meta.hydraPlatforms` line I'm happy to approve this review. As noted by @7c6f434c we don't want to bloat the cache with game assets
+
+The split with `datainstall` can be left to another time.
