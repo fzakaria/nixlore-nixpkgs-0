@@ -1,50 +1,45 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: Apply secrets after default values of settings
-Date: Thu, 05 Feb 2026 16:06:35 +0000
-Message-ID: <487319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: Apply secrets after default values of settings
+Date: Thu, 05 Feb 2026 16:06:36 +0000
+Message-ID: <487319.patch.f88feb3e68d1@nixpkgs.nixlore.dev>
+In-Reply-To: <487319@nixpkgs.nixlore.dev>
+References: <487319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487319/commits/f88feb3e68d1ced00d643f6f71cc8ae076fc20b2
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/487286
-
-Depends on https://github.com/NixOS/nixpkgs/pull/486147 to get the tests working again (cherry-picked on this branch).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487319
-base-commit: 6093866b5982b4915fe6fdd14ae62212446cacaa
+ nixos/modules/services/web-apps/nextcloud.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index fef72c5b1392..beb628c42214 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -293,9 +293,6 @@ let
+         ) "'dbtableprefix' => '${toString c.dbtableprefix}',"}
+         ${lib.optionalString (c.dbpassFile != null) "'dbpassword' => nix_read_secret('dbpass'),"}
+         'dbtype' => '${c.dbtype}',
+-        ${lib.concatStringsSep "\n" (
+-          lib.mapAttrsToList (name: credential: "'${name}' => nix_read_secret('${name}'),") cfg.secrets
+-        )}
+         ${objectstoreConfig}
+       ];
+ 
+@@ -304,6 +301,12 @@ let
+         "impossible: this should never happen (decoding generated settings file %s failed)"
+       ));
+ 
++      $CONFIG = array_replace_recursive($CONFIG, [
++        ${lib.concatStringsSep "\n" (
++          lib.mapAttrsToList (name: credential: "'${name}' => nix_read_secret('${name}'),") cfg.secrets
++        )}
++      ]);
++
+       ${lib.optionalString (cfg.secretFile != null) ''
+         $CONFIG = array_replace_recursive($CONFIG, nix_read_secret_and_decode_json_file('secret_file'));
+       ''}
