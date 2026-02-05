@@ -1,41 +1,41 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixosTests.acme.http01-builtin: test with EC256 certificate
-Date: Thu, 05 Feb 2026 16:52:07 +0000
-Message-ID: <487343.patch.d5a22992f29d@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] odiff: 4.5.0 -> 4.5.1
+Date: Thu, 05 Feb 2026 16:52:08 +0000
+Message-ID: <487343.patch.69427c777cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/d5a22992f29d3c7757215ff93c29cf3cf260e50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/69427c777cd75732935b6b615ba756d05184e576
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pebble doesn't seem to support P-521
+Diff: https://github.com/dmtrKovalenko/odiff/compare/v4.5.0...v4.5.1
 ---
- nixos/tests/acme/http01-builtin.nix | 4 ++--
+ pkgs/by-name/od/odiff/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/acme/http01-builtin.nix b/nixos/tests/acme/http01-builtin.nix
-index 026301d4465b..bc7a72acbe44 100644
---- a/nixos/tests/acme/http01-builtin.nix
-+++ b/nixos/tests/acme/http01-builtin.nix
-@@ -105,7 +105,7 @@ in
-           };
+diff --git a/pkgs/by-name/od/odiff/package.nix b/pkgs/by-name/od/odiff/package.nix
+index 96e67b409da8..886790314af8 100644
+--- a/pkgs/by-name/od/odiff/package.nix
++++ b/pkgs/by-name/od/odiff/package.nix
+@@ -14,7 +14,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "odiff";
+-  version = "4.5.0";
++  version = "4.5.1";
+   __structuredAttrs = true;
+   strictDeps = true;
  
-           keytype.configuration = {
--            security.acme.certs."${config.networking.fqdn}".keyType = "ec384";
-+            security.acme.certs."${config.networking.fqdn}".keyType = "ec256";
-           };
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "dmtrKovalenko";
+     repo = "odiff";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kUkt1N21ZuaXBuMFSrQbHgX2ItvSt8CIM3sT4d4bv5c=";
++    hash = "sha256-mULV0wcGhNhZCfg+wdQR5zjEMJrdB2DF4+9fbJ259T0=";
+   };
  
-           accountkeytype.configuration = {
-@@ -398,7 +398,7 @@ in
-           switch_to(builtin, "keytype")
-           builtin.wait_for_unit("renew-triggered.target")
- 
--          check_key_bits(builtin, cert, 384)
-+          check_key_bits(builtin, cert, 256)
-           # keyType should only change the cert, but not the account
-           builtin.succeed("test $(ls -1 /var/lib/acme/.lego/accounts | tee /dev/stderr | wc -l) -eq 1")
-           check_permissions(builtin, cert, "acme")
+   zigDeps = zig.fetchDeps {
