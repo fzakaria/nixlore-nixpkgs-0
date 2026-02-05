@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.9.103 -> 2.9.109
-Date: Thu, 05 Feb 2026 10:35:09 +0000
-Message-ID: <462425.merged.1770287709@nixpkgs.nixlore.dev>
-In-Reply-To: <462425@nixpkgs.nixlore.dev>
-References: <462425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cen64: 0.3-unstable-2025-10-24 -> 0.3-unstable-2025-10-26
+Date: Thu, 05 Feb 2026 10:37:07 +0000
+Message-ID: <462326.merged.1770287827@nixpkgs.nixlore.dev>
+In-Reply-To: <462326@nixpkgs.nixlore.dev>
+References: <462326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462326
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6208f0f69ce68321d0cd13370eb1d951e0dfca44.
+Merged into master as b1edfd3f4014106fa6aef39dbcf1f6fdbf859ef8.
