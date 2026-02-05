@@ -1,66 +1,32 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.uproot: 5.7.7 -> 5.7.9
-Date: Thu, 05 Feb 2026 16:52:44 +0000
-Message-ID: <487343.patch.35192bc33127@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] librewolf-unwrapped: fetch source from git
+Date: Thu, 05 Feb 2026 16:52:45 +0000
+Message-ID: <487343.patch.7d2561a41309@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/35192bc33127d867662fa709860093bb2fd38f84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/7d2561a413090e7b1ebe420c5092d2d8dd601e42
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/v5.7.7...v5.7.9
-
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.7.9
+For now the source archive are disabled on the librewolf.dev instance
+use git instead.
 ---
- .../python-modules/uproot/default.nix           | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/librewolf-unwrapped/src.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index a675fc5b9b85..91283132db48 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -27,20 +27,25 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uproot";
--  version = "5.7.7";
-+  version = "5.7.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
--    repo = "uproot5";
-+    repo = "uproot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uEFX5VRG6baA0NPubjTQLJo3zxOrc+rISiQUAKRDbjw=";
-+    hash = "sha256-XxSPZ/XeogozwthHRDM4szgVIf5yf5Iqg/fopnuBnDM=";
-   };
- 
-   # shutil.copy preserves the read-only permissions of the test files from the nix store,
-   # which then cannot be opened in update mode.
-   postPatch = ''
--    substituteInPlace tests/test_1687_rntuple_update.py tests/test_1690_ttree_inplace.py \
-+    substituteInPlace \
-+      tests/test_1687_rntuple_update.py \
-+      tests/test_1690_ttree_inplace.py \
-+      tests/test_1764_add_branches_jagged.py \
-+      tests/test_1827_fix_writing.py \
-+      tests/test_1833_cov_writing_writable.py \
-       --replace-fail \
-         "shutil.copy(" \
-         "shutil.copyfile("
-@@ -112,8 +117,8 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "ROOT I/O in pure Python and Numpy";
--    homepage = "https://github.com/scikit-hep/uproot5";
--    changelog = "https://github.com/scikit-hep/uproot5/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/scikit-hep/uproot";
-+    changelog = "https://github.com/scikit-hep/uproot/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.nix b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+index 2d95c207ce98..56278a1316f4 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+@@ -14,6 +14,7 @@ in
+       domain = "librewolf.dev";
+       owner = "librewolf";
+       repo = "source";
++      forceFetchGit = true;
+     }
+   );
+   firefox = fetchurl (
