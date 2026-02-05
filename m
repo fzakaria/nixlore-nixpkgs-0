@@ -1,15 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Thu, 05 Feb 2026 09:37:27 +0000
-Message-ID: <486412.c3852294868@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libngspice: fix build on Darwin with Clang
+Date: Thu, 05 Feb 2026 09:45:39 +0000
+Message-ID: <486516.closed.1770284739@nixpkgs.nixlore.dev>
+In-Reply-To: <486516@nixpkgs.nixlore.dev>
+References: <486516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#issuecomment-3852294868
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486516
+X-GitHub-Login: github-merge-queue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There should be two commits only. The first will be adding you as a maintainer, the second adding the package.
+Closed without merging.
