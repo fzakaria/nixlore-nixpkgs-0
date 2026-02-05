@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redumper: 686 -> 689
-Date: Thu, 05 Feb 2026 13:20:03 +0000
-Message-ID: <487232.patch.c342e08e41bf@nixpkgs.nixlore.dev>
-In-Reply-To: <487232@nixpkgs.nixlore.dev>
-References: <487232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.27.6 -> 2.27.7
+Date: Thu, 05 Feb 2026 13:24:31 +0000
+Message-ID: <487114.c3853638910@nixpkgs.nixlore.dev>
+In-Reply-To: <487114@nixpkgs.nixlore.dev>
+References: <487114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487232/commits/c342e08e41bf1a6553de92df8b4379008560f054
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487114#issuecomment-3853638910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redumper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@happyalu wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/redumper/package.nix b/pkgs/by-name/re/redumper/package.nix
-index d629fc4d26b7..d94c03cc28bf 100644
---- a/pkgs/by-name/re/redumper/package.nix
-+++ b/pkgs/by-name/re/redumper/package.nix
-@@ -9,13 +9,13 @@
- # redumper is using C++ modules, this requires latest C++20 compiler and build tools
- llvmPackages.libcxxStdenv.mkDerivation (finalAttrs: {
-   pname = "redumper";
--  version = "686";
-+  version = "689";
- 
-   src = fetchFromGitHub {
-     owner = "superg";
-     repo = "redumper";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-oyF8NLMgnNzUPgcwu7WvVoOFQt1qUuFMtzKxJqyOq9A=";
-+    hash = "sha256-VCC6cxbG/PGCPFQuBpPtOoV//nVaMvm87TA32YyYkSc=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: happyalu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: happyalu is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
