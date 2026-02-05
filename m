@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "samfundev" <samfundev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] acl2: Fix
-Date: Thu, 05 Feb 2026 18:10:44 +0000
-Message-ID: <487351.c3855345686@nixpkgs.nixlore.dev>
-In-Reply-To: <487351@nixpkgs.nixlore.dev>
-References: <487351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Grayjay: 13 -> 16
+Date: Thu, 05 Feb 2026 18:11:28 +0000
+Message-ID: <487190.rc2770483486@nixpkgs.nixlore.dev>
+In-Reply-To: <487190.patch.c5935af86274@nixpkgs.nixlore.dev>
+References: <487190@nixpkgs.nixlore.dev> <487190.patch.c5935af86274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487351#issuecomment-3855345686
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487190#discussion_r2770483486
+X-GitHub-Login: samfundev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is #482629 the same commits in the end?
+> diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
+> @@ -41,13 +41,13 @@
+> [...]
+> +  version = "16";
+>    src = fetchFromGitLab {
+>      domain = "gitlab.futo.org";
+>      owner = "videostreaming";
+>      repo = "Grayjay.Desktop";
+>      tag = version;
+> -    hash = "sha256-cnOhyaeoDXPaeRJnJpx1HcegWitcfMJe/vezxZ/zpFQ=";
+> +    hash = "sha256-g7q59lh4h9G3WX1v29lTyavCaZpWpgmqAf1nl91qk3Q=";
+
+Unfortunately, grayjay retagged 16. Here's the new hash:
+```suggestion
+    hash = "sha256-2PCa9nP98htK9p5N6QPPZT6aYqaoAEBmag9JGnoujso=";
+```
