@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rancher: 2.13.1 -> 2.13.2
-Date: Thu, 05 Feb 2026 03:37:23 +0000
-Message-ID: <487116.patch.ff8f1f00dac7@nixpkgs.nixlore.dev>
-In-Reply-To: <487116@nixpkgs.nixlore.dev>
-References: <487116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastapi-users{,-db-sqlalchemy)}: init at 15.0.3, 7.0.0
+Date: Thu, 05 Feb 2026 03:39:09 +0000
+Message-ID: <487106.c3850890211@nixpkgs.nixlore.dev>
+In-Reply-To: <487106@nixpkgs.nixlore.dev>
+References: <487106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487116/commits/ff8f1f00dac752be5a0667edb9d28a993d16b218
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487106#issuecomment-3850890211
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rancher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rancher/package.nix b/pkgs/by-name/ra/rancher/package.nix
-index 04eb69d63097..13404da11088 100644
---- a/pkgs/by-name/ra/rancher/package.nix
-+++ b/pkgs/by-name/ra/rancher/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "rancher";
--  version = "2.13.1";
-+  version = "2.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-s7nt3A2VO23hN3EplB2Df3JvIqENwikexJXjOFr5BKo=";
-+    hash = "sha256-5nGUxdhMhhwDaVRwURis3FElMonwoe8h6M09EDwf+Bc=";
-   };
- 
-   env.CGO_ENABLED = 0;
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     "-static"
-   ];
- 
--  vendorHash = "sha256-YeWy8JPd1YkLkE56ckvpg4Z35F5U9wcKQC1N+diNQsA=";
-+  vendorHash = "sha256-CQkM7zC5RPCguGp6dxBSjnDkWe11hp5v6QwZ6kRAXQE=";
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/rancher
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487106`
+Commit: `c6fed18974e4c030b62d210e6b4e5371dae7cdf2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.fastapi-users
+- python313Packages.fastapi-users-db-sqlalchemy
+- python313Packages.fastapi-users-db-sqlalchemy.dist
+- python313Packages.fastapi-users.dist
+- python314Packages.fastapi-users
+- python314Packages.fastapi-users-db-sqlalchemy
+- python314Packages.fastapi-users-db-sqlalchemy.dist
+- python314Packages.fastapi-users.dist
