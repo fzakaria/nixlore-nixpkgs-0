@@ -1,46 +1,60 @@
-From: "ssiegel" <ssiegel@users.noreply.github.com>
+From: "Stefan Siegel" <ssiegel@sdas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kluctl: build with webui
-Date: Thu, 05 Feb 2026 22:32:07 +0000
-Message-ID: <487449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kluctl: build with webui
+Date: Thu, 05 Feb 2026 22:32:08 +0000
+Message-ID: <487449.patch.8c76463804da@nixpkgs.nixlore.dev>
+In-Reply-To: <487449@nixpkgs.nixlore.dev>
+References: <487449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487449/commits/8c76463804dab5aaf1b56c67236f3bbfd6220527
 X-GitHub-Login: ssiegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487449
-base-commit: ac674797ba2c6c0d1f63a3bed6d1ce75efa47323
+ pkgs/by-name/kl/kluctl/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/by-name/kl/kluctl/package.nix b/pkgs/by-name/kl/kluctl/package.nix
+index 4f901e00ba24..dbd3f8ffe8a9 100644
+--- a/pkgs/by-name/kl/kluctl/package.nix
++++ b/pkgs/by-name/kl/kluctl/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   buildGoModule,
++  buildNpmPackage,
+   buildPackages,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -44,6 +45,29 @@ buildGoModule (finalAttrs: {
+     version = "v${finalAttrs.version}";
+   };
+ 
++  preBuild =
++    let
++      webui = buildNpmPackage {
++        pname = "kluctl-webui";
++        inherit (finalAttrs) version src;
++
++        sourceRoot = "source/pkg/webui/ui";
++
++        npmDepsHash = "sha256-e5Ic3W1UPQn/2ggaYez7G7exXNZA6BobP4BTM6B6rlI=";
++
++        npmBuildScript = "build";
++
++        installPhase = ''
++          mkdir -p $out
++          cp -r build $out/
++        '';
++      };
++    in
++    ''
++      rm -rf pkg/webui/ui/build
++      cp -r ${webui}/build pkg/webui/ui/build
++    '';
++
+   postInstall =
+     let
+       emulator = stdenv.hostPlatform.emulator buildPackages;
