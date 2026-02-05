@@ -1,51 +1,52 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "2gibbert" <2gibbert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_qq(linux):_3.2.23-2026-01-08_->_3.2.25-2026-02-?= =?utf-8?q?05;_qq(darwin):_6.9.87=E2=80=A6?=
-Date: Thu, 05 Feb 2026 13:49:07 +0000
-Message-ID: <487229.c3853790029@nixpkgs.nixlore.dev>
-In-Reply-To: <487229@nixpkgs.nixlore.dev>
-References: <487229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yaziPlugins.drag: init at 0-unstable-2025-08-29
+Date: Thu, 05 Feb 2026 13:52:29 +0000
+Message-ID: <487240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487229#issuecomment-3853790029
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487240
+X-GitHub-Login: 2gibbert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+(This is my first contribution, I've also added myself to maintainer-list.nix)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Added the drag.yazi plugin to yaziPlugins
 
-Command: `nixpkgs-review pr 487229`
-Commit: [`7c7b2836c2018e2fac68b897914de60472b44e45`](https://github.com/NixOS/nixpkgs/commit/7c7b2836c2018e2fac68b897914de60472b44e45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c7b2836c2018e2fac68b897914de60472b44e45..pull/487229/head))
-Merge: [`1afba704d7cbba19887cb54f1d0e31570589676a`](https://github.com/NixOS/nixpkgs/commit/1afba704d7cbba19887cb54f1d0e31570589676a)
+Upstream: <https://github.com/Joao-Queiroga/drag.yazi/>
 
-Logs: https://github.com/Bot-wxt1221/nixpkgs-review-gha/actions/runs/21713560820
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qq
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- qq
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- qq
+GitHub: https://github.com/NixOS/nixpkgs/pull/487240
+base-commit: f8debdc0eb13ef36fdd350bea6c5d24d8a5396e5
