@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.victoriametrics-logs-datasource: 0.24.0 -> 0.24.1
-Date: Thu, 05 Feb 2026 16:32:19 +0000
-Message-ID: <487332.patch.eaabd2e8fa20@nixpkgs.nixlore.dev>
-In-Reply-To: <487332@nixpkgs.nixlore.dev>
-References: <487332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apko: 1.0.5 -> 1.1.4
+Date: Thu, 05 Feb 2026 16:33:50 +0000
+Message-ID: <487314.c3854804968@nixpkgs.nixlore.dev>
+In-Reply-To: <487314@nixpkgs.nixlore.dev>
+References: <487314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487332/commits/eaabd2e8fa20488a463b02c0eadd8adbb10482f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487314#issuecomment-3854804968
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/victoriametrics-logs-datasource/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-index 1c54814debdd..3151b1fd92a0 100644
---- a/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/victoriametrics-logs-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "victoriametrics-logs-datasource";
--  version = "0.24.0";
--  zipHash = "sha256-8I2reNVW4iiJ3JHEExixpd5qHWp/uRiHNvICPgJSHEY=";
-+  version = "0.24.1";
-+  zipHash = "sha256-/I1X86KY9flUjHwYnxLIyT2Gwzrgypa2Vt5K9MFWUXM=";
-   meta = {
-     description = "Grafana datasource for VictoriaLogs";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487314`
+Commit: [`0074cdf299ad6f7d2be1b5f80d18b5176308467b`](https://github.com/NixOS/nixpkgs/commit/0074cdf299ad6f7d2be1b5f80d18b5176308467b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0074cdf299ad6f7d2be1b5f80d18b5176308467b..pull/487314/head))
+Merge: [`d2f508a9763614c083448977fa354048aeeaf6fd`](https://github.com/NixOS/nixpkgs/commit/d2f508a9763614c083448977fa354048aeeaf6fd)
+
+Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21719308444
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apko
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- apko
