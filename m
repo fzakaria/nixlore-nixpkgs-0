@@ -1,12 +1,12 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nginxStable: 1.30.8 -> 1.30.9
-Date: Thu, 05 Feb 2026 16:52:32 +0000
-Message-ID: <487343.patch.547981cd8dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nginxMainline: 1.31.10 -> 1.31.11
+Date: Thu, 05 Feb 2026 16:52:33 +0000
+Message-ID: <487343.patch.2da12483dbc3@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/547981cd8dfe56f0ec62ccce0c326a008007e36a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/2da12483dbc3b002bd8ca0f19fbc5287ca26af49
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,22 +20,22 @@ fixes:
   - CVE-2026-141135
   - CVE-2026-141138
 
-https://nginx.org/en/CHANGES-1.30
+https://nginx.org/en/CHANGES
 ---
- pkgs/servers/http/nginx/stable.nix | 4 ++--
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 621c4916d740..deca2b162a03 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 03aaadf0fc5d..4fe26571cf35 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
 @@ -1,7 +1,7 @@
  { callPackage, ... }@args:
  
  callPackage ./generic.nix args {
--  version = "1.30.8";
--  hash = "sha256-+GcxStoy5xe5SZMIWWVsSKctxmV67FmNtYry+YpA4cE=";
-+  version = "1.30.9";
-+  hash = "sha256-rJ0r3ubaH5jhLu3yV3UEjassoiU6SXn1TwQC6q9BQDk=";
-   flavor = "stable";
+-  version = "1.31.10";
+-  hash = "sha256-qbaQlX/KhKva6Km1LWaxu0WSgtfwH+S5S0mO2Ol3vbM=";
++  version = "1.31.11";
++  hash = "sha256-cKlCPArbgsYJLOKu17ckwPtaUMoVdJsb429ddusZkV4=";
+   flavor = "mainline";
  }
