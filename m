@@ -1,32 +1,23 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "pixel-87" <pixel-87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wagtail has improper permission handling on admin preview endpoints
-Date: Thu, 05 Feb 2026 15:02:50 +0000
-Message-ID: <487266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torcs: make it build on hydra, clean up derivation
+Date: Thu, 05 Feb 2026 15:04:46 +0000
+Message-ID: <487209.r3757688128@nixpkgs.nixlore.dev>
+In-Reply-To: <487209@nixpkgs.nixlore.dev>
+References: <487209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487266
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487209#pullrequestreview-3757688128
+X-GitHub-Login: pixel-87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-25517](https://nvd.nist.gov/vuln/detail/CVE-2026-25517)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0094)
-- affected package maintainers: cc @sephii
+Approved.
 
-## Description
+Ive tested this locally on x86_64 and all seems to be working fine, both packages build and the game runs.
 
-Wagtail is an open source content management system built on Django. Prior to versions 6.3.6, 7.0.4, 7.1.3, 7.2.2, and 7.3, due to a missing permission check on the preview endpoints, a user with access to the Wagtail admin and knowledge of a model's fields can craft a form submission to obtain a preview rendering of any page, snippet or site setting object for which previews are enabled, consisting of any data of the user's choosing. The existing data of the object itself is not exposed, but depending on the nature of the template being rendered, this may expose other database contents that would otherwise only be accessible to users with edit access over the model. The vulnerability is not exploitable by an ordinary site visitor without access to the Wagtail admin. This issue has been patched in versions 6.3.6, 7.0.4, 7.1.3, 7.2.2, and 7.3.
+Thanks for the extra work on splitting the packages up!
 
-Affected packages
-- `python312Packages.wagtail` (7.2@nixos-25.11)
-- `python313Packages.wagtail` (7.2@nixos-25.11, 7.2.1@nixos-unstable)
-- `python314Packages.wagtail` (7.2.1@nixos-unstable)
+All looks good to me :)
 
-## Additional comment
-```
-Upstream advisory: https://github.com/wagtail/wagtail/security/advisories/GHSA-4qvv-g3vr-m348
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/487266
+Reviewed-by: pixel-87 <pixel-87@users.noreply.github.com>
