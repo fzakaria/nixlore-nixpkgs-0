@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20260129053508 -> 20260205133226
-Date: Thu, 05 Feb 2026 17:47:48 +0000
-Message-ID: <487366.patch.dfdcdd381879@nixpkgs.nixlore.dev>
-In-Reply-To: <487366@nixpkgs.nixlore.dev>
-References: <487366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] signal-desktop-bin: 7.86.0 -> 7.88.0
+Date: Thu, 05 Feb 2026 17:48:03 +0000
+Message-ID: <487285.c3855210583@nixpkgs.nixlore.dev>
+In-Reply-To: <487285@nixpkgs.nixlore.dev>
+References: <487285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487366/commits/dfdcdd3818792cab4c58f88504f5aadc7924c4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487285#issuecomment-3855210583
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-domain-list-community/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-index 5e3bd2262227..4a169ffa9de5 100644
---- a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-+++ b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-@@ -9,12 +9,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20260129053508";
-+    version = "20260205133226";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-Nm9LmAgJQwlRit2oreWyTymbu1PZjTpu2LH5twU0X6o=";
-+      hash = "sha256-mr6hQg5D1ejMeZ0BemVYA5fDCXiClvmKi/DehG56Mgk=";
-     };
-     vendorHash = "sha256-9tXv+rDBowxDN9gH4zHCr4TRbic4kijco3Y6bojJKRk=";
-     meta = {
+@NixOS/nixpkgs-merge-bot merge
