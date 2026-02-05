@@ -1,33 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kulczwoj" <kulczwoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDictsChromium.de-de: 115.0.5790.170 -> 145.0.7632.45
-Date: Wed, 04 Feb 2026 21:18:09 +0000
-Message-ID: <480238.c3849793110@nixpkgs.nixlore.dev>
-In-Reply-To: <480238@nixpkgs.nixlore.dev>
-References: <480238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixinsight: rewrite
+Date: Thu, 05 Feb 2026 10:03:54 +0000
+Message-ID: <480103.c3852472378@nixpkgs.nixlore.dev>
+In-Reply-To: <480103@nixpkgs.nixlore.dev>
+References: <480103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480238#issuecomment-3849793110
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480103#issuecomment-3852472378
+X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@networkException wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: networkException is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: networkException is a maintainer of all touched packages.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - RossSmyth
-> - getchoo
-
-:x: Pull Request could not be merged (#305350)
+@SuperSandro2000 @Atemu @mweinelt I'd appreciate it if one of you could do the merge
