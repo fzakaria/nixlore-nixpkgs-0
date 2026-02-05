@@ -1,39 +1,37 @@
-From: "wxt" <3264117476@qq.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sigstore: 4.1.0 -> 4.2.0
-Date: Thu, 05 Feb 2026 09:32:41 +0000
-Message-ID: <487180.patch.8f69ac3e52fd@nixpkgs.nixlore.dev>
-In-Reply-To: <487180@nixpkgs.nixlore.dev>
-References: <487180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m-cli: 2.0.5 -> 2.0.7
+Date: Thu, 05 Feb 2026 09:36:02 +0000
+Message-ID: <487179.c3852285522@nixpkgs.nixlore.dev>
+In-Reply-To: <487179@nixpkgs.nixlore.dev>
+References: <487179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487180/commits/8f69ac3e52fd07797446bf4186f21aa9b8bd1afb
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487179#issuecomment-3852285522
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sigstore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
-index bf3422f6cdb7..49c47ae106df 100644
---- a/pkgs/development/python-modules/sigstore/default.nix
-+++ b/pkgs/development/python-modules/sigstore/default.nix
-@@ -37,14 +37,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sigstore";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "sigstore-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Wt9ZoMHTiMlbAab9p8/WF38/OiyCaqHPS5R7/fTAfxw=";
-+    hash = "sha256-33JjQdYH/FptFUo0CecWItm9qH1wGQPHdk/JSdX8QfQ=";
-   };
- 
-   build-system = [ flit-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487179`
+Commit: [`60a9edcaf0b7fe4236fe5febc1dff00ce90addda`](https://github.com/NixOS/nixpkgs/commit/60a9edcaf0b7fe4236fe5febc1dff00ce90addda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60a9edcaf0b7fe4236fe5febc1dff00ce90addda..pull/487179/head))
+Merge: [`0a7bf345a486277bba78d40951f3682b71e0b368`](https://github.com/NixOS/nixpkgs/commit/0a7bf345a486277bba78d40951f3682b71e0b368)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/21706129666
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- m-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- m-cli
