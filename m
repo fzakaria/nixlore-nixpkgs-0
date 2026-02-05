@@ -1,23 +1,50 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.2.14 -> 6.0.0, switch to Qt6
-Date: Thu, 05 Feb 2026 23:28:27 +0000
-Message-ID: <487214.c3856967545@nixpkgs.nixlore.dev>
-In-Reply-To: <487214@nixpkgs.nixlore.dev>
-References: <487214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python313Packages.anthropic: 0.75.0 -> 0.78.0
+Date: Thu, 05 Feb 2026 23:28:34 +0000
+Message-ID: <487464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487214#issuecomment-3856967545
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487464
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-krita qt6 is still buggy, and python plugins need migration so for many people it makes sense to stay with qt5. Upstream's plan is to release both qt5 and experimental qt6 variant simultaneously during this transition. Krita's next release, krita 5.3.0 (qt5 variant) and 6.0.0 (qt6 variant), will in fact be built from the same commit. I think we should try to do the same in nixpkgs, provide qt5 variant by default and an option for qt6
+Diff: https://github.com/anthropics/anthropic-sdk-python/compare/v0.75.0...v0.78.0
 
-I prepared to do so with
-* https://github.com/NixOS/nixpkgs/pull/471324
-* https://github.com/NixOS/nixpkgs/pull/471326 (missing qt6 version of krita-gmic and kseexpr)
+Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.78.0
 
-Do you think it's a good idea to follow upstream plan and maintain both krita5 and krita6 until upstream drop qt5? Feel free to integrate the changes from my other PR into this one
+## Things done
 
-Unrelated, but we also have another krita 5.2.15 PR pending https://github.com/NixOS/nixpkgs/pull/484754
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487464
+base-commit: 09c5761826a2d022915ebf8461cd151e303d85d9
