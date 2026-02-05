@@ -1,39 +1,31 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] fetchPnpmDeps: allow hash to be overriden
-Date: Thu, 05 Feb 2026 22:16:42 +0000
-Message-ID: <487443.patch.119b0c4b23a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] umami: Fix for extendMkDerivation change
+Date: Thu, 05 Feb 2026 22:16:43 +0000
+Message-ID: <487443.patch.3ef8ffd88b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <487443@nixpkgs.nixlore.dev>
 References: <487443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443/commits/119b0c4b23a8afbbb7555ed8f47ce65c243ebb14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443/commits/3ef8ffd88b6d32fd79b6b9fb0a7f658208c97e8d
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-umami seems to override
 ---
- pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/um/umami/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
-index 3306de27f4a8..65be39f97edc 100644
---- a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
-+++ b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-fetch-deps.nix
-@@ -23,7 +23,6 @@ lib.extendMkDerivation {
-   constructDrv = stdenvNoCC.mkDerivation;
- 
-   excludeDrvArgNames = [
--    "hash"
-     "pname"
-   ];
- 
-@@ -186,6 +185,6 @@ lib.extendMkDerivation {
- 
-       # Only use sha256 SRI hashes
-       outputHashAlgo = null;
--      outputHash = if hash != "" then hash else lib.fakeHash;
-+      outputHash = if finalAttrs.hash != "" then finalAttrs.hash else lib.fakeHash;
+diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+index f3eae890c435..65113065823b 100644
+--- a/pkgs/by-name/um/umami/package.nix
++++ b/pkgs/by-name/um/umami/package.nix
+@@ -65,7 +65,7 @@ let
+       tag = version;
+       hash = "sha256-lFPAu296cQMDnEcLTReSHuLuOz13kd7n0GV+ifcX+lQ=";
      };
- }
+-    pnpmDeps = old.pnpmDeps.override {
++    pnpmDeps = old.pnpmDeps.overrideAttrs {
+       inherit src version;
+       hash = "sha256-9v30vhclD+sPcui/VG8dwaC8XGU6QFs/Gu8rjjoQy/w=";
+     };
