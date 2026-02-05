@@ -1,45 +1,34 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] minimal-bootstrap: enable i686-unknown-linux-musl
-Date: Thu, 05 Feb 2026 19:40:06 +0000
-Message-ID: <487398.patch.1a7671bdf1f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] minimal-bootstrap.gnutar-musl: fix missing script permissions
+Date: Thu, 05 Feb 2026 19:40:07 +0000
+Message-ID: <487398.patch.1304f2288d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <487398@nixpkgs.nixlore.dev>
 References: <487398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487398/commits/1a7671bdf1f7454e0713f955c5fad9b950f9b43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487398/commits/1304f2288d8dc04c23f062d4ba34abb779232a4f
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bootstrapping stdenv on i686-unknown-linux-musl was previously broken
-due to an issue concerning the Frankenstein musl GCC and the Perl
-configure script.
-
-As a hack, the minimal-bootstrap gcc believes it is targeting glibc
-on i686-unknown-linux-musl. This causes the stack protector runtime to
-encounter linking issues when the Frankenstein GCC is used with
--fstack-protector or -fstack-protector-strong. This confuses the Perl
-configure script and causes a compilation error in its LC_ALL probe.
-
-This patch overrides the stack protector flag with GCC specs for the
-initial bootstrap gcc, which works around this issue.
+The bootstrap `untar` tool does not preserve file permissions, causing the `missing` script to lack execute permission.
+This makes `make` fail when it tries to invoke `automake` through `missing`.
 ---
- pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-index 1503102a4118..a5daaf5af3d7 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-@@ -154,7 +154,9 @@ bash.runCommand "${pname}-${version}"
-       --disable-libsanitizer \
-       --disable-lto \
-       --disable-multilib \
--      --disable-plugin
-+      --disable-plugin \
-+      --disable-libssp \
-+      --with-specs="-fno-stack-protector"
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
+index d450cf1ef92a..a8d235671571 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnutar/musl.nix
+@@ -46,6 +46,9 @@ bash.runCommand "${pname}-${version}"
+     rm tar.tar
+     cd tar-${version}
  
-     # Build
-     make -j $NIX_BUILD_CORES
++    # untar does not preserve permissions
++    chmod +x missing configure
++
+     # Configure
+     export CC="tcc -B ${tinycc.libs}/lib"
+     export LD=tcc
