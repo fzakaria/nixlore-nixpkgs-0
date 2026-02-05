@@ -1,97 +1,58 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.pyvex: 9.2.154 -> 9.2.197
-Date: Thu, 05 Feb 2026 16:45:04 +0000
-Message-ID: <487341.patch.5fc029a95d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.archinfo: 9.2.154 -> 9.2.197
+Date: Thu, 05 Feb 2026 16:45:05 +0000
+Message-ID: <487341.patch.c6e9101f7c4e@nixpkgs.nixlore.dev>
 In-Reply-To: <487341@nixpkgs.nixlore.dev>
 References: <487341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/5fc029a95d6db9a141a6320fdec3217ab0b82876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/c6e9101f7c4e714e989768ad11a6ed0c7816d12e
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyvex/default.nix          | 40 +++++++++++++------
- 1 file changed, 27 insertions(+), 13 deletions(-)
+ .../python-modules/archinfo/default.nix            | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 6593f4c8cafa..a0bb0d55d5f5 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -5,22 +5,32 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 6a047838ef0b..2ba17f5bda17 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,25 +1,21 @@
+ {
+   lib,
+-  backports-strenum,
    buildPythonPackage,
-   buildPackages,
-   cffi,
--  fetchPypi,
-+  fetchFromGitHub,
-   pycparser,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  pythonOlder,
    setuptools,
-+  scikit-build-core,
-+  cmake,
-+  ninja,
-+  pytestCheckHook,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pyvex";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "archinfo";
 -  version = "9.2.154";
 +  version = "9.2.197";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-a3ei2w66v18QKAofpPvDUoM42zHRHPrNQic+FE+rLKY=";
-+  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "pyvex";
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "archinfo";
+-    tag = "v${version}";
+-    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-FRt+tCQLK2GFIwgCvUoRmxPGBryceJ+62tSK9WLMKQk=";
-+    fetchSubmodules = true;
++    hash = "sha256-j5vyRyP9Q7kdjlvncrjXDXX38zNUsjZn8MgQGfBtISc=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    scikit-build-core
-+  ];
- 
-   dependencies = [
-     bitstring
-@@ -30,7 +40,13 @@ buildPythonPackage (finalAttrs: {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  nativeBuildInputs = [ cffi ];
-+  nativeBuildInputs = [
-+    cffi
-+    cmake
-+    ninja
-+  ];
-+
-+  dontUseCmakeConfigure = true;
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace vex/Makefile-gcc \
-@@ -44,16 +60,14 @@ buildPythonPackage (finalAttrs: {
- 
-   preBuild = ''
-     export CC=${stdenv.cc.targetPrefix}cc
--    substituteInPlace pyvex_c/Makefile \
--      --replace-fail 'AR=ar' 'AR=${stdenv.cc.targetPrefix}ar'
-   '';
- 
--  # No tests are available on PyPI, GitHub release has tests
--  # Switch to GitHub release after all angr parts are present
--  doCheck = false;
--
-   pythonImportsCheck = [ "pyvex" ];
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-   meta = {
-     description = "Python interface to libVEX and VEX IR";
-     homepage = "https://github.com/angr/pyvex";
+   build-system = [ setuptools ];
+@@ -34,4 +30,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
