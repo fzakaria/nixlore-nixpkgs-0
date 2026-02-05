@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "devloberto" <devloberto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 2.0.0
-Date: Thu, 05 Feb 2026 09:44:42 +0000
-Message-ID: <486919.c3852344120@nixpkgs.nixlore.dev>
-In-Reply-To: <486919@nixpkgs.nixlore.dev>
-References: <486919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminneo: fix adminer devenv service when using adminneo pkg
+Date: Thu, 05 Feb 2026 09:47:59 +0000
+Message-ID: <486883.c3852362459@nixpkgs.nixlore.dev>
+In-Reply-To: <486883@nixpkgs.nixlore.dev>
+References: <486883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486919#issuecomment-3852344120
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486883#issuecomment-3852362459
+X-GitHub-Login: devloberto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> You probably should replace your `package = pkgs.adminneo` by
+> 
+> ```nix
+> package = pkgs.symlinkJoin {
+>    name = "adminneo-wrapper";
+>    paths = [ pkgs.adminneo ];
+>    postBuild = "ln -s adminneo.php $out/adminer.php";
+> }
+> ```
+
+thx, I'm gonna give this a try and will come back with feedback then.
