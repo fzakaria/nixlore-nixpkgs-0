@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.mypy-boto3-*: updates
-Date: Thu, 05 Feb 2026 00:50:23 +0000
-Message-ID: <487044.merged.1770252623@nixpkgs.nixlore.dev>
-In-Reply-To: <487044@nixpkgs.nixlore.dev>
-References: <487044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
+Date: Thu, 05 Feb 2026 00:58:52 +0000
+Message-ID: <486700.c3850503098@nixpkgs.nixlore.dev>
+In-Reply-To: <486700@nixpkgs.nixlore.dev>
+References: <486700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487044
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#issuecomment-3850503098
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8719a07c58f352a535d61b18bacb158d17d963f.
+Not a backport candidate as that only applies to packages already in stable. This would become part of 26.05 stable.
