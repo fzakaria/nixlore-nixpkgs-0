@@ -1,52 +1,41 @@
-From: "Chaddai" <Chaddai@users.noreply.github.com>
+From: =?utf-8?q?Chadda=C3=AF_Fouch=C3=A9?= <chaddai.fouche@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgourou: 0.8.7 -> 0.8.8
-Date: Thu, 05 Feb 2026 21:47:02 +0000
-Message-ID: <487433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgourou: 0.8.7 -> 0.8.8
+Date: Thu, 05 Feb 2026 21:47:03 +0000
+Message-ID: <487433.patch.5ca11c59e38a@nixpkgs.nixlore.dev>
+In-Reply-To: <487433@nixpkgs.nixlore.dev>
+References: <487433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487433/commits/5ca11c59e38a71c69cc825619ac71c67f9d6cca8
 X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes to Adobe servers causes `adept_activate` to fail sometime in version 0.8.7.
-
-See this issue : [https://forge.soutade.fr/soutade/libgourou/issues/16](https://forge.soutade.fr/soutade/libgourou/issues/16)
-
-I encountered this on the KUbuntu of a family member and had the same problem again on February 5th 2026 on my unstable NixOS so I propose this update. Tested that everything (most crucially `adept_activate`) is now working on my computer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes to Adobe servers causes adept_activate to fail sometime in 0.8.7
+https://forge.soutade.fr/soutade/libgourou/issues/16
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487433
-base-commit: 6793c66bd66a724a392219ab97811b2e00326978
+ pkgs/by-name/li/libgourou/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgourou/package.nix b/pkgs/by-name/li/libgourou/package.nix
+index a06c5cf51459..8b88a758a885 100644
+--- a/pkgs/by-name/li/libgourou/package.nix
++++ b/pkgs/by-name/li/libgourou/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgourou";
+-  version = "0.8.7";
++  version = "0.8.8";
+ 
+   src = fetchFromGitea {
+     domain = "forge.soutade.fr";
+     owner = "soutade";
+     repo = "libgourou";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Tkft/pe3lH07pmyVibTEutIIvconUWDH1ZVN3qV4sSY=";
++    hash = "sha256-WQOlanavMy1z3ze+c8d1a7ZkAU60/GjEFS5JJfyNHMg=";
+   };
+ 
+   postPatch = ''
