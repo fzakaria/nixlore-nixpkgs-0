@@ -1,27 +1,27 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mediawiki: Importing leaks IP address of importer via EventStreams
-Date: Thu, 05 Feb 2026 16:01:06 +0000
-Message-ID: <487317@nixpkgs.nixlore.dev>
+Subject: mediawiki: Stored XSS through edit summaries in MW Core
+Date: Thu, 05 Feb 2026 16:01:09 +0000
+Message-ID: <487318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487318
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2025-67476](https://nvd.nist.gov/vuln/detail/CVE-2025-67476)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0127)
+- [CVE-2025-67475](https://nvd.nist.gov/vuln/detail/CVE-2025-67475)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0128)
 - affected package maintainers: cc @SuperSandro2000, @gshipunov, @tanneberger, @astro
 
 ## Description
 
-Vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/Import/ImportableOldRevisionImporter.Php.
+Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in Wikimedia Foundation MediaWiki. This vulnerability is associated with program files includes/CommentFormatter/CommentParser.Php.
 
-This issue affects MediaWiki: from * before 1.44.3, 1.45.1.
+This issue affects MediaWiki: from * before 1.39.16, 1.43.6, 1.44.3, 1.45.1.
 
 Affected packages
 - `mediawiki` (1.43.5@nixos-25.05, 1.45.0@nixos-unstable)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487317
+GitHub: https://github.com/NixOS/nixpkgs/issues/487318
