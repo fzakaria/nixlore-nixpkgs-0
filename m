@@ -1,36 +1,47 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Christian Friedow" <christian@friedow.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] rpiboot: add riscv64-linux support
-Date: Thu, 05 Feb 2026 16:52:12 +0000
-Message-ID: <487343.patch.3649952363b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] graphify: fix child interpreter dependency discovery
+Date: Thu, 05 Feb 2026 16:52:13 +0000
+Message-ID: <487343.patch.e088820fd246@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/3649952363b0b83f6e85f2e45ffb0fbfe8138aab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/e088820fd2465b17b6954a18aa0c128a517db0a8
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpiboot/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+`graphify update`, `extract`, `cluster-only` and `label` re-exec the
+interpreter as `python -m graphify` with PYTHONHASHSEED=0 to get
+deterministic clustering. The child interpreter is the bare python3 and
+fails with "No module named graphify". Provide it with the graphify
+package and its dependencies through PYTHONPATH.
 
-diff --git a/pkgs/by-name/rp/rpiboot/package.nix b/pkgs/by-name/rp/rpiboot/package.nix
-index 6d8a7e5055a8..1dc1c03b2c0b 100644
---- a/pkgs/by-name/rp/rpiboot/package.nix
-+++ b/pkgs/by-name/rp/rpiboot/package.nix
-@@ -40,12 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-       flokli
-       stv0g
-     ];
--    platforms = [
--      "aarch64-linux"
--      "aarch64-darwin"
--      "armv7l-linux"
--      "armv6l-linux"
--      "x86_64-linux"
--    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+Assisted-by: OpenCode (GPT-5.6 Luna)
+Assisted-by: claude-opus-5-5
+---
+ pkgs/by-name/gr/graphify/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
+index b8332a95533b..43bbb326ff1d 100644
+--- a/pkgs/by-name/gr/graphify/package.nix
++++ b/pkgs/by-name/gr/graphify/package.nix
+@@ -118,6 +118,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
+ 
+   pythonImportsCheck = [ "graphify" ];
+ 
++  # `graphify update|extract|cluster-only|label` re-exec the interpreter (`python -m graphify`)
++  # with PYTHONHASHSEED=0. The child interpreter needs the graphify package
++  # and its dependencies.
++  makeWrapperArgs = [
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    "${placeholder "out"}/${python3.sitePackages}:${python3Packages.makePythonPath finalAttrs.propagatedBuildInputs}"
++  ];
++
+   # The attribute and the command are `graphify`, but upstream publishes the
+   # distribution as `graphifyy`. pythonMetadataCheckPhase resolves the
+   # distribution by `pname`, so it cannot find it:
