@@ -1,15 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Lippiece" <Lippiece@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix darwin-cross-build.patch for glibc 2.42
-Date: Thu, 05 Feb 2026 12:52:34 +0000
-Message-ID: <484107.merged.1770295954@nixpkgs.nixlore.dev>
-In-Reply-To: <484107@nixpkgs.nixlore.dev>
-References: <484107@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdotool
+Date: Thu, 05 Feb 2026 14:51:33 +0000
+Message-ID: <484350.c3854165084@nixpkgs.nixlore.dev>
+In-Reply-To: <484350@nixpkgs.nixlore.dev>
+References: <484350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484107
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/484350#issuecomment-3854165084
+X-GitHub-Login: Lippiece
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1590e217192fcc6021c1f55d407ebae179c998d3.
+What I'm using now (latest version with a commit that fixed it):
+```nix
+      (
+        kdotool.overrideAttrs (finalAttrs: previousAttrs: {
+          version = "master";
+          src = fetchFromGitHub {
+            owner = "jinliu";
+            repo = "kdotool";
+            rev = "1ad61acb56c0707df53a4d9ce10153a87f08523b";
+            hash = "sha256-zGuq8YjxLRSd26UfRgBfKveesZy6ruVLQlTbGN/afoE=";
+          };
+          cargoDeps = rustPlatform.fetchCargoVendor {
+            inherit (finalAttrs) src;
+            hash = "sha256-CZr/aPAPFjeJdlF8wvf1c16bBGhzGhVW3WnZJ8TC68A=";
+          };
+        })
+      )
+```
