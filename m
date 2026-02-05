@@ -1,41 +1,50 @@
-From: "wxt" <3264117476@qq.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duplicati: 2.2.0.1 -> 2.2.0.3
-Date: Thu, 05 Feb 2026 09:17:49 +0000
-Message-ID: <487175.patch.9823547b7ab8@nixpkgs.nixlore.dev>
-In-Reply-To: <487175@nixpkgs.nixlore.dev>
-References: <487175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torchrl: 0.11.0 -> 0.11.1
+Date: Thu, 05 Feb 2026 09:24:03 +0000
+Message-ID: <487176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487175/commits/9823547b7ab898e377d1723f1f5f015bbd18d16b
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/duplicati/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/du/duplicati/package.nix b/pkgs/by-name/du/duplicati/package.nix
-index c67c7239ced2..28232590ab50 100644
---- a/pkgs/by-name/du/duplicati/package.nix
-+++ b/pkgs/by-name/du/duplicati/package.nix
-@@ -58,15 +58,15 @@ let
- in
- buildDotnetModule rec {
-   pname = "duplicati";
--  version = "2.2.0.1";
-+  version = "2.2.0.3";
-   channel = "stable";
--  buildDate = "2025-11-09";
-+  buildDate = "2026-01-06";
- 
-   src = fetchFromGitHub {
-     owner = "duplicati";
-     repo = "duplicati";
-     tag = "v${version}_${channel}_${buildDate}";
--    hash = "sha256-fARK2nAqE9aN2PQSC62yIcYr3e/kBT3BVTBxLwMqk24=";
-+    hash = "sha256-p2hl1S/XsKsbAfWBAgvNMl6z5zGm/FBH3EYSqDvkKy8=";
-     stripRoot = true;
-   };
- 
+## Things done
+
+Diff: https://github.com/pytorch/rl/compare/v0.11.0...v0.11.1
+Changelog: https://github.com/pytorch/rl/releases/tag/v0.11.1
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487176
+base-commit: 898c266d16db167ec16ce39ac4c8ebc54441976e
