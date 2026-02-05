@@ -1,19 +1,24 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] various: remove meta = with lib; in the rest of tree
-Date: Thu, 05 Feb 2026 21:21:34 +0000
-Message-ID: <487414.r3759525463@nixpkgs.nixlore.dev>
-In-Reply-To: <487414@nixpkgs.nixlore.dev>
-References: <487414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] signal-desktop: 7.87.0 -> 7.88.0
+Date: Thu, 05 Feb 2026 21:22:35 +0000
+Message-ID: <487430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487414#pullrequestreview-3759525463
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487430
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #487041.
 
-LGTM for opentxl and turingplus
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: MysteryBlokHed <MysteryBlokHed@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487430
+base-commit: 4379c91b070dea7346c683a83e78a4edc454d05e
