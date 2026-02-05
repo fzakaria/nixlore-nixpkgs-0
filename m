@@ -1,13 +1,13 @@
-From: "Ind-E" <Ind-E@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pandoralauncher: init at 2.7.3
-Date: Thu, 05 Feb 2026 21:20:36 +0000
-Message-ID: <479811.rc2771209318@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 21:22:11 +0000
+Message-ID: <479811.rc2771214139@nixpkgs.nixlore.dev>
 In-Reply-To: <479811.rc2771160814@nixpkgs.nixlore.dev>
 References: <479811@nixpkgs.nixlore.dev> <479811.rc2771160814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2771209318
-X-GitHub-Login: Ind-E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479811#discussion_r2771214139
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  '';
 
-why would I use buildPhase or installPhase? It seems like either way would work in this situation.
+This could go into `buildPhase` but I think it's better to keep it in the  `preBuild` as it isn't the launcher build itself. Installing the images and .desktop file should probably go into the `installPhase` but this would override the default `installPhase` of rust, so yea.
