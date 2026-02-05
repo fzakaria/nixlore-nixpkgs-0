@@ -1,8 +1,8 @@
 From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xray: fix TUN functionality with DeviceAllow
-Date: Thu, 05 Feb 2026 23:43:01 +0000
-Message-ID: <482023.closed.1770334981@nixpkgs.nixlore.dev>
+Date: Thu, 05 Feb 2026 23:51:49 +0000
+Message-ID: <482023.reopened.1770335509@nixpkgs.nixlore.dev>
 In-Reply-To: <482023@nixpkgs.nixlore.dev>
 References: <482023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
