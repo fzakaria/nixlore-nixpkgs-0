@@ -1,31 +1,52 @@
-From: =?utf-8?q?Leon_Schwarz=C3=A4ugl?= <leon.schwarzaeugl@imba.oeaw.ac.at>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gpu-screen-recorder: install gpu-screen-recorder to system
-Date: Thu, 05 Feb 2026 19:15:24 +0000
-Message-ID: <487386.patch.95db9f6d1a4e@nixpkgs.nixlore.dev>
-In-Reply-To: <487386@nixpkgs.nixlore.dev>
-References: <487386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine: Get rid of overcomplicated `overrride` dance in `default.nix`
+Date: Thu, 05 Feb 2026 19:16:10 +0000
+Message-ID: <487387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487386/commits/95db9f6d1a4efe5c3460e750db9122ad642e9157
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487387
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gpu-screen-recorder.nix | 2 ++
- 1 file changed, 2 insertions(+)
+The new logic is much easier to read, and (I hope!) better documented.
 
-diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-index 3b54d5d2ec08..21ecabdc7dfa 100644
---- a/nixos/modules/programs/gpu-screen-recorder.nix
-+++ b/nixos/modules/programs/gpu-screen-recorder.nix
-@@ -28,6 +28,8 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-     security.wrappers."gsr-kms-server" = {
-       owner = "root";
-       group = "root";
+As an added bonus, replace with the `with src` with a more targeted `let inherit`.
+
+Split out from #486997.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487387
+base-commit: ba94d97d5dad63dece7a5f0d6678cd190c60da98
