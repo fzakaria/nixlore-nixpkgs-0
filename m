@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] phantom: remove meta = with lib;
-Date: Thu, 05 Feb 2026 20:42:16 +0000
-Message-ID: <487414.patch.26829ce5f3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] opentxl: remove meta = with lib;
+Date: Thu, 05 Feb 2026 20:42:17 +0000
+Message-ID: <487414.patch.a2e055ea72f0@nixpkgs.nixlore.dev>
 In-Reply-To: <487414@nixpkgs.nixlore.dev>
 References: <487414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487414/commits/26829ce5f3c65e3bbf4218a8eab8ef7968a53cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487414/commits/a2e055ea72f03060230cd15fabc750c4ac2e6ad6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ph/phantom/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/opentxl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ph/phantom/package.nix b/pkgs/by-name/ph/phantom/package.nix
-index 75325e55c0dd..ecb6a120f06b 100644
---- a/pkgs/by-name/ph/phantom/package.nix
-+++ b/pkgs/by-name/ph/phantom/package.nix
-@@ -41,12 +41,12 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+diff --git a/pkgs/by-name/op/opentxl/package.nix b/pkgs/by-name/op/opentxl/package.nix
+index 277be7f19c99..790eae5a7d23 100644
+--- a/pkgs/by-name/op/opentxl/package.nix
++++ b/pkgs/by-name/op/opentxl/package.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests.factorial = callPackage ./factorial-test.nix { opentxl = finalAttrs.finalPackage; };
+   passthru.updateScript = nix-update-script { };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Markdown editor with support for multi-tab";
-     homepage = "https://codeberg.org/ItsZariep/Phantom";
--    license = licenses.gpl3Only;
-+    license = lib.licenses.gpl3Only;
-     mainProgram = "phantom";
--    platforms = platforms.all;
--    maintainers = with maintainers; [ reylak ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ reylak ];
+     description = "Open-source compiler for the Txl language";
+     mainProgram = "txl";
+     platforms = [
+@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/CordyJ/OpenTxl";
+     downloadPage = "https://github.com/CordyJ/OpenTxl/releases";
+     changelog = "https://github.com/CordyJ/OpenTxl/releases/tag/v${finalAttrs.version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ MysteryBlokHed ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ MysteryBlokHed ];
    };
- }
+ })
