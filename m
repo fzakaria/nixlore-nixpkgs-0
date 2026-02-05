@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "parthy" <parthy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.urllib3-future: 2.15.901 -> 2.15.902
-Date: Thu, 05 Feb 2026 06:17:53 +0000
-Message-ID: <487140.patch.82d05e13dc73@nixpkgs.nixlore.dev>
-In-Reply-To: <487140@nixpkgs.nixlore.dev>
-References: <487140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualboxKvm: 20251103 -> 20260201
+Date: Thu, 05 Feb 2026 06:20:59 +0000
+Message-ID: <487141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487140/commits/82d05e13dc738b6887fb01646ce69fe3e0634a46
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487141
+X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b58038cba9cf1495cef328fcdb35086066f9fe3)
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#486508 updated VirtualBox to 7.2.6, which requires an update of the KVM backend patch for `virtualboxKvm` to build successfully.
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index c81c04333a66..d0dc89fab83b 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.15.901";
-+  version = "2.15.902";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-RffHaGJmbfI56QKgIIgSdGSaKZ/WGSNTZce8kck8neY=";
-+    hash = "sha256-0ntDskOZX0T1k1avDiJ/xLiNMtHoWdLXMmSUAdSYsoQ=";
-   };
- 
-   postPatch = ''
+@SuperSandro2000 @FriedrichAltheide
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487141
+base-commit: ff85c18b93879af37ece3545a40ebaa12c228c39
