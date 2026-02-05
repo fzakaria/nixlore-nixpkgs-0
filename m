@@ -1,54 +1,56 @@
 From: "Christoph Jabs" <contact@christophjabs.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] cargo-show-asm: use finalAttrs
-Date: Thu, 05 Feb 2026 08:32:51 +0000
-Message-ID: <487163.patch.215359e1cfb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] cargo-spellcheck: use finalAttrs
+Date: Thu, 05 Feb 2026 08:32:52 +0000
+Message-ID: <487163.patch.24a0a1034257@nixpkgs.nixlore.dev>
 In-Reply-To: <487163@nixpkgs.nixlore.dev>
 References: <487163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163/commits/215359e1cfb50eb5d487ca2b29953936835b7a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487163/commits/24a0a1034257b1e7508c2fd12359b2568aecf1c4
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35a0098b984216bf0ca7f32f8392ca9c80a2734a)
+(cherry picked from commit f5f2f5e5b1d1e460b862ea2c8addf4d60c9f85ae)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/by-name/ca/cargo-show-asm/package.nix | 8 ++++----
+ pkgs/by-name/ca/cargo-spellcheck/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-show-asm/package.nix b/pkgs/by-name/ca/cargo-show-asm/package.nix
-index 9e6f15f78155..ab9f40a62cd3 100644
---- a/pkgs/by-name/ca/cargo-show-asm/package.nix
-+++ b/pkgs/by-name/ca/cargo-show-asm/package.nix
-@@ -8,12 +8,12 @@
-   callPackage,
+diff --git a/pkgs/by-name/ca/cargo-spellcheck/package.nix b/pkgs/by-name/ca/cargo-spellcheck/package.nix
+index 794b2f2531a8..78faedf68318 100644
+--- a/pkgs/by-name/ca/cargo-spellcheck/package.nix
++++ b/pkgs/by-name/ca/cargo-spellcheck/package.nix
+@@ -4,14 +4,14 @@
+   fetchFromGitHub,
  }:
  
 -rustPlatform.buildRustPackage rec {
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-show-asm";
-   version = "0.2.54";
+   pname = "cargo-spellcheck";
+   version = "0.15.5";
  
-   src = fetchCrate {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-AF8fFPdiSZ/odPg3Kp72+LlJ+ox0PU+dH1fhPSt61n8=";
+   src = fetchFromGitHub {
+     owner = "drahnr";
+     repo = "cargo-spellcheck";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-saRr1xEBefLoCgCxU/pyQOmmt/di+DOQHMoVc4LgRm0=";
    };
  
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "Cargo subcommand showing the assembly, LLVM-IR and MIR generated for Rust code";
-     homepage = "https://github.com/pacak/cargo-show-asm";
--    changelog = "https://github.com/pacak/cargo-show-asm/blob/${version}/Changelog.md";
-+    changelog = "https://github.com/pacak/cargo-show-asm/blob/${finalAttrs.version}/Changelog.md";
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Checks rust documentation for spelling and grammar mistakes";
+     mainProgram = "cargo-spellcheck";
+     homepage = "https://github.com/drahnr/cargo-spellcheck";
+-    changelog = "https://github.com/drahnr/cargo-spellcheck/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/drahnr/cargo-spellcheck/blob/v${finalAttrs.version}/CHANGELOG.md";
      license = with lib.licenses; [
-       asl20
+       asl20 # or
        mit
-@@ -51,4 +51,4 @@ rustPlatform.buildRustPackage rec {
+@@ -41,4 +41,4 @@ rustPlatform.buildRustPackage rec {
+       matthiasbeyer
      ];
-     mainProgram = "cargo-asm";
    };
 -}
 +})
