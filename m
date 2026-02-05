@@ -1,17 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: init at 0.1.8
-Date: Thu, 05 Feb 2026 06:37:33 +0000
-Message-ID: <486700.r3754823501@nixpkgs.nixlore.dev>
-In-Reply-To: <486700@nixpkgs.nixlore.dev>
-References: <486700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.59 -> 0.60
+Date: Thu, 05 Feb 2026 06:37:37 +0000
+Message-ID: <486798.c3851356651@nixpkgs.nixlore.dev>
+In-Reply-To: <486798@nixpkgs.nixlore.dev>
+References: <486798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486700#pullrequestreview-3754823501
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798#issuecomment-3851356651
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Builds fine on my machine (aarch64-darwin) with my changes
+This release contains two security fixes: [CVE-2026-25578](https://github.com/navidrome/navidrome/security/advisories/GHSA-rh3r-8pxm-hg4w) (6.1) and [CVE-2026-25579](https://github.com/navidrome/navidrome/security/advisories/GHSA-hrr4-3wgr-68x3) (9.2).
