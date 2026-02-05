@@ -1,32 +1,45 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-index: inherit pname, version from nix-index-unwrapped
-Date: Thu, 05 Feb 2026 16:52:49 +0000
-Message-ID: <487345.patch.147a30cfe467@nixpkgs.nixlore.dev>
-In-Reply-To: <487345@nixpkgs.nixlore.dev>
-References: <487345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: 2025.3.1 -> 2025.3.3
+Date: Thu, 05 Feb 2026 16:53:01 +0000
+Message-ID: <487156.c3854905454@nixpkgs.nixlore.dev>
+In-Reply-To: <487156@nixpkgs.nixlore.dev>
+References: <487156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487345/commits/147a30cfe46721dcef8e228146fbbc729ac5f293
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487156#issuecomment-3854905454
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ni/nix-index/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nix-index/package.nix b/pkgs/by-name/ni/nix-index/package.nix
-index 075d3fb8fb3b..7e11396574df 100644
---- a/pkgs/by-name/ni/nix-index/package.nix
-+++ b/pkgs/by-name/ni/nix-index/package.nix
-@@ -7,7 +7,7 @@
- }:
- 
- symlinkJoin {
--  inherit (nix-index-unwrapped) name meta;
-+  inherit (nix-index-unwrapped) pname version meta;
- 
-   paths = [ nix-index-unwrapped ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487156`
+Commit: [`88adc3d23fea345bfb77c09108e1d61faa506dd6`](https://github.com/NixOS/nixpkgs/commit/88adc3d23fea345bfb77c09108e1d61faa506dd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88adc3d23fea345bfb77c09108e1d61faa506dd6..pull/487156/head))
+Merge: [`0c7c5dd1383156a03950002b87b3a3d1bfc39e0a`](https://github.com/NixOS/nixpkgs/commit/0c7c5dd1383156a03950002b87b3a3d1bfc39e0a)
+
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/21720193045
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rider
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jetbrains.rider
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
