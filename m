@@ -1,37 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cobalt" <cobalt@cobalt.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.cobs: 1.2.2 -> 1.2.3
-Date: Thu, 05 Feb 2026 16:51:44 +0000
-Message-ID: <487343.patch.0c930ff724fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] flyctl: 0.5.19 -> 0.5.28
+Date: Thu, 05 Feb 2026 16:51:45 +0000
+Message-ID: <487343.patch.38c1ab0789f0@nixpkgs.nixlore.dev>
 In-Reply-To: <487343@nixpkgs.nixlore.dev>
 References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/0c930ff724fdee7bb6b7ee01d2ff6af4aa575c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343/commits/38c1ab0789f0a36605f5482e702f93d41d6277e1
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/superfly/flyctl/releases/tag/v0.5.28
+https://github.com/superfly/flyctl/releases/tag/v0.5.27
+https://github.com/superfly/flyctl/releases/tag/v0.5.26
+https://github.com/superfly/flyctl/releases/tag/v0.5.25
+https://github.com/superfly/flyctl/releases/tag/v0.5.24
+https://github.com/superfly/flyctl/releases/tag/v0.5.23
+https://github.com/superfly/flyctl/releases/tag/v0.5.22
+https://github.com/superfly/flyctl/releases/tag/v0.5.21
+https://github.com/superfly/flyctl/releases/tag/v0.5.20
 ---
- pkgs/development/python-modules/cobs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/flyctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cobs/default.nix b/pkgs/development/python-modules/cobs/default.nix
-index 2c9a30c7454e..b83410552cee 100644
---- a/pkgs/development/python-modules/cobs/default.nix
-+++ b/pkgs/development/python-modules/cobs/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
+index 63d9eaa75516..5e8bb670bd6b 100644
+--- a/pkgs/by-name/fl/flyctl/package.nix
++++ b/pkgs/by-name/fl/flyctl/package.nix
+@@ -12,7 +12,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "cobs";
--  version = "1.2.2";
-+  version = "1.2.3";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.5.19";
++  version = "0.5.28";
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-291eMhEdcnhvg9DCaSFdzWrGKbGsGWLGh4Ih87LKmNo=";
-+    hash = "sha256-0uDByZrRBdM/GGzU6gayXjvhMPapEAwKEPh/wMEP8ps=";
+   src = fetchFromGitHub {
+     owner = "superfly";
+@@ -22,11 +22,11 @@ buildGoModule rec {
+       cd "$out"
+       git rev-parse HEAD > COMMIT
+     '';
+-    hash = "sha256-BqlLBFRRZXGuhcANITw9VVPQiqO+DK3/7pO+IkZoqHk=";
++    hash = "sha256-etEwAcmg8oJxr3/1aQokQrpd89IZICT4EokDswHdOn8=";
    };
  
-   build-system = [ setuptools ];
+   proxyVendor = true;
+-  vendorHash = "sha256-hiOtNJHP7h73FCnIYHCahSRppkjmJvyKBnp8wLgkaVA=";
++  vendorHash = "sha256-3Ttn1M5oAgInkZ2pwJVYmDvTKgfOA1bMv/o1VlaK/N4=";
+ 
+   subPackages = [ "." ];
+ 
