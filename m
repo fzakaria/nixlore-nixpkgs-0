@@ -1,99 +1,39 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.omemo: 2.0.0 -> 2.1.0
+Subject: [PATCH 2/2] nginxStable: 1.28.0 -> 1.28.2
 Date: Thu, 05 Feb 2026 10:53:10 +0000
-Message-ID: <487186.r3756147330@nixpkgs.nixlore.dev>
-In-Reply-To: <487186@nixpkgs.nixlore.dev>
-References: <487186@nixpkgs.nixlore.dev>
+Message-ID: <487198.patch.a71a5c9f293f@nixpkgs.nixlore.dev>
+In-Reply-To: <487198@nixpkgs.nixlore.dev>
+References: <487198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487186#pullrequestreview-3756147330
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487198/commits/a71a5c9f293ff60dad8189e8e0bb77656ee62915
+X-GitHub-Login: helsinki-Jo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result for [#487186](https://github.com/NixOS/nixpkgs/pull/487186)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 487186`
-Commit: [`008d26c7a74688957746d33e90214dcc4f72e078`](https://github.com/NixOS/nixpkgs/commit/008d26c7a74688957746d33e90214dcc4f72e078) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/008d26c7a74688957746d33e90214dcc4f72e078..pull/487186/head))
-Merge: [`317619db7cc914853bba38cff479783a933ae1b3`](https://github.com/NixOS/nixpkgs/commit/317619db7cc914853bba38cff479783a933ae1b3)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21708025767
-
 ---
-### `x86_64-linux`
+ pkgs/servers/http/nginx/stable.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-  :white_check_mark: 12 packages built:
-
-- python313Packages.oldmemo
-- python313Packages.oldmemo.dist
-- python313Packages.omemo
-- python313Packages.omemo.dist
-- python313Packages.twomemo
-- python313Packages.twomemo.dist
-- python314Packages.oldmemo
-- python314Packages.oldmemo.dist
-- python314Packages.omemo
-- python314Packages.omemo.dist
-- python314Packages.twomemo
-- python314Packages.twomemo.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.oldmemo
-- python313Packages.oldmemo.dist
-- python313Packages.omemo
-- python313Packages.omemo.dist
-- python313Packages.twomemo
-- python313Packages.twomemo.dist
-- python314Packages.oldmemo
-- python314Packages.oldmemo.dist
-- python314Packages.omemo
-- python314Packages.omemo.dist
-- python314Packages.twomemo
-- python314Packages.twomemo.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.oldmemo
-- python313Packages.oldmemo.dist
-- python313Packages.omemo
-- python313Packages.omemo.dist
-- python313Packages.twomemo
-- python313Packages.twomemo.dist
-- python314Packages.oldmemo
-- python314Packages.oldmemo.dist
-- python314Packages.omemo
-- python314Packages.omemo.dist
-- python314Packages.twomemo
-- python314Packages.twomemo.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 12 packages built:
-
-- python313Packages.oldmemo
-- python313Packages.oldmemo.dist
-- python313Packages.omemo
-- python313Packages.omemo.dist
-- python313Packages.twomemo
-- python313Packages.twomemo.dist
-- python314Packages.oldmemo
-- python314Packages.oldmemo.dist
-- python314Packages.omemo
-- python314Packages.omemo.dist
-- python314Packages.twomemo
-- python314Packages.twomemo.dist
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 458d907357ea..baead60d7658 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,13 +1,6 @@
+-{ callPackage, fetchpatch, ... }@args:
++{ callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.28.0";
+-  hash = "sha256-xrXGsIbA3508o/9eCEwdDvkJ5gOCecccHD6YX1dv92o=";
+-  extraPatches = [
+-    (fetchpatch {
+-      name = "CVE-2025-53859.patch";
+-      url = "https://nginx.org/download/patch.2025.smtp.txt";
+-      hash = "sha256-v49sLskFNMoKuG8HQISw8ST7ga6DS+ngJiL0D3sUyGk=";
+-    })
+-  ];
++  version = "1.28.2";
++  hash = "sha256-IOXg8skXrPtREg7sL7qaS6Th4Q/ShGUGfMh6fYGoKaM=";
+ }
