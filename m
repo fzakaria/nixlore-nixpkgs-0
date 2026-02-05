@@ -1,16 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 147.0.2-1 -> 147.0.3-2
-Date: Thu, 05 Feb 2026 18:50:49 +0000
-Message-ID: <487051.c3855541881@nixpkgs.nixlore.dev>
-In-Reply-To: <487051@nixpkgs.nixlore.dev>
-References: <487051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: warn on aliases/deprecations, move to deprecated.json, remove old deprecations
+Date: Thu, 05 Feb 2026 18:54:08 +0000
+Message-ID: <486970.merged.1770317648@nixpkgs.nixlore.dev>
+In-Reply-To: <486970@nixpkgs.nixlore.dev>
+References: <486970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487051#issuecomment-3855541881
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486970
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~:eyes: I don't seem to have permission to edit the PR title.~~
-It still seems to be possible on mobile.
+Merged into master as 55b792803adcdbaeb865c92842d2b056173d5b3d.
