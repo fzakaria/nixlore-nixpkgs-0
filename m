@@ -1,99 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.atomic-red-team: init at 0.1.0-unstable-2026-01-20
-Date: Thu, 05 Feb 2026 10:36:19 +0000
-Message-ID: <487194.patch.f4ebb677cd8c@nixpkgs.nixlore.dev>
-In-Reply-To: <487194@nixpkgs.nixlore.dev>
-References: <487194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browser-sync: init at 3.0.3
+Date: Thu, 05 Feb 2026 10:37:40 +0000
+Message-ID: <487195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487194/commits/f4ebb677cd8ca3edcde044b174b1554f676c2459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487195
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Detection tests based on MITRE's ATT&CK
+Add [browser-sync](https://github.com/BrowserSync/browser-sync) back after https://github.com/NixOS/nixpkgs/pull/484129 drop it.
 
-https://github.com/redcanaryco/atomic-red-team
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../atomic-red-team/default.nix               | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/atomic-red-team/default.nix
-
-diff --git a/pkgs/development/python-modules/atomic-red-team/default.nix b/pkgs/development/python-modules/atomic-red-team/default.nix
-new file mode 100644
-index 000000000000..a1c0602a7562
---- /dev/null
-+++ b/pkgs/development/python-modules/atomic-red-team/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hypothesis,
-+  jsonschema,
-+  poetry-core,
-+  pydantic,
-+  pytestCheckHook,
-+  pyyaml,
-+  requests,
-+  ruamel-yaml,
-+  typer,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "atomic-red-team";
-+  version = "0.1.0-unstable-2026-01-20";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "redcanaryco";
-+    repo = "atomic-red-team";
-+    rev = "a1e6fd545421d6acf4e97d9c6737de31512cb41a";
-+    hash = "sha256-ZOmQ5NEn4ZTUQ3/fytGfWYqpHluWc8BwC7wBnYysyLU=";
-+  };
-+
-+  pythonRelaxDeps = [
-+    "hypothesis"
-+    "jsonschema"
-+    "pydantic"
-+    "pytest"
-+  ];
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    hypothesis
-+    jsonschema
-+    pydantic
-+    pyyaml
-+    requests
-+    ruamel-yaml
-+    typer
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "atomic_red_team" ];
-+
-+  meta = {
-+    description = "Detection tests based on MITRE's ATT&CK";
-+    homepage = "https://github.com/redcanaryco/atomic-red-team";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 566ff9ef990e..bd73bec42d57 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1140,6 +1140,8 @@ self: super: with self; {
- 
-   atom = callPackage ../development/python-modules/atom { };
- 
-+  atomic-red-team = callPackage ../development/python-modules/atomic-red-team { };
-+
-   atomiclong = callPackage ../development/python-modules/atomiclong { };
- 
-   atomicwrites = callPackage ../development/python-modules/atomicwrites { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/487195
+base-commit: e34c50af092dffcf5edc419ebda28f18535b2a3b
