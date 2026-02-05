@@ -1,48 +1,75 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] krita: 5.2.14 -> 6.0.0, switch to Qt6
-Date: Thu, 05 Feb 2026 12:18:36 +0000
-Message-ID: <487214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kseexpr: 4.0.4.0 -> 6.0.0.0, switch to Qt6
+Date: Thu, 05 Feb 2026 12:18:37 +0000
+Message-ID: <487214.patch.d8fb4221b7bd@nixpkgs.nixlore.dev>
+In-Reply-To: <487214@nixpkgs.nixlore.dev>
+References: <487214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487214/commits/d8fb4221b7bd4a406026e9a349d57e383408daaf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/a003dc80-399e-45ef-b9a0-d5dc2e038555
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487214
-base-commit: 63c3c8347e968f076d48541085375858c5183d4a
+ pkgs/by-name/ks/kseexpr/package.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ks/kseexpr/package.nix b/pkgs/by-name/ks/kseexpr/package.nix
+index fafad3921687..ab98cde58b09 100644
+--- a/pkgs/by-name/ks/kseexpr/package.nix
++++ b/pkgs/by-name/ks/kseexpr/package.nix
+@@ -3,39 +3,41 @@
+   stdenv,
+   fetchFromGitLab,
+   cmake,
+-  extra-cmake-modules,
+-  qt5,
+-  libsForQt5,
++  qt6,
++  kdePackages,
+   bison,
+   flex,
+-  llvm,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kseexpr";
+-  version = "4.0.4.0";
++  version = "6.0.0.0";
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "graphics";
+     repo = "kseexpr";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-XjFGAN7kK2b0bLouYG3OhajhOQk4AgC4EQRzseccGCE=";
++    hash = "sha256-Z3CjQdKHeZ/6He43qVYQj8Fo0y88v/ldJJD8bPYOaEo=";
+   };
++
+   patches = [
+     # see https://github.com/NixOS/nixpkgs/issues/144170
+     ./cmake_libdir.patch
+   ];
++
+   nativeBuildInputs = [
+     cmake
+-    extra-cmake-modules
+-    qt5.wrapQtAppsHook
++    kdePackages.extra-cmake-modules
+   ];
++
++  dontWrapQtApps = true;
++
+   buildInputs = [
+     bison
+     flex
+-    libsForQt5.ki18n
+-    llvm
+-    qt5.qtbase
++    kdePackages.ki18n
++    qt6.qtbase
++    qt6.qttools
+   ];
+ 
+   meta = {
