@@ -1,31 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-plantuml: 0.8.0 -> 2.0.0
-Date: Thu, 05 Feb 2026 09:56:56 +0000
-Message-ID: <486919.c3852425515@nixpkgs.nixlore.dev>
-In-Reply-To: <486919@nixpkgs.nixlore.dev>
-References: <486919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.4.0 -> 2.4.1
+Date: Thu, 05 Feb 2026 10:02:57 +0000
+Message-ID: <486659.c3852465942@nixpkgs.nixlore.dev>
+In-Reply-To: <486659@nixpkgs.nixlore.dev>
+References: <486659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486919#issuecomment-3852425515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486659#issuecomment-3852465942
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+> GUI window is not shown for me
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages.
+I had the same issue, until I removed `$HOME/.cache/AusweisApp/`.
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Afterwards, the GUI loads correctly.
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+```
+default       2026.02.05 09:53:26.493 4136639 W (:0)                                                                       : QQmlApplicationEngine failed to load component
+default       2026.02.05 09:53:26.493 4136639 W (/qt/qml/Governikus/Init/App.qml:186)                                      : qrc:/qt/qml/Governikus/Init/App.qml:186:2: Type ContentArea unavailable
+default       2026.02.05 09:53:26.493 4136639 W (/qt/qml/Governikus/View/ContentArea.qml:129)                              : qrc:/qt/qml/Governikus/View/ContentArea.qml:129:3: Type OnboardingView unavailable
+default       2026.02.05 09:53:26.494 4136639 W (/qt/qml/Governikus/OnboardingView/OnboardingView.qml:426)                 : qrc:/qt/qml/Governikus/OnboardingView/OnboardingView.qml:426:4: Cannot assign to non-existent property "secondaryButton"
+```
+Looks like Qt is messing up cached qml loading. Not sure what we can do to fix that.
