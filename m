@@ -1,143 +1,102 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.pyxdia: init at 0.1.0
-Date: Thu, 05 Feb 2026 16:45:08 +0000
-Message-ID: <487341.patch.9e3f5bcc5da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.cle: 9.2.154 -> 9.2.197
+Date: Thu, 05 Feb 2026 16:45:09 +0000
+Message-ID: <487341.patch.a490983ea86b@nixpkgs.nixlore.dev>
 In-Reply-To: <487341@nixpkgs.nixlore.dev>
 References: <487341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/9e3f5bcc5da23e7e44b4bb410d7c8337020c117c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341/commits/a490983ea86b0be208704cda1c08d60ad033699d
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyxdia/default.nix         | 104 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
+ .../python-modules/cle/default.nix            | 35 +++++++++++++++++--
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
-new file mode 100644
-index 000000000000..9ce14413e09b
---- /dev/null
-+++ b/pkgs/development/python-modules/pyxdia/default.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index fa07d7d0cd77..690a324c2d0e 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -1,4 +1,6 @@
+ {
 +  stdenv,
-+  pkgsCross,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchzip,
 +  fetchpatch,
-+  pytestCheckHook,
-+  setuptools,
-+  blink,
-+}:
-+let
-+  version = "0.1.0";
-+  src = fetchFromGitHub {
-+    owner = "mborgerson";
-+    repo = "xdia";
-+    tag = "v${version}";
-+    hash = "sha256-VfA4xaszdd8ZhPdbEsawDzzl2F4tM4vk8uQIuDpULE0=";
-+  };
-+
-+  xdia = fetchzip {
-+    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
-+    hash = "sha256-/r60NLacyL92drPpligmom5Eb3wNfzTJ0M0cieu7Ouw=";
-+    stripRoot = false;
-+  };
-+
-+  xdialdr =
-+    {
-+      stdenv,
-+      cmake,
-+      icu,
-+    }:
-+    stdenv.mkDerivation {
-+      pname = "xdialdr";
-+      inherit version src;
-+
-+      nativeBuildInputs = [ cmake ];
-+
-+      cmakeFlags = [
-+        (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-Wl,-z,common-page-size=65536,-z,max-page-size=65536")
-+      ];
-+
-+      buildInputs = [ icu ];
-+
-+      patches = [
-+        (fetchpatch {
-+          url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-pyproject.patch?h=python-pyxdia";
-+          hash = "sha256-WnerNR3VRJqLNSfTgXaCmYfCfhzLXvA8dsVL46DofIM=";
-+        })
-+        (fetchpatch {
-+          url = "https://aur.archlinux.org/cgit/aur.git/plain/fix-cmake.patch?h=python-pyxdia";
-+          hash = "sha256-Hj+HYlYOCkOpNSnHjn0wHSadJSH7iNUqYLkCCtzHIsI=";
-+        })
-+      ];
-+
-+      postPatch = ''
-+        for f in src/{pe-loader/common.h,xdia/PrintSymbol.cpp,DIA2Dump/PrintSymbol.cpp}; do
-+            substituteInPlace $f --replace-fail "<malloc.h>" "<stdlib.h>"
-+        done
-+      '';
-+    };
-+in
-+buildPythonPackage {
-+  pname = "pyxdia";
-+  inherit version src;
-+  pyproject = true;
-+
-+  sourceRoot = "source/pyxdia";
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preBuild = ''
-+    mkdir -p pyxdia/bin
-+    ln -s ${xdia}/{msdia140.dll,xdia.exe} pyxdia/bin/
-+    ln -s ${pkgsCross.musl64.pkgsStatic.callPackage xdialdr { }}/xdialdr pyxdia/bin/
-+  ''
-+  + lib.optionalString (stdenv.hostPlatform.system != "x86_64-linux") ''
-+    ln -s ${lib.getExe' blink "blink"} pyxdia/bin/
-+  '';
-+
-+  preCheck = ''
-+    export PDB_TEST_FILES=$src/tests
-+  '';
-+
-+  pythonImportsCheck = [ "pyxdia" ];
-+
-+  meta = {
-+    description = "Tool to extract data from PDB files";
-+    homepage = "https://github.com/mborgerson/xdia";
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryNativeCode
-+    ];
-+    license = with lib.licenses; [
-+      mit
-+      lgpl21Only
-+    ];
-+    maintainers = with lib.maintainers; [ feyorsh ];
-+    broken = stdenv.hostPlatform.isDarwin;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a947827ad93c..8bc0412b4540 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16348,6 +16348,8 @@ self: super: with self; {
+   lib,
+   archinfo,
+   buildPythonPackage,
+@@ -12,18 +14,23 @@
+   setuptools,
+   sortedcontainers,
+   nix-update-script,
++  arpy,
++  minidump,
++  pyxbe,
++  pyxdia,
++  uefi-firmware-parser,
+ }:
  
-   pyxdg = callPackage ../development/python-modules/pyxdg { };
+ let
+   # The binaries are following the argr projects release cycle
+-  version = "9.2.154";
++  version = "9.2.197";
  
-+  pyxdia = callPackage ../development/python-modules/pyxdia { };
+   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
+   binaries = fetchFromGitHub {
+     owner = "angr";
+     repo = "binaries";
+     tag = "v${version}";
+-    hash = "sha256-XXJBySIT3ylK1nd3suP2bq4bVSVah/1XhOmkEONbCoY=";
++    hash = "sha256-x5Ot4UlJelvYANQc8h0O6FlMEEKtdWDrrQ1ku1cwey4=";
+   };
+ in
+ buildPythonPackage rec {
+@@ -35,9 +42,20 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "cle";
+     tag = "v${version}";
+-    hash = "sha256-rWbZzm5hWi/C+te8zeQChxqYHO0S795tJ6Znocq9TTs=";
++    hash = "sha256-8hA4r1y5tItyWPGJCMQnmLx1fRfEGjmGH86x+9WqSRQ=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isDarwin [
++    (fetchpatch {
++      url = "https://github.com/angr/cle/commit/6d41df8b0d2523b5a6c1e7c80a0be9d439c72642.patch";
++      hash = "sha256-c+I0jxlKsoPFX7DK/icZ+3QrAAQRjuXOlWdKrH5jMNw=";
++      revert = true;
++    })
++  ];
 +
-   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
++  pythonRelaxDeps = [ "arpy" ];
++  pythonRemoveDeps = lib.optionals stdenv.hostPlatform.isDarwin [ "pyxdia" ];
++
+   build-system = [ setuptools ];
  
-   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };
+   dependencies = [
+@@ -48,6 +66,13 @@ buildPythonPackage rec {
+     pyelftools
+     pyvex
+     sortedcontainers
++    arpy
++    minidump
++    pyxbe
++    uefi-firmware-parser
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++    pyxdia
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -72,6 +97,10 @@ buildPythonPackage rec {
+     "test_remote_file_map"
+   ];
+ 
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    "tests/test_pe.py"
++  ];
++
+   pythonImportsCheck = [ "cle" ];
+ 
+   passthru.updateScript = nix-update-script { };
