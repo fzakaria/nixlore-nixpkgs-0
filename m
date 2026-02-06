@@ -1,29 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.10.27 -> 0.10.29
+Subject: [PATCH 058/100] python3Packages.ftfy: skip test broken by wcwidth 0.2.14
 Date: Fri, 06 Feb 2026 16:13:41 +0000
-Message-ID: <487652.c3861263389@nixpkgs.nixlore.dev>
-In-Reply-To: <487652@nixpkgs.nixlore.dev>
-References: <487652@nixpkgs.nixlore.dev>
+Message-ID: <487673.patch.2af5a88efd96@nixpkgs.nixlore.dev>
+In-Reply-To: <487673@nixpkgs.nixlore.dev>
+References: <487673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487652#issuecomment-3861263389
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/2af5a88efd96d53c8c1f17df743906c29fdc478b
+X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487652`
-Commit: `5bf35edf133ce52b6fb2e4ec284340381d18d438`
-
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/ftfy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  :white_check_mark: 3 packages built:
-
-- modrinth-app
-- modrinth-app-unwrapped
-- nixpkgs-manual
+diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
+index 0f6295323c05..883459222443 100644
+--- a/pkgs/development/python-modules/ftfy/default.nix
++++ b/pkgs/development/python-modules/ftfy/default.nix
+@@ -41,6 +41,11 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
+ 
++  disabledTests = [
++    # https://github.com/rspeer/python-ftfy/issues/226
++    "ftfy.formatting.monospaced_width"
++  ];
++
+   meta = {
+     changelog = "https://github.com/rspeer/python-ftfy/blob/${src.rev}/CHANGELOG.md";
+     description = "Given Unicode text, make its representation consistent and possibly less broken";
