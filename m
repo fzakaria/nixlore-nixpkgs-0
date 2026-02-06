@@ -1,63 +1,50 @@
-From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zeroshot: init at 5.4.0
-Date: Fri, 06 Feb 2026 16:51:38 +0000
-Message-ID: <487690.patch.6b562b7d7700@nixpkgs.nixlore.dev>
-In-Reply-To: <487690@nixpkgs.nixlore.dev>
-References: <487690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: depend on requests
+Date: Fri, 06 Feb 2026 16:52:09 +0000
+Message-ID: <487691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487690/commits/6b562b7d770008552af523de03b6b393fc56d29c
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487691
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zeroshot/package.nix | 38 ++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ze/zeroshot/package.nix
+see https://github.com/esphome/esphome/issues/13800
 
-diff --git a/pkgs/by-name/ze/zeroshot/package.nix b/pkgs/by-name/ze/zeroshot/package.nix
-new file mode 100644
-index 000000000000..e40ca38769c1
---- /dev/null
-+++ b/pkgs/by-name/ze/zeroshot/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs_22,
-+}:
-+buildNpmPackage rec {
-+  pname = "zeroshot";
-+  version = "5.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "covibes";
-+    repo = "zeroshot";
-+    tag = "v${version}";
-+    hash = "sha256-Q4k2s3lqdaKbSI7FdhztQl9ARFIk2aAK95QPp6RcjD0=";
-+  };
-+
-+  npmDepsHash = "sha256-woleUHcwGRSn5+rNDWgbKMbbue8QryItWECn5IA5ErI=";
-+
-+  # Skip puppeteer's Chrome download during build
-+  PUPPETEER_SKIP_DOWNLOAD = true;
-+
-+  # Package doesn't have a build script
-+  dontNpmBuild = true;
-+
-+  nativeBuildInputs = [nodejs_22];
-+  propagatedBuildInputs = [nodejs_22];
-+
-+  meta = {
-+    description = "Multi-agent AI coding orchestration CLI that autonomously implements, reviews, tests, and verifies code changes";
-+    homepage = "https://github.com/covibes/zeroshot";
-+    changelog = "https://github.com/covibes/zeroshot/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [caniko];
-+    mainProgram = "zeroshot";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+It was removed from the transitive dependencies in https://github.com/NixOS/nixpkgs/pull/487498.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487691
+base-commit: 6451f03b1e99e7b9a72704672875d411a3cdc4e6
