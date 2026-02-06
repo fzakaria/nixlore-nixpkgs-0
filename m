@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/68] redfishtool: refactor
-Date: Fri, 06 Feb 2026 21:30:20 +0000
-Message-ID: <487760.patch.d482c6625df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/68] regrippy: refactor
+Date: Fri, 06 Feb 2026 21:30:21 +0000
+Message-ID: <487760.patch.ede86ae242b9@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/d482c6625df9952926459180195b7c3e207aed94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/ede86ae242b9770a2d1acfc0c927eeeb54cd658e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/re/redfishtool/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/re/regrippy/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/re/redfishtool/package.nix b/pkgs/by-name/re/redfishtool/package.nix
-index 029617a616a9..1f1874c4f81c 100644
---- a/pkgs/by-name/re/redfishtool/package.nix
-+++ b/pkgs/by-name/re/redfishtool/package.nix
+diff --git a/pkgs/by-name/re/regrippy/package.nix b/pkgs/by-name/re/regrippy/package.nix
+index dcb932a1a39f..8955c058a973 100644
+--- a/pkgs/by-name/re/regrippy/package.nix
++++ b/pkgs/by-name/re/regrippy/package.nix
 @@ -4,16 +4,13 @@
-   python3,
+   fetchPypi,
  }:
  
 -let
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "redfishtool";
-   version = "1.1.8";
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "regrippy";
+   version = "2.0.2";
 -in
--python3.pkgs.buildPythonApplication {
+-python3Packages.buildPythonApplication {
 -  inherit pname version;
    pyproject = true;
  
    src = fetchPypi {
 -    inherit pname version;
 +    inherit (finalAttrs) pname version;
-     hash = "sha256-X/G6osOHCBidKZG/Y2nmHadifDacJhjBIc7WYrUCPn8=";
+     hash = "sha256-43Wh5iQE1ihD8aGxDmmwKDkPeMfySP0mdk0XhrVefyc=";
    };
  
-@@ -29,9 +26,9 @@ python3.pkgs.buildPythonApplication {
-   meta = {
-     description = "Python34 program that implements a command line tool for accessing the Redfish API";
-     homepage = "https://github.com/DMTF/Redfishtool";
--    changelog = "https://github.com/DMTF/Redfishtool/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/DMTF/Redfishtool/blob/${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ jfvillablanca ];
-     mainProgram = "redfishtool";
+@@ -35,4 +32,4 @@ python3Packages.buildPythonApplication {
+     maintainers = with lib.maintainers; [ mikehorn ];
+     mainProgram = "regrippy";
    };
 -}
 +})
