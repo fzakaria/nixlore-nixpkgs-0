@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/68] talkfilters: refactor
-Date: Fri, 06 Feb 2026 21:30:29 +0000
-Message-ID: <487760.patch.82acdb73e4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/68] totp-cli: refactor
+Date: Fri, 06 Feb 2026 21:30:30 +0000
+Message-ID: <487760.patch.4bd43e3bc11d@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/82acdb73e4c4945175147791e2665caf50897c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/4bd43e3bc11dd09e08281019bdd8d8e8c68a297a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ta/talkfilters/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/by-name/to/totp-cli/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ta/talkfilters/package.nix b/pkgs/by-name/ta/talkfilters/package.nix
-index a628e14f838c..669e65fe3647 100644
---- a/pkgs/by-name/ta/talkfilters/package.nix
-+++ b/pkgs/by-name/ta/talkfilters/package.nix
-@@ -4,16 +4,12 @@
-   fetchurl,
+diff --git a/pkgs/by-name/to/totp-cli/package.nix b/pkgs/by-name/to/totp-cli/package.nix
+index 8d61ba65aae8..fe1ec8b4e445 100644
+--- a/pkgs/by-name/to/totp-cli/package.nix
++++ b/pkgs/by-name/to/totp-cli/package.nix
+@@ -4,17 +4,15 @@
+   fetchFromGitHub,
+   installShellFiles,
  }:
- 
 -let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "talkfilters";
-   version = "2.3.8";
++
++buildGoModule (finalAttrs: {
+   pname = "totp-cli";
+   version = "1.9.2";
 -in
--
--stdenv.mkDerivation {
+-buildGoModule {
 -  inherit pname version;
  
-   src = fetchurl {
--    url = "http://www.hyperrealm.com/talkfilters/talkfilters-${version}.tar.gz";
-+    url = "http://www.hyperrealm.com/talkfilters/talkfilters-${finalAttrs.version}.tar.gz";
-     sha256 = "19nc5vq4bnkjvhk8srqddzhcs93jyvpm9r6lzjzwc1mgf08yg0a6";
+   src = fetchFromGitHub {
+     owner = "yitsushi";
+     repo = "totp-cli";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-JPS4LXEgFM+RJhJG9w/SmEYmq6kILie139UrFGyZ2q0=";
    };
  
-@@ -26,4 +22,4 @@ stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [ ikervagyok ];
-     platforms = with lib.platforms; unix;
+@@ -35,4 +33,4 @@ buildGoModule {
+     maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
+     mainProgram = "totp-cli";
    };
 -}
 +})
