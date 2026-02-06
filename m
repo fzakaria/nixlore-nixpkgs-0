@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.25 -> 2.1.31
-Date: Fri, 06 Feb 2026 07:29:51 +0000
-Message-ID: <486834.closed.1770362991@nixpkgs.nixlore.dev>
-In-Reply-To: <486834@nixpkgs.nixlore.dev>
-References: <486834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update all packages
+Date: Fri, 06 Feb 2026 08:02:11 +0000
+Message-ID: <487047.merged.1770364931@nixpkgs.nixlore.dev>
+In-Reply-To: <487047@nixpkgs.nixlore.dev>
+References: <487047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486834
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487047
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as aa575880ee2c66293bb3064aaaff5f9f1c604583.
