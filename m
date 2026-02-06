@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/68] netscanner: refactor
-Date: Fri, 06 Feb 2026 21:30:09 +0000
-Message-ID: <487760.patch.d6179efb7c3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/68] nix-bisect: refactor
+Date: Fri, 06 Feb 2026 21:30:10 +0000
+Message-ID: <487760.patch.007002545f62@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/d6179efb7c3be167702a6740bce9480040d75cd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/007002545f62314a49c1efab5210b439beff3416
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ne/netscanner/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/ni/nix-bisect/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
-index b8f771f73eb1..65e946da47fb 100644
---- a/pkgs/by-name/ne/netscanner/package.nix
-+++ b/pkgs/by-name/ne/netscanner/package.nix
-@@ -5,19 +5,17 @@
-   makeWrapper,
-   iw,
+diff --git a/pkgs/by-name/ni/nix-bisect/package.nix b/pkgs/by-name/ni/nix-bisect/package.nix
+index d05997d30c46..2276d34b59e0 100644
+--- a/pkgs/by-name/ni/nix-bisect/package.nix
++++ b/pkgs/by-name/ni/nix-bisect/package.nix
+@@ -4,12 +4,9 @@
+   python3,
  }:
--let
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "netscanner";
-   version = "0.6.41";
--in
--rustPlatform.buildRustPackage {
--  inherit pname version;
  
-   nativeBuildInputs = [ makeWrapper ];
+-let
++python3.pkgs.buildPythonApplication {
+   pname = "nix-bisect";
+   version = "0.4.1-unstable-2024-04-19";
+-in
+-python3.pkgs.buildPythonApplication {
+-  inherit pname version;
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Chleba";
-     repo = "netscanner";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-8Srsts0FDLMT01YW5Guv3r8yx5i5ua7bhAFbQ5BMN74=";
-   };
- 
-@@ -31,9 +29,9 @@ rustPlatform.buildRustPackage {
-   meta = {
-     description = "Network scanner with features like WiFi scanning, packetdump and more";
-     homepage = "https://github.com/Chleba/netscanner";
--    changelog = "https://github.com/Chleba/netscanner/releases/tag/v${version}";
-+    changelog = "https://github.com/Chleba/netscanner/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ NotAShelf ];
-     mainProgram = "netscanner";
-   };
--}
-+})
