@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud32: notify_push broken with sqlite
-Date: Fri, 06 Feb 2026 14:27:23 +0000
-Message-ID: <476262.c3860774758@nixpkgs.nixlore.dev>
-In-Reply-To: <476262@nixpkgs.nixlore.dev>
-References: <476262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cygwin-dll-link: improvements from testing on native cygwin
+Date: Fri, 06 Feb 2026 19:40:16 +0000
+Message-ID: <476301.c3862246660@nixpkgs.nixlore.dev>
+In-Reply-To: <476301@nixpkgs.nixlore.dev>
+References: <476301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476262#issuecomment-3860774758
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476301#issuecomment-3862246660
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> where do you get it from, that sqlite is not meant to be used at all?
-
-It's literally broken and nobody is willing to fix (and maintain!) that. IMHO, this is enough of a reason to reject this combination in the context of NixOS.
+@Ericson2314 are you able to take another look at this?
