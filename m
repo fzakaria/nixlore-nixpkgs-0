@@ -1,48 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.icmplib: remove unused dependencies
-Date: Fri, 06 Feb 2026 02:11:38 +0000
-Message-ID: <487498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.icmplib: remove unused dependencies
+Date: Fri, 06 Feb 2026 02:11:39 +0000
+Message-ID: <487498.patch.2fcef50ff098@nixpkgs.nixlore.dev>
+In-Reply-To: <487498@nixpkgs.nixlore.dev>
+References: <487498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487498/commits/2fcef50ff09803a0c5d988a34aa8b31a5985438d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/pull/487680
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487498
-base-commit: 02df87698be0230b38ea5113d521b264b4c2dc7a
+ pkgs/development/python-modules/icmplib/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/icmplib/default.nix b/pkgs/development/python-modules/icmplib/default.nix
+index 6348db3593ef..73214a18040a 100644
+--- a/pkgs/development/python-modules/icmplib/default.nix
++++ b/pkgs/development/python-modules/icmplib/default.nix
+@@ -2,8 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pbr,
+-  requests,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -18,11 +16,6 @@ buildPythonPackage rec {
+     hash = "sha256-PnBcGiUvftz/KYg9Qd2GaIcF3OW4lYH301uI5/M5CBI=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    pbr
+-    requests
+-  ];
+-
+   # Project has no tests
+   doCheck = false;
+   pythonImportsCheck = [ "icmplib" ];
