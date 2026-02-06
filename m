@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pypck: 0.9.9 -> 0.9.10
-Date: Fri, 06 Feb 2026 01:54:23 +0000
-Message-ID: <487471.merged.1770342863@nixpkgs.nixlore.dev>
-In-Reply-To: <487471@nixpkgs.nixlore.dev>
-References: <487471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.mapbox-gl-native: remove broken package
+Date: Fri, 06 Feb 2026 01:55:50 +0000
+Message-ID: <487246.r3760329208@nixpkgs.nixlore.dev>
+In-Reply-To: <487246@nixpkgs.nixlore.dev>
+References: <487246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487471
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487246#pullrequestreview-3760329208
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97d05cef0fe5b0a10fc963ac15ac03a5dad0f9ca.
+Approved.
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
