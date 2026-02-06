@@ -1,12 +1,12 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vpWithSixel: drop
-Date: Fri, 06 Feb 2026 16:42:40 +0000
-Message-ID: <487684.patch.23813cd12486@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vp: 1.8-unstable-2017-03-22 -> 1.8-unstable-2025-09-15
+Date: Fri, 06 Feb 2026 16:42:41 +0000
+Message-ID: <487684.patch.68d0458cf4bc@nixpkgs.nixlore.dev>
 In-Reply-To: <487684@nixpkgs.nixlore.dev>
 References: <487684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487684/commits/23813cd12486eb0ed517cdd518596d136750bfa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487684/commits/68d0458cf4bc70ebd577ed75d1f80a350ec47bb4
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 7 -------
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/vp/vp/package.nix | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 581697253578..143c1cbbeb95 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1896,6 +1896,7 @@ mapAliases {
-   volk_2 = throw "'volk_2' has been removed after not being used by any package for a long time"; # Added 2025-10-25
-   volnoti = throw "'volnoti' has been removed due to lack of maintenance upstream. Consider using 'rumno' instead."; # Added 2024-12-04
-   voxelands = throw "'voxelands' has been removed due to lack of upstream maintenance"; # Added 2025-08-30
-+  vpWithSixel = throw "'vpWithSixel' has been removed as vp switched to SDL2 which does not support sixel"; # Added 2026-02-06
-   vtk_9 = warnAlias "'vtk_9' has been renamed to 'vtk_9_5'" vtk_9_5; # Added 2025-07-18
-   vtk_9_egl = warnAlias "'vtk_9_5' now build with egl support by default, so `vtk_9_egl` is deprecated, consider using 'vtk_9_5' instead." vtk_9_5; # Added 2025-07-18
-   vtk_9_withQt5 = throw "'vtk_9_withQt5' has been removed, Consider using 'vtkWithQt6' instead."; # Added 2025-07-18
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c516d2d0e4a2..4894fb99ddb1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3638,13 +3638,6 @@ with pkgs;
+diff --git a/pkgs/by-name/vp/vp/package.nix b/pkgs/by-name/vp/vp/package.nix
+index 31d0a25c87d0..32db057dc31b 100644
+--- a/pkgs/by-name/vp/vp/package.nix
++++ b/pkgs/by-name/vp/vp/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+-  SDL,
+-  SDL_image,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  libx11,
+   autoreconfHook,
+   fetchFromGitHub,
+   stdenv,
+@@ -10,23 +12,24 @@
  
-   vpn-slice = python3Packages.callPackage ../tools/networking/vpn-slice { };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vp";
+-  version = "1.8-unstable-2017-03-22";
++  version = "1.8-unstable-2025-09-15";
  
--  vpWithSixel = vp.override {
--    # Enable next line for console graphics. Note that it requires `sixel`
--    # enabled terminals such as mlterm or xterm -ti 340
--    SDL = SDL_sixel;
--    SDL_image = SDL_image.override { SDL = SDL_sixel; };
--  };
--
-   openconnectPackages = callPackage ../tools/networking/openconnect { };
+   src = fetchFromGitHub {
+     owner = "erikg";
+     repo = "vp";
+-    rev = "52bae15955dbd7270cc906af59bb0fe821a01f27";
+-    hash = "sha256-AWRJ//0z97EwvQ00qWDjVeZrPrKnRMOXn4RagdVrcFc=";
++    rev = "12ab0c49a7d837af8370b91d3f6e4fa11789e57a";
++    hash = "sha256-Ea1p9NLk7tW3elU0zmlPAkobyv+yLYeKv5hscJTFJhs=";
+   };
  
-   inherit (openconnectPackages) openconnect openconnect_openssl;
+   nativeBuildInputs = [
+     autoreconfHook
+-    SDL
++    pkg-config
+   ];
+ 
+   buildInputs = [
+-    SDL
+-    SDL_image
++    SDL2
++    SDL2_image
++    libx11
+   ];
+ 
+   outputs = [
+@@ -36,10 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-I${lib.getDev SDL}/include/SDL"
+-    "-I${lib.getDev SDL_image}/include/SDL"
+-  ];
++  # gcc15 build failure
++  env.NIX_CFLAGS_COMPILE = toString [ "-std=gnu17" ];
+ 
+   passthru.updateScript = nix-update-script {
+     extraArgs = [ "--version=branch" ];
+@@ -51,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "vp";
+     maintainers = [ ];
+-    inherit (SDL.meta) platforms;
++    inherit (SDL2.meta) platforms;
+     hydraPlatforms = lib.platforms.linux; # build hangs on both Darwin platforms, needs investigation
+   };
+ })
