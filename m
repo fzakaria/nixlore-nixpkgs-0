@@ -1,49 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 2.5.3 -> 2.5.5
-Date: Fri, 06 Feb 2026 17:00:22 +0000
-Message-ID: <487696.patch.86e2d7691baa@nixpkgs.nixlore.dev>
-In-Reply-To: <487696@nixpkgs.nixlore.dev>
-References: <487696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vp: add update script, 1.8-unstable-2017-03-22 -> 1.8-unstable-2025-09-15; vpWithSixel: drop
+Date: Fri, 06 Feb 2026 17:01:04 +0000
+Message-ID: <487684.reopened.1770397264@nixpkgs.nixlore.dev>
+In-Reply-To: <487684@nixpkgs.nixlore.dev>
+References: <487684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487696/commits/86e2d7691baa670607ff635ba3c15944b03552b8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487684
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/immich-app/immich/compare/v2.5.3...v2.5.5
-
-Changelog: https://github.com/immich-app/immich/releases/tag/v2.5.5
----
- pkgs/by-name/im/immich/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index c32d82f786a0..21c83053013d 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -115,20 +115,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "immich";
--  version = "2.5.3";
-+  version = "2.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "immich";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9jZ2Jpsce56O0kcpugvpn6tDKnNAqu6v/87sH0fdzfs=";
-+    hash = "sha256-wAZcgAazfEy5dJhlut4cHGOj+qWrvF9vD6sxAswuhVU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-+2rm184Hb+S75VyDn3FU36M/3SH2hUDYbKotIGopmvU=";
-+    hash = "sha256-kJBX0hoDijs5IjS37oUDVv61t4vXTF6e3lmZIy/lQ/o=";
-   };
- 
-   postPatch = ''
+Reopened.
