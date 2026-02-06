@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioamazondevices: 11.1.1 -> 11.1.2
-Date: Fri, 06 Feb 2026 08:29:44 +0000
-Message-ID: <487560.patch.e08cd48123b6@nixpkgs.nixlore.dev>
-In-Reply-To: <487560@nixpkgs.nixlore.dev>
-References: <487560@nixpkgs.nixlore.dev>
+Subject: Libsoup: libsoup: arbitrary code execution via stack-based buffer overflow in ntlm authentication
+Date: Fri, 06 Feb 2026 08:29:55 +0000
+Message-ID: <487561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487560/commits/e08cd48123b6c3a0072078ce46e65a85f402c450
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487561
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-0719](https://nvd.nist.gov/vuln/detail/CVE-2026-0719)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0134)
+- affected package maintainers: cc @hedning, @bobby285271, @dasj19, @lovek323, @7c6f434c, @jtojnar
 
-diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
-index 184b4c486d4b..05bfadc29661 100644
---- a/pkgs/development/python-modules/aioamazondevices/default.nix
-+++ b/pkgs/development/python-modules/aioamazondevices/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "aioamazondevices";
--  version = "11.1.1";
-+  version = "11.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "chemelli74";
-     repo = "aioamazondevices";
-     tag = "v${version}";
--    hash = "sha256-D0QxCnwyXtHvcx+BaO4mzGuZxLZtgogQpHXvFckX9f8=";
-+    hash = "sha256-9WZ8GlnlI1Coyvi1Aqtk0iVoREyohCLBnjg2kusP1cE=";
-   };
- 
-   build-system = [ poetry-core ];
+## Description
+
+A flaw was found in libsoup's NTLM (NT LAN Manager) authentication module. When NTLM authentication is enabled, a local attacker can exploit a stack-based buffer overflow vulnerability in the md4sum() function. This allows the attacker to overwrite adjacent memory, which may result in arbitrary code execution with the privileges of the affected application.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+
+Affected packages
+- `libsoup_3` (3.6.5@nixos-25.11, 3.6.5@nixos-unstable)
+- `libsoup_2_4` (2.74.3@nixos-25.11, 2.74.3@nixos-unstable)
+
+## Additional comment
+```
+Upstream issue: https://gitlab.gnome.org/GNOME/libsoup/-/issues/477
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487561
