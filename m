@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/68] ts_query_ls: refactor
-Date: Fri, 06 Feb 2026 21:30:32 +0000
-Message-ID: <487760.patch.f2537eac62ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/68] vim-startuptime: refactor
+Date: Fri, 06 Feb 2026 21:30:33 +0000
+Message-ID: <487760.patch.39898a77ee62@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/f2537eac62ab510227b05bd494635b0af8c3c709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/39898a77ee62e7f3282362e71dfc8dd2abcd715e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ts/ts_query_ls/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/vi/vim-startuptime/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ts/ts_query_ls/package.nix b/pkgs/by-name/ts/ts_query_ls/package.nix
-index d5cc9fd2c8cc..4b65c92f136e 100644
---- a/pkgs/by-name/ts/ts_query_ls/package.nix
-+++ b/pkgs/by-name/ts/ts_query_ls/package.nix
-@@ -4,17 +4,14 @@
+diff --git a/pkgs/by-name/vi/vim-startuptime/package.nix b/pkgs/by-name/vi/vim-startuptime/package.nix
+index 7cd1cf1dcdf0..7cfd276de190 100644
+--- a/pkgs/by-name/vi/vim-startuptime/package.nix
++++ b/pkgs/by-name/vi/vim-startuptime/package.nix
+@@ -4,12 +4,11 @@
+   buildGoModule,
    fetchFromGitHub,
-   cmake,
  }:
 -let
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ts_query_ls";
-   version = "3.15.1";
++
++buildGoModule (finalAttrs: {
+   pname = "vim-startuptime";
+   version = "1.3.2";
 -in
--rustPlatform.buildRustPackage {
+-buildGoModule {
 -  inherit pname version;
- 
++
+   ldflags = [
+     "-s"
+     "-w"
+@@ -18,7 +17,7 @@ buildGoModule {
    src = fetchFromGitHub {
-     owner = "ribru17";
-     repo = "ts_query_ls";
+     owner = "rhysd";
+     repo = "vim-startuptime";
 -    rev = "v${version}";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-m3jtaVYy/mNhM584asctI9ZUdaHvPr3ULRHYmmyKsLA=";
+     hash = "sha256-d6AXTWTUawkBCXCvMs3C937qoRUZmy0qCFdSLcWh0BE=";
    };
  
-@@ -25,9 +22,9 @@ rustPlatform.buildRustPackage {
-   meta = {
-     description = "LSP implementation for Tree-sitter's query files";
-     homepage = "https://github.com/ribru17/ts_query_ls";
--    changelog = "https://github.com/ribru17/ts_query_ls/releases/tag/v${version}";
-+    changelog = "https://github.com/ribru17/ts_query_ls/releases/tag/v${finalAttrs.version}";
+@@ -36,4 +35,4 @@ buildGoModule {
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ ribru17 ];
-     mainProgram = "ts_query_ls";
+     mainProgram = "vim-startuptime";
    };
 -}
 +})
