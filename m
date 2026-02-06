@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.llama-index-llms-openai-like: 0.5.3 -> 0.6.0
-Date: Fri, 06 Feb 2026 08:31:40 +0000
-Message-ID: <487563.patch.440324aa1561@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.llama-index-llms-openai-like: migrate to finalAttrs
+Date: Fri, 06 Feb 2026 08:31:41 +0000
+Message-ID: <487563.patch.dab8d77abf7e@nixpkgs.nixlore.dev>
 In-Reply-To: <487563@nixpkgs.nixlore.dev>
 References: <487563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487563/commits/440324aa156140c894a5a9a3fa5e0524e1d0fbdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487563/commits/dab8d77abf7e569c861fe3eaa0c879989065fe65
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai-like/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/llama-index-llms-openai-like/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-llms-openai-like/default.nix b/pkgs/development/python-modules/llama-index-llms-openai-like/default.nix
-index 532b9dbe1dcd..7fe195e3ffdf 100644
+index 7fe195e3ffdf..4dc1405a9ffb 100644
 --- a/pkgs/development/python-modules/llama-index-llms-openai-like/default.nix
 +++ b/pkgs/development/python-modules/llama-index-llms-openai-like/default.nix
-@@ -10,13 +10,13 @@
+@@ -8,14 +8,14 @@
+   transformers,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "llama-index-llms-openai-like";
--  version = "0.5.3";
-+  version = "0.6.0";
+   version = "0.6.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "llama_index_llms_openai_like";
-     inherit version;
--    hash = "sha256-hL38iLtdnqgGvdG+S0N4NXeBwGN8eMVIJCqshX8WUJA=";
-+    hash = "sha256-aTjP7WLHeHa6Q/JlGaq/VVd1/Y4Ofhry3fN6n8kdyjI=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-aTjP7WLHeHa6Q/JlGaq/VVd1/Y4Ofhry3fN6n8kdyjI=";
    };
  
-   build-system = [ hatchling ];
+@@ -38,4 +38,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
