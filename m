@@ -1,29 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: depend on requests
-Date: Fri, 06 Feb 2026 17:06:49 +0000
-Message-ID: <487691.c3861599809@nixpkgs.nixlore.dev>
-In-Reply-To: <487691@nixpkgs.nixlore.dev>
-References: <487691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.20.2 -> 0.21.3
+Date: Fri, 06 Feb 2026 17:12:33 +0000
+Message-ID: <487584.c3861627462@nixpkgs.nixlore.dev>
+In-Reply-To: <487584@nixpkgs.nixlore.dev>
+References: <487584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487691#issuecomment-3861599809
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487584#issuecomment-3861627462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@lonerOrz wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 487691 --additional-package esphome.tests`
-Commit: `5253b1a8ac8813010b8c8ac6b67e5d9148a8cd7c`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- esphome
-- esphome.dist
-- esphome.tests.esphome
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
