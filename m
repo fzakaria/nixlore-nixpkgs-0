@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/68] mov-cli: refactor
-Date: Fri, 06 Feb 2026 21:30:08 +0000
-Message-ID: <487760.patch.85af75cd7013@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/68] netscanner: refactor
+Date: Fri, 06 Feb 2026 21:30:09 +0000
+Message-ID: <487760.patch.d6179efb7c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/85af75cd7013f01c8f6fb66dbbfd253e1c25eda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/d6179efb7c3be167702a6740bce9480040d75cd6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/mo/mov-cli/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/ne/netscanner/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mov-cli/package.nix b/pkgs/by-name/mo/mov-cli/package.nix
-index 4839d8af5071..6c7167681675 100644
---- a/pkgs/by-name/mo/mov-cli/package.nix
-+++ b/pkgs/by-name/mo/mov-cli/package.nix
-@@ -7,18 +7,15 @@
-   python3,
+diff --git a/pkgs/by-name/ne/netscanner/package.nix b/pkgs/by-name/ne/netscanner/package.nix
+index b8f771f73eb1..65e946da47fb 100644
+--- a/pkgs/by-name/ne/netscanner/package.nix
++++ b/pkgs/by-name/ne/netscanner/package.nix
+@@ -5,19 +5,17 @@
+   makeWrapper,
+   iw,
  }:
- 
 -let
-+python3.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "mov-cli";
-   version = "4.4.19";
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "netscanner";
+   version = "0.6.41";
 -in
--python3.pkgs.buildPythonPackage {
+-rustPlatform.buildRustPackage {
 -  inherit pname version;
-   pyproject = true;
+ 
+   nativeBuildInputs = [ makeWrapper ];
  
    src = fetchFromGitHub {
-     owner = "mov-cli";
-     repo = "mov-cli";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-sNeScHmQYR4Avr5OEFpE90Qn7udBgi1Ox5elFSyKXrY=";
+     owner = "Chleba";
+     repo = "netscanner";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8Srsts0FDLMT01YW5Guv3r8yx5i5ua7bhAFbQ5BMN74=";
    };
  
-@@ -68,4 +65,4 @@ python3.pkgs.buildPythonPackage {
-     mainProgram = "mov-cli";
-     maintainers = with lib.maintainers; [ baitinq ];
+@@ -31,9 +29,9 @@ rustPlatform.buildRustPackage {
+   meta = {
+     description = "Network scanner with features like WiFi scanning, packetdump and more";
+     homepage = "https://github.com/Chleba/netscanner";
+-    changelog = "https://github.com/Chleba/netscanner/releases/tag/v${version}";
++    changelog = "https://github.com/Chleba/netscanner/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ NotAShelf ];
+     mainProgram = "netscanner";
    };
 -}
 +})
