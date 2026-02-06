@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/68] cargo-mobile2: refactor
-Date: Fri, 06 Feb 2026 21:29:43 +0000
-Message-ID: <487760.patch.0cebd281a724@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/68] cavasik: refactor
+Date: Fri, 06 Feb 2026 21:29:44 +0000
+Message-ID: <487760.patch.4d29d3a1837c@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/0cebd281a7244b7552e6983d94c208e916639673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/4d29d3a1837ce8bd5147481e7bfa1f0bb93e71ec
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ca/cargo-mobile2/package.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+ pkgs/by-name/ca/cavasik/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-mobile2/package.nix b/pkgs/by-name/ca/cargo-mobile2/package.nix
-index d7d8b6830443..ecb7bddbd8fc 100644
---- a/pkgs/by-name/ca/cargo-mobile2/package.nix
-+++ b/pkgs/by-name/ca/cargo-mobile2/package.nix
-@@ -8,16 +8,14 @@
-   makeWrapper,
+diff --git a/pkgs/by-name/ca/cavasik/package.nix b/pkgs/by-name/ca/cavasik/package.nix
+index 6b28bd7753bb..6e55cee0ad52 100644
+--- a/pkgs/by-name/ca/cavasik/package.nix
++++ b/pkgs/by-name/ca/cavasik/package.nix
+@@ -15,19 +15,16 @@
+   wrapGAppsHook4,
  }:
  
 -let
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-mobile2";
-   version = "0.22.2";
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cavasik";
+   version = "3.2.0";
 -in
--rustPlatform.buildRustPackage {
+-python3Packages.buildPythonApplication {
 -  inherit pname version;
-+
+ 
+   pyproject = false; # Built with meson
+ 
    src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = "cargo-mobile2";
--    rev = "cargo-mobile2-v${version}";
-+    rev = "cargo-mobile2-v${finalAttrs.version}";
-     hash = "sha256-pSp7w823Jjjg0PEnCc7jVLBbOgvR7JAjtD8OK5voC0A=";
+     owner = "TheWisker";
+     repo = "Cavasik";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-O8rFtqzmDktXKF3219RAo1yxqjfPm1qkHhAyoT7N8AU=";
    };
  
-@@ -27,12 +25,6 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-aci1QF/O2J6Yix4UkxPCVW+c+xoqm7AvdhlkF7y1GqA=";
- 
--  preBuild = ''
--    mkdir -p $out/share/
--    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
--    export CARGO_HOME=$out/share/
--  '';
--
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [
-     pkg-config
-@@ -40,6 +32,12 @@ rustPlatform.buildRustPackage {
-     makeWrapper
-   ];
- 
-+  preBuild = ''
-+    mkdir -p $out/share/
-+    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
-+    export CARGO_HOME=$out/share/
-+  '';
-+
-   preFixup = ''
-     for bin in $out/bin/cargo-*; do
-       wrapProgram $bin \
-@@ -56,4 +54,4 @@ rustPlatform.buildRustPackage {
-     ];
-     maintainers = with lib.maintainers; [ happysalada ];
+@@ -80,4 +77,4 @@ python3Packages.buildPythonApplication {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ starryreverie ];
    };
 -}
 +})
