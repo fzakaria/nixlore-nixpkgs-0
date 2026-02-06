@@ -1,22 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "different-name" <different-name@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/n8n: package n8n runners and enable them in the module
-Date: Thu, 05 Feb 2026 20:58:55 +0000
-Message-ID: <485285.r3759223541@nixpkgs.nixlore.dev>
-In-Reply-To: <485285@nixpkgs.nixlore.dev>
-References: <485285@nixpkgs.nixlore.dev>
+Subject: Re: nixos/uwsm: Could not find entry
+Date: Fri, 06 Feb 2026 00:31:42 +0000
+Message-ID: <485123.c3857133004@nixpkgs.nixlore.dev>
+In-Reply-To: <485123@nixpkgs.nixlore.dev>
+References: <485123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485285#pullrequestreview-3759223541
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485123#issuecomment-3857133004
+X-GitHub-Login: different-name
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@fufexan would you be able to take a look at this, in regards to https://github.com/NixOS/nixpkgs/commit/9128dd3103ce1305cd8e2d4dde2f249608447b4c
 
-I appreciate the testing section and will try it out later :)
-(I'm slightly short on time and don't have `boot.enableContainers = true` set)
-
-This is my first pass review, I've only glanced at the module. Overall it looks good, but I'll read the n8n to understand what is actually needed for task runners.
-
-Can you please split your changes into multiple commits? Each package (or package update) could be separate commits and since the NixOS module diff is quite big, perhaps refactors like the env partitioning can be a new commit. (Extracting the packages to separate PRs would be nice and could result in a quicker merge, but it's not a hard request from me.)
+It seems https://github.com/NixOS/nixpkgs/commit/65a8d3d7b679ab1a091146c3dff072f2e92b678c breaks your change
