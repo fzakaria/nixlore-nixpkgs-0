@@ -1,21 +1,46 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
-Date: Fri, 06 Feb 2026 11:38:51 +0000
-Message-ID: <487595.r3762539204@nixpkgs.nixlore.dev>
-In-Reply-To: <487595@nixpkgs.nixlore.dev>
-References: <487595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.webcolors: 24.11.1 -> 25.10.0, adopt
+Date: Fri, 06 Feb 2026 11:42:15 +0000
+Message-ID: <487598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#pullrequestreview-3762539204
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487598
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for the derivation, I only have a couple nits, nothing major.
+## Things done
 
-As for the issue with the current derivation, this is mainly caused due to BC using submodules in their 5.x branch of `linphone-sdk`, which leads to having to make multiple requests to their instance during fetching, allowing for more points of failure.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-However, starting with 6.0.0, they moved the vast majority of repos into the monorepo directly, so chances are pretty good that fetching the source won't be an issue anymore.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I already did some work to update to 6.0.0 while it was in its RC phase, seeing as it's now released, I'll get on updating the derivations properly. I don't however see any issues in having both `linphone` and `linphone-bin` in nixpkgs, since we have that for certain other packages as well (e.g. `vlc` and `vlc-bin`).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487598
+base-commit: 04691f35dde9e0cc0f627a57f2b3ea3aa8b720dc
