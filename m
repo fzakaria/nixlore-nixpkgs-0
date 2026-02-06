@@ -1,30 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 02:55:07 +0000
-Message-ID: <487497.rc2772021486@nixpkgs.nixlore.dev>
-In-Reply-To: <487497.patch.8570bbef35ee@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev> <487497.patch.8570bbef35ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "First-class GitHub team reviews"
+Date: Fri, 06 Feb 2026 02:56:01 +0000
+Message-ID: <487507.r3760506819@nixpkgs.nixlore.dev>
+In-Reply-To: <487507@nixpkgs.nixlore.dev>
+References: <487507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#discussion_r2772021486
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487507#pullrequestreview-3760506819
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-> @@ -90,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    enableParallelBuilding = true;
->  
-> +  postFixup = lib.optionals withLuks2ExternalTokens ''
-> +    patchelf --add-rpath "${systemd}/lib/cryptsetup" $out/lib/libcryptsetup.so
+Approved.
 
-As it turns out, we can just drop the systemd changes and use `/run/current-system/sw/lib/cryptsetup` here (and above) to break the circular dependency;
-
-```
-$ ls /run/current-system/sw/lib/cryptsetup
-libcryptsetup-token-systemd-fido2.so  libcryptsetup-token-systemd-pkcs11.so  libcryptsetup-token-systemd-tpm2.so
-```
-
-See if that works for you, and then we can leave it on by default.
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
