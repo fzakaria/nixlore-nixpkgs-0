@@ -1,15 +1,23 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 0.7.25 -> 0.7.27
-Date: Fri, 06 Feb 2026 09:25:45 +0000
-Message-ID: <487410.c3859054122@nixpkgs.nixlore.dev>
-In-Reply-To: <487410@nixpkgs.nixlore.dev>
-References: <487410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: fix the build against `boost-1.89`
+Date: Fri, 06 Feb 2026 09:35:09 +0000
+Message-ID: <487541.rc2773161088@nixpkgs.nixlore.dev>
+In-Reply-To: <487541.rc2772976255@nixpkgs.nixlore.dev>
+References: <487541@nixpkgs.nixlore.dev> <487541.rc2772976255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487410#issuecomment-3859054122
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487541#discussion_r2773161088
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -133,6 +133,12 @@ in
+>      // {
+>        pname = "nixd";
+>  
+> +      patches = [
+> +        # Fix the build against boost-1.89. The patch is paken from
+
+Updated. Thank you!
