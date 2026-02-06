@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-cli: 5.1.0 -> 5.1.2
-Date: Fri, 06 Feb 2026 11:27:57 +0000
-Message-ID: <487490.merged.1770377277@nixpkgs.nixlore.dev>
-In-Reply-To: <487490@nixpkgs.nixlore.dev>
-References: <487490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: remove
+Date: Fri, 06 Feb 2026 12:03:26 +0000
+Message-ID: <487308.c3860052125@nixpkgs.nixlore.dev>
+In-Reply-To: <487308@nixpkgs.nixlore.dev>
+References: <487308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487490
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487308#issuecomment-3860052125
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04691f35dde9e0cc0f627a57f2b3ea3aa8b720dc.
+Great, I think marking it as broken would be better, but should we wait for the input of other maintainers?
+
+And in case we decide to change the approach, do I reuse this PR or create another one?
