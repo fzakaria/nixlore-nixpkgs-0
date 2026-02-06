@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-25.11] gitlab: 18.6.4 -> 18.8.3
-Date: Fri, 06 Feb 2026 16:02:24 +0000
-Message-ID: <487670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.78.10 -> 2.98.0
+Date: Fri, 06 Feb 2026 16:02:25 +0000
+Message-ID: <487665.c3861213489@nixpkgs.nixlore.dev>
+In-Reply-To: <487665@nixpkgs.nixlore.dev>
+References: <487665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487670
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487665#issuecomment-3861213489
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485732.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 487665`
+Commit: `ea61c09904828135de6e286f2f0ffa81f15e1be3`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487670
-base-commit: 703e20652e0b9397648956124e532d9a97257a75
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jfrog-cli
