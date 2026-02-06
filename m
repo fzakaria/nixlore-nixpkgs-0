@@ -1,37 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tftpy: 0.8.6 -> 0.8.7
-Date: Fri, 06 Feb 2026 10:24:02 +0000
-Message-ID: <487582.patch.5033da266337@nixpkgs.nixlore.dev>
-In-Reply-To: <487582@nixpkgs.nixlore.dev>
-References: <487582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] irods: workaround for bug https://github.com/irods/irods/issues/8839
+Date: Fri, 06 Feb 2026 10:24:35 +0000
+Message-ID: <487583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487582/commits/5033da2663376130ef8501ac18bc4634828a5a13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487583
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tftpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The current runtime binaries of this package are actually not functional due to a change in the way Clang  v20+ evaluates curly-brace initializing nlohmann:json objects
 
-diff --git a/pkgs/development/python-modules/tftpy/default.nix b/pkgs/development/python-modules/tftpy/default.nix
-index 9f7b7321d59e..ad4165d7f7ea 100644
---- a/pkgs/development/python-modules/tftpy/default.nix
-+++ b/pkgs/development/python-modules/tftpy/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "tftpy";
--  version = "0.8.6";
-+  version = "0.8.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9hb2pDo21IHCZlc2CFl7ndPHxjgYQV1yqgTx0XlUgOo=";
-+    hash = "sha256-6KWqCS2rLhy7m5Q5IDaCe4CNw362zxsaszyBlXs/X+I=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Discussion about the bug into the Nix package: 
+https://groups.google.com/g/iROD-Chat/c/xNwrV2KnvVs
+
+Upstream bug opened consequently:
+https://github.com/irods/irods/issues/8839
+
+So, we have to use llvmPackages_19 in place of llvmPackages until irods 5.1 is out
+
+WARNING: this PR depends on #486840 ; tests will probably fail until #486840 is merged
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487583
+base-commit: 0ff3f71f0a70260ea4776e8bf9b70df87a44dcf0
