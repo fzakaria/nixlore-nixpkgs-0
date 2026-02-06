@@ -1,36 +1,24 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: Use Python's `callPackage`
-Date: Fri, 06 Feb 2026 21:13:26 +0000
-Message-ID: <487754.patch.0474cd659afa@nixpkgs.nixlore.dev>
-In-Reply-To: <487754@nixpkgs.nixlore.dev>
-References: <487754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bup: 0.33.9 -> 0.33.10
+Date: Fri, 06 Feb 2026 21:16:35 +0000
+Message-ID: <487755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487754/commits/0474cd659afa6bc0cc92d58f0fbbf2d70f3b70c7
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487755
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original code meant `nix-shell` didn't pass the relevant arguments to `default.nix`:
+Bot-based backport to `release-25.11`, triggered by a label in #484923.
 
-> error: evaluation aborted with the following error message:
-> 'lib.customisation.callPackageWith: Function called without required
-> argument "buildPythonApplication" at
-> […]/nixos/lib/test-driver/default.nix:4'
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Co-Authored-By: Jacek Galowicz <jacek@galowicz.de>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/lib/test-driver/shell.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/lib/test-driver/shell.nix b/nixos/lib/test-driver/shell.nix
-index 8879b1a0dc4c..9f3e34868be2 100644
---- a/nixos/lib/test-driver/shell.nix
-+++ b/nixos/lib/test-driver/shell.nix
-@@ -1,4 +1,4 @@
- {
-   pkgs ? import ../../.. { },
- }:
--pkgs.callPackage ./default.nix { }
-+pkgs.python3Packages.callPackage ./default.nix { }
+GitHub: https://github.com/NixOS/nixpkgs/pull/487755
+base-commit: 870ee48641d1584814f4161fdc42ec3f4426a52f
