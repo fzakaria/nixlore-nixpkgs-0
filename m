@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stable-diffusion-cpp-vulkan: master-475-2efd199 -> master-492-f957fa3
-Date: Fri, 06 Feb 2026 12:29:07 +0000
-Message-ID: <486190.merged.1770380947@nixpkgs.nixlore.dev>
-In-Reply-To: <486190@nixpkgs.nixlore.dev>
-References: <486190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Fri, 06 Feb 2026 13:51:58 +0000
+Message-ID: <486412.rc2774260337@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.patch.8d6269a73cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486190
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2774260337
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62eb125e3b45567995ff13e454a54796e168785a.
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    pnpmConfigHook
+> +    pnpm_10
+> +    wails
+> +  ];
+> +
+> +  proxyVendor = true;
+> +
+> +  env = {
+
+They shouldn't be in env.
