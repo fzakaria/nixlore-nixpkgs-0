@@ -1,26 +1,15 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 05:16:34 +0000
-Message-ID: <487497.rc2772332889@nixpkgs.nixlore.dev>
-In-Reply-To: <487497.rc2772326553@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev> <487497.rc2772326553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] praat: 6.4.48 -> 6.4.62, use strictDeps
+Date: Fri, 06 Feb 2026 05:23:30 +0000
+Message-ID: <487512.c3858060227@nixpkgs.nixlore.dev>
+In-Reply-To: <487512@nixpkgs.nixlore.dev>
+References: <487512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#discussion_r2772332889
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487512#issuecomment-3858060227
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-> @@ -90,6 +114,13 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    enableParallelBuilding = true;
->  
-> +  # We need to make sure this is in RUNPATH so cryptsetup can
-> +  # can dlopen() the token libraries
-> +  postFixup = lib.optionals withLuks2ExternalTokens ''
-> +    patchelf --add-rpath "${systemd}/lib/cryptsetup" $out/lib/libcryptsetup.so
-
-~~My code testing repository and the nikpkgs repository are not the same. When copying the code, the diff was included.~~
-qwq
+I've never had to deal with endianness stuff in packaging before, please lmk if it looks to be handled right.
