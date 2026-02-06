@@ -1,48 +1,60 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "sweenu" <contact@sweenu.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] n8n: add javascript and python runners to the package
-Date: Fri, 06 Feb 2026 00:12:50 +0000
-Message-ID: <487477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: add javascript and python runners to the package
+Date: Fri, 06 Feb 2026 00:12:51 +0000
+Message-ID: <487477.patch.92ce05ae63fa@nixpkgs.nixlore.dev>
+In-Reply-To: <487477@nixpkgs.nixlore.dev>
+References: <487477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487477/commits/92ce05ae63fae32a321f0d3633c0f95f6b916ec3
 X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the runners added only 2.34 MB to the closure size. Which might mean I did something wrong because that seem conspicuously little lol.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487477
-base-commit: 99e04269c7808ef80fe53ae37c1ec360f8227ed9
+ pkgs/by-name/n8/n8n/package.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 6715df1b42bf..9340d40e9fa7 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -16,6 +16,13 @@
+   libpq,
+   makeWrapper,
+ }:
++let
++  python = python3.withPackages (
++    ps: with ps; [
++      websockets
++    ]
++  );
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+   version = "2.6.3";
+@@ -87,11 +94,22 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p $out/{bin,lib/n8n}
+-    mv {packages,node_modules} $out/lib/n8n
++    cp -r {packages,node_modules} $out/lib/n8n
+ 
+     makeWrapper $out/lib/n8n/packages/cli/bin/n8n $out/bin/n8n \
+       --set N8N_RELEASE_TYPE "stable"
+ 
++    # JavaScript runner
++    makeWrapper ${nodejs}/bin/node $out/bin/n8n-task-runner \
++      --add-flags "$out/lib/n8n/packages/@n8n/task-runner/dist/start.js"
++
++    # Python runner
++    mkdir -p $out/lib/n8n-task-runner-python
++    cp -r packages/@n8n/task-runner-python/* $out/lib/n8n-task-runner-python/
++    makeWrapper ${python}/bin/python $out/bin/n8n-task-runner-python \
++      --add-flags "$out/lib/n8n-task-runner-python/src/main.py" \
++      --prefix PYTHONPATH : "$out/lib/n8n-task-runner-python"
++
+     runHook postInstall
+   '';
+ 
