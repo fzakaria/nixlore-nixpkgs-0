@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nick Blumenauer" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] monero-{cli,gui}: 0.18.4.4 -> 0.18.4.5
-Date: Fri, 06 Feb 2026 11:13:46 +0000
-Message-ID: <487594@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monero-{cli,gui}: 0.18.4.4 -> 0.18.4.5
+Date: Fri, 06 Feb 2026 11:13:47 +0000
+Message-ID: <487594.patch.ce52a6afea51@nixpkgs.nixlore.dev>
+In-Reply-To: <487594@nixpkgs.nixlore.dev>
+References: <487594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487594/commits/ce52a6afea51150dfbb6fb4ac21bb93bc76c90b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #487503.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ccc4a0265b75d825e7e1c522f470b506a5fc72e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487594
-base-commit: 54d8a3bd7a44fe26edd154ca4db3b3cd5afb9459
+ pkgs/by-name/mo/monero-cli/package.nix | 5 ++---
+ pkgs/by-name/mo/monero-gui/package.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/mo/monero-cli/package.nix b/pkgs/by-name/mo/monero-cli/package.nix
+index 0c32c4b96592..b97182b23ccb 100644
+--- a/pkgs/by-name/mo/monero-cli/package.nix
++++ b/pkgs/by-name/mo/monero-cli/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   cmake,
+   pkg-config,
+   boost186,
+@@ -40,13 +39,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "monero-cli";
+-  version = "0.18.4.4";
++  version = "0.18.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    hash = "sha256-NH15PKlkm9Hpt25iIuUQmhDg+X3Qo+yUAbDY4LNnZdM=";
++    hash = "sha256-8ObxMPBpH5uonpb7E/PEfuq++7R4MU0k1khsott5J88=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/by-name/mo/monero-gui/package.nix b/pkgs/by-name/mo/monero-gui/package.nix
+index 93441d2028c5..efc61cd2ab54 100644
+--- a/pkgs/by-name/mo/monero-gui/package.nix
++++ b/pkgs/by-name/mo/monero-gui/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero-gui";
+-  version = "0.18.4.4";
++  version = "0.18.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero-gui";
+     rev = "v${version}";
+-    hash = "sha256-5jtGC0G6M3zEMedLSNIllNjpFPMEAG/5NxvnCxqO9gI=";
++    hash = "sha256-K275qry6PWeEh3g0EofkD8E4pO5uWGFoAGzdkj9kuvA=";
+   };
+ 
+   nativeBuildInputs = [
