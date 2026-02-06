@@ -1,32 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-manual: set pname and version
-Date: Fri, 06 Feb 2026 16:01:11 +0000
-Message-ID: <487669.patch.a49f17123649@nixpkgs.nixlore.dev>
-In-Reply-To: <487669@nixpkgs.nixlore.dev>
-References: <487669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] gitlab: 18.6.4 -> 18.8.3
+Date: Fri, 06 Feb 2026 16:02:24 +0000
+Message-ID: <487670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487669/commits/a49f1712364908e23f8b5c121977fb47ad341096
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/doc-support/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #485732.
 
-diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
-index 74af2d68abe6..4ea169118542 100644
---- a/doc/doc-support/package.nix
-+++ b/doc/doc-support/package.nix
-@@ -54,7 +54,8 @@ stdenvNoCC.mkDerivation (
-     };
-   in
-   {
--    name = "nixpkgs-manual";
-+    inherit (lib.trivial) version;
-+    pname = "nixpkgs-manual";
- 
-     nativeBuildInputs = [ nixos-render-docs ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487670
+base-commit: 703e20652e0b9397648956124e532d9a97257a75
