@@ -1,109 +1,142 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Fri, 06 Feb 2026 17:33:53 +0000
-Message-ID: <487703.patch.1ea0cc97a83b@nixpkgs.nixlore.dev>
-In-Reply-To: <487703@nixpkgs.nixlore.dev>
-References: <487703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: switch buildGoModule packages to use finalAttrs
+Date: Fri, 06 Feb 2026 17:35:34 +0000
+Message-ID: <487704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487703/commits/1ea0cc97a83bd60ade82e1c215d1cf741f1c945c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487704
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a11465f820a394d784fff6a78fa5fe37af242e7c)
----
- .../services/monitoring/beszel-agent.nix      | 53 +++++++++++++++++--
- 1 file changed, 50 insertions(+), 3 deletions(-)
+this shouldn't create any rebuilds
 
-diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
-index 9cb4e1e57c7c..7f2082d8c55b 100644
---- a/nixos/modules/services/monitoring/beszel-agent.nix
-+++ b/nixos/modules/services/monitoring/beszel-agent.nix
-@@ -19,6 +19,29 @@ in
-     openFirewall = (lib.mkEnableOption "") // {
-       description = "Whether to open the firewall port (default 45876).";
-     };
-+    smartmon = {
-+      enable = lib.mkOption {
-+        default = false;
-+        example = true;
-+        description = "Include services.beszel.agent.smartmon.package in the Beszel agent path for disk monitoring and add the agent to the disk group.";
-+        type = lib.types.bool;
-+      };
-+      package = lib.mkPackageOption pkgs "smartmontools" { };
-+      deviceAllow = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [ ];
-+        example = [
-+          "/dev/sda"
-+          "/dev/sdb"
-+          "/dev/nvme0"
-+        ];
-+        description = ''
-+          List of device paths to allow access to for SMART monitoring.
-+          This is only needed if the ambient capabilities are not sufficient.
-+          Devices will be granted read-only access.
-+        '';
-+      };
-+    };
- 
-     environment = lib.mkOption {
-       type = lib.types.attrsOf lib.types.str;
-@@ -47,6 +70,11 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
-+    services.udev.extraRules = lib.optionalString cfg.smartmon.enable ''
-+      # Change NVMe devices to disk group ownership for S.M.A.R.T. monitoring
-+      KERNEL=="nvme[0-9]*", GROUP="disk", MODE="0660"
-+    '';
-+
-     systemd.services.beszel-agent = {
-       description = "Beszel Server Monitoring Agent";
- 
-@@ -57,6 +85,7 @@ in
-       environment = cfg.environment;
-       path =
-         cfg.extraPath
-+        ++ lib.optionals cfg.smartmon.enable [ cfg.smartmon.package ]
-         ++ lib.optionals (builtins.elem "nvidia" config.services.xserver.videoDrivers) [
-           (lib.getBin config.hardware.nvidia.package)
-         ]
-@@ -79,14 +108,32 @@ in
-           lib.optionals config.virtualisation.docker.enable [ "docker" ]
-           ++ lib.optionals (
-             config.virtualisation.podman.enable && config.virtualisation.podman.dockerSocket.enable
--          ) [ "podman" ];
-+          ) [ "podman" ]
-+          ++ lib.optionals cfg.smartmon.enable [ "disk" ];
- 
-         DynamicUser = true;
-         User = "beszel-agent";
-+
-+        # Capabilities needed for SMART monitoring
-+        AmbientCapabilities = lib.mkIf cfg.smartmon.enable [
-+          "CAP_SYS_RAWIO"
-+          "CAP_SYS_ADMIN"
-+        ];
-+        CapabilityBoundingSet = lib.mkIf cfg.smartmon.enable [
-+          "CAP_SYS_RAWIO"
-+          "CAP_SYS_ADMIN"
-+        ];
-+
-+        # Device access for SMART monitoring
-+        DeviceAllow = lib.mkIf (cfg.smartmon.enable && cfg.smartmon.deviceAllow != [ ]) (
-+          map (device: "${device} r") cfg.smartmon.deviceAllow
-+        );
-+
-         LockPersonality = true;
--        NoNewPrivileges = true;
-+        NoNewPrivileges = !cfg.smartmon.enable;
-+        PrivateDevices = !cfg.smartmon.enable;
-         PrivateTmp = true;
--        PrivateUsers = true;
-+        PrivateUsers = !cfg.smartmon.enable;
-         ProtectClock = true;
-         ProtectControlGroups = "strict";
-         ProtectHome = "read-only";
+the following script was used to generate this:
+```fish
+#!/usr/bin/env fish
+
+# nix shell .#nixfmt nixpkgs#{nixf-diagnose,ripgrep,sd}
+
+set base (git rev-parse HEAD)
+
+set scope pkgs/by-name
+set builder buildGoModule
+
+set files (rg --files-with-matches -F "$builder rec {" $scope | sort -u)
+
+for file in $files
+    echo $file
+    sd -F "$builder rec {" "$builder (finalAttrs: {" $file
+    # version
+    sd -F 'version}' 'finalAttrs.version}' $file
+    sd -F '${version' '${finalAttrs.version' $file
+    sd -F '= version' '= finalAttrs.version' $file
+    sd -F 'inherit version;' 'inherit (finalAttrs) version;' $file
+    sd -F ' + version;' ' + finalAttrs.version;' $file
+    sd 'replaceStrings (.*) version' 'replaceStrings $1 finalAttrs.version' $file
+    sd -F 'splitVersion version' 'splitVersion finalAttrs.version' $file
+    sd -F 'versionAtLeast version' 'versionAtLeast finalAttrs.version' $file
+    sd 'versions\.([a-z]+) version' 'versions.$1 finalAttrs.version' $file
+    # src
+    sd -F 'src}' 'finalAttrs.src}' $file
+    sd -F '${src' '${finalAttrs.src' $file
+    sd -F '= src' '= finalAttrs.src' $file
+    sd -F 'inherit src;' 'inherit (finalAttrs) src;' $file
+    sd -F 'inherit (src' 'inherit (finalAttrs.src' $file
+    # meta
+    sd -F '${meta' '${finalAttrs.meta' $file
+    sd -F '= meta' '= finalAttrs.meta' $file
+    sd -F 'inherit (meta' 'inherit (finalAttrs.meta' $file
+    # other
+    sd -F 'inherit version src;' 'inherit (finalAttrs) version src;' $file
+    sd -F 'inherit src version;' 'inherit (finalAttrs) src version;' $file
+    sd -F 'makeLibraryPath buildInputs' 'makeLibraryPath finalAttrs.buildInputs' $file
+    sd -F 'buildInputs}' 'finalAttrs.buildInputs}' $file
+    sd -F 'desktopItem}' 'finalAttrs.desktopItem}' $file
+    sd -F 'runtimeLibs}' 'finalAttrs.runtimeLibs}' $file
+    sd -F 'libPath}' 'finalAttrs.libPath}' $file
+    sd -F 'runtimeDependencies}' 'finalAttrs.runtimeDependencies}' $file
+    sd -F 'nativeRuntimeInputs}' 'finalAttrs.nativeRuntimeInputs}' $file
+    sd -F '(!doCheck)' '(!finalAttrs.doCheck)' $file
+    sd -F 'optional doCheck' 'optional finalAttrs.doCheck' $file
+    sd -F 'optionals doCheck' 'optionals finalAttrs.doCheck' $file
+    sd -F '++ runtimeDependencies' '++ finalAttrs.runtimeDependencies' $file
+    # pname (restored afterwards)
+    sd -F 'pname}' 'finalAttrs.pname}' $file
+    sd -F '${pname' '${finalAttrs.pname' $file
+    sd -F '= pname' '= finalAttrs.pname' $file
+    # close finalAttrs lambda
+    echo ')' >>$file
+    # catch some errors early
+    if ! nixfmt $file
+        git restore $file
+        continue
+    end
+    if ! nixf-diagnose -i sema-primop-overridden $file
+        git restore $file
+        continue
+    end
+end
+
+set torestore (rg -F .finalAttrs --files-with-matches $scope)
+if test (count $torestore) -gt 0
+    git restore $torestore
+end
+set torestore (rg -F finalAttrs.pname --files-with-matches $scope)
+if test (count $torestore) -gt 0
+    git restore $torestore
+end
+
+# commit for faster eval times
+git add pkgs
+git commit --no-gpg-sign -m temp
+set torestore
+
+for file in $files
+    # file hasn't changed
+    if git diff --quiet $base $file
+        continue
+    end
+    # try to eval the package to definitely catch all errors
+    echo $file
+    set pname (string split / $file -f 4)
+    if ! nix eval .#$pname
+        set torestore $torestore $file
+    end
+end
+
+# restore files that don't eval
+git reset --soft $base
+git restore --staged .
+if test (count $torestore) -gt 0
+    git restore $torestore
+end
+```
+after that some manual cleanup was done:
+- restoring files that cause changes in the number of lines
+- restoring files that cause rebuilds
+- restoring files that cause merge conflicts with staging
+
+## Things done
+
+- [x] no rebuilds
+- [x] merges cleanly with staging (checked on 2026-02-07T09:30 UTC+1 merging into b0d1142ec0a91db7e250c2f7ec93448d65e711d9)
+  - to not annoy k900 with merge conflicts
+- [x] changes do not require release notes
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487704
+base-commit: 78679f24a202560eceb55d9ea9c0fc2402edeaa9
