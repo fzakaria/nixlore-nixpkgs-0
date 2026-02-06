@@ -1,44 +1,50 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.cryptography-vectors: tweak uv-build version constraint
-Date: Fri, 06 Feb 2026 00:33:20 +0000
-Message-ID: <487483.patch.8f00d7a025b4@nixpkgs.nixlore.dev>
-In-Reply-To: <487483@nixpkgs.nixlore.dev>
-References: <487483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beeper: fix debug logging
+Date: Fri, 06 Feb 2026 00:45:18 +0000
+Message-ID: <487484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487483/commits/8f00d7a025b4d2b8c93127ccdb508dac7e7ec25e
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487484
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extend constraint to <0.11.0 now (up from <0.10.0)
----
- .../python-modules/cryptography/vectors.nix        | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+- add NODE_ENV and ELECTRON_ENABLE_LOGGING flags
 
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index 832c4ce358a8..705466ed4d33 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -14,16 +14,10 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/vectors";
- 
--  patches = [
--    # https://github.com/NixOS/nixpkgs/pull/449568
--    (fetchpatch2 {
--      name = "uv-build.patch";
--      url = "https://github.com/pyca/cryptography/commit/5f311c1cbe09ddea6136b0bb737fb7df6df1b923.patch?full_index=1";
--      stripLen = 1;
--      includes = [ "pyproject.toml" ];
--      hash = "sha256-OdHK0OGrvOi3mS0q+v8keDLvKxtgQkDkHQSYnmC/vd4=";
--    })
--  ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.7.19,<0.9.0" "uv_build>=0.7.19,<0.11.0"
-+  '';
- 
-   build-system = [ uv-build ];
- 
+Fixes #486164
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487484
+base-commit: f22526981d4d5dcbc8d4c776d09964c9bb7f902b
