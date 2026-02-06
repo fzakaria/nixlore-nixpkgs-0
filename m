@@ -1,17 +1,27 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "janezpodhostnik" <janezpodhostnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2026.1.3 -> 2026.1.4
-Date: Fri, 06 Feb 2026 17:37:32 +0000
-Message-ID: <487053.r3764377724@nixpkgs.nixlore.dev>
-In-Reply-To: <487053@nixpkgs.nixlore.dev>
-References: <487053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skywalking-eyes: init at 0.8.0
+Date: Fri, 06 Feb 2026 17:57:07 +0000
+Message-ID: <486953.rc2775363919@nixpkgs.nixlore.dev>
+In-Reply-To: <486953.rc2774696242@nixpkgs.nixlore.dev>
+References: <486953@nixpkgs.nixlore.dev> <486953.rc2774696242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487053#pullrequestreview-3764377724
-X-GitHub-Login: thanegill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#discussion_r2775363919
+X-GitHub-Login: janezpodhostnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sk/skywalking-eyes/package.nix b/pkgs/by-name/sk/skywalking-eyes/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Full-featured license tool to check and fix license headers and resolve dependencies' licenses";
+> +    homepage = "https://github.com/apache/skywalking-eyes";
+> +    changelog = "https://github.com/apache/skywalking-eyes/releases/tag/v${version}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = [ ];
 
-Reviewed-by: thanegill <thanegill@users.noreply.github.com>
+missed that one! Thank you.
