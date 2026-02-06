@@ -1,23 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-dfr: 0.3.5 -> commit a04f1ab
-Date: Fri, 06 Feb 2026 21:05:27 +0000
-Message-ID: <487402.rc2776013195@nixpkgs.nixlore.dev>
-In-Reply-To: <487402.patch.fe2bb056fbaf@nixpkgs.nixlore.dev>
-References: <487402@nixpkgs.nixlore.dev> <487402.patch.fe2bb056fbaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.28.0 -> 1.28.1
+Date: Fri, 06 Feb 2026 21:06:36 +0000
+Message-ID: <487406.r3765127255@nixpkgs.nixlore.dev>
+In-Reply-To: <487406@nixpkgs.nixlore.dev>
+References: <487406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487402#discussion_r2776013195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487406#pullrequestreview-3765127255
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tiny-dfr/package.nix b/pkgs/by-name/ti/tiny-dfr/package.nix
-> @@ -16,16 +16,16 @@
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "tiny-dfr";
-> -  version = "0.3.5";
-> +  version = "0.3.6";
+Approved.
 
-And the `0.3.5-unstable-<date>` version scheme.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
