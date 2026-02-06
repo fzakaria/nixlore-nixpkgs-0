@@ -1,15 +1,17 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: add option for disabling vulkan and libusb dependencies
-Date: Fri, 06 Feb 2026 03:00:30 +0000
-Message-ID: <485834.c3857666331@nixpkgs.nixlore.dev>
-In-Reply-To: <485834@nixpkgs.nixlore.dev>
-References: <485834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.64.1 -> 0.64.4
+Date: Fri, 06 Feb 2026 03:11:40 +0000
+Message-ID: <485971.c3857699203@nixpkgs.nixlore.dev>
+In-Reply-To: <485971@nixpkgs.nixlore.dev>
+References: <485971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485834#issuecomment-3857666331
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485971#issuecomment-3857699203
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see it was set to auto-merge, but it's been a day and nothing's happened. I assume it's blocked by the two darwin tests that aren't running for some reason. Does the CI need to be forced to run or something? I understand the queue for macOS runners probably takes longer, but I can't imagine it takes **this** long.
+> I'm running this on my computer, and it works just fine. @Saturn745 remember you can merge this by writing `@NixOS/nixpkgs-merge-bot merge` in a comment on this PR :)
+
+Yeah, I was waiting to see if any other maintainers of the package were gonna review it. Seems this has been superseded by: https://github.com/NixOS/nixpkgs/pull/482090
