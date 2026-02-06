@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_5_10: 5.10.248 -> 5.10.249
-Date: Fri, 06 Feb 2026 16:47:58 +0000
-Message-ID: <487688.patch.271c34eb4840@nixpkgs.nixlore.dev>
-In-Reply-To: <487688@nixpkgs.nixlore.dev>
-References: <487688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nurl: 0.3.13 -> 0.4.0
+Date: Fri, 06 Feb 2026 16:48:00 +0000
+Message-ID: <487678.c3861473804@nixpkgs.nixlore.dev>
+In-Reply-To: <487678@nixpkgs.nixlore.dev>
+References: <487678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487688/commits/271c34eb48409ede67bd62d3b91343f077f2ab12
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487678#issuecomment-3861473804
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index bf95ed8e33f6..f086165ae3e8 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.248",
--        "hash": "sha256:01g05n856c9q7m46dmn48pq7hfph4b1kpvrjvrykg8q4z7qy9rmm",
-+        "version": "5.10.249",
-+        "hash": "sha256:0ihh9pjnaz3lq9my6yhlikacadc5lldsypifjcpm8j8i4qsfv45r",
-         "lts": true
-     },
-     "6.6": {
+#487687
