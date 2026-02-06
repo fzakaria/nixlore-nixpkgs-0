@@ -1,21 +1,19 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 12:52:16 +0000
-Message-ID: <487497.c3860284380@nixpkgs.nixlore.dev>
-In-Reply-To: <487497@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abc-verifier: 0.61 -> 0.62
+Date: Fri, 06 Feb 2026 12:53:46 +0000
+Message-ID: <487359.c3860291626@nixpkgs.nixlore.dev>
+In-Reply-To: <487359@nixpkgs.nixlore.dev>
+References: <487359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3860284380
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487359#issuecomment-3860291626
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idk if I like adding `/run/current-system` to rpath. We have in general avoided this At All Cost in NixOS. (E.g. why we have nscd for nss modules).
+> > Ah yes. The build is not the problem, it `certifyBooksPhase`. Did you run this too?
+> 
+> Yes, I run `nixpkgs-review pr 487359`, and that went to the “certify book” lengthy phase (on a x86-64 machine, if that matters).
 
-I got enormous pushback in the past when I tried doing something similar for NSS. I need to find the original discussions.
-
-If the libraries in `/run/current-system` are ABI incompatible with the cryptsetup binary people are running you'll run into undefined behaviour.  Not something that sounds pleasant for cryptsetup.
-
-For this reason idk if this is a good idea. I feel like this needs more discussion?
+Ok, good to know. :+1:
