@@ -1,48 +1,40 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tex-gyre-math.*: set pname
-Date: Fri, 06 Feb 2026 20:21:24 +0000
-Message-ID: <487742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tex-gyre-math.*: set pname
+Date: Fri, 06 Feb 2026 20:21:25 +0000
+Message-ID: <487742.patch.97e97d1f37bc@nixpkgs.nixlore.dev>
+In-Reply-To: <487742@nixpkgs.nixlore.dev>
+References: <487742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487742/commits/97e97d1f37bc38a84b51442eab123a9a68387ef7
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/485742
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487742
-base-commit: 038e18f1bd7300cd438a04749dd88d3bc47ad8ca
+ pkgs/data/fonts/tex-gyre-math/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/tex-gyre-math/default.nix b/pkgs/data/fonts/tex-gyre-math/default.nix
+index 6e0b5cffab17..c7773ede80f1 100644
+--- a/pkgs/data/fonts/tex-gyre-math/default.nix
++++ b/pkgs/data/fonts/tex-gyre-math/default.nix
+@@ -44,7 +44,7 @@ let
+       dotless_version = builtins.replaceStrings [ "." ] [ "" ] version;
+     in
+     stdenv.mkDerivation rec {
+-      name = "tex-gyre-${variant}-math-${version}";
++      pname = "tex-gyre-${variant}-math";
+       inherit version;
+ 
+       src = fetchzip {
+@@ -54,7 +54,7 @@ let
+ 
+       installPhase = ''
+         install -m444 -Dt $out/share/fonts/opentype opentype/*.otf
+-        install -m444 -Dt $out/share/doc/${name}    doc/*.txt
++        install -m444 -Dt $out/share/doc/${pname}-${version}    doc/*.txt
+       '';
+ 
+       outputHashAlgo = "sha256";
