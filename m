@@ -1,40 +1,49 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmake2cmake: migrate to by-name
-Date: Fri, 06 Feb 2026 15:23:57 +0000
-Message-ID: <487648.c3861039334@nixpkgs.nixlore.dev>
-In-Reply-To: <487648@nixpkgs.nixlore.dev>
-References: <487648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modrinth-app-unwrapped: 0.10.27 -> 0.10.29
+Date: Fri, 06 Feb 2026 15:26:33 +0000
+Message-ID: <487652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487648#issuecomment-3861039334
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487652
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/modrinth/code/releases/tag/v0.10.29
+Diff: https://github.com/modrinth/code/compare/v0.10.27...v0.10.29
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 487648`
-Commit: [`64acf1a48510e6e39225b20ea84ccccc57c6923a`](https://github.com/NixOS/nixpkgs/commit/64acf1a48510e6e39225b20ea84ccccc57c6923a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64acf1a48510e6e39225b20ea84ccccc57c6923a..pull/487648/head))
-Merge: [`6b8fd3d6887152b35fd12f4f2385afb2bc9b6099`](https://github.com/NixOS/nixpkgs/commit/6b8fd3d6887152b35fd12f4f2385afb2bc9b6099)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21755657795
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/487652
+base-commit: 883297280a8fdab327f6df673f6652cd335ba0f7
