@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixd: fix the build against `boost-1.89`
-Date: Fri, 06 Feb 2026 06:28:22 +0000
-Message-ID: <487541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixd: fix the build against `boost-1.89`
+Date: Fri, 06 Feb 2026 06:28:23 +0000
+Message-ID: <487541.patch.4d93eb267478@nixpkgs.nixlore.dev>
+In-Reply-To: <487541@nixpkgs.nixlore.dev>
+References: <487541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487541/commits/4d93eb267478d70c37e1a74057ab7b6fa13b0741
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,37 +19,38 @@ Without the change the build in` staging` fails as:
       139 |       static_cast<size_t>(boost::asio::detail::default_thread_pool_size())};
           |                                                ^~~~~~~~~~~~~~~~~~~~~~~~
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Doron Behar <doron.behar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487541
-base-commit: 456afa61dff8535c95671c9b58cb530d8ab8be2c
+ .../tools/language-servers/nixd/default.nix          | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index 35a022a5d87a..acfc2f504593 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   boost,
+   gtest,
+@@ -133,6 +134,17 @@ in
+     // {
+       pname = "nixd";
+ 
++      patches = [
++        # Pull upstream fix for boost-1.89 & boost 1.87 support:
++        #   https://github.com/nix-community/nixd/pull/783
++        (fetchpatch {
++          name = "boost-1.89.patch";
++          url = "https://github.com/nix-community/nixd/commit/11dfdf5f2db2e0fc1fea0349fb68739a9c747a41.patch";
++          hash = "sha256-aCb9wRKqZSuUXmamzjpYe0vRqEQh4tenwoScv+juYK8=";
++          stripLen = 1;
++        })
++      ];
++
+       sourceRoot = "${common.src.name}/nixd";
+ 
+       buildInputs = [
