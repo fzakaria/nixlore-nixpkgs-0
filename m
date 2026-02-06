@@ -1,34 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.celery: disable failing tests
+Subject: [PATCH 2/2] Revert "todoman: disable failing test"
 Date: Fri, 06 Feb 2026 16:14:09 +0000
-Message-ID: <487673.patch.26525bb25bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <487673@nixpkgs.nixlore.dev>
-References: <487673@nixpkgs.nixlore.dev>
+Message-ID: <487674.patch.25ef3af73bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <487674@nixpkgs.nixlore.dev>
+References: <487674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/26525bb25bf9b5decf07e3c649f426cff2bc6f8e
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674/commits/25ef3af73bf4cf98aeeedb9a7d3ca48396f9edb4
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is likely an API change in pymongo between 4.13.2 and 4.16.0.
+This reverts commit 0541e260a4c59cf26f337242759259001a417864.
 ---
- pkgs/development/python-modules/celery/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/to/todoman/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 21c8d6191da4..d7d579b59b70 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -120,6 +120,10 @@ buildPythonPackage rec {
-     "test_itercapture_limit"
-     "test_stamping_headers_in_options"
-     "test_stamping_with_replace"
-+    # pymongo api compat
-+    # TypeError: InvalidDocument.__init__() missing 1 required positional argumen...
-+    "test_store_result"
-+    "test_store_result_with_request"
+diff --git a/pkgs/by-name/to/todoman/package.nix b/pkgs/by-name/to/todoman/package.nix
+index f16c5ea01aac..3abcd2678439 100644
+--- a/pkgs/by-name/to/todoman/package.nix
++++ b/pkgs/by-name/to/todoman/package.nix
+@@ -90,8 +90,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "test_xdg_existant"
+     # Tests are sensitive to performance
+     "test_sorting_fields"
+-    # Test fails with urwid 3.0.4, but should work with 3.0.5 again
+-    "test_todo_editor_list"
+   ];
  
-     # Celery tries to look up group ID (e.g. 30000)
-     # which does not reliably succeed in the sandbox on linux,
+   pythonImportsCheck = [
