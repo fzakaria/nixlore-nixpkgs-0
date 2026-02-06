@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.30 -> 0.10.0
-Date: Fri, 06 Feb 2026 22:38:51 +0000
-Message-ID: <487474.merged.1770417531@nixpkgs.nixlore.dev>
-In-Reply-To: <487474@nixpkgs.nixlore.dev>
-References: <487474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> master.mint22
+Date: Fri, 06 Feb 2026 22:45:48 +0000
+Message-ID: <487553.c3862919932@nixpkgs.nixlore.dev>
+In-Reply-To: <487553@nixpkgs.nixlore.dev>
+References: <487553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487474
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487553#issuecomment-3862919932
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a8d14123b9b940b25be66527182fd28b1d3ea00.
+Nope, let's wait for an actual release. I'll see if I can improve the update script to prevent this from happening in the future.
