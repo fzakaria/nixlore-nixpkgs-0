@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/68] tparse: refactor
-Date: Fri, 06 Feb 2026 21:30:31 +0000
-Message-ID: <487760.patch.6cbb84b95dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/68] ts_query_ls: refactor
+Date: Fri, 06 Feb 2026 21:30:32 +0000
+Message-ID: <487760.patch.f2537eac62ab@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/6cbb84b95dbd7bff0eab6a66fd287e2c05678c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/f2537eac62ab510227b05bd494635b0af8c3c709
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/tp/tparse/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/ts/ts_query_ls/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/tp/tparse/package.nix b/pkgs/by-name/tp/tparse/package.nix
-index 2925a24cae93..25d613163884 100644
---- a/pkgs/by-name/tp/tparse/package.nix
-+++ b/pkgs/by-name/tp/tparse/package.nix
-@@ -3,17 +3,15 @@
-   buildGoModule,
+diff --git a/pkgs/by-name/ts/ts_query_ls/package.nix b/pkgs/by-name/ts/ts_query_ls/package.nix
+index d5cc9fd2c8cc..4b65c92f136e 100644
+--- a/pkgs/by-name/ts/ts_query_ls/package.nix
++++ b/pkgs/by-name/ts/ts_query_ls/package.nix
+@@ -4,17 +4,14 @@
    fetchFromGitHub,
+   cmake,
  }:
 -let
-+
-+buildGoModule (finalAttrs: {
-   pname = "tparse";
-   version = "0.18.0";
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ts_query_ls";
+   version = "3.15.1";
 -in
--buildGoModule {
+-rustPlatform.buildRustPackage {
 -  inherit pname version;
  
    src = fetchFromGitHub {
-     owner = "mfridman";
-     repo = "tparse";
+     owner = "ribru17";
+     repo = "ts_query_ls";
 -    rev = "v${version}";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-oJApKmdo8uvnm6npXpzcKBRRkZ901AH1kZqGuoLdB3U=";
+     hash = "sha256-m3jtaVYy/mNhM584asctI9ZUdaHvPr3ULRHYmmyKsLA=";
    };
  
-@@ -22,7 +20,7 @@ buildGoModule {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X main.version=${version}"
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
+@@ -25,9 +22,9 @@ rustPlatform.buildRustPackage {
    meta = {
-@@ -32,4 +30,4 @@ buildGoModule {
+     description = "LSP implementation for Tree-sitter's query files";
+     homepage = "https://github.com/ribru17/ts_query_ls";
+-    changelog = "https://github.com/ribru17/ts_query_ls/releases/tag/v${version}";
++    changelog = "https://github.com/ribru17/ts_query_ls/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ obreitwi ];
+     maintainers = with lib.maintainers; [ ribru17 ];
+     mainProgram = "ts_query_ls";
    };
 -}
 +})
