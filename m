@@ -1,17 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veridian: add updateScript
-Date: Fri, 06 Feb 2026 23:40:22 +0000
-Message-ID: <483678.r3765600621@nixpkgs.nixlore.dev>
-In-Reply-To: <483678@nixpkgs.nixlore.dev>
-References: <483678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_shrinkray:_25.9.1-unstable-2025-09-11_=E2=86=92?= =?utf-8?q?_26.1.1.0?=
+Date: Fri, 06 Feb 2026 23:46:11 +0000
+Message-ID: <483827.rc2776456652@nixpkgs.nixlore.dev>
+In-Reply-To: <483827.rc2776435078@nixpkgs.nixlore.dev>
+References: <483827@nixpkgs.nixlore.dev> <483827.rc2776435078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483678#pullrequestreview-3765600621
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483827#discussion_r2776456652
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sh/shrinkray/package.nix b/pkgs/by-name/sh/shrinkray/package.nix
+> @@ -1,47 +1,82 @@
+> [...]
+> +      tests/test_state.py \
+> +      tests/test_subprocess_worker.py \
+> +      tests/test_tui.py \
+> +      tests/test_validation.py \
+> +      --replace-fail '#!/bin/bash' '#!${lib.getExe bash}'
+> +    substituteInPlace src/shrinkray/formatting.py \
+> +      --replace-fail 'find_python_command("black")' '"${lib.getExe black}"' \
+> +      --replace-fail 'which("clang-format")' '"${clang-tools}/bin/clang-format"'
 
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Adjusted.
