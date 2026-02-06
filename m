@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "J0schu" <J0schu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x: 0-unstable-2026-01-26 -> 0-unstable-2026-02-03
-Date: Fri, 06 Feb 2026 18:18:34 +0000
-Message-ID: <487714.patch.ec649870da94@nixpkgs.nixlore.dev>
-In-Reply-To: <487714@nixpkgs.nixlore.dev>
-References: <487714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 7.8.3925.56 -> 7.8.3925.62
+Date: Fri, 06 Feb 2026 18:19:46 +0000
+Message-ID: <487715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487714/commits/ec649870da944f9208a131974d5e730017f8eafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487715
+X-GitHub-Login: J0schu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x.nix b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-index e6b78a5635e5..da8a3a0d8ef3 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "snes9x";
--  version = "0-unstable-2026-01-26";
-+  version = "0-unstable-2026-02-03";
- 
-   src = fetchFromGitHub {
-     owner = "snes9xgit";
-     repo = "snes9x";
--    rev = "830d8552551d7a71e9d084f727dc15cf15d9796c";
--    hash = "sha256-Xu3s1z4Pab71D2orv7HyL8b3E59AnQEAil0XeWKfKdw=";
-+    rev = "02f642cdadfaa8f9fa7ec674382d6c70a8b534d6";
-+    hash = "sha256-4BqWxchxdq8pbWw3Iql786Iu/OY5VMT1pF8wowI26h0=";
-   };
- 
-   makefile = "Makefile";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487715
+base-commit: 65292da0db5bb3e374b7760af9705b0b28ffc5d3
