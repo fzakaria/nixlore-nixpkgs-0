@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netavark: 1.17.1 -> 1.17.2
-Date: Fri, 06 Feb 2026 21:07:38 +0000
-Message-ID: <487409.r3765130104@nixpkgs.nixlore.dev>
-In-Reply-To: <487409@nixpkgs.nixlore.dev>
-References: <487409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-09-28 -> 0-unstable-2026-01-06
+Date: Fri, 06 Feb 2026 21:08:21 +0000
+Message-ID: <487412.r3765131963@nixpkgs.nixlore.dev>
+In-Reply-To: <487412@nixpkgs.nixlore.dev>
+References: <487412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487409#pullrequestreview-3765130104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487412#pullrequestreview-3765131963
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
