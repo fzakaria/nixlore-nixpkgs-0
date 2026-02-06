@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2025-10-24 -> 0-unstable-2026-01-16
-Date: Wed, 04 Feb 2026 21:20:07 +0000
-Message-ID: <470598.merged.1770240007@nixpkgs.nixlore.dev>
-In-Reply-To: <470598@nixpkgs.nixlore.dev>
-References: <470598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorgproto: inline patch due to errors fetching from AUR
+Date: Fri, 06 Feb 2026 13:50:21 +0000
+Message-ID: <470698.r3763229487@nixpkgs.nixlore.dev>
+In-Reply-To: <470698@nixpkgs.nixlore.dev>
+References: <470698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470598
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470698#pullrequestreview-3763229487
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b090703f442cdf4141ceec15f416c30f5ad93e0f.
+Approved.
+
+LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
