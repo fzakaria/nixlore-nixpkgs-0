@@ -1,27 +1,50 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Fri, 06 Feb 2026 20:29:57 +0000
-Message-ID: <487711.rc2775899639@nixpkgs.nixlore.dev>
-In-Reply-To: <487711.rc2775481376@nixpkgs.nixlore.dev>
-References: <487711@nixpkgs.nixlore.dev> <487711.rc2775481376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] httplib: 0.19.0 -> 0.30.2
+Date: Fri, 06 Feb 2026 20:33:20 +0000
+Message-ID: <487745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r2775899639
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487745
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh b/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh
-> @@ -0,0 +1,63 @@
-> [...]
-> +  # Create the output dir, and wrap the asar
-> +  mkdir -p "${!outputBin}/bin"
-> +  makeWrapper "@ELECTRON_PACKAGE@/bin/electron" "${!outputBin}/bin/${cmdProgram}" \
-> +    --add-flags "$asarToWrap"                  \
-> +    --inherit-argv0                            \
-> +    --set-default ELECTRON_IS_DEV 0            \
-> +    --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-> +    --add-flags "\${NIXOS_OZONE_WL:+\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true --wayland-text-input-version=3}}"
+## Things done
 
-Also I'm not at my computer to test it, but can we unconditionally pass the wayland flags? Which is to say: if a user has `XDG_SESSION_TYPE=x11` will Electron ignore the Wayland-related flags?
+a game from 1874 shouldn't [hold up a version bump](https://github.com/NixOS/nixpkgs/pull/392022) on a library for a year...
+
+`descent3` bump was needed because it the newest commit addresses `httplib` incompatibilities and will build now
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487745
+base-commit: 542def18d1400d7f66f9e93141411a4923c0520f
