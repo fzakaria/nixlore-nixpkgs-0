@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] home-assistant-custom-components.moonraker: 1.13.1 -> 1.13.2
-Date: Fri, 06 Feb 2026 23:06:35 +0000
-Message-ID: <487789.patch.64ebe92b1ffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] home-assistant-custom-lovelace-modules.bubble-card: 3.1.0 -> 3.1.1
+Date: Fri, 06 Feb 2026 23:06:36 +0000
+Message-ID: <487789.patch.dfa23cdd5f24@nixpkgs.nixlore.dev>
 In-Reply-To: <487789@nixpkgs.nixlore.dev>
 References: <487789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487789/commits/64ebe92b1ffb97523ea68261102e378a36eac1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487789/commits/dfa23cdd5f24eb91117cc466c60cc602e4c106f4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/marcolivierarsenault/moonraker-home-assistant/releases/tag/1.13.2
+https://github.com/Clooos/bubble-card/releases/tag/v3.1.1
 ---
- .../home-assistant/custom-components/moonraker/package.nix    | 4 ++--
+ .../custom-lovelace-modules/bubble-card/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-index 4567b8d090ba..b1c5f97250ea 100644
---- a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-@@ -14,13 +14,13 @@
- buildHomeAssistantComponent rec {
-   owner = "marcolivierarsenault";
-   domain = "moonraker";
--  version = "1.13.1";
-+  version = "1.13.2";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
+index a18485f374c7..9acd176c229a 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "bubble-card";
+-  version = "3.1.0";
++  version = "3.1.1";
  
    src = fetchFromGitHub {
-     owner = "marcolivierarsenault";
-     repo = "moonraker-home-assistant";
-     tag = version;
--    hash = "sha256-FMYHQWnPsqYWhd2TI6TUBTfpIs4yYjcE7bmS/Fg5PZU=";
-+    hash = "sha256-+Ra+mQm9I/cxPN0ybfD+Oo0I/LrhiTogD6m0pd0QAEM=";
+     owner = "Clooos";
+     repo = "Bubble-Card";
+     rev = "v${version}";
+-    hash = "sha256-qtBUsjpWQdWkeh4b6pRxGT3rA8i4QjjYoC+yr18UB0U=";
++    hash = "sha256-8sSYqrcfWwnxJ0QGrPdjtAj2FG1TGINIgrvgqFncrIU=";
    };
  
-   dependencies = [
+   npmDepsHash = "sha256-zkZfyNeJgk0eQkMVptuH7iN5/J/EicGeYHTAF09gLM4=";
