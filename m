@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] supabase-cli: 2.72.7 -> 2.75.0
-Date: Fri, 06 Feb 2026 03:00:21 +0000
-Message-ID: <487506.closed.1770346821@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 03:00:28 +0000
+Message-ID: <487506.reopened.1770346828@nixpkgs.nixlore.dev>
 In-Reply-To: <487506@nixpkgs.nixlore.dev>
 References: <487506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
