@@ -1,27 +1,152 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bibtexparser_2: 2.0.0b8 -> 2.0.0b9
-Date: Fri, 06 Feb 2026 10:29:28 +0000
-Message-ID: <487380.c3859503259@nixpkgs.nixlore.dev>
-In-Reply-To: <487380@nixpkgs.nixlore.dev>
-References: <487380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycrdt: 0.12.45 -> 0.12.46
+Date: Fri, 06 Feb 2026 10:29:54 +0000
+Message-ID: <487481.c3859506512@nixpkgs.nixlore.dev>
+In-Reply-To: <487481@nixpkgs.nixlore.dev>
+References: <487481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487380#issuecomment-3859503259
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487481#issuecomment-3859506512
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amadejkastelic wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 487481`
+Commit: `6ba7ed68b2c4e9e4bc40190ad4487dcd7ece6ed0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- open-webui
+- open-webui.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 26 packages built:
+
+- lasuite-docs
+- lasuite-docs.dist
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python313Packages.pycrdt
+- python313Packages.pycrdt-store
+- python313Packages.pycrdt-store.dist
+- python313Packages.pycrdt-websocket
+- python313Packages.pycrdt-websocket.dist
+- python313Packages.pycrdt.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+- python314Packages.pycrdt
+- python314Packages.pycrdt-store
+- python314Packages.pycrdt-store.dist
+- python314Packages.pycrdt-websocket
+- python314Packages.pycrdt-websocket.dist
+- python314Packages.pycrdt.dist
