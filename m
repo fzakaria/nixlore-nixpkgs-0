@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] linux_5_10: 5.10.248 -> 5.10.249
-Date: Fri, 06 Feb 2026 17:26:52 +0000
-Message-ID: <487701.patch.271c34eb4840@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] Kernel updates for 2026-02-06 (#487688)
+Date: Fri, 06 Feb 2026 17:26:53 +0000
+Message-ID: <487701.patch.8b47b40871d6@nixpkgs.nixlore.dev>
 In-Reply-To: <487701@nixpkgs.nixlore.dev>
 References: <487701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487701/commits/271c34eb48409ede67bd62d3b91343f077f2ab12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487701/commits/8b47b40871d6f6e6c6fded76d98513602706c7d2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index bf95ed8e33f6..f086165ae3e8 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.248",
--        "hash": "sha256:01g05n856c9q7m46dmn48pq7hfph4b1kpvrjvrykg8q4z7qy9rmm",
-+        "version": "5.10.249",
-+        "hash": "sha256:0ihh9pjnaz3lq9my6yhlikacadc5lldsypifjcpm8j8i4qsfv45r",
-         "lts": true
-     },
-     "6.6": {
+[nixlore: commit 8b47b40871d6f6e6c6fded76d98513602706c7d2 is a merge and has no patch of its own.]
