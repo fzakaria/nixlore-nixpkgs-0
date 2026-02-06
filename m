@@ -1,31 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL: 1.2.72 -> 1.2.74
-Date: Fri, 06 Feb 2026 16:23:32 +0000
-Message-ID: <487085.c3861306934@nixpkgs.nixlore.dev>
-In-Reply-To: <487085@nixpkgs.nixlore.dev>
-References: <487085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.61 -> 0.62
+Date: Fri, 06 Feb 2026 16:27:21 +0000
+Message-ID: <487356.c3861334157@nixpkgs.nixlore.dev>
+In-Reply-To: <487356@nixpkgs.nixlore.dev>
+References: <487356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487085#issuecomment-3861306934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487356#issuecomment-3861334157
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcin-serwin wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: marcin-serwin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: marcin-serwin is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 487356`
+Commit: `6598329e7da0d7d33657be20d261893218fb2cae`
 
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 42 packages built:
+
+- cynthion (python313Packages.cynthion)
+- cynthion.dist (python313Packages.cynthion.dist)
+- fusesoc
+- fusesoc.dist
+- glasgow
+- glasgow.dist
+- librelane
+- librelane.dist
+- mcy
+- openroad
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-boards.dist
+- python313Packages.amaranth-soc
+- python313Packages.amaranth-soc.dist
+- python313Packages.amaranth.dist
+- python313Packages.edalize
+- python313Packages.edalize.dist
+- python313Packages.luna-soc
+- python313Packages.luna-soc.dist
+- python313Packages.luna-usb
+- python313Packages.luna-usb.dist
+- yosys (python313Packages.yosys)
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-boards.dist
+- python314Packages.amaranth-soc
+- python314Packages.amaranth-soc.dist
+- python314Packages.amaranth.dist
+- python314Packages.cynthion
+- python314Packages.cynthion.dist
+- python314Packages.edalize
+- python314Packages.edalize.dist
+- python314Packages.luna-soc
+- python314Packages.luna-soc.dist
+- python314Packages.luna-usb
+- python314Packages.luna-usb.dist
+- python314Packages.yosys
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
