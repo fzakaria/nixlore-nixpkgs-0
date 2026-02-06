@@ -1,15 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Type_Confusion_in_V8_in_Google_Chrome_prior_to_144.0.7559.1?= =?utf-8?q?32_=E2=80=A6?=
-Date: Fri, 06 Feb 2026 01:25:49 +0000
-Message-ID: <487324.c3857312008@nixpkgs.nixlore.dev>
-In-Reply-To: <487324@nixpkgs.nixlore.dev>
-References: <487324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
+Date: Fri, 06 Feb 2026 01:26:43 +0000
+Message-ID: <487341.c3857315490@nixpkgs.nixlore.dev>
+In-Reply-To: <487341@nixpkgs.nixlore.dev>
+References: <487341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487324#issuecomment-3857312008
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-3857315490
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chromium in nixos-unstable is currently affected
+I am still trying to get `pyxdia` working on aarch64-darwin, but I'm marking it as broken for the time being. There is no loss in functionality for cle/angr as we weren't building it at all before.
+
+Also, do you know of a way to avoid using the python package in the current directory (for pytest) instead of changing directories?
