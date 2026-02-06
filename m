@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/68] bms-to-osu: refactor
-Date: Fri, 06 Feb 2026 21:29:39 +0000
-Message-ID: <487760.patch.3ca74056477a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/68] bpftop: refactor
+Date: Fri, 06 Feb 2026 21:29:40 +0000
+Message-ID: <487760.patch.20f127a8c824@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/3ca74056477a866f39d34c961f66119298ee873a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/20f127a8c824d63664b476b8b02b9433f1670efd
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/bm/bms-to-osu/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/bp/bpftop/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/bm/bms-to-osu/package.nix b/pkgs/by-name/bm/bms-to-osu/package.nix
-index adfa44349422..457eaa17e51d 100644
---- a/pkgs/by-name/bm/bms-to-osu/package.nix
-+++ b/pkgs/by-name/bm/bms-to-osu/package.nix
-@@ -6,12 +6,9 @@
-   ffmpeg,
+diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
+index d6585257cc9b..07568f1b1556 100644
+--- a/pkgs/by-name/bp/bpftop/package.nix
++++ b/pkgs/by-name/bp/bpftop/package.nix
+@@ -8,16 +8,14 @@
+   libbpf,
+   clangStdenv,
  }:
- 
 -let
-+buildDotnetModule {
-   pname = "bms-to-osu";
-   version = "2.5-unstable-2025-01-14"; # 2.5 crashes at runtime due to missing kernel32.dll
++rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
+   pname = "bpftop";
+   version = "0.7.1";
 -in
--buildDotnetModule {
+-rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } {
 -  inherit pname version;
- 
++
    src = fetchFromGitHub {
-     owner = "QingQiz";
+     owner = "Netflix";
+     repo = "bpftop";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8vb32+wHOnADpIIfO9mMlGu7GdlA0hS9ij0zSLcrO7A=";
+   };
+ 
+@@ -46,4 +44,4 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } {
+     ];
+     mainProgram = "bpftop";
+   };
+-}
++})
