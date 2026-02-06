@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gns3-gui_2.2.55_=E2=86=92_2.2.56?=
-Date: Fri, 06 Feb 2026 18:42:08 +0000
-Message-ID: <486937.closed.1770403328@nixpkgs.nixlore.dev>
-In-Reply-To: <486937@nixpkgs.nixlore.dev>
-References: <486937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] knot-resolver-manager_6: 6.1.0 -> 6.2.0
+Date: Fri, 06 Feb 2026 18:44:43 +0000
+Message-ID: <486905.closed.1770403483@nixpkgs.nixlore.dev>
+In-Reply-To: <486905@nixpkgs.nixlore.dev>
+References: <486905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486937
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
