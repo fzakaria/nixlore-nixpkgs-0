@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edmarketconnector: 6.1.1 -> 6.1.2
-Date: Fri, 06 Feb 2026 02:28:00 +0000
-Message-ID: <487472.c3857535995@nixpkgs.nixlore.dev>
-In-Reply-To: <487472@nixpkgs.nixlore.dev>
-References: <487472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.anthropic: 0.75.0 -> 0.78.0
+Date: Fri, 06 Feb 2026 02:28:12 +0000
+Message-ID: <487464.r3760425683@nixpkgs.nixlore.dev>
+In-Reply-To: <487464@nixpkgs.nixlore.dev>
+References: <487464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487472#issuecomment-3857535995
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487464#pullrequestreview-3760425683
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
