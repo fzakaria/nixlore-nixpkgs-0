@@ -1,19 +1,30 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: fix desktop icon & window title
-Date: Fri, 06 Feb 2026 15:18:30 +0000
-Message-ID: <486900.c3861014973@nixpkgs.nixlore.dev>
-In-Reply-To: <486900@nixpkgs.nixlore.dev>
-References: <486900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skywalking-eyes: init at 0.8.0
+Date: Fri, 06 Feb 2026 15:23:30 +0000
+Message-ID: <486953.rc2774691740@nixpkgs.nixlore.dev>
+In-Reply-To: <486953.patch.ae6e4f2feb8e@nixpkgs.nixlore.dev>
+References: <486953@nixpkgs.nixlore.dev> <486953.patch.ae6e4f2feb8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486900#issuecomment-3861014973
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486953#discussion_r2774691740
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, this doesn't sound right. The wrapper already prefixes `XDG_DATA_DIRS` with `$out/share`
+> diff --git a/pkgs/by-name/sk/skywalking-eyes/package.nix b/pkgs/by-name/sk/skywalking-eyes/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  stdenv,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  installShellFiles,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule rec {
 
-ah good catch, i forgot about that. But I still can't reproduce your warning. Do you get the same warning for `pkgs.jellyfin-desktop`? https://github.com/jellyfin/jellyfin-desktop/blob/146c0651bbd51a29d9d16e21457171e3fece373c/src/main.cpp#L445-L456
-
-Thanks for the help finding the best solution to this by the way :slightly_smiling_face:
+```suggestion
+buildGoModule (finalAttrs: {
+```
+Nitpick, but this should be preferred nowadays (#315337)
