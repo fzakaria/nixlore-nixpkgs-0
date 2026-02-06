@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fabric-ai: 1.4.396 -> 1.4.400
-Date: Fri, 06 Feb 2026 15:40:30 +0000
-Message-ID: <487657.patch.bec1e9b21f12@nixpkgs.nixlore.dev>
-In-Reply-To: <487657@nixpkgs.nixlore.dev>
-References: <487657@nixpkgs.nixlore.dev>
+Subject: Re: linphone: UI scaling issue
+Date: Fri, 06 Feb 2026 15:40:44 +0000
+Message-ID: <487639.c3861113223@nixpkgs.nixlore.dev>
+In-Reply-To: <487639@nixpkgs.nixlore.dev>
+References: <487639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487657/commits/bec1e9b21f12f9002c90d8148b455c438156f2b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487639#issuecomment-3861113223
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fabric-ai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fa/fabric-ai/package.nix b/pkgs/by-name/fa/fabric-ai/package.nix
-index 73a772ce613f..d1b73964de59 100644
---- a/pkgs/by-name/fa/fabric-ai/package.nix
-+++ b/pkgs/by-name/fa/fabric-ai/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "fabric-ai";
--  version = "1.4.396";
-+  version = "1.4.400";
- 
-   src = fetchFromGitHub {
-     owner = "danielmiessler";
-     repo = "fabric";
-     tag = "v${version}";
--    hash = "sha256-ZclAxFZK/mvzTnr1gn/rczCCJ05LeOXrACJ9yqy9jcg=";
-+    hash = "sha256-pkB11lNOxpu9n5keG4m+veyiH+CCq4Myc3IqnA9MZg8=";
-   };
- 
--  vendorHash = "sha256-s7wm7RFbnh9yosWrK5hvrPECYY5nbu3QCdJVe67Sf3c=";
-+  vendorHash = "sha256-kL1aCWNEgacKiYQf8LJYxCqmzlAgHi1ulcjrMOw513U=";
- 
-   # Fabric introduced plugin tests that fail in the nix build sandbox.
-   doCheck = false;
+I feel like the ui looks a little bit blurry, compared to your image. The text is not as sharp.
