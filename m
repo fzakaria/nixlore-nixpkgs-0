@@ -1,17 +1,19 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netavark: 1.17.1 -> 1.17.2
-Date: Fri, 06 Feb 2026 08:04:59 +0000
-Message-ID: <487409.r3761441259@nixpkgs.nixlore.dev>
-In-Reply-To: <487409@nixpkgs.nixlore.dev>
-References: <487409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.omemo: 2.0.0 -> 2.1.0
+Date: Fri, 06 Feb 2026 08:12:43 +0000
+Message-ID: <487186.r3761466562@nixpkgs.nixlore.dev>
+In-Reply-To: <487186@nixpkgs.nixlore.dev>
+References: <487186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487409#pullrequestreview-3761441259
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487186#pullrequestreview-3761466562
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Looks good.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
