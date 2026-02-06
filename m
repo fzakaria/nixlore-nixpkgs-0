@@ -1,49 +1,42 @@
-From: "code-instable" <code-instable@users.noreply.github.com>
+From: "Allemand Instable" <68656923+code-instable@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncspot: 1.3.2 -> 1.3.3
-Date: Fri, 06 Feb 2026 23:49:12 +0000
-Message-ID: <487797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncspot: 1.3.2 -> 1.3.3
+Date: Fri, 06 Feb 2026 23:49:13 +0000
+Message-ID: <487797.patch.0e7b707b3a62@nixpkgs.nixlore.dev>
+In-Reply-To: <487797@nixpkgs.nixlore.dev>
+References: <487797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487797/commits/0e7b707b3a629a9af756b05af16e5ad3af1fc03c
 X-GitHub-Login: code-instable
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- updated `ncspot` running `nix run nixpkgs#nix-update ncspot`
-- change in spotify API made the previous version (1.3.2) unable to load library and have playback (see https://github.com/hrkfdn/ncspot/issues/1757)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487797
-base-commit: 16f9cd995c243faab86916a45805c5548054c09b
+ pkgs/by-name/nc/ncspot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nc/ncspot/package.nix b/pkgs/by-name/nc/ncspot/package.nix
+index eb14f7d9201d..6ea05bc88c3b 100644
+--- a/pkgs/by-name/nc/ncspot/package.nix
++++ b/pkgs/by-name/nc/ncspot/package.nix
+@@ -32,16 +32,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ncspot";
+-  version = "1.3.2";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hrkfdn";
+     repo = "ncspot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nmy+KGwGDf3Pp0OHngBqflicASfQOnq81YGaEipv7RE=";
++    hash = "sha256-U2uadZzC38pZf4For6Nyo91IXr9XqNSU6B+gpuTZJQo=";
+   };
+ 
+-  cargoHash = "sha256-XmEiTUKb7ksPxQbjjDG8hZmIM/vJ6nnb30GSJp9F+18=";
++  cargoHash = "sha256-ny1vGZSUHxjUZb/nxu2SXP1gimPlPBUejAjiqPpe+CM=";
+ 
+   nativeBuildInputs = [ pkg-config ] ++ lib.optional withClipboard python3;
+ 
