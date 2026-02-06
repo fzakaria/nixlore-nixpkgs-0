@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.10.4 -> 2.10.5
-Date: Fri, 06 Feb 2026 21:51:37 +0000
-Message-ID: <487721.r3765258202@nixpkgs.nixlore.dev>
-In-Reply-To: <487721@nixpkgs.nixlore.dev>
-References: <487721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.foam.foam-vscode: 0.29.1 -> 0.29.2
+Date: Fri, 06 Feb 2026 21:52:25 +0000
+Message-ID: <487675.r3765260735@nixpkgs.nixlore.dev>
+In-Reply-To: <487675@nixpkgs.nixlore.dev>
+References: <487675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487721#pullrequestreview-3765258202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487675#pullrequestreview-3765260735
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
