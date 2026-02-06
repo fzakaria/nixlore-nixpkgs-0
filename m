@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxkbcommon: 1.11.0 -> 1.13.1
-Date: Fri, 06 Feb 2026 16:58:08 +0000
-Message-ID: <487689.closed.1770397088@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 16:58:10 +0000
+Message-ID: <487689.reopened.1770397090@nixpkgs.nixlore.dev>
 In-Reply-To: <487689@nixpkgs.nixlore.dev>
 References: <487689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
