@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel: allow S.M.A.R.T monitoring
-Date: Fri, 06 Feb 2026 17:33:54 +0000
-Message-ID: <460730.c3861736792@nixpkgs.nixlore.dev>
-In-Reply-To: <460730@nixpkgs.nixlore.dev>
-References: <460730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highlight: 4.17 -> 4.18
+Date: Fri, 06 Feb 2026 17:58:28 +0000
+Message-ID: <460916.merged.1770400708@nixpkgs.nixlore.dev>
+In-Reply-To: <460916@nixpkgs.nixlore.dev>
+References: <460916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460730#issuecomment-3861736792
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460916
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #487703
+Merged into master as a591d57872c80490e19a0218293e2374c838a7b2.
