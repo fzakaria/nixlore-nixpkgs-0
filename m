@@ -1,49 +1,48 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/68] xenon: refactor
-Date: Fri, 06 Feb 2026 21:30:40 +0000
-Message-ID: <487760.patch.1eda8362dab2@nixpkgs.nixlore.dev>
-In-Reply-To: <487760@nixpkgs.nixlore.dev>
-References: <487760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {bundlerEnv,bundlerApp}: add support for pname and version
+Date: Fri, 06 Feb 2026 21:31:00 +0000
+Message-ID: <487761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/1eda8362dab2f567afa72bd62514fb84d98af982
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487761
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this shouldn't create any rebuilds
----
- pkgs/by-name/xe/xenon/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+#485742
 
-diff --git a/pkgs/by-name/xe/xenon/package.nix b/pkgs/by-name/xe/xenon/package.nix
-index 4436e2cb4fcd..2aa902a11f11 100644
---- a/pkgs/by-name/xe/xenon/package.nix
-+++ b/pkgs/by-name/xe/xenon/package.nix
-@@ -4,17 +4,13 @@
-   python3,
- }:
- 
--let
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "xenon";
-   version = "0.9.3";
--in
--python3.pkgs.buildPythonApplication {
--
--  inherit pname version;
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-SnU42LoIql15BV+z4LI5PAvW19FqSrD83vAu8fEKQ/o=";
-   };
- 
-@@ -37,4 +33,4 @@ python3.pkgs.buildPythonApplication {
-     maintainers = with lib.maintainers; [ jfvillablanca ];
-     mainProgram = "xenon";
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487761
+base-commit: 6d042a05c4b7d4379daee6b5732cf4266e65c399
