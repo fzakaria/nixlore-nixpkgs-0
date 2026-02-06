@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] linux_6_1: 6.1.161 -> 6.1.162
-Date: Fri, 06 Feb 2026 17:26:50 +0000
-Message-ID: <487701.patch.ab7b693e7ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <487701@nixpkgs.nixlore.dev>
-References: <487701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] gitlab: 18.6.4 -> 18.8.3
+Date: Fri, 06 Feb 2026 17:26:51 +0000
+Message-ID: <487670.merged.1770398811@nixpkgs.nixlore.dev>
+In-Reply-To: <487670@nixpkgs.nixlore.dev>
+References: <487670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487701/commits/ab7b693e7ed15e6c870f4d5710740dd482659d98
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487670
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 049db6d84ed8..55315c3a0173 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -5,8 +5,8 @@
-         "lts": false
-     },
-     "6.1": {
--        "version": "6.1.161",
--        "hash": "sha256:0aasgrq6mv5nj7b8ashzx0pxlaah5y0f3sq7d8w00di2lyync5ml",
-+        "version": "6.1.162",
-+        "hash": "sha256:12fhqsz61g64wdx3hx637fx4zn7ks7kv9h7b26llx8mr94m44rlp",
-         "lts": true
-     },
-     "5.15": {
+Merged into release-25.11 as c3682b53fa635dbfb6228b30184eabd8c6c52c4d.
