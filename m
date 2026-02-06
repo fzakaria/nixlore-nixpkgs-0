@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mediawiki: fix installer when using postgres with unix domain sockets
-Date: Thu, 05 Feb 2026 16:46:10 +0000
-Message-ID: <481340.rc2770141535@nixpkgs.nixlore.dev>
-In-Reply-To: <481340.rc2702557210@nixpkgs.nixlore.dev>
-References: <481340@nixpkgs.nixlore.dev> <481340.rc2702557210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add SPIRE NixOS Module
+Date: Fri, 06 Feb 2026 10:16:24 +0000
+Message-ID: <481447.c3859408583@nixpkgs.nixlore.dev>
+In-Reply-To: <481447@nixpkgs.nixlore.dev>
+References: <481447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481340#discussion_r2770141535
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481447#issuecomment-3859408583
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -743,9 +743,21 @@ in
-> [...]
-> -            optionalString (
-> -              cfg.database.passwordFile != null
-> -            ) "--dbpassfile ${lib.escapeShellArg cfg.database.passwordFile}"
-> +            if
-> +              (
-> +                cfg.database.passwordFile == null
-> +                && cfg.database.type == "postgres"
-> +                && cfg.database.dbserver == "/run/postgresql"
+in your [FOSDEM talk](https://fosdem.org/2026/schedule/event/9QDZF8-look_ma_no_secrets_-_bootstrapping_cryptographic_trust_in_my_homelab_using_nixos/) you further listed outstanding PRs:
 
-Eval's now again
+- https://github.com/spiffe/spire-tpm-plugin/pull/21
+- https://github.com/spiffe/spire-tpm-plugin/pull/28
+
+given those seem not mentioned in spire-related nixpkgs PRs so far, does that mean those are not breaking issues for this use-case?
