@@ -1,35 +1,37 @@
-From: "Ashley Mensah" <ashleyamo982@gmail.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add shuuri-labs
-Date: Fri, 06 Feb 2026 13:48:58 +0000
-Message-ID: <487627.patch.c3933350ec6d@nixpkgs.nixlore.dev>
-In-Reply-To: <487627@nixpkgs.nixlore.dev>
-References: <487627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
+Date: Fri, 06 Feb 2026 13:50:14 +0000
+Message-ID: <487595.rc2774251544@nixpkgs.nixlore.dev>
+In-Reply-To: <487595.rc2774187441@nixpkgs.nixlore.dev>
+References: <487595@nixpkgs.nixlore.dev> <487595.rc2774187441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487627/commits/c3933350ec6d2f349c57578f5c1914aa5ef5de99
-X-GitHub-Login: shuuri-labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#discussion_r2774251544
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/li/linphone-bin/package.nix b/pkgs/by-name/li/linphone-bin/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  testers,
+> +  linphone-bin,
+> +  xvfb-run,
+> +  dbus,
+> +}:
+> +let
+> +  pname = "linphone-bin";
+> +  version = "6.1.0-x86_64";
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6bcd9116a8f2..6dbe2b7391c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25089,6 +25089,12 @@
-     github = "shunueda";
-     githubId = 62182668;
-   };
-+  shuuri-labs = {
-+    name = "Ashley Mensah";
-+    email = "ashley@netbird.io";
-+    github = "shuuri-labs";
-+    githubId = 61762328;
-+  };
-   shved = {
-     name = "Yury Shvedov";
-     email = "mestofel13@gmail.com";
+I had that at first, but I am not sure what naming schema linphone will decide on.
+Currently the last versions are named like this on the release page:
+```
+Linphone-5.3.3.AppImage
+Linphone-6.0.0-CallEdition-x86_64.AppImage 
+Linphone-6.0.1-CallEdition-x86_64.AppImage
+Linphone-6.1.0-x86_64.AppImage
+```
+The current way of naming would allow them to change the suffix and the update script would still work.
+
+Should I change it, so we have a clean version and if they change the naming convention again we simply modify it manually?
