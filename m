@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/68] ockam: refactor
-Date: Fri, 06 Feb 2026 21:30:11 +0000
-Message-ID: <487760.patch.e36bda8947ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/68] openfga-cli: refactor
+Date: Fri, 06 Feb 2026 21:30:12 +0000
+Message-ID: <487760.patch.88460826587b@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/e36bda8947eeae7dfa0255b9a008732d083cfe38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/88460826587b0c509f4a014dd861ec682a049fe0
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/oc/ockam/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/op/openfga-cli/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/oc/ockam/package.nix b/pkgs/by-name/oc/ockam/package.nix
-index eac7a250ae11..1c292b27a7bb 100644
---- a/pkgs/by-name/oc/ockam/package.nix
-+++ b/pkgs/by-name/oc/ockam/package.nix
-@@ -9,17 +9,14 @@
-   dbus,
+diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
+index 9658e18c4b52..7d0ac5c58638 100644
+--- a/pkgs/by-name/op/openfga-cli/package.nix
++++ b/pkgs/by-name/op/openfga-cli/package.nix
+@@ -5,18 +5,14 @@
+   installShellFiles,
  }:
  
 -let
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ockam";
-   version = "0.157.0";
++buildGoModule (finalAttrs: {
+   pname = "openfga-cli";
+   version = "0.7.8";
 -in
--rustPlatform.buildRustPackage {
+-
+-buildGoModule {
 -  inherit pname version;
  
    src = fetchFromGitHub {
-     owner = "build-trust";
-     repo = "ockam";
--    rev = "ockam_v${version}";
-+    rev = "ockam_v${finalAttrs.version}";
-     hash = "sha256-o895VPlUGmLUsIeOnShjCetKoS/4x0nbEKxipEbuBu4=";
+     owner = "openfga";
+     repo = "cli";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-AZq/BrAgm9mQGnfq9qxZTsv/yMnOH59u3G7sN8vdFDQ=";
    };
  
-@@ -46,4 +43,4 @@ rustPlatform.buildRustPackage {
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ happysalada ];
+@@ -31,8 +27,8 @@ buildGoModule {
+     [
+       "-s"
+       "-w"
+-      "-X ${buildInfoPkg}.Version=${version}"
+-      "-X ${buildInfoPkg}.Commit=${version}"
++      "-X ${buildInfoPkg}.Version=${finalAttrs.version}"
++      "-X ${buildInfoPkg}.Commit=${finalAttrs.version}"
+       "-X ${buildInfoPkg}.Date=19700101"
+     ];
+ 
+@@ -52,4 +48,4 @@ buildGoModule {
+     mainProgram = "fga";
+     maintainers = with lib.maintainers; [ jlesquembre ];
    };
 -}
 +})
