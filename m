@@ -1,21 +1,24 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linphonePackages: update linphone-sdk + linphone-desktop, fix source fetching
-Date: Fri, 06 Feb 2026 19:06:13 +0000
-Message-ID: <487626.r3764696687@nixpkgs.nixlore.dev>
-In-Reply-To: <487626@nixpkgs.nixlore.dev>
-References: <487626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sssd: 2.11.1 -> 2.12.0
+Date: Fri, 06 Feb 2026 19:08:38 +0000
+Message-ID: <487727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487626#pullrequestreview-3764696687
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487727
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #485051.
 
-Builds for me 👍 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Has anyone contacted the linphone folks to tell them we have this problem and see if they can adjust the throttling?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487727
+base-commit: 882700ac6f196377e500b4cb43242f307225be71
