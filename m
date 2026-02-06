@@ -1,63 +1,42 @@
 From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentrack: 2026.1.0-unstable-2026-01-03 -> 2026.1.0-unstable-2026-01-24
-Date: Fri, 06 Feb 2026 16:04:15 +0000
-Message-ID: <487671.patch.0e94b069eea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opentrack: provide v4l-utils on `PATH`
+Date: Fri, 06 Feb 2026 16:04:16 +0000
+Message-ID: <487671.patch.2c2cb1f49dc1@nixpkgs.nixlore.dev>
 In-Reply-To: <487671@nixpkgs.nixlore.dev>
 References: <487671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487671/commits/0e94b069eea70f3ff2ea36b8b04788a0f2ed6cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487671/commits/2c2cb1f49dc1398cc145a7d2212dad2b641c1497
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds fusion as a dependency introduced in
-opentrack/opentrack@f24a58e
+Used to open webcam camera settings:
+https://github.com/opentrack/opentrack/blob/2d3ab7a61d2514ce51c9656908d33465a788763e/video-opencv/video-property-page.cpp#L150-L160
 ---
- pkgs/by-name/op/opentrack/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opentrack/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/op/opentrack/package.nix b/pkgs/by-name/op/opentrack/package.nix
-index f66c08ec2a67..4de60523bedb 100644
+index 4de60523bedb..57cb9562ff9a 100644
 --- a/pkgs/by-name/op/opentrack/package.nix
 +++ b/pkgs/by-name/op/opentrack/package.nix
-@@ -22,13 +22,13 @@
+@@ -18,6 +18,7 @@
+   wineWow64Packages,
+   onnxruntime,
+   nix-update-script,
++  v4l-utils,
+   withWine ? stdenv.targetPlatform.isx86_64,
  }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "opentrack";
--  version = "2026.1.0-unstable-2026-01-03";
-+  version = "2026.1.0-unstable-2026-01-24";
+@@ -90,7 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # manually wrap just the main binary
+   dontWrapQtApps = true;
+   preFixup = ''
+-    wrapQtApp $out/bin/opentrack
++    wrapQtApp $out/bin/opentrack \
++      --prefix PATH : ${lib.makeBinPath [ v4l-utils ]}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "opentrack";
-     repo = "opentrack";
--    rev = "0779d3ce9da19d46919e909d0a1a252d67122db9";
--    hash = "sha256-n7XCNNXgfwU4q27Q7ss9tgc2Z/tmzcRxUP4chwpPN38=";
-+    rev = "2d3ab7a61d2514ce51c9656908d33465a788763e";
-+    hash = "sha256-+Xb3zlybQrrc1AiTdYXxDhuFNN7g7u7ryM7da2EJpaY=";
-   };
- 
-   aruco = callPackage ./aruco.nix { };
-@@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
-     meta.license = lib.licenses.free;
-   };
- 
-+  fusion = fetchFromGitHub {
-+    owner = "xioTechnologies";
-+    repo = "Fusion";
-+    tag = "v1.2.11";
-+    hash = "sha256-9bqqP+6kfdRWIRnnP+R0lXSQs6OmZoNlbCjqiJeJjpk=";
-+  };
-+
-   patches = [
-     # calls `app.setDesktopFileName("opentrack");` - distros that don't wrap the binary apparently don't need this.
-     ./desktop-filename.patch
-@@ -69,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_AHRSFUSION" "${finalAttrs.fusion}")
-     (lib.cmakeFeature "OPENTRACK_COMMIT" "opentrack-${finalAttrs.version}")
-     (lib.cmakeBool "SDK_WINE" withWine)
-     (lib.cmakeFeature "SDK_ARUCO_LIBPATH" "${finalAttrs.aruco}/lib/libaruco.a")
+   desktopItems = [
