@@ -1,17 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Heap_buffer_overflow_in_libvpx_in_Google_Chrome_prior_to_?= =?utf-8?q?=E2=80=A6?=
-Date: Fri, 06 Feb 2026 10:42:35 +0000
-Message-ID: <487322.c3859609356@nixpkgs.nixlore.dev>
-In-Reply-To: <487322@nixpkgs.nixlore.dev>
-References: <487322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate: fix on darwin
+Date: Fri, 06 Feb 2026 10:43:49 +0000
+Message-ID: <487537.c3859618498@nixpkgs.nixlore.dev>
+In-Reply-To: <487537@nixpkgs.nixlore.dev>
+References: <487537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487322#issuecomment-3859609356
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487537#issuecomment-3859618498
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mdaniels5757
+## `nixpkgs-review` result
 
-Same as https://github.com/NixOS/nixpkgs/issues/487324#issuecomment-3859595323
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487537 --package curl-impersonate`
+Commit: `a2ce28aa7f311d3befe30c27b3dae6a367b9cf7b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- curl-impersonate
+- curl-impersonate.dev (curl-impersonate.dev.dev)
