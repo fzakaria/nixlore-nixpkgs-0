@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/68] serpl: refactor
-Date: Fri, 06 Feb 2026 21:30:25 +0000
-Message-ID: <487760.patch.6691ff867083@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/68] spotlight-downloader: refactor
+Date: Fri, 06 Feb 2026 21:30:26 +0000
+Message-ID: <487760.patch.07b05470e503@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/6691ff867083bef6aa4677f76ce39fd4f023189f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/07b05470e50321fefc931851bb94b8d51bd6f71e
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/se/serpl/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/sp/spotlight-downloader/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/se/serpl/package.nix b/pkgs/by-name/se/serpl/package.nix
-index 2f59b87f87f3..74a774a956e0 100644
---- a/pkgs/by-name/se/serpl/package.nix
-+++ b/pkgs/by-name/se/serpl/package.nix
-@@ -8,16 +8,15 @@
-   ripgrep,
-   versionCheckHook,
+diff --git a/pkgs/by-name/sp/spotlight-downloader/package.nix b/pkgs/by-name/sp/spotlight-downloader/package.nix
+index 96e8d8b89b46..be633bc163a9 100644
+--- a/pkgs/by-name/sp/spotlight-downloader/package.nix
++++ b/pkgs/by-name/sp/spotlight-downloader/package.nix
+@@ -7,17 +7,14 @@
+   makeWrapper,
  }:
+ 
 -let
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "serpl";
-   version = "0.3.4";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "spotlight-downloader";
+   version = "1.5.0";
 -in
--rustPlatform.buildRustPackage {
+-stdenv.mkDerivation {
 -  inherit pname version;
-+
+ 
    src = fetchFromGitHub {
-     owner = "yassinebridi";
-     repo = "serpl";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-lEvUS1RlZ4CvervzyfODsFqRJAiA6PyLNUVWhSoPMDY=";
+     owner = "ORelio";
+     repo = "Spotlight-Downloader";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-wGblbLBfH/sjUsz+hcg7OOWFavJ0k4piU/ypBEodvpY=";
    };
  
-@@ -53,4 +52,4 @@ rustPlatform.buildRustPackage {
-     maintainers = with lib.maintainers; [ NotAShelf ];
-     mainProgram = "serpl";
+@@ -53,4 +50,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.unix;
+     mainProgram = "SpotlightDownloader";
    };
 -}
 +})
