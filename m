@@ -1,23 +1,28 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 04:58:52 +0000
-Message-ID: <487497.rc2772284611@nixpkgs.nixlore.dev>
-In-Reply-To: <487497.rc2772021486@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev> <487497.rc2772021486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pywal16: 3.18.13 -> 3.18.14
+Date: Fri, 06 Feb 2026 05:01:51 +0000
+Message-ID: <487258.c3857991074@nixpkgs.nixlore.dev>
+In-Reply-To: <487258@nixpkgs.nixlore.dev>
+References: <487258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#discussion_r2772284611
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487258#issuecomment-3857991074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptsetup/package.nix b/pkgs/by-name/cr/cryptsetup/package.nix
-> @@ -90,6 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    enableParallelBuilding = true;
->  
-> +  postFixup = lib.optionals withLuks2ExternalTokens ''
-> +    patchelf --add-rpath "${systemd}/lib/cryptsetup" $out/lib/libcryptsetup.so
+@Moraxyc wants to merge this PR.
 
-Cool. I didn't have a FIDO2 token handy but my TPM seemed to work fine.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
