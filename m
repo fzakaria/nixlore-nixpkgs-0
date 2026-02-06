@@ -1,61 +1,56 @@
 From: "Abdullah Imad" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gnuradio-scopy: init at 0.1-unstable-2025-12-09
-Date: Fri, 06 Feb 2026 19:31:12 +0000
-Message-ID: <487734.patch.6e0c2517de5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] gr-scopy: init at 1.0.0
+Date: Fri, 06 Feb 2026 19:31:13 +0000
+Message-ID: <487734.patch.075bb15b673b@nixpkgs.nixlore.dev>
 In-Reply-To: <487734@nixpkgs.nixlore.dev>
 References: <487734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487734/commits/6e0c2517de5ad1a618a46ffea52033aca3eb7c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487734/commits/075bb15b673b0a626891f04e4aed9fd1bba6f085
 X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnuradio-scopy/package.nix | 83 ++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/gn/gnuradio-scopy/package.nix
+ pkgs/by-name/gr/gr-scopy/package.nix | 63 ++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/gr/gr-scopy/package.nix
 
-diff --git a/pkgs/by-name/gn/gnuradio-scopy/package.nix b/pkgs/by-name/gn/gnuradio-scopy/package.nix
+diff --git a/pkgs/by-name/gr/gr-scopy/package.nix b/pkgs/by-name/gr/gr-scopy/package.nix
 new file mode 100644
-index 000000000000..aa26514d2ebe
+index 000000000000..5419ce58b78a
 --- /dev/null
-+++ b/pkgs/by-name/gn/gnuradio-scopy/package.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/by-name/gr/gr-scopy/package.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
 +  pkg-config,
-+  python3,
-+  boost,
++  gnuradio-scopy,
 +  volk,
-+  fftw,
-+  fftwFloat,
-+  log4cpp,
-+  gmp,
-+  mpir,
-+  libiio,
-+  libad9361,
++  boost,
 +  spdlog,
 +  fmt,
-+  libsndfile,
++  gmp,
++  mpfr,
++  python3,
++  bison,
++  flex,
 +  nix-update-script,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "gnuradio-scopy";
-+  version = "0.1-unstable-2025-12-09";
++stdenv.mkDerivation rec {
++  pname = "gr-scopy";
++  version = "1.0.0";
 +
-+  # branch scopy2-maint-3.10
 +  src = fetchFromGitHub {
 +    owner = "analogdevicesinc";
-+    repo = "gnuradio";
-+    rev = "696841710f0ba38687af0873e4475860bd82da99";
-+    hash = "sha256-SEqmMdceQjkLMw8/RAugWAJmau7lE0HNH1n98pPr7Qo=";
-+    fetchSubmodules = true;
++    repo = "gr-scopy";
++    tag = "v${version}";
++    hash = "sha256-8jR0jUsIJUVmS3T89MuqL9lyFWN36brmYz73Jja3Vwo=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -63,44 +58,29 @@ index 000000000000..aa26514d2ebe
 +    pkg-config
 +    python3
 +    python3.pkgs.pybind11
++    bison
++    flex
 +  ];
 +
 +  buildInputs = [
-+    boost
++    gnuradio-scopy
 +    volk
-+    fftw
-+    fftwFloat
-+    log4cpp
-+    gmp
-+    mpir
-+    libiio
-+    libad9361
++    boost
 +    spdlog
 +    fmt
-+    libsndfile
++    gmp
++    mpfr
 +  ];
 +
 +  cmakeFlags = [
-+    "-DPYTHON_EXECUTABLE=${python3}/bin/python3"
-+    "-DENABLE_DEFAULT=OFF"
-+    "-DENABLE_GNURADIO_RUNTIME=ON"
-+    "-DENABLE_GR_ANALOG=ON"
-+    "-DENABLE_GR_BLOCKS=ON"
-+    "-DENABLE_GR_FFT=ON"
-+    "-DENABLE_GR_FILTER=ON"
-+    "-DENABLE_GR_IIO=ON"
-+    "-DENABLE_POSTINSTALL=OFF"
-+    "-DENABLE_TESTING=OFF"
 +    "-DENABLE_PYTHON=OFF"
 +  ];
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch=scopy2-maint-3.10" ];
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "GNU Radio fork with Scopy-specific patches";
-+    homepage = "https://github.com/analogdevicesinc/gnuradio";
++    description = "Scopy IIO blocks for GNU Radio";
++    homepage = "https://github.com/analogdevicesinc/gr-scopy";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ imadnyc ];
 +    platforms = lib.platforms.linux;
