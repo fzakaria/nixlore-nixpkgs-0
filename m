@@ -1,15 +1,15 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] ptouch-print: 1.5-unstable-2024-02-11 -> 1.7-unstable-2026-01-23
-Date: Fri, 06 Feb 2026 10:01:17 +0000
-Message-ID: <487218.merged.1770372077@nixpkgs.nixlore.dev>
-In-Reply-To: <487218@nixpkgs.nixlore.dev>
-References: <487218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] various: rename references to old xorg package names to their new names
+Date: Fri, 06 Feb 2026 10:01:51 +0000
+Message-ID: <487427.r3762015353@nixpkgs.nixlore.dev>
+In-Reply-To: <487427@nixpkgs.nixlore.dev>
+References: <487427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487218
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427#pullrequestreview-3762015353
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 54d8a3bd7a44fe26edd154ca4db3b3cd5afb9459.
+Looks pretty good just one small thing missing, but otherwise good to go
