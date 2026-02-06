@@ -1,26 +1,28 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone: UI scaling issue
-Date: Fri, 06 Feb 2026 14:55:38 +0000
-Message-ID: <487639.c3860909135@nixpkgs.nixlore.dev>
-In-Reply-To: <487639@nixpkgs.nixlore.dev>
-References: <487639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shoko: 5.2.5 -> 5.3.0
+Date: Fri, 06 Feb 2026 14:55:42 +0000
+Message-ID: <487585.c3860909478@nixpkgs.nixlore.dev>
+In-Reply-To: <487585@nixpkgs.nixlore.dev>
+References: <487585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487639#issuecomment-3860909135
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487585#issuecomment-3860909478
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce on `nixos-unstable` with [my fork of niri](https://github.com/Naxdy/niri), text looks scaled correctly to me:
+@nanoyaki wants to merge this PR.
 
-https://github.com/user-attachments/assets/65d6f30a-59fc-4b3a-aa67-e24ca232c854
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: nanoyaki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nanoyaki is a maintainer of all touched packages.
 
-This may be an environment / Qt thing that's going on. Other than niri, I have the entire KDE desktop suite installed (`services.desktopManager.plasma6.enable = true;`), and I'm running my session with:
-```nix
-environment.sessionVariables = {
-  KDE_FULL_SESSION = "true";
-  KDE_SESSION_VERSION = "6";
-};
-```
-Without these env vars set, I used to have font scaling issues in Ardour. Perhaps this could be related?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
