@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fallenbagel" <fallenbagel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt: 3.1.5 -> 3.1.14
-Date: Sun, 01 Feb 2026 10:43:56 +0000
-Message-ID: <450129.merged.1769942636@nixpkgs.nixlore.dev>
-In-Reply-To: <450129@nixpkgs.nixlore.dev>
-References: <450129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
+Date: Fri, 06 Feb 2026 17:09:02 +0000
+Message-ID: <450093.c3861610673@nixpkgs.nixlore.dev>
+In-Reply-To: <450093@nixpkgs.nixlore.dev>
+References: <450093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450129
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-3861610673
+X-GitHub-Login: fallenbagel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba4de7a9147a689d57066f92f092a334b98aab20.
+@camillemndn Hi! Jellyseerr creator/maintainor and now member of Seerr core team here :wave:. Do you intend to maintain seerr's nixpkg still? As I would like to maintain it as well
