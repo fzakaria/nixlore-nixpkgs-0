@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.81.0 -> 1.82.0
-Date: Fri, 06 Feb 2026 19:06:08 +0000
-Message-ID: <487493.merged.1770404768@nixpkgs.nixlore.dev>
-In-Reply-To: <487493@nixpkgs.nixlore.dev>
-References: <487493@nixpkgs.nixlore.dev>
+Subject: Re: python3.13-aiocache-0.12.3: pytestCheckPhase stuck at Could not connect to Valkey at /build/run/redis.sock
+Date: Fri, 06 Feb 2026 19:09:16 +0000
+Message-ID: <487212.c3862119526@nixpkgs.nixlore.dev>
+In-Reply-To: <487212@nixpkgs.nixlore.dev>
+References: <487212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487493
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487212#issuecomment-3862119526
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc40a1b2595b453079a9c640d01ae2f833793bb2.
+Fixed in newer nixpkgs version
