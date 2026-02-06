@@ -1,30 +1,60 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Crdr0122" <Crdr0122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firefly-iii-data-importer: create missing storage/import-jobs dir
-Date: Fri, 06 Feb 2026 15:58:35 +0000
-Message-ID: <487666.patch.4c3ff0f1e82f@nixpkgs.nixlore.dev>
-In-Reply-To: <487666@nixpkgs.nixlore.dev>
-References: <487666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libxkbcommon_1.11.0_=E2=86=92_1.13.1?=
+Date: Fri, 06 Feb 2026 15:59:03 +0000
+Message-ID: <487667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487666/commits/4c3ff0f1e82f6107af524302f9ced17354c617f5
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487667
+X-GitHub-Login: Crdr0122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/firefly-iii-data-importer.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-index 820d2c819101..e62d0d1de40e 100644
---- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-@@ -267,6 +267,7 @@ in
-           "${cfg.dataDir}/storage/framework/sessions"
-           "${cfg.dataDir}/storage/framework/testing"
-           "${cfg.dataDir}/storage/framework/views"
-+          "${cfg.dataDir}/storage/import-jobs"
-           "${cfg.dataDir}/storage/jobs"
-           "${cfg.dataDir}/storage/logs"
-           "${cfg.dataDir}/storage/submission-routines"
+- Unstable (26.05)
+
+### Package name
+
+libxkbcommon
+
+### Upstream version
+
+1.13.1
+
+### Nixpkgs version
+
+1.11.0
+
+### Changelog
+
+https://github.com/xkbcommon/libxkbcommon/blob/master/NEWS.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ttuegel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487667
