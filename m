@@ -1,139 +1,46 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sail-riscv: migrate to by-name, modernize derivation
-Date: Fri, 06 Feb 2026 15:31:58 +0000
-Message-ID: <487654.patch.fc61a76599b8@nixpkgs.nixlore.dev>
-In-Reply-To: <487654@nixpkgs.nixlore.dev>
-References: <487654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nextcloud*Packages.apps: update
+Date: Fri, 06 Feb 2026 15:35:45 +0000
+Message-ID: <487655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487654/commits/fc61a76599b8148923d2a8734e757714189fa9b2
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487655
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/sail-riscv/default.nix     | 45 -------------------
- pkgs/by-name/sa/sail-riscv/package.nix        | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 45 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/sail-riscv/default.nix
- create mode 100644 pkgs/by-name/sa/sail-riscv/package.nix
+## Things done
 
-diff --git a/pkgs/applications/virtualization/sail-riscv/default.nix b/pkgs/applications/virtualization/sail-riscv/default.nix
-deleted file mode 100644
-index c44d674fa7e4..000000000000
---- a/pkgs/applications/virtualization/sail-riscv/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  stdenv,
--  fetchFromGitHub,
--  lib,
--  cmake,
--  gmp,
--  pkg-config,
--  sail,
--  ninja,
--  z3,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "sail-riscv";
--  version = "0.8";
--
--  src = fetchFromGitHub {
--    owner = "riscv";
--    repo = "sail-riscv";
--    rev = version;
--    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
--  };
--
--  nativeBuildInputs = [
--    z3
--    cmake
--    pkg-config
--    ninja
--    sail
--  ];
--  buildInputs = [
--    gmp
--  ];
--  strictDeps = true;
--
--  # sail-riscv 0.8 fails to install without compressed_changelog
--  ninjaFlags = [ "compressed_changelog" ];
--
--  meta = {
--    homepage = "https://github.com/riscv/sail-riscv";
--    description = "Formal specification of the RISC-V architecture, written in Sail";
--    maintainers = [ ];
--    license = lib.licenses.bsd2;
--  };
--}
-diff --git a/pkgs/by-name/sa/sail-riscv/package.nix b/pkgs/by-name/sa/sail-riscv/package.nix
-new file mode 100644
-index 000000000000..d01221ef1a17
---- /dev/null
-+++ b/pkgs/by-name/sa/sail-riscv/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  lib,
-+  cmake,
-+  gmp,
-+  pkg-config,
-+  ocamlPackages,
-+  ninja,
-+  z3,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sail-riscv";
-+  version = "0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "riscv";
-+    repo = "sail-riscv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-50ATe3DQcdyNOqP85mEMyEwxzpBOplzRN9ulaJNo9zo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    z3
-+    cmake
-+    pkg-config
-+    ninja
-+    ocamlPackages.sail
-+  ];
-+  buildInputs = [
-+    gmp
-+  ];
-+  strictDeps = true;
-+
-+  # sail-riscv 0.8 fails to install without compressed_changelog
-+  ninjaFlags = [ "compressed_changelog" ];
-+
-+  meta = {
-+    homepage = "https://github.com/riscv/sail-riscv";
-+    description = "Formal specification of the RISC-V architecture, written in Sail";
-+    maintainers = [ ];
-+    license = lib.licenses.bsd2;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e48ec77acdb..52739a26918b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12758,10 +12758,6 @@ with pkgs;
-     waylandSupport = true;
-   };
- 
--  sail-riscv = callPackage ../applications/virtualization/sail-riscv {
--    inherit (ocamlPackages) sail;
--  };
--
-   mfcj470dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj470dwlpr { };
- 
-   mfcj6510dwlpr = pkgsi686Linux.callPackage ../misc/cups/drivers/mfcj6510dwlpr { };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487655
+base-commit: 92847d24af64e6a6f4967047030136d44866431e
