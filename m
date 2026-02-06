@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixhist: init at 1.0.0
-Date: Fri, 06 Feb 2026 14:00:38 +0000
-Message-ID: <485259.r3763283260@nixpkgs.nixlore.dev>
-In-Reply-To: <485259@nixpkgs.nixlore.dev>
-References: <485259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/oci-containers:_set_Restart_to_on-failure?= =?utf-8?q?_when_autoStart_is_dis=E2=80=A6?=
+Date: Fri, 06 Feb 2026 14:29:13 +0000
+Message-ID: <485421.r3763433995@nixpkgs.nixlore.dev>
+In-Reply-To: <485421@nixpkgs.nixlore.dev>
+References: <485421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485259#pullrequestreview-3763283260
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485421#pullrequestreview-3763433995
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
