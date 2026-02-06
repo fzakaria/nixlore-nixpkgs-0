@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imsprog: 1.7.2 -> 1.7.3
-Date: Fri, 06 Feb 2026 07:34:57 +0000
-Message-ID: <487552.patch.9863e535d4c5@nixpkgs.nixlore.dev>
-In-Reply-To: <487552@nixpkgs.nixlore.dev>
-References: <487552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] claude-code: 2.0.50 -> 2.1.25
+Date: Fri, 06 Feb 2026 07:42:46 +0000
+Message-ID: <487336.c3858568111@nixpkgs.nixlore.dev>
+In-Reply-To: <487336@nixpkgs.nixlore.dev>
+References: <487336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487552/commits/9863e535d4c5fc77c95813e1c5425df6b2579ef7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487336#issuecomment-3858568111
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imsprog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-index 5772d44c8af9..63678303c20a 100644
---- a/pkgs/by-name/im/imsprog/package.nix
-+++ b/pkgs/by-name/im/imsprog/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imsprog";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "bigbigmdm";
-     repo = "IMSProg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KOtInfdMbBeW4oeQrKR8uK7nEsiS1NHrg/kW9nyKKNI=";
-+    hash = "sha256-+poPHy1q7lWuXgSvpbBpwVzRcXhYR8xjy3cs9nHExJo=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487336`
+Commit: [`85dc5a56c9bbde7e8cc50184ecce91473e4d271e`](https://github.com/NixOS/nixpkgs/commit/85dc5a56c9bbde7e8cc50184ecce91473e4d271e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85dc5a56c9bbde7e8cc50184ecce91473e4d271e..pull/487336/head))
+Merge: [`ce8d078861d19db96ee49caa83975057273f9f85`](https://github.com/NixOS/nixpkgs/commit/ce8d078861d19db96ee49caa83975057273f9f85)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21742634118
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- vscode-extensions.anthropic.claude-code
