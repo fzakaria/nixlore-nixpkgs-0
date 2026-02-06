@@ -1,17 +1,17 @@
-From: "eduhoribe" <eduhoribe@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: remove
-Date: Fri, 06 Feb 2026 12:03:26 +0000
-Message-ID: <487308.c3860052125@nixpkgs.nixlore.dev>
-In-Reply-To: <487308@nixpkgs.nixlore.dev>
-References: <487308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ersatztv: 26.1.1 -> 26.2.0
+Date: Fri, 06 Feb 2026 12:04:45 +0000
+Message-ID: <487555.r3762714377@nixpkgs.nixlore.dev>
+In-Reply-To: <487555@nixpkgs.nixlore.dev>
+References: <487555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487308#issuecomment-3860052125
-X-GitHub-Login: eduhoribe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487555#pullrequestreview-3762714377
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, I think marking it as broken would be better, but should we wait for the input of other maintainers?
+Approved.
 
-And in case we decide to change the approach, do I reuse this PR or create another one?
+Reviewed-by: allout58 <allout58@users.noreply.github.com>
