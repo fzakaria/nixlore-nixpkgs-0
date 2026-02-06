@@ -1,36 +1,30 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rke2: update all packages
+Subject: [PATCH 1/1] nzportable: set pname
 Date: Fri, 06 Feb 2026 22:03:21 +0000
-Message-ID: <487614.r3765307374@nixpkgs.nixlore.dev>
-In-Reply-To: <487614@nixpkgs.nixlore.dev>
-References: <487614@nixpkgs.nixlore.dev>
+Message-ID: <487765.patch.509f819c9984@nixpkgs.nixlore.dev>
+In-Reply-To: <487765@nixpkgs.nixlore.dev>
+References: <487765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487614#pullrequestreview-3765307374
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487765/commits/509f819c9984d84efacc6bd208db799c214800c0
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! All tests pass
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487614`
-Commit: `53433532afb10c4fee1191a816c4034893b40192`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/nz/nzportable/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-  :white_check_mark: 4 packages built:
-
-- rke2 (rke2_1_34, rke2_stable)
-- rke2_1_32
-- rke2_1_33
-- rke2_1_35 (rke2_latest)
-
-Reviewed-by: rorosen <rorosen@users.noreply.github.com>
+diff --git a/pkgs/by-name/nz/nzportable/package.nix b/pkgs/by-name/nz/nzportable/package.nix
+index cb6e4f927324..c71f9b0bc0b7 100644
+--- a/pkgs/by-name/nz/nzportable/package.nix
++++ b/pkgs/by-name/nz/nzportable/package.nix
+@@ -66,6 +66,7 @@ writeShellApplication {
+   '';
+ 
+   derivationArgs = {
++    pname = "nzportable";
+     inherit version;
+     passthru = {
+       updateScript = callPackage ./update.nix { };
