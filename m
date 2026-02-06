@@ -1,31 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nurl: 0.3.13 -> 0.4.0; nix-init: 0.3.2 -> 0.3.3
+Subject: [PATCH 0/7] Kernel updates for 2026-02-06
 Date: Fri, 06 Feb 2026 16:47:51 +0000
-Message-ID: <487687@nixpkgs.nixlore.dev>
+Message-ID: <487688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487687
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487688
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bundled into one PR since nurl 0.4.0 introduces breaking changes that break compatibility with nix-init 0.3.2
-
-supercedes #487678
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.18.9
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
@@ -46,5 +44,5 @@ supercedes #487678
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487687
-base-commit: 762a337793398d0bdfcdb19d25ad8abcacd41d9b
+GitHub: https://github.com/NixOS/nixpkgs/pull/487688
+base-commit: 957b91bb2d87234785bdc1618cac8221322c9829
