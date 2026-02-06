@@ -1,15 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.9.7-unstable-2025-12-28 -> 4.9.9
-Date: Fri, 06 Feb 2026 03:03:49 +0000
-Message-ID: <483663.c3857673941@nixpkgs.nixlore.dev>
-In-Reply-To: <483663@nixpkgs.nixlore.dev>
-References: <483663@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_shrinkray:_25.9.1-unstable-2025-09-11_=E2=86=92?= =?utf-8?q?_26.1.1.0?=
+Date: Fri, 06 Feb 2026 05:14:20 +0000
+Message-ID: <483827.rc2772328138@nixpkgs.nixlore.dev>
+In-Reply-To: <483827.patch.fb245b31ec89@nixpkgs.nixlore.dev>
+References: <483827@nixpkgs.nixlore.dev> <483827.patch.fb245b31ec89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483663#issuecomment-3857673941
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483827#discussion_r2772328138
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably still need to upgrade to an unstable commit because of quickemu-project/quickemu#1861.
+> diff --git a/pkgs/by-name/sh/shrinkray/package.nix b/pkgs/by-name/sh/shrinkray/package.nix
+> @@ -1,49 +1,73 @@
+> [...]
+> +    textual
+> +    textual-plotext
+>      humanize
+>      libcst
+>      exceptiongroup
+>      binaryornot
+>    ];
+> +  propagatedNativeBuildInputs = [
+
+Why?
