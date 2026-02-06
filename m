@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-25.11] Kernel updates for 2026-02-06
-Date: Fri, 06 Feb 2026 23:54:56 +0000
-Message-ID: <487700.merged.1770422096@nixpkgs.nixlore.dev>
-In-Reply-To: <487700@nixpkgs.nixlore.dev>
-References: <487700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.*: set pname
+Date: Fri, 06 Feb 2026 23:59:57 +0000
+Message-ID: <487787.r3765637617@nixpkgs.nixlore.dev>
+In-Reply-To: <487787@nixpkgs.nixlore.dev>
+References: <487787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487700
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487787#pullrequestreview-3765637617
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 3f6aea94bebc142cff1f7a9dd531c91013ef1129.
+Approved.
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
