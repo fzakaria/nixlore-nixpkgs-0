@@ -1,8 +1,8 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/networking: add eap tests
-Date: Fri, 06 Feb 2026 21:04:17 +0000
-Message-ID: <484773.closed.1770411857@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 21:04:22 +0000
+Message-ID: <484773.reopened.1770411862@nixpkgs.nixlore.dev>
 In-Reply-To: <484773@nixpkgs.nixlore.dev>
 References: <484773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
