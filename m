@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-01-22 -> 0-unstable-2026-01-29
-Date: Fri, 06 Feb 2026 08:17:41 +0000
-Message-ID: <485474.merged.1770365861@nixpkgs.nixlore.dev>
-In-Reply-To: <485474@nixpkgs.nixlore.dev>
-References: <485474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.27.1 -> 2.31.0
+Date: Fri, 06 Feb 2026 09:03:22 +0000
+Message-ID: <485277.c3858930012@nixpkgs.nixlore.dev>
+In-Reply-To: <485277@nixpkgs.nixlore.dev>
+References: <485277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485474
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485277#issuecomment-3858930012
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08c323e4f02a7c2c26d40ba647675d9c975c30d9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 485277`
+Commit: `845778fc0980e4692dfd155c134e088cc83ec91d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- netbird-dashboard
