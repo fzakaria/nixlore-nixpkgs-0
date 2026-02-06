@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg/cross/enable build packages
-Date: Fri, 06 Feb 2026 09:03:31 +0000
-Message-ID: <486364.r3761672705@nixpkgs.nixlore.dev>
-In-Reply-To: <486364@nixpkgs.nixlore.dev>
-References: <486364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-vulkan: master-475-2efd199 -> master-492-f957fa3
+Date: Fri, 06 Feb 2026 12:11:19 +0000
+Message-ID: <486190.c3860081572@nixpkgs.nixlore.dev>
+In-Reply-To: <486190@nixpkgs.nixlore.dev>
+References: <486190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364#pullrequestreview-3761672705
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486190#issuecomment-3860081572
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
