@@ -1,56 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.cadwyn: 5.6.1 -> 6.0.1
+Subject: [PATCH 1/2] python3Packages.urwid: 3.0.4 -> 3.0.5
 Date: Fri, 06 Feb 2026 16:14:08 +0000
-Message-ID: <487673.patch.45cc76d7f991@nixpkgs.nixlore.dev>
-In-Reply-To: <487673@nixpkgs.nixlore.dev>
-References: <487673@nixpkgs.nixlore.dev>
+Message-ID: <487674.patch.76cda1ee7e48@nixpkgs.nixlore.dev>
+In-Reply-To: <487674@nixpkgs.nixlore.dev>
+References: <487674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/45cc76d7f991f41b18d27936068d730621df4cb2
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674/commits/76cda1ee7e483e054f859d0d4e25c890f8b7a810
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zmievsa/cadwyn/releases/tag/6.0.1
----
- pkgs/development/python-modules/cadwyn/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/urwid/urwid/compare/3.0.4...3.0.5
 
-diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
-index 34fc2f74030e..fcf64ad1879d 100644
---- a/pkgs/development/python-modules/cadwyn/default.nix
-+++ b/pkgs/development/python-modules/cadwyn/default.nix
-@@ -25,16 +25,16 @@
-   pythonAtLeast,
- }:
+Changelog: https://github.com/urwid/urwid/releases/tag/3.0.5
+---
+ pkgs/development/python-modules/urwid/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index 81f6bf4b83b3..fee9037a6092 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -7,6 +7,7 @@
+   pygobject3,
+   pyserial,
+   pytestCheckHook,
++  pythonOlder,
+   pyzmq,
+   setuptools,
+   setuptools-scm,
+@@ -19,14 +20,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cadwyn";
--  version = "5.6.1";
--  format = "pyproject";
-+  version = "6.0.1";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "urwid";
+-  version = "3.0.4";
++  version = "3.0.5";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "zmievsa";
-     repo = "cadwyn";
--    tag = version;
--    hash = "sha256-VVi79c/Y1mu520H/7gy9lGdBIVuKsYedU49P501NQao=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-wvwR4JCPvWoWSdkK61oDmQWNq2UnDZMRlWxo1GLznjk=";
+     owner = "urwid";
+     repo = "urwid";
+     tag = version;
+-    hash = "sha256-mKBLAoEBiqr//1Gl8DAmpUJ9woq6Zf2HhbYEirAoi2M=";
++    hash = "sha256-9ajcpyQTSASz8A4eM78vPjL+9Rk07Q30JmIrSx0Crpo=";
    };
  
-   disabled = pythonAtLeast "3.14";
-@@ -69,8 +69,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Production-ready community-driven modern Stripe-like API versioning in FastAPI";
-     homepage = "https://github.com/zmievsa/cadwyn";
--    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${version}";
-+    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ taranarmo ];
-   };
--}
-+})
+   postPatch = ''
+@@ -44,12 +45,10 @@ buildPythonPackage rec {
+   ];
+ 
+   optional-dependencies = {
++    curses = [ ];
+     glib = [ pygobject3 ];
+     tornado = [ tornado ];
+-    trio = [
+-      exceptiongroup
+-      trio
+-    ];
++    trio = [ trio ] ++ lib.optionals (pythonOlder "3.11") [ exceptiongroup ];
+     twisted = [ twisted ];
+     zmq = [ pyzmq ];
+     serial = [ pyserial ];
