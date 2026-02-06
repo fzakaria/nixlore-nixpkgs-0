@@ -1,19 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ioitiki" <ioitiki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.14.0 -> 0.15.0
-Date: Fri, 06 Feb 2026 20:18:17 +0000
-Message-ID: <487740.rc2775857728@nixpkgs.nixlore.dev>
-In-Reply-To: <487740.patch.78bee42eee2c@nixpkgs.nixlore.dev>
-References: <487740@nixpkgs.nixlore.dev> <487740.patch.78bee42eee2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flyctl: 0.3.209 -> 0.4.7
+Date: Fri, 06 Feb 2026 20:18:49 +0000
+Message-ID: <487741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487740#discussion_r2775857728
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487741
+X-GitHub-Login: ioitiki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waybar/package.nix b/pkgs/by-name/wa/waybar/package.nix
+## Summary
+- Update flyctl from 0.3.209 to 0.4.7
+- Disable tests that require rake and other tools unavailable in the sandbox
+- Add `HOME` export for shell completion generation in `postInstall`
 
-i believe this needs bumping iirc.
+## Things done
+- [x] Built on platform(s)
+  - [x] x86_64-linux
 
-EDIT: yeah, i had to bump it a couple times during this last release upstream. https://github.com/Alexays/Waybar/pull/4708
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487741
+base-commit: 542def18d1400d7f66f9e93141411a4923c0520f
