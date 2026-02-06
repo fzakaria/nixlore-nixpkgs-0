@@ -1,55 +1,44 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.uv-build: migrate to finalAttrs
-Date: Fri, 06 Feb 2026 00:33:19 +0000
-Message-ID: <487483.patch.985fa95991c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.cryptography-vectors: tweak uv-build version constraint
+Date: Fri, 06 Feb 2026 00:33:20 +0000
+Message-ID: <487483.patch.8f00d7a025b4@nixpkgs.nixlore.dev>
 In-Reply-To: <487483@nixpkgs.nixlore.dev>
 References: <487483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487483/commits/985fa95991c32798fce2fd1eff8d6f80e741b343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487483/commits/8f00d7a025b4d2b8c93127ccdb508dac7e7ec25e
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Extend constraint to <0.11.0 now (up from <0.10.0)
 ---
- pkgs/development/python-modules/uv-build/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/cryptography/vectors.nix        | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index b5c0f731078c..c37b17d316c7 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -7,7 +7,7 @@
-   callPackage,
- }:
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 832c4ce358a8..705466ed4d33 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -14,16 +14,10 @@ buildPythonPackage rec {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "uv-build";
-   version = "0.10.0";
-   pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-nD26zqKMK5LNkeYdqVYteeYL4mYaQQ/QlyjbMDDhLAY=";
-   };
+   sourceRoot = "${src.name}/vectors";
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   ];
+-  patches = [
+-    # https://github.com/NixOS/nixpkgs/pull/449568
+-    (fetchpatch2 {
+-      name = "uv-build.patch";
+-      url = "https://github.com/pyca/cryptography/commit/5f311c1cbe09ddea6136b0bb737fb7df6df1b923.patch?full_index=1";
+-      stripLen = 1;
+-      includes = [ "pyproject.toml" ];
+-      hash = "sha256-OdHK0OGrvOi3mS0q+v8keDLvKxtgQkDkHQSYnmC/vd4=";
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.7.19,<0.9.0" "uv_build>=0.7.19,<0.11.0"
++  '';
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-lEynVemQHCI7ZKD2+1n4K/AtEYRld2+aRLkDMSX8ejM=";
-   };
+   build-system = [ uv-build ];
  
-@@ -52,4 +52,4 @@ buildPythonPackage rec {
-     inherit (pkgs.uv.meta) changelog license;
-     maintainers = with lib.maintainers; [ bengsparks ];
-   };
--}
-+})
