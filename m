@@ -1,17 +1,23 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Fri, 06 Feb 2026 19:30:37 +0000
-Message-ID: <487497.c3862210367@nixpkgs.nixlore.dev>
-In-Reply-To: <487497@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] fetchPnpmDeps: to extendMkDerivation, structuredAttrs, pname & version
+Date: Fri, 06 Feb 2026 19:36:33 +0000
+Message-ID: <487443.rc2775710486@nixpkgs.nixlore.dev>
+In-Reply-To: <487443.rc2775531665@nixpkgs.nixlore.dev>
+References: <487443@nixpkgs.nixlore.dev> <487443.rc2775531665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3862210367
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487443#discussion_r2775710486
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One idea we did not try: depend on a minimal systemd, but actually copy the libraries and patchelf them to refer to $out, rather than the cryptsetup that version of systemd used to bootstrap.
+> diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
+> @@ -65,7 +65,7 @@ let
+>        tag = version;
+>        hash = "sha256-lFPAu296cQMDnEcLTReSHuLuOz13kd7n0GV+ifcX+lQ=";
+>      };
+> -    pnpmDeps = old.pnpmDeps.override {
+> +    pnpmDeps = old.pnpmDeps.overrideAttrs {
 
-This was my original version, though it has since been modified into its present form.
+Supports fixed-point attrs and is less ad-hoc.
