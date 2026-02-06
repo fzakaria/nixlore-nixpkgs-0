@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.1.44 -> 3.1.45
-Date: Fri, 06 Feb 2026 21:32:54 +0000
-Message-ID: <487624.r3765196492@nixpkgs.nixlore.dev>
-In-Reply-To: <487624@nixpkgs.nixlore.dev>
-References: <487624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602051 -> 0.1.202602061
+Date: Fri, 06 Feb 2026 21:33:22 +0000
+Message-ID: <487625.r3765197653@nixpkgs.nixlore.dev>
+In-Reply-To: <487625@nixpkgs.nixlore.dev>
+References: <487625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487624#pullrequestreview-3765196492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487625#pullrequestreview-3765197653
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
