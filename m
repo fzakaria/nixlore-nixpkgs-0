@@ -1,29 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
-Date: Fri, 06 Feb 2026 13:55:59 +0000
-Message-ID: <487595.rc2774280104@nixpkgs.nixlore.dev>
-In-Reply-To: <487595.rc2774187441@nixpkgs.nixlore.dev>
-References: <487595@nixpkgs.nixlore.dev> <487595.rc2774187441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.3.5 -> 1.3.6
+Date: Fri, 06 Feb 2026 13:56:43 +0000
+Message-ID: <487618.merged.1770386203@nixpkgs.nixlore.dev>
+In-Reply-To: <487618@nixpkgs.nixlore.dev>
+References: <487618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#discussion_r2774280104
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487618
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linphone-bin/package.nix b/pkgs/by-name/li/linphone-bin/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  testers,
-> +  linphone-bin,
-> +  xvfb-run,
-> +  dbus,
-> +}:
-> +let
-> +  pname = "linphone-bin";
-> +  version = "6.1.0-x86_64";
-
-So, `CallEdition` is a different app from regular Linphone. If you were to package that, then `6.0.0-CallEdition` would be a valid identifier, since the suffix is part of the version / spin of that app.
-
-To me it looks like they decided on a consistent naming scheme starting with `6.0.0`, being `x.y.z[-optionalInfix]-arch`, so I think we should be fine.
+Merged into master as db3b55dbb59ab7a824c6843b94dacbe12907a070.
