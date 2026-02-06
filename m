@@ -1,51 +1,49 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua: 0.17.3 -> 0.18.0; uiua-unstable: 0.18.0-dev.4 -> 0.18.0
-Date: Fri, 06 Feb 2026 18:06:35 +0000
-Message-ID: <487712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua: 0.17.3 -> 0.18.0
+Date: Fri, 06 Feb 2026 18:06:36 +0000
+Message-ID: <487712.patch.a5fb08e41f47@nixpkgs.nixlore.dev>
+In-Reply-To: <487712@nixpkgs.nixlore.dev>
+References: <487712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487712/commits/a5fb08e41f470d1bd9620894f3e1a05fec3c845f
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/uiua-lang/uiua/blob/refs/tags/0.18.0/changelog.md
-Diff: https://github.com/uiua-lang/uiua/compare/0.18.0-dev.4...0.18.0
-
-Supersedes #487698
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/uiua-lang/uiua/compare/0.17.3...0.18.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487712
-base-commit: 896dfb4f928f13db0e28fa8a28270d58dce702dc
+ pkgs/by-name/ui/uiua/stable.nix     | 6 +++---
+ pkgs/by-name/ui/uiua386/package.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/stable.nix b/pkgs/by-name/ui/uiua/stable.nix
+index 19917703bed0..4d20fce4691d 100644
+--- a/pkgs/by-name/ui/uiua/stable.nix
++++ b/pkgs/by-name/ui/uiua/stable.nix
+@@ -1,7 +1,7 @@
+ rec {
+-  version = "0.17.3";
++  version = "0.18.0";
+   tag = version;
+-  hash = "sha256-TiJAj+wBVb8Z9pnoscF65tB7flbk/XWW+7XrHlvIHeo=";
+-  cargoHash = "sha256-smonKftOpGXy0WxI8Qqr0rTeI/pW6f+G4TxzoaEMsuc=";
++  hash = "sha256-049fEvLiRK2QfX6W0zCuL2QNACkBn0HmuGYjUGAWR1M=";
++  cargoHash = "sha256-rGWMhghlYaUupn2vqDxBEezgENH4GCXlf2RU3iRrmxo=";
+   updateScript = ./update-stable.sh;
+ }
+diff --git a/pkgs/by-name/ui/uiua386/package.nix b/pkgs/by-name/ui/uiua386/package.nix
+index f06d10f15635..56194ea1f892 100644
+--- a/pkgs/by-name/ui/uiua386/package.nix
++++ b/pkgs/by-name/ui/uiua386/package.nix
+@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm444 -t $out/share/fonts/truetype ./src/algorithm/Uiua386.ttf
++    install -Dm444 -t $out/share/fonts/truetype ./src/assets/Uiua386.ttf
+ 
+     runHook postInstall
+   '';
