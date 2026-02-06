@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/68] lite-xl: refactor
-Date: Fri, 06 Feb 2026 21:30:03 +0000
-Message-ID: <487760.patch.779b88f6e4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/68] mdbook-yml-header: refactor
+Date: Fri, 06 Feb 2026 21:30:04 +0000
+Message-ID: <487760.patch.5a78dffdfa86@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/779b88f6e4a90212569dd5d2c6af5ada3c572627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/5a78dffdfa868e080d7f48feea0713cac12edf3a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/li/lite-xl/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/md/mdbook-yml-header/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/li/lite-xl/package.nix b/pkgs/by-name/li/lite-xl/package.nix
-index 50b639093b53..0b33de1c3843 100644
---- a/pkgs/by-name/li/lite-xl/package.nix
-+++ b/pkgs/by-name/li/lite-xl/package.nix
-@@ -11,17 +11,15 @@
-   sdl3,
-   stdenv,
+diff --git a/pkgs/by-name/md/mdbook-yml-header/package.nix b/pkgs/by-name/md/mdbook-yml-header/package.nix
+index f19a6c00e9ae..02147f384b66 100644
+--- a/pkgs/by-name/md/mdbook-yml-header/package.nix
++++ b/pkgs/by-name/md/mdbook-yml-header/package.nix
+@@ -5,15 +5,12 @@
+   nix-update-script,
  }:
+ 
 -let
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lite-xl";
-   version = "2.1.8";
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdbook-yml-header";
+   version = "0.1.5";
 -in
--stdenv.mkDerivation {
+-rustPlatform.buildRustPackage {
 -  inherit pname version;
  
-   src = fetchFromGitHub {
-     owner = "lite-xl";
-     repo = "lite-xl";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-9JpD7f5vOGhLW8dBjjYUI5PSaz/XWW5sIOZCAbKhxtE=";
+   src = fetchCrate {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-QlclxqH6cKo9QZyUBFCcujT9liTc8lmEheyjFKK7N58=";
    };
  
-@@ -60,4 +58,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.unix;
-     mainProgram = "lite-xl";
+@@ -29,4 +26,4 @@ rustPlatform.buildRustPackage {
+     mainProgram = "mdbook-yml-header";
+     maintainers = [ lib.maintainers.pinage404 ];
    };
 -}
 +})
