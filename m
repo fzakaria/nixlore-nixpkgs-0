@@ -1,47 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.47.0 -> 2.49.0
-Date: Fri, 06 Feb 2026 10:41:41 +0000
-Message-ID: <487590.patch.40cf119c73df@nixpkgs.nixlore.dev>
-In-Reply-To: <487590@nixpkgs.nixlore.dev>
-References: <487590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstrophe: use patch from upstream
+Date: Fri, 06 Feb 2026 10:45:17 +0000
+Message-ID: <487580.c3859629624@nixpkgs.nixlore.dev>
+In-Reply-To: <487580@nixpkgs.nixlore.dev>
+References: <487580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487590/commits/40cf119c73dff7a9c8f19b3fe5e2a50d6341b4e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487580#issuecomment-3859629624
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 37b31020872a..c0374af64bfb 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.47.0";
-+  version = "2.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-aMvgioXuKZWstkslfX8bFuxBpTo9F3VHl9aqyNPDMFQ=";
-+    hash = "sha256-hP67vu/8D7dTOPklyc8g3B//LAvs5YZ0g7fZ5lePM48=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-HOpl+cfQgh/I/Od8o6/hRlJvuMsaEouwn3w4M9FmR7Q=";
-+  vendorHash = "sha256-fE0nlUaXIHPRKSKErG+xBXmyWOMByq3iU9wJ+KW/5mI=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487580`
+Commit: [`c924da8382e957ae901a473f39418f9be2d6eeb6`](https://github.com/NixOS/nixpkgs/commit/c924da8382e957ae901a473f39418f9be2d6eeb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c924da8382e957ae901a473f39418f9be2d6eeb6..pull/487580/head))
+Merge: [`de035d6d4f597d855f3d9a1cc1980bc35ac25dc6`](https://github.com/NixOS/nixpkgs/commit/de035d6d4f597d855f3d9a1cc1980bc35ac25dc6)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/21746989863
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libstrophe
+- profanity
+- xmpp-bridge
+- xmppc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libstrophe
+- profanity
+- xmpp-bridge
+- xmppc
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libstrophe
+- profanity
+- xmppc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- libstrophe
+- profanity
+- xmppc
