@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmodeler: 1.2.2 -> 1.2.3
-Date: Fri, 06 Feb 2026 13:34:20 +0000
-Message-ID: <487620.patch.3227e13b4f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <487620@nixpkgs.nixlore.dev>
-References: <487620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
+Date: Fri, 06 Feb 2026 13:35:05 +0000
+Message-ID: <487595.rc2774187441@nixpkgs.nixlore.dev>
+In-Reply-To: <487595@nixpkgs.nixlore.dev>
+References: <487595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487620/commits/3227e13b4f1ea4a0c8342d25f68b4ce9447d683a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#discussion_r2774187441
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgmodeler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/linphone-bin/package.nix b/pkgs/by-name/li/linphone-bin/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  testers,
+> +  linphone-bin,
+> +  xvfb-run,
+> +  dbus,
+> +}:
+> +let
+> +  pname = "linphone-bin";
+> +  version = "6.1.0-x86_64";
 
-diff --git a/pkgs/by-name/pg/pgmodeler/package.nix b/pkgs/by-name/pg/pgmodeler/package.nix
-index 09f306f00ec5..343182f58b4a 100644
---- a/pkgs/by-name/pg/pgmodeler/package.nix
-+++ b/pkgs/by-name/pg/pgmodeler/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pgmodeler";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "pgmodeler";
-     repo = "pgmodeler";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-gDhH6b+8zFIsosdecUUkwAQMP1HME4EbJZsFyTzvGcE=";
-+    sha256 = "sha256-WA3EOJm9RrKk7DrzdrpiihW+LhJOvvE2uajGwPCsBIk=";
-   };
- 
-   nativeBuildInputs = [
+Didn't see this in my first pass, but versions shouldn't have any architecture suffixes in nixpkgs. You can use `${version}-x86_64` in your fetcher instead if you set `version = "6.1.0";`. This may also require you to adjust your update script.
+
+Also if you're planning to add more architectures in the future, you can do something like this:
+
+https://github.com/NixOS/nixpkgs/blob/04691f35dde9e0cc0f627a57f2b3ea3aa8b720dc/pkgs/by-name/zo/zoom-us/package.nix#L63-L77
+
+https://github.com/NixOS/nixpkgs/blob/04691f35dde9e0cc0f627a57f2b3ea3aa8b720dc/pkgs/by-name/zo/zoom-us/package.nix#L83
