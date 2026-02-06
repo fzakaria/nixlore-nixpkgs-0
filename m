@@ -1,19 +1,16 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curtail: 1.14.0 -> 1.15.0
-Date: Thu, 05 Feb 2026 21:45:24 +0000
-Message-ID: <482375.r3759623673@nixpkgs.nixlore.dev>
-In-Reply-To: <482375@nixpkgs.nixlore.dev>
-References: <482375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: 2.6 -> 2.7, apply patches for CVE-2026-24061
+Date: Fri, 06 Feb 2026 10:48:01 +0000
+Message-ID: <482476.c3859649086@nixpkgs.nixlore.dev>
+In-Reply-To: <482476@nixpkgs.nixlore.dev>
+References: <482476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482375#pullrequestreview-3759623673
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482476#issuecomment-3859649086
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+I think this is what broke build on *-darwin.  Probably on both branches, but we're going first with `staging-next-25.11` now:
+https://hydra.nixos.org/build/320557018/nixlog/6/tail
