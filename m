@@ -1,33 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.foam.foam-vscode: 0.29.1 -> 0.29.2
-Date: Fri, 06 Feb 2026 16:17:07 +0000
-Message-ID: <487675.patch.97b7c72b99f0@nixpkgs.nixlore.dev>
-In-Reply-To: <487675@nixpkgs.nixlore.dev>
-References: <487675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ghc: fix build on systems with older glibc
+Date: Fri, 06 Feb 2026 16:17:41 +0000
+Message-ID: <487673.r3763944001@nixpkgs.nixlore.dev>
+In-Reply-To: <487673@nixpkgs.nixlore.dev>
+References: <487673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487675/commits/97b7c72b99f0ce7bb3de6ce6d7a5e33d5bec8fa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673#pullrequestreview-3763944001
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index ddb6425a6ec1..f8bc5c218026 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1727,8 +1727,8 @@ let
-         mktplcRef = {
-           name = "foam-vscode";
-           publisher = "foam";
--          version = "0.29.1";
--          hash = "sha256-U5DkTMNLoE9TDCa+Womml9ilv162FqVsnkyGsJ80+Ag=";
-+          version = "0.29.2";
-+          hash = "sha256-6Bga51DCHaVn+UV5RPCE7uFsAei/F0xN4Mk4dm52FWs=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
+The PR's base branch is set to `master`, but this PR causes 9166 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
