@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/68] spotlight-downloader: refactor
-Date: Fri, 06 Feb 2026 21:30:26 +0000
-Message-ID: <487760.patch.07b05470e503@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/68] stylance-cli: refactor
+Date: Fri, 06 Feb 2026 21:30:27 +0000
+Message-ID: <487760.patch.558c43c0903c@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/07b05470e50321fefc931851bb94b8d51bd6f71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/558c43c0903ce59902cfc2a00669c60c13885551
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/sp/spotlight-downloader/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/st/stylance-cli/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spotlight-downloader/package.nix b/pkgs/by-name/sp/spotlight-downloader/package.nix
-index 96e8d8b89b46..be633bc163a9 100644
---- a/pkgs/by-name/sp/spotlight-downloader/package.nix
-+++ b/pkgs/by-name/sp/spotlight-downloader/package.nix
-@@ -7,17 +7,14 @@
-   makeWrapper,
+diff --git a/pkgs/by-name/st/stylance-cli/package.nix b/pkgs/by-name/st/stylance-cli/package.nix
+index 33af631b3b43..a4e932c99f06 100644
+--- a/pkgs/by-name/st/stylance-cli/package.nix
++++ b/pkgs/by-name/st/stylance-cli/package.nix
+@@ -4,15 +4,13 @@
+   fetchCrate,
+   versionCheckHook,
  }:
- 
 -let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "spotlight-downloader";
-   version = "1.5.0";
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stylance-cli";
+   version = "0.7.4";
 -in
--stdenv.mkDerivation {
+-rustPlatform.buildRustPackage {
 -  inherit pname version;
  
-   src = fetchFromGitHub {
-     owner = "ORelio";
-     repo = "Spotlight-Downloader";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wGblbLBfH/sjUsz+hcg7OOWFavJ0k4piU/ypBEodvpY=";
+   src = fetchCrate {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-lGgKmNqZ0nflVAM3GMDwGgxnXyLCqVz1bTUsvabXmj8=";
    };
  
-@@ -53,4 +50,4 @@ stdenv.mkDerivation {
-     platforms = lib.platforms.unix;
-     mainProgram = "SpotlightDownloader";
+@@ -26,8 +24,8 @@ rustPlatform.buildRustPackage {
+     description = "Library and cli tool for working with scoped CSS in rust";
+     mainProgram = "stylance";
+     homepage = "https://github.com/basro/stylance-rs";
+-    changelog = "https://github.com/basro/stylance-rs/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/basro/stylance-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ dav-wolff ];
    };
 -}
 +})
