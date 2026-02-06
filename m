@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ynty" <ynty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] erlang_27: 27.3.4.6 -> 27.3.4.7
-Date: Fri, 06 Feb 2026 15:46:14 +0000
-Message-ID: <487502.reopened.1770392774@nixpkgs.nixlore.dev>
-In-Reply-To: <487502@nixpkgs.nixlore.dev>
-References: <487502@nixpkgs.nixlore.dev>
+Subject: Re: vscode-with-extensions: Application Bundle for macOS is x64-only even on aarch64-darwin (Apple Silicon Mac)
+Date: Fri, 06 Feb 2026 15:50:05 +0000
+Message-ID: <487538.c3861156717@nixpkgs.nixlore.dev>
+In-Reply-To: <487538@nixpkgs.nixlore.dev>
+References: <487538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487502
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487538#issuecomment-3861156717
+X-GitHub-Login: ynty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> Then, `sudo darwin-rebuild switch --flake <flake-path> --option substituters "https://mirror.sjtu.edu.cn/nix-channels/store"`.
+
+I tried to remove `--option substituters "https://mirror.sjtu.edu.cn/nix-channels/store"` to use official cache.nixos.org, it can still reproduce the problem.
