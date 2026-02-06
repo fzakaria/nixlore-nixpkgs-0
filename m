@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-utils: 2.8.5 -> 2.8.4
-Date: Fri, 06 Feb 2026 03:52:28 +0000
-Message-ID: <487513.patch.23a020f37b68@nixpkgs.nixlore.dev>
-In-Reply-To: <487513@nixpkgs.nixlore.dev>
-References: <487513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] edmarketconnector: 6.1.1 -> 6.1.2
+Date: Fri, 06 Feb 2026 04:01:21 +0000
+Message-ID: <487504.c3857833132@nixpkgs.nixlore.dev>
+In-Reply-To: <487504@nixpkgs.nixlore.dev>
+References: <487504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487513/commits/23a020f37b6876bce3ebd018d1f00348e3e80882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487504#issuecomment-3857833132
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nfs-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nf/nfs-utils/package.nix b/pkgs/by-name/nf/nfs-utils/package.nix
-index 642cca819f63..a6d056e03bec 100644
---- a/pkgs/by-name/nf/nfs-utils/package.nix
-+++ b/pkgs/by-name/nf/nfs-utils/package.nix
-@@ -40,11 +40,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nfs-utils";
--  version = "2.8.5";
-+  version = "2.8.4";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/nfs-utils/${finalAttrs.version}/nfs-utils-${finalAttrs.version}.tar.xz";
--    hash = "sha256-sTykqd9EGGvb4QdRSyJzLUJD94X5Xa8vuGr8HtuhW7s=";
-+    hash = "sha256-EcTMWYpDTX00C60+Byo3O6HcwsSfhV1EsgIiK3js2/U=";
-   };
- 
-   # libnfsidmap is built together with nfs-utils from the same source,
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487504`
+Commit: [`37b6672e0f62421b096410dfac1c873ee2c9bdbd`](https://github.com/NixOS/nixpkgs/commit/37b6672e0f62421b096410dfac1c873ee2c9bdbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37b6672e0f62421b096410dfac1c873ee2c9bdbd..pull/487504/head))
+Merge: [`71699d23d300ef47ad9cbef7f587dacc53cd45cf`](https://github.com/NixOS/nixpkgs/commit/71699d23d300ef47ad9cbef7f587dacc53cd45cf)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/21738087077
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edmarketconnector
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- edmarketconnector
