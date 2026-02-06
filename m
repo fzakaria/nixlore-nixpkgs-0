@@ -1,38 +1,31 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crush: 0.39.2 -> 0.39.3
-Date: Fri, 06 Feb 2026 13:27:12 +0000
-Message-ID: <487619.patch.5328bacc531e@nixpkgs.nixlore.dev>
-In-Reply-To: <487619@nixpkgs.nixlore.dev>
-References: <487619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itm-decode: init at 0.8.0
+Date: Fri, 06 Feb 2026 13:27:26 +0000
+Message-ID: <487611.rc2774156535@nixpkgs.nixlore.dev>
+In-Reply-To: <487611.patch.15c5c75e3bd8@nixpkgs.nixlore.dev>
+References: <487611@nixpkgs.nixlore.dev> <487611.patch.15c5c75e3bd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487619/commits/5328bacc531e5e54fca76fcc58a35d83b440dedf
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487611#discussion_r2774156535
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/it/itm-decode/package.nix b/pkgs/by-name/it/itm-decode/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  meta = {
+> +    description = "A tool to parse and dump ARM [ITM] packets";
+> +    homepage = "https://github.com/rtic-scope/itm";
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 7c0d06dfd0ed..34fc741e7f40 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "crush";
--  version = "0.39.2";
-+  version = "0.39.3";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2Y9hxrqFQmKR6BaKP0fHTW5h5P8bnlyCKL/vy1ZqsOE=";
-+    hash = "sha256-XzshO11AgukJBhdfAVRn90TViyuI9cJftVfIOGqRyeM=";
-   };
- 
-   vendorHash = "sha256-Y7QterJ5Mmjg/kMqFGbeSvd+3UwG8uGFTrdIBET5yRI=";
+```suggestion
+    homepage = "https://github.com/rtic-scope/itm";
+    changelog = "xxx";
+    platform = xxx;
+```
