@@ -1,34 +1,40 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyfinder-cli: 1.1.2 -> 1.2.0
-Date: Fri, 06 Feb 2026 15:23:56 +0000
-Message-ID: <487647.c3861039291@nixpkgs.nixlore.dev>
-In-Reply-To: <487647@nixpkgs.nixlore.dev>
-References: <487647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmake2cmake: migrate to by-name
+Date: Fri, 06 Feb 2026 15:23:57 +0000
+Message-ID: <487648.c3861039334@nixpkgs.nixlore.dev>
+In-Reply-To: <487648@nixpkgs.nixlore.dev>
+References: <487648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487647#issuecomment-3861039291
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487648#issuecomment-3861039334
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 487647`
-Commit: `17a774a7ceed51bf773abab0599271f8a550d1c3`
+Command: `nixpkgs-review pr 487648`
+Commit: [`64acf1a48510e6e39225b20ea84ccccc57c6923a`](https://github.com/NixOS/nixpkgs/commit/64acf1a48510e6e39225b20ea84ccccc57c6923a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64acf1a48510e6e39225b20ea84ccccc57c6923a..pull/487648/head))
+Merge: [`6b8fd3d6887152b35fd12f4f2385afb2bc9b6099`](https://github.com/NixOS/nixpkgs/commit/6b8fd3d6887152b35fd12f4f2385afb2bc9b6099)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21755657795
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 8 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- beets (python313Packages.beets)
-- beets.dist (python313Packages.beets.dist)
-- beets.doc (python313Packages.beets.doc)
-- beets.man (python313Packages.beets.man)
-- keyfinder-cli
-- python313Packages.beetcamp
-- python313Packages.beetcamp.dist
-- supergee
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
