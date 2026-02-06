@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.urwid: 3.0.3 -> 3.0.4
-Date: Fri, 06 Feb 2026 04:50:03 +0000
-Message-ID: <444912.c3857957781@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 05:00:58 +0000
+Message-ID: <444912.c3857987656@nixpkgs.nixlore.dev>
 In-Reply-To: <444912@nixpkgs.nixlore.dev>
 References: <444912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444912#issuecomment-3857957781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444912#issuecomment-3857987656
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,35 +17,25 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 444912`
-Commit: `f6eb2cc890cae8e64d9f7aa15b8f922d08700760`
+Commit: `8626f0298ea92a83afc86db2cacc9028e8a1cf34`
 
 ---
 ### `x86_64-linux`
 
-  :x: 20 packages failed to build:
+  :x: 10 packages failed to build:
 
-- mitmproxy (python313Packages.mitmproxy)
-- mitmproxy.dist (python313Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- pq-cli
-- pq-cli.dist
-- python312Packages.mitmproxy
-- python312Packages.mitmproxy.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
+- python314Packages.python-fx
+- python314Packages.python-fx.dist
 - shrinkray
 - shrinkray.dist
 - todoman
 - todoman.dist
 - todoman.doc
 - todoman.man
-- wapiti
-- wapiti.dist
 - world-wall-clock
 - world-wall-clock.dist
 
-  :white_check_mark: 94 packages built:
+  :white_check_mark: 104 packages built:
 
 - alot
 - alot.dist
@@ -59,38 +49,16 @@ Commit: `f6eb2cc890cae8e64d9f7aa15b8f922d08700760`
 - khal.dist
 - khal.doc
 - khal.man
+- mitmproxy (python313Packages.mitmproxy)
+- mitmproxy.dist (python313Packages.mitmproxy.dist)
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
 - mongoaudit
 - mongoaudit.dist
 - pijuice (python313Packages.pijuice)
 - pijuice.dist (python313Packages.pijuice.dist)
-- python312Packages.bpython
-- python312Packages.bpython.dist
-- python312Packages.hachoir
-- python312Packages.hachoir.dist
-- python312Packages.pijuice
-- python312Packages.pijuice.dist
-- python312Packages.pudb
-- python312Packages.pudb.dist
-- python312Packages.python-fx
-- python312Packages.python-fx.dist
-- python312Packages.python-openzwave
-- python312Packages.python-openzwave.dist
-- python312Packages.recline
-- python312Packages.recline.dist
-- python312Packages.term-image
-- python312Packages.term-image.dist
-- python312Packages.upass
-- python312Packages.upass.dist
-- python312Packages.urwid
-- python312Packages.urwid-readline
-- python312Packages.urwid-readline.dist
-- python312Packages.urwid-satext
-- python312Packages.urwid-satext.dist
-- python312Packages.urwid.dist
-- python312Packages.urwidgets
-- python312Packages.urwidgets.dist
-- python312Packages.urwidtrees
-- python312Packages.urwidtrees.dist
+- pq-cli
+- pq-cli.dist
 - python313Packages.bpython
 - python313Packages.bpython.dist
 - python313Packages.nomadnet
@@ -117,6 +85,36 @@ Commit: `f6eb2cc890cae8e64d9f7aa15b8f922d08700760`
 - python313Packages.urwidgets.dist
 - python313Packages.urwidtrees
 - python313Packages.urwidtrees.dist
+- python314Packages.bpython
+- python314Packages.bpython.dist
+- python314Packages.hachoir
+- python314Packages.hachoir.dist
+- python314Packages.mitmproxy
+- python314Packages.mitmproxy.dist
+- python314Packages.nomadnet
+- python314Packages.nomadnet.dist
+- python314Packages.pijuice
+- python314Packages.pijuice.dist
+- python314Packages.pudb
+- python314Packages.pudb.dist
+- python314Packages.python-openzwave
+- python314Packages.python-openzwave.dist
+- python314Packages.recline
+- python314Packages.recline.dist
+- python314Packages.term-image
+- python314Packages.term-image.dist
+- python314Packages.upass
+- python314Packages.upass.dist
+- python314Packages.urwid
+- python314Packages.urwid-readline
+- python314Packages.urwid-readline.dist
+- python314Packages.urwid-satext
+- python314Packages.urwid-satext.dist
+- python314Packages.urwid.dist
+- python314Packages.urwidgets
+- python314Packages.urwidgets.dist
+- python314Packages.urwidtrees
+- python314Packages.urwidtrees.dist
 - qemu-python-utils
 - qemu-python-utils.dist
 - s-tui
@@ -138,6 +136,8 @@ Commit: `f6eb2cc890cae8e64d9f7aa15b8f922d08700760`
 - urlscan.dist
 - vit
 - vit.dist
+- wapiti
+- wapiti.dist
 - wikicurses
 - wikicurses.dist
 - wikicurses.man
@@ -146,49 +146,27 @@ Commit: `f6eb2cc890cae8e64d9f7aa15b8f922d08700760`
 
 Error logs: `x86_64-linux`
 
-mitmproxy
-<pre>adding &#x27;mitmproxy/utils/pyinstaller/hook-mitmproxy.py&#x27;
-adding &#x27;mitmproxy/utils/pyinstaller/hook-mitmproxy.tools.web.py&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/licenses/LICENSE&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/METADATA&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/WHEEL&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/entry_points.txt&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/top_level.txt&#x27;
-adding &#x27;mitmproxy-12.2.1.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built mitmproxy-12.2.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/mitmproxy-12.2.1...OK
-Repacking wheel as ./mitmproxy-12.2.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for mitmproxy-12.2.1-py3-none-any.whl
-  - urwid&lt;=3.0.3,&gt;=2.6.14 not satisfied by version 3.0.4</pre>
-
-pq-cli
-<pre>Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-The &quot;poetry.dev-dependencies&quot; section is deprecated and will be removed in a future version. Use &quot;poetry.group.dev.dependencies&quot; instead.
-Successfully built pqcli-1.0.2-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/pqcli-1.0.2...OK
-Repacking wheel as ./pqcli-1.0.2-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pqcli-1.0.2-py3-none-any.whl
-  - urwid&lt;3.0.0,&gt;=2.1.2 not satisfied by version 3.0.4</pre>
+python314Packages.python-fx
+<pre>    return _signature_from_callable(obj, sigcls=cls,
+                                    follow_wrapper_chains=follow_wrapped,
+                                    globals=globals, locals=locals, eval_str=eval_str,
+                                    annotation_format=annotation_format)
+  File &quot;/nix/store/hd3h6gjpy7pf5himwf8sfqb3108pz5ld-python3-3.14.2/lib/python3.14/inspect.py&quot;, line 2511, in _signature_from_callable
+    return _signature_from_function(sigcls, obj,
+                                    skip_bound_arg=skip_bound_arg,
+                                    globals=globals, locals=locals, eval_str=eval_str,
+                                    annotation_format=annotation_format)
+  File &quot;/nix/store/hd3h6gjpy7pf5himwf8sfqb3108pz5ld-python3-3.14.2/lib/python3.14/inspect.py&quot;, line 2334, in _signature_from_function
+    annotations = get_annotations(func, globals=globals, locals=locals, eval_str=eval_str,
+                                  format=annotation_format)
+  File &quot;/nix/store/hd3h6gjpy7pf5himwf8sfqb3108pz5ld-python3-3.14.2/lib/python3.14/annotationlib.py&quot;, line 957, in get_annotations
+    ann = _get_dunder_annotations(obj)
+  File &quot;/nix/store/hd3h6gjpy7pf5himwf8sfqb3108pz5ld-python3-3.14.2/lib/python3.14/annotationlib.py&quot;, line 1137, in _get_dunder_annotations
+    ann = getattr(obj, &quot;__annotations__&quot;, None)
+  File &quot;/nix/store/h2wfbm6x6vlhppnznqvnv38pf98bssdf-python3.14-python-fx-0.3.2/lib/python3.14/site-packages/pyfx/model/common/jsonpath/JSONPathListener.py&quot;, line 106, in __annotate__
+    def exitFieldAccessor(self, ctx:JSONPathParser.FieldAccessorContext):
+                                    ^^^^^^^^^^^^^^
+NameError: name &#x27;JSONPathParser&#x27; is not defined</pre>
 
 shrinkray
 <pre>  /nix/store/slhpx9glq7vl99bwi93bgrhn3syv98s1-python3-3.13.11/lib/python3.13/inspect.py:1020: DeprecationWarning: urwid.treetools is moved to urwid.widget.treetools
@@ -210,7 +188,7 @@ shrinkray
 =========================== short test summary info ============================
 ERROR tests/test_main.py
 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-======================== 24 warnings, 1 error in 5.20s =========================</pre>
+======================== 24 warnings, 1 error in 3.23s =========================</pre>
 
 todoman
 <pre>tests/test_cli.py::test_two_events
@@ -232,7 +210,7 @@ tests/test_cli.py::test_two_events
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 FAILED tests/test_ui.py::test_todo_editor_list - AttributeError: &#x27;bool&#x27; object has no attribute &#x27;name&#x27;
-= 1 failed, 174 passed, 6 skipped, 10 deselected, 3 xfailed, 24 warnings in 4.81s =</pre>
+= 1 failed, 174 passed, 6 skipped, 10 deselected, 3 xfailed, 24 warnings in 4.49s =</pre>
 
 world-wall-clock
 <pre>tests/test_wwclock.py::TestAppScreenshotRun::test_run_app
@@ -254,4 +232,4 @@ tests/test_wwclock.py::TestAppScreenshotRun::test_run_app
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
 FAILED tests/test_wwclock.py::TestAppScreenshotRun::test_run_app - io.UnsupportedOperation: redirected stdin is pseudofile, has no fileno()
-================== 1 failed, 15 passed, 24 warnings in 0.56s ===================</pre>
+================== 1 failed, 15 passed, 24 warnings in 0.46s ===================</pre>
