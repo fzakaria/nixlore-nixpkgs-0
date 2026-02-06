@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bdesham" <bdesham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] home-assistant: 2026.1.3 -> 2026.2.0
-Date: Thu, 05 Feb 2026 23:54:02 +0000
-Message-ID: <486830.c3857035767@nixpkgs.nixlore.dev>
-In-Reply-To: <486830@nixpkgs.nixlore.dev>
-References: <486830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.58.5 -> 0.59.1
+Date: Fri, 06 Feb 2026 00:04:17 +0000
+Message-ID: <486915.r3760044412@nixpkgs.nixlore.dev>
+In-Reply-To: <486915@nixpkgs.nixlore.dev>
+References: <486915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486830#issuecomment-3857035767
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486915#pullrequestreview-3760044412
+X-GitHub-Login: bdesham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've noticed a new warning with this:
+Approved.
 
-https://github.com/user-attachments/assets/7288765d-0d50-4796-bc4b-de87e8dce93f
+Works for me on macOS 👍
 
-https://github.com/NixOS/nixpkgs/blob/96bc8fec15133d6056410ed3abae2fb9419fb545/nixos/modules/services/home-automation/home-assistant.nix#L440
+Reviewed-by: bdesham <bdesham@users.noreply.github.com>
