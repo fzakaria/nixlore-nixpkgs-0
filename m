@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 8.0.9 -> 8.1.1
-Date: Fri, 06 Feb 2026 02:20:37 +0000
-Message-ID: <480759.closed.1770344437@nixpkgs.nixlore.dev>
-In-Reply-To: <480759@nixpkgs.nixlore.dev>
-References: <480759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpp: 10.3.2 -> 10.4.1
+Date: Fri, 06 Feb 2026 09:23:30 +0000
+Message-ID: <480611.c3859035906@nixpkgs.nixlore.dev>
+In-Reply-To: <480611@nixpkgs.nixlore.dev>
+References: <480611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480759
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480611#issuecomment-3859035906
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
