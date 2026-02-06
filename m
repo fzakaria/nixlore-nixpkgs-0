@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] lomiri-qt6: init
-Date: Thu, 05 Feb 2026 12:29:17 +0000
-Message-ID: <467662.c3853342120@nixpkgs.nixlore.dev>
-In-Reply-To: <467662@nixpkgs.nixlore.dev>
-References: <467662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.60.0 -> 1.64.0
+Date: Fri, 06 Feb 2026 15:52:47 +0000
+Message-ID: <467821.merged.1770393167@nixpkgs.nixlore.dev>
+In-Reply-To: <467821@nixpkgs.nixlore.dev>
+References: <467821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467662#issuecomment-3853342120
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467821
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working on removing qt5 webengine in https://github.com/NixOS/nixpkgs/pull/480196, would be good to have morph migrated away
+Merged into master as bb7dd4d80c79d076900fafe21fe36239b2e86a4a.
