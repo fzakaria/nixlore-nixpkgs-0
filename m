@@ -1,32 +1,40 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwarf-fortress-packages.themes.*: set pname and version
-Date: Fri, 06 Feb 2026 15:36:43 +0000
-Message-ID: <487656.patch.3fc5010de925@nixpkgs.nixlore.dev>
-In-Reply-To: <487656@nixpkgs.nixlore.dev>
-References: <487656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sail-riscv: migrate to by-name, modernize derivation
+Date: Fri, 06 Feb 2026 15:38:06 +0000
+Message-ID: <487654.c3861102131@nixpkgs.nixlore.dev>
+In-Reply-To: <487654@nixpkgs.nixlore.dev>
+References: <487654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487656/commits/3fc5010de925fb7e508baca4c96a26fea298066e
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487654#issuecomment-3861102131
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/dwarf-fortress/themes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/dwarf-fortress/themes/default.nix b/pkgs/games/dwarf-fortress/themes/default.nix
-index 890b9a19dd5e..0c89c9cfa339 100644
---- a/pkgs/games/dwarf-fortress/themes/default.nix
-+++ b/pkgs/games/dwarf-fortress/themes/default.nix
-@@ -14,7 +14,8 @@ listToAttrs (
-   map (v: {
-     inherit (v) name;
-     value = fetchFromGitHub {
--      name = "${v.name}-theme-${v.version}";
-+      pname = v.name;
-+      version = v.version;
-       owner = "DFgraphics";
-       repo = v.name;
-       rev = v.version;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487654`
+Commit: [`fd95e4aae98f0ddf7db98398fd3380817dbd3fa0`](https://github.com/NixOS/nixpkgs/commit/fd95e4aae98f0ddf7db98398fd3380817dbd3fa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fd95e4aae98f0ddf7db98398fd3380817dbd3fa0..pull/487654/head))
+Merge: [`f5fe2e66a2dd44a755a6575877432393718f7e12`](https://github.com/NixOS/nixpkgs/commit/f5fe2e66a2dd44a755a6575877432393718f7e12)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/21756108685
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
