@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myanon: 0.7 -> 0.8.1
-Date: Fri, 06 Feb 2026 19:50:40 +0000
-Message-ID: <487736.patch.f72d26becb31@nixpkgs.nixlore.dev>
-In-Reply-To: <487736@nixpkgs.nixlore.dev>
-References: <487736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlcompressor: 0.3.1 -> 0.4.0
+Date: Fri, 06 Feb 2026 19:51:01 +0000
+Message-ID: <487718.c3862283285@nixpkgs.nixlore.dev>
+In-Reply-To: <487718@nixpkgs.nixlore.dev>
+References: <487718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487736/commits/f72d26becb316665ee217986c2a9b2f64a959a6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487718#issuecomment-3862283285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myanon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/pkgs/by-name/my/myanon/package.nix b/pkgs/by-name/my/myanon/package.nix
-index da604d1aadea..4ee77b11a39f 100644
---- a/pkgs/by-name/my/myanon/package.nix
-+++ b/pkgs/by-name/my/myanon/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "myanon";
--  version = "0.7";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "ppomes";
-     repo = "myanon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pbClzLj9b4ZsehjSXwJjPlxpT6tlKcsZfEEfXVstlnA=";
-+    hash = "sha256-HOWwFdNFfebjWcmADyGVFMQ00sLp+ykk9ZCYI9grYWY=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
