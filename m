@@ -1,28 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stable-diffusion-cpp-vulkan: master-475-2efd199 -> master-492-f957fa3
-Date: Fri, 06 Feb 2026 12:24:03 +0000
-Message-ID: <486190.c3860138271@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 12:29:07 +0000
+Message-ID: <486190.merged.1770380947@nixpkgs.nixlore.dev>
 In-Reply-To: <486190@nixpkgs.nixlore.dev>
 References: <486190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486190#issuecomment-3860138271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486190
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adrlau wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: adrlau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: adrlau is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as 62eb125e3b45567995ff13e454a54796e168785a.
