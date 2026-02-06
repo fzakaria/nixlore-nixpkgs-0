@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/68] cabal-cli: refactor
-Date: Fri, 06 Feb 2026 21:29:42 +0000
-Message-ID: <487760.patch.24898c6c4f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/68] cargo-mobile2: refactor
+Date: Fri, 06 Feb 2026 21:29:43 +0000
+Message-ID: <487760.patch.0cebd281a724@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/24898c6c4f4839befa0790ffb0984affca8319f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/0cebd281a7244b7552e6983d94c208e916639673
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/ca/cabal-cli/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/by-name/ca/cargo-mobile2/package.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cabal-cli/package.nix b/pkgs/by-name/ca/cabal-cli/package.nix
-index 11cb241ad18f..1ef0362a8e9b 100644
---- a/pkgs/by-name/ca/cabal-cli/package.nix
-+++ b/pkgs/by-name/ca/cabal-cli/package.nix
-@@ -4,17 +4,14 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ca/cargo-mobile2/package.nix b/pkgs/by-name/ca/cargo-mobile2/package.nix
+index d7d8b6830443..ecb7bddbd8fc 100644
+--- a/pkgs/by-name/ca/cargo-mobile2/package.nix
++++ b/pkgs/by-name/ca/cargo-mobile2/package.nix
+@@ -8,16 +8,14 @@
+   makeWrapper,
  }:
  
 -let
--  version = "15.0.2";
-+buildNpmPackage (finalAttrs: {
-   pname = "cabal-cli";
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-mobile2";
+   version = "0.22.2";
 -in
--buildNpmPackage {
--  inherit version pname;
-+  version = "15.0.2";
- 
+-rustPlatform.buildRustPackage {
+-  inherit pname version;
++
    src = fetchFromGitHub {
-     owner = "cabal-club";
-     repo = "cabal-cli";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-DZ+F+pgPc8WuiBhLgxNO5es5lA996fJdvZyg6QjfrHg=";
+     owner = "tauri-apps";
+     repo = "cargo-mobile2";
+-    rev = "cargo-mobile2-v${version}";
++    rev = "cargo-mobile2-v${finalAttrs.version}";
+     hash = "sha256-pSp7w823Jjjg0PEnCc7jVLBbOgvR7JAjtD8OK5voC0A=";
    };
  
-@@ -30,4 +27,4 @@ buildNpmPackage {
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ kototama ];
+@@ -27,12 +25,6 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-aci1QF/O2J6Yix4UkxPCVW+c+xoqm7AvdhlkF7y1GqA=";
+ 
+-  preBuild = ''
+-    mkdir -p $out/share/
+-    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
+-    export CARGO_HOME=$out/share/
+-  '';
+-
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [
+     pkg-config
+@@ -40,6 +32,12 @@ rustPlatform.buildRustPackage {
+     makeWrapper
+   ];
+ 
++  preBuild = ''
++    mkdir -p $out/share/
++    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
++    export CARGO_HOME=$out/share/
++  '';
++
+   preFixup = ''
+     for bin in $out/bin/cargo-*; do
+       wrapProgram $bin \
+@@ -56,4 +54,4 @@ rustPlatform.buildRustPackage {
+     ];
+     maintainers = with lib.maintainers; [ happysalada ];
    };
 -}
 +})
