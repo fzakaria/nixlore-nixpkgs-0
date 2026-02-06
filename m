@@ -1,27 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] smithy-cli: init at version 1.67.0
-Date: Fri, 06 Feb 2026 13:47:19 +0000
-Message-ID: <486815.rc2774236913@nixpkgs.nixlore.dev>
-In-Reply-To: <486815.patch.ccfdecd136ba@nixpkgs.nixlore.dev>
-References: <486815@nixpkgs.nixlore.dev> <486815.patch.ccfdecd136ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
+Date: Fri, 06 Feb 2026 13:54:43 +0000
+Message-ID: <486589.rc2774273852@nixpkgs.nixlore.dev>
+In-Reply-To: <486589.rc2765480890@nixpkgs.nixlore.dev>
+References: <486589@nixpkgs.nixlore.dev> <486589.rc2765480890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815#discussion_r2774236913
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2774273852
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
-> @@ -0,0 +1,115 @@
+> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  fetchzip,
-> +  jdk17,
-> +  testers,
-> +  runCommand,
-> +  writeText,
-> +}:
+> +  {
+> +    pname = "forgejo-mcp";
+> +    version = "2.8.0";
 > +
-> +let
+> +    src = fetchFromCodeberg {
+> +      owner = "goern";
+> +      repo = "forgejo-mcp";
+> +      rev = tag;
 
-I believe it could be easily put into mkDerivation as it could be overrided.
+Now there are two voices so I change it
