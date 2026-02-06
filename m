@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/68] wl-kbptr: refactor
-Date: Fri, 06 Feb 2026 21:30:39 +0000
-Message-ID: <487760.patch.071b541b996d@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/68] xenon: refactor
+Date: Fri, 06 Feb 2026 21:30:40 +0000
+Message-ID: <487760.patch.1eda8362dab2@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/071b541b996d65f7d71667e866ae02206d876154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/1eda8362dab2f567afa72bd62514fb84d98af982
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/wl/wl-kbptr/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/xe/xenon/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wl/wl-kbptr/package.nix b/pkgs/by-name/wl/wl-kbptr/package.nix
-index 99acf8635be1..11e58ed2b897 100644
---- a/pkgs/by-name/wl/wl-kbptr/package.nix
-+++ b/pkgs/by-name/wl/wl-kbptr/package.nix
-@@ -14,16 +14,14 @@
-   wayland-protocols,
-   wayland-scanner,
+diff --git a/pkgs/by-name/xe/xenon/package.nix b/pkgs/by-name/xe/xenon/package.nix
+index 4436e2cb4fcd..2aa902a11f11 100644
+--- a/pkgs/by-name/xe/xenon/package.nix
++++ b/pkgs/by-name/xe/xenon/package.nix
+@@ -4,17 +4,13 @@
+   python3,
  }:
+ 
 -let
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wl-kbptr";
-   version = "0.4.1";
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "xenon";
+   version = "0.9.3";
 -in
--stdenv.mkDerivation {
+-python3.pkgs.buildPythonApplication {
+-
 -  inherit pname version;
-+
-   src = fetchFromGitHub {
-     owner = "moverest";
-     repo = "wl-kbptr";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Z0ECLxkJChGe2ggwFRuKJj+J6+KcTAlZclqdvBzZDzs=";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-SnU42LoIql15BV+z4LI5PAvW19FqSrD83vAu8fEKQ/o=";
    };
  
-@@ -56,7 +54,7 @@ stdenv.mkDerivation {
-   meta = {
-     homepage = "https://github.com/moverest/wl-kbptr";
-     description = "Control the mouse pointer with the keyboard on Wayland";
--    changelog = "https://github.com/moverest/wl-kbptr/releases/tag/v${version}";
-+    changelog = "https://github.com/moverest/wl-kbptr/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3;
-     mainProgram = "wl-kbptr";
-     maintainers = [
-@@ -65,4 +63,4 @@ stdenv.mkDerivation {
-     ];
-     inherit (wayland.meta) platforms;
+@@ -37,4 +33,4 @@ python3.pkgs.buildPythonApplication {
+     maintainers = with lib.maintainers; [ jfvillablanca ];
+     mainProgram = "xenon";
    };
 -}
 +})
