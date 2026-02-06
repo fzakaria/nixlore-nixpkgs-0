@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.285.0 -> 0.287.0
-Date: Fri, 06 Feb 2026 07:27:57 +0000
-Message-ID: <487528.c3858505083@nixpkgs.nixlore.dev>
-In-Reply-To: <487528@nixpkgs.nixlore.dev>
-References: <487528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chore: update claude code to 2.1.32
+Date: Fri, 06 Feb 2026 07:32:25 +0000
+Message-ID: <487413.c3858530190@nixpkgs.nixlore.dev>
+In-Reply-To: <487413@nixpkgs.nixlore.dev>
+References: <487413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487528#issuecomment-3858505083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487413#issuecomment-3858530190
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taranarmo wants to merge this PR.
+Hey @0kenx thanks for helping out.  FYI there is an hint on how to make your lief easier updating:  https://github.com/NixOS/nixpkgs/blob/9b44c7098d23cc896cf863758f5bf79e1880fc88/pkgs/by-name/cl/claude-code/package.nix#L1-L4
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: taranarmo is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Also, we like to upgrade claude-code, claude-code-bin and the vscode plugin in lockstep, as for example #487547 would do
