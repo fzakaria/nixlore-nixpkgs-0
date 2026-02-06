@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store-frontend: 2.16.11 -> 2.16.12
-Date: Fri, 06 Feb 2026 05:01:50 +0000
-Message-ID: <486987.c3857991015@nixpkgs.nixlore.dev>
-In-Reply-To: <486987@nixpkgs.nixlore.dev>
-References: <486987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sub-store: 2.21.15 -> 2.21.19
+Date: Fri, 06 Feb 2026 05:01:53 +0000
+Message-ID: <486988.c3857991283@nixpkgs.nixlore.dev>
+In-Reply-To: <486988@nixpkgs.nixlore.dev>
+References: <486988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486987#issuecomment-3857991015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486988#issuecomment-3857991283
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
