@@ -1,76 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.3.5 -> 1.3.6
-Date: Fri, 06 Feb 2026 13:51:46 +0000
-Message-ID: <487618.c3860609005@nixpkgs.nixlore.dev>
-In-Reply-To: <487618@nixpkgs.nixlore.dev>
-References: <487618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crush: 0.39.2 -> 0.39.3
+Date: Fri, 06 Feb 2026 13:53:16 +0000
+Message-ID: <487619.r3763245870@nixpkgs.nixlore.dev>
+In-Reply-To: <487619@nixpkgs.nixlore.dev>
+References: <487619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487618#issuecomment-3860609005
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487619#pullrequestreview-3763245870
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 487618`
-Commit: `42481b1dec5956ff6589c4be342979eb2d95571b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-- python314Packages.oelint-data
-- python314Packages.oelint-data.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-- python314Packages.oelint-data
-- python314Packages.oelint-data.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-- python314Packages.oelint-data
-- python314Packages.oelint-data.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- oelint-adv
-- oelint-adv.dist
-- python313Packages.oelint-data
-- python313Packages.oelint-data.dist
-- python314Packages.oelint-data
-- python314Packages.oelint-data.dist
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
