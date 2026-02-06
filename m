@@ -1,42 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libsoup: libsoup: arbitrary code execution via stack-based buffer overflow in ntlm authentication
-Date: Fri, 06 Feb 2026 08:29:55 +0000
-Message-ID: <487561@nixpkgs.nixlore.dev>
+Subject: Collabora Online vulnerable to Authorization Bypass
+Date: Fri, 06 Feb 2026 08:29:57 +0000
+Message-ID: <487562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487562
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-0719](https://nvd.nist.gov/vuln/detail/CVE-2026-0719)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0134)
-- affected package maintainers: cc @hedning, @bobby285271, @dasj19, @lovek323, @7c6f434c, @jtojnar
+- [CVE-2026-23623](https://nvd.nist.gov/vuln/detail/CVE-2026-23623)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0135)
+- affected package maintainers: cc @xzfc
 
 ## Description
 
-A flaw was found in libsoup's NTLM (NT LAN Manager) authentication module. When NTLM authentication is enabled, a local attacker can exploit a stack-based buffer overflow vulnerability in the md4sum() function. This allows the attacker to overwrite adjacent memory, which may result in arbitrary code execution with the privileges of the affected application.
+Collabora Online is a collaborative online office suite based on LibreOffice technology. Prior to Collabora Online Development Edition version 25.04.08.2 and prior to Collabora Online versions 23.05.20.1, 24.04.17.3, and 25.04.7.5, a user with view-only rights and no download privileges can obtain a local copy of a shared file. Although there are no corresponding buttons in the interface, pressing Ctrl+Shift+S initiates the file download process. This allows the user to bypass the access restrictions and leads to unauthorized data retrieval. This issue has been patched in Collabora Online Development Edition version 25.04.08.2 and Collabora Online versions 23.05.20.1, 24.04.17.3, and 25.04.7.5.
 
-CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
 - CVSS version: 3.1
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 
 Affected packages
-- `libsoup_3` (3.6.5@nixos-25.11, 3.6.5@nixos-unstable)
-- `libsoup_2_4` (2.74.3@nixos-25.11, 2.74.3@nixos-unstable)
+- `collabora-online` (24.04.13-2@nixos-25.11, 24.04.13-2@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream issue: https://gitlab.gnome.org/GNOME/libsoup/-/issues/477
+Upstream advisory: https://github.com/CollaboraOnline/online/security/advisories/GHSA-68v6-r6qq-mmq2
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487561
+GitHub: https://github.com/NixOS/nixpkgs/issues/487562
