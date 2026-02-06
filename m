@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] inputplumber: 0.68.0 -> 0.69.0
-Date: Fri, 06 Feb 2026 18:55:28 +0000
-Message-ID: <478675.merged.1770404128@nixpkgs.nixlore.dev>
-In-Reply-To: <478675@nixpkgs.nixlore.dev>
-References: <478675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linenoise: 1.0-34-g93b2db9 -> 2.0
+Date: Fri, 06 Feb 2026 19:37:27 +0000
+Message-ID: <478673.merged.1770406647@nixpkgs.nixlore.dev>
+In-Reply-To: <478673@nixpkgs.nixlore.dev>
+References: <478673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478675
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478673
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as ace35168ed34e6eb8fe3191569fc8816e9793aeb.
+Merged into master as 4bc1a0693361e9c1a534f08e68be1e64f16e6c8b.
