@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] troubadix: 26.1.0 -> 26.2.0
-Date: Fri, 06 Feb 2026 22:08:37 +0000
-Message-ID: <487693.merged.1770415717@nixpkgs.nixlore.dev>
-In-Reply-To: <487693@nixpkgs.nixlore.dev>
-References: <487693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoman: disable failing test
+Date: Fri, 06 Feb 2026 22:09:01 +0000
+Message-ID: <487589.c3862775239@nixpkgs.nixlore.dev>
+In-Reply-To: <487589@nixpkgs.nixlore.dev>
+References: <487589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487693
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487589#issuecomment-3862775239
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0918e6c1773818823a97f0b19de9e8670487cc29.
+> Furthermore the test runs again with urwid 3.0.5
+
+I'll revert this PR in https://github.com/NixOS/nixpkgs/pull/487674.
