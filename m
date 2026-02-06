@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/68] stylance-cli: refactor
-Date: Fri, 06 Feb 2026 21:30:27 +0000
-Message-ID: <487760.patch.558c43c0903c@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/68] surrealdb-migrations: refactor
+Date: Fri, 06 Feb 2026 21:30:28 +0000
+Message-ID: <487760.patch.209dec484bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/558c43c0903ce59902cfc2a00669c60c13885551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/209dec484bc650a620edca3a54003dd1b5f8dbdd
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/st/stylance-cli/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/by-name/su/surrealdb-migrations/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/st/stylance-cli/package.nix b/pkgs/by-name/st/stylance-cli/package.nix
-index 33af631b3b43..a4e932c99f06 100644
---- a/pkgs/by-name/st/stylance-cli/package.nix
-+++ b/pkgs/by-name/st/stylance-cli/package.nix
-@@ -4,15 +4,13 @@
-   fetchCrate,
-   versionCheckHook,
+diff --git a/pkgs/by-name/su/surrealdb-migrations/package.nix b/pkgs/by-name/su/surrealdb-migrations/package.nix
+index 025b8b6c1ea3..b20012747b20 100644
+--- a/pkgs/by-name/su/surrealdb-migrations/package.nix
++++ b/pkgs/by-name/su/surrealdb-migrations/package.nix
+@@ -7,17 +7,14 @@
+   nix-update-script,
  }:
+ 
 -let
-+
 +rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stylance-cli";
-   version = "0.7.4";
+   pname = "surrealdb-migrations";
+   version = "2.4.0";
 -in
 -rustPlatform.buildRustPackage {
 -  inherit pname version;
  
-   src = fetchCrate {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-lGgKmNqZ0nflVAM3GMDwGgxnXyLCqVz1bTUsvabXmj8=";
+   src = fetchFromGitHub {
+     owner = "Odonno";
+     repo = "surrealdb-migrations";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-eeIXbpfXZ91XcQ+4T76BGZU0Ron5dAf2pUAvLj9nEok=";
    };
  
-@@ -26,8 +24,8 @@ rustPlatform.buildRustPackage {
-     description = "Library and cli tool for working with scoped CSS in rust";
-     mainProgram = "stylance";
-     homepage = "https://github.com/basro/stylance-rs";
--    changelog = "https://github.com/basro/stylance-rs/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/basro/stylance-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ dav-wolff ];
+@@ -59,4 +56,4 @@ rustPlatform.buildRustPackage {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ happysalada ];
    };
 -}
 +})
