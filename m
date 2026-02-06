@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chickenPackages_4.egg2nix: set pname instead of name
-Date: Fri, 06 Feb 2026 18:49:21 +0000
-Message-ID: <486698.c3862049525@nixpkgs.nixlore.dev>
-In-Reply-To: <486698@nixpkgs.nixlore.dev>
-References: <486698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] knot-resolver-manager_6: 6.1.0 -> 6.2.0
+Date: Fri, 06 Feb 2026 18:52:37 +0000
+Message-ID: <486905.merged.1770403957@nixpkgs.nixlore.dev>
+In-Reply-To: <486905@nixpkgs.nixlore.dev>
+References: <486905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486698#issuecomment-3862049525
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486905
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a patch to egg2nix to make it support pname and version
+Merged into staging-next-25.11 as 0f685078f85ceb83ed2c0f9bc5f6ba1d4a14db8e.
