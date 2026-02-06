@@ -1,8 +1,8 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yamlscript: 0.2.8 -> 0.2.9
-Date: Fri, 06 Feb 2026 02:28:17 +0000
-Message-ID: <487496.closed.1770344897@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 02:28:26 +0000
+Message-ID: <487496.reopened.1770344906@nixpkgs.nixlore.dev>
 In-Reply-To: <487496@nixpkgs.nixlore.dev>
 References: <487496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
