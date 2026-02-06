@@ -1,56 +1,43 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tests are flaky if virtualisation.interfaces.enp0s3 is set
-Date: Fri, 06 Feb 2026 04:39:22 +0000
-Message-ID: <487520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.39.0 -> 2.41.0
+Date: Fri, 06 Feb 2026 04:40:13 +0000
+Message-ID: <487517.c3857915827@nixpkgs.nixlore.dev>
+In-Reply-To: <487517@nixpkgs.nixlore.dev>
+References: <487517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487520
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487517#issuecomment-3857915827
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following flake contains two flaky tests (`oftenTimeout` and `oftenTimeoutSystemdInitrd`) and two non-flaky tests (`goodUseNetworkd` and `goodAnotherName`).  When run multiple times, the two flaky tests often timeout.
+## `nixpkgs-review` result
 
-Comparing `oftenTimeout` and `goodAnotherName`, we find that `enp0s3` is flaky but `enp1s3` is not, which is quite unexpected and interesting.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-# flake.nix
-{
-  description = "Minimal reproducible example of flaky virtualisation.interfaces.enp0s3";
-  # 2026-02-05
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/00c21e4c93d963c50d4c0c89bfa84ed6e0694df2";
-  outputs =
-    { nixpkgs, self }:
-    let
-      system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
-      mkTest =
-        interface: useNetworkd: useSystemdInitrd:
-        pkgs.testers.runNixOSTest {
-          name = "ifname";
-          nodes.machine = {
-            networking.useNetworkd = useNetworkd;
-            boot.initrd.systemd.enable = useSystemdInitrd;
-            virtualisation.interfaces.${interface} = {
-              vlan = 1;
-              assignIP = true;
-            };
-          };
-          testScript = ''machine.wait_for_unit("multi-user.target", timeout=60)'';
-        };
-    in
-    {
-      packages.${system} = {
-        default = self.packages.${system}.oftenTimeout;
-        oftenTimeout = mkTest "enp0s3" false false;
-        oftenTimeoutSystemdInitrd = mkTest "enp0s3" false true;
-        goodUseNetworkd = mkTest "enp0s3" true false;
-        goodAnotherName = mkTest "enp1s3" false false;
-      };
-    };
-}
-```
+Command: `nixpkgs-review pr 487517`
+Commit: `c5471cac3f8eb81b3c74bb6c73b999136e571e18`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/487520
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- arcanechat-tui
+- arcanechat-tui.dist
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat-rpc-client.dist
+- python313Packages.deltachat.dist
+- python313Packages.deltachat2
+- python313Packages.deltachat2.dist
+- python314Packages.deltachat
+- python314Packages.deltachat-rpc-client
+- python314Packages.deltachat-rpc-client.dist
+- python314Packages.deltachat.dist
+- python314Packages.deltachat2
+- python314Packages.deltachat2.dist
