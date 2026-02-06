@@ -1,17 +1,28 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Fri, 06 Feb 2026 01:26:43 +0000
-Message-ID: <487341.c3857315490@nixpkgs.nixlore.dev>
-In-Reply-To: <487341@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.184.0 -> 3.185.1
+Date: Fri, 06 Feb 2026 01:29:24 +0000
+Message-ID: <487381.c3857326244@nixpkgs.nixlore.dev>
+In-Reply-To: <487381@nixpkgs.nixlore.dev>
+References: <487381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-3857315490
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487381#issuecomment-3857326244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still trying to get `pyxdia` working on aarch64-darwin, but I'm marking it as broken for the time being. There is no loss in functionality for cle/angr as we weren't building it at all before.
+@aaronjheng wants to merge this PR.
 
-Also, do you know of a way to avoid using the python package in the current directory (for pytest) instead of changing directories?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
