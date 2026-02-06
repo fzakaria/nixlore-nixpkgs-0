@@ -1,35 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.xarray: disable failing tests
-Date: Fri, 06 Feb 2026 16:13:57 +0000
-Message-ID: <487673.patch.0871428740c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.testresources: disable failing tests
+Date: Fri, 06 Feb 2026 16:13:58 +0000
+Message-ID: <487673.patch.a660d5c4db50@nixpkgs.nixlore.dev>
 In-Reply-To: <487673@nixpkgs.nixlore.dev>
 References: <487673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/0871428740c879a3eef0f399e8265ab6947df500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/a660d5c4db5028926a9753381f87021ba318dbf6
 X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xarray/default.nix | 6 ++++++
+ pkgs/development/python-modules/testresources/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index 5b501200dc82..bba1c51cc8a5 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -101,6 +101,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/testresources/default.nix b/pkgs/development/python-modules/testresources/default.nix
+index cb8d8458141c..7461c0f77dae 100644
+--- a/pkgs/development/python-modules/testresources/default.nix
++++ b/pkgs/development/python-modules/testresources/default.nix
+@@ -36,6 +36,12 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
 +  disabledTestPaths = [
-+    "xarray/tests/test_dataarray.py::TestDataArray::test_curvefit_helpers" # Failed: DID NOT RAISE <class 'ValueError'>
-+    "xarray/tests/test_duck_array_ops.py::test_extension_array_attr" # NotImplementedError: (CategoricalDtype(categories=['cat1', 'cat2', 'cat3'],...
-+    "xarray/tests/test_variable.py::TestIndexVariable::test_concat_periods" # ValueError: Could not convert <xarray.IndexVariable 't' (t: 5)> Size: 40B
++    # imports fixtures.test.helpers, but fixtures does not install tests anymore
++    # https://github.com/testing-cabal/fixtures/commit/349afbb1ec7dde2e472b4563025660a35e595153
++    "testresources/tests/test_test_resource.py"
 +  ];
 +
-   pythonImportsCheck = [ "xarray" ];
+   env.PBR_VERSION = version;
  
    meta = {
