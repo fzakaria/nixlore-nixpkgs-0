@@ -1,15 +1,17 @@
-From: "kadaan" <kadaan@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: 1.12.0 -> 1.13.0
-Date: Fri, 06 Feb 2026 17:12:24 +0000
-Message-ID: <487076.closed.1770397944@nixpkgs.nixlore.dev>
-In-Reply-To: <487076@nixpkgs.nixlore.dev>
-References: <487076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
+Date: Fri, 06 Feb 2026 17:15:18 +0000
+Message-ID: <487497.c3861647045@nixpkgs.nixlore.dev>
+In-Reply-To: <487497@nixpkgs.nixlore.dev>
+References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487076
-X-GitHub-Login: kadaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3861647045
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'd much prefer something like that (hence why I just approved and left this one open without merging so others could chime in). I tried doing a compile of a minimal systemd with cryptsetup and ended up with multiple cryptsetups in the closure, leading me to believe something like `opengl-driver` was necessary.
+
+If we can do this without either occurring, it would be much better.
