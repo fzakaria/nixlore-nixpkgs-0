@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneDNN: 3.10.2 -> 3.11
-Date: Fri, 06 Feb 2026 22:38:32 +0000
-Message-ID: <487778.patch.8fcbeda069c9@nixpkgs.nixlore.dev>
-In-Reply-To: <487778@nixpkgs.nixlore.dev>
-References: <487778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] nixos/captive-browser: remove the udhcpc wrapper unless required
+Date: Fri, 06 Feb 2026 22:40:00 +0000
+Message-ID: <487779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487778/commits/8fcbeda069c9ea4c1f828463fe83ed563aef7801
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487779
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/on/oneDNN/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Remove the udhcpc setcap wrapper unless required as it allows any user to execute arbitrary commands with the `cap_net_raw` capability. Additionally, if it *is* required, warn the user and explain how they can avoid the issue.
 
-diff --git a/pkgs/by-name/on/oneDNN/package.nix b/pkgs/by-name/on/oneDNN/package.nix
-index 927f7e3fce22..8369ecb09a1d 100644
---- a/pkgs/by-name/on/oneDNN/package.nix
-+++ b/pkgs/by-name/on/oneDNN/package.nix
-@@ -11,13 +11,13 @@
- # https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
- stdenv.mkDerivation (finalAttrs: {
-   pname = "oneDNN";
--  version = "3.10.2";
-+  version = "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "oneapi-src";
-     repo = "oneDNN";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/e57voLBNun/2koTF3sEb0Z/nDjCwq9NJVk7TaTSvMY=";
-+    hash = "sha256-QXwgc/f4b6xl8yuzdtjaBHe5Z/gU9fhyVb2KltnkuDc=";
-   };
- 
-   outputs = [
+Mitigates CVE-2026-25740
+
+https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487779
+base-commit: e369c21bb3cca35ae08203401215dec123d06079
