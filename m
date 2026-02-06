@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pantheon.wingpanel-applications-menu: 8.0.3 -> 8.0.4
-Date: Fri, 06 Feb 2026 15:59:19 +0000
-Message-ID: <487668.patch.07b9ac843441@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pantheon.wingpanel-indicator-sound: 8.0.2 -> 8.0.3
+Date: Fri, 06 Feb 2026 15:59:20 +0000
+Message-ID: <487668.patch.8a53625394e8@nixpkgs.nixlore.dev>
 In-Reply-To: <487668@nixpkgs.nixlore.dev>
 References: <487668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487668/commits/07b9ac843441e5925d7624ecf7efa3f41c2bf9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487668/commits/8a53625394e8c25aac0d40f032c018835b142909
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/compare/8.0.3...8.0.4
+https://github.com/elementary/wingpanel-indicator-sound/compare/8.0.2...8.0.3
 ---
- .../wingpanel-indicators/applications-menu/default.nix        | 4 ++--
+ .../pantheon/desktop/wingpanel-indicators/sound/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index 9b3014a34cfb..ff39feb4a5fe 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
+index 438d6091b47e..7250e77e9510 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
+@@ -20,13 +20,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "8.0.3";
-+  version = "8.0.4";
+   pname = "wingpanel-indicator-sound";
+-  version = "8.0.2";
++  version = "8.0.3";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "applications-menu";
+     repo = "wingpanel-indicator-sound";
      tag = version;
--    hash = "sha256-3QdgMnYui3gXYH8dg7yqsQTkwJeVbEwty4herA1aQl0=";
-+    hash = "sha256-wHPdZnHDa9DirjGEfKyAa1jKjYD6aj8QwMZ9KxqLPkM=";
+-    hash = "sha256-a2yl6HKNLo3660OPEp/9AtwpPerLGYD/k8fl+R5ct/g=";
++    hash = "sha256-3naN6qVsAjImFDU4DPR5c/leT8ecGUbbOppmSox4QTk=";
    };
  
-   patches = [
+   nativeBuildInputs = [
