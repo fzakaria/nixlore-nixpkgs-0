@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdotool: 3.20211022.1 -> 4.20260303.1
-Date: Fri, 06 Feb 2026 15:54:20 +0000
-Message-ID: <466719.r3763840701@nixpkgs.nixlore.dev>
-In-Reply-To: <466719@nixpkgs.nixlore.dev>
-References: <466719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-25.11] lowdown: 2.0.2 -> 2.0.4
+Date: Fri, 06 Feb 2026 16:14:04 +0000
+Message-ID: <466660.merged.1770394444@nixpkgs.nixlore.dev>
+In-Reply-To: <466660@nixpkgs.nixlore.dev>
+References: <466660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466719#pullrequestreview-3763840701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466660
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Breaks `spacedrive`.
+Merged into staging-25.11 as 8ba9c3c4b4b018edbdcd56868ed7d6cf744f6b67.
