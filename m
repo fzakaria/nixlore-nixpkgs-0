@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.9.30 -> 0.10.0
-Date: Fri, 06 Feb 2026 01:31:24 +0000
-Message-ID: <487474.c3857335222@nixpkgs.nixlore.dev>
-In-Reply-To: <487474@nixpkgs.nixlore.dev>
-References: <487474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: 1.5.0 -> 1.7.0
+Date: Fri, 06 Feb 2026 01:34:21 +0000
+Message-ID: <487487.c3857346678@nixpkgs.nixlore.dev>
+In-Reply-To: <487487@nixpkgs.nixlore.dev>
+References: <487487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487474#issuecomment-3857335222
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487487#issuecomment-3857346678
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,43 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 487474`
-Commit: `5e84df445c48aee4a8c0cba51ce21dcb379724d7`
+Command: `nixpkgs-review pr 487487`
+Commit: `e6de9f3e3401e0141b10e181dc76ad06c745ed3c`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 32 packages built:
+  :white_check_mark: 1 package built:
 
-- anki
-- anki.doc
-- anki.lib
-- anki.man
-- fromager
-- fromager.dist
-- gcovr
-- gcovr.dist
-- hatch
-- hatch.dist
-- ki
-- ki.dist
-- mistral-vibe
-- mistral-vibe.dist
-- mnemosyne
-- mnemosyne.dist
-- openllm
-- openllm.dist
-- prefect (python313Packages.prefect, python314Packages.prefect)
-- prefect.dist (python313Packages.prefect.dist, python314Packages.prefect.dist)
-- prek
-- python313Packages.bentoml
-- python313Packages.bentoml.dist
-- python313Packages.nox
-- python313Packages.nox.dist
-- python313Packages.uv
-- python313Packages.uv.dist
-- python314Packages.nox
-- python314Packages.nox.dist
-- python314Packages.uv
-- python314Packages.uv.dist
-- uv
+- geist-font
