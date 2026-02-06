@@ -1,29 +1,28 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.uv-build: 0.9.26 -> 0.10.0
-Date: Fri, 06 Feb 2026 13:49:36 +0000
-Message-ID: <487483.c3860596496@nixpkgs.nixlore.dev>
-In-Reply-To: <487483@nixpkgs.nixlore.dev>
-References: <487483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-index: inherit pname, version from nix-index-unwrapped
+Date: Fri, 06 Feb 2026 13:51:03 +0000
+Message-ID: <487345.c3860605368@nixpkgs.nixlore.dev>
+In-Reply-To: <487345@nixpkgs.nixlore.dev>
+References: <487345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487483#issuecomment-3860596496
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487345#issuecomment-3860605368
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` fails due to an unrelated error in `exceptiongroup` on staging.
-```py
-> =================================== FAILURES ===================================
-> ___________________ test_exceptions_mutate_original_sequence ___________________
-> tests/test_exceptions.py:885: in test_exceptions_mutate_original_sequence
->     assert repr(excgrp) == (
-> E   assert "BaseExceptionGroup('foo', [ValueError(1), KeyboardInterrupt()])" == "BaseExceptionGroup('foo', [ValueError(1), KeyboardInterrupt(), KeyError('bar')])"
-> E     
-> E     - BaseExceptionGroup('foo', [ValueError(1), KeyboardInterrupt(), KeyError('bar')])
-> E     ?                                                              -----------------
-> E     + BaseExceptionGroup('foo', [ValueError(1), KeyboardInterrupt()])
+@bennofs wants to merge this PR.
 
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: bennofs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bennofs is a maintainer of all touched packages.
 
-which blocks building the `built-by-uv` package, but `python3Packages.cryptography` builds just fine.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
