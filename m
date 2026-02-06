@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qidi-studio: init at 2.04.01.11
-Date: Fri, 06 Feb 2026 11:34:32 +0000
-Message-ID: <481347.c3859937010@nixpkgs.nixlore.dev>
-In-Reply-To: <481347@nixpkgs.nixlore.dev>
-References: <481347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: make `nodejs_*` depend on `nodejs-slim_*`
+Date: Fri, 06 Feb 2026 19:06:29 +0000
+Message-ID: <481461.merged.1770404789@nixpkgs.nixlore.dev>
+In-Reply-To: <481461@nixpkgs.nixlore.dev>
+References: <481461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481347#issuecomment-3859937010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481461
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6374
+Merged into staging as dbcb81f67b5f1b652931c2aa7925f6b4f6837204.
