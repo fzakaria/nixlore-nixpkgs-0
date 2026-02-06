@@ -1,15 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polars: fix the mimalloc flag
-Date: Fri, 06 Feb 2026 14:03:29 +0000
-Message-ID: <486282.c3860662308@nixpkgs.nixlore.dev>
-In-Reply-To: <486282@nixpkgs.nixlore.dev>
-References: <486282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Fri, 06 Feb 2026 14:04:45 +0000
+Message-ID: <486412.rc2774324066@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.rc2774260337@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.rc2774260337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486282#issuecomment-3860662308
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2774324066
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a cursory glance, the failures seem to be unrelated to this change (most of them are due to a hash mismatch in netutils).
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    pnpmConfigHook
+> +    pnpm_10
+> +    wails
+> +  ];
+> +
+> +  proxyVendor = true;
+> +
+> +  env = {
+
+OK
