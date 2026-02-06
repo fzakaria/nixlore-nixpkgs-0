@@ -1,44 +1,52 @@
-From: "Jonathan Troyer" <15098499+JonathanTroyer@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/regreet: fix extraCss store paths written as literal text
-Date: Fri, 06 Feb 2026 22:18:41 +0000
-Message-ID: <487771.patch.abd94905b5a2@nixpkgs.nixlore.dev>
-In-Reply-To: <487771@nixpkgs.nixlore.dev>
-References: <487771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gittyup: 1.4.0 -> 2.0.0
+Date: Fri, 06 Feb 2026 22:22:33 +0000
+Message-ID: <487772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487771/commits/abd94905b5a26111f13c1ee46483ee02218769b1
-X-GitHub-Login: JonathanTroyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487772
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.isPath only matches Nix path literals, not strings containing
-store paths. When extraCss is set to a derivation's outPath (a string
-like "/nix/store/..."), the condition falls through to the `text`
-branch, writing the store path as literal CSS content instead of using
-it as a file source.
+https://github.com/Murmele/Gittyup/blob/gittyup_v2.0.0/docs/changelog.md
 
-Add lib.isStorePath to the condition so string store paths are
-correctly handled via `source`.
+Fixes #487588 (cc @cortex)
 
-Ref: https://github.com/nix-community/stylix/issues/2190
+Did not yet test the new build.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/programs/regreet.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-index 151ad3a623ca..800642e2087a 100644
---- a/nixos/modules/programs/regreet.nix
-+++ b/nixos/modules/programs/regreet.nix
-@@ -159,7 +159,10 @@ in
- 
-     environment.etc = {
-       "greetd/regreet.css" =
--        if lib.isPath cfg.extraCss then { source = cfg.extraCss; } else { text = cfg.extraCss; };
-+        if lib.isPath cfg.extraCss || lib.isStorePath cfg.extraCss then
-+          { source = cfg.extraCss; }
-+        else
-+          { text = cfg.extraCss; };
- 
-       "greetd/regreet.toml".source =
-         if lib.isPath cfg.settings then
+GitHub: https://github.com/NixOS/nixpkgs/pull/487772
+base-commit: b9c921b9ed28cbef33ad6678e55876d41f548755
