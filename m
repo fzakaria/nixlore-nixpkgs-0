@@ -1,68 +1,60 @@
-From: "Nick Blumenauer" <nicknb@posteo.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monero-{cli,gui}: 0.18.4.4 -> 0.18.4.5
-Date: Fri, 06 Feb 2026 11:13:47 +0000
-Message-ID: <487594.patch.ce52a6afea51@nixpkgs.nixlore.dev>
-In-Reply-To: <487594@nixpkgs.nixlore.dev>
-References: <487594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
+Date: Fri, 06 Feb 2026 11:17:38 +0000
+Message-ID: <487595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487594/commits/ce52a6afea51150dfbb6fb4ac21bb93bc76c90b6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ccc4a0265b75d825e7e1c522f470b506a5fc72e5)
----
- pkgs/by-name/mo/monero-cli/package.nix | 5 ++---
- pkgs/by-name/mo/monero-gui/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 5 deletions(-)
+Linphone is an app, that is difficult to build from source, since it is using many submodules and can have issues like this one:
+https://github.com/NixOS/nixpkgs/issues/470112
 
-diff --git a/pkgs/by-name/mo/monero-cli/package.nix b/pkgs/by-name/mo/monero-cli/package.nix
-index 0c32c4b96592..b97182b23ccb 100644
---- a/pkgs/by-name/mo/monero-cli/package.nix
-+++ b/pkgs/by-name/mo/monero-cli/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   pkg-config,
-   boost186,
-@@ -40,13 +39,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "monero-cli";
--  version = "0.18.4.4";
-+  version = "0.18.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    hash = "sha256-NH15PKlkm9Hpt25iIuUQmhDg+X3Qo+yUAbDY4LNnZdM=";
-+    hash = "sha256-8ObxMPBpH5uonpb7E/PEfuq++7R4MU0k1khsott5J88=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mo/monero-gui/package.nix b/pkgs/by-name/mo/monero-gui/package.nix
-index 93441d2028c5..efc61cd2ab54 100644
---- a/pkgs/by-name/mo/monero-gui/package.nix
-+++ b/pkgs/by-name/mo/monero-gui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.18.4.4";
-+  version = "0.18.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero-gui";
-     rev = "v${version}";
--    hash = "sha256-5jtGC0G6M3zEMedLSNIllNjpFPMEAG/5NxvnCxqO9gI=";
-+    hash = "sha256-K275qry6PWeEh3g0EofkD8E4pO5uWGFoAGzdkj9kuvA=";
-   };
- 
-   nativeBuildInputs = [
+Because I needed it to work and have a newer version that the current linphone package is in the nixpkgs I used the official AppImage version from linphone for the past half year.
+
+That worked pretty well, so I wanted to add this package to the nixpkgs as well, so other users have an alternative path if they encounter issues with the one build from source.
+
+If it is prefered to not have it as the AppImage version as well, please let me know.
+
+@jluttine @Naxdy
+
+PS: The reason I renamed even the desktop file to linphone-bin is because after launching linphone it creates a linphone.desktop file in the user home dir, with the wrong paths. Have not found a way to disable or prevent that so far.
+Having the desktop file with a different name allows the app to be launched, even with the wrong .desktop file written by the app itself on launch.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487595
+base-commit: 6c815af27961e6000070212d7304b9258ab130c4
