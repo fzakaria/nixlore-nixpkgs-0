@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highscore-mednafen: 0-unstable-2026-01-28 -> 0-unstable-2026-01-31
-Date: Fri, 06 Feb 2026 21:44:44 +0000
-Message-ID: <487548.r3765230643@nixpkgs.nixlore.dev>
-In-Reply-To: <487548@nixpkgs.nixlore.dev>
-References: <487548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: 2025.11.0 -> 2026.2.0
+Date: Fri, 06 Feb 2026 21:45:15 +0000
+Message-ID: <487458.r3765233441@nixpkgs.nixlore.dev>
+In-Reply-To: <487458@nixpkgs.nixlore.dev>
+References: <487458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487548#pullrequestreview-3765230643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487458#pullrequestreview-3765233441
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
