@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] nixos/nextcloud: Apply secrets after default values of settings
-Date: Fri, 06 Feb 2026 14:36:06 +0000
-Message-ID: <487637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: Apply secrets after default values of settings
+Date: Fri, 06 Feb 2026 14:36:07 +0000
+Message-ID: <487637.patch.5d5a06afba62@nixpkgs.nixlore.dev>
+In-Reply-To: <487637@nixpkgs.nixlore.dev>
+References: <487637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487637/commits/5d5a06afba62a0976c44c87077af2695b7ee8d31
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #487319.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f88feb3e68d1ced00d643f6f71cc8ae076fc20b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487637
-base-commit: 703e20652e0b9397648956124e532d9a97257a75
+ nixos/modules/services/web-apps/nextcloud.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index fef72c5b1392..beb628c42214 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -293,9 +293,6 @@ let
+         ) "'dbtableprefix' => '${toString c.dbtableprefix}',"}
+         ${lib.optionalString (c.dbpassFile != null) "'dbpassword' => nix_read_secret('dbpass'),"}
+         'dbtype' => '${c.dbtype}',
+-        ${lib.concatStringsSep "\n" (
+-          lib.mapAttrsToList (name: credential: "'${name}' => nix_read_secret('${name}'),") cfg.secrets
+-        )}
+         ${objectstoreConfig}
+       ];
+ 
+@@ -304,6 +301,12 @@ let
+         "impossible: this should never happen (decoding generated settings file %s failed)"
+       ));
+ 
++      $CONFIG = array_replace_recursive($CONFIG, [
++        ${lib.concatStringsSep "\n" (
++          lib.mapAttrsToList (name: credential: "'${name}' => nix_read_secret('${name}'),") cfg.secrets
++        )}
++      ]);
++
+       ${lib.optionalString (cfg.secretFile != null) ''
+         $CONFIG = array_replace_recursive($CONFIG, nix_read_secret_and_decode_json_file('secret_file'));
+       ''}
