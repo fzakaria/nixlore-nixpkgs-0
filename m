@@ -1,48 +1,35 @@
-From: "lukaswrz" <lukaswrz@users.noreply.github.com>
+From: "Lukas Wurzinger" <lukas@wrz.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quake3e: use SDL; 2024-09-02-dev -> 2025-10-14
-Date: Fri, 06 Feb 2026 18:41:53 +0000
-Message-ID: <487720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quake3e: use SDL
+Date: Fri, 06 Feb 2026 18:41:54 +0000
+Message-ID: <487720.patch.7348d3934085@nixpkgs.nixlore.dev>
+In-Reply-To: <487720@nixpkgs.nixlore.dev>
+References: <487720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487720/commits/7348d3934085e6edff537a80075f849563f15a50
 X-GitHub-Login: lukaswrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR, in addition to updating the package, enables SDL, which is the default configuration for Quake3e. Without SDL, keyboard input does not work on some systems (e.g. on Cosmic).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487720
-base-commit: 7e5938bc9029a04576f0f22cbb2373cf8a41f06a
+ pkgs/by-name/qu/quake3e/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/qu/quake3e/package.nix b/pkgs/by-name/qu/quake3e/package.nix
+index 60d99d7b5643..0e8928023a9d 100644
+--- a/pkgs/by-name/qu/quake3e/package.nix
++++ b/pkgs/by-name/qu/quake3e/package.nix
+@@ -60,12 +60,6 @@ stdenv.mkDerivation {
+     sed -i -e 's#"libcurl.so.4"#"${curl.out}/lib/libcurl.so.4"#' code/client/cl_curl.h
+   '';
+ 
+-  # Default value for `USE_SDL` changed (from 0 to 1) in 5f8ce6d (2020-12-26)
+-  # Setting `USE_SDL=0` in `makeFlags` doesn't work
+-  preConfigure = ''
+-    sed -i 's/USE_SDL *= 1/USE_SDL = 0/' Makefile
+-  '';
+-
+   installPhase = ''
+     runHook preInstall
+     make install DESTDIR=$out/lib
