@@ -1,54 +1,36 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: Add required attributes to package call
-Date: Fri, 06 Feb 2026 21:13:25 +0000
-Message-ID: <487754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: Use Python's `callPackage`
+Date: Fri, 06 Feb 2026 21:13:26 +0000
+Message-ID: <487754.patch.0474cd659afa@nixpkgs.nixlore.dev>
+In-Reply-To: <487754@nixpkgs.nixlore.dev>
+References: <487754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487754/commits/0474cd659afa6bc0cc92d58f0fbbf2d70f3b70c7
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to run `nix-shell` in `nixpkgs/nixos/lib/test-driver` it complains:
+The original code meant `nix-shell` didn't pass the relevant arguments to `default.nix`:
 
-> error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "buildPythonApplication" at […]/nixos/lib/test-driver/default.nix:4'
+> error: evaluation aborted with the following error message:
+> 'lib.customisation.callPackageWith: Function called without required
+> argument "buildPythonApplication" at
+> […]/nixos/lib/test-driver/default.nix:4'
 
-I'm uncertain whether this shell is meant to be used like this, or at all, but this change at least enables entering it using the standard `nix-shell` command.
-
-@tfc
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Jacek Galowicz <jacek@galowicz.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487754
-base-commit: 9378e64792068446930d3cec66231a5f98fe8e2c
+ nixos/lib/test-driver/shell.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/shell.nix b/nixos/lib/test-driver/shell.nix
+index 8879b1a0dc4c..9f3e34868be2 100644
+--- a/nixos/lib/test-driver/shell.nix
++++ b/nixos/lib/test-driver/shell.nix
+@@ -1,4 +1,4 @@
+ {
+   pkgs ? import ../../.. { },
+ }:
+-pkgs.callPackage ./default.nix { }
++pkgs.python3Packages.callPackage ./default.nix { }
