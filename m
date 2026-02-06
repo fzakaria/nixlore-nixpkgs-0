@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.113 -> 2.0.115
-Date: Fri, 06 Feb 2026 11:24:50 +0000
-Message-ID: <487596.patch.b924ca100f45@nixpkgs.nixlore.dev>
-In-Reply-To: <487596@nixpkgs.nixlore.dev>
-References: <487596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linphonePackages.linphone-desktop-bin: init at 6.1.2
+Date: Fri, 06 Feb 2026 11:26:17 +0000
+Message-ID: <487595.rc2773670561@nixpkgs.nixlore.dev>
+In-Reply-To: <487595.r3762539204@nixpkgs.nixlore.dev>
+References: <487595@nixpkgs.nixlore.dev> <487595.r3762539204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487596/commits/b924ca100f451c2ce358558ea762e4eddf28701b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487595#discussion_r2773670561
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/linphone-bin/package.nix b/pkgs/by-name/li/linphone-bin/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  appimageTools,
+> +  fetchurl,
+> +}:
+> +
+> +appimageTools.wrapType2 rec {
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index d293b11a44f2..6090eb54feb2 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "automatic-timezoned";
--  version = "2.0.113";
-+  version = "2.0.115";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-R7JJNPwhWOJB+19RC38ICy/ViOQRYnoPU7Fghi5bC40=";
-+    sha256 = "sha256-xv+C6ML4JrwsEvvg1V/9WlE/FZh5ANB+rvYDTFsM9fQ=";
-   };
- 
--  cargoHash = "sha256-TMuQdYNCJf/krUXLf7vPdUidzLMsUiF1jWvTBqmNEBQ=";
-+  cargoHash = "sha256-zXsUvORQl04X1dliQmpksBnzYlYO0MkDGgmQt5F3XdQ=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Personally I prefer using `let ... in` instead of `rec`, as is recommended by the [official docs](https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec), and then just do `inherit version;` in the main attrset. Though I also wouldn't lose any sleep over merging this as-is.
