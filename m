@@ -1,33 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 2.5.3 -> 2.5.5
-Date: Fri, 06 Feb 2026 17:25:28 +0000
-Message-ID: <487696.c3861698835@nixpkgs.nixlore.dev>
-In-Reply-To: <487696@nixpkgs.nixlore.dev>
-References: <487696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-25.11] Kernel updates for 2026-02-06
+Date: Fri, 06 Feb 2026 17:25:43 +0000
+Message-ID: <487700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487696#issuecomment-3861698835
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #487688.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 487696 --additional-package immich.tests`
-Commit: `86e2d7691baa670607ff635ba3c15944b03552b8`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- immich
-- immich-cli
-- immich-machine-learning
-- immich-machine-learning.dist
-- immich.tests.immich
-- immich.tests.immich-vectorchord-migration
-- immich.tests.immich-vectorchord-reindex
+GitHub: https://github.com/NixOS/nixpkgs/pull/487700
+base-commit: 25cffa6757f57ca07ca644ade5ad2bf78bb7e60e
