@@ -1,64 +1,79 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linphonePackages: update linphone-sdk + linphone-desktop, fix source fetching
-Date: Fri, 06 Feb 2026 13:47:59 +0000
-Message-ID: <487626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linphonePackages.mkLinphoneDerivation: improve source fetching
+Date: Fri, 06 Feb 2026 13:48:00 +0000
+Message-ID: <487626.patch.6165f0a591cc@nixpkgs.nixlore.dev>
+In-Reply-To: <487626@nixpkgs.nixlore.dev>
+References: <487626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487626/commits/6165f0a591cca68ff6b80a9d03114bace70c71fb
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally managed to improve the source fetching for `linphone-sdk` a bit:
-
-- it now uses `fetchFromGitHub` pointed at BC's [GitHub mirror](https://github.com/BelledonneCommunications/linphone-sdk) instead of their Gitlab, since their self-hosted instance is extremely aggressive when it comes to rate-limiting / throttling
-- we also explicitly avoid fetching `external` submodules, since everything we need is either contained within nixpkgs itself (e.g. openssl, sqlite), or is packaged as a `bc-` derivation inside the `linphonePackages` scope
-- we also constrain submodule fetching to 1 job, since some submodules are still hardcoded to BC's Gitlab (as of `linphone-sdk` 5.4.85 this only applies to 1 submodule)
-
-This PR also updates `linphone-sdk` to 5.4.85 and `linphone-desktop` to 6.1.0. As part of this, `linphone-desktop` and `mediastreamer2` are now built with Qt6 instead of Qt5.
-
-I successfully dialed & recorded a regular SIP call (in `.wav` format) using this build, but I'd be very thankful for anyone testing out the **build** of the app. You don't have to actually use the app, just make sure it builds. If there are any issues with fetching the source, I'd like to catch them _before_ this is merged.
-
-### Known Issues
-
-- the "current call" label is in French; this is because that particular string is hardcoded, and is not a packaging issue
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
+ .../mk-linphone-derivation/default.nix        | 39 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 10 deletions(-)
 
-As a final note, I'm planning to backport both the source fetching fix, as well as the update to `linphone-sdk` together with an update to Linphone 5.3.3 to `25.11` once this is merged.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/487626
-base-commit: db3b55dbb59ab7a824c6843b94dacbe12907a070
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
+index 8382fef530ac..81b8e9e05279 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/mk-linphone-derivation/default.nix
+@@ -1,11 +1,38 @@
+ {
+   stdenv,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   lib,
+   cmake,
+   linphoneSdkVersion,
+   linphoneSdkHash,
+ }:
++let
++  # linphone-sdk is hosted on BC's Gitlab instance, however since it imposes
++  # a heavy rate limit / throttling when attempting to fetch submodules, we use their
++  # GitHub mirror instead.
++  src = fetchFromGitHub {
++    owner = "BelledonneCommunications";
++    repo = "linphone-sdk";
++    tag = linphoneSdkVersion;
++    hash = linphoneSdkHash;
++    leaveDotGit = true;
++    postFetch = ''
++      cd $out
++      git remote add origin https://github.com/BelledonneCommunications/linphone-sdk.git
++      git reset --hard HEAD
++      # `external` submodules are hardcoded to resolve to BC's Gitlab instance,
++      # however, since we manually package all required external modules anyway,
++      # we do not need to also fetch them here.
++      #
++      # We also use `--jobs 1` to avoid hitting BC's rate limit for the handful of
++      # hardcoded submodules that we _do_ need.
++      for submodule in $(git config --file .gitmodules --get-regexp path | awk '{print $2}' | grep -v '^external/.*$'); do
++        git submodule update --init --recursive --jobs 1 "$submodule"
++      done
++      find "$out" -name .git -type d -print0 | xargs -0 rm -rf
++    '';
++  };
++in
+ lib.extendMkDerivation {
+   constructDrv = stdenv.mkDerivation;
+ 
+@@ -25,15 +52,7 @@ lib.extendMkDerivation {
+     {
+       version = linphoneSdkVersion;
+ 
+-      src = fetchFromGitLab {
+-        domain = "gitlab.linphone.org";
+-        owner = "public";
+-        group = "BC";
+-        repo = "linphone-sdk";
+-        tag = linphoneSdkVersion;
+-        hash = linphoneSdkHash;
+-        fetchSubmodules = true;
+-      };
++      inherit src;
+ 
+       nativeBuildInputs = [
+         cmake
