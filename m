@@ -1,20 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.icmplib: remove unused dependencies
-Date: Fri, 06 Feb 2026 03:34:25 +0000
-Message-ID: <487498.r3760608179@nixpkgs.nixlore.dev>
-In-Reply-To: <487498@nixpkgs.nixlore.dev>
-References: <487498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.4-1 -> 1.17.5-1
+Date: Fri, 06 Feb 2026 03:36:05 +0000
+Message-ID: <487172.r3760613677@nixpkgs.nixlore.dev>
+In-Reply-To: <487172@nixpkgs.nixlore.dev>
+References: <487172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487498#pullrequestreview-3760608179
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487172#pullrequestreview-3760613677
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The many rebuilds come from home-assistant which was just updated, so this should indeed be merge into master even though CI won't let us.
-If you want to make CI happy, you can use the wip-home-assistant branch.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
