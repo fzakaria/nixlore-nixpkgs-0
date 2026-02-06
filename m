@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "loynoir" <loynoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genesys: 1.0.8 -> 1.0.10
-Date: Wed, 04 Feb 2026 22:04:30 +0000
-Message-ID: <465643.merged.1770242670@nixpkgs.nixlore.dev>
-In-Reply-To: <465643@nixpkgs.nixlore.dev>
-References: <465643@nixpkgs.nixlore.dev>
+Subject: Re: lvm2: unable to resize logical volume with resizefs option
+Date: Fri, 06 Feb 2026 11:24:41 +0000
+Message-ID: <465633.c3859875932@nixpkgs.nixlore.dev>
+In-Reply-To: <465633@nixpkgs.nixlore.dev>
+References: <465633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465643
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465633#issuecomment-3859875932
+X-GitHub-Login: loynoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d5132230cdea37406d8d0388d9638bb293cb2c4.
+Any news?
+
+Still encounter this.
+
+Are there any other workaround except resize within non-nixos container?
