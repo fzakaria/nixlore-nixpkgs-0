@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/68] buildpack: refactor
-Date: Fri, 06 Feb 2026 21:29:41 +0000
-Message-ID: <487760.patch.78681392fd17@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/68] cabal-cli: refactor
+Date: Fri, 06 Feb 2026 21:29:42 +0000
+Message-ID: <487760.patch.24898c6c4f48@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/78681392fd171e5857e2a10b994d8e921b9f40c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/24898c6c4f4839befa0790ffb0984affca8319f8
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/bu/buildpack/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/by-name/ca/cabal-cli/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildpack/package.nix b/pkgs/by-name/bu/buildpack/package.nix
-index ead0880b2857..b1dc9f933c8d 100644
---- a/pkgs/by-name/bu/buildpack/package.nix
-+++ b/pkgs/by-name/bu/buildpack/package.nix
-@@ -6,17 +6,14 @@
-   installShellFiles,
+diff --git a/pkgs/by-name/ca/cabal-cli/package.nix b/pkgs/by-name/ca/cabal-cli/package.nix
+index 11cb241ad18f..1ef0362a8e9b 100644
+--- a/pkgs/by-name/ca/cabal-cli/package.nix
++++ b/pkgs/by-name/ca/cabal-cli/package.nix
+@@ -4,17 +4,14 @@
+   fetchFromGitHub,
  }:
  
 -let
-+buildGoModule (finalAttrs: {
-   pname = "pack";
-   version = "0.37.0";
+-  version = "15.0.2";
++buildNpmPackage (finalAttrs: {
+   pname = "cabal-cli";
 -in
--buildGoModule {
--  inherit pname version;
+-buildNpmPackage {
+-  inherit version pname;
++  version = "15.0.2";
  
    src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = "pack";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-QCN0UvWa5u9XX5LvY3yD8Xz2s1XzZUg/WXnAfWwZnY0=";
+     owner = "cabal-club";
+     repo = "cabal-cli";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-DZ+F+pgPc8WuiBhLgxNO5es5lA996fJdvZyg6QjfrHg=";
    };
  
-@@ -29,7 +26,7 @@ buildGoModule {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X github.com/buildpacks/pack.Version=${version}"
-+    "-X github.com/buildpacks/pack.Version=${finalAttrs.version}"
-   ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-@@ -41,10 +38,10 @@ buildGoModule {
- 
-   meta = {
-     homepage = "https://buildpacks.io/";
--    changelog = "https://github.com/buildpacks/pack/releases/tag/v${version}";
-+    changelog = "https://github.com/buildpacks/pack/releases/tag/v${finalAttrs.version}";
-     description = "CLI for building apps using Cloud Native Buildpacks";
-     mainProgram = "pack";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ momeemt ];
+@@ -30,4 +27,4 @@ buildNpmPackage {
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ kototama ];
    };
 -}
 +})
