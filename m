@@ -1,12 +1,12 @@
 From: "Blu3SoulsIT" <Blu3SoulsIT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arcdps-log-manager: init at 1.15
-Date: Fri, 06 Feb 2026 19:31:01 +0000
-Message-ID: <486947.rc2775692070@nixpkgs.nixlore.dev>
-In-Reply-To: <486947.rc2774753129@nixpkgs.nixlore.dev>
-References: <486947@nixpkgs.nixlore.dev> <486947.rc2774753129@nixpkgs.nixlore.dev>
+Date: Fri, 06 Feb 2026 19:31:25 +0000
+Message-ID: <486947.rc2775693659@nixpkgs.nixlore.dev>
+In-Reply-To: <486947.rc2774766112@nixpkgs.nixlore.dev>
+References: <486947@nixpkgs.nixlore.dev> <486947.rc2774766112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486947#discussion_r2775692070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486947#discussion_r2775693659
 X-GitHub-Login: Blu3SoulsIT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ar/arcdps-log-manager/package.nix b/pkgs/by-name/ar/arcdps-log-manager/package.nix
 > @@ -0,0 +1,52 @@
 > [...]
-> +  fetchFromGitHub,
-> +  dotnetCorePackages,
-> +  wrapGAppsHook3,
-> +  gtk3,
-> +  libnotify,
-> +  nix-update-script,
-> +}:
-> +buildDotnetModule rec {
+> +    gtk3
+> +    libnotify
+> +  ];
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  meta = {
+> +    description = "Manager for Guild Wars 2 log files.";
 
-Changed
+Removed the dot. I misread the readme, oups.
