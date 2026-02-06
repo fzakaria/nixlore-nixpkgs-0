@@ -1,49 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.pyppeteer: relax deps
+Subject: [PATCH 0/2] python3Packages.urwid: 3.0.4 -> 3.0.5
 Date: Fri, 06 Feb 2026 16:14:07 +0000
-Message-ID: <487673.patch.ce07594d02e3@nixpkgs.nixlore.dev>
-In-Reply-To: <487673@nixpkgs.nixlore.dev>
-References: <487673@nixpkgs.nixlore.dev>
+Message-ID: <487674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/ce07594d02e348a651820c58f02b4e6937862d02
-X-GitHub-Login: sinrohit-desco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyppeteer/default.nix            | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Diff: https://github.com/urwid/urwid/compare/3.0.4...3.0.5
 
-diff --git a/pkgs/development/python-modules/pyppeteer/default.nix b/pkgs/development/python-modules/pyppeteer/default.nix
-index 4c15d006a9d5..4fd2c95a0a2d 100644
---- a/pkgs/development/python-modules/pyppeteer/default.nix
-+++ b/pkgs/development/python-modules/pyppeteer/default.nix
-@@ -27,13 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-LYyV4Wzz4faewSsGjNe0i/9BLbCHzzEns2ZL2MYkGWw=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'pyee = "^8.1.0"' 'pyee = "*"' \
--      --replace 'urllib3 = "^1.25.8"' 'urllib3 = "*"' \
--      --replace 'websockets = "^10.0"' 'websockets = "*"'
--  '';
--
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = [
-@@ -46,6 +39,12 @@ buildPythonPackage rec {
-     websockets
-   ];
- 
-+  pythonRelaxDeps = [
-+    "pyee"
-+    "urllib3"
-+    "websockets"
-+  ];
-+
-   nativeCheckInputs = [
-     syncer
-     pytest-xdist
+Changelog: https://github.com/urwid/urwid/releases/tag/3.0.5
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487674
+base-commit: 9bb6213873aea2bf9e900d2dbc710d34d0a8c905
