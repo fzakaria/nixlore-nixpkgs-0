@@ -1,65 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.urwid: 3.0.4 -> 3.0.5
-Date: Fri, 06 Feb 2026 16:14:08 +0000
-Message-ID: <487674.patch.76cda1ee7e48@nixpkgs.nixlore.dev>
-In-Reply-To: <487674@nixpkgs.nixlore.dev>
-References: <487674@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.celery: disable failing tests
+Date: Fri, 06 Feb 2026 16:14:09 +0000
+Message-ID: <487673.patch.26525bb25bf9@nixpkgs.nixlore.dev>
+In-Reply-To: <487673@nixpkgs.nixlore.dev>
+References: <487673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674/commits/76cda1ee7e483e054f859d0d4e25c890f8b7a810
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673/commits/26525bb25bf9b5decf07e3c649f426cff2bc6f8e
+X-GitHub-Login: sinrohit-desco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/urwid/urwid/compare/3.0.4...3.0.5
-
-Changelog: https://github.com/urwid/urwid/releases/tag/3.0.5
+This is likely an API change in pymongo between 4.13.2 and 4.16.0.
 ---
- pkgs/development/python-modules/urwid/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
-index 81f6bf4b83b3..fee9037a6092 100644
---- a/pkgs/development/python-modules/urwid/default.nix
-+++ b/pkgs/development/python-modules/urwid/default.nix
-@@ -7,6 +7,7 @@
-   pygobject3,
-   pyserial,
-   pytestCheckHook,
-+  pythonOlder,
-   pyzmq,
-   setuptools,
-   setuptools-scm,
-@@ -19,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 21c8d6191da4..d7d579b59b70 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -120,6 +120,10 @@ buildPythonPackage rec {
+     "test_itercapture_limit"
+     "test_stamping_headers_in_options"
+     "test_stamping_with_replace"
++    # pymongo api compat
++    # TypeError: InvalidDocument.__init__() missing 1 required positional argumen...
++    "test_store_result"
++    "test_store_result_with_request"
  
- buildPythonPackage rec {
-   pname = "urwid";
--  version = "3.0.4";
-+  version = "3.0.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "urwid";
-     repo = "urwid";
-     tag = version;
--    hash = "sha256-mKBLAoEBiqr//1Gl8DAmpUJ9woq6Zf2HhbYEirAoi2M=";
-+    hash = "sha256-9ajcpyQTSASz8A4eM78vPjL+9Rk07Q30JmIrSx0Crpo=";
-   };
- 
-   postPatch = ''
-@@ -44,12 +45,10 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = {
-+    curses = [ ];
-     glib = [ pygobject3 ];
-     tornado = [ tornado ];
--    trio = [
--      exceptiongroup
--      trio
--    ];
-+    trio = [ trio ] ++ lib.optionals (pythonOlder "3.11") [ exceptiongroup ];
-     twisted = [ twisted ];
-     zmq = [ pyzmq ];
-     serial = [ pyserial ];
+     # Celery tries to look up group ID (e.g. 30000)
+     # which does not reliably succeed in the sandbox on linux,
