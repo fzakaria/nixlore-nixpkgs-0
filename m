@@ -1,39 +1,48 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pantheon.wingpanel-indicator-sound: 8.0.2 -> 8.0.3
-Date: Fri, 06 Feb 2026 15:59:20 +0000
-Message-ID: <487668.patch.8a53625394e8@nixpkgs.nixlore.dev>
-In-Reply-To: <487668@nixpkgs.nixlore.dev>
-References: <487668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-manual: set pname and version
+Date: Fri, 06 Feb 2026 16:01:10 +0000
+Message-ID: <487669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487668/commits/8a53625394e8c25aac0d40f032c018835b142909
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487669
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel-indicator-sound/compare/8.0.2...8.0.3
----
- .../pantheon/desktop/wingpanel-indicators/sound/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Part of #485742
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-index 438d6091b47e..7250e77e9510 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/sound/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-sound";
--  version = "8.0.2";
-+  version = "8.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "wingpanel-indicator-sound";
-     tag = version;
--    hash = "sha256-a2yl6HKNLo3660OPEp/9AtwpPerLGYD/k8fl+R5ct/g=";
-+    hash = "sha256-3naN6qVsAjImFDU4DPR5c/leT8ecGUbbOppmSox4QTk=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487669
+base-commit: 446c886b3667547192f02913f1f417cd190e4d40
