@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] various: rename references to old xorg package names to their new names
-Date: Fri, 06 Feb 2026 10:09:43 +0000
-Message-ID: <487427.r3762070712@nixpkgs.nixlore.dev>
-In-Reply-To: <487427@nixpkgs.nixlore.dev>
-References: <487427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild-ng: use sys.excepthook() to print CalledProcessError exceptions
+Date: Fri, 06 Feb 2026 10:10:10 +0000
+Message-ID: <487065.c3859360143@nixpkgs.nixlore.dev>
+In-Reply-To: <487065@nixpkgs.nixlore.dev>
+References: <487065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487427#pullrequestreview-3762070712
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487065#issuecomment-3859360143
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+CC @r-vdp @Scrumplex.
