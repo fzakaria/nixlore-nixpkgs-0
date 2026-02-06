@@ -1,28 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trexio: 2.6.0 -> 2.6.1
-Date: Fri, 06 Feb 2026 10:54:50 +0000
-Message-ID: <487199.c3859692906@nixpkgs.nixlore.dev>
-In-Reply-To: <487199@nixpkgs.nixlore.dev>
-References: <487199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 1.11.3 -> 1.12.0
+Date: Fri, 06 Feb 2026 10:56:32 +0000
+Message-ID: <487408.c3859704569@nixpkgs.nixlore.dev>
+In-Reply-To: <487408@nixpkgs.nixlore.dev>
+References: <487408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487199#issuecomment-3859692906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487408#issuecomment-3859704569
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sheepforce wants to merge this PR.
+## `nixpkgs-review` result for [#487408](https://github.com/NixOS/nixpkgs/pull/487408)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: sheepforce is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: sheepforce is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 487408`
+Commit: [`91987fa1b5941e7e4106f07c7c7041b9d4843f89`](https://github.com/NixOS/nixpkgs/commit/91987fa1b5941e7e4106f07c7c7041b9d4843f89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91987fa1b5941e7e4106f07c7c7041b9d4843f89..pull/487408/head))
+Merge: [`4aa38ab73a27e226329c10f86aefb86d8fe6fd1c`](https://github.com/NixOS/nixpkgs/commit/4aa38ab73a27e226329c10f86aefb86d8fe6fd1c)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21745883904
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- spacetimedb
