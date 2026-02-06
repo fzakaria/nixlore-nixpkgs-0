@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: 1.0.193 -> 1.0.202
-Date: Fri, 06 Feb 2026 10:34:52 +0000
-Message-ID: <485250.merged.1770374092@nixpkgs.nixlore.dev>
-In-Reply-To: <485250@nixpkgs.nixlore.dev>
-References: <485250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Contracts rfc functions
+Date: Fri, 06 Feb 2026 10:52:20 +0000
+Message-ID: <485453.c3859676726@nixpkgs.nixlore.dev>
+In-Reply-To: <485453@nixpkgs.nixlore.dev>
+References: <485453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485250
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485453#issuecomment-3859676726
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf9a9c6be22f73bbd3f3c44c1ae166d5c75b673c.
+given the tasks listed are all marked as done, is there anything that would need to be done here before this PR can be switched from being listed as draft to ready for review?
