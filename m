@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yara-x: 1.12.0 -> 1.13.0
-Date: Fri, 06 Feb 2026 19:04:07 +0000
-Message-ID: <487726.patch.7d64d8994425@nixpkgs.nixlore.dev>
-In-Reply-To: <487726@nixpkgs.nixlore.dev>
-References: <487726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linphonePackages: update linphone-sdk + linphone-desktop, fix source fetching
+Date: Fri, 06 Feb 2026 19:06:13 +0000
+Message-ID: <487626.r3764696687@nixpkgs.nixlore.dev>
+In-Reply-To: <487626@nixpkgs.nixlore.dev>
+References: <487626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487726/commits/7d64d8994425c5a1d7f3cb5c78353f6934d7c495
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487626#pullrequestreview-3764696687
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yara-x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 8d7057b212e2..2e9dac81f8c2 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yara-x";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-od7RWHhyFQ7l3HZaqpOkUVtiWKDQj/tUsd5lGi6m34I=";
-+    hash = "sha256-EEvy0UtmBlgC3b57SOwr7dI49R7PYeFqsZKyzo0zx9w=";
-   };
- 
--  cargoHash = "sha256-YW4Yi1gvMjTNAgsAlyX1KMlyQPHCXh/jAoO/Nkrn2Sc=";
-+  cargoHash = "sha256-ihNFGlPhPLCIDvFnMqKA+flD/mv9wcKgQ1txO71xOp4=";
- 
-   CARGO_PROFILE_RELEASE_LTO = "fat";
-   CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+Builds for me 👍 
+
+Has anyone contacted the linphone folks to tell them we have this problem and see if they can adjust the throttling?
+
+Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
