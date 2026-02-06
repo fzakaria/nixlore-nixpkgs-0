@@ -1,64 +1,52 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
-Date: Fri, 06 Feb 2026 22:29:44 +0000
-Message-ID: <487775.patch.eb65b00f1e01@nixpkgs.nixlore.dev>
-In-Reply-To: <487775@nixpkgs.nixlore.dev>
-References: <487775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] itch: 26.1.9 -> 26.9.0
+Date: Fri, 06 Feb 2026 22:31:18 +0000
+Message-ID: <487776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775/commits/eb65b00f1e017203a345766f6af890966bbc7021
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487776
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the udhcpc setcap wrapper fallback as it allows any user to
-execute arbitrary commands with the `cap_net_raw` capability.
+## Things done
 
-Fixes CVE-2026-25740
+https://github.com/itchio/itch/releases/tag/v26.6.0
+https://github.com/itchio/itch/releases/tag/v26.9.0
 
-https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc
+Also update Butler, which doesn't seem to need the Go workaround anymore.
+Tested installing and launching some games.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- doc/release-notes/rl-2605.section.md       |  2 ++
- nixos/modules/programs/captive-browser.nix | 13 +------------
- 2 files changed, 3 insertions(+), 12 deletions(-)
-
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index b0d55f8f5022..044ab6eefcdf 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -101,6 +101,8 @@
- - `jetbrains.plugins.addPlugins` no longer supports plugin names or ID strings.
-   You can still use `addPlugins` with plugin derivations, such as plugins packaged outside of Nixpkgs.
- 
-+- The `programs.captive-browser` module no longer falls back on a setcap wrapper around udhcpc to discover your network's DNS server due to [GHSA-wc3r-c66x-8xmc](https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc) (CVE-2026-25740). If you're using this module, you must either configure `programs.captive-browser.dhcp-dns` manually or enable one of NetworkManager, dhcpcd, or systemd-networkd.
-+
- - The `services.yggdrasil` module has been refactored with the following breaking changes:
-   - The `services.yggdrasil.configFile` option has been removed. Configuration should now be specified directly via `services.yggdrasil.settings`.
-   - The `services.yggdrasil.persistentKeys` option has been removed. To maintain persistent keys and IPv6 addresses across reboots, use `services.yggdrasil.settings.PrivateKeyPath` to securely load your private key from a file via systemd credentials. The private key must be in PEM format (PKCS #8).
-diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
-index 15c4d6237c01..368994e8829f 100644
---- a/nixos/modules/programs/captive-browser.nix
-+++ b/nixos/modules/programs/captive-browser.nix
-@@ -142,20 +142,9 @@ in
-         else if config.networking.useNetworkd then
-           "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
-         else
--          "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
--            if [ "$1" = bound ]; then
--              echo "$dns"
--            fi
--          ''}"
-+          throw "programs.captive-browser.dhcp-dns must be set"
-       );
- 
--    security.wrappers.udhcpc = {
--      owner = "root";
--      group = "root";
--      capabilities = "cap_net_raw+p";
--      source = "${pkgs.busybox}/bin/udhcpc";
--    };
--
-     security.wrappers.captive-browser = mkIf requiresSetcapWrapper {
-       owner = "root";
-       group = "root";
+GitHub: https://github.com/NixOS/nixpkgs/pull/487776
+base-commit: 1e45140335f0fc542edb6dddc09ebc9079929e83
