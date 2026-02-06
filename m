@@ -1,62 +1,15 @@
-From: "norma" <nta@refint.net>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord{-ptb,-canary,-development}: quote client mods on darwin
-Date: Fri, 06 Feb 2026 02:43:00 +0000
-Message-ID: <487505.patch.ee6b205443f3@nixpkgs.nixlore.dev>
-In-Reply-To: <487505@nixpkgs.nixlore.dev>
-References: <487505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coc-pyright: 0-unstable-2026-01-04 -> 0-unstable-2026-02-01
+Date: Fri, 06 Feb 2026 02:44:23 +0000
+Message-ID: <487489.merged.1770345863@nixpkgs.nixlore.dev>
+In-Reply-To: <487489@nixpkgs.nixlore.dev>
+References: <487489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487505/commits/ee6b205443f33c8d95f695de73feccc20abfb263
-X-GitHub-Login: nta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487489
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The desktopName field can contain spaces (e.g. 'Discord PTB.app') and therefore the paths in postInstall should be quoted.
----
- .../instant-messengers/discord/darwin.nix     | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index 0c8a22e54022..87cce491f157 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -82,25 +82,25 @@ stdenv.mkDerivation {
- 
-   postInstall =
-     lib.strings.optionalString withOpenASAR ''
--      cp -f ${openasar} $out/Applications/${desktopName}.app/Contents/Resources/app.asar
-+      cp -f ${openasar} "$out/Applications/${desktopName}.app/Contents/Resources/app.asar"
-     ''
-     + lib.strings.optionalString withVencord ''
--      mv $out/Applications/${desktopName}.app/Contents/Resources/app.asar $out/Applications/${desktopName}.app/Contents/Resources/_app.asar
--      mkdir $out/Applications/${desktopName}.app/Contents/Resources/app.asar
--      echo '{"name":"discord","main":"index.js"}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
--      echo 'require("${vencord}/patcher.js")' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js
-+      mv "$out/Applications/${desktopName}.app/Contents/Resources/app.asar" "$out/Applications/${desktopName}.app/Contents/Resources/_app.asar"
-+      mkdir "$out/Applications/${desktopName}.app/Contents/Resources/app.asar"
-+      echo '{"name":"discord","main":"index.js"}' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json"
-+      echo 'require("${vencord}/patcher.js")' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js"
-     ''
-     + lib.strings.optionalString withEquicord ''
--      mv $out/Applications/${desktopName}.app/Contents/Resources/app.asar $out/Applications/${desktopName}.app/Contents/Resources/_app.asar
--      mkdir $out/Applications/${desktopName}.app/Contents/Resources/app.asar
--      echo '{"name":"discord","main":"index.js"}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
--      echo 'require("${equicord}/desktop/patcher.js")' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js
-+      mv "$out/Applications/${desktopName}.app/Contents/Resources/app.asar" "$out/Applications/${desktopName}.app/Contents/Resources/_app.asar"
-+      mkdir "$out/Applications/${desktopName}.app/Contents/Resources/app.asar"
-+      echo '{"name":"discord","main":"index.js"}' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json"
-+      echo 'require("${equicord}/desktop/patcher.js")' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/index.js"
-     ''
-     + lib.strings.optionalString withMoonlight ''
--      mv $out/Applications/${desktopName}.app/Contents/Resources/app.asar $out/Applications/${desktopName}.app/Contents/Resources/_app.asar
--      mkdir $out/Applications/${desktopName}.app/Contents/Resources/app.asar
--      echo '{"name":"discord","main":"injector.js","private": true}' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json
--      echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > $out/Applications/${desktopName}.app/Contents/Resources/app.asar/injector.js
-+      mv "$out/Applications/${desktopName}.app/Contents/Resources/app.asar" "$out/Applications/${desktopName}.app/Contents/Resources/_app.asar"
-+      mkdir "$out/Applications/${desktopName}.app/Contents/Resources/app.asar"
-+      echo '{"name":"discord","main":"injector.js","private": true}' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/package.json"
-+      echo 'require("${moonlight}/injector.js").inject(require("path").join(__dirname, "../_app.asar"));' > "$out/Applications/${desktopName}.app/Contents/Resources/app.asar/injector.js"
-     '';
- 
-   passthru = {
+Merged into master as ecfe7c0e570a067b3b14906f0139d38e60f5c55a.
