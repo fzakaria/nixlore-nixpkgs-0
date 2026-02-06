@@ -1,63 +1,60 @@
-From: "Marek Skrobacki" <skrobul@skrobul.com>
+From: "cortex" <cortex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kiro: 0.8.206 -> 0.9.2
-Date: Fri, 06 Feb 2026 10:36:36 +0000
-Message-ID: <487587.patch.b72c6a129fec@nixpkgs.nixlore.dev>
-In-Reply-To: <487587@nixpkgs.nixlore.dev>
-References: <487587@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gittyup_1.4.0_=E2=86=92_2.0.0?=
+Date: Fri, 06 Feb 2026 10:40:43 +0000
+Message-ID: <487588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487587/commits/b72c6a129fec1404717ea3d934ad39f49e02fb46
-X-GitHub-Login: skrobul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487588
+X-GitHub-Login: cortex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kiro/package.nix  |  4 ++--
- pkgs/by-name/ki/kiro/sources.json | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ki/kiro/package.nix b/pkgs/by-name/ki/kiro/package.nix
-index bd3fbdad8800..b76861d6e2bf 100644
---- a/pkgs/by-name/ki/kiro/package.nix
-+++ b/pkgs/by-name/ki/kiro/package.nix
-@@ -14,12 +14,12 @@ in
-   inherit useVSCodeRipgrep;
-   commandLineArgs = extraCommandLineArgs;
- 
--  version = "0.8.206";
-+  version = "0.9.2";
-   pname = "kiro";
- 
-   # You can find the current VSCode version in the About dialog:
-   # workbench.action.showAboutDialog (Help: About)
--  vscodeVersion = "1.103.2";
-+  vscodeVersion = "1.107.1";
- 
-   executableName = "kiro";
-   longName = "Kiro";
-diff --git a/pkgs/by-name/ki/kiro/sources.json b/pkgs/by-name/ki/kiro/sources.json
-index 2b56ed8f8043..67563b7be2e5 100644
---- a/pkgs/by-name/ki/kiro/sources.json
-+++ b/pkgs/by-name/ki/kiro/sources.json
-@@ -1,14 +1,14 @@
- {
-   "x86_64-linux": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.8.206/tar/kiro-ide-0.8.206-stable-linux-x64.tar.gz",
--    "hash": "sha256-bmJE4O82ppWbQSrerWzXT7yAz4uuXNKydJtviC0pXyM="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/linux-x64/signed/0.9.2/tar/kiro-ide-0.9.2-stable-linux-x64.tar.gz",
-+    "hash": "sha256-/dMABkSiselaWuLQOnxB4dCt0VnLMzKn2LkKMLSG9MM="
-   },
-   "x86_64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.8.206/kiro-ide-0.8.206-stable-darwin-x64.dmg",
--    "hash": "sha256-/ENHX+DzEHX36A9/8Xlfm4YtoFuelOVFw6a3j3kXTD0="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/0.9.2/kiro-ide-0.9.2-stable-darwin-x64.dmg",
-+    "hash": "sha256-3y2pmmjETqcTuQ85Nz/pK0m+UjjF+TzU+vhbuCsVzp8="
-   },
-   "aarch64-darwin": {
--    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.8.206/kiro-ide-0.8.206-stable-darwin-arm64.dmg",
--    "hash": "sha256-jGvg9YtJVm3LApmh62U2DsyUiHgT7xqMgQvkjFSOdQQ="
-+    "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/0.9.2/kiro-ide-0.9.2-stable-darwin-arm64.dmg",
-+    "hash": "sha256-YN8OT3w9ztMP+He53VBHVVA+0Yp8FBHZRpizEFQ84AU="
-   }
- }
+- Unstable (26.05)
+
+### Package name
+
+gittyup
+
+### Upstream version
+
+2.0.0
+
+### Nixpkgs version
+
+1.4.0
+
+### Changelog
+
+https://github.com/Murmele/Gittyup/blob/master/docs/changelog.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@FliegendeWurst @phijor
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487588
