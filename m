@@ -1,15 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-01-25 -> 0-unstable-2026-02-08
-Date: Thu, 05 Feb 2026 21:45:15 +0000
-Message-ID: <486091.c3856432399@nixpkgs.nixlore.dev>
-In-Reply-To: <486091@nixpkgs.nixlore.dev>
-References: <486091@nixpkgs.nixlore.dev>
+Subject: Re: beeper: journalctl spam
+Date: Fri, 06 Feb 2026 00:37:35 +0000
+Message-ID: <486164.c3857147007@nixpkgs.nixlore.dev>
+In-Reply-To: <486164@nixpkgs.nixlore.dev>
+References: <486164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486091#issuecomment-3856432399
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486164#issuecomment-3857147007
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version segfaults, and has a high memory usage
+I will play around with a few configs that might be affecting logging level. It's an electron app, so there are a few places where either it isn't defaulting to the right log level or is possibly running in "staging/testing" mode.
+
+Let me also shoot a note to their team and see if they have any thoughts.
