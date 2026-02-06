@@ -1,15 +1,17 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] praat: 6.4.48 -> 6.4.62, use strictDeps
-Date: Fri, 06 Feb 2026 05:23:30 +0000
-Message-ID: <487512.c3858060227@nixpkgs.nixlore.dev>
-In-Reply-To: <487512@nixpkgs.nixlore.dev>
-References: <487512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goofcord: 1.7.1 -> 2.2.0
+Date: Fri, 06 Feb 2026 05:24:33 +0000
+Message-ID: <487177.c3858062691@nixpkgs.nixlore.dev>
+In-Reply-To: <487177@nixpkgs.nixlore.dev>
+References: <487177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487512#issuecomment-3858060227
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487177#issuecomment-3858062691
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never had to deal with endianness stuff in packaging before, please lmk if it looks to be handled right.
+> Can Venbind and Venmic be built separately instead of using the ones provided in the binary?
+
+It seems that GoofCord doesn’t have instructions on how to swap in externally built Venbind/Venmic at runtime. Therefore, if we want to use system-built Venbind/Venmic, we’ll need to patch the project in some way to make it load system paths.
