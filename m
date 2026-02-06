@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uiua-unstable: 0.18.0-dev.4 -> 0.18.0
-Date: Fri, 06 Feb 2026 17:06:19 +0000
-Message-ID: <487698.patch.ab497bb79ac4@nixpkgs.nixlore.dev>
-In-Reply-To: <487698@nixpkgs.nixlore.dev>
-References: <487698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: depend on requests
+Date: Fri, 06 Feb 2026 17:06:49 +0000
+Message-ID: <487691.c3861599809@nixpkgs.nixlore.dev>
+In-Reply-To: <487691@nixpkgs.nixlore.dev>
+References: <487691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487698/commits/ab497bb79ac49f55e0e86d7ff87e130d434db593
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487691#issuecomment-3861599809
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ui/uiua/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ui/uiua/unstable.nix b/pkgs/by-name/ui/uiua/unstable.nix
-index 531b52fbd5d7..ce655cd5b93f 100644
---- a/pkgs/by-name/ui/uiua/unstable.nix
-+++ b/pkgs/by-name/ui/uiua/unstable.nix
-@@ -1,7 +1,7 @@
- rec {
--  version = "0.18.0-dev.4";
-+  version = "0.18.0";
-   tag = version;
--  hash = "sha256-/uM92x0jBgfbkBY5/NFPBDHgH+caISEtJiiXAFQj61A=";
--  cargoHash = "sha256-MsoLvwFlVBJnbWMA8Z7wCjQKJ9VHYhAV1HpNVmM+MEo=";
-+  hash = "sha256-049fEvLiRK2QfX6W0zCuL2QNACkBn0HmuGYjUGAWR1M=";
-+  cargoHash = "sha256-rGWMhghlYaUupn2vqDxBEezgENH4GCXlf2RU3iRrmxo=";
-   updateScript = ./update-unstable.sh;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487691 --additional-package esphome.tests`
+Commit: `5253b1a8ac8813010b8c8ac6b67e5d9148a8cd7c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- esphome
+- esphome.dist
+- esphome.tests.esphome
