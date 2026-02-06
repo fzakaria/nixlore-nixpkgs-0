@@ -1,12 +1,12 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/68] wgo: refactor
-Date: Fri, 06 Feb 2026 21:30:36 +0000
-Message-ID: <487760.patch.7d93cdb6b624@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/68] whisper-ctranslate2: refactor
+Date: Fri, 06 Feb 2026 21:30:37 +0000
+Message-ID: <487760.patch.cedf0c441595@nixpkgs.nixlore.dev>
 In-Reply-To: <487760@nixpkgs.nixlore.dev>
 References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/7d93cdb6b624137ea2e99ae72f85bd71821d6813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760/commits/cedf0c441595712ad857d3e195a2a9e88e53d737
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 this shouldn't create any rebuilds
 ---
- pkgs/by-name/wg/wgo/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/wh/whisper-ctranslate2/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/wg/wgo/package.nix b/pkgs/by-name/wg/wgo/package.nix
-index 49f3b5863da5..f691b9cc4ee0 100644
---- a/pkgs/by-name/wg/wgo/package.nix
-+++ b/pkgs/by-name/wg/wgo/package.nix
-@@ -4,17 +4,14 @@
+diff --git a/pkgs/by-name/wh/whisper-ctranslate2/package.nix b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+index 083dd675b123..100c6839c8a7 100644
+--- a/pkgs/by-name/wh/whisper-ctranslate2/package.nix
++++ b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+@@ -6,18 +6,16 @@
    fetchFromGitHub,
+   nix-update-script,
  }:
- 
 -let
-+buildGoModule (finalAttrs: {
-   pname = "wgo";
-   version = "0.6.2";
++
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "whisper-ctranslate2";
+   version = "0.5.6";
 -in
--buildGoModule {
+-python3Packages.buildPythonApplication {
 -  inherit pname version;
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bokwoon95";
-     repo = "wgo";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-Z3adi1PQ5v0BxcjkOJZWeUxwLlLXpNuJxrQztV2pCiA=";
+     owner = "Softcatala";
+     repo = "whisper-ctranslate2";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-IgHTSOlF6fBX0oLWejKO5510e9M7ZTQf4CiIlb2xalM=";
    };
  
-@@ -40,4 +37,4 @@ buildGoModule {
+@@ -51,9 +49,9 @@ python3Packages.buildPythonApplication {
+   meta = {
+     description = "Whisper command line client compatible with original OpenAI client based on CTranslate2";
+     homepage = "https://github.com/Softcatala/whisper-ctranslate2";
+-    changelog = "https://github.com/Softcatala/whisper-ctranslate2/releases/tag/${version}";
++    changelog = "https://github.com/Softcatala/whisper-ctranslate2/releases/tag/${finalAttrs.version}";
      license = lib.licenses.mit;
-     maintainers = [ ];
+     maintainers = with lib.maintainers; [ happysalada ];
+     mainProgram = "whisper-ctranslate2";
    };
 -}
 +})
