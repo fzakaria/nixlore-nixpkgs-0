@@ -1,49 +1,42 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vp: add update script, 1.8-unstable-2017-03-22 -> 1.8-unstable-2025-09-15; vpWithSixel: drop
-Date: Fri, 06 Feb 2026 16:42:38 +0000
-Message-ID: <487684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vp: add update script
+Date: Fri, 06 Feb 2026 16:42:39 +0000
+Message-ID: <487684.patch.e45fc96846b8@nixpkgs.nixlore.dev>
+In-Reply-To: <487684@nixpkgs.nixlore.dev>
+References: <487684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487684/commits/e45fc96846b8500066bdf186d54aeada8a4a3e4b
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://hydra.nixos.org/build/319841523
-Part of: https://github.com/NixOS/nixpkgs/issues/475479
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487684
-base-commit: 27d422d21a2c84dcb588b391bb73043daa00e957
+ pkgs/by-name/vp/vp/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/vp/vp/package.nix b/pkgs/by-name/vp/vp/package.nix
+index 59c1a6cb3bc6..31d0a25c87d0 100644
+--- a/pkgs/by-name/vp/vp/package.nix
++++ b/pkgs/by-name/vp/vp/package.nix
+@@ -5,6 +5,7 @@
+   autoreconfHook,
+   fetchFromGitHub,
+   stdenv,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "-I${lib.getDev SDL_image}/include/SDL"
+   ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
+   meta = {
+     homepage = "https://github.com/erikg/vp";
+     description = "SDL based picture viewer/slideshow";
