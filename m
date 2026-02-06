@@ -1,38 +1,40 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] httplib: 0.19.0 -> 0.30.2
-Date: Fri, 06 Feb 2026 20:33:21 +0000
-Message-ID: <487745.patch.d3d25a81b61a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] descent3-unwrapped: 1.5.0-beta-unstable-2025-01-21 -> 1.5.0-beta-unstable-2026-01-21 (additional upstream commits)
+Date: Fri, 06 Feb 2026 20:33:22 +0000
+Message-ID: <487745.patch.47ca1ea41b80@nixpkgs.nixlore.dev>
 In-Reply-To: <487745@nixpkgs.nixlore.dev>
 References: <487745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487745/commits/d3d25a81b61a5a7bf5b4e5fbb400cd786dadbbe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487745/commits/47ca1ea41b803684dce334c0d59f627cf7e231c9
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ht/httplib/package.nix | 4 ++--
+ pkgs/by-name/de/descent3-unwrapped/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ht/httplib/package.nix b/pkgs/by-name/ht/httplib/package.nix
-index 60cab3dd28ac..de271e3cf5a9 100644
---- a/pkgs/by-name/ht/httplib/package.nix
-+++ b/pkgs/by-name/ht/httplib/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "httplib";
--  version = "0.19.0";
-+  version = "0.30.2";
- 
+diff --git a/pkgs/by-name/de/descent3-unwrapped/package.nix b/pkgs/by-name/de/descent3-unwrapped/package.nix
+index 2eb5eb245da6..124a437fd806 100644
+--- a/pkgs/by-name/de/descent3-unwrapped/package.nix
++++ b/pkgs/by-name/de/descent3-unwrapped/package.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-OLwD7mpwqG7BUugUca+CJpPMaabJzUMC0zYzJK9PBCg=";
-+    hash = "sha256-psVyn14QHMXG/x9SOOiR7ZBt8dHqa2A/w92WQQDukKM=";
+     owner = "DescentDevelopers";
+     repo = "Descent3";
+-    rev = "937e649ea616b7b732211443c5c7378d144cd39c";
++    rev = "156cba8aafd997d27deb0902ba6026bcdcc1cfaf";
+     leaveDotGit = true;
+     # Descent 3 is supposed to display its Git commit hash in the bottom right
+     # corner of the main menu. That feature only works if either the .git
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+       git rev-parse --verify HEAD | tr --delete '\n' > git-hash.txt
+       rm -r .git
+     '';
+-    hash = "sha256-WGjIHBGpV0j7K3LHRNv4qkZkSrZTEQGryixl6i0BK8U=";
++    hash = "sha256-NsZPGgIzI2mE3mJ7eoczaNDkGZUpMUMBRLK2qt2WPgk=";
    };
  
-   nativeBuildInputs = [
+   hardeningDisable = [ "format" ];
