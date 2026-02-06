@@ -1,38 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Toast" <39011842+toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] dhcpcd: 10.2.4 -> 10.3.0
-Date: Fri, 06 Feb 2026 17:26:31 +0000
-Message-ID: <487701.patch.d332213e90c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] nixos-rebuild-ng: get sudo args from NIX_SUDOOPTS env var
+Date: Fri, 06 Feb 2026 17:26:32 +0000
+Message-ID: <487701.patch.da4669e09fd0@nixpkgs.nixlore.dev>
 In-Reply-To: <487701@nixpkgs.nixlore.dev>
 References: <487701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487701/commits/d332213e90c37c240310aafea4590e89ba724e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487701/commits/da4669e09fd066a4a9864babacdc267d9aa18d04
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dh/dhcpcd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ni/nixos-rebuild-ng/nixos-rebuild.8.scd    |  6 ++++++
+ .../src/nixos_rebuild/process.py               |  3 ++-
+ .../nixos-rebuild-ng/src/tests/test_process.py | 18 ++++++++++++++++++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index 9e29bb0dda0d..be309b337d5d 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+index bc7f09e036d1..43b8c233e290 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
+@@ -272,6 +272,9 @@ It must be one of the following:
+ 	When set, *nixos-rebuild* prefixes activation commands with sudo.
+ 	Setting this option allows deploying as a non-root user.
  
- stdenv.mkDerivation rec {
-   pname = "dhcpcd";
--  version = "10.2.4";
-+  version = "10.3.0";
++	You can set sudo options by defining the NIX_SUDOOPTS environment
++	variable.
++
+ *--ask-sudo-password*, *-S*
+ 	When set, *nixos-rebuild* will ask for sudo password for remote
+ 	activation (i.e.: on *--target-host*) at the start of the build process.
+@@ -339,6 +342,9 @@ NIX_PATH
+ NIX_SSHOPTS
+ 	Additional options to be passed to ssh on the command line.
  
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "dhcpcd";
-     rev = "v${version}";
--    sha256 = "sha256-ysaKgF4Cu/S6yhSn/4glA0+Ey54KNp3/1Oh82yE0/PY=";
-+    sha256 = "sha256-XbXZkws1eHvN7OEq7clq2kziwwdk04lNrWbJ9RdHExU=";
-   };
++NIX_SUDOOPTS
++	Additional options to be passed to sudo on the command line.
++
+ # FILES
  
-   nativeBuildInputs = [ pkg-config ];
+ /etc/nixos/flake.nix
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index 902797189c69..4a03e86ed4e9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -142,7 +142,8 @@ def run_wrapper(
+         if extra_env:
+             env = os.environ | extra_env
+         if sudo:
+-            run_args = ["sudo", *run_args]
++            sudo_args = shlex.split(os.getenv("NIX_SUDOOPTS", ""))
++            run_args = ["sudo", *sudo_args, *run_args]
+ 
+     logger.debug(
+         "calling run with args=%r, kwargs=%r, extra_env=%r",
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
+index 84b5c084bf38..b11e039adf60 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
+@@ -160,3 +160,21 @@ def test_ssh_host() -> None:
+         remote = m.Remote.from_arg(host_input, None, False)
+         assert remote is not None
+         assert remote.ssh_host() == expected
++
++
++@patch("subprocess.run", autospec=True)
++def test_custom_sudo_args(mock_run: Any) -> None:
++    with patch.dict(p.os.environ, {"NIX_SUDOOPTS": "--custom sudo --args"}):
++        p.run_wrapper(
++            ["test"],
++            check=False,
++            sudo=True,
++        )
++    mock_run.assert_called_with(
++        ["sudo", "--custom", "sudo", "--args", "test"],
++        check=False,
++        env=None,
++        input=None,
++        text=True,
++        errors="surrogateescape",
++    )
