@@ -1,52 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rerun: 0.29.0 -> 0.29.1
-Date: Fri, 06 Feb 2026 23:00:56 +0000
-Message-ID: <487786.patch.fb1b85fac732@nixpkgs.nixlore.dev>
-In-Reply-To: <487786@nixpkgs.nixlore.dev>
-References: <487786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: 5.4.0 -> 5.4.1
+Date: Fri, 06 Feb 2026 23:02:29 +0000
+Message-ID: <487781.c3862960249@nixpkgs.nixlore.dev>
+In-Reply-To: <487781@nixpkgs.nixlore.dev>
+References: <487781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487786/commits/fb1b85fac732aa1b9d4ea3ea0390be4497e23864
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487781#issuecomment-3862960249
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rerun-io/rerun/compare/0.29.0...0.29.1
+@paperdigits wants to merge this PR.
 
-Changelog: https://github.com/rerun-io/rerun/blob/0.29.1/CHANGELOG.md
----
- pkgs/by-name/re/rerun/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages.
 
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index adda2849ae1d..d82d79e203d0 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -35,7 +35,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rerun";
--  version = "0.29.0";
-+  version = "0.29.1";
- 
-   outputs = [
-     "out"
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rerun-io";
-     repo = "rerun";
-     tag = finalAttrs.version;
--    hash = "sha256-15wYH+MhrAaW7MPl7Kkh7u5SzxIGXTj2HkhJGZ38kMo=";
-+    hash = "sha256-pblPwnHJHrIqzXrez5bf8fR7vkzCfkF6npU3Zv9CE+0=";
-   };
- 
-   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
-   '';
- 
--  cargoHash = "sha256-TVsPS1jzDzRSY9b636Tv30WupCnyfADeA+8pYn8STIs=";
-+  cargoHash = "sha256-Ou642Fxd+QCQ3TWoSO7F3kEzQ/BA9nkWQAH/Yoa/tLg=";
- 
-   cargoBuildFlags = [
-     "--package"
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
