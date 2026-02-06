@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pykalman: 0.11.1 -> 0.11.2
-Date: Fri, 06 Feb 2026 05:52:01 +0000
-Message-ID: <487535.patch.1f5238a8fcc0@nixpkgs.nixlore.dev>
-In-Reply-To: <487535@nixpkgs.nixlore.dev>
-References: <487535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klassy: 6.4.breeze6.4.0 -> 6.5
+Date: Fri, 06 Feb 2026 05:54:11 +0000
+Message-ID: <487530.c3858179072@nixpkgs.nixlore.dev>
+In-Reply-To: <487530@nixpkgs.nixlore.dev>
+References: <487530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487535/commits/1f5238a8fcc022a97cd2f859069cec524c4fe0c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487530#issuecomment-3858179072
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pykalman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/pykalman/default.nix b/pkgs/development/python-modules/pykalman/default.nix
-index 54da3ba315de..30c15c89f973 100644
---- a/pkgs/development/python-modules/pykalman/default.nix
-+++ b/pkgs/development/python-modules/pykalman/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pykalman";
--  version = "0.11.1";
-+  version = "0.11.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pykalman";
-     repo = "pykalman";
-     tag = "v${version}";
--    hash = "sha256-8VPSz2pdK5jrVAYgZv64nCKC0E7JtQ1iKFEN0ko4fQE=";
-+    hash = "sha256-F5p0li1ZKDd9gDwkL318hlL3QzD2MA3SyEtIB68UOFg=";
-   };
- 
-   build-system = [ setuptools ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6373
