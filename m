@@ -1,39 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] home-assistant-custom-lovelace-modules.bubble-card: 3.1.0 -> 3.1.1
-Date: Fri, 06 Feb 2026 23:06:36 +0000
-Message-ID: <487789.patch.dfa23cdd5f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] home-assistant: run versionCheckHook
+Date: Fri, 06 Feb 2026 23:06:37 +0000
+Message-ID: <487789.patch.98deca80fb7d@nixpkgs.nixlore.dev>
 In-Reply-To: <487789@nixpkgs.nixlore.dev>
 References: <487789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487789/commits/dfa23cdd5f24eb91117cc466c60cc602e4c106f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487789/commits/98deca80fb7d9c74dc6131179a125bd6ddfb8e76
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Clooos/bubble-card/releases/tag/v3.1.1
 ---
- .../custom-lovelace-modules/bubble-card/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-index a18485f374c7..9acd176c229a 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/bubble-card/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9b83ecd0518d..b1967573f896 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -12,7 +12,7 @@
+   inetutils,
+   nixosTests,
+   home-assistant,
+-  testers,
++  versionCheckHook,
  
- buildNpmPackage rec {
-   pname = "bubble-card";
--  version = "3.1.0";
-+  version = "3.1.1";
+   # Look up dependencies of specified components in component-packages.nix
+   extraComponents ? [ ],
+@@ -426,6 +426,7 @@ python.pkgs.buildPythonApplication rec {
  
-   src = fetchFromGitHub {
-     owner = "Clooos";
-     repo = "Bubble-Card";
-     rev = "v${version}";
--    hash = "sha256-qtBUsjpWQdWkeh4b6pRxGT3rA8i4QjjYoC+yr18UB0U=";
-+    hash = "sha256-8sSYqrcfWwnxJ0QGrPdjtAj2FG1TGINIgrvgqFncrIU=";
-   };
- 
-   npmDepsHash = "sha256-zkZfyNeJgk0eQkMVptuH7iN5/J/EicGeYHTAF09gLM4=";
+   nativeCheckInputs =
+     requirementsTest
++    ++ [ versionCheckHook ]
+     ++ (with python.pkgs; [
+       # Used in tests/non_packaged_scripts/test_alexa_locales.py
+       beautifulsoup4
+@@ -499,10 +500,6 @@ python.pkgs.buildPythonApplication rec {
+     tests = {
+       nixos = nixosTests.home-assistant;
+       components = callPackage ./tests.nix { };
+-      version = testers.testVersion {
+-        package = home-assistant;
+-        command = "hass --version";
+-      };
+       withoutCheckDeps = home-assistant.overridePythonAttrs {
+         pname = "home-assistant-without-check-deps";
+         doCheck = false;
