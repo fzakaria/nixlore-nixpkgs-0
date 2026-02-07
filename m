@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jrddunbr" <jrddunbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] nvcat: init at 0.1.5
-Date: Sat, 07 Feb 2026 11:00:16 +0000
-Message-ID: <476993.merged.1770462016@nixpkgs.nixlore.dev>
-In-Reply-To: <476993@nixpkgs.nixlore.dev>
-References: <476993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/virtualization/ec2: add IPv6 IMDS fetch capability
+Date: Sat, 07 Feb 2026 12:26:39 +0000
+Message-ID: <476897.c3864414165@nixpkgs.nixlore.dev>
+In-Reply-To: <476897@nixpkgs.nixlore.dev>
+References: <476897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476993
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476897#issuecomment-3864414165
+X-GitHub-Login: jrddunbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8705277b81fb4e91c1efbcbbcba8ca2328260a6d.
+Is there anything I can do to help move this along? This prevents me from booting NixOS on a dual stack EC2 instance.
