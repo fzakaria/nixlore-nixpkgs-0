@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] wine-{staging,wayland}: Simplify definitions
-Date: Sat, 07 Feb 2026 04:19:00 +0000
-Message-ID: <487835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine-{staging,wayland}: Simplify definitions
+Date: Sat, 07 Feb 2026 04:19:01 +0000
+Message-ID: <487835.patch.c5cf41205ad0@nixpkgs.nixlore.dev>
+In-Reply-To: <487835@nixpkgs.nixlore.dev>
+References: <487835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487835/commits/c5cf41205ad0f8aab21db9cb3883078d4abcd453
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #487834.
+These are actually just mere aliases for things we already have, so let'
+redefine them more simply accordingly.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Not moving to `aliases.nix` yet because that is a separate policy
+decision, and I want to backport this.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 529d3bc5ced331916f69d16bcf56c5c842183b47)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487835
-base-commit: 4e57401dc898c068f4284222e3641648c2a83e30
+ pkgs/top-level/all-packages.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78f109049ed3..3fa4a3af4a09 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14288,17 +14288,9 @@ with pkgs;
+   wine = winePackages.full;
+   wine64 = wine64Packages.full;
+ 
+-  wine-staging = lowPrio (
+-    winePackages.full.override {
+-      wineRelease = "staging";
+-    }
+-  );
++  wine-staging = lowPrio winePackages.stagingFull;
+ 
+-  wine-wayland = lowPrio (
+-    winePackages.full.override {
+-      x11Support = false;
+-    }
+-  );
++  wine-wayland = lowPrio winePackages.waylandFull;
+ 
+   inherit (callPackage ../servers/web-apps/wordpress { })
+     wordpress
