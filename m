@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: improve networking.wireless chapter
-Date: Sat, 07 Feb 2026 18:55:35 +0000
-Message-ID: <483534.merged.1770490535@nixpkgs.nixlore.dev>
-In-Reply-To: <483534@nixpkgs.nixlore.dev>
-References: <483534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Shopify-cli: run pnpm (build-time) with nodejs_22 to avoid ENOTDIR on Node 24
+Date: Sat, 07 Feb 2026 20:47:01 +0000
+Message-ID: <483382.c3865403631@nixpkgs.nixlore.dev>
+In-Reply-To: <483382@nixpkgs.nixlore.dev>
+References: <483382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483534
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483382#issuecomment-3865403631
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e0715f87f079f25daa9c6edd8858d07367c1957.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 483382`
+Commit: `3dc83ea0d3da69b6235dd1572754f99a98396d4d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shopify-cli
