@@ -1,55 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-pass-cli: 1.4.1 -> 1.4.2
-Date: Sat, 07 Feb 2026 21:55:04 +0000
-Message-ID: <488102.patch.fe716bba2b74@nixpkgs.nixlore.dev>
-In-Reply-To: <488102@nixpkgs.nixlore.dev>
-References: <488102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pympress: remove workaround for pygobject < 3.51
+Date: Sat, 07 Feb 2026 21:55:39 +0000
+Message-ID: <488103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488102/commits/fe716bba2b7428307693fec20a756def624d670e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488103
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-pass-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This reverts 355ea90cdb8743a4b0925a1143db35d5b8364a15. As of 8d6735db2bb0cf27781006739384596bbe12dd8a,
+we now have a new enough version of pygobject3 that we can drop this workaround.
 
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index e72e2dca2c69..74ea44b92f04 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proton-pass-cli";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = finalAttrs.passthru.sources.${stdenv.hostPlatform.system};
- 
-@@ -47,19 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-aarch64";
--        hash = "sha256-cBkFD0kNgonAReyjmmq/P9SA9rzD+ngHgxJBtOwT1/E=";
-+        hash = "sha256-u8v/g+iB0ZMl1xmDgGLAUzhFpwSK2BGqJpxPOoBgxp4=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-aarch64";
--        hash = "sha256-KPSrJbDqIVyV6H1NV8JJn+gJrKbpVFEE7AiZWXOqg60=";
-+        hash = "sha256-KHy1MmitHEk4ZaS8neBDvjzuszlevlHlGj4CFiGc69U=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-x86_64";
--        hash = "sha256-zv+lR9FK+Opazwlj8R7w1g7gvTf9ftNKTHDvhtgq0DU=";
-+        hash = "sha256-7QU/rFeEed8/4oT3PUKBQt4rwKxZRWSs1V0wVu50Kcc=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
--        hash = "sha256-DGQs34QYbOUISZW3ECnA+7d5VCgjK+q42HQZN/23Jks=";
-+        hash = "sha256-ZM5sZesA1UA9+1PdQnD3SJ1NIr6sm+GK1iyGr5++7Kk=";
-       };
-     };
-     updateScript = writeShellScript "update-proton-pass-cli" ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488103
+base-commit: 895c66264bbc5a52ebefac7e31c8c6911da980da
