@@ -1,13 +1,13 @@
-From: "MrSom3body" <MrSom3body@users.noreply.github.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunatask: 2.1.20 -> 2.1.21
-Date: Sat, 07 Feb 2026 13:00:57 +0000
-Message-ID: <487952.c3864478291@nixpkgs.nixlore.dev>
-In-Reply-To: <487952@nixpkgs.nixlore.dev>
-References: <487952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 1.0.6 -> 1.1.1
+Date: Sat, 07 Feb 2026 13:02:59 +0000
+Message-ID: <487954.c3864483570@nixpkgs.nixlore.dev>
+In-Reply-To: <487954@nixpkgs.nixlore.dev>
+References: <487954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487952#issuecomment-3864478291
-X-GitHub-Login: MrSom3body
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487954#issuecomment-3864483570
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 487952`
-Commit: `c0a5a10aef4e6f9b2cefaeb050856f19debab470`
+Command: `nixpkgs-review pr 487954`
+Commit: `1ec0247bc442e1c2eb8195a266d561caadd9f938`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- lunatask
+- mill
