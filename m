@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
-Date: Sat, 07 Feb 2026 13:51:54 +0000
-Message-ID: <487960.merged.1770472314@nixpkgs.nixlore.dev>
-In-Reply-To: <487960@nixpkgs.nixlore.dev>
-References: <487960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exceptiongroup: fix build on staging
+Date: Sat, 07 Feb 2026 13:53:06 +0000
+Message-ID: <487915.c3864542635@nixpkgs.nixlore.dev>
+In-Reply-To: <487915@nixpkgs.nixlore.dev>
+References: <487915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487960
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487915#issuecomment-3864542635
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c784c21ffa8a5ad1f887d1471f4c1cd75f857c8d.
+Please file an issue upstream at the exceptiongroup backports module repo.
