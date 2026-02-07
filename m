@@ -1,50 +1,47 @@
 From: "Darcy Owens" <owens.darcy67@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fabricmanager: enable the doInstallCheck build phase
-Date: Sat, 07 Feb 2026 06:25:18 +0000
-Message-ID: <487858.patch.cf14e498eb4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fabricmanager: refactored a check to exist in the checkPhase
+Date: Sat, 07 Feb 2026 06:25:19 +0000
+Message-ID: <487858.patch.e05dbcb25c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <487858@nixpkgs.nixlore.dev>
 References: <487858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487858/commits/cf14e498eb4b1b5992dfbf0fec140c4fb61a62b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487858/commits/e05dbcb25c4d97ede975bf46751650fdcf5d8458
 X-GitHub-Login: ItsAzM8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The doInstallCheck phases makes sure the build actually fails when there are issues with the output binaries.
+Enables checkPhase and moves an ldd check to exist in checkPhase, rather than the installPhase.
 ---
- pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-index a20ed4a516e5..8afa67277f99 100644
+index 8afa67277f99..845f97cd721a 100644
 --- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
 +++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
-@@ -7,6 +7,7 @@ nvidia_x11: sha256:
-   patchelf,
-   zlib,
-   glibc,
-+  versionCheckHook,
- }:
- 
- let
-@@ -20,6 +21,7 @@ stdenv.mkDerivation rec {
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
    phases = [
      "unpackPhase"
      "installPhase"
-+    "installCheckPhase"
++    "checkPhase"
+     "installCheckPhase"
    ];
  
-   pname = "fabricmanager";
-@@ -31,6 +33,10 @@ stdenv.mkDerivation rec {
-     inherit sha256;
-   };
+@@ -58,10 +59,12 @@ stdenv.mkDerivation rec {
+       mv $d $out/.
+     done
+     patchShebangs $out/bin
++  '';
  
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
+-    for b in $out/bin/*;do
+-      ${ldd} $b | grep -vqz "not found"
+-    done
++  doCheck = true;
 +
-   installPhase = ''
-     mkdir -p $out/{bin,share/nvidia-fabricmanager}
-     for bin in nv{-fabricmanager,switch-audit};do
++  checkPhase = ''
++    ldd $out/bin/* | grep -v "not found"
+   '';
+ 
+   meta = {
