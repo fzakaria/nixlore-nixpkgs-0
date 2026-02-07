@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytransportnswv2: 2.2.2 -> 2.2.5
-Date: Sat, 07 Feb 2026 22:47:40 +0000
-Message-ID: <488113.patch.a5f301e3cc12@nixpkgs.nixlore.dev>
-In-Reply-To: <488113@nixpkgs.nixlore.dev>
-References: <488113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: 2.15 -> 2.16
+Date: Sat, 07 Feb 2026 22:47:56 +0000
+Message-ID: <488110.c3865690880@nixpkgs.nixlore.dev>
+In-Reply-To: <488110@nixpkgs.nixlore.dev>
+References: <488110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488113/commits/a5f301e3cc12c77a8e5bfd12f2948deea04f987c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488110#issuecomment-3865690880
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytransportnswv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytransportnswv2/default.nix b/pkgs/development/python-modules/pytransportnswv2/default.nix
-index aee1c0e35b80..6482c79d772e 100644
---- a/pkgs/development/python-modules/pytransportnswv2/default.nix
-+++ b/pkgs/development/python-modules/pytransportnswv2/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytransportnswv2";
--  version = "2.2.2";
-+  version = "2.2.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-/dE1g+WG9aPDgi1qaCZ9YZTH89qW85P3ds8+iuh/8/M=";
-+    hash = "sha256-U4R5PDXQGHomDTXceXZvyrFqh7+Ywa6IqbdnAbUZ2XQ=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488110`
+Commit: `343200028a12c2d0590e9f7053c738d0b01b760c`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- blivet-gui
+- blivet-gui.dist
+- python313Packages.blivet
+- python313Packages.blivet.dist
+- python314Packages.blivet
+- python314Packages.blivet.dist
+
+  :white_check_mark: 5 packages built:
+
+- gnomeExtensions.freon
+- google-guest-agent
+- google-guest-configs
+- nixpkgs-manual
+- nvme-cli
