@@ -1,10 +1,12 @@
-From: "emilycares" <emilycares@users.noreply.github.com>
+From: "emilycares" <emilydoescare@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mill: 1.0.6 -> 1.1.1
-Date: Sat, 07 Feb 2026 12:58:20 +0000
-Message-ID: <487954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mill: 1.0.6 -> 1.1.1
+Date: Sat, 07 Feb 2026 12:58:21 +0000
+Message-ID: <487954.patch.1ec0247bc442@nixpkgs.nixlore.dev>
+In-Reply-To: <487954@nixpkgs.nixlore.dev>
+References: <487954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487954/commits/1ec0247bc442e1c2eb8195a266d561caadd9f938
 X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,140 @@ Content-Transfer-Encoding: 8bit
 
 1. In the latest relase ./mill init download URL was fixed.
 2. Noticed it had no update script. Added it
-2.1. Moved hashes from source.json to package.nix
-2.2. The update part of version and hashes was generate using the updateScript
+ 2.1 Moved hashes from source.json to package.nix
 
 https://github.com/com-lihaoyi/mill/releases/tag/1.1.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487954
-base-commit: 3efb0b8ab51a4694ae493ae29b00204682d54274
+ pkgs/by-name/mi/mill/package.nix  | 76 ++++++++++++++++++++++++++-----
+ pkgs/by-name/mi/mill/sources.json | 18 --------
+ 2 files changed, 64 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/mi/mill/sources.json
+
+diff --git a/pkgs/by-name/mi/mill/package.nix b/pkgs/by-name/mi/mill/package.nix
+index f64f6d063255..1955923f9f77 100644
+--- a/pkgs/by-name/mi/mill/package.nix
++++ b/pkgs/by-name/mi/mill/package.nix
+@@ -4,23 +4,41 @@
+   jre,
+   lib,
+   makeWrapper,
+-  sourcesJSON ? ./sources.json,
+   stdenvNoCC,
+   zlib,
++  writeScript,
++  stdenv,
++  curl,
++  libxml2,
++  common-updater-scripts,
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++let
++  suffixMap = {
++    aarch64-darwin = "native-mac-aarch64";
++    x86_64-darwin = "native-mac-amd64";
++    aarch64-linux = "native-linux-aarch64";
++    x86_64-linux = "native-linux-amd64";
++  };
++  suffix =
++    suffixMap.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++stdenvNoCC.mkDerivation rec {
+   pname = "mill";
+-  version = "1.0.6";
++  version = "1.1.1";
+ 
+-  src =
+-    let
+-      source = (lib.importJSON sourcesJSON)."${stdenvNoCC.hostPlatform.system}";
+-    in
+-    fetchurl {
+-      url = "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${source.artifact-suffix}/${finalAttrs.version}/mill-dist-${source.artifact-suffix}-${finalAttrs.version}.exe";
+-      inherit (source) hash;
+-    };
++  src = fetchurl {
++    url = "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${suffix}/${version}/mill-dist-${suffix}-${version}.exe";
++    sha256 =
++      {
++        aarch64-darwin = "sha256-ItoUsQ2Hu6aCrVS9GGf/m6DrQyCwJqtvWT8cTJSnZw4=";
++        x86_64-darwin = "sha256-9NLsUK3H3L27a+OO2kAyApezQpkHAJqvgYgQEXT6y9U=";
++        aarch64-linux = "sha256-VaBjRHMBKB83dHACQor9R0Gk/7tCpw1ITkxqWJb9+KI=";
++        x86_64-linux = "sha256-BMc7sGPlTzcED5RjrTNlrBWyr89cNiKfnh3plJ24dZ4=";
++      }
++      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  };
+ 
+   buildInputs = [ zlib ];
+   nativeBuildInputs = [
+@@ -47,6 +65,40 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = writeScript "${pname}-updater" ''
++    #!${stdenv.shell}
++    set -eu -o pipefail
++    PATH=${
++      lib.makeBinPath [
++        curl
++        libxml2 # xmllint
++        common-updater-scripts
++      ]
++    }:$PATH
++    metadataUrl="https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/maven-metadata.xml"
++    latestVersion="$(curl -sS $metadataUrl | xmllint --xpath '/metadata/versioning/release/text()' -)"
++
++    ${lib.strings.concatStrings (
++      builtins.map (
++        platform:
++        let
++          suffix = suffixMap.${platform} or (throw "Platform not in suffixMap: ${platform}");
++        in
++        ''
++          {
++            dlUrl="https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${suffix}/$latestVersion/mill-dist-${suffix}-$latestVersion.exe"
++
++            prefetch="$(nix-prefetch-url $dlUrl)"
++            hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $prefetch)
++
++
++            update-source-version mill "$latestVersion" "$hash" --system=${platform} --ignore-same-version
++          }
++        ''
++      ) meta.platforms
++    )}
++  '';
++
+   meta = {
+     homepage = "https://com-lihaoyi.github.io/mill/";
+     license = lib.licenses.mit;
+@@ -70,4 +122,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+-})
++}
+diff --git a/pkgs/by-name/mi/mill/sources.json b/pkgs/by-name/mi/mill/sources.json
+deleted file mode 100644
+index 36d38ea9f45f..000000000000
+--- a/pkgs/by-name/mi/mill/sources.json
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{
+-  "aarch64-darwin": {
+-    "artifact-suffix": "native-mac-aarch64",
+-    "hash": "sha256-KMlBQfSytFddA1eNJAx0yiuusgkVe1xkRoHw+03Q9rg="
+-  },
+-  "x86_64-darwin": {
+-    "artifact-suffix": "native-mac-amd64",
+-    "hash": "sha256-8CkXOfhJv/71vTgJqoEQ0TMW+r8kvdH1ff7l/Pbz0ZU="
+-  },
+-  "aarch64-linux": {
+-    "artifact-suffix": "native-linux-aarch64",
+-    "hash": "sha256-d/dSBStPdz4D/Jwe8UuqQRt6FZILwHrKXsSVyO6Ky4c="
+-  },
+-  "x86_64-linux": {
+-    "artifact-suffix": "native-linux-amd64",
+-    "hash": "sha256-iP7KHx+RA+2EQC5tRoBybe7MHXkEbxg00mDqE7IiCoY="
+-  }
+-}
