@@ -1,48 +1,30 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: Disable flakey test_run_command_linux on aarch64
-Date: Sat, 07 Feb 2026 20:40:54 +0000
-Message-ID: <488087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: Disable flakey test_run_command_linux on aarch64
+Date: Sat, 07 Feb 2026 20:40:55 +0000
+Message-ID: <488087.patch.2cf4007eb73f@nixpkgs.nixlore.dev>
+In-Reply-To: <488087@nixpkgs.nixlore.dev>
+References: <488087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488087/commits/2cf4007eb73fdf35b7b1a22560d1fb44c5c8c1a6
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully the last of the flakes: https://hydra.nixos.org/build/320848585/log
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488087
-base-commit: 11af6acba5af17ed671e48b2d7ce34e5ef369deb
+ pkgs/by-name/ve/vector/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+index 7ec0a9906f39..d3935e0f64a5 100644
+--- a/pkgs/by-name/ve/vector/package.nix
++++ b/pkgs/by-name/ve/vector/package.nix
+@@ -129,6 +129,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
+     # Flakey on aarch64-linux
++    "--skip=sources::exec::tests::test_run_command_linux"
+     "--skip=topology::test::backpressure::buffer_drop_fan_out"
+     "--skip=topology::test::backpressure::default_fan_out"
+     "--skip=topology::test::backpressure::serial_backpressure"
