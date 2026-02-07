@@ -1,19 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Fix regression in unregisterised builds
-Date: Sat, 07 Feb 2026 14:45:35 +0000
-Message-ID: <487958.r3767206825@nixpkgs.nixlore.dev>
-In-Reply-To: <487958@nixpkgs.nixlore.dev>
-References: <487958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crush: 0.39.2 -> 0.39.3
+Date: Sat, 07 Feb 2026 14:47:38 +0000
+Message-ID: <487619.c3864633805@nixpkgs.nixlore.dev>
+In-Reply-To: <487619@nixpkgs.nixlore.dev>
+References: <487619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487958#pullrequestreview-3767206825
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487619#issuecomment-3864633805
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@malikwirin wants to merge this PR.
 
-When you get a minute, it would be interesting to check whether upstream has already looked into fixing the C output for later versions of GHC.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: malikwirin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
