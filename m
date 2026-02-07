@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2026-01-31 -> 0-unstable-2026-02-07
-Date: Sat, 07 Feb 2026 13:36:11 +0000
-Message-ID: <487966.patch.e1c71a1a9087@nixpkgs.nixlore.dev>
-In-Reply-To: <487966@nixpkgs.nixlore.dev>
-References: <487966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 1.0.6 -> 1.1.1
+Date: Sat, 07 Feb 2026 13:37:20 +0000
+Message-ID: <487954.r3767081117@nixpkgs.nixlore.dev>
+In-Reply-To: <487954@nixpkgs.nixlore.dev>
+References: <487954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487966/commits/e1c71a1a908733c12a1c885b2cc7e2df6ed54ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487954#pullrequestreview-3767081117
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/ladybird/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
-index 03f3d594b5e7..b044091fe682 100644
---- a/pkgs/by-name/la/ladybird/package.nix
-+++ b/pkgs/by-name/la/ladybird/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2026-01-31";
-+  version = "0-unstable-2026-02-07";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdBrowser";
-     repo = "ladybird";
--    rev = "ea855d2baff7087e86996d1c687427204b453cb5";
--    hash = "sha256-egLY8z+puxYADFLi5wOPpNCRKhQ35kid0JK7sX5+PTo=";
-+    rev = "ba5c254fdef7d88e1c0dcb74a362da16ffc4a153";
-+    hash = "sha256-Bp+32jd86cScT5PV+hzKXp7WED7OSrpnnzTSb7Etefw=";
-   };
- 
-   postPatch = ''
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
