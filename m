@@ -1,24 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ue4demos: drop
-Date: Sat, 07 Feb 2026 10:50:59 +0000
-Message-ID: <487442.rc2777416385@nixpkgs.nixlore.dev>
-In-Reply-To: <487442.rc2776775450@nixpkgs.nixlore.dev>
-References: <487442@nixpkgs.nixlore.dev> <487442.rc2776775450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browser-sync: init at 3.0.3
+Date: Sat, 07 Feb 2026 11:01:01 +0000
+Message-ID: <487195.rc2777423757@nixpkgs.nixlore.dev>
+In-Reply-To: <487195.rc2774227815@nixpkgs.nixlore.dev>
+References: <487195@nixpkgs.nixlore.dev> <487195.rc2774227815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487442#discussion_r2777416385
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487195#discussion_r2777423757
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ue4demos/default.nix b/pkgs/games/ue4demos/default.nix
-> @@ -19,7 +19,10 @@ let
->    buildDemo =
->      { name, src }:
->      stdenv.mkDerivation rec {
-> -      inherit name src;
-> +      pname = name;
-> +      inherit (lib.trivial) version;
+> diff --git a/pkgs/by-name/br/browser-sync/package.nix b/pkgs/by-name/br/browser-sync/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "browser-sync";
+> +  version = "3.0.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "BrowserSync";
+> +    repo = "browser-sync";
+> +    rev = "v${version}";
 
-any ideas?
+Done.
