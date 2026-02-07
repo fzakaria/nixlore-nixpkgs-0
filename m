@@ -1,15 +1,62 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.221.0 -> 0.222.0
-Date: Sat, 07 Feb 2026 02:22:43 +0000
-Message-ID: <487807.c3863366304@nixpkgs.nixlore.dev>
-In-Reply-To: <487807@nixpkgs.nixlore.dev>
-References: <487807@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_seaweedfs_4.08_=E2=86=92_4.09?=
+Date: Sat, 07 Feb 2026 02:30:08 +0000
+Message-ID: <487820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487807#issuecomment-3863366304
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487820
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+### Nixpkgs version
+
+- Unstable (26.05)
+
+### Package name
+
+seaweedfs
+
+### Upstream version
+
+4.09
+
+### Nixpkgs version
+
+4.08
+
+### Changelog
+
+https://github.com/seaweedfs/seaweedfs/releases/tag/4.09
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@azahi
+@cmacrae
+@wozeparrot
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/487820
