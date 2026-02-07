@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: Should the module allow specifying the password salt and instance secret?
-Date: Sat, 07 Feb 2026 07:58:39 +0000
-Message-ID: <486577.closed.1770451119@nixpkgs.nixlore.dev>
-In-Reply-To: <486577@nixpkgs.nixlore.dev>
-References: <486577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo-rs: remove mrcjkb from maintainers
+Date: Sat, 07 Feb 2026 08:37:25 +0000
+Message-ID: <487022.c3863960710@nixpkgs.nixlore.dev>
+In-Reply-To: <487022@nixpkgs.nixlore.dev>
+References: <487022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486577
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487022#issuecomment-3863960710
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+you may add me as a maintainer if you want, I still own a tuxedo device.
