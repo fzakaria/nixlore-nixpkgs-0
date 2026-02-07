@@ -1,48 +1,124 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "mana-byte" <manaikilaut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.camelot: enabled tests
-Date: Sat, 07 Feb 2026 20:09:09 +0000
-Message-ID: <488078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.camelot: enabled tests
+Date: Sat, 07 Feb 2026 20:09:10 +0000
+Message-ID: <488078.patch.5ed293241e88@nixpkgs.nixlore.dev>
+In-Reply-To: <488078@nixpkgs.nixlore.dev>
+References: <488078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488078/commits/5ed293241e883b323d35117ea90b2b26180021ee
 X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Enabled previously disabled tests, fetchPypi -> fetchFromGitHub, rec -> finalAttrs (See: [finalAttrs vs rec](https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-2138814370))
-GitHub : https://github.com/camelot-dev/camelot
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488078
-base-commit: 4d6cbc580ec01a659713e03ae3447070812910eb
+ .../python-modules/camelot/default.nix        | 57 +++++++++++++------
+ 1 file changed, 41 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
+index be72b9b1488e..1f95916baff0 100644
+--- a/pkgs/development/python-modules/camelot/default.nix
++++ b/pkgs/development/python-modules/camelot/default.nix
+@@ -1,31 +1,39 @@
+ {
++  lib,
++  pkgs,
++  fetchFromGitHub,
+   buildPythonPackage,
++
++  # build system
++  setuptools,
++
++  # dependencies
+   chardet,
+-  charset-normalizer,
+   click,
+-  fetchPypi,
+-  lib,
++  numpy,
+   opencv-python-headless,
+   openpyxl,
+   pandas,
+   pdfminer-six,
+   pillow,
+-  pkgs,
+   pypdf,
+   pypdfium2,
+-  setuptools,
+   tabulate,
+-}:
+ 
+-buildPythonPackage rec {
++  # tests
++  pytestCheckHook,
++  matplotlib,
++}:
++buildPythonPackage (finalAttrs: {
+   pname = "camelot-py";
+   version = "1.0.9";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "camelot_py";
+-    inherit version;
+-    hash = "sha256-1D2Idm98NGKAP/EUZOfT0VqSI+hFly3ith73w/YtMgA=";
++  src = fetchFromGitHub {
++    owner = "camelot-dev";
++    repo = "camelot";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-msf49Vt0IlwUNTvLIqTWKlMfcFB0LnvGGf7vReqhJec=";
+   };
+ 
+   patches = [ ./ghostscript.patch ];
+@@ -40,9 +48,8 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    chardet
+-    charset-normalizer
+     click
++    numpy
+     opencv-python-headless
+     openpyxl
+     pandas
+@@ -51,9 +58,27 @@ buildPythonPackage rec {
+     pypdf
+     pypdfium2
+     tabulate
++    # Dependency not present in project's pyproject.toml, but doesn't build without it
++    chardet
+   ];
+ 
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    matplotlib
++  ];
++  disabledTests = [
++    # Assertion Error: <Cell cords> != <Cell other_cords>
++    "test_repr_ghostscript"
++    # cv2.error: color.cpp failure
++    "test_repr_ghostscript_custom_backend"
++    # urllib.error.URLError: temporary failure in name
++    "test_url_pdfium"
++    "test_url_ghostscript"
++    "test_url_ghost_script_custom_backend"
++    "test_pages_pdfium"
++    "test_pages_ghostscript"
++    "test_pages_ghostscript_custom_backend"
++  ];
+ 
+   pythonImportsCheck = [ "camelot" ];
+ 
+@@ -61,8 +86,8 @@ buildPythonPackage rec {
+     description = "Python library to extract tabular data from PDFs";
+     mainProgram = "camelot";
+     homepage = "http://camelot-py.readthedocs.io";
+-    changelog = "https://github.com/camelot-dev/camelot/blob/v${version}/HISTORY.md";
++    changelog = "https://github.com/camelot-dev/camelot/blob/${finalAttrs.src.tag}/HISTORY.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ _2gn ];
+   };
+-}
++})
