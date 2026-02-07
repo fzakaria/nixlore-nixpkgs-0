@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "vereym" <vereym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dbt-semantic-interfaces: 0.9.0 -> 0.10.3
-Date: Sat, 24 Jan 2026 17:18:39 +0000
-Message-ID: <443656.merged.1769275119@nixpkgs.nixlore.dev>
-In-Reply-To: <443656@nixpkgs.nixlore.dev>
-References: <443656@nixpkgs.nixlore.dev>
+Subject: Re: godot-mono: should co-exist with godot package
+Date: Sat, 07 Feb 2026 00:06:49 +0000
+Message-ID: <443596.c3863092942@nixpkgs.nixlore.dev>
+In-Reply-To: <443596@nixpkgs.nixlore.dev>
+References: <443596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443656
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443596#issuecomment-3863092942
+X-GitHub-Login: vereym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8761354f6c1886c2bfb2e4866941be7d0f0376c9.
+@superherointj is this still failing for you? I have the exact same setup with `home.packages = with pkgs; [ godot godot-mono ];` and I have both godot and godot-mono available in my path.
