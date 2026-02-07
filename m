@@ -1,30 +1,27 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: Disable flakey test_run_command_linux on aarch64
-Date: Sat, 07 Feb 2026 20:40:55 +0000
-Message-ID: <488087.patch.2cf4007eb73f@nixpkgs.nixlore.dev>
-In-Reply-To: <488087@nixpkgs.nixlore.dev>
-References: <488087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: 0.18.0 -> 0.19.0
+Date: Sat, 07 Feb 2026 20:44:04 +0000
+Message-ID: <488085.c3865392030@nixpkgs.nixlore.dev>
+In-Reply-To: <488085@nixpkgs.nixlore.dev>
+References: <488085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488087/commits/2cf4007eb73fdf35b7b1a22560d1fb44c5c8c1a6
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488085#issuecomment-3865392030
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vector/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
-index 7ec0a9906f39..d3935e0f64a5 100644
---- a/pkgs/by-name/ve/vector/package.nix
-+++ b/pkgs/by-name/ve/vector/package.nix
-@@ -129,6 +129,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) [
-     # Flakey on aarch64-linux
-+    "--skip=sources::exec::tests::test_run_command_linux"
-     "--skip=topology::test::backpressure::buffer_drop_fan_out"
-     "--skip=topology::test::backpressure::default_fan_out"
-     "--skip=topology::test::backpressure::serial_backpressure"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488085`
+Commit: `84027cb795fa1d28645b5d5bb0a04bd41b6a5811`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elinks
