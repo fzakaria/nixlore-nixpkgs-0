@@ -1,20 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: switch buildPythonApplication packages to use finalAttrs
-Date: Sat, 07 Feb 2026 09:09:59 +0000
-Message-ID: <487735.c3864000475@nixpkgs.nixlore.dev>
-In-Reply-To: <487735@nixpkgs.nixlore.dev>
-References: <487735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] various: refactor, mainly switch to finalAttrs pattern
+Date: Sat, 07 Feb 2026 09:16:21 +0000
+Message-ID: <487760.r3766762498@nixpkgs.nixlore.dev>
+In-Reply-To: <487760@nixpkgs.nixlore.dev>
+References: <487760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487735#issuecomment-3864000475
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487760#pullrequestreview-3766762498
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i restored the affected packages
-no package is using `finalAttrs.dependencies`
-```fish
-$ rg 'finalAttrs.*dependencies' (git show HEAD | rg -F '+++ b/' | cut -d / -f 2-)
-< no matches >
-```
+Approved.
+
+Good stuff! Thanks for working on these.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
