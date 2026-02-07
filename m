@@ -1,55 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netgen-vlsi: 1.5.315 -> 1.5.316
-Date: Sat, 07 Feb 2026 19:49:43 +0000
-Message-ID: <487692.c3865184397@nixpkgs.nixlore.dev>
-In-Reply-To: <487692@nixpkgs.nixlore.dev>
-References: <487692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] migraphx: enable mlir
+Date: Sat, 07 Feb 2026 19:59:30 +0000
+Message-ID: <487940.c3865195856@nixpkgs.nixlore.dev>
+In-Reply-To: <487940@nixpkgs.nixlore.dev>
+References: <487940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487692#issuecomment-3865184397
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487940#issuecomment-3865195856
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 487692`
-Commit: [`d043e63d8fe2eb43e7a740475fd28216d3f92f93`](https://github.com/NixOS/nixpkgs/commit/d043e63d8fe2eb43e7a740475fd28216d3f92f93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d043e63d8fe2eb43e7a740475fd28216d3f92f93..pull/487692/head))
-Merge: [`608a4dae1d267ba930fbe7cab90787427c59d033`](https://github.com/NixOS/nixpkgs/commit/608a4dae1d267ba930fbe7cab90787427c59d033)
-
-Logs: https://github.com/gonsolo/nixpkgs-review-gha/actions/runs/21785810618
+Command: `nixpkgs-review pr 487940 --package pkgsRocm.firefox`
+Commit: `aeb075ff71a57139e6ce9d4be229ee66c7612e57`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- netgen-vlsi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- librelane
-- librelane.dist
-- netgen-vlsi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
   :white_check_mark: 1 package built:
 
-- netgen-vlsi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- netgen-vlsi
+- pkgsRocm.firefox
