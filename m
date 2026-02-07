@@ -1,176 +1,270 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ci/eval/compare/maintainers.nix: Improve interface and document
-Date: Sat, 07 Feb 2026 17:10:58 +0000
-Message-ID: <488014.patch.c0d434bf4025@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] ci/eval/compare/maintainers.nix: Add tests
+Date: Sat, 07 Feb 2026 17:10:59 +0000
+Message-ID: <488014.patch.ee016757f578@nixpkgs.nixlore.dev>
 In-Reply-To: <488014@nixpkgs.nixlore.dev>
 References: <488014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014/commits/c0d434bf4025fc81b6adb873e8e666d0a4c66d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014/commits/ee016757f578ffb2cc01832f9386dfda3188e5df
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ci/eval/compare/default.nix     | 11 ++++---
- ci/eval/compare/maintainers.nix | 52 ++++++++++++++++++++-------------
- 2 files changed, 36 insertions(+), 27 deletions(-)
+ ci/eval/compare/maintainers.nix |   5 +
+ ci/eval/compare/test.nix        | 228 ++++++++++++++++++++++++++++++++
+ 2 files changed, 233 insertions(+)
+ create mode 100644 ci/eval/compare/test.nix
 
-diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
-index f1473367a7d9..ed1129d75f2e 100644
---- a/ci/eval/compare/default.nix
-+++ b/ci/eval/compare/default.nix
-@@ -123,9 +123,7 @@ let
-   # - values: lists of `packagePlatformPath`s
-   diffAttrs = builtins.fromJSON (builtins.readFile "${combined}/combined-diff.json");
- 
--  changedPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.changed;
-   rebuildsPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.rebuilds;
--  removedPackagePlatformAttrs = convertToPackagePlatformAttrs diffAttrs.removed;
- 
-   changed-paths =
-     let
-@@ -162,9 +160,10 @@ let
- 
-   inherit
-     (callPackage ./maintainers.nix {
--      changedattrs = lib.attrNames (lib.groupBy (a: a.name) changedPackagePlatformAttrs);
--      changedpathsjson = touchedFilesJson;
--      removedattrs = lib.attrNames (lib.groupBy (a: a.name) removedPackagePlatformAttrs);
-+      affectedAttrPaths = map (a: a.packagePath) (
-+        convertToPackagePlatformAttrs (diffAttrs.changed ++ diffAttrs.removed)
-+      );
-+      changedFiles = lib.importJSON touchedFilesJson;
-     })
-     users
-     teams
-@@ -181,7 +180,7 @@ runCommand "compare"
-     ];
-     users = builtins.toJSON users;
-     teams = builtins.toJSON teams;
--    packages = builtins.toJSON packages;
-+    packages = builtins.toJSON (lib.map (lib.concatStringsSep ".") packages);
-     passAsFile = [
-       "users"
-       "teams"
 diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 73c36c7f9196..1d83ecfd4258 100644
+index 1d83ecfd4258..8c594b9532df 100644
 --- a/ci/eval/compare/maintainers.nix
 +++ b/ci/eval/compare/maintainers.nix
-@@ -1,18 +1,29 @@
-+# Figure out which maintainers (users/teams) are relevant for a PR:
-+# - All maintainers that can be linked directly to changedFiles
-+# - Maintainers of affectedAttrPaths if a file directly related to the attribute is in changedFiles
+@@ -6,6 +6,11 @@
+ # - pkgs/by-name/<attr>/* is linked to pkgs.<attr>
+ # - The file position of various attributes of pkgs.<attr>
+ # - Explicitly specified file positions in derivations
 +#
-+# Files and attributes are linked in various ways:
-+# - pkgs/by-name/<attr>/* is linked to pkgs.<attr>
-+# - The file position of various attributes of pkgs.<attr>
-+# - Explicitly specified file positions in derivations
++# Test with
++#   nix-instantiate --eval --strict --json test.nix -A result | jq
++#
++# Empty list as an output means success
  {
--  lib,
--  changedattrs,
--  changedpathsjson,
--  removedattrs,
--}:
--let
--  pkgs = import ../../.. {
-+  # Files that were changed
-+  # Type: ListOf (Nixpkgs-root-relative path)
-+  changedFiles,
-+  # Attributes whose value was affected by the change
-+  # Type: ListOf (ListOf String)
-+  affectedAttrPaths,
-+
+   # Files that were changed
+   # Type: ListOf (Nixpkgs-root-relative path)
+diff --git a/ci/eval/compare/test.nix b/ci/eval/compare/test.nix
+new file mode 100644
+index 000000000000..323d71d87680
+--- /dev/null
++++ b/ci/eval/compare/test.nix
+@@ -0,0 +1,228 @@
++{
 +  pkgs ? import ../../.. {
-     system = "x86_64-linux";
-     # We should never try to ping maintainers through package aliases, this can only lead to errors.
-     # One example case is, where an attribute is a throw alias, but then re-introduced in a PR.
-     # This would trigger the throw. By disabling aliases, we can fallback gracefully below.
-     config.allowAliases = false;
--  };
--
++    config = { };
++    overlays = [ ];
 +  },
-+  lib,
++  lib ? pkgs.lib,
 +}:
 +let
-   nixpkgsRoot = toString ../../.. + "/";
-   stripNixpkgsRootFromKeys = lib.mapAttrs' (
-     file: value: lib.nameValuePair (lib.removePrefix nixpkgsRoot file) value
-@@ -24,37 +35,35 @@ let
-   fileMaintainers = stripNixpkgsRootFromKeys moduleMeta.maintainers;
-   fileTeams = stripNixpkgsRootFromKeys moduleMeta.teams;
- 
--  changedpaths = lib.importJSON changedpathsjson;
--
-   # Extract attributes that changed from by-name paths.
-   # This allows pinging reviewers for pure refactors.
--  touchedattrs = lib.pipe changedpaths [
-+  touchedattrs = lib.pipe changedFiles [
-     (lib.filter (changed: lib.hasPrefix "pkgs/by-name/" changed && changed != "pkgs/by-name/README.md"))
-     (map (lib.splitString "/"))
-     (map (path: lib.elemAt path 3))
-+    (map lib.singleton)
-     lib.unique
-   ];
- 
--  anyMatchingFile = filename: lib.any (lib.hasPrefix filename) changedpaths;
-+  anyMatchingFile = filename: lib.any (lib.hasPrefix filename) changedFiles;
- 
-   anyMatchingFiles = files: lib.any anyMatchingFile files;
- 
-   sharded = name: "${lib.substring 0 2 name}/${name}";
- 
--  attrsWithMaintainers = lib.pipe (changedattrs ++ removedattrs ++ touchedattrs) [
-+  attrsWithMaintainers = lib.pipe (affectedAttrPaths ++ touchedattrs) [
-     # An attribute can appear in changed/removed *and* touched
-     lib.unique
-     (map (
--      name:
-+      path:
-       let
--        path = lib.splitString "." name;
-         # Some packages might be reported as changed on a different platform, but
-         # not even have an attribute on the platform the maintainers are requested on.
-         # Fallback to `null` for these to filter them out below.
-         package = lib.attrByPath path null pkgs;
-       in
-       {
--        inherit name package;
-+        inherit path package;
-         # Adds all files in by-name to each package, no matter whether they are discoverable
-         # via meta attributes below. For example, this allows pinging maintainers for
-         # updates to .json files.
-@@ -114,7 +123,7 @@ let
- 
-   teamPings =
-     context: team:
--    if team ? github then
-+    if team ? githubId then
-       [
-         {
-           type = "team";
-@@ -128,13 +137,14 @@ let
-   maintainersToPing =
-     lib.concatMap (
-       pkg:
--      userPings { attr = pkg.name; } pkg.users ++ lib.concatMap (teamPings { pkg = pkg.name; }) pkg.teams
-+      userPings { attrPath = pkg.path; } pkg.users
-+      ++ lib.concatMap (teamPings { attrPath = pkg.path; }) pkg.teams
-     ) attrsWithModifiedFiles
-     ++ lib.concatMap (
-       path:
-       userPings { file = path; } (fileMaintainers.${path} or [ ])
-       ++ lib.concatMap (teamPings { file = path; }) (fileTeams.${path} or [ ])
--    ) changedpaths;
-+    ) changedFiles;
- 
-   byType = lib.groupBy (ping: ping.type) maintainersToPing;
- 
-@@ -150,5 +160,5 @@ in
- {
-   users = byUser;
-   teams = byTeam;
--  packages = lib.catAttrs "name" attrsWithModifiedFiles;
-+  packages = lib.catAttrs "path" attrsWithModifiedFiles;
- }
++  fun = import ./maintainers.nix;
++
++  mockPkgs =
++    {
++      packages ? [ ],
++      modules ? [ ],
++      githubTeams ? true,
++    }:
++    lib.updateManyAttrsByPath
++      (lib.imap0 (i: p: {
++        path = p;
++        update = _: {
++          meta.maintainersPosition.file = lib.concatStringsSep "/" p;
++          meta.nonTeamMaintainers = [ { githubId = i; } ];
++          meta.teams =
++            if githubTeams then [ { githubId = i + 100; } ] else [ { members = [ { githubId = i + 100; } ]; } ];
++        };
++      }) packages)
++      {
++        nixos =
++          { }:
++          {
++            config.meta.maintainers = lib.listToAttrs (
++              lib.imap0 (i: m: lib.nameValuePair m [ { githubId = i; } ]) modules
++            );
++            config.meta.teams = lib.listToAttrs (
++              lib.imap0 (
++                i: m:
++                lib.nameValuePair m (
++                  if githubTeams then [ { githubId = i + 100; } ] else [ { members = [ { githubId = i + 100; } ]; } ]
++                )
++              ) modules
++            );
++          };
++      };
++
++  tests = {
++    testEmpty = {
++      expr = fun {
++        pkgs = mockPkgs { };
++        inherit lib;
++        changedFiles = [ ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users = { };
++      };
++    };
++    testNonExistentAffected = {
++      expr = fun {
++        pkgs = mockPkgs { };
++        inherit lib;
++        changedFiles = [ "a" ];
++        affectedAttrPaths = [ [ "b" ] ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users = { };
++      };
++    };
++    testIrrelevantAffected = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "b" ] ];
++        };
++        inherit lib;
++        changedFiles = [ "a" ];
++        affectedAttrPaths = [ [ "b" ] ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users = { };
++      };
++    };
++    testRelevantAffected = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "b" ] ];
++        };
++        inherit lib;
++        # Also tests that subpaths work
++        changedFiles = [ "b/c" ];
++        affectedAttrPaths = [ [ "b" ] ];
++      };
++      expected = {
++        packages = [ [ "b" ] ];
++        teams."100" = [
++          { attrPath = [ "b" ]; }
++        ];
++        users."0" = [
++          { attrPath = [ "b" ]; }
++        ];
++      };
++    };
++    testRelevantAffectedNonGitHub = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "b" ] ];
++          githubTeams = false;
++        };
++        inherit lib;
++        changedFiles = [ "b/c" ];
++        affectedAttrPaths = [ [ "b" ] ];
++      };
++      expected = {
++        packages = [ [ "b" ] ];
++        teams = { };
++        users."0" = [
++          { attrPath = [ "b" ]; }
++        ];
++        users."100" = [
++          { attrPath = [ "b" ]; }
++        ];
++      };
++    };
++    testByNameChanged = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "hello" ] ];
++        };
++        inherit lib;
++        changedFiles = [ "pkgs/by-name/he/hello/sources.json" ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ [ "hello" ] ];
++        teams."100" = [
++          { attrPath = [ "hello" ]; }
++        ];
++        users."0" = [
++          { attrPath = [ "hello" ]; }
++        ];
++      };
++    };
++    testByNameReadmeChanged = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "hello" ] ];
++        };
++        inherit lib;
++        changedFiles = [ "pkgs/by-name/README.md" ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users = { };
++      };
++    };
++    testNoDuplicates = {
++      expr = fun {
++        pkgs = mockPkgs {
++          packages = [ [ "hello" ] ];
++        };
++        inherit lib;
++        changedFiles = [
++          "hello"
++          "pkgs/by-name/he/hello/sources.json"
++        ];
++        affectedAttrPaths = [ [ "hello" ] ];
++      };
++      expected = {
++        packages = [ [ "hello" ] ];
++        teams."100" = [
++          { attrPath = [ "hello" ]; }
++        ];
++        users."0" = [
++          { attrPath = [ "hello" ]; }
++        ];
++      };
++    };
++    testModuleMaintainers = {
++      expr = fun {
++        pkgs = mockPkgs {
++          modules = [ "a" ];
++        };
++        inherit lib;
++        changedFiles = [ "a" ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ ];
++        teams."100" = [
++          { file = "a"; }
++        ];
++        users."0" = [
++          { file = "a"; }
++        ];
++      };
++    };
++    testModuleMaintainersNonGithub = {
++      expr = fun {
++        pkgs = mockPkgs {
++          modules = [ "a" ];
++          githubTeams = false;
++        };
++        inherit lib;
++        changedFiles = [ "a" ];
++        affectedAttrPaths = [ ];
++      };
++      expected = {
++        packages = [ ];
++        teams = { };
++        users."100" = [
++          { file = "a"; }
++        ];
++        users."0" = [
++          { file = "a"; }
++        ];
++      };
++    };
++  };
++in
++{
++  result = lib.runTests tests;
++}
