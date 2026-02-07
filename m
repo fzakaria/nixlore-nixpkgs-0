@@ -1,66 +1,52 @@
-From: "myaaaaaaaaa" <myaaaaaaaaa@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gemini-cli-bin_0.25.0_=E2=86=92_0.27.3?=
-Date: Sat, 07 Feb 2026 22:17:34 +0000
-Message-ID: <488105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {k3s,rke2}: disable r-ryantm automatic updates
+Date: Sat, 07 Feb 2026 22:22:02 +0000
+Message-ID: <488106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488105
-X-GitHub-Login: myaaaaaaaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488106
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Discussed in #487614 - this should prevent @r-ryantm from creating redundant PRs like #487523 & #487374 when all packages are updated in a single PR, plus make the `default.nix`s a lot more concise as a side effect.
 
-- Unstable (26.05)
+Since K3s/RKE2 both have active maintainers at the moment doing this should be fine. For RKE2 in particular the bot isn't very reliable anyway since it runs all `passthru.tests` before creating a PR, which needs a lot of resources and lately seems to never finish at all (its latest RKE2 PR is [from 2024](https://github.com/NixOS/nixpkgs/pulls?q=in%3Atitle+rke2+author%3Ar-ryantm)).
 
-### Package name
+cc @NixOS/k3s @rorosen @zimbatm @stefan-bordei
 
-gemini-cli-bin
+## Things done
 
-### Upstream version
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-0.27.3
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Nixpkgs version
-
-0.25.0
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-**r-ryantm** is failing, see https://r.ryantm.com/log/gemini-cli-bin/2026-02-04.log
-
-This appears to be due to `disableUpdateNag` no longer existing. Presumably, the fix is to delete line 40:
-
-https://github.com/NixOS/nixpkgs/blob/00c21e4c93d963c50d4c0c89bfa84ed6e0694df2/pkgs/by-name/ge/gemini-cli-bin/package.nix#L34-L43
-
-Incidentally, is there a way for this package and `gemini-cli` to use the same auto-update settings? They fixed this same issue in #486514 , it would be nice to not have to duplicate efforts here.
-
-### Notify maintainers
-
-@ljxfstorm
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/488105
+GitHub: https://github.com/NixOS/nixpkgs/pull/488106
+base-commit: 77071d70e2e3cccafab3c563988913c7d3fd82fa
