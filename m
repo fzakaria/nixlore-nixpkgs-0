@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazygit: 0.58.1 -> 0.59.0
-Date: Sat, 07 Feb 2026 09:49:58 +0000
-Message-ID: <487903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazygit: 0.58.1 -> 0.59.0
+Date: Sat, 07 Feb 2026 09:49:59 +0000
+Message-ID: <487903.patch.27dc18372791@nixpkgs.nixlore.dev>
+In-Reply-To: <487903@nixpkgs.nixlore.dev>
+References: <487903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487903/commits/27dc18372791d724de96f02caa4026d4c744f402
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.59.0
 Diff: https://github.com/jesseduffield/lazygit/compare/v0.58.1...v0.59.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487903
-base-commit: 107df0899c2898eefcd6108b61d0f8b9750e9de6
+ pkgs/by-name/la/lazygit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
+index 0562ae4cce65..7336a31fccf4 100644
+--- a/pkgs/by-name/la/lazygit/package.nix
++++ b/pkgs/by-name/la/lazygit/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "lazygit";
+-  version = "0.58.1";
++  version = "0.59.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jesseduffield";
+     repo = "lazygit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-J1r5WSEo1OleSFtobVCkvedHt21up+3q5TpYtfzvfos=";
++    hash = "sha256-DVeWHkyZRzrp0Dl3xx5LMYdUhB94/Bp84mnquF6Fc3g=";
+   };
+ 
+   vendorHash = null;
