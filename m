@@ -1,88 +1,19 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maestral-gui: use structuredAttrs, finalAttrs
-Date: Sat, 07 Feb 2026 13:32:14 +0000
-Message-ID: <487964.patch.0ebd9194d0a6@nixpkgs.nixlore.dev>
-In-Reply-To: <487964@nixpkgs.nixlore.dev>
-References: <487964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: migrate to finalAttrs
+Date: Sat, 07 Feb 2026 13:32:25 +0000
+Message-ID: <487951.r3767074530@nixpkgs.nixlore.dev>
+In-Reply-To: <487951@nixpkgs.nixlore.dev>
+References: <487951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487964/commits/0ebd9194d0a678d8407df013247d44d39efa0d03
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487951#pullrequestreview-3767074530
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maestral-gui/package.nix | 28 ++++++++++++++++--------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/maestral-gui/package.nix b/pkgs/by-name/ma/maestral-gui/package.nix
-index ba047ae40420..0d2ecbeee604 100644
---- a/pkgs/by-name/ma/maestral-gui/package.nix
-+++ b/pkgs/by-name/ma/maestral-gui/package.nix
-@@ -6,7 +6,7 @@
-   nixosTests,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "maestral-qt";
-   version = "1.9.5";
-   pyproject = true;
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-FCn9ELbodk+zCJNmlOVoxE/KSSqbxy5HTB1vpiu7AJA=";
-   };
- 
-@@ -39,14 +39,22 @@ python3.pkgs.buildPythonApplication rec {
-   dontWrapQtApps = true;
- 
-   makeWrapperArgs = with python3.pkgs; [
--    # Firstly, add all necessary QT variables
--    "\${qtWrapperArgs[@]}"
--
-     # Add the installed directories to the python path so the daemon can find them
--    "--prefix PYTHONPATH : ${makePythonPath (requiredPythonModules maestral.propagatedBuildInputs)}"
--    "--prefix PYTHONPATH : ${makePythonPath [ maestral ]}"
-+    "--prefix"
-+    "PYTHONPATH"
-+    ":"
-+    (makePythonPath (requiredPythonModules maestral.propagatedBuildInputs))
-+    "--prefix"
-+    "PYTHONPATH"
-+    ":"
-+    (makePythonPath [ maestral ])
-   ];
- 
-+  preFixup = ''
-+    # Add all necessary QT variables
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-   postInstall = ''
-     install -Dm444 -t $out/share/icons/hicolor/512x512/apps src/maestral_qt/resources/maestral.png
-   '';
-@@ -58,10 +66,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   passthru.tests.maestral = nixosTests.maestral;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "GUI front-end for maestral (an open-source Dropbox client) for Linux";
-     homepage = "https://maestral.app";
--    changelog = "https://github.com/samschott/maestral/releases/tag/v${version}";
-+    changelog = "https://github.com/samschott/maestral/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       peterhoeg
-@@ -70,4 +80,4 @@ python3.pkgs.buildPythonApplication rec {
-     platforms = lib.platforms.linux;
-     mainProgram = "maestral_qt";
-   };
--}
-+})
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
