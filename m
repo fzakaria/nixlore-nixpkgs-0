@@ -1,53 +1,48 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scx.full: 1.0.19 -> 1.0.20
-Date: Sat, 07 Feb 2026 14:06:42 +0000
-Message-ID: <487973.patch.a35624e0b356@nixpkgs.nixlore.dev>
-In-Reply-To: <487973@nixpkgs.nixlore.dev>
-References: <487973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support/node: prepare for structuredAttrs
+Date: Sat, 07 Feb 2026 14:08:57 +0000
+Message-ID: <487974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487973/commits/a35624e0b35616e66ad675cb2af7ba7ff37a4e00
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487974
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/scx/scx_rustscheds.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+Move env variables into env, explicitly provide `outputHash` and `npmDeps` to prefetch-npm-deps.
 
-diff --git a/pkgs/os-specific/linux/scx/scx_rustscheds.nix b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-index 0aef6baf61ae..565a760563b6 100644
---- a/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-+++ b/pkgs/os-specific/linux/scx/scx_rustscheds.nix
-@@ -11,27 +11,19 @@
-   libseccomp,
-   nix-update-script,
-   nixosTests,
--  fetchpatch,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "scx_rustscheds";
--  version = "1.0.19";
-+  version = "1.0.20";
- 
-   src = fetchFromGitHub {
-     owner = "sched-ext";
-     repo = "scx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bOldw2Sob5aANmVzw6VwCgJ4+VzEsohKUxOxntow7VY=";
-+    hash = "sha256-MUWbNsxmbCRCOWB2dHpi5dEY2rNRrINxJSyl5SNSO9Y=";
-   };
- 
--  cargoHash = "sha256-ik05X+5jIdxtXYhN6fb1URW8TKKzgFuevi5+Wm2j15Y=";
--
--  patches = [
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/sched-ext/scx/pull/3127.patch";
--      hash = "sha256-HpGJR3eBZKE+VsqGivjJp1n7JIORhZUxG87AsP1WWi0=";
--    })
--  ];
-+  cargoHash = "sha256-H58wschck+l41fQh9W5SNVb5g9lAnw90SOSd/RtGXyw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487974
+base-commit: a4b9c6f754876b3919737fc3c902390f0eefad94
