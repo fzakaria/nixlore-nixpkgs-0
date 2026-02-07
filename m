@@ -1,85 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support/node/prefetch-npm-deps: prepare for structuredAttrs
-Date: Sat, 07 Feb 2026 14:08:58 +0000
-Message-ID: <487974.patch.611910f00c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/node/build-npm-package: fix npm-config-hook.sh for structuredAttrs
+Date: Sat, 07 Feb 2026 14:08:59 +0000
+Message-ID: <487974.patch.d66b335e05f1@nixpkgs.nixlore.dev>
 In-Reply-To: <487974@nixpkgs.nixlore.dev>
 References: <487974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487974/commits/611910f00c7346dca1d2c923d45075b6b8ffd010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487974/commits/d66b335e05f166bd5a88b0c170dff35e643659d4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move env variables into env, explicitly provide outputHash to
-prefetch-npm-deps.
+Do not rely on npmDeps being exported.
 ---
- .../node/prefetch-npm-deps/default.nix        | 44 ++++++++++---------
- 1 file changed, 23 insertions(+), 21 deletions(-)
+ .../node/build-npm-package/hooks/npm-config-hook.sh           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/node/prefetch-npm-deps/default.nix b/pkgs/build-support/node/prefetch-npm-deps/default.nix
-index bfa8fb863e4b..12c56a58b6ec 100644
---- a/pkgs/build-support/node/prefetch-npm-deps/default.nix
-+++ b/pkgs/build-support/node/prefetch-npm-deps/default.nix
-@@ -263,7 +263,7 @@
-             exit 1
-           fi
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+index 3e7fcbd69133..5962f22b572e 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
+@@ -95,9 +95,9 @@ npmConfigHook() {
+     fi
  
--          prefetch-npm-deps $srcLockfile $out
-+          outputHash="${hash_.outputHash}" prefetch-npm-deps $srcLockfile $out
+     export CACHE_MAP_PATH="$TMP/MEOW"
+-    @prefetchNpmDeps@ --map-cache
++    npmDeps="$npmDeps" @prefetchNpmDeps@ --map-cache
  
-           runHook postBuild
-         '';
-@@ -274,29 +274,31 @@
-         # `{ "registry.example.com": "example-registry-bearer-token", ... }`
-         impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [ "NIX_NPM_TOKENS" ];
+-    @prefetchNpmDeps@ --fixup-lockfile "$srcLockfile"
++    npmDeps="$npmDeps" @prefetchNpmDeps@ --fixup-lockfile "$srcLockfile"
  
--        NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverridesString;
--
--        # Fetcher version controls which features are enabled in prefetch-npm-deps
--        # Version 2+ enables packument fetching for workspace support
--        NPM_FETCHER_VERSION = toString fetcherVersion;
--
--        SSL_CERT_FILE =
--          if
--            (
--              hash_.outputHash == ""
--              || hash_.outputHash == lib.fakeSha256
--              || hash_.outputHash == lib.fakeSha512
--              || hash_.outputHash == lib.fakeHash
--            )
--          then
--            "${cacert}/etc/ssl/certs/ca-bundle.crt"
--          else
--            "/no-cert-file.crt";
-+        env = {
-+          NIX_NPM_REGISTRY_OVERRIDES = npmRegistryOverridesString;
-+
-+          # Fetcher version controls which features are enabled in prefetch-npm-deps
-+          # Version 2+ enables packument fetching for workspace support
-+          NPM_FETCHER_VERSION = toString fetcherVersion;
-+
-+          SSL_CERT_FILE =
-+            if
-+              (
-+                hash_.outputHash == ""
-+                || hash_.outputHash == lib.fakeSha256
-+                || hash_.outputHash == lib.fakeSha512
-+                || hash_.outputHash == lib.fakeHash
-+              )
-+            then
-+              "${cacert}/etc/ssl/certs/ca-bundle.crt"
-+            else
-+              "/no-cert-file.crt";
-+        }
-+        // forceGitDeps_
-+        // forceEmptyCache_;
+     local cachePath
  
-         outputHashMode = "recursive";
-       }
-       // hash_
--      // forceGitDeps_
--      // forceEmptyCache_
-     );
- }
