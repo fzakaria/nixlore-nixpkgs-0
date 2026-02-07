@@ -1,46 +1,72 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.maestral / maestral-qt: modernize, fix for structuredAttrs
-Date: Sat, 07 Feb 2026 13:32:12 +0000
-Message-ID: <487964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.maestral: fix for structuredAttrs, use finalAttrs
+Date: Sat, 07 Feb 2026 13:32:13 +0000
+Message-ID: <487964.patch.18f477d443dd@nixpkgs.nixlore.dev>
+In-Reply-To: <487964@nixpkgs.nixlore.dev>
+References: <487964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487964/commits/18f477d443dd2693b7367f414dd3131cecd791ef
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487964
-base-commit: e25ac2fcc7c636c071915347c50fe64cea6183ba
+ .../python-modules/maestral/default.nix        | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index 116a94520802..bb7e36e65961 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -28,7 +28,7 @@
+   nixosTests,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "maestral";
+   version = "1.9.6";
+   pyproject = true;
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = "maestral";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-mYFiQL4FumJWP2y1u5tIo1CZL027J8/EIYqJQde7G/c=";
+   };
+ 
+@@ -65,8 +65,14 @@ buildPythonPackage rec {
+ 
+   makeWrapperArgs = [
+     # Add the installed directories to the python path so the daemon can find them
+-    "--prefix PYTHONPATH : ${makePythonPath dependencies}"
+-    "--prefix PYTHONPATH : $out/${python.sitePackages}"
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    (makePythonPath finalAttrs.finalPackage.dependencies)
++    "--prefix"
++    "PYTHONPATH"
++    ":"
++    "$out/${python.sitePackages}"
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -117,7 +123,7 @@ buildPythonPackage rec {
+     description = "Open-source Dropbox client for macOS and Linux";
+     mainProgram = "maestral";
+     homepage = "https://maestral.app";
+-    changelog = "https://github.com/samschott/maestral/releases/tag/v${version}";
++    changelog = "https://github.com/samschott/maestral/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       natsukium
+@@ -125,4 +131,4 @@ buildPythonPackage rec {
+       sfrijters
+     ];
+   };
+-}
++})
