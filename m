@@ -1,47 +1,85 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: Fix team review requests from the bot
-Date: Sat, 07 Feb 2026 16:43:29 +0000
-Message-ID: <488003.patch.4d1ff1e51ba6@nixpkgs.nixlore.dev>
-In-Reply-To: <488003@nixpkgs.nixlore.dev>
-References: <488003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.17 -> 1.12.20
+Date: Sat, 07 Feb 2026 16:44:11 +0000
+Message-ID: <487998.c3864809553@nixpkgs.nixlore.dev>
+In-Reply-To: <487998@nixpkgs.nixlore.dev>
+References: <487998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488003/commits/4d1ff1e51ba625d82ff7770d2ff93d883abde1c1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487998#issuecomment-3864809553
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/actions/runs/21782693200/job/62849125010
-(cherry picked from commit 55faf59a25df1209b5dfd56dc0076bd275918784)
----
- ci/github-script/bot.js | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index 76055a3c2d4c..b360d54347f0 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -12,6 +12,12 @@ module.exports = async ({ github, context, core, dry }) => {
-   // Detect if running in a fork (not NixOS/nixpkgs)
-   const isFork = context.repo.owner !== 'NixOS'
- 
-+  const orgId = (
-+    await github.rest.orgs.get({
-+      org: context.repo.owner,
-+    })
-+  ).data.id
-+
-   async function downloadMaintainerMap(branch) {
-     let run
- 
-@@ -168,8 +174,7 @@ module.exports = async ({ github, context, core, dry }) => {
-         .request({
-           method: 'GET',
-           url: '/organizations/{orgId}/team/{id}',
--          // TODO: Make this work without pull_requests payloads
--          orgId: context.payload.pull_request.base.user.id,
-+          orgId,
-           id,
-         })
-         .then((resp) => resp.data)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487998 -p sing-box -p nixosTests.sing-box`
+Commit: [`f26a21538a063edd83e9940aacea1b66b28114a2`](https://github.com/NixOS/nixpkgs/commit/f26a21538a063edd83e9940aacea1b66b28114a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f26a21538a063edd83e9940aacea1b66b28114a2..pull/487998/head))
+Merge: [`183b871b869d865386a3f9f57841a5772175ad1f`](https://github.com/NixOS/nixpkgs/commit/183b871b869d865386a3f9f57841a5772175ad1f)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/21783250574
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+
+Error logs: `x86_64-linux`
+
+nixosTests.sing-box
+<pre>tun # [   11.409202] Console: switching to colour frame buffer device 160x50
+tun # [   11.595279] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+tun: (finished: waiting for unit sing-box.service, in 12.84 seconds)
+tun: waiting for unit sys-devices-virtual-net-tun0.device
+tun # [   11.566245] sing-box[685]: ERROR[0000] network: missing default interface
+!!! Test &quot;tun&quot; failed with error: &quot;unit &quot;sys-devices-virtual-net-tun0.device&quot; is inactive and there are no pending jobs&quot;
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 23, in &lt;module&gt;
+!!!     tun.wait_for_unit(&quot;sys-devices-virtual-net-tun0.device&quot;)
+!!!
+!!! RequestedAssertionFailed: unit &quot;sys-devices-virtual-net-tun0.device&quot; is inactive and there are no pending jobs
+cleanup
+kill machine (pid 43)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/f8xmcwbyw8am8ybkdvzsj0ln6mlr559i-python3-3.13.11/bin/python3.13)
+kill machine (pid 9)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/f8xmcwbyw8am8ybkdvzsj0ln6mlr559i-python3-3.13.11/bin/python3.13)
+kill machine (pid 79)
+qemu-system-x86_64: terminating on signal 15 from pid 6 (/nix/store/f8xmcwbyw8am8ybkdvzsj0ln6mlr559i-python3-3.13.11/bin/python3.13)
+kill vlan (pid 7)
+(finished: cleanup, in 0.03 seconds)</pre>
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
