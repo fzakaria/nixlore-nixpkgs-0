@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coreutils: 9.9 -> 9.10
-Date: Sat, 07 Feb 2026 19:21:55 +0000
-Message-ID: <487081.merged.1770492115@nixpkgs.nixlore.dev>
-In-Reply-To: <487081@nixpkgs.nixlore.dev>
-References: <487081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
+Date: Sat, 07 Feb 2026 19:22:48 +0000
+Message-ID: <487060.merged.1770492168@nixpkgs.nixlore.dev>
+In-Reply-To: <487060@nixpkgs.nixlore.dev>
+References: <487060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487081
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c1a35a56499cd8bda867d4749d6722dd3d29f104.
+Merged into master as 8f063e6ca613985ec0ea2319ed9fe3f352b8ae08.
