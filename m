@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffnav: 0.8.2 -> 0.9.0, add matthiasbeyer as maintainer
-Date: Sat, 07 Feb 2026 19:43:24 +0000
-Message-ID: <488063.c3865163689@nixpkgs.nixlore.dev>
-In-Reply-To: <488063@nixpkgs.nixlore.dev>
-References: <488063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixf: 2.8.2 -> 2.9.0
+Date: Sat, 07 Feb 2026 19:43:34 +0000
+Message-ID: <488070.c3865163857@nixpkgs.nixlore.dev>
+In-Reply-To: <488070@nixpkgs.nixlore.dev>
+References: <488070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488063#issuecomment-3865163689
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488070#issuecomment-3865163857
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+#488069
