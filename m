@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabbyapi: init at 0-unstable-2026-01-20
-Date: Sat, 07 Feb 2026 15:30:46 +0000
-Message-ID: <486245.merged.1770478246@nixpkgs.nixlore.dev>
-In-Reply-To: <486245@nixpkgs.nixlore.dev>
-References: <486245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: set pname
+Date: Sat, 07 Feb 2026 15:48:24 +0000
+Message-ID: <486378.c3864731083@nixpkgs.nixlore.dev>
+In-Reply-To: <486378@nixpkgs.nixlore.dev>
+References: <486378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486245
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486378#issuecomment-3864731083
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6f69838d13a95db7e4aef690f0bb429a8ff0396.
+Changed both of them to put that into `pname`, not quite happy with it, but what I want to get out of this pr good enough.
