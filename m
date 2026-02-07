@@ -1,83 +1,28 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "Emiliaaah" <Emiliaaah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.camelot: enabled tests
-Date: Sat, 07 Feb 2026 20:27:02 +0000
-Message-ID: <488078.c3865282370@nixpkgs.nixlore.dev>
-In-Reply-To: <488078@nixpkgs.nixlore.dev>
-References: <488078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] finalmouse-udev-rules: 2025-08-15 -> 2026-01-27
+Date: Sat, 07 Feb 2026 20:28:06 +0000
+Message-ID: <488077.c3865290226@nixpkgs.nixlore.dev>
+In-Reply-To: <488077@nixpkgs.nixlore.dev>
+References: <488077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488078#issuecomment-3865282370
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488077#issuecomment-3865290226
+X-GitHub-Login: Emiliaaah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#488078](https://github.com/NixOS/nixpkgs/pull/488078)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 488078`
-Commit: [`5ed293241e883b323d35117ea90b2b26180021ee`](https://github.com/NixOS/nixpkgs/commit/5ed293241e883b323d35117ea90b2b26180021ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ed293241e883b323d35117ea90b2b26180021ee..pull/488078/head))
-Merge: [`9a8921006bf2f1e4a4afc25dcd7e1607e718ced0`](https://github.com/NixOS/nixpkgs/commit/9a8921006bf2f1e4a4afc25dcd7e1607e718ced0)
-
-Logs: https://github.com/mana-byte/nixpkgs-review-gha/actions/runs/21786250255
+Command: `nixpkgs-review pr 488077`
+Commit: `97b22159248cecf0895b720ad1d1274dd2d41c30`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 2 packages built:
 
-- open-webui
-- open-webui.dist
-- python313Packages.camelot
-- python313Packages.camelot.dist
-- python313Packages.fpdf2
-- python313Packages.fpdf2.dist
-- python314Packages.camelot
-- python314Packages.camelot.dist
-- python314Packages.fpdf2
-- python314Packages.fpdf2.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- open-webui
-- open-webui.dist
-- python313Packages.camelot
-- python313Packages.camelot.dist
-- python313Packages.fpdf2
-- python313Packages.fpdf2.dist
-- python314Packages.camelot
-- python314Packages.camelot.dist
-- python314Packages.fpdf2
-- python314Packages.fpdf2.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.camelot
-- python313Packages.camelot.dist
-- python313Packages.fpdf2
-- python313Packages.fpdf2.dist
-- python314Packages.camelot
-- python314Packages.camelot.dist
-- python314Packages.fpdf2
-- python314Packages.fpdf2.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.camelot
-- python313Packages.camelot.dist
-- python313Packages.fpdf2
-- python313Packages.fpdf2.dist
-- python314Packages.camelot
-- python314Packages.camelot.dist
-- python314Packages.fpdf2
-- python314Packages.fpdf2.dist
+- finalmouse-udev-rules
+- nixpkgs-manual
