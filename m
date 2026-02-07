@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2025-09-28 -> 0-unstable-2026-01-06
-Date: Wed, 04 Feb 2026 23:42:49 +0000
-Message-ID: <449972.closed.1770248569@nixpkgs.nixlore.dev>
-In-Reply-To: <449972@nixpkgs.nixlore.dev>
-References: <449972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 304 -> 306
+Date: Sat, 07 Feb 2026 17:20:25 +0000
+Message-ID: <449613.closed.1770484825@nixpkgs.nixlore.dev>
+In-Reply-To: <449613@nixpkgs.nixlore.dev>
+References: <449613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449972
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449613
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
