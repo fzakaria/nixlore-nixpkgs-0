@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mariadb: 10.6.24, 10.11.15, 11.4.9, 11.8.5
-Date: Sat, 07 Feb 2026 23:42:38 +0000
-Message-ID: <459407.closed.1770507758@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 23:42:41 +0000
+Message-ID: <459407.reopened.1770507761@nixpkgs.nixlore.dev>
 In-Reply-To: <459407@nixpkgs.nixlore.dev>
 References: <459407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
