@@ -1,19 +1,28 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: 0.4.9 -> 0.4.13
-Date: Sat, 07 Feb 2026 10:24:54 +0000
-Message-ID: <487885.r3766863084@nixpkgs.nixlore.dev>
-In-Reply-To: <487885@nixpkgs.nixlore.dev>
-References: <487885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waywall: 0.2026.01.11 -> 0.2026.02.06
+Date: Sat, 07 Feb 2026 10:27:17 +0000
+Message-ID: <487819.c3864109165@nixpkgs.nixlore.dev>
+In-Reply-To: <487819@nixpkgs.nixlore.dev>
+References: <487819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487885#pullrequestreview-3766863084
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487819#issuecomment-3864109165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@uku3lig wants to merge this PR.
 
-Good work, LGTM :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: uku3lig is a maintainer of all touched packages.
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
