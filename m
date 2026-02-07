@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update terraria-server to 1.4.5.4
-Date: Sat, 07 Feb 2026 00:42:56 +0000
-Message-ID: <487806.closed.1770424976@nixpkgs.nixlore.dev>
-In-Reply-To: <487806@nixpkgs.nixlore.dev>
-References: <487806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages: set pname
+Date: Sat, 07 Feb 2026 00:46:30 +0000
+Message-ID: <487803.c3863197324@nixpkgs.nixlore.dev>
+In-Reply-To: <487803@nixpkgs.nixlore.dev>
+References: <487803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487806
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487803#issuecomment-3863197324
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+well already done on staging!
