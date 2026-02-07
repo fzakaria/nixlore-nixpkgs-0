@@ -1,46 +1,47 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: move env variables into env
-Date: Sat, 07 Feb 2026 13:24:59 +0000
-Message-ID: <487963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: move env variables into env
+Date: Sat, 07 Feb 2026 13:25:00 +0000
+Message-ID: <487963.patch.df0f80bcead5@nixpkgs.nixlore.dev>
+In-Reply-To: <487963@nixpkgs.nixlore.dev>
+References: <487963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487963/commits/df0f80bcead51eaabb4b25a8d53b7d6f2493c8e4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487963
-base-commit: 414ef4f2a68e3ebbbb18e72664594afcb5b272ff
+ pkgs/build-support/build-mozilla-mach/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+index 1236f7b79369..efaff0805e95 100644
+--- a/pkgs/build-support/build-mozilla-mach/default.nix
++++ b/pkgs/build-support/build-mozilla-mach/default.nix
+@@ -367,10 +367,6 @@ buildStdenv.mkDerivation {
+     "-l"
+   ];
+ 
+-  # if not explicitly set, wrong cc from buildStdenv would be used
+-  HOST_CC = "${llvmPackagesBuildBuild.stdenv.cc}/bin/cc";
+-  HOST_CXX = "${llvmPackagesBuildBuild.stdenv.cc}/bin/c++";
+-
+   nativeBuildInputs = [
+     autoconf
+     cargo
+@@ -643,7 +639,12 @@ buildStdenv.mkDerivation {
+   makeFlags = extraMakeFlags;
+   separateDebugInfo = enableDebugSymbols;
+   enableParallelBuilding = true;
+-  env = lib.optionalAttrs stdenv.hostPlatform.isMusl {
++  env = {
++    # if not explicitly set, wrong cc from buildStdenv would be used
++    HOST_CC = "${llvmPackagesBuildBuild.stdenv.cc}/bin/cc";
++    HOST_CXX = "${llvmPackagesBuildBuild.stdenv.cc}/bin/c++";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isMusl {
+     # Firefox relies on nonstandard behavior of the glibc dynamic linker. It re-uses
+     # previously loaded libraries even though they are not in the rpath of the newly loaded binary.
+     # On musl we have to explicitly set the rpath to include these libraries.
