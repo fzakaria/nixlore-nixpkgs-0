@@ -1,15 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_microfetch_0.4.9_=E2=86=92_0.4.13?=
-Date: Sat, 07 Feb 2026 11:43:54 +0000
-Message-ID: <487579.closed.1770464634@nixpkgs.nixlore.dev>
-In-Reply-To: <487579@nixpkgs.nixlore.dev>
-References: <487579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] lichess-external-engine: init at a6ef15a
+Date: Sat, 07 Feb 2026 11:43:58 +0000
+Message-ID: <487931.rc2777452582@nixpkgs.nixlore.dev>
+In-Reply-To: <487931.patch.4a55483f7c1a@nixpkgs.nixlore.dev>
+References: <487931@nixpkgs.nixlore.dev> <487931.patch.4a55483f7c1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487579
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487931#discussion_r2777452582
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/li/lichess-external-engine/package.nix b/pkgs/by-name/li/lichess-external-engine/package.nix
+
+unused anyway
+```suggestion
+  meta = {
+    description = "Using engines running outside of the browser for analysis on lichess";
+    homepage = "https://github.com/lichess-org/external-engine";
+    license = lib.licenses.gpl3Plus;
+    maintainers = with lib.maintainers; [ malix ];
+    mainProgram = "lichess-external-engine";
+  };
+```
