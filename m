@@ -1,89 +1,24 @@
-From: =?utf-8?q?David_L=C3=B3pez?= <hola@devel0pez.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sail: init at 0.5.0
-Date: Sat, 07 Feb 2026 09:23:08 +0000
-Message-ID: <487889.patch.bfb46724c334@nixpkgs.nixlore.dev>
-In-Reply-To: <487889@nixpkgs.nixlore.dev>
-References: <487889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] nixos-rebuild-ng: use sys.excepthook() to print CalledProcessError exceptions
+Date: Sat, 07 Feb 2026 09:23:33 +0000
+Message-ID: <487890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487889/commits/bfb46724c334f5aba03719bd87c1f18539a7453c
-X-GitHub-Login: davidlghellin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sail/package.nix | 64 ++++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/sa/sail/package.nix
+Bot-based backport to `release-25.11`, triggered by a label in #487065.
 
-diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
-new file mode 100644
-index 000000000000..b46f1f45e0be
---- /dev/null
-+++ b/pkgs/by-name/sa/sail/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  protobuf,
-+  pkg-config,
-+  python3,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sail";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lakehq";
-+    repo = "sail";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JHeFJnPgDuRlUVHg5DrlC/rpeOKu/g9LfS2drpmpVa8=";
-+  };
-+
-+  cargoHash = "sha256-pDB9tXDdPZ9YhAJC2Vax0/SCWiG3APVQQy/PgSSClUw=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "sail-cli"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "sail-cli"
-+  ];
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    python3
-+  ];
-+
-+  env = {
-+    PYO3_PYTHON = lib.getExe python3;
-+    PROTOC = lib.getExe protobuf;
-+  };
-+
-+  # Tests require a running server
-+  doCheck = false;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Spark-compatible compute engine built on Apache Arrow and DataFusion";
-+    homepage = "https://github.com/lakehq/sail";
-+    changelog = "https://github.com/lakehq/sail/blob/v${finalAttrs.version}/docs/reference/changelog/index.md";
-+    license = lib.licenses.asl20;
-+    mainProgram = "sail";
-+    maintainers = [ lib.maintainers.davidlghellin ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487890
+base-commit: 78e39266203c13f408dde5256d49fe89410e37f1
