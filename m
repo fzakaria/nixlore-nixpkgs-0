@@ -1,27 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ausweisapp: 2.4.0 -> 2.4.1
-Date: Sat, 07 Feb 2026 10:14:19 +0000
-Message-ID: <487384.c3864096244@nixpkgs.nixlore.dev>
-In-Reply-To: <487384@nixpkgs.nixlore.dev>
-References: <487384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
+Date: Sat, 07 Feb 2026 10:17:18 +0000
+Message-ID: <487497.c3864099492@nixpkgs.nixlore.dev>
+In-Reply-To: <487497@nixpkgs.nixlore.dev>
+References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487384#issuecomment-3864096244
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3864099492
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I feel like the question needs to be asked: i can't think of a single scenario in NixOS where you have a luks encrypted disk that is encrypted with a systemd plugin but you don't have systemd-cryptsetup available.  
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Can't people just type `systemd-cryptsetup attach` instead?
 
-Command: `nixpkgs-review pr 487384`
-Commit: `7e12268b393635306d0332e197b7934e0f9823f6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ausweisapp
+Is this just about UX?
