@@ -1,31 +1,82 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] ci: module maintainer review requests; nixos/modules: init `meta.teams`
-Date: Sat, 07 Feb 2026 17:10:52 +0000
-Message-ID: <488014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] modules/generic/meta-maintainers.nix: Simplify
+Date: Sat, 07 Feb 2026 17:10:53 +0000
+Message-ID: <488014.patch.516a14cd33a4@nixpkgs.nixlore.dev>
+In-Reply-To: <488014@nixpkgs.nixlore.dev>
+References: <488014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014/commits/516a14cd33a4665fbc89ad25846e49f9a53ab0da
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!note]
-> This PR was reverted, but then reapplied in https://github.com/NixOS/nixpkgs/pull/499596
+There was no need for it to be this complicated.
 
-Request reviews from module maintainers when the module changes! Also support for `meta.teams` :)
+Notably the maintainer check was never used anyways, because only its
+merge function was used, which doesn't do a check
 
-Closes https://github.com/NixOS/nixpkgs/issues/454385
-Effectively closes https://github.com/NixOS/nixpkgs/pull/413097
-Relates to https://github.com/NixOS/nixpkgs/issues/447514
-Relates to https://github.com/NixOS/nixpkgs/pull/394797
-
-Requested by @mweinelt on Matrix ;)
-
-## Things done
-- [x] Tested locally with https://github.com/NixOS/nixpkgs/pull/487733
-- [x] Confirmed that CI will ensure `meta.*` to be valid: https://github.com/NixOS/nixpkgs/blob/99928de252e875e7be0ed5fbc8de5116e3b2d453/.github/workflows/eval.yml#L465
-
+There is a minor functional change with this commit, which is that even
+if explicitly `meta.maintainers = []`, that module will be in the result
+when it wasn't before. I deem this insignificant.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488014
-base-commit: 563bfc7b1d0eddb6a75f8d0abc73a1d9f37f6857
+ modules/generic/meta-maintainers.nix | 35 ++++------------------------
+ 1 file changed, 4 insertions(+), 31 deletions(-)
+
+diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
+index f9e8a19aea82..75365d07ce7a 100644
+--- a/modules/generic/meta-maintainers.nix
++++ b/modules/generic/meta-maintainers.nix
+@@ -4,39 +4,12 @@
+ let
+   inherit (lib)
+     mkOption
+-    mkOptionType
+     types
+     ;
+ 
+-  maintainer = mkOptionType {
+-    name = "maintainer";
+-    check = email: lib.elem email (lib.attrValues lib.maintainers);
+-    merge = loc: defs: {
+-      # lib.last: Perhaps this could be merged instead, if "at most once per module"
+-      # is a problem (see option description).
+-      ${(lib.last defs).file} = (lib.last defs).value;
+-    };
+-  };
+-
+-  listOfMaintainers = types.listOf maintainer // {
+-    merge =
+-      loc: defs:
+-      lib.zipAttrs (
+-        lib.flatten (
+-          lib.imap1 (
+-            n: def:
+-            lib.imap1 (
+-              m: def':
+-              maintainer.merge (loc ++ [ "[${toString n}-${toString m}]" ]) [
+-                {
+-                  inherit (def) file;
+-                  value = def';
+-                }
+-              ]
+-            ) def.value
+-          ) defs
+-        )
+-      );
++  # The resulting value of this type shows where all values were defined
++  sourceList = types.listOf types.raw // {
++    merge = loc: defs: lib.listToAttrs (lib.map ({ file, value }: lib.nameValuePair file value) defs);
+   };
+ in
+ {
+@@ -44,7 +17,7 @@ in
+   options = {
+     meta = {
+       maintainers = mkOption {
+-        type = listOfMaintainers;
++        type = sourceList;
+         default = [ ];
+         example = lib.literalExpression "[ lib.maintainers.alice lib.maintainers.bob ]";
+         description = ''
