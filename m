@@ -1,41 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gonic: 0.20.0 -> 0.20.1
-Date: Sat, 07 Feb 2026 23:49:35 +0000
-Message-ID: <488137.patch.e3494d02a3ee@nixpkgs.nixlore.dev>
-In-Reply-To: <488137@nixpkgs.nixlore.dev>
-References: <488137@nixpkgs.nixlore.dev>
+Subject: Libsoup: libsoup: duplicate host header handling causes host-parsing discrepancy (first- vs last-value wins)
+Date: Sat, 07 Feb 2026 23:49:49 +0000
+Message-ID: <488138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488137/commits/e3494d02a3ee66e4a26e8794e5b295df828d0839
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488138
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gonic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2025-14523](https://nvd.nist.gov/vuln/detail/CVE-2025-14523)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0179)
+- affected package maintainers: cc @hedning, @jtojnar, @bobby285271, @dasj19, @lovek323, @7c6f434c
 
-diff --git a/pkgs/by-name/go/gonic/package.nix b/pkgs/by-name/go/gonic/package.nix
-index 11b4564f920b..e5470be8825b 100644
---- a/pkgs/by-name/go/gonic/package.nix
-+++ b/pkgs/by-name/go/gonic/package.nix
-@@ -20,15 +20,15 @@
- 
- buildGoModule rec {
-   pname = "gonic";
--  version = "0.20.0";
-+  version = "0.20.1";
-   src = fetchFromGitHub {
-     owner = "sentriz";
-     repo = "gonic";
-     rev = "v${version}";
--    sha256 = "sha256-llNKCxVrsDmi5a33NoAPEyJu+728gFQcAItPk2IBdwo=";
-+    sha256 = "sha256-tW+GuNMMeiPf5XInR1BN2L7ommWh1SPClbRew8/2+cA=";
-   };
- 
--  vendorHash = "sha256-uVZ0Q1nrE7DLurW4fldsr3yyz80J6ONiPjLXHXHDGlg=";
-+  vendorHash = "sha256-ynoIR4S02v3qec7447feuu/igFWR20VQVbL0GbTBpqM=";
- 
-   # TODO(Profpatsch): write a test for transcoding support,
-   # since it is prone to break
+## Description
+
+A flaw in libsoup’s HTTP header handling allows multiple Host: headers in a request and returns the last occurrence for server-side processing. Common front proxies often honor the first Host: header, so this mismatch can cause vhost confusion where a proxy routes a request to one backend but the backend interprets it as destined for another host. This discrepancy enables request-smuggling style attacks, cache poisoning, or bypassing host-based access controls when an attacker supplies duplicate Host headers.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+
+Affected packages
+- `libsoup_3` (3.6.5@nixos-25.05, 3.6.5@nixos-unstable)
+- `libsoup_2_4` (2.74.3@nixos-25.05, 2.74.3@nixos-unstable)
+
+## Additional comment
+```
+Upstream issue: https://gitlab.gnome.org/GNOME/libsoup/-/issues/472
+Upstream patch:
+* https://gitlab.gnome.org/GNOME/libsoup/-/commit/d3db5a6f8f03e1f0133754872877c92c0284c472 (libsoup 2)
+* https://gitlab.gnome.org/GNOME/libsoup/-/commit/e5af65cf72ea884f9834c457cb2bc0f528dbf03a
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488138
