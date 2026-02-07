@@ -1,77 +1,95 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] modules/generic/meta-maintainers.nix: Check validity of meta.maintainers
-Date: Sat, 07 Feb 2026 17:10:54 +0000
-Message-ID: <488014.patch.3dc5545d5178@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] modules/generic/meta-maintainers.nix: Remove Nixpkgs prefix from module path
+Date: Sat, 07 Feb 2026 17:10:55 +0000
+Message-ID: <488014.patch.b486dfb1ab00@nixpkgs.nixlore.dev>
 In-Reply-To: <488014@nixpkgs.nixlore.dev>
 References: <488014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014/commits/3dc5545d5178ada55859f9897fd0ffda8f5b0cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014/commits/b486dfb1ab003e95746b68e1d904f82b1dd27e7e
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And fix a case where it wasn't valid
----
- modules/generic/meta-maintainers.nix            |  9 ++++++++-
- modules/generic/meta-maintainers/test.nix       | 10 +++++++++-
- nixos/modules/services/databases/clickhouse.nix |  2 +-
- 3 files changed, 18 insertions(+), 3 deletions(-)
+This is a functional change, but there's no known consumer of this
+interface, and if we want to trigger review request for PRs it's
+convenient for these paths to be absolute
 
-diff --git a/modules/generic/meta-maintainers.nix b/modules/generic/meta-maintainers.nix
-index 75365d07ce7a..ff8ce87b004b 100644
---- a/modules/generic/meta-maintainers.nix
-+++ b/modules/generic/meta-maintainers.nix
-@@ -17,7 +17,14 @@ in
-   options = {
-     meta = {
-       maintainers = mkOption {
--        type = sourceList;
-+        type =
-+          let
-+            allMaintainers = lib.attrValues lib.maintainers;
-+          in
-+          lib.types.addCheck sourceList (lib.all (v: lib.elem v allMaintainers))
-+          // {
-+            description = "list of lib.maintainers";
-+          };
-         default = [ ];
-         example = lib.literalExpression "[ lib.maintainers.alice lib.maintainers.bob ]";
-         description = ''
-diff --git a/modules/generic/meta-maintainers/test.nix b/modules/generic/meta-maintainers/test.nix
-index e4b37780ca83..a9859a6ee2dc 100644
---- a/modules/generic/meta-maintainers/test.nix
-+++ b/modules/generic/meta-maintainers/test.nix
-@@ -14,9 +14,17 @@ let
+ci: Trigger review requests for module maintainers
+---
+ ci/eval/compare/maintainers.nix | 31 +++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index daecc1c154da..e202e47ae118 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -13,6 +13,14 @@ let
+     config.allowAliases = false;
    };
- in
- rec {
--  lib = import ../../../lib;
-+  # Inject ghost into lib.maintainers so it passes the addCheck validation
-+  lib = (import ../../../lib).extend (
-+    final: prev: {
-+      maintainers = prev.maintainers // {
-+        inherit ghost;
-+      };
-+    }
-+  );
  
-   example = lib.evalModules {
-+    specialArgs.lib = lib;
-     modules = [
-       ../meta-maintainers.nix
-       {
-diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
-index de9371de513a..50c291a10be6 100644
---- a/nixos/modules/services/databases/clickhouse.nix
-+++ b/nixos/modules/services/databases/clickhouse.nix
-@@ -13,7 +13,7 @@ let
++  nixpkgsRoot = toString ../../.. + "/";
++
++  fileMaintainers =
++    # Currently just nixos module maintainers, but in the future we can use this for code owners too
++    lib.mapAttrs' (
++      file: maintainers: lib.nameValuePair (lib.removePrefix nixpkgsRoot file) maintainers
++    ) (pkgs.nixos { }).config.meta.maintainers;
++
+   changedpaths = lib.importJSON changedpathsjson;
+ 
+   # Extract attributes that changed from by-name paths.
+@@ -94,39 +102,42 @@ let
+   attrsWithModifiedFiles = lib.filter (pkg: anyMatchingFiles pkg.filenames) attrsWithFilenames;
+ 
+   userPings =
+-    pkg:
++    context:
+     map (maintainer: {
+       type = "user";
+       userId = maintainer.githubId;
+-      packageName = pkg.name;
++      inherit context;
+     });
+ 
+   teamPings =
+-    pkg: team:
++    context: team:
+     if team ? github then
+       [
+         {
+           type = "team";
+           teamId = team.githubId;
+-          packageName = pkg.name;
++          inherit context;
+         }
+       ]
+     else
+-      userPings pkg team.members;
++      userPings context team.members;
+ 
+-  maintainersToPing = lib.concatMap (
+-    pkg: userPings pkg pkg.users ++ lib.concatMap (teamPings pkg) pkg.teams
+-  ) attrsWithModifiedFiles;
++  maintainersToPing =
++    lib.concatMap (
++      pkg:
++      userPings { attr = pkg.name; } pkg.users ++ lib.concatMap (teamPings { pkg = pkg.name; }) pkg.teams
++    ) attrsWithModifiedFiles
++    ++ lib.concatMap (path: userPings { file = path; } (fileMaintainers.${path} or [ ])) changedpaths;
+ 
+   byType = lib.groupBy (ping: ping.type) maintainersToPing;
+ 
+   byUser = lib.pipe (byType.user or [ ]) [
+     (lib.groupBy (ping: toString ping.userId))
+-    (lib.mapAttrs (_user: lib.map (pkg: pkg.packageName)))
++    (lib.mapAttrs (_user: lib.map (pkg: pkg.context)))
+   ];
+   byTeam = lib.pipe (byType.team or [ ]) [
+     (lib.groupBy (ping: toString ping.teamId))
+-    (lib.mapAttrs (_team: lib.map (pkg: pkg.packageName)))
++    (lib.mapAttrs (_team: lib.map (pkg: pkg.context)))
+   ];
  in
  {
- 
--  meta.maintainers = [ "thevar1able" ];
-+  meta.maintainers = with lib.maintainers; [ thevar1able ];
- 
-   ###### interface
- 
