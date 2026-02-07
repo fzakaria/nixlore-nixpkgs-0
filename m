@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.debugpy: 2025.16.0 -> 2025.18.0
-Date: Fri, 06 Feb 2026 17:24:25 +0000
-Message-ID: <472852.merged.1770398665@nixpkgs.nixlore.dev>
-In-Reply-To: <472852@nixpkgs.nixlore.dev>
-References: <472852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.3.4 -> 2.3.6
+Date: Sat, 07 Feb 2026 20:38:34 +0000
+Message-ID: <472881.c3865367489@nixpkgs.nixlore.dev>
+In-Reply-To: <472881@nixpkgs.nixlore.dev>
+References: <472881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472852
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472881#issuecomment-3865367489
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19881b5710ada6c19a33f3e43d0c83e08f70509d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 472881`
+Commit: `3176c61b04f382fc8c76764e6f6474d81fe5fe06`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diesel-cli
