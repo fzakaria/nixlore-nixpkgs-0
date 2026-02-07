@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: 1.12.1 -> 1.13.0
-Date: Sat, 07 Feb 2026 08:57:15 +0000
-Message-ID: <487874.merged.1770454635@nixpkgs.nixlore.dev>
-In-Reply-To: <487874@nixpkgs.nixlore.dev>
-References: <487874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: 0.4.9 -> 0.4.13
+Date: Sat, 07 Feb 2026 09:00:56 +0000
+Message-ID: <487885.c3863990556@nixpkgs.nixlore.dev>
+In-Reply-To: <487885@nixpkgs.nixlore.dev>
+References: <487885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487874
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487885#issuecomment-3863990556
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89f88c3272ab042768c9a5b3904eb4cfc8e64dd4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 487885`
+Commit: `5fcfa9cdd7870770532bdaa1715f72738d367309`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- microfetch
