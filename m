@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.59 -> 0.60
-Date: Sat, 07 Feb 2026 16:23:54 +0000
-Message-ID: <486798.c3864787193@nixpkgs.nixlore.dev>
-In-Reply-To: <486798@nixpkgs.nixlore.dev>
-References: <486798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] newlib: Fix i386 libgloss support
+Date: Sat, 07 Feb 2026 16:28:45 +0000
+Message-ID: <487055.merged.1770481725@nixpkgs.nixlore.dev>
+In-Reply-To: <487055@nixpkgs.nixlore.dev>
+References: <487055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486798#issuecomment-3864787193
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #487999
+Merged into release-25.11 as d179248d56a577cb00dfee6e7450dc12cd36e729.
