@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paqet: init at 1.0.0-alpha.13
-Date: Sat, 07 Feb 2026 13:43:19 +0000
-Message-ID: <487000.c3864528102@nixpkgs.nixlore.dev>
-In-Reply-To: <487000@nixpkgs.nixlore.dev>
-References: <487000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313: 3.13.11 -> 3.13.12; python314: 3.14.2 -> 3.14.3
+Date: Sat, 07 Feb 2026 13:50:08 +0000
+Message-ID: <486806.c3864538854@nixpkgs.nixlore.dev>
+In-Reply-To: <486806@nixpkgs.nixlore.dev>
+References: <486806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487000#issuecomment-3864528102
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486806#issuecomment-3864538854
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2778
+That's because we run tkinter tests outside the python testsuite. Will push a fix shortly.
