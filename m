@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alist: 3.55.0 -> 3.57.0
-Date: Sat, 07 Feb 2026 16:01:08 +0000
-Message-ID: <487518.c3864747821@nixpkgs.nixlore.dev>
-In-Reply-To: <487518@nixpkgs.nixlore.dev>
-References: <487518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ue4demos: drop
+Date: Sat, 07 Feb 2026 16:11:36 +0000
+Message-ID: <487442.rc2777729716@nixpkgs.nixlore.dev>
+In-Reply-To: <487442.rc2776775450@nixpkgs.nixlore.dev>
+References: <487442@nixpkgs.nixlore.dev> <487442.rc2776775450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487518#issuecomment-3864747821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487442#discussion_r2777729716
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/games/ue4demos/default.nix b/pkgs/games/ue4demos/default.nix
+> @@ -19,7 +19,10 @@ let
+>    buildDemo =
+>      { name, src }:
+>      stdenv.mkDerivation rec {
+> -      inherit name src;
+> +      pname = name;
+> +      inherit (lib.trivial) version;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-487518-to-release-25.11 origin/release-25.11
-cd .worktree/backport-487518-to-release-25.11
-git switch --create backport-487518-to-release-25.11
-git cherry-pick -x 18e88d07b06b245df54816de825a5f241ed75960
+We can probably just drop them; the few I tested failed to run.
+
+```
+ /nix/store/mjybyzf51ws7a0ld5qz763q6zgp9hb4g-ue4demos-tappy_chicken/bin/TappyChicken: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
 ```
