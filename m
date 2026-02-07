@@ -1,17 +1,15 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireless: add enableHardening option
-Date: Sat, 07 Feb 2026 09:30:57 +0000
-Message-ID: <484382.r3766775028@nixpkgs.nixlore.dev>
-In-Reply-To: <484382@nixpkgs.nixlore.dev>
-References: <484382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2026.1.0 -> 2026.1.2
+Date: Sat, 07 Feb 2026 11:09:17 +0000
+Message-ID: <484113.closed.1770462557@nixpkgs.nixlore.dev>
+In-Reply-To: <484113@nixpkgs.nixlore.dev>
+References: <484113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484382#pullrequestreview-3766775028
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484113
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tazjin <tazjin@users.noreply.github.com>
+Closed without merging.
