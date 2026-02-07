@@ -1,36 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woeusb-ng: include upstream packaging fixes
-Date: Sat, 07 Feb 2026 17:49:59 +0000
-Message-ID: <483676.c3864948924@nixpkgs.nixlore.dev>
-In-Reply-To: <483676@nixpkgs.nixlore.dev>
-References: <483676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXinerama: 1.1.5 -> 1.1.6
+Date: Sat, 07 Feb 2026 17:53:02 +0000
+Message-ID: <483983.r3767495216@nixpkgs.nixlore.dev>
+In-Reply-To: <483983@nixpkgs.nixlore.dev>
+References: <483983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483676#issuecomment-3864948924
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483983#pullrequestreview-3767495216
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483676`
-Commit: `a8e7b897212315f0409b6d1d255e351b8f364ed1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- woeusb-ng
-- woeusb-ng.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- woeusb-ng
-- woeusb-ng.dist
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
