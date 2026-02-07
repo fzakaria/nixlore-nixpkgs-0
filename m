@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Trivaris" <Trivaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313: 3.13.11 -> 3.13.12; python314: 3.14.2 -> 3.14.3
-Date: Sat, 07 Feb 2026 13:50:08 +0000
-Message-ID: <486806.c3864538854@nixpkgs.nixlore.dev>
-In-Reply-To: <486806@nixpkgs.nixlore.dev>
-References: <486806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sat, 07 Feb 2026 14:04:44 +0000
+Message-ID: <487045.c3864559551@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486806#issuecomment-3864538854
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3864559551
+X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because we run tkinter tests outside the python testsuite. Will push a fix shortly.
+sorry about that, accidentally pushed the fixup commits before squashing
