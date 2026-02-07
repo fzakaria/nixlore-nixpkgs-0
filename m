@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metacubexd: 1.235.3 -> 1.240.2
-Date: Sat, 07 Feb 2026 16:15:21 +0000
-Message-ID: <487996.patch.1cce5143f2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <487996@nixpkgs.nixlore.dev>
-References: <487996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.12.17 -> 1.12.20
+Date: Sat, 07 Feb 2026 16:15:36 +0000
+Message-ID: <487867.c3864773179@nixpkgs.nixlore.dev>
+In-Reply-To: <487867@nixpkgs.nixlore.dev>
+References: <487867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487996/commits/1cce5143f2c1b2ab79bfc9fef45596d090818af8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487867#issuecomment-3864773179
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metacubexd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/metacubexd/package.nix b/pkgs/by-name/me/metacubexd/package.nix
-index 74ff8930e2ca..075e1f2c97ca 100644
---- a/pkgs/by-name/me/metacubexd/package.nix
-+++ b/pkgs/by-name/me/metacubexd/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metacubexd";
--  version = "1.235.3";
-+  version = "1.240.2";
- 
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "metacubexd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3CtXD8fG/JEK13VcovjckrtPLTQUltut1AOk2nufdCc=";
-+    hash = "sha256-6GsUiOBYFDov3/O36iYglxEn7qtcGmn4WeIls68i4Og=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 1;
--    hash = "sha256-cT0HGAc/eu7LMZp4/MNRgodo+nkhLoN5yOWfcrtsr5I=";
-+    hash = "sha256-PAtw+qrxl3gZC+kdWcsp34tj8CH/jEOkXgodycs2cZg=";
-   };
- 
-   buildPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 487867`
+Commit: [`33511cde3ec63495068032d3eedb0d274986ae30`](https://github.com/NixOS/nixpkgs/commit/33511cde3ec63495068032d3eedb0d274986ae30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33511cde3ec63495068032d3eedb0d274986ae30..pull/487867/head))
+Merge: [`913eef8b27a3f89bd43402d4ff8b75eeb035af4b`](https://github.com/NixOS/nixpkgs/commit/913eef8b27a3f89bd43402d4ff8b75eeb035af4b)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/21782834879
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
