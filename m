@@ -1,15 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
-Date: Sat, 07 Feb 2026 14:25:50 +0000
-Message-ID: <473896.c3864595582@nixpkgs.nixlore.dev>
-In-Reply-To: <473896@nixpkgs.nixlore.dev>
-References: <473896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signls: init at 0.7.1
+Date: Sat, 07 Feb 2026 14:50:01 +0000
+Message-ID: <473665.merged.1770475801@nixpkgs.nixlore.dev>
+In-Reply-To: <473665@nixpkgs.nixlore.dev>
+References: <473665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-3864595582
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473665
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just bump the current PR to the latest version.
+Merged into master as a53c4fd4c9a24e6f355bb69bc5cf562e55a5944b.
