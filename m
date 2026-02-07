@@ -1,19 +1,31 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: 1.5.12-unstable-2025-09-01 -> 1.5.12
-Date: Sat, 07 Feb 2026 11:48:50 +0000
-Message-ID: <486747.rc2777455613@nixpkgs.nixlore.dev>
-In-Reply-To: <486747.patch.b0dfd4100916@nixpkgs.nixlore.dev>
-References: <486747@nixpkgs.nixlore.dev> <486747.patch.b0dfd4100916@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 11:51:49 +0000
+Message-ID: <486747.c3864360521@nixpkgs.nixlore.dev>
+In-Reply-To: <486747@nixpkgs.nixlore.dev>
+References: <486747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486747#discussion_r2777455613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486747#issuecomment-3864360521
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_graphql.nix b/pkgs/servers/sql/postgresql/ext/pg_graphql.nix
-> @@ -11,18 +11,16 @@ buildPgrxExtension (finalAttrs: {
->    cargo-pgrx = cargo-pgrx_0_16_0;
+## `nixpkgs-review` result
 
-We probably need to update cargo pgrx to 0.16.1 here to make it build for PG18, see https://github.com/supabase/pg_graphql/blob/fe427385948016530943abe81897ed06c74ee3d9/Cargo.toml#L23.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486747`
+Commit: `d7c1881d816fe5bd486c62cf3b6705cb59ebf7b4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pg_graphql
+- postgresql15Packages.pg_graphql
+- postgresql16Packages.pg_graphql
+- postgresqlPackages.pg_graphql (postgresql17Packages.pg_graphql)
+- postgresql18Packages.pg_graphql
