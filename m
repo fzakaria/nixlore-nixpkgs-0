@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mpd: correctly handle null valued cfg.settings
-Date: Sat, 07 Feb 2026 22:55:17 +0000
-Message-ID: <488114.c3865702060@nixpkgs.nixlore.dev>
-In-Reply-To: <488114@nixpkgs.nixlore.dev>
-References: <488114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.camelot: enabled tests
+Date: Sat, 07 Feb 2026 22:57:06 +0000
+Message-ID: <488078.merged.1770505026@nixpkgs.nixlore.dev>
+In-Reply-To: <488078@nixpkgs.nixlore.dev>
+References: <488078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488114#issuecomment-3865702060
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488078
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works. Please reformat.
+Merged into master as 645aeb7d19eb22fcb528a6bb1173991f1691da31.
