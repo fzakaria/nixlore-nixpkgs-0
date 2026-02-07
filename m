@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-axes: 8.1.0 -> 8.2.0
-Date: Sat, 07 Feb 2026 11:50:51 +0000
-Message-ID: <487934.patch.08040e2705ba@nixpkgs.nixlore.dev>
-In-Reply-To: <487934@nixpkgs.nixlore.dev>
-References: <487934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use nodejs-slim when accessing only `node`
+Date: Sat, 07 Feb 2026 11:50:58 +0000
+Message-ID: <487737.r3766908218@nixpkgs.nixlore.dev>
+In-Reply-To: <487737@nixpkgs.nixlore.dev>
+References: <487737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487934/commits/08040e2705badf689c7b7e3b4aac6f7eba6c590e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487737#pullrequestreview-3766908218
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-axes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-axes/default.nix b/pkgs/development/python-modules/django-axes/default.nix
-index 05e498df22e6..c3684c35b08b 100644
---- a/pkgs/development/python-modules/django-axes/default.nix
-+++ b/pkgs/development/python-modules/django-axes/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-axes";
--  version = "8.1.0";
-+  version = "8.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = "django-axes";
-     tag = version;
--    hash = "sha256-yiXj0Wmn9AVKDilmGVTIE+MICmKeO76j2P6jtlt5CFY=";
-+    hash = "sha256-obh137DbFkkSodR67hWRzQg8wHXsFdT3NDnxDg/jmR0=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Diff LGTM; did not build.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
