@@ -1,67 +1,69 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "Bazinga9000" <bazonkidonk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] balatro: add some whitespace
-Date: Sat, 07 Feb 2026 06:31:52 +0000
-Message-ID: <487860.patch.ce31931fe48a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] balatro: add curl to LD_LIBRARY_PATH
+Date: Sat, 07 Feb 2026 06:31:53 +0000
+Message-ID: <487860.patch.f7f227913daf@nixpkgs.nixlore.dev>
 In-Reply-To: <487860@nixpkgs.nixlore.dev>
 References: <487860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487860/commits/ce31931fe48a310195cb405da95200d7c393f5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487860/commits/f7f227913daf667b08b7218d0c658175d1c30ab7
 X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the direvation slightly more readable.
+Resolves #464807
 ---
- pkgs/by-name/ba/balatro/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ba/balatro/package.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ba/balatro/package.nix b/pkgs/by-name/ba/balatro/package.nix
-index eb039b8808a7..56e3b21a7539 100644
+index 56e3b21a7539..bb4cf28bca89 100644
 --- a/pkgs/by-name/ba/balatro/package.nix
 +++ b/pkgs/by-name/ba/balatro/package.nix
-@@ -34,8 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
-     copyDesktopItems
+@@ -4,6 +4,7 @@
+   lib,
+   love,
+   lovely-injector,
++  curl,
+   p7zip,
+   copyDesktopItems,
+   makeWrapper,
+@@ -35,7 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
      makeWrapper
    ];
-+
-   buildInputs = [ love ] ++ lib.optional withMods lovely-injector;
-+
+ 
+-  buildInputs = [ love ] ++ lib.optional withMods lovely-injector;
++  buildInputs = [
++    love
++  ]
++  ++ lib.optionals withMods [
++    lovely-injector
++    curl
++  ];
+ 
    dontUnpack = true;
-+
-   desktopItems = [
-     (makeDesktopItem {
-       name = "balatro";
-@@ -46,13 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
-       icon = "balatro";
-     })
-   ];
-+
-   buildPhase = ''
-     runHook preBuild
-+
-     tmpdir=$(mktemp -d)
-     7z x ${finalAttrs.src} -o$tmpdir -y
-     ${if withLinuxPatch then "patch $tmpdir/globals.lua -i ${./globals.patch}" else ""}
-     patchedExe=$(mktemp -u).zip
-     7z a $patchedExe $tmpdir/*
-+
-     runHook postBuild
+ 
+@@ -63,8 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
-@@ -61,12 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
-   # 'official' way of doing it.
+   # The `cat` bit is a hack suggested by whitelje (https://github.com/ethangreen-dev/lovely-injector/pull/66#issuecomment-2319615509)
+-  # to make it so that lovely will pick up Balatro as the game name. The `LD_PRELOAD` bit is used to load lovely and it is the
+-  # 'official' way of doing it.
++  # to make it so that lovely will pick up Balatro as the game name.
++  # The `LD_PRELOAD` bit is used to load lovely and it is the 'official' way of doing it.
++  # The `LD_LIBRARY_PATH` bit adds `curl` as that is the community standard backend for network-related mods on non-Windows systems
    installPhase = ''
      runHook preInstall
-+
-     install -Dm644 $srcIcon $out/share/icons/hicolor/scalable/apps/balatro.png
  
+@@ -73,7 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
      cat ${lib.getExe love} $patchedExe > $out/share/Balatro
      chmod +x $out/share/Balatro
  
-     makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods "--prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so'"}
-+
+-    makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods "--prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so'"}
++    makeWrapper $out/share/Balatro $out/bin/balatro ${lib.optionalString withMods ''
++      --prefix LD_PRELOAD : '${lovely-injector}/lib/liblovely.so' \
++      --prefix LD_LIBRARY_PATH : '${lib.makeLibraryPath [ curl ]}''}
+ 
      runHook postInstall
    '';
- 
