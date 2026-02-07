@@ -1,38 +1,15 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.14.1 -> 1.14.2
-Date: Sat, 07 Feb 2026 00:03:34 +0000
-Message-ID: <487801.patch.afd2313dcc91@nixpkgs.nixlore.dev>
-In-Reply-To: <487801@nixpkgs.nixlore.dev>
-References: <487801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.17.3 -> 0.18.0; uiua-unstable: 0.18.0-dev.4 -> 0.18.0
+Date: Sat, 07 Feb 2026 00:04:15 +0000
+Message-ID: <487712.merged.1770422655@nixpkgs.nixlore.dev>
+In-Reply-To: <487712@nixpkgs.nixlore.dev>
+References: <487712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487801/commits/afd2313dcc91931b7ee41d577662318222b29660
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487712
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vencord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index c0e521f774f9..048903f67459 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -19,13 +19,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.14.1";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g+zyq4KvLhn1aeziTwh3xSYvzzB8FwoxxR13mbivyh4=";
-+    hash = "sha256-1459x8G0++jH6NO5n4B5LVjDFjAFkLKFAQygVdqgOAk=";
-   };
- 
-   patches = [ ./fix-deps.patch ];
+Merged into master as 3a68952f302732dcb5481f40ff1d523b2317c6df.
