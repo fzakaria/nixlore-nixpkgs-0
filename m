@@ -1,45 +1,45 @@
 From: "kieeps" <kieeps@kieeps.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] codex: 0.92.0 -> 0.98.0
-Date: Sat, 07 Feb 2026 18:51:33 +0000
-Message-ID: <488060.patch.9457f49877a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] skip broken cargo metadata
+Date: Sat, 07 Feb 2026 18:51:34 +0000
+Message-ID: <488060.patch.08682094db06@nixpkgs.nixlore.dev>
 In-Reply-To: <488060@nixpkgs.nixlore.dev>
 References: <488060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488060/commits/9457f49877a3b3a4aaed727e296f013d050fcaba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488060/commits/08682094db06c92f329702fe8e96471ba4319a47
 X-GitHub-Login: kieeps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://raw.githubusercontent.com/openai/codex/refs/tags/rust-v0.98.0/CHANGELOG.md
 ---
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/rust/fetch-cargo-vendor-util.py | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 38cf10a4911f..b173c4ad8325 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -18,18 +18,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.92.0";
-+  version = "0.98.0";
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 183b587c4217..49c9f9473914 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -166,14 +166,20 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
+             pool.starmap(download_tarball, tarball_args_gen)
  
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-m/g+5wdehyaHDw6i5vik4HXiisY/iWFtPX0gKjCFPNY=";
-+    hash = "sha256-rP5Qo70n5lNrdR6ycE63VObLwcMNRlk8sY/kuJ4Qw9Y=";
-   };
  
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+-def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
++def get_manifest_metadata(manifest_path: Path) -> dict[str, Any] | None:
+     cmd = ["cargo", "metadata", "--format-version", "1", "--no-deps", "--manifest-path", str(manifest_path)]
+-    output = subprocess.check_output(cmd)
++    try:
++        output = subprocess.check_output(cmd)
++    except subprocess.CalledProcessError:
++        eprint(f"Skipping manifest due to cargo metadata failure: {manifest_path}")
++        return None
+     return json.loads(output)
  
--  cargoHash = "sha256-fuT8vPb9/7fZam129nR6y+r+3j46WBhlf73Htkcjpzc=";
-+  cargoHash = "sha256-DTLC+s9OfWXkjK2Ab5RKPxRB5SfWNqDLA38jvcraZvg=";
  
-   nativeBuildInputs = [
-     clang
+ def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
+     metadata = get_manifest_metadata(manifest_path)
++    if metadata is None:
++        return None
+ 
+     for pkg in metadata["packages"]:
+         if pkg["name"] == crate_name:
