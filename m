@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 144.0.3719.104 -> 144.0.3719.115
-Date: Sat, 07 Feb 2026 15:37:50 +0000
-Message-ID: <487924.c3864718258@nixpkgs.nixlore.dev>
-In-Reply-To: <487924@nixpkgs.nixlore.dev>
-References: <487924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] nixos/captive-browser: remove the udhcpc wrapper unless required
+Date: Sat, 07 Feb 2026 15:43:35 +0000
+Message-ID: <487779.r3767328756@nixpkgs.nixlore.dev>
+In-Reply-To: <487779@nixpkgs.nixlore.dev>
+References: <487779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487924#issuecomment-3864718258
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487779#pullrequestreview-3767328756
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
