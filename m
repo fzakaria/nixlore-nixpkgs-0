@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnxcmp: init at 4.2.0
-Date: Sat, 07 Feb 2026 00:25:34 +0000
-Message-ID: <476718.c3863128302@nixpkgs.nixlore.dev>
-In-Reply-To: <476718@nixpkgs.nixlore.dev>
-References: <476718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nvcat: init at 0.1.5
+Date: Sat, 07 Feb 2026 10:21:37 +0000
+Message-ID: <476993.c3864103623@nixpkgs.nixlore.dev>
+In-Reply-To: <476993@nixpkgs.nixlore.dev>
+References: <476993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476718#issuecomment-3863128302
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476993#issuecomment-3864103623
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6376
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 476993`
+Commit: `8daca609723e7f8491bdf7159e1d9b1b54b8f289`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nvcat
