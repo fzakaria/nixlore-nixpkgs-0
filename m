@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] ci: pin @actions/artifact to 5.0.3
-Date: Sat, 07 Feb 2026 16:03:10 +0000
-Message-ID: <487993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: pin @actions/artifact to 5.0.3
+Date: Sat, 07 Feb 2026 16:03:11 +0000
+Message-ID: <487993.patch.a47616623db0@nixpkgs.nixlore.dev>
+In-Reply-To: <487993@nixpkgs.nixlore.dev>
+References: <487993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487993/commits/a47616623db01c2dd2552cda2d6fa62f7c1f5cd0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485118.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+(cherry picked from commit d6678d806efed517b271a932025ac13a5afa085d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487993
-base-commit: 5b14a6a4e6daa10095d86c16f5da95092843ab9f
+ .github/workflows/bot.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/bot.yml b/.github/workflows/bot.yml
+index 28f61fdb31fa..a95470292a4f 100644
+--- a/.github/workflows/bot.yml
++++ b/.github/workflows/bot.yml
+@@ -53,7 +53,7 @@ jobs:
+             ci/github-script
+ 
+       - name: Install dependencies
+-        run: npm install @actions/artifact bottleneck
++        run: npm install @actions/artifact@5.0.3 bottleneck
+ 
+       # Use a GitHub App, because it has much higher rate limits: 12,500 instead of 5,000 req / hour.
+       - uses: actions/create-github-app-token@29824e69f54612133e76f7eaac726eef6c875baf # v2.2.1
