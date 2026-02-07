@@ -1,15 +1,16 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.707 -> 0.708
-Date: Sat, 07 Feb 2026 20:44:30 +0000
-Message-ID: <487995.merged.1770497070@nixpkgs.nixlore.dev>
-In-Reply-To: <487995@nixpkgs.nixlore.dev>
-References: <487995@nixpkgs.nixlore.dev>
+Subject: Re: Rizin has a heap overflow on mach0_chained_fixups.c
+Date: Sat, 07 Feb 2026 20:46:58 +0000
+Message-ID: <488007.c3865403336@nixpkgs.nixlore.dev>
+In-Reply-To: <488007@nixpkgs.nixlore.dev>
+References: <488007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487995
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488007#issuecomment-3865403336
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039b33ffbf531f4e417bd2889d6fba46e0ff4128.
+Unstable: https://github.com/NixOS/nixpkgs/pull/486103
+25.11: https://github.com/NixOS/nixpkgs/pull/488056
