@@ -1,47 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.18.0 -> 7.21.0
-Date: Sat, 07 Feb 2026 04:43:30 +0000
-Message-ID: <483728.c3863571768@nixpkgs.nixlore.dev>
-In-Reply-To: <483728@nixpkgs.nixlore.dev>
-References: <483728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elephant: init at 2.19.2, nixos/elephant: init service
+Date: Sat, 07 Feb 2026 05:00:53 +0000
+Message-ID: <483810.rc2777037036@nixpkgs.nixlore.dev>
+In-Reply-To: <483810.patch.0e23c1af2212@nixpkgs.nixlore.dev>
+References: <483810@nixpkgs.nixlore.dev> <483810.patch.0e23c1af2212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483728#issuecomment-3863571768
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483810#discussion_r2777037036
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/elephant.nix b/nixos/modules/services/misc/elephant.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [
+> +    adamcstephens
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 483728 --additional-package openapi-generator-cli.passthru.tests`
-Commit: `da6afadcb0e6e835b0788e09250d7a1a8e19da6e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- openapi-generator-cli
-- openapi-generator-cli.passthru.tests.example
-- warpgate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- openapi-generator-cli
-- openapi-generator-cli.passthru.tests.example
-- warpgate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- openapi-generator-cli
-- openapi-generator-cli.passthru.tests.example
-- warpgate
+I actually won't commit to maintaining the module as I won't use it myself.
