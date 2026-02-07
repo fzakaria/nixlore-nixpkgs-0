@@ -1,17 +1,23 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Fix regression in unregisterised builds
-Date: Sat, 07 Feb 2026 17:19:12 +0000
-Message-ID: <487958.c3864889627@nixpkgs.nixlore.dev>
-In-Reply-To: <487958@nixpkgs.nixlore.dev>
-References: <487958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: move libinput to propagatedBuildInputs
+Date: Sat, 07 Feb 2026 17:21:49 +0000
+Message-ID: <487880.rc2777812724@nixpkgs.nixlore.dev>
+In-Reply-To: <487880.patch.a2d3b8091b61@nixpkgs.nixlore.dev>
+References: <487880@nixpkgs.nixlore.dev> <487880.patch.a2d3b8091b61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487958#issuecomment-3864889627
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487880#discussion_r2777812724
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When you get a minute, it would be interesting to check whether upstream has already looked into fixing the C output for later versions of GHC.
+> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+> @@ -79,12 +79,15 @@ let
+>        ]
+>        ++ extraNativeBuildInputs;
+>  
+> +      propagatedBuildInputs = [
+> +        libinput
 
-This is a good point, as we may want the same fix for some of the Hadrian-based GHCs, which I have not yet looked into.
+It'd be nice to justify this in a Nix comment, just like you wrote in the PR description 🙏 .
