@@ -1,68 +1,48 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarnConfigHook: prevent yarn from resolving dependencies using git
-Date: Sat, 07 Feb 2026 22:34:11 +0000
-Message-ID: <488109.patch.366191a9d10d@nixpkgs.nixlore.dev>
-In-Reply-To: <488109@nixpkgs.nixlore.dev>
-References: <488109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvme-cli: 2.15 -> 2.16
+Date: Sat, 07 Feb 2026 22:38:09 +0000
+Message-ID: <488110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488109/commits/366191a9d10d599b984a38e5a3825617a9ea40fc
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488110
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #483500. Tested with the following:
+Changes: https://github.com/linux-nvme/nvme-cli/releases/tag/v2.16
 
-```diff
-diff --git i/pkgs/by-name/gr/graphest/package.nix w/pkgs/by-name/gr/graphest/package.nix
-index 2c6093b385d2..d8f54103a8fc 100644
---- i/pkgs/by-name/gr/graphest/package.nix
-+++ w/pkgs/by-name/gr/graphest/package.nix
-@@ -23,14 +23,13 @@
+## Things done
 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "graphest";
--  # 1.8.2 cannot build due to https://github.com/NixOS/nixpkgs/issues/483500
--  version = "1.8.2-unstable-2026-01-21";
-+  version = "1.8.2";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-   src = fetchFromGitHub {
-     owner = "unageek";
-     repo = "graphest";
--    rev = "2bcb478acd40a1174606e51f4affeca56446c9f6";
--    hash = "sha256-+onb21xb8nhEKIL/B8sNufWaPVhABnpU3uIyRn4ISWQ=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cFcakTi2SRogz3pge4gxhfowjNwhS1G3QT32N7MFIdw=";
-   };
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-   patches = [
-@@ -65,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-krpJflsoUPIzhdtyQu3WmapM4C63adwOq2Q6inUa3Xk=";
-+    hash = "sha256-3lh1yx2wJyYKkSGx1zMzHBdAZzMj+k0VcKBa4Mf8DAU=";
-   };
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-
-```
 ---
- pkgs/build-support/node/fetch-yarn-deps/fixup.js | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/fixup.js b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-index b9c8c90b6169..c8dc8a27f139 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/fixup.js
-@@ -33,7 +33,9 @@ const fixupYarnLock = async (lockContents, verbose) => {
-       if (hash)
-         pkg.resolved += `#${hash}`
- 
--      return [dep, pkg]
-+      // Rewrite key to remove git+ prefix and .git suffix to prevent yarn git resolver
-+      let fixedDep = dep.replace(/@git\+/, '@').replace(/\.git(#|$)/, '$1')
-+      return [fixedDep, pkg]
-     })
-   )
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/488110
+base-commit: f5fb7f6782dd876aac7b93d81ec1d6a360bdafe7
