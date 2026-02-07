@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Sat, 07 Feb 2026 12:20:14 +0000
-Message-ID: <484130.rc2777481141@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 12:23:54 +0000
+Message-ID: <484130.rc2777485759@nixpkgs.nixlore.dev>
 In-Reply-To: <484130.rc2731909438@nixpkgs.nixlore.dev>
 References: <484130@nixpkgs.nixlore.dev> <484130.rc2731909438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484130#discussion_r2777481141
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484130#discussion_r2777485759
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        "edolstra": 1148549,
 > +      "lovesegfault": 7243783,
 
-Oh oops yes he should be added to the website.
+https://github.com/NixOS/nixos-homepage/pull/1950 :)
