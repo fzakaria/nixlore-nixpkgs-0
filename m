@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.plopp: 25.11.0 -> 26.2.0
-Date: Sat, 07 Feb 2026 18:03:46 +0000
-Message-ID: <487066.c3865004331@nixpkgs.nixlore.dev>
-In-Reply-To: <487066@nixpkgs.nixlore.dev>
-References: <487066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
+Date: Sat, 07 Feb 2026 18:09:38 +0000
+Message-ID: <487060.c3865016973@nixpkgs.nixlore.dev>
+In-Reply-To: <487060@nixpkgs.nixlore.dev>
+References: <487060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487066#issuecomment-3865004331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060#issuecomment-3865016973
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A nixpkgs-review report for Darwin is on its way.
+I don't have a general advice on how to deal with these kind of situation. What I did now was done with `gh` and I dropped the commits with `git rebase --interactive`.
