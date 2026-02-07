@@ -1,15 +1,15 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libv4l: don't pull qtbase into cross-compiled builds
-Date: Sat, 07 Feb 2026 14:25:06 +0000
-Message-ID: <487060.c3864594421@nixpkgs.nixlore.dev>
-In-Reply-To: <487060@nixpkgs.nixlore.dev>
-References: <487060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0-unstable-2026-01-28 -> 0-unstable-2026-02-05
+Date: Sat, 07 Feb 2026 14:35:33 +0000
+Message-ID: <487329.merged.1770474933@nixpkgs.nixlore.dev>
+In-Reply-To: <487329@nixpkgs.nixlore.dev>
+References: <487329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487060#issuecomment-3864594421
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487329
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased it onto `master` but changing the target on GitHub is no longer available for me.
+Merged into master as 88bc80351e2ebc10336a9946284bb3c8c2d64d44.
