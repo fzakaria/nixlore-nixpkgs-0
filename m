@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> master.mint22
-Date: Sat, 07 Feb 2026 00:25:34 +0000
-Message-ID: <487553.c3863128305@nixpkgs.nixlore.dev>
-In-Reply-To: <487553@nixpkgs.nixlore.dev>
-References: <487553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release 25.11] n8n: 1.123.11 -> 1.123.17
+Date: Sat, 07 Feb 2026 00:29:40 +0000
+Message-ID: <487375.r3765678490@nixpkgs.nixlore.dev>
+In-Reply-To: <487375@nixpkgs.nixlore.dev>
+References: <487375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487553#issuecomment-3863128305
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487375#pullrequestreview-3765678490
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#487805 to improve the update script
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
