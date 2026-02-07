@@ -1,29 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ghc: fix build on systems with older glibc
-Date: Sat, 07 Feb 2026 11:14:48 +0000
-Message-ID: <487673.rc2777433475@nixpkgs.nixlore.dev>
-In-Reply-To: <487673@nixpkgs.nixlore.dev>
-References: <487673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.51.2 -> 1.52.0
+Date: Sat, 07 Feb 2026 11:16:00 +0000
+Message-ID: <487882.c3864252360@nixpkgs.nixlore.dev>
+In-Reply-To: <487882@nixpkgs.nixlore.dev>
+References: <487882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487673#discussion_r2777433475
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487882#issuecomment-3864252360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
-> @@ -321,6 +321,13 @@ stdenv.mkDerivation {
-> [...]
->    preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
->  
-> +  # Patch shebangs in mk/ scripts that are executed during install.
-> +  # Without this, they use /bin/sh which can pick up incompatible
-> +  # libraries via LD_LIBRARY_PATH, causing glibc version mismatches.
-> +  postConfigure = ''
-> +    patchShebangs mk/
-> +  '';
+@aduh95 wants to merge this PR.
 
-I don't immediately understand why using `/bin/sh` over a patched interpreter causes `LD_LIBRARY_PATH` to take effect or not.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages.
 
-Also, "installation" is run in the sandbox, so why would the system's `LD_LIBRARY_PATH` play any role at all anyway?
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
