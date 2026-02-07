@@ -1,27 +1,30 @@
-From: "CrazyChaoz" <CrazyChaoz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow-lite: 2.13.0 -> 2.20.0, switch build to cmake
-Date: Thu, 05 Feb 2026 14:13:48 +0000
-Message-ID: <463497.rc2769398621@nixpkgs.nixlore.dev>
-In-Reply-To: <463497.rc2599825858@nixpkgs.nixlore.dev>
-References: <463497@nixpkgs.nixlore.dev> <463497.rc2599825858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.lun: 0.0.1 -> 0.0.2
+Date: Sat, 07 Feb 2026 17:33:55 +0000
+Message-ID: <463278.c3864912087@nixpkgs.nixlore.dev>
+In-Reply-To: <463278@nixpkgs.nixlore.dev>
+References: <463278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463497#discussion_r2769398621
-X-GitHub-Login: CrazyChaoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463278#issuecomment-3864912087
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/farmhash/package.nix b/pkgs/by-name/fa/farmhash/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  fetchpatch,
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "farmhash";
-> +  version = "1.1-${lib.substring 0 8 src.rev}";
+## `nixpkgs-review` result
 
-well, its technically not the latest date, it is a fork that fixes the build for modern C++, and thus we thought it should not be confused with an upstream timestamp, especially since the upstream repo is archived for ~3 years now, and the fork is ~8 years old
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 463278`
+Commit: `cff58264ea8d61f4c2c3438fff256fb431246ea8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ocamlPackages.lun
+- ocamlPackages.ppx_lun
+- ocamlPackages_latest.lun
+- ocamlPackages_latest.ppx_lun
