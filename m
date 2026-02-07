@@ -1,87 +1,62 @@
 From: "randomizedcoder dave.seddon.ca@gmail.com" <dave.seddon.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/llama-cpp: restore modelsPreset option for backward compatibility
-Date: Sat, 07 Feb 2026 23:25:20 +0000
-Message-ID: <488117.patch.ce6a1289479a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] llama-cpp: 8401 -> 8779
+Date: Sat, 07 Feb 2026 23:25:21 +0000
+Message-ID: <488117.patch.325e51e0c20e@nixpkgs.nixlore.dev>
 In-Reply-To: <488117@nixpkgs.nixlore.dev>
 References: <488117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117/commits/ce6a1289479a862686680a15f40f141e94bcb527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117/commits/325e51e0c20ec32a7d4bb3d80242be143bcc38d1
 X-GitHub-Login: randomizedcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-modelsPreset was incorrectly handled via mkRemovedOptionModule, but it
-is an active feature on master used for multi-model router mode.
-Restore it as a proper instance option with mkRenamedOptionModule,
-matching all other legacy options.
+Use rm -f for index.html.gz removal as upstream no longer ships the
+gzipped file (pre-built assets are now in tools/server/public/).
 
 Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
- nixos/modules/services/misc/llama-cpp.nix | 31 +++++++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
+ pkgs/by-name/ll/llama-cpp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
-index 912d81dad491..95e3153de4d4 100644
---- a/nixos/modules/services/misc/llama-cpp.nix
-+++ b/nixos/modules/services/misc/llama-cpp.nix
-@@ -134,6 +134,27 @@ let
-           description = "Models directory.";
-         };
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index 45c57dc1c1b1..a9272dddc778 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -78,7 +78,7 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "llama-cpp";
+-  version = "8548";
++  version = "8779";
  
-+        modelsPreset = lib.mkOption {
-+          type = lib.types.nullOr (lib.types.attrsOf lib.types.attrs);
-+          default = null;
-+          description = ''
-+            Models preset configuration as a Nix attribute set.
-+            This is converted to an INI file and passed to llama-server via --models-preset.
-+            See llama-server documentation for available options.
-+          '';
-+          example = lib.literalExpression ''
-+            {
-+              "Qwen3-Coder-Next" = {
-+                hf-repo = "unsloth/Qwen3-Coder-Next-GGUF";
-+                hf-file = "Qwen3-Coder-Next-UD-Q4_K_XL.gguf";
-+                alias = "unsloth/Qwen3-Coder-Next";
-+                fit = "on";
-+                jinja = "on";
-+              };
-+            }
-+          '';
-+        };
-+
-         host = lib.mkOption {
-           type = lib.types.str;
-           default = "127.0.0.1";
-@@ -570,8 +591,9 @@ in
-       [ "services" "llama-cpp" "openFirewall" ]
-       [ "services" "llama-cpp" "instances" "" "openFirewall" ]
-     )
--    (lib.mkRemovedOptionModule [ "services" "llama-cpp" "modelsPreset" ]
--      "services.llama-cpp.modelsPreset has been removed. Use services.llama-cpp.instances.<name>.extraFlags with --models-preset instead."
-+    (lib.mkRenamedOptionModule
-+      [ "services" "llama-cpp" "modelsPreset" ]
-+      [ "services" "llama-cpp" "instances" "" "modelsPreset" ]
-     )
-   ];
+   outputs = [
+     "out"
+@@ -89,7 +89,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = "b${finalAttrs.version}";
+-    hash = "sha256-DBsTZBkngCnPbSZzs9zqWgIN1+tn8xTJ8EkNYg3xaLE=";
++    hash = "sha256-7WfDXHxluitoFn2YX5d5xiXGEKOLMmSB8h7i41lSMVU=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+@@ -100,7 +100,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   patches = [ ];
  
-@@ -705,6 +727,10 @@ in
-                     hf-repo = inst.hfRepo;
-                     hf-file = inst.hfFile;
-                   };
-+              modelsPresetArgs = lib.optionals (inst.modelsPreset != null) [
-+                "--models-preset"
-+                (pkgs.writeText "llama-models-${name}.ini" (lib.generators.toINI { } inst.modelsPreset))
-+              ];
-             in
-             utils.escapeSystemdExecArgs (
-               [ (lib.getExe' pkg "llama-server") ]
-@@ -718,6 +744,7 @@ in
-                   [ "--log-disable" ]
-               )
-               ++ flagArgs
-+              ++ modelsPresetArgs
-               ++ inst.extraFlags
-             );
+   postPatch = ''
+-    rm tools/server/public/index.html.gz
++    rm -f tools/server/public/index.html.gz
+   '';
  
+   nativeBuildInputs = [
+@@ -125,7 +125,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     ++ [ openssl ];
+ 
+   npmRoot = "tools/server/webui";
+-  npmDepsHash = "sha256-DxgUDVr+kwtW55C4b89Pl+j3u2ILmACcQOvOBjKWAKQ=";
++  npmDepsHash = "sha256-RAFtsbBGBjteCt5yXhrmHL39rIDJMCFBETgzId2eRRk=";
+   npmDeps = fetchNpmDeps {
+     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+     inherit (finalAttrs) src patches;
