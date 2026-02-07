@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytdl-sub: 2026.01.30 -> 2026.02.04
-Date: Sat, 07 Feb 2026 15:25:40 +0000
-Message-ID: <487959.merged.1770477940@nixpkgs.nixlore.dev>
-In-Reply-To: <487959@nixpkgs.nixlore.dev>
-References: <487959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
+Date: Sat, 07 Feb 2026 15:26:18 +0000
+Message-ID: <487775.r3767296553@nixpkgs.nixlore.dev>
+In-Reply-To: <487775@nixpkgs.nixlore.dev>
+References: <487775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487959
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775#pullrequestreview-3767296553
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcd9e7a70bb50be92686218066e568347ffd638d.
+Approved.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
