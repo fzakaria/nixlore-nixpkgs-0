@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fresh-editor: 0.1.97 -> 0.1.99
-Date: Sat, 07 Feb 2026 10:48:20 +0000
-Message-ID: <487910.patch.1de16504a504@nixpkgs.nixlore.dev>
-In-Reply-To: <487910@nixpkgs.nixlore.dev>
-References: <487910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_0.2.1-beta_=E2=86=92_0.3.1-beta?=
+Date: Sat, 07 Feb 2026 10:50:30 +0000
+Message-ID: <487861.r3766876069@nixpkgs.nixlore.dev>
+In-Reply-To: <487861@nixpkgs.nixlore.dev>
+References: <487861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487910/commits/1de16504a504063c13285c22066f769b15ee3f82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487861#pullrequestreview-3766876069
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fresh-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-index ad4c7966efed..08125e94188f 100644
---- a/pkgs/by-name/fr/fresh-editor/package.nix
-+++ b/pkgs/by-name/fr/fresh-editor/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fresh";
--  version = "0.1.97";
-+  version = "0.1.99";
- 
-   src = fetchFromGitHub {
-     owner = "sinelaw";
-     repo = "fresh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iXa+hMXPIsRYaTUTBE3hWx08NG0igRFew6OaEpFDUjg=";
-+    hash = "sha256-E0W4f6J20OGa0jqvhMfBb+cO/RQ66C5yx0Ln+faKYc4=";
-   };
- 
--  cargoHash = "sha256-I7/M1wo3s+6M1AKc4JReMb9tHuLuzQlHIXVPdigCvFQ=";
-+  cargoHash = "sha256-NbbT7CX1OS/OFbC9KC9NBAwh85so3jhGinc7+qgUtBs=";
- 
-   nativeBuildInputs = [
-     gzip
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
