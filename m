@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uesave: 0.6.2 -> 0.7.0
-Date: Sat, 07 Feb 2026 04:24:11 +0000
-Message-ID: <486096.merged.1770438251@nixpkgs.nixlore.dev>
-In-Reply-To: <486096@nixpkgs.nixlore.dev>
-References: <486096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Sat, 07 Feb 2026 05:21:08 +0000
+Message-ID: <486294.r3766313681@nixpkgs.nixlore.dev>
+In-Reply-To: <486294@nixpkgs.nixlore.dev>
+References: <486294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486096
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#pullrequestreview-3766313681
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa97501242637d881a2de627bbba7ec97ba52f5.
+Approved.
+
+I rebased since I added the conflict. Dismissed my previous comment, this looks good to me.
+
+This is working on my instance.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
