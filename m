@@ -1,38 +1,38 @@
 From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.grpcio-channelz: 1.76.0 -> 1.78.0
-Date: Sat, 07 Feb 2026 17:02:05 +0000
-Message-ID: <488009.patch.28e78fe47be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.grpcio-health-checking: 1.76.0 -> 1.78.0
+Date: Sat, 07 Feb 2026 17:02:06 +0000
+Message-ID: <488009.patch.6c088bb91463@nixpkgs.nixlore.dev>
 In-Reply-To: <488009@nixpkgs.nixlore.dev>
 References: <488009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488009/commits/28e78fe47be55add17a28f9f80552421dc5bcaea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488009/commits/6c088bb9146357cd5ab39f5c0b0ec81fbcbe6db3
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grpcio-channelz/default.nix | 4 ++--
+ .../python-modules/grpcio-health-checking/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpcio-channelz/default.nix b/pkgs/development/python-modules/grpcio-channelz/default.nix
-index 9bc503ab1b3f..36402aa4aaa9 100644
---- a/pkgs/development/python-modules/grpcio-channelz/default.nix
-+++ b/pkgs/development/python-modules/grpcio-channelz/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/grpcio-health-checking/default.nix b/pkgs/development/python-modules/grpcio-health-checking/default.nix
+index 92b297dad980..929e90aef8e8 100644
+--- a/pkgs/development/python-modules/grpcio-health-checking/default.nix
++++ b/pkgs/development/python-modules/grpcio-health-checking/default.nix
+@@ -11,13 +11,13 @@
  # nixpkgs-update: no auto update
  buildPythonPackage rec {
-   pname = "grpcio-channelz";
+   pname = "grpcio-health-checking";
 -  version = "1.76.0";
 +  version = "1.78.0";
-   pyproject = true;
+   format = "setuptools";
  
    src = fetchPypi {
-     pname = "grpcio_channelz";
+     pname = "grpcio_health_checking";
      inherit version;
--    hash = "sha256-KrFe97IlKpujHfUAu+KVzlMQqLAepvbWehcXLZFKQag=";
-+    hash = "sha256-5E/gR414spB1xtJYuMUQdhnAZGXAE6sYSeW+9JOvFT4=";
+-    hash = "sha256-t6mddAlrOrOlmYf8AjdAaOHBgKNS6NH3nxDlojcnCY0=";
++    hash = "sha256-eFJtXGC5uZ/RiVS4n4bXADPHAulq1szJdJuvFhNpebM=";
    };
  
-   build-system = [ setuptools ];
+   propagatedBuildInputs = [
