@@ -1,73 +1,51 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/github-script/reviewers.js: Fix reviewer API request
-Date: Sat, 07 Feb 2026 12:59:49 +0000
-Message-ID: <487955.patch.71e704768dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <487955@nixpkgs.nixlore.dev>
-References: <487955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] av1an-unwrapped: 0.4.4 -> 0.5.2
+Date: Sat, 07 Feb 2026 13:00:49 +0000
+Message-ID: <487956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487955/commits/71e704768dc14dfd9dece3e2f4ee9cdb7caebda6
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487956
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It takes arrays, not sets, see https://github.com/NixOS/nixpkgs/actions/runs/21735690914/job/62700395870?pr=487491
----
- ci/github-script/reviewers.js | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+Continued from #465774. I tried to fix the tests being broken but couldn't find a solution.
 
-diff --git a/ci/github-script/reviewers.js b/ci/github-script/reviewers.js
-index fbbcc996eba9..be458ba4eb32 100644
---- a/ci/github-script/reviewers.js
-+++ b/ci/github-script/reviewers.js
-@@ -139,26 +139,27 @@ async function handleReviewers({
-   }
- 
-   // We don't want to rerequest reviews from people who already reviewed or were requested
--  const users_not_yet_reached = users_to_reach.difference(users_reached)
--  log(
--    'reviewers - users_not_yet_reached',
--    Array.from(users_not_yet_reached).join(', '),
-+  const users_not_yet_reached = Array.from(
-+    users_to_reach.difference(users_reached),
-   )
-+  log('reviewers - users_not_yet_reached', users_not_yet_reached.join(', '))
-   // We don't want to rerequest reviews from teams who already reviewed or were requested
--  const teams_not_yet_reached = teams_to_reach.difference(teams_reached)
--  log(
--    'reviewers - teams_not_yet_reached',
--    Array.from(teams_not_yet_reached).join(', '),
-+  const teams_not_yet_reached = Array.from(
-+    teams_to_reach.difference(teams_reached),
-   )
-+  log('reviewers - teams_not_yet_reached', teams_not_yet_reached.join(', '))
- 
--  if (users_not_yet_reached.size === 0 && teams_not_yet_reached.size === 0) {
-+  if (
-+    users_not_yet_reached.length === 0 &&
-+    teams_not_yet_reached.length === 0
-+  ) {
-     log('Has reviewer changes', 'false (skipped)')
-   } else if (dry) {
-     core.info(
--      `Requesting user reviewers for #${pull_number}: ${Array.from(users_not_yet_reached).join(', ')} (dry)`,
-+      `Requesting user reviewers for #${pull_number}: ${users_not_yet_reached.join(', ')} (dry)`,
-     )
-     core.info(
--      `Requesting team reviewers for #${pull_number}: ${Array.from(teams_not_yet_reached).join(', ')} (dry)`,
-+      `Requesting team reviewers for #${pull_number}: ${teams_not_yet_reached.join(', ')} (dry)`,
-     )
-   } else {
-     // We had tried the "request all reviewers at once" thing in the past, but it didn't work out:
-@@ -175,8 +176,8 @@ async function handleReviewers({
- 
-   // Return a boolean on whether the "needs: reviewers" label should be set.
-   return (
--    users_not_yet_reached.size === 0 &&
--    teams_not_yet_reached.size === 0 &&
-+    users_not_yet_reached.length === 0 &&
-+    teams_not_yet_reached.length === 0 &&
-     users_reached.size === 0 &&
-     teams_reached.size === 0
-   )
+I think this PR would also fix #481391, as the current `av1an` version (`0.4.4`), doesn't seem compatible[^1] with the `vapoursynth` version (`73`).
+
+[^1]: https://github.com/rust-av/Av1an/issues/1179#issuecomment-3667107930
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487956
+base-commit: 3efb0b8ab51a4694ae493ae29b00204682d54274
