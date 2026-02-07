@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] rizin: 0.8.1 -> 0.8.2
-Date: Sat, 07 Feb 2026 18:26:02 +0000
-Message-ID: <488056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rizin: 0.8.1 -> 0.8.2
+Date: Sat, 07 Feb 2026 18:26:03 +0000
+Message-ID: <488056.patch.2d96a3eb2bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <488056@nixpkgs.nixlore.dev>
+References: <488056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488056/commits/2d96a3eb2bfc954acbb7f20b1da775d42e022e32
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #486103.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 654900e38e91d0935ad1d83f780f00947c1385dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488056
-base-commit: 85a79d1b8d10dd0d31a0c2dfebf7d035e8f578f1
+ pkgs/development/tools/analysis/rizin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index 2d6eeb289d6f..fa20ebdc8961 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -30,11 +30,11 @@
+ let
+   rizin = stdenv.mkDerivation rec {
+     pname = "rizin";
+-    version = "0.8.1";
++    version = "0.8.2";
+ 
+     src = fetchurl {
+       url = "https://github.com/rizinorg/rizin/releases/download/v${version}/rizin-src-v${version}.tar.xz";
+-      hash = "sha256-7yseZSXX3DasQ1JblWdJwcyge/F8H+2LZkAtggEKTsI=";
++      hash = "sha256-FjDKUrroby/zfrIgaZ/IL5UbWxgIDt+j9Q3TalJsLZU=";
+     };
+ 
+     mesonFlags = [
