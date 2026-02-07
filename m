@@ -1,36 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: harden systemd service
-Date: Sat, 07 Feb 2026 16:01:06 +0000
-Message-ID: <487773.rc2777720572@nixpkgs.nixlore.dev>
-In-Reply-To: <487773.patch.c9711424f80d@nixpkgs.nixlore.dev>
-References: <487773@nixpkgs.nixlore.dev> <487773.patch.c9711424f80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci: pin @actions/artifact to 5.0.3
+Date: Sat, 07 Feb 2026 16:03:10 +0000
+Message-ID: <487993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487773#discussion_r2777720572
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -196,11 +196,41 @@ in
-> [...]
-> +        ProtectKernelTunables = true;
-> +        ProtectSystem = "strict";
-> +        RemoveIPC = true;
-> +        RestrictAddressFamilies = [
-> +          "AF_NETLINK"
-> +          "AF_INET"
-> +          "AF_INET6"
-> +        ];
+Bot-based backport to `release-25.11`, triggered by a label in #485118.
 
-```suggestion
-        RestrictAddressFamilies = [
-          "AF_NETLINK"
-          "AF_INET"
-          "AF_INET6"
-        ]
-        ++ lib.optionals cfg.allowDHCP [ "AF_PACKET" ];
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-this should fix the nixos test failure (`nixosTests.adguardhome`)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487993
+base-commit: 5b14a6a4e6daa10095d86c16f5da95092843ab9f
