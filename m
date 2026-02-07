@@ -1,41 +1,30 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suricata detect/alert: heap-use-after-free on alert queue expansion
-Date: Sat, 07 Feb 2026 23:28:46 +0000
-Message-ID: <488124@nixpkgs.nixlore.dev>
+Subject: alsa-lib 1.2.15.2 Topology Decoder Heap-based Buffer Overflow
+Date: Sat, 07 Feb 2026 23:28:59 +0000
+Message-ID: <488125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488125
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-22264](https://nvd.nist.gov/vuln/detail/CVE-2026-22264)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0169)
-- affected package maintainers: cc @magenbluten
+- [CVE-2026-25068](https://nvd.nist.gov/vuln/detail/CVE-2026-25068)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0170)
+- affected package maintainers: cc @L-as
 
 ## Description
 
-Suricata is a network IDS, IPS and NSM engine. Prior to version 8.0.3 and 7.0.14, an unsigned integer overflow can lead to a heap use-after-free condition when generating excessive amounts of alerts for a single packet. Versions 8.0.3 and 7.0.14 contain a patch. As a workaround, do not run untrusted rulesets or run with less than 65536 signatures that can match on the same packet.
-
-CVSS CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H
-- CVSS version: 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+alsa-lib versions 1.2.2 up to and including 1.2.15.2, prior to commit 5f7fe33, contain a heap-based buffer overflow in the topology mixer control decoder. The tplg_decode_control_mixer1() function reads the num_channels field from untrusted .tplg data and uses it as a loop bound without validating it against the fixed-size channel array (SND_TPLG_MAX_CHAN). A crafted topology file with an excessive num_channels value can cause out-of-bounds heap writes, leading to a crash.
 
 Affected packages
-- `suricata` (7.0.10@nixos-25.05, 7.0.10@nixos-unstable)
+- `alsa-lib` (1.2.13@nixos-25.05, 1.2.14@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/OISF/suricata/security/advisories/GHSA-mqr8-m3m4-2hw5
+Upstream patch: https://github.com/alsa-project/alsa-lib/commit/5f7fe33002d2d98d84f72e381ec2cccc0d5d3d40
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/488124
+GitHub: https://github.com/NixOS/nixpkgs/issues/488125
