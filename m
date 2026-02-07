@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vassal: 3.7.19 -> 3.7.20
-Date: Sat, 07 Feb 2026 23:28:31 +0000
-Message-ID: <488119.patch.0cef3e8a9979@nixpkgs.nixlore.dev>
-In-Reply-To: <488119@nixpkgs.nixlore.dev>
-References: <488119@nixpkgs.nixlore.dev>
+Subject: Suricata DCERPC: unbounded fragment buffering leads to memory exhaustion
+Date: Sat, 07 Feb 2026 23:28:32 +0000
+Message-ID: <488120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488119/commits/0cef3e8a997991a7eba82e2325175bfbb00678e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488120
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vassal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [CVE-2026-22258](https://nvd.nist.gov/vuln/detail/CVE-2026-22258)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0165)
+- affected package maintainers: cc @magenbluten
 
-diff --git a/pkgs/by-name/va/vassal/package.nix b/pkgs/by-name/va/vassal/package.nix
-index 6983fa1d79f8..98db09a80581 100644
---- a/pkgs/by-name/va/vassal/package.nix
-+++ b/pkgs/by-name/va/vassal/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "VASSAL";
--  version = "3.7.19";
-+  version = "3.7.20";
- 
-   src = fetchzip {
-     url = "https://github.com/vassalengine/vassal/releases/download/${version}/${pname}-${version}-linux.tar.bz2";
--    sha256 = "sha256-Es87lZVxI91AzTVpawNn4C3NGy9oGPAC+hTvOPnV4qg=";
-+    sha256 = "sha256-aPJgZGRbP016w8riqIVOYnH90QvRs4hnsEdbCVJmLZc=";
-   };
- 
-   buildInputs = [
+## Description
+
+Suricata is a network IDS, IPS and NSM engine. Prior to versions 8.0.3 and 7.0.14, crafted DCERPC traffic can cause Suricata to expand a buffer w/o limits, leading to memory exhaustion and the process getting killed. While reported for DCERPC over UDP, it is believed that DCERPC over TCP and SMB are also vulnerable. DCERPC/TCP in the default configuration should not be vulnerable as the default stream depth is limited to 1MiB. Versions 8.0.3 and 7.0.14 contain a patch. Some workarounds are available. For DCERPC/UDP, disable the parser. For DCERPC/TCP, the `stream.reassembly.depth` setting will limit the amount of data that can be buffered. For DCERPC/SMB, the `stream.reassembly.depth` can be used as well, but is set to unlimited by default. Imposing a limit here may lead to loss of visibility in SMB.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `suricata` (7.0.10@nixos-25.05, 7.0.10@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/OISF/suricata/security/advisories/GHSA-289c-h599-3xcx
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488120
