@@ -1,19 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browser-sync: init at 3.0.3
-Date: Sat, 07 Feb 2026 12:19:14 +0000
-Message-ID: <487195.r3766937867@nixpkgs.nixlore.dev>
-In-Reply-To: <487195@nixpkgs.nixlore.dev>
-References: <487195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "First-class GitHub team reviews"
+Date: Sat, 07 Feb 2026 13:01:35 +0000
+Message-ID: <487507.c3864479657@nixpkgs.nixlore.dev>
+In-Reply-To: <487507@nixpkgs.nixlore.dev>
+References: <487507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487195#pullrequestreview-3766937867
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487507#issuecomment-3864479657
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry for the problem!
 
-LGTM
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Another try in https://github.com/NixOS/nixpkgs/pull/487955
