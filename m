@@ -1,27 +1,17 @@
-From: "niri81" <niri81@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diesel-cli-ext: 0.3.13 -> 0.3.17
-Date: Sat, 07 Feb 2026 15:15:08 +0000
-Message-ID: <487982.c3864682394@nixpkgs.nixlore.dev>
-In-Reply-To: <487982@nixpkgs.nixlore.dev>
-References: <487982@nixpkgs.nixlore.dev>
+Subject: Re: nixbld wrong UID assignment according to login.defs
+Date: Sat, 07 Feb 2026 15:15:59 +0000
+Message-ID: <487759.c3864684948@nixpkgs.nixlore.dev>
+In-Reply-To: <487759@nixpkgs.nixlore.dev>
+References: <487759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487982#issuecomment-3864682394
-X-GitHub-Login: niri81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487759#issuecomment-3864684948
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Are you sure that the default value should be `29999`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487982`
-Commit: `6be684b80e0db0ae3d75b3d4599fa216f94d7664`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diesel-cli-ext
+Yes, NixOS sets it to 29999 by default.
