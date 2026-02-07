@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.verilogae: disable on python 3.14
-Date: Sat, 07 Feb 2026 22:26:47 +0000
-Message-ID: <483814.merged.1770503207@nixpkgs.nixlore.dev>
-In-Reply-To: <483814@nixpkgs.nixlore.dev>
-References: <483814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: patch math_functions.h signatures
+Date: Sat, 07 Feb 2026 23:24:17 +0000
+Message-ID: <484031.c3865739724@nixpkgs.nixlore.dev>
+In-Reply-To: <484031@nixpkgs.nixlore.dev>
+References: <484031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483814
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484031#issuecomment-3865739724
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ee30ff0ee112fe94fc556215fba989c4624c7c1.
+> Ah this was a simpler diff than I thought, shouldn't have blocked. That said, `versionAtLeast glibc.version "2.42"`?
+
+Done!
