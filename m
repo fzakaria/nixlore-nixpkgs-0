@@ -1,19 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Sat, 07 Feb 2026 10:17:18 +0000
-Message-ID: <487497.c3864099492@nixpkgs.nixlore.dev>
-In-Reply-To: <487497@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.4.0 -> 2.4.1
+Date: Sat, 07 Feb 2026 10:20:02 +0000
+Message-ID: <487384.r3766860109@nixpkgs.nixlore.dev>
+In-Reply-To: <487384@nixpkgs.nixlore.dev>
+References: <487384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3864099492
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487384#pullrequestreview-3766860109
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like the question needs to be asked: i can't think of a single scenario in NixOS where you have a luks encrypted disk that is encrypted with a systemd plugin but you don't have systemd-cryptsetup available.  
+Approved.
 
-Can't people just type `systemd-cryptsetup attach` instead?
-
-Is this just about UX?
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
