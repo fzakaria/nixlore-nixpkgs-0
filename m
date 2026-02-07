@@ -1,63 +1,48 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyguard: 2.3.3 -> 2.3.4
-Date: Sat, 07 Feb 2026 20:09:08 +0000
-Message-ID: <488073.c3865210409@nixpkgs.nixlore.dev>
-In-Reply-To: <488073@nixpkgs.nixlore.dev>
-References: <488073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.camelot: enabled tests
+Date: Sat, 07 Feb 2026 20:09:09 +0000
+Message-ID: <488078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488073#issuecomment-3865210409
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488078
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+Enabled previously disabled tests, fetchPypi -> fetchFromGitHub, rec -> finalAttrs (See: [finalAttrs vs rec](https://github.com/NixOS/nixpkgs/issues/315337#issuecomment-2138814370))
+GitHub : https://github.com/camelot-dev/camelot
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Command: `nixpkgs-review pr 488073`
-Commit: [`a0db00623d93121bdcd9753124e5ad899d922af5`](https://github.com/NixOS/nixpkgs/commit/a0db00623d93121bdcd9753124e5ad899d922af5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0db00623d93121bdcd9753124e5ad899d922af5..pull/488073/head))
-Merge: [`cb723d9ccfb753edaf16af1a76544c10c11c544a`](https://github.com/NixOS/nixpkgs/commit/cb723d9ccfb753edaf16af1a76544c10c11c544a)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/ilkecan/nixpkgs-review-gha/actions/runs/21785966525
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keyguard
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- keyguard
-
----
-
-Error logs: `aarch64-linux`
-
-keyguard
-<pre>Execution failed for task &#x27;:common:compileKotlinDesktop&#x27;.
-&gt; Could not resolve all files for configuration &#x27;:common:desktopCompileClasspath&#x27;.
-   &gt; Could not find org.jetbrains.compose.desktop:desktop-jvm-linux-arm64:1.11.0-alpha02.
-     Required by:
-         project &#x27;:common&#x27;
-
-* Try:
-&gt; Run with --stacktrace option to get the stack trace.
-&gt; Run with --info or --debug option to get more log output.
-&gt; Run with --scan to get full insights from a Build Scan (powered by Develocity).
-&gt; Get more help at https://help.gradle.org.
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use &#x27;--warning-mode all&#x27; to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 2m 17s
-31 actionable tasks: 31 executed</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/488078
+base-commit: 4d6cbc580ec01a659713e03ae3447070812910eb
