@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libupnp: 1.14.25 -> 22.3.0
-Date: Sat, 07 Feb 2026 07:33:11 +0000
-Message-ID: <487871.patch.3a8695d968d6@nixpkgs.nixlore.dev>
-In-Reply-To: <487871@nixpkgs.nixlore.dev>
-References: <487871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] linux/common-config: enable DSI output for RK3588 SoCs
+Date: Sat, 07 Feb 2026 07:35:56 +0000
+Message-ID: <487872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487871/commits/3a8695d968d689e62c4cc5c043f2b872d2278b46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libupnp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-25.11`, triggered by a label in #487845.
 
-diff --git a/pkgs/by-name/li/libupnp/package.nix b/pkgs/by-name/li/libupnp/package.nix
-index 08da49dc2ccb..9118f0347087 100644
---- a/pkgs/by-name/li/libupnp/package.nix
-+++ b/pkgs/by-name/li/libupnp/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libupnp";
--  version = "1.14.25";
-+  version = "22.3.0";
- 
-   outputs = [
-     "out"
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pupnp";
-     repo = "pupnp";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-emMZKskaFYmLnIZLduHlZ5I3praaBgXY2JHLDAGPO28=";
-+    hash = "sha256-cYbZT42CLyCuG5VqU+jy0L2jvN2BrbmtXAwRc0eOOWs=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487872
+base-commit: 567213be8736dbfb37fbf43d849c6e29fd03a90a
