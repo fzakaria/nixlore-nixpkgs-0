@@ -1,15 +1,23 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.51.2 -> 1.52.0
-Date: Sat, 07 Feb 2026 11:12:04 +0000
-Message-ID: <487882.c3864231738@nixpkgs.nixlore.dev>
-In-Reply-To: <487882@nixpkgs.nixlore.dev>
-References: <487882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptsd: build all debug tools
+Date: Sat, 07 Feb 2026 11:12:22 +0000
+Message-ID: <487830.rc2777431759@nixpkgs.nixlore.dev>
+In-Reply-To: <487830.rc2776978288@nixpkgs.nixlore.dev>
+References: <487830@nixpkgs.nixlore.dev> <487830.rc2776978288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487882#issuecomment-3864231738
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487830#discussion_r2777431759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ip/iptsd/package.nix b/pkgs/by-name/ip/iptsd/package.nix
+> @@ -45,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      microsoft-gsl
+>      spdlog
+>      systemd
+> +    sdl2-compat
+> +    cairomm
+
+Yes
