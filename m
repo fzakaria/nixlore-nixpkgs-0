@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yara-x: 1.12.0 -> 1.13.0
-Date: Sat, 07 Feb 2026 17:38:36 +0000
-Message-ID: <487726.merged.1770485916@nixpkgs.nixlore.dev>
-In-Reply-To: <487726@nixpkgs.nixlore.dev>
-References: <487726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
+Date: Sat, 07 Feb 2026 17:38:58 +0000
+Message-ID: <487775.rc2777835635@nixpkgs.nixlore.dev>
+In-Reply-To: <487775.rc2777725897@nixpkgs.nixlore.dev>
+References: <487775@nixpkgs.nixlore.dev> <487775.rc2777725897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487726
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775#discussion_r2777835635
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 786bac8a48a1c65fded797c75b74d97918565e58.
+> diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+> @@ -142,20 +142,9 @@ in
+> [...]
+>            "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
+>          else
+> -          "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
+> -            if [ "$1" = bound ]; then
+> -              echo "$dns"
+> -            fi
+> -          ''}"
+> +          throw "programs.captive-browser.dhcp-dns must be set"
+
+Although, I have to say, this pattern is _really_ common in `nixos/modules` for something we're not supposed to do.
