@@ -1,50 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tkinter: work around wantobjects resource
-Date: Sat, 07 Feb 2026 13:54:46 +0000
-Message-ID: <487967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tkinter: work around wantobjects resource
+Date: Sat, 07 Feb 2026 13:54:47 +0000
+Message-ID: <487967.patch.ed442821a11a@nixpkgs.nixlore.dev>
+In-Reply-To: <487967@nixpkgs.nixlore.dev>
+References: <487967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487967/commits/ed442821a11a46fe75494d17a787b1b3e832c3eb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only supported when running with `python -m test` through libregrtest.
-
-cc #486806
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (3.13, 3.14, 3.15)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is only supported when running with `python -m test` through
+libregrtest.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487967
-base-commit: a4b9c6f754876b3919737fc3c902390f0eefad94
+ pkgs/development/python-modules/tkinter/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tkinter/default.nix b/pkgs/development/python-modules/tkinter/default.nix
+index 233b2b2b0e4a..4b7a0477c15f 100644
+--- a/pkgs/development/python-modules/tkinter/default.nix
++++ b/pkgs/development/python-modules/tkinter/default.nix
+@@ -5,6 +5,7 @@
+   replaceVars,
+   setuptools,
+   python,
++  pythonAtLeast,
+   pythonOlder,
+   tcl,
+   tclPackages,
+@@ -74,6 +75,18 @@ buildPythonPackage {
+   preCheck = ''
+     cd $NIX_BUILD_TOP/Python-*/Lib
+     export HOME=$TMPDIR
++  ''
++  + lib.optionalString (pythonAtLeast "3.13" && pythonOlder "3.15") ''
++    # https://github.com/python/cpython/pull/143570
++    # wantobject resources are only supported via libregrtest
++    substituteInPlace \
++      test/test_tcl.py \
++      test/test_ttk/__init__.py \
++      test/test_tkinter/__init__.py \
++      test/test_tkinter/support.py \
++        --replace-fail \
++          "support.get_resource_value('wantobjects')" \
++          "0"
+   '';
+ 
+   checkPhase =
