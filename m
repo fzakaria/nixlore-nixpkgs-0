@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-appcontainers: fix typo
-Date: Sat, 07 Feb 2026 02:06:11 +0000
-Message-ID: <487121.merged.1770429971@nixpkgs.nixlore.dev>
-In-Reply-To: <487121@nixpkgs.nixlore.dev>
-References: <487121@nixpkgs.nixlore.dev>
+Subject: Re: SiYuan has Arbitrary File Write via /api/file/copyFile leading to RCE
+Date: Sat, 07 Feb 2026 02:19:29 +0000
+Message-ID: <487280.c3863362393@nixpkgs.nixlore.dev>
+In-Reply-To: <487280@nixpkgs.nixlore.dev>
+References: <487280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487121
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487280#issuecomment-3863362393
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 615fd647ecdbb02ddac68f08563771e3153002ad.
+I don't think we're impacted by these recent siyuan CVEs very much: nixpkgs only packages the standalone siyuan desktop app, that's used locally only.
+Nixpkgs/NixOS doesn't provide an easy way to set up a server IIRC.
