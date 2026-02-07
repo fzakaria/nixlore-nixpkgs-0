@@ -1,41 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smug: 0.3.13 -> 0.3.14
-Date: Sat, 07 Feb 2026 11:38:39 +0000
-Message-ID: <487930.patch.672c73e75ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <487930@nixpkgs.nixlore.dev>
-References: <487930@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] lichess-external-engine: init at a6ef15a
+Date: Sat, 07 Feb 2026 11:39:16 +0000
+Message-ID: <487931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487930/commits/672c73e75ff2828097ae028aa8685b5beee7a309
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487931
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smug/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/lichess-org/external-engine
 
-diff --git a/pkgs/by-name/sm/smug/package.nix b/pkgs/by-name/sm/smug/package.nix
-index 0471a6ce3fd6..be076f6bfef1 100644
---- a/pkgs/by-name/sm/smug/package.nix
-+++ b/pkgs/by-name/sm/smug/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "smug";
--  version = "0.3.13";
-+  version = "0.3.14";
- 
-   subPackages = [ "." ];
- 
-   src = fetchFromGitHub {
-     owner = "ivaaaan";
-     repo = "smug";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-dvgbE1iKPDp8KuOuKJt5ITNDctt5Ej759qdcAIJcBkA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5MvDhG7cTbapF1mwEpuvEFvSpduwFnvv7seTh7Va5Yw=";
-   };
- 
-   vendorHash = "sha256-N6btfKjhJ0MkXAL4enyNfnJk8vUeUDCRus5Fb7hNtug=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (but it's a python wrapper, should work everywhere)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/487931
+base-commit: 2eecaf2010e454fc0cdd2166cc725f3d0acc18fc
