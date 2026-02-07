@@ -1,48 +1,34 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scipp: remove broken flag on Darwin
-Date: Sat, 07 Feb 2026 18:20:40 +0000
-Message-ID: <488051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scipp: builds correctly on Darwin (unbreak)
+Date: Sat, 07 Feb 2026 18:20:41 +0000
+Message-ID: <488051.patch.37eb674e8732@nixpkgs.nixlore.dev>
+In-Reply-To: <488051@nixpkgs.nixlore.dev>
+References: <488051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488051/commits/37eb674e8732e59c929b49cc435eaeeca3dda15b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building python3Packages.scipp works on Darwin now; removed the `broken` bit.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488051
-base-commit: e0658cba20d34d98d948dd3d8b404cf332a00f69
+ pkgs/development/python-modules/scipp/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scipp/default.nix b/pkgs/development/python-modules/scipp/default.nix
+index 2bfd3534c146..0439f7912bc2 100644
+--- a/pkgs/development/python-modules/scipp/default.nix
++++ b/pkgs/development/python-modules/scipp/default.nix
+@@ -103,11 +103,5 @@ buildPythonPackage rec {
+     homepage = "https://scipp.github.io";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ doronbehar ];
+-    # Got:
+-    #
+-    #   error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+-    #
+-    # Needs debugging along with upstream.
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ }
