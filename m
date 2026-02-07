@@ -1,46 +1,42 @@
 From: "kieeps" <kieeps@kieeps.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Revert "skip broken cargo metadata"
-Date: Sat, 07 Feb 2026 18:51:35 +0000
-Message-ID: <488060.patch.5b477e234505@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] codex: use cargoLock for git deps
+Date: Sat, 07 Feb 2026 18:51:36 +0000
+Message-ID: <488060.patch.07456b4f0db6@nixpkgs.nixlore.dev>
 In-Reply-To: <488060@nixpkgs.nixlore.dev>
 References: <488060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488060/commits/5b477e23450572a2205b008cfe9a06d6c8ed29eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488060/commits/07456b4f0db6bfd3114fb34a0656d907c7986747
 X-GitHub-Login: kieeps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 08682094db06c92f329702fe8e96471ba4319a47.
 ---
- pkgs/build-support/rust/fetch-cargo-vendor-util.py | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/co/codex/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index 49c9f9473914..183b587c4217 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -166,20 +166,14 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
-             pool.starmap(download_tarball, tarball_args_gen)
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index b173c4ad8325..00c5f54d21e3 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -29,7 +29,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
+   sourceRoot = "${finalAttrs.src.name}/codex-rs";
  
--def get_manifest_metadata(manifest_path: Path) -> dict[str, Any] | None:
-+def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
-     cmd = ["cargo", "metadata", "--format-version", "1", "--no-deps", "--manifest-path", str(manifest_path)]
--    try:
--        output = subprocess.check_output(cmd)
--    except subprocess.CalledProcessError:
--        eprint(f"Skipping manifest due to cargo metadata failure: {manifest_path}")
--        return None
-+    output = subprocess.check_output(cmd)
-     return json.loads(output)
+-  cargoHash = "sha256-DTLC+s9OfWXkjK2Ab5RKPxRB5SfWNqDLA38jvcraZvg=";
++  cargoLock = {
++    lockFile = "${finalAttrs.src}/codex-rs/Cargo.lock";
++    outputHashes = {
++      "crossterm-0.28.1" = "sha256-6qCtfSMuXACKFb9ATID39XyFDIEMFDmbx6SSmNe+728=";
++      "nucleo-0.5.0" = "sha256-Hm4SxtTSBrcWpXrtSqeO0TACbUxq3gizg1zD/6Yw/sI=";
++      "nucleo-matcher-0.3.1" = "sha256-Hm4SxtTSBrcWpXrtSqeO0TACbUxq3gizg1zD/6Yw/sI=";
++      "ratatui-0.29.0" = "sha256-HBvT5c8GsiCxMffNjJGLmHnvG77A6cqEL+1ARurBXho=";
++      "runfiles-0.1.0" = "sha256-uJpVLcQh8wWZA3GPv9D8Nt43EOirajfDJ7eq/FB+tek=";
++      "tokio-tungstenite-0.28.0" = "sha256-vJZ3S41gHtRt4UAODsjAoSCaTksgzCALiBmbWgyDCi8=";
++      "tungstenite-0.28.0" = "sha256-CyXZp58zGlUhEor7WItjQoS499IoSP55uWqr++ia+0A=";
++    };
++  };
  
- 
- def try_get_crate_manifest_path_from_mainfest_path(manifest_path: Path, crate_name: str) -> Path | None:
-     metadata = get_manifest_metadata(manifest_path)
--    if metadata is None:
--        return None
- 
-     for pkg in metadata["packages"]:
-         if pkg["name"] == crate_name:
+   nativeBuildInputs = [
+     clang
