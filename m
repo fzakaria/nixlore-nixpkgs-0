@@ -1,13 +1,13 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/taskchampion-sync-server: create user, group, dataDir only when users use default value
-Date: Sat, 07 Feb 2026 20:20:04 +0000
-Message-ID: <486488.rc2778027010@nixpkgs.nixlore.dev>
-In-Reply-To: <486488.rc2777863233@nixpkgs.nixlore.dev>
-References: <486488@nixpkgs.nixlore.dev> <486488.rc2777863233@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 20:22:06 +0000
+Message-ID: <486488.rc2778029073@nixpkgs.nixlore.dev>
+In-Reply-To: <486488.patch.908ceb2faa49@nixpkgs.nixlore.dev>
+References: <486488@nixpkgs.nixlore.dev> <486488.patch.908ceb2faa49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486488#discussion_r2778027010
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486488#discussion_r2778029073
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >          Group = cfg.group;
 >          DynamicUser = false;
 
-I have switched back to the old behavior.
+Could you add a comment here for what we agreed upon regarding `DynamicUser`?
