@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exceptiongroup: fix build on staging
-Date: Sat, 07 Feb 2026 11:25:08 +0000
-Message-ID: <487915.c3864309798@nixpkgs.nixlore.dev>
-In-Reply-To: <487915@nixpkgs.nixlore.dev>
-References: <487915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitaly.git: remove leaveDotGit from src FOD and modernize
+Date: Sat, 07 Feb 2026 11:25:42 +0000
+Message-ID: <487919.c3864312912@nixpkgs.nixlore.dev>
+In-Reply-To: <487919@nixpkgs.nixlore.dev>
+References: <487919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487915#issuecomment-3864309798
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487919#issuecomment-3864312912
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The CPython fix has only been backported to 3.13 so far, where it was first included in version 3.13.12, so we only need to patch for 3.13 and 3.15+ at the moment.
-
-It wasn't backported to 3.14?
+I'll be hopeful.  It builds for me, too.
