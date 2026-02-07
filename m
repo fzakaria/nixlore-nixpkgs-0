@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-api: 0.2.3 -> 0.3.0
-Date: Sat, 07 Feb 2026 08:31:04 +0000
-Message-ID: <487486.c3863954229@nixpkgs.nixlore.dev>
-In-Reply-To: <487486@nixpkgs.nixlore.dev>
-References: <487486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k2pdfopt: init at 2.55 (again/fix build)
+Date: Sat, 07 Feb 2026 09:01:46 +0000
+Message-ID: <487457.c3863991508@nixpkgs.nixlore.dev>
+In-Reply-To: <487457@nixpkgs.nixlore.dev>
+References: <487457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487486#issuecomment-3863954229
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487457#issuecomment-3863991508
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the failed builds in the OP show, this'll need some fixes upstream…
+@7c6f434c  Yes, please drop me as a maintainer for this package. I haven't used it for a few years and don't expect to anytime soon. Thanks!
