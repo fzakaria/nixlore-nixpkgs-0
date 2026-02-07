@@ -1,15 +1,21 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.web3: 7.14.0 -> 7.14.1
-Date: Sat, 07 Feb 2026 16:34:43 +0000
-Message-ID: <487784.c3864799091@nixpkgs.nixlore.dev>
-In-Reply-To: <487784@nixpkgs.nixlore.dev>
-References: <487784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci: Fix team review requests from the bot
+Date: Sat, 07 Feb 2026 16:35:02 +0000
+Message-ID: <488000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487784#issuecomment-3864799091
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488000
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Follow-up fix from https://github.com/NixOS/nixpkgs/pull/487955
+
+## Things done
+- [x] Tested locally
+- [x] Ran with type checks enabled from https://github.com/NixOS/nixpkgs/pull/485846
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488000
+base-commit: 40a7eec56716c8848c98cc2e63416514e6abc573
