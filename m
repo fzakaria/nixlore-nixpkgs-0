@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protols: 0.13.2 -> 0.13.3
-Date: Sat, 07 Feb 2026 14:09:07 +0000
-Message-ID: <487975.patch.493841e9d22f@nixpkgs.nixlore.dev>
-In-Reply-To: <487975@nixpkgs.nixlore.dev>
-References: <487975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] vivaldi: 7.8.3925.56 -> 7.8.3925.62
+Date: Sat, 07 Feb 2026 14:09:53 +0000
+Message-ID: <487826.c3864571531@nixpkgs.nixlore.dev>
+In-Reply-To: <487826@nixpkgs.nixlore.dev>
+References: <487826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487975/commits/493841e9d22f567bad66e9bc4177d2c7a4436c7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487826#issuecomment-3864571531
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@max06 wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/protols/package.nix b/pkgs/by-name/pr/protols/package.nix
-index bd9be0c8d3bc..2063f5d67260 100644
---- a/pkgs/by-name/pr/protols/package.nix
-+++ b/pkgs/by-name/pr/protols/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protols";
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "coder3101";
-     repo = "protols";
-     tag = finalAttrs.version;
--    hash = "sha256-kPYCvkPVxWDNgYpieDMIwvM7Q/HWKu0hNbKW1K5jo+Y=";
-+    hash = "sha256-GgCJPL18xcMSipaM4YwyuaR1sEadu1Zwyt5qWJXdS3c=";
-   };
- 
--  cargoHash = "sha256-TIzPXQm9SPi1H+KpZuoLag1C90skMiKQvTwXVt6jy+0=";
-+  cargoHash = "sha256-1HZlNW4wLMXpFp+Z3HAEC0w3Ro+Rh/EdPxoBuFeyDjE=";
- 
-   env.FALLBACK_INCLUDE_PATH = "${protobuf}/include";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
