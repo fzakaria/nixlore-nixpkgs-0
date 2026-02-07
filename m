@@ -1,27 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hideyosh1" <hideyosh1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
-Date: Sat, 07 Feb 2026 20:20:04 +0000
-Message-ID: <484169.rc2778027015@nixpkgs.nixlore.dev>
-In-Reply-To: <484169.rc2731290724@nixpkgs.nixlore.dev>
-References: <484169@nixpkgs.nixlore.dev> <484169.rc2731290724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
+Date: Sat, 07 Feb 2026 23:20:02 +0000
+Message-ID: <484145.c3865735726@nixpkgs.nixlore.dev>
+In-Reply-To: <484145@nixpkgs.nixlore.dev>
+References: <484145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2778027015
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145#issuecomment-3865735726
+X-GitHub-Login: hideyosh1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bentopdf/package.nix b/pkgs/by-name/be/bentopdf/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +  nixosTests,
-> +  simpleMode ? true,
-> +}:
-> +buildNpmPackage (finalAttrs: {
-> +  version = "1.11.2";
 
-OK I see. Still though a comment above `version` linking to #484067 and #484423 would be nice.
+> I believe this should be fixed once you rebase on latest master, which you need to do anyway because of conflicts. That eval failure is not related to this PR.
+
+thanks, im still new to this...
