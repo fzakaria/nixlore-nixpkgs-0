@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint-postgres: 3.0.2 -> 3.0.4
-Date: Sat, 07 Feb 2026 17:05:48 +0000
-Message-ID: <481127.r3767432654@nixpkgs.nixlore.dev>
-In-Reply-To: <481127@nixpkgs.nixlore.dev>
-References: <481127@nixpkgs.nixlore.dev>
+Subject: Re: Sonarr: freezes due to issue with SQLite version
+Date: Sat, 07 Feb 2026 19:06:37 +0000
+Message-ID: <481098.c3865114321@nixpkgs.nixlore.dev>
+In-Reply-To: <481098@nixpkgs.nixlore.dev>
+References: <481098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481127#pullrequestreview-3767432654
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/481098#issuecomment-3865114321
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+It's now been running for four days without locking up, so I'm closing this issue. Please feel free to leave a comment and reopen it if you're still experiencing this issue with SQLite 3.51.2 or newer.
