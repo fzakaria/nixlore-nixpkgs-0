@@ -1,27 +1,19 @@
-From: "rwxd" <rwxd@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oxidized-exporter: init at 1.0.3
-Date: Sat, 07 Feb 2026 11:38:24 +0000
-Message-ID: <486949.c3864349088@nixpkgs.nixlore.dev>
-In-Reply-To: <486949@nixpkgs.nixlore.dev>
-References: <486949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_graphql: 1.5.12-unstable-2025-09-01 -> 1.5.12
+Date: Sat, 07 Feb 2026 11:48:50 +0000
+Message-ID: <486747.rc2777455613@nixpkgs.nixlore.dev>
+In-Reply-To: <486747.patch.b0dfd4100916@nixpkgs.nixlore.dev>
+References: <486747@nixpkgs.nixlore.dev> <486747.patch.b0dfd4100916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486949#issuecomment-3864349088
-X-GitHub-Login: rwxd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486747#discussion_r2777455613
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just judging by the github repo, I'm not sure if this is used and maintained enough to be included in nixpkgs:
-> 
-> https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
-> 
-> > How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
-> 
-> > Is the software actively maintained upstream? Especially packages that are security-critical, rely on fast-moving dependencies, or affect data integrity should see regular maintenance.
-> 
-> A `default.nix`/`flake.nix` in the upstream repo would probably be better than adding it to nixpkgs, especially since it's so simple to package. Not closing this outright though, feel free to disagree.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_graphql.nix b/pkgs/servers/sql/postgresql/ext/pg_graphql.nix
+> @@ -11,18 +11,16 @@ buildPgrxExtension (finalAttrs: {
+>    cargo-pgrx = cargo-pgrx_0_16_0;
 
-You’re right. It’s pretty niche. I considered nixpkgs because Oxidized itself is in nixpkgs (and has NixOS options).
-
-I agree a `flake.nix`/`default.nix` in the upstream repo is the better fit here.
+We probably need to update cargo pgrx to 0.16.1 here to make it build for PG18, see https://github.com/supabase/pg_graphql/blob/fe427385948016530943abe81897ed06c74ee3d9/Cargo.toml#L23.
