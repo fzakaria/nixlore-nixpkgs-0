@@ -1,17 +1,30 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.221.5 -> 0.222.2
-Date: Sat, 07 Feb 2026 10:04:11 +0000
-Message-ID: <487011.c3864079062@nixpkgs.nixlore.dev>
-In-Reply-To: <487011@nixpkgs.nixlore.dev>
-References: <487011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fava-dashboards: 1.2.0 -> 2.0.0b4
+Date: Sat, 07 Feb 2026 10:41:05 +0000
+Message-ID: <486597.c3864124359@nixpkgs.nixlore.dev>
+In-Reply-To: <486597@nixpkgs.nixlore.dev>
+References: <486597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487011#issuecomment-3864079062
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486597#issuecomment-3864124359
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd just wait for the next release that includes these fixes (title_bar specifically was fixed in another commit indeed, but that too has been merged already: https://github.com/zed-industries/zed/pull/48277/changes/850ba536dc6043630c139efa319713f2361eff9b), the release cadence of zed-editor is so short that I personally will not bother fixing it downstream.
+## `nixpkgs-review` result
 
-But to answer your question at hand, you'll also need to update Cargo.lock _and_ make sure that fetchCargoVendor receives the patch, through cargoPatches: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#building-a-crate-with-an-absent-or-out-of-date-cargolock-file-building-a-crate-with-an-absent-or-out-of-date-cargolock-file
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486597`
+Commit: `cef970e34c2011a48df6923c2ed1bf9583ebb9aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.fava-dashboards
+- python313Packages.fava-dashboards.dist
+- python314Packages.fava-dashboards
+- python314Packages.fava-dashboards.dist
