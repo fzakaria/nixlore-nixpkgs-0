@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: init at 2.8.0
-Date: Sat, 07 Feb 2026 18:50:11 +0000
-Message-ID: <486589.rc2777925793@nixpkgs.nixlore.dev>
-In-Reply-To: <486589.rc2776313965@nixpkgs.nixlore.dev>
-References: <486589@nixpkgs.nixlore.dev> <486589.rc2776313965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sat, 07 Feb 2026 18:52:04 +0000
+Message-ID: <487045.c3865087108@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486589#discussion_r2777925793
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3865087108
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    "-X main.Version=${finalAttrs.version}"
-> +  ];
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-> +
-
-Yes, this is what I mean.
+Overall impression: not a big fan of this being so tightly integrated into the Steam module. If we need to expose `steam.extraEnv`/`steam.extraPkgs`/etc, let's just do that instead of whatever this is.
