@@ -1,15 +1,94 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: 3.10.7 -> 3.10.9
-Date: Sat, 07 Feb 2026 02:29:00 +0000
-Message-ID: <486841.closed.1770431340@nixpkgs.nixlore.dev>
-In-Reply-To: <486841@nixpkgs.nixlore.dev>
-References: <486841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.30.4 -> 0.30.5
+Date: Sat, 07 Feb 2026 04:38:51 +0000
+Message-ID: <486821.c3863566879@nixpkgs.nixlore.dev>
+In-Reply-To: <486821@nixpkgs.nixlore.dev>
+References: <486821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486841
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486821#issuecomment-3863566879
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 486821`
+Commit: `0a9353cb9f386b3e4cc93cf75ae9f7a67668502d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python313Packages.mlx-lm.dist
+- python313Packages.mlx.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
+- python314Packages.mlx
+- python314Packages.mlx-lm
+- python314Packages.mlx-lm.dist
+- python314Packages.mlx.dist
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python313Packages.mlx-lm.dist
+- python313Packages.mlx.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
+- python314Packages.mlx
+- python314Packages.mlx-lm
+- python314Packages.mlx-lm.dist
+- python314Packages.mlx.dist
+- ramalama
+- ramalama.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- exo
+- exo.dist
+- python313Packages.mflux
+- python313Packages.mflux.dist
+- python313Packages.mlx
+- python313Packages.mlx-lm
+- python313Packages.mlx-lm.dist
+- python313Packages.mlx-vlm
+- python313Packages.mlx-vlm.dist
+- python313Packages.mlx.dist
+- python313Packages.xgrammar
+- python313Packages.xgrammar.dist
+- python314Packages.mflux
+- python314Packages.mflux.dist
+- python314Packages.mlx
+- python314Packages.mlx-lm
+- python314Packages.mlx-lm.dist
+- python314Packages.mlx-vlm
+- python314Packages.mlx-vlm.dist
+- python314Packages.mlx.dist
+- python314Packages.xgrammar
+- python314Packages.xgrammar.dist
+- ramalama
+- ramalama.dist
