@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tryton: 7.6.3 -> 7.8.1
-Date: Wed, 04 Feb 2026 22:30:29 +0000
-Message-ID: <459479.merged.1770244229@nixpkgs.nixlore.dev>
-In-Reply-To: <459479@nixpkgs.nixlore.dev>
-References: <459479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: 10.6.24, 10.11.15, 11.4.9, 11.8.5
+Date: Sat, 07 Feb 2026 23:42:38 +0000
+Message-ID: <459407.c3865762095@nixpkgs.nixlore.dev>
+In-Reply-To: <459407@nixpkgs.nixlore.dev>
+References: <459407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459479
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459407#issuecomment-3865762095
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93f3ae73c3389f0f5c254b099befd26c6ee5674b.
+Re-running CI
