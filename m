@@ -1,19 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx: 0.30.4 -> 0.30.5
-Date: Sat, 07 Feb 2026 04:38:52 +0000
-Message-ID: <486821.r3766243861@nixpkgs.nixlore.dev>
-In-Reply-To: <486821@nixpkgs.nixlore.dev>
-References: <486821@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: Should the module allow specifying the password salt and instance secret?
+Date: Sat, 07 Feb 2026 07:58:38 +0000
+Message-ID: <486577.c3863898298@nixpkgs.nixlore.dev>
+In-Reply-To: <486577@nixpkgs.nixlore.dev>
+References: <486577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486821#pullrequestreview-3766243861
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486577#issuecomment-3863898298
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+OK, let's not add it then. If someone in the future needs it, we can discuss again.
