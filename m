@@ -1,54 +1,66 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mpd: correctly handle null valued cfg.settings
-Date: Sat, 07 Feb 2026 22:51:22 +0000
-Message-ID: <488114.patch.e1b4daab3665@nixpkgs.nixlore.dev>
-In-Reply-To: <488114@nixpkgs.nixlore.dev>
-References: <488114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.157 -> 0.0.160
+Date: Sat, 07 Feb 2026 22:54:25 +0000
+Message-ID: <488061.c3865700801@nixpkgs.nixlore.dev>
+In-Reply-To: <488061@nixpkgs.nixlore.dev>
+References: <488061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488114/commits/e1b4daab36650f1ffa9583a4df8be4002aa9fab0
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488061#issuecomment-3865700801
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with:
+## `nixpkgs-review` result
 
-```diff
-diff --git a/nixos/tests/mpd.nix b/nixos/tests/mpd.nix
-index 36337bfbb4de..980dcca9048d 100644
---- a/nixos/tests/mpd.nix
-+++ b/nixos/tests/mpd.nix
-@@ -63,6 +63,7 @@ in
-           mpd = defaultMpdCfg // {
-             settings = {
-               bind_to_address = "any";
-+              db_file = null;
-               audio_output = [
-                 {
-                   type = "alsa";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Per https://github.com/NixOS/nixpkgs/pull/485884#issuecomment-3865647552
+Command: `nixpkgs-review pr 488061`
+Commit: `b3d6d9c28190a53157d802776cafb9c96e5b0d1a`
+
 ---
- nixos/modules/services/audio/mpd.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-index 1801bdc989d8..bc5c206f967b 100644
---- a/nixos/modules/services/audio/mpd.nix
-+++ b/nixos/modules/services/audio/mpd.nix
-@@ -26,10 +26,9 @@ let
-           "\"" + (toString v) + "\""
-       )
-     ) a;
--  nonBlockSettings = lib.filterAttrs (
--    n: v: !(builtins.isAttrs v || builtins.isList v || isNull v)
--  ) cfg.settings;
--  pureBlockSettings = removeAttrs cfg.settings (builtins.attrNames nonBlockSettings);
-+  settings = lib.filterAttrs (n: v: !(isNull v)) cfg.settings;
-+  nonBlockSettings = lib.filterAttrs (n: v: !(builtins.isAttrs v || builtins.isList v)) settings;
-+  pureBlockSettings = removeAttrs settings (builtins.attrNames nonBlockSettings);
-   blocks =
-     pureBlockSettings
-     // lib.optionalAttrs cfg.fluidsynth {
+  :white_check_mark: 7 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- python314Packages.disposable-email-domains
+- python314Packages.disposable-email-domains.dist
