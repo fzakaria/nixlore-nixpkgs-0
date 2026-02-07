@@ -1,31 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: 10.8.0 -> 10.9.0
-Date: Sat, 07 Feb 2026 20:47:28 +0000
-Message-ID: <487875.c3865405261@nixpkgs.nixlore.dev>
-In-Reply-To: <487875@nixpkgs.nixlore.dev>
-References: <487875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] leantime: init with module at 3.6.2
+Date: Sat, 07 Feb 2026 20:47:44 +0000
+Message-ID: <487681.c3865406208@nixpkgs.nixlore.dev>
+In-Reply-To: <487681@nixpkgs.nixlore.dev>
+References: <487681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487875#issuecomment-3865405261
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487681#issuecomment-3865406208
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@auroraanna wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: auroraanna is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: auroraanna is a maintainer of all touched packages.
-
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Do you now if there is a way to bypass the "Navigate to <yourdomain.com>/install" step?
