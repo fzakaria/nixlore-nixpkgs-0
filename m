@@ -1,53 +1,53 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buf: 1.64.0 -> 1.66.1, adopt
-Date: Sat, 07 Feb 2026 09:40:06 +0000
-Message-ID: <487898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buf: 1.64.0 -> 1.66.1
+Date: Sat, 07 Feb 2026 09:40:07 +0000
+Message-ID: <487898.patch.c7132851f7db@nixpkgs.nixlore.dev>
+In-Reply-To: <487898@nixpkgs.nixlore.dev>
+References: <487898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487898/commits/c7132851f7db7e27289e8815ab68ebfe4dabea61
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://github.com/bufbuild/buf/releases/tag/v1.65.0
-- https://github.com/bufbuild/buf/releases/tag/v1.66.0
-- https://github.com/bufbuild/buf/releases/tag/v1.66.1
-
-Diff: https://github.com/bufbuild/buf/compare/v1.64.0...v1.66.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487898
-base-commit: 4750c14c47f484f3b0e1601e0cce6d23c24e0ee4
+ pkgs/by-name/bu/buf/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
+index 59f715a8872f..24767c52931b 100644
+--- a/pkgs/by-name/bu/buf/package.nix
++++ b/pkgs/by-name/bu/buf/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "buf";
+-  version = "1.64.0";
++  version = "1.66.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bufbuild";
+     repo = "buf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vz7HtNe198Wjy4bjpx327VW11Qme5VWZMyeb56nWy0A=";
++    hash = "sha256-bBQSQ/ZLLSEYVmfpgh5OKapSHdBOFjrjAaMT/0js1Ts=";
+   };
+ 
+-  vendorHash = "sha256-jBwIDPDRdXO89uyrw2Ul2uE50zCLxS9qBzoYOQXupUQ=";
++  vendorHash = "sha256-JFuH/NXWhw/Myzk2ct5xzKGuMM4ma0og2YT7ZIq3kKg=";
+ 
+   patches = [
+     # Skip a test that requires networking to be available to work.
+@@ -45,8 +45,8 @@ buildGoModule (finalAttrs: {
+   preCheck = ''
+     # Some tests take longer depending on builder load.
+     substituteInPlace private/bufpkg/bufcheck/lint_test.go \
+-      --replace-fail 'context.WithTimeout(context.Background(), 60*time.Second)' \
+-                     'context.WithTimeout(context.Background(), 600*time.Second)'
++      --replace-fail 'context.WithTimeout(t.Context(), 60*time.Second)' \
++                     'context.WithTimeout(t.Context(), 600*time.Second)'
+     # For WebAssembly runtime tests
+     GOOS=wasip1 GOARCH=wasm go build -o $GOPATH/bin/buf-plugin-suffix.wasm \
+       ./private/bufpkg/bufcheck/internal/cmd/buf-plugin-suffix
