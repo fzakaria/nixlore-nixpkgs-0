@@ -1,108 +1,101 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] done: drop
-Date: Sat, 07 Feb 2026 12:36:06 +0000
-Message-ID: <487943.patch.b952a39b0751@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] epick: drop
+Date: Sat, 07 Feb 2026 12:36:07 +0000
+Message-ID: <487943.patch.c87bd60cec7b@nixpkgs.nixlore.dev>
 In-Reply-To: <487943@nixpkgs.nixlore.dev>
 References: <487943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487943/commits/b952a39b0751c9bb5c53633b2e78f8d308874ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487943/commits/c87bd60cec7b0efcf1819bfe1f4483515d5cd14f
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/done/package.nix | 70 --------------------------------
- pkgs/top-level/aliases.nix       |  1 +
- 2 files changed, 1 insertion(+), 70 deletions(-)
- delete mode 100644 pkgs/by-name/do/done/package.nix
+ pkgs/by-name/ep/epick/package.nix | 63 -------------------------------
+ pkgs/top-level/aliases.nix        |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/ep/epick/package.nix
 
-diff --git a/pkgs/by-name/do/done/package.nix b/pkgs/by-name/do/done/package.nix
+diff --git a/pkgs/by-name/ep/epick/package.nix b/pkgs/by-name/ep/epick/package.nix
 deleted file mode 100644
-index 12607d4e80b0..000000000000
---- a/pkgs/by-name/do/done/package.nix
+index 57b4a5736d7f..000000000000
+--- a/pkgs/by-name/ep/epick/package.nix
 +++ /dev/null
-@@ -1,70 +0,0 @@
+@@ -1,63 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchFromGitHub,
--  cargo,
--  glib,
--  meson,
--  ninja,
--  pkg-config,
 -  rustPlatform,
--  rustc,
--  wrapGAppsHook4,
--  gdk-pixbuf,
--  gtk4,
--  libadwaita,
--  libsecret,
--  openssl,
--  sqlite,
--  gettext,
+-  fetchFromGitHub,
+-  stdenv,
+-  pkg-config,
+-  expat,
+-  fontconfig,
+-  freetype,
+-  libGL,
+-  libxrandr,
+-  libxi,
+-  libxcursor,
+-  libx11,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "done";
--  version = "0.2.2";
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "epick";
+-  version = "0.9.0";
 -
 -  src = fetchFromGitHub {
--    owner = "done-devs";
--    repo = "done";
--    rev = "v${version}";
--    hash = "sha256-SbeP7PnJd7jjdXa9uDIAlMAJLOrYHqNP5p9gQclb6RU=";
+-    owner = "vv9k";
+-    repo = "epick";
+-    # Upstream has rewritten tags on multiple occasions.
+-    rev = "14ee92e049780406fffdc1e4a83bf1433775663f";
+-    sha256 = "sha256-gjqAQrGJ9KFdzn2a3fOgu0VJ9zrX5stsbzriOGJaD/4=";
 -  };
 -
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    hash = "sha256-yEpaQa9hKOq0k9MurihbFM4tDB//TPCJdOgKA9tyqVc=";
--  };
+-  cargoHash = "sha256-r/0aNzU8jm2AqiZWq4plxXY/H7qKVC8nEI9BwOUKCdA=";
 -
--  nativeBuildInputs = [
--    cargo
--    glib
--    meson
--    ninja
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
 -    pkg-config
--    rustPlatform.cargoSetupHook
--    rustc
--    wrapGAppsHook4
 -  ];
 -
--  buildInputs = [
--    gdk-pixbuf
--    gtk4
--    libadwaita
--    libsecret
--    openssl
--    sqlite
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    expat
+-    fontconfig
+-    freetype
+-    libx11
+-    libxcursor
+-    libxi
+-    libxrandr
 -  ];
 -
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    GETTEXT_DIR = gettext;
--  };
+-  postInstall = ''
+-    install -Dm444 assets/epick.desktop -t $out/share/applications
+-    install -Dm444 assets/icon.svg $out/share/icons/hicolor/scalable/apps/epick.svg
+-    install -Dm444 assets/icon.png $out/share/icons/hicolor/48x48/apps/epick.png
+-  '';
+-
+-  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    patchelf $out/bin/epick --add-rpath ${lib.makeLibraryPath [ libGL ]}
+-  '';
 -
 -  meta = {
--    description = "Ultimate task management solution for seamless organization and efficiency";
--    homepage = "https://done.edfloreshz.dev/";
--    changelog = "https://github.com/done-devs/done/blob/${src.rev}/CHANGES.md";
--    license = lib.licenses.mpl20;
--    mainProgram = "done";
+-    description = "Simple color picker that lets the user create harmonic palettes with ease";
+-    homepage = "https://github.com/vv9k/epick";
+-    changelog = "https://github.com/vv9k/epick/blob/${finalAttrs.version}/CHANGELOG.md";
+-    license = lib.licenses.gpl3Only;
 -    maintainers = [ ];
+-    mainProgram = "epick";
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8ce4a6270ed4..3c2081a49b5b 100644
+index 3c2081a49b5b..3d6e1e019ea7 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -597,6 +597,7 @@ mapAliases {
-   docui = throw "'docui' has removed as it was deprecated and archived upstream. Consider using lazydocker instead"; # Added 2026-01-16
-   dogdns = throw "'dogdns' has been removed as it is unmaintained upstream and vendors insecure dependencies. Consider switching to 'doggo', a similar tool."; # Added 2025-12-31
-   dolphin-emu-beta = throw "'dolphin-emu-beta' has been renamed to/replaced by 'dolphin-emu'"; # Converted to throw 2025-10-27
-+  done = throw "'done' has been removed as it was marked discontinued upstream since April 2024"; # Added 2026-02-07
-   dontRecurseIntoAttrs = warnAlias "dontRecurseIntoAttrs has been removed from pkgs, use `lib.dontRecurseIntoAttrs` instead" lib.dontRecurseIntoAttrs; # Added 2025-10-30
-   dotnetenv = throw "'dotnetenv' has been removed because it was unmaintained in Nixpkgs"; # Added 2025-07-11
-   dotnetfx35 = throw "'dotnetfx35' has been removed because it was unmaintained in Nixpkgs"; # Added 2026-01-27
+@@ -643,6 +643,7 @@ mapAliases {
+   encodings = font-encodings; # Added 2026-01-19
+   enyo-doom = throw "'enyo-doom' has been renamed to/replaced by 'enyo-launcher'"; # Converted to throw 2025-10-27
+   epapirus-icon-theme = throw "'epapirus-icon-theme' has been removed because 'papirus-icon-theme' no longer supports building with elementaryOS icon support"; # Added 2025-06-15
++  epick = throw "'epick' has been removed as it has been unmaintained upstream since November 2022"; # Added 2026-02-07
+   eris-go = throw "'eris-go' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+   eriscmd = throw "'eriscmd' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
+   erlang-ls = throw "'erlang-ls' has been removed as it has been archived upstream. Consider using 'erlang-language-platform' instead"; # Added 2025-10-02
