@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] atlauncher: 3.4.38.2 -> 3.4.40.2
-Date: Sat, 07 Feb 2026 16:33:36 +0000
-Message-ID: <484500.merged.1770482016@nixpkgs.nixlore.dev>
-In-Reply-To: <484500@nixpkgs.nixlore.dev>
-References: <484500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bentopdf: init at 1.11.2, nixos/bentopdf: init, nixosTests.bentopdf: init
+Date: Sat, 07 Feb 2026 19:39:47 +0000
+Message-ID: <484169.c3865158969@nixpkgs.nixlore.dev>
+In-Reply-To: <484169@nixpkgs.nixlore.dev>
+References: <484169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484169#issuecomment-3865158969
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 8e90a97f1ebd49b151f82357406c18d270f83c96.
+> I think we can merge this as is, we will work on updating the package once #484423 is merged.
+
+I too think this can be merged. How is #484423 related to [the comment you gave](https://github.com/NixOS/nixpkgs/pull/484169#discussion_r2774727783), or the package added here?
