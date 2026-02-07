@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages_latest.uuuu: 0.3.0 -> 0.4.0
-Date: Sat, 07 Feb 2026 17:15:47 +0000
-Message-ID: <479449.closed.1770484547@nixpkgs.nixlore.dev>
-In-Reply-To: <479449@nixpkgs.nixlore.dev>
-References: <479449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.coin: 0.1.4 -> 0.1.5
+Date: Sat, 07 Feb 2026 17:17:00 +0000
+Message-ID: <479463.c3864883964@nixpkgs.nixlore.dev>
+In-Reply-To: <479463@nixpkgs.nixlore.dev>
+References: <479463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479463#issuecomment-3864883964
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #466029.
