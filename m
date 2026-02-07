@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Heap_buffer_overflow_in_libvpx_in_Google_Chrome_prior_to_?= =?utf-8?q?=E2=80=A6?=
-Date: Sat, 07 Feb 2026 08:30:35 +0000
-Message-ID: <487322.c3863953672@nixpkgs.nixlore.dev>
-In-Reply-To: <487322@nixpkgs.nixlore.dev>
-References: <487322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-api: 0.2.3 -> 0.3.0
+Date: Sat, 07 Feb 2026 08:31:04 +0000
+Message-ID: <487486.c3863954229@nixpkgs.nixlore.dev>
+In-Reply-To: <487486@nixpkgs.nixlore.dev>
+References: <487486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487322#issuecomment-3863953672
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487486#issuecomment-3863954229
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved in the same affected packages as https://github.com/NixOS/nixpkgs/issues/487324#issuecomment-3863950433
+As the failed builds in the OP show, this'll need some fixes upstream…
