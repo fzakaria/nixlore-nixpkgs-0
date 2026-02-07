@@ -1,30 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenFGA Improper Policy Enforcement
-Date: Sat, 07 Feb 2026 17:55:17 +0000
-Message-ID: <488033@nixpkgs.nixlore.dev>
+Subject: micropython runtime.c mp_import_all memory corruption
+Date: Sat, 07 Feb 2026 17:55:24 +0000
+Message-ID: <488034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488034
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [CVE-2026-24851](https://nvd.nist.gov/vuln/detail/CVE-2026-24851)
-- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0147)
-- affected package maintainers: cc @jlesquembre
+- [CVE-2026-1998](https://nvd.nist.gov/vuln/detail/CVE-2026-1998)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0148)
+- affected package maintainers: cc @prusnak, @stigtsp
 
 ## Description
 
-OpenFGA is a high-performance and flexible authorization/permission engine built for developers and inspired by Google Zanzibar. OpenFGA v1.8.5 to v1.11.2 ( openfga-0.2.22<= Helm chart <= openfga-0.2.51, v.1.8.5 <= docker <= v.1.11.2) are vulnerable to improper policy enforcement when certain Check calls are executed. The vulnerability requires a model that has a a relation directly assignable by a type bound public access and assignable by type bound non-public access, a tuple assigned for the relation that is a type bound public access, a tuple assigned for the same object with the same relation that is not type bound public access, and a tuple assigned for a different object that has an object ID lexicographically larger with the same user and relation which is not type bound public access. This vulnerability is fixed in v1.11.3.
+A flaw has been found in micropython up to 1.27.0. This vulnerability affects the function mp_import_all of the file py/runtime.c. This manipulation causes memory corruption. The attack needs to be launched locally. The exploit has been published and may be used. Patch name: 570744d06c5ba9dba59b4c3f432ca4f0abd396b6. It is suggested to install a patch to address this issue.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L/E:P/RL:O/RC:C
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
+- Exploit Code Maturity (E): Proof-of-Concept (P)
+- Remediation Level (RL): Official Fix (O)
+- Report Confidence (RC): Confirmed (C)
 
 Affected packages
-- `openfga` (1.11.1@nixos-25.11, 1.11.3@nixos-unstable)
+- `micropython` (1.26.0@nixos-25.11, 1.26.0@nixos-unstable)
 
 ## Additional comment
 ```
-Upstream advisory: https://github.com/openfga/openfga/security/advisories/GHSA-jq9f-gm9w-rwm9
+Upstream issue: https://github.com/micropython/micropython/issues/18639
+Upstream patch: https://github.com/dpgeorge/micropython/commit/570744d06c5ba9dba59b4c3f432ca4f0abd396b6
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/488033
+GitHub: https://github.com/NixOS/nixpkgs/issues/488034
