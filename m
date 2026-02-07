@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trytond: 7.8.1 -> 7.8.2
 Date: Sat, 07 Feb 2026 10:25:03 +0000
-Message-ID: <478961.c3864106779@nixpkgs.nixlore.dev>
+Message-ID: <478961.closed.1770459903@nixpkgs.nixlore.dev>
 In-Reply-To: <478961@nixpkgs.nixlore.dev>
 References: <478961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478961#issuecomment-3864106779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478961
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #448101.
+Closed without merging.
