@@ -1,19 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] vencord: 1.14.1 -> 1.14.2
-Date: Sat, 07 Feb 2026 14:45:33 +0000
-Message-ID: <487892.r3767206792@nixpkgs.nixlore.dev>
-In-Reply-To: <487892@nixpkgs.nixlore.dev>
-References: <487892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Fix regression in unregisterised builds
+Date: Sat, 07 Feb 2026 14:45:35 +0000
+Message-ID: <487958.r3767206825@nixpkgs.nixlore.dev>
+In-Reply-To: <487958@nixpkgs.nixlore.dev>
+References: <487958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487892#pullrequestreview-3767206792
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487958#pullrequestreview-3767206825
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+When you get a minute, it would be interesting to check whether upstream has already looked into fixing the C output for later versions of GHC.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
