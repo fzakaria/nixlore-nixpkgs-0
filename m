@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luau: 0.705 -> 0.707
-Date: Sat, 07 Feb 2026 14:37:45 +0000
-Message-ID: <484665.merged.1770475065@nixpkgs.nixlore.dev>
-In-Reply-To: <484665@nixpkgs.nixlore.dev>
-References: <484665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dune-release: 2.1.0 -> 2.2.0
+Date: Sat, 07 Feb 2026 17:51:35 +0000
+Message-ID: <485050.r3767492960@nixpkgs.nixlore.dev>
+In-Reply-To: <485050@nixpkgs.nixlore.dev>
+References: <485050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484665
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485050#pullrequestreview-3767492960
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 913aab6105b2438ce261c830d64067611e6f698b.
+Changes requested.
+
+Depends on #484655.
