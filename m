@@ -1,35 +1,27 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] diffnav: Add matthiasbeyer as maintainer
-Date: Sat, 07 Feb 2026 19:02:52 +0000
-Message-ID: <488063.patch.e470313999f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffnav: 0.8.2 -> 0.9.0, add matthiasbeyer as maintainer
+Date: Sat, 07 Feb 2026 19:08:02 +0000
+Message-ID: <488063.c3865116052@nixpkgs.nixlore.dev>
 In-Reply-To: <488063@nixpkgs.nixlore.dev>
 References: <488063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488063/commits/e470313999f19c02afc9f5924125447ffa1ea3b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488063#issuecomment-3865116052
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/di/diffnav/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/diffnav/package.nix b/pkgs/by-name/di/diffnav/package.nix
-index 85b7b637cada..7a05d4270241 100644
---- a/pkgs/by-name/di/diffnav/package.nix
-+++ b/pkgs/by-name/di/diffnav/package.nix
-@@ -35,7 +35,10 @@ buildGoModule (finalAttrs: {
-     description = "Git diff pager based on delta but with a file tree, à la GitHub";
-     homepage = "https://github.com/dlvhdr/diffnav";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ amesgen ];
-+    maintainers = with lib.maintainers; [
-+      amesgen
-+      matthiasbeyer
-+    ];
-     mainProgram = "diffnav";
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488063`
+Commit: `174998cfc77492d1ba82851660cdd04e6d0801af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diffnav
