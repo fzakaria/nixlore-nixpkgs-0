@@ -1,31 +1,37 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] electron.wrapElectronHook: init
-Date: Sat, 07 Feb 2026 06:40:57 +0000
-Message-ID: <487711.rc2777163160@nixpkgs.nixlore.dev>
-In-Reply-To: <487711.rc2775481376@nixpkgs.nixlore.dev>
-References: <487711@nixpkgs.nixlore.dev> <487711.rc2775481376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] balatro: add support for Google Play and Xbox PC editions
+Date: Sat, 07 Feb 2026 06:51:57 +0000
+Message-ID: <487860.c3863752876@nixpkgs.nixlore.dev>
+In-Reply-To: <487860@nixpkgs.nixlore.dev>
+References: <487860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487711#discussion_r2777163160
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487860#issuecomment-3863752876
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh b/pkgs/development/tools/electron/hooks/electron-wrap-hook.sh
-> @@ -0,0 +1,63 @@
-> [...]
-> +  # Create the output dir, and wrap the asar
-> +  mkdir -p "${!outputBin}/bin"
-> +  makeWrapper "@ELECTRON_PACKAGE@/bin/electron" "${!outputBin}/bin/${cmdProgram}" \
-> +    --add-flags "$asarToWrap"                  \
-> +    --inherit-argv0                            \
-> +    --set-default ELECTRON_IS_DEV 0            \
-> +    --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
-> +    --add-flags "\${NIXOS_OZONE_WL:+\${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations,WebRTCPipeWireCapturer --enable-wayland-ime=true --wayland-text-input-version=3}}"
+I should also add that this includes touch support, but you have to add **"Action Sets > Always On Command > Touchscreen Native Support"** to your Steam Input controller settings.
 
-I was responding to the question above:
+The VDF representation is
+```vdf
+                        "always_on_action"
+                        {
+                                "activators"
+                                {
+                                        "full_press"
+                                        {
+                                                "bindings"
+                                                {
+                                                        "binding"               "controller_action ts_n"
+                                                }
+                                        }
+                                }
+                                "disabled_activators"
+                                {
+                                }
+                        }
+```
 
-> if a user has `XDG_SESSION_TYPE=x11` will Electron ignore the Wayland-related flags?
-
-That being said, on my setup these flags don't seem to be doing anything even when launched with wayland.
+but I don't know that there's anywhere you can put that snippet to help Steam find it and attach it to Balatro.
