@@ -1,15 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] librewolf: move to by-name
-Date: Sat, 07 Feb 2026 11:42:34 +0000
-Message-ID: <487539.c3864352509@nixpkgs.nixlore.dev>
-In-Reply-To: <487539@nixpkgs.nixlore.dev>
-References: <487539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browser-sync: init at 3.0.3
+Date: Sat, 07 Feb 2026 12:19:14 +0000
+Message-ID: <487195.r3766937867@nixpkgs.nixlore.dev>
+In-Reply-To: <487195@nixpkgs.nixlore.dev>
+References: <487195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487539#issuecomment-3864352509
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487195#pullrequestreview-3766937867
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The security update (#487722) should probably get merged first as there is not current way of rebasing ci backports.
+Approved.
+
+LGTM
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
