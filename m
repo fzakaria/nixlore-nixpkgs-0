@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Navidrome affected by Denial of Service and disk exhaustion via oversized `size` parameter in `/rest/getCoverArt` and `/share/img/<token>` endpoints
+Subject: Re: Navidrome is vulnerable to XSS via comment from song metadata
 Date: Sat, 07 Feb 2026 16:23:17 +0000
-Message-ID: <487268.closed.1770481397@nixpkgs.nixlore.dev>
-In-Reply-To: <487268@nixpkgs.nixlore.dev>
-References: <487268@nixpkgs.nixlore.dev>
+Message-ID: <487299.closed.1770481397@nixpkgs.nixlore.dev>
+In-Reply-To: <487299@nixpkgs.nixlore.dev>
+References: <487299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487299
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
