@@ -1,23 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmster: init at 0.0.5-2
-Date: Sat, 07 Feb 2026 22:50:56 +0000
-Message-ID: <485978.c3865695257@nixpkgs.nixlore.dev>
-In-Reply-To: <485978@nixpkgs.nixlore.dev>
-References: <485978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mpd: allow setting null db_file
+Date: Sat, 07 Feb 2026 22:51:35 +0000
+Message-ID: <485884.c3865696429@nixpkgs.nixlore.dev>
+In-Reply-To: <485884@nixpkgs.nixlore.dev>
+References: <485884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485978#issuecomment-3865695257
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485884#issuecomment-3865696429
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems like I'm unable to change the title of the PR
+It would have been nice if you had tested before merging... This followup fix is tested:
 
-That's a GitHub bug unfortunately. I changed it for you.
-
-
-
-> Would be great if you could test it on some server, I only have one running Ubuntu with Nix and System Manager, so I'm not sure how it behaves on a real NixOS system.
-
-I will try early next week :)
+- https://github.com/NixOS/nixpkgs/pull/488114
