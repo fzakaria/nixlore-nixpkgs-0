@@ -1,28 +1,38 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: 0.4.9 -> 0.4.13
+Subject: [PATCH 1/1] enzyme: 0.0.239 -> 0.0.249
 Date: Sat, 07 Feb 2026 09:47:00 +0000
-Message-ID: <487885.rc2777338836@nixpkgs.nixlore.dev>
-In-Reply-To: <487885.rc2777311494@nixpkgs.nixlore.dev>
-References: <487885@nixpkgs.nixlore.dev> <487885.rc2777311494@nixpkgs.nixlore.dev>
+Message-ID: <487901.patch.caaf40ea9997@nixpkgs.nixlore.dev>
+In-Reply-To: <487901@nixpkgs.nixlore.dev>
+References: <487901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487885#discussion_r2777338836
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487901/commits/caaf40ea99979aea4e505b05b3596e016ea2f433
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microfetch/package.nix b/pkgs/by-name/mi/microfetch/package.nix
-> @@ -1,23 +1,25 @@
-> [...]
-> +    tag = "${version}";
-> +    hash = "sha256-aJ2QuMbUM/beMD8b62AqzTNljQ8RtBNOSvj9nJfRXbA=";
->    };
->  
-> -  cargoHash = "sha256-Ewtge3yaegzZM4DgUXSquyJM7xcpmSp6lLmMrfrgy4Y=";
-> +  cargoHash = "sha256-vGvpjRJr4ez322JWUwboVml22vnRVRlwpZ9W4F5wATA=";
->  
-> +  nativeBuildInputs = [ mold ];
+---
+ pkgs/by-name/en/enzyme/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-It seems aarch64 also requires mold, do you prefer a fix from upstream?
-please check the error log below
+diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
+index 7ea80fb5a75a..9f34ddd41e0a 100644
+--- a/pkgs/by-name/en/enzyme/package.nix
++++ b/pkgs/by-name/en/enzyme/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ llvmPackages.stdenv.mkDerivation rec {
+   pname = "enzyme";
+-  version = "0.0.239";
++  version = "0.0.249";
+ 
+   src = fetchFromGitHub {
+     owner = "EnzymeAD";
+     repo = "Enzyme";
+     rev = "v${version}";
+-    hash = "sha256-Sa+AVA8OdCQ5PGphs60zWnMkkEMm9CRyGT5Nsc5TX+M=";
++    hash = "sha256-M15AUk5x/vB6TpWVXueXGAChnlVvKCgrQxJb6tY2Y0M=";
+   };
+ 
+   postPatch = ''
