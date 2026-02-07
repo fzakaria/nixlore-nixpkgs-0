@@ -1,48 +1,31 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keyguard: add ilkecan to maintainers
-Date: Sat, 07 Feb 2026 11:32:41 +0000
-Message-ID: <487925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keyguard: add ilkecan to maintainers
+Date: Sat, 07 Feb 2026 11:32:42 +0000
+Message-ID: <487925.patch.d8f7f9ea5322@nixpkgs.nixlore.dev>
+In-Reply-To: <487925@nixpkgs.nixlore.dev>
+References: <487925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487925/commits/d8f7f9ea532257e0868e00b662053655966a1b16
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `keyguard` package does not have an explicit maintainer, and this leads to even simple version update PRs like #477105 to stay opened. I want to help keep this package up to date.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487925
-base-commit: a3de6e825e78d6e23bacaeb7cf8ee1343fece597
+ pkgs/by-name/ke/keyguard/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ke/keyguard/package.nix b/pkgs/by-name/ke/keyguard/package.nix
+index affd683a2b1a..0c89df004448 100644
+--- a/pkgs/by-name/ke/keyguard/package.nix
++++ b/pkgs/by-name/ke/keyguard/package.nix
+@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/AChep/keyguard-app";
+     mainProgram = "Keyguard";
+     license = lib.licenses.unfree;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ ilkecan ];
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+       binaryBytecode
