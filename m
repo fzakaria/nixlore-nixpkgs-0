@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Sat, 07 Feb 2026 12:43:05 +0000
-Message-ID: <484130.merged.1770468185@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 12:43:38 +0000
+Message-ID: <484130.c3864444620@nixpkgs.nixlore.dev>
 In-Reply-To: <484130@nixpkgs.nixlore.dev>
 References: <484130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484130
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484130#issuecomment-3864444620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b09251e41350c33669011602e12ee2fc28bf5f0.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-484130-to-release-25.11 origin/release-25.11
+cd .worktree/backport-484130-to-release-25.11
+git switch --create backport-484130-to-release-25.11
+git cherry-pick -x 4ef2d1ec74307e893c3380ff3751e34e1b629e1f
+```
