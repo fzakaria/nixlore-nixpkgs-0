@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0-unstable-2025-11-06 -> 1.1-unstable-2026-01-20
-Date: Tue, 03 Feb 2026 10:24:12 +0000
-Message-ID: <463662.merged.1770114252@nixpkgs.nixlore.dev>
-In-Reply-To: <463662@nixpkgs.nixlore.dev>
-References: <463662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maubot: 0.5.1 -> 0.6.0
+Date: Sat, 07 Feb 2026 14:34:12 +0000
+Message-ID: <463640.c3864613743@nixpkgs.nixlore.dev>
+In-Reply-To: <463640@nixpkgs.nixlore.dev>
+References: <463640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463662
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463640#issuecomment-3864613743
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e2f30d36c9cd63b7af64dad0dfa23ec5c53c622.
+@yzhou216 are you still interested in pursuing this PR? if yes, it requires resolving conflicts, if not, could you please close it? We need to move things forward, thanks!
