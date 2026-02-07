@@ -1,8 +1,8 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/traefik: refactor
-Date: Sat, 07 Feb 2026 06:20:41 +0000
-Message-ID: <482512.closed.1770445241@nixpkgs.nixlore.dev>
+Date: Sat, 07 Feb 2026 06:22:08 +0000
+Message-ID: <482512.reopened.1770445328@nixpkgs.nixlore.dev>
 In-Reply-To: <482512@nixpkgs.nixlore.dev>
 References: <482512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
