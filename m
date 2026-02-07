@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-telegram-bot: 22.5 -> 22.6
-Date: Sat, 07 Feb 2026 11:34:02 +0000
-Message-ID: <487926.patch.79705447cc92@nixpkgs.nixlore.dev>
-In-Reply-To: <487926@nixpkgs.nixlore.dev>
-References: <487926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitaly.git: remove leaveDotGit from src FOD and modernize
+Date: Sat, 07 Feb 2026 11:34:20 +0000
+Message-ID: <487919.merged.1770464060@nixpkgs.nixlore.dev>
+In-Reply-To: <487919@nixpkgs.nixlore.dev>
+References: <487919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487926/commits/79705447cc92529779eea062fc5d100c610d785b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487919
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-telegram-bot/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index fdefd6d4867a..0b8ee9e6a532 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-telegram-bot";
--  version = "22.5";
-+  version = "22.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-telegram-bot";
-     repo = "python-telegram-bot";
-     tag = "v${version}";
--    hash = "sha256-++vDura+7AkqM7gV12O2CRRQ1H7G5G22VHGo4OdyffU=";
-+    hash = "sha256-B7tG70Nzt7HKFD1n1Aq5DGGrcTyb4Df9LF31DGN4KQc=";
-   };
- 
-   build-system = [
+Merged into master as 1355eef222435b307ef72668d4d965c1277e5de9.
