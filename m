@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] collector: 0-unstable-2024-11-11 -> 0-unstable-2026-02-04
-Date: Sat, 07 Feb 2026 18:08:09 +0000
-Message-ID: <488041.patch.1a6cfe32e317@nixpkgs.nixlore.dev>
-In-Reply-To: <488041@nixpkgs.nixlore.dev>
-References: <488041@nixpkgs.nixlore.dev>
+Subject: Asterisk vulnerable to potential privilege escalation
+Date: Sat, 07 Feb 2026 18:11:32 +0000
+Message-ID: <488042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488041/commits/1a6cfe32e3170022864619a88a593b4162265e09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488042
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/collector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2026-23740](https://nvd.nist.gov/vuln/detail/CVE-2026-23740)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0152)
+- affected package maintainers: cc @yorickvP, @auntieNeo, @DerTim1
 
-diff --git a/pkgs/by-name/co/collector/package.nix b/pkgs/by-name/co/collector/package.nix
-index 27279ab40c8b..3c34cb813562 100644
---- a/pkgs/by-name/co/collector/package.nix
-+++ b/pkgs/by-name/co/collector/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "collector";
--  version = "0-unstable-2024-11-11";
-+  version = "0-unstable-2026-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "mijorus";
-     repo = "collector";
--    rev = "54cf58e79066284e6c62fdabca2a4b444131ee09";
--    hash = "sha256-V+FMpmI4vcqfBwgxnSxRm1RJ8If19yvSKAqrf+mI604=";
-+    rev = "c5d0f547f6eb31f1f17490cf412d9bcaf7c30d43";
-+    hash = "sha256-ow228VINpSlIv1fVc/YqD7ZT84hNCOFFG0FAXQVDtRs=";
-   };
- 
-   nativeBuildInputs = [
+## Description
+
+Asterisk is an open source private branch exchange and telephony toolkit. Prior to versions 20.7-cert9, 20.18.2, 21.12.1, 22.8.2, and 23.2.2, when ast_coredumper writes its gdb init and output files to a directory that is world-writable (for example /tmp), an attacker with write permission(which is all users on a linux system) to that directory can cause root to execute arbitrary commands or overwrite arbitrary files by controlling the gdb init file and output paths. This issue has been patched in versions 20.7-cert9, 20.18.2, 21.12.1, 22.8.2, and 23.2.2.
+
+CVSS CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:N
+- CVSS version: 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+
+Affected packages
+- `asterisk_18`
+- `asterisk_20` (20.18.0@nixos-25.11, 20.18.0@nixos-unstable)
+- `asterisk_22` (22.8.0@nixos-25.11, 22.8.0@nixos-unstable)
+- `asterisk_23` (23.2.0@nixos-25.11, 23.2.0@nixos-unstable)
+
+## Additional comment
+```
+Upstream advisory: https://github.com/asterisk/asterisk/security/advisories/GHSA-xpc6-x892-v83c
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488042
