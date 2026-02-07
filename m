@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] treewide: move NIX_LDFLAGS into env for structuredAttrs (l-o)
-Date: Sat, 07 Feb 2026 13:16:30 +0000
-Message-ID: <486055.c3864498299@nixpkgs.nixlore.dev>
-In-Reply-To: <486055@nixpkgs.nixlore.dev>
-References: <486055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] tor-browser: 15.0.4 -> 15.0.5
+Date: Sat, 07 Feb 2026 14:42:10 +0000
+Message-ID: <485991.merged.1770475330@nixpkgs.nixlore.dev>
+In-Reply-To: <485991@nixpkgs.nixlore.dev>
+References: <485991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486055#issuecomment-3864498299
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485991
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix merge conflict on `matchbox`.
+Merged into release-25.11 as ed5ffc101ba995a3d16aa87ba72954e9c813115f.
