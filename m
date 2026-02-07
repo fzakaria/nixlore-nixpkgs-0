@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-api-python-client: 2.188.0 -> 2.189.0
-Date: Sat, 07 Feb 2026 16:01:04 +0000
-Message-ID: <487992.patch.78044e42d895@nixpkgs.nixlore.dev>
-In-Reply-To: <487992@nixpkgs.nixlore.dev>
-References: <487992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: harden systemd service
+Date: Sat, 07 Feb 2026 16:01:06 +0000
+Message-ID: <487773.rc2777720572@nixpkgs.nixlore.dev>
+In-Reply-To: <487773.patch.c9711424f80d@nixpkgs.nixlore.dev>
+References: <487773@nixpkgs.nixlore.dev> <487773.patch.c9711424f80d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487992/commits/78044e42d89500a369af539463d4eb09fedd875c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487773#discussion_r2777720572
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-api-python-client/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -196,11 +196,41 @@ in
+> [...]
+> +        ProtectKernelTunables = true;
+> +        ProtectSystem = "strict";
+> +        RemoveIPC = true;
+> +        RestrictAddressFamilies = [
+> +          "AF_NETLINK"
+> +          "AF_INET"
+> +          "AF_INET6"
+> +        ];
 
-diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
-index 12a8d7a6b27e..cc7388e0ff94 100644
---- a/pkgs/development/python-modules/google-api-python-client/default.nix
-+++ b/pkgs/development/python-modules/google-api-python-client/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-api-python-client";
--  version = "2.188.0";
-+  version = "2.189.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-api-python-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uNvsWCfoT+wp6UnbDP5QS7Os2FnEsTzusdGZ9lD/LwY=";
-+    hash = "sha256-xyyZ6m8pVIMmq6kenP1do+deH3Lk3kvIZZeqB6oee6g=";
-     # Remove mixed-case files that cause hash differences between platforms
-     postFetch = ''
-       rm -rf $out/docs/
+```suggestion
+        RestrictAddressFamilies = [
+          "AF_NETLINK"
+          "AF_INET"
+          "AF_INET6"
+        ]
+        ++ lib.optionals cfg.allowDHCP [ "AF_PACKET" ];
+```
+
+this should fix the nixos test failure (`nixosTests.adguardhome`)
