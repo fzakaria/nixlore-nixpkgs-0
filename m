@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] cygwin-dll-link: improvements from testing on native cygwin
-Date: Fri, 06 Feb 2026 21:00:29 +0000
-Message-ID: <476301.rc2775999077@nixpkgs.nixlore.dev>
-In-Reply-To: <476301.rc2775757660@nixpkgs.nixlore.dev>
-References: <476301@nixpkgs.nixlore.dev> <476301.rc2775757660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diylc: 5.7.0 -> 5.10.0
+Date: Sat, 07 Feb 2026 10:38:26 +0000
+Message-ID: <476497.merged.1770460706@nixpkgs.nixlore.dev>
+In-Reply-To: <476497@nixpkgs.nixlore.dev>
+References: <476497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476301#discussion_r2775999077
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476497
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
-
-Yeah, it's not the best message.  Something like "include /lib/ when searching for DLLs" maybe?
-
-It does create links next to the DLLs though, so it is changing where the links go, in a way.
+Merged into master as a3bef4ee29f8960be5d1dfb355b249a9798660d0.
