@@ -1,54 +1,93 @@
-From: "chuu-p" <chuu-p@users.noreply.github.com>
+From: "chuu-p" <chuu801@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] slippi-launcher: init at 2.13.3
-Date: Sat, 07 Feb 2026 22:26:03 +0000
-Message-ID: <488107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] slippi-launcher: init at 2.13.3
+Date: Sat, 07 Feb 2026 22:26:04 +0000
+Message-ID: <488107.patch.60b3d0b6230a@nixpkgs.nixlore.dev>
+In-Reply-To: <488107@nixpkgs.nixlore.dev>
+References: <488107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488107/commits/60b3d0b6230aa56e6fe3a0dd87dc04e2aaff5c39
 X-GitHub-Login: chuu-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds slippi-launcher, the official Project Slippi launcher, packaged from the upstream AppImage.
-
-This makes the launcher easily installable and updatable on NixOS and other nixpkgs-based systems. I will maintain the package going forward.
-
-### Testing
-- nix build .#slippi-launcher
-- Launcher starts successfully on x86_64-linux
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488107
-base-commit: 77071d70e2e3cccafab3c563988913c7d3fd82fa
+ pkgs/by-name/sl/slippi-launcher/package.nix | 68 +++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/sl/slippi-launcher/package.nix
+
+diff --git a/pkgs/by-name/sl/slippi-launcher/package.nix b/pkgs/by-name/sl/slippi-launcher/package.nix
+new file mode 100644
+index 000000000000..ccd878f1d5dc
+--- /dev/null
++++ b/pkgs/by-name/sl/slippi-launcher/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++  undmg,
++}: let
++  pname = "slippi-launcher";
++  version = "2.13.3";
++
++  src =
++    fetchurl
++    {
++      x86_64-linux = {
++        url = "https://github.com/project-slippi/slippi-launcher/releases/download/v${version}/Slippi-Launcher-${version}-x86_64.AppImage";
++        hash = "sha256-5tFl0ezk/yMkfd59kUKxGZBvt5MqnoCvxRSepy7O8BQ=";
++      };
++    }
++      .${
++      stdenv.system
++    } or (throw "Unsupported system: ${stdenv.system}");
++
++  meta = {
++    homepage = "https://slippi.gg/";
++    description = "The way to play Slippi Online and watch replays.";
++    mainProgram = "slippi-launcher";
++    changelog = "https://github.com/project-slippi/slippi-launcher/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    platforms = [
++      "x86_64-linux"
++    ];
++    maintainers = with lib.maintainers; [
++      chuu
++    ];
++  };
++in
++  appimageTools.wrapType2 {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    extraInstallCommands = let
++      appimageContents = appimageTools.extract {
++        inherit pname version src;
++      };
++    in ''
++      # Install desktop entry
++      install -Dm444 \
++        ${appimageContents}/slippi-launcher.desktop \
++        $out/share/applications/slippi-launcher.desktop
++
++      # Install icon
++      install -Dm444 \
++        ${appimageContents}/slippi-launcher.png \
++        $out/share/pixmaps/slippi-launcher.png
++
++      # Fix Exec line in desktop file to point to wrapped binary
++      substituteInPlace $out/share/applications/slippi-launcher.desktop \
++        --replace-fail 'Exec=AppRun' 'Exec=slippi-launcher'
++
++      # Some Electron desktop files include extra args – be defensive
++      substituteInPlace $out/share/applications/slippi-launcher.desktop \
++        --replace 'Exec=AppRun %U' 'Exec=slippi-launcher %U'
++    '';
++  }
