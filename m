@@ -1,20 +1,22 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.term-image: add patch to fix build failure
-Date: Sat, 07 Feb 2026 14:18:34 +0000
-Message-ID: <487977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.term-image: add patch to fix build failure
+Date: Sat, 07 Feb 2026 14:18:35 +0000
+Message-ID: <487977.patch.cc737dda8c74@nixpkgs.nixlore.dev>
+In-Reply-To: <487977@nixpkgs.nixlore.dev>
+References: <487977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487977/commits/cc737dda8c7405b1d62098912f7ba5f16b9e2323
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a patch to fix `python3Packages.term-image`'s build failure on `master` from [Pillow's `getdata` deprecation](https://github.com/python-pillow/Pillow/pull/9292).
+Adds a patch to fix `python3Packages.term-image`'s build failure from Pillow's `getdata` deprecation.
 
-Note that I had yet to find this build failure [on Hydra](https://hydra.nixos.org/search?query=term-image).
+<details>
+<summary>build failure</summary>
 
-build failure
 ```bash
 $ nix-build -A python3Packages.term-image
 warning: Nix search path entry 'flake' does not exist, ignoring
@@ -401,39 +403,85 @@ error: Cannot build '/nix/store/sgrgz0qylazy146r8ayhfh7nz4p92vh9-python3.13-term
        For full logs, run:
          nix log /nix/store/sgrgz0qylazy146r8ayhfh7nz4p92vh9-python3.13-term-image-0.7.2.drv
 ```
-I further filed the patch [upstream](https://github.com/AnonymouX47/term-image/pull/195).
 
-## Things done
+The added patch fixes this.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+A proper fix I filed [upstream](https://github.com/AnonymouX47/term-image/pull/195).
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: cinereal <cinereal@riseup.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/487977
-base-commit: f20437cd886835cb9fc759c18fa0fb17ba2c66c2
+ .../term-image/0001-getdata.patch             | 48 +++++++++++++++++++
+ .../python-modules/term-image/default.nix     |  5 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/term-image/0001-getdata.patch
+
+diff --git a/pkgs/development/python-modules/term-image/0001-getdata.patch b/pkgs/development/python-modules/term-image/0001-getdata.patch
+new file mode 100644
+index 000000000000..86f57a78c6ab
+--- /dev/null
++++ b/pkgs/development/python-modules/term-image/0001-getdata.patch
+@@ -0,0 +1,48 @@
++From aa8e862769c36e3ea7fe07d2d2623324d3a9293a Mon Sep 17 00:00:00 2001
++From: cinereal <cinereal@riseup.net>
++Date: Sat, 7 Feb 2026 14:52:39 +0100
++Subject: [PATCH] chore: replace `getdata` -> `get_flattened_data`
++
++addresses Pillow's deprecation of `getdata`.
++
++see: https://github.com/python-pillow/Pillow/pull/9292
++
++Signed-off-by: cinereal <cinereal@riseup.net>
++---
++ src/term_image/image/common.py | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/src/term_image/image/common.py b/src/term_image/image/common.py
++index 3c21e82..cf935a4 100644
++--- a/src/term_image/image/common.py
+++++ b/src/term_image/image/common.py
++@@ -1489,7 +1489,7 @@ class BaseImage(metaclass=ImageMeta):
++         if alpha is None or img.mode in {"1", "L", "RGB", "HSV", "CMYK"}:
++             convert_resize_img("RGB")
++             if pixel_data:
++-                rgb = list(img.getdata())
+++                rgb = list(img.get_flattened_data())
++                 a = [255] * mul(*size)
++         else:
++             convert_resize_img("RGBA")
++@@ -1505,7 +1505,7 @@ class BaseImage(metaclass=ImageMeta):
++                     a = [255] * mul(*size)
++             else:
++                 if pixel_data:
++-                    a = list(img.getdata(3))
+++                    a = list(img.get_flattened_data(3))
++                     if round_alpha:
++                         alpha = round(alpha * 255)
++                         a = [0 if val < alpha else 255 for val in a]
++@@ -1520,7 +1520,7 @@ class BaseImage(metaclass=ImageMeta):
++                     img = bg
++ 
++             if pixel_data:
++-                rgb = list((img if img.mode == "RGB" else img.convert("RGB")).getdata())
+++                rgb = list((img if img.mode == "RGB" else img.convert("RGB")).get_flattened_data())
++ 
++         return (img, *(pixel_data and (rgb, a) or (None, None)))
++ 
++-- 
++2.51.2
++
+diff --git a/pkgs/development/python-modules/term-image/default.nix b/pkgs/development/python-modules/term-image/default.nix
+index 04f5070108d4..4e1d229bcee6 100644
+--- a/pkgs/development/python-modules/term-image/default.nix
++++ b/pkgs/development/python-modules/term-image/default.nix
+@@ -21,6 +21,11 @@ buildPythonPackage rec {
+     hash = "sha256-uA04KHKLXW0lx1y5brpCDARLac4/C8VmVinVMkEtTdM=";
+   };
+ 
++  patches = [
++    # fix: https://github.com/AnonymouX47/term-image/pull/195
++    ./0001-getdata.patch
++  ];
++
+   build-system = [
+     setuptools
+   ];
