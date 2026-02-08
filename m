@@ -1,29 +1,30 @@
-From: "Stebalien" <Stebalien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
-Date: Sun, 08 Feb 2026 03:20:54 +0000
-Message-ID: <487775.rc2778438663@nixpkgs.nixlore.dev>
-In-Reply-To: <487775.rc2777725897@nixpkgs.nixlore.dev>
-References: <487775@nixpkgs.nixlore.dev> <487775.rc2777725897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf: correct postPatch declaration
+Date: Sun, 08 Feb 2026 03:33:04 +0000
+Message-ID: <487724.rc2778447362@nixpkgs.nixlore.dev>
+In-Reply-To: <487724.patch.3f14eb3efc62@nixpkgs.nixlore.dev>
+References: <487724@nixpkgs.nixlore.dev> <487724.patch.3f14eb3efc62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775#discussion_r2778438663
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487724#discussion_r2778447362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
-> @@ -142,20 +142,9 @@ in
-> [...]
->            "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
->          else
-> -          "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
-> -            if [ "$1" = bound ]; then
-> -              echo "$dns"
-> -            fi
-> -          ''}"
-> +          throw "programs.captive-browser.dhcp-dns must be set"
+> diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
+> @@ -39,14 +39,13 @@ stdenv.mkDerivation {
+>      ./build-use-optional-freetype-with-pkg-config.patch
+>    ];
+>  
+> -  postPatch = [
+> +  postPatch =
+>      (lib.optionalString withExtensions ''
+>        cp ./extensions_v5/extensions.cpp .
+>      '')
 
-Out of curiosity, how is throwing here different from defining a required option with no default value? My understanding is that both cases will throw when accessed. Is that also an anti-pattern?
-
-(I'm  happy to ask elsewhere if there's better forum for discussions like this)
+```suggestion
+   lib.optionalString withExtensions ''
+     cp ./extensions_v5/extensions.cpp .
+   ''
+```
