@@ -1,42 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/5]_mutter:_49.2_=E2=86=92_49.3?=
-Date: Sun, 08 Feb 2026 16:23:58 +0000
-Message-ID: <488388.patch.d37a3ca2c73f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/5]_gthumb:_3.12.8.1_=E2=86=92_3.12.8.2?=
+Date: Sun, 08 Feb 2026 16:23:59 +0000
+Message-ID: <488388.patch.558e130a503c@nixpkgs.nixlore.dev>
 In-Reply-To: <488388@nixpkgs.nixlore.dev>
 References: <488388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488388/commits/d37a3ca2c73fc57c0a9a89fb8af6cfce5c0070b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488388/commits/558e130a503c5484acc3b3deacb1c17c7e8ee000
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/49.2...49.3
-(cherry picked from commit b90b0db0d69232bb7c95390c5e2a930915521c17)
+https://gitlab.gnome.org/GNOME/gthumb/-/compare/3.12.8.1...3.12.8.2
+(cherry picked from commit 975411a3a4dbfd0292e257b786ca080047e1be81)
 ---
- pkgs/by-name/mu/mutter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gt/gthumb/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-index 4653bb2c718d..6131e44a924a 100644
---- a/pkgs/by-name/mu/mutter/package.nix
-+++ b/pkgs/by-name/mu/mutter/package.nix
-@@ -71,7 +71,7 @@
+diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
+index f72106dda294..e4542e23efd5 100644
+--- a/pkgs/by-name/gt/gthumb/package.nix
++++ b/pkgs/by-name/gt/gthumb/package.nix
+@@ -34,11 +34,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mutter";
--  version = "49.2";
-+  version = "49.3";
- 
-   outputs = [
-     "out"
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gthumb";
+-  version = "3.12.8.1";
++  version = "3.12.8.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
--    hash = "sha256-J2ORoIDlCVaSQKyGECVdd4q2qIoyUPmxd0AlXxNOPAo=";
-+    hash = "sha256-nvH2HW/kAcyj/L5tmjsqT5tCY4y/hENzVmamGWSo8MM=";
+     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-JzYvwRylxYHzFoIjDJUCDlofzd9M/+vnVVeCjGF021s=";
++    sha256 = "sha256-q8V7EQMWXdaRU1eW99vbp2hiF8fQael07Q89gA/oh5Y=";
    };
  
-   mesonFlags = [
+   strictDeps = true;
+@@ -85,7 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs data/gschemas/make-enums.py \
+       gthumb/make-gthumb-h.py \
+       po/make-potfiles-in.py \
+-      postinstall.py \
+       gthumb/make-authors-tab.py
+   '';
+ 
