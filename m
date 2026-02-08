@@ -1,79 +1,79 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud31Packages.apps: update
-Date: Sun, 08 Feb 2026 14:25:48 +0000
-Message-ID: <488350.patch.d80d755b184e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud32Packages.apps: update
+Date: Sun, 08 Feb 2026 14:25:49 +0000
+Message-ID: <488350.patch.5e60f91ad566@nixpkgs.nixlore.dev>
 In-Reply-To: <488350@nixpkgs.nixlore.dev>
 References: <488350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488350/commits/d80d755b184e9cecf87e4934c83cd082bf06ae75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488350/commits/5e60f91ad566a6dff16b566d8a2e8c9393230313
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 546056825f77215e288637911ab14cc01d16e942)
+(cherry picked from commit e12f6194018037b63c686fcf9a4027baeb344455)
 ---
- pkgs/servers/nextcloud/packages/31.json | 108 ++++++++++++------------
+ pkgs/servers/nextcloud/packages/32.json | 108 ++++++++++++------------
  1 file changed, 54 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
-index c7d903f06dff..e5cc987596a8 100644
---- a/pkgs/servers/nextcloud/packages/31.json
-+++ b/pkgs/servers/nextcloud/packages/31.json
-@@ -20,9 +20,9 @@
+diff --git a/pkgs/servers/nextcloud/packages/32.json b/pkgs/servers/nextcloud/packages/32.json
+index b71c173e6fda..ddf5fa10aad4 100644
+--- a/pkgs/servers/nextcloud/packages/32.json
++++ b/pkgs/servers/nextcloud/packages/32.json
+@@ -10,9 +10,9 @@
      ]
    },
    "calendar": {
--    "hash": "sha256-Z8bqjnjYewOukbRJpLBHKC0rht4HTNobuQJlIEecG0s=",
--    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v5.5.13/calendar-v5.5.13.tar.gz",
--    "version": "5.5.13",
-+    "hash": "sha256-Z3wkgstg+BcpLHI4bGkccvYpu8enijY6HnxpqfYxrBI=",
-+    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v5.5.14/calendar-v5.5.14.tar.gz",
-+    "version": "5.5.14",
+-    "hash": "sha256-bQczqQmVranqyBtd45i1OerpGiuZ7EofsD9gMYZU5FY=",
+-    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v6.1.5/calendar-v6.1.5.tar.gz",
+-    "version": "6.1.5",
++    "hash": "sha256-OPPJTfYjrvcqFCeQBCSyXRlamlf9gPGG5Mnq71TOIck=",
++    "url": "https://github.com/nextcloud-releases/calendar/releases/download/v6.1.6/calendar-v6.1.6.tar.gz",
++    "version": "6.1.6",
      "description": "A Calendar app for Nextcloud. Easily sync events from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Like Contacts, Talk, Tasks, Deck and Circles\n* 🌐 **WebCal Support!** Want to see your favorite team's matchdays in your calendar? No problem!\n* 🙋 **Attendees!** Invite people to your events\n* ⌚ **Free/Busy!** See when your attendees are available to meet\n* ⏰ **Reminders!** Get alarms for events inside your browser and via email\n* 🔍 **Search!** Find your events at ease\n* ☑️ **Tasks!** See tasks or Deck cards with a due date directly in the calendar\n* 🔈 **Talk rooms!** Create an associated Talk room when booking a meeting with just one click\n* 📆 **Appointment booking** Send people a link so they can book an appointment with you [using this app](https://apps.nextcloud.com/apps/appointments)\n* 📎 **Attachments!** Add, upload and view event attachments\n* 🙈 **We’re not reinventing the wheel!** Based on the great [c-dav library](https://github.com/nextcloud/cdav-library), [ical.js](https://github.com/mozilla-comm/ical.js) and [fullcalendar](https://github.com/fullcalendar/fullcalendar) libraries.",
      "homepage": "https://github.com/nextcloud/calendar/",
      "licenses": [
-@@ -40,9 +40,9 @@
+@@ -30,9 +30,9 @@
      ]
    },
    "contacts": {
--    "hash": "sha256-Y0K1+bdyjC2tdnhYCzJp5QhEVVIW3ooZEwfGXfVI8dU=",
--    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v7.3.11/contacts-v7.3.11.tar.gz",
--    "version": "7.3.11",
-+    "hash": "sha256-eWV+M+yWymUwWonSqy/eQ8EuQy+1ZojIL2DWVMOFAjY=",
-+    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v7.3.12/contacts-v7.3.12.tar.gz",
-+    "version": "7.3.12",
+-    "hash": "sha256-+vE/nvRU6ApMeNKEtxyxwzmJ7/YReAjXztINJRweeKg=",
+-    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.2.1/contacts-v8.2.1.tar.gz",
+-    "version": "8.2.1",
++    "hash": "sha256-hzeEPYIT1A60ucrehlk3PwpxzCRBdUDnH2OvG214WtY=",
++    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v8.3.1/contacts-v8.3.1.tar.gz",
++    "version": "8.3.1",
      "description": "The Nextcloud contacts app is a user interface for Nextcloud's CardDAV server. Easily sync contacts from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Mail and Calendar – more to come.\n* 🎉 **Never forget a birthday!** You can sync birthdays and other recurring events with your Nextcloud Calendar.\n* 👥 **Sharing of Adressbooks!** You want to share your contacts with your friends or coworkers? No problem!\n* 🙈 **We’re not reinventing the wheel!** Based on the great and open SabreDAV library.",
      "homepage": "https://github.com/nextcloud/contacts#readme",
+     "licenses": [
+@@ -80,9 +80,9 @@
+     ]
+   },
+   "end_to_end_encryption": {
+-    "hash": "sha256-NCa5t+ksbHeBhL0YpEjD4m5dj0wAQIkc6YrepAn08TM=",
+-    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.18.0/end_to_end_encryption-v1.18.0.tar.gz",
+-    "version": "1.18.0",
++    "hash": "sha256-eYn9IexP1pZsHKR5DnZ81bTFMta1FNB67fVfvejEtik=",
++    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.18.1/end_to_end_encryption-v1.18.1.tar.gz",
++    "version": "1.18.1",
+     "description": "This app provides all the necessary APIs to implement End-to-End encryption on the client side.\nAdditionally it implements Secure FileDrop and makes sure that End-to-End encrypted files are neither accessible via the web interface nor other WebDAV clients.",
+     "homepage": "https://github.com/nextcloud/end_to_end_encryption",
      "licenses": [
 @@ -90,9 +90,9 @@
      ]
    },
-   "end_to_end_encryption": {
--    "hash": "sha256-Wojv/UzDT9v9bVaC8K7GqaQYVTE4GoRG2ztHALZktLk=",
--    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.17.0/end_to_end_encryption-v1.17.0.tar.gz",
--    "version": "1.17.0",
-+    "hash": "sha256-rVIB/pCv5tMLMFpyIQCQ0/0bHIrgnE/s5J3ZIvu3Ktg=",
-+    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.17.1/end_to_end_encryption-v1.17.1.tar.gz",
-+    "version": "1.17.1",
-     "description": "This app provides all the necessary APIs to implement End-to-End encryption on the client side.\nAdditionally it implements Secure FileDrop and makes sure that End-to-End encrypted files are neither accessible via the web interface nor other WebDAV clients.",
-     "homepage": "https://github.com/nextcloud/end_to_end_encryption",
-     "licenses": [
-@@ -100,9 +100,9 @@
-     ]
-   },
    "files_automatedtagging": {
--    "hash": "sha256-JoIweqA2YBF80PU3BjkqARvKqpKlrYt8n6t0Zc/0Ouk=",
--    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v2.0.2/files_automatedtagging-v2.0.2.tar.gz",
--    "version": "2.0.2",
-+    "hash": "sha256-wvzX0n7SnEyOSSNJ826IF+JO8npNnvh2W3trJKGW79g=",
-+    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v2.0.3/files_automatedtagging-v2.0.3.tar.gz",
-+    "version": "2.0.3",
+-    "hash": "sha256-R9YSVv+m3TFZ1GFU1BJ2yUBFNoy0dzOq4alYgoThOVk=",
+-    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v3.0.2/files_automatedtagging-v3.0.2.tar.gz",
+-    "version": "3.0.2",
++    "hash": "sha256-Y/GpyHsZ1Jks+yyy2Nqj0BOwVRWma1xfGoVuZZoSRDE=",
++    "url": "https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v3.0.3/files_automatedtagging-v3.0.3.tar.gz",
++    "version": "3.0.3",
      "description": "An app for Nextcloud that automatically assigns tags to newly uploaded files based on some conditions.\n\nThe tags can later be used to control retention, file access, automatic script execution and more.\n\n## How it works\nTo define tags, administrators can create and manage a set of rule groups. Each rule group consists of one or more rules combined through operators. Rules can include criteria like file type, size, time and more. A request matches a group if all rules evaluate to true. On uploading a file all defined groups are evaluated and when matching, the given tags are assigned to the file.",
      "homepage": "https://github.com/nextcloud/files_automatedtagging",
      "licenses": [
-@@ -130,10 +130,10 @@
+@@ -110,10 +110,10 @@
      ]
    },
    "forms": {
@@ -88,22 +88,22 @@ index c7d903f06dff..e5cc987596a8 100644
      "homepage": "https://github.com/nextcloud/forms",
      "licenses": [
        "agpl"
-@@ -150,10 +150,10 @@
+@@ -130,10 +130,10 @@
      ]
    },
    "groupfolders": {
--    "hash": "sha256-LgoYv/7q0EnATUY3NCQ0nICaURCL6iKQWK0xIPo3c3Q=",
--    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v19.1.13/groupfolders-v19.1.13.tar.gz",
--    "version": "19.1.13",
+-    "hash": "sha256-oA4w2BqFwU6kQ6guSz6roi31v+5u66t7nVGiAiSUplE=",
+-    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v20.1.7/groupfolders-v20.1.7.tar.gz",
+-    "version": "20.1.7",
 -    "description": "Admin configured folders shared with everyone in a team.\n\nFolders can be configured from *Team folders* in the admin settings.\n\nAfter a folder is created, the admin can give access to the folder to one or more teams, control their write/sharing permissions and assign a quota for the folder.",
-+    "hash": "sha256-h0cbOO8Upq9sDA+kT84HVwRyCGeTJuounyKK3j61wMQ=",
-+    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v19.1.15/groupfolders-v19.1.15.tar.gz",
-+    "version": "19.1.15",
++    "hash": "sha256-Hbi3Qr9SHvqcZSooZn/Pu3BhGsyZjSS4Wh6MCGho534=",
++    "url": "https://github.com/nextcloud-releases/groupfolders/releases/download/v20.1.10/groupfolders-v20.1.10.tar.gz",
++    "version": "20.1.10",
 +    "description": "Team Folders (formerly \"Group Folders\") allows administrators to create and manage shared folders that are accessible\n\t\t\tto selected teams within Nextcloud.\n\n\t\t\tAdmins can configure folders from the Team Folders section in the admin settings, where they can grant access to one\n\t\t\tor more teams, set custom permissions (such as read, write, and sharing rights), and assign storage quotas to each\n\t\t\tfolder.\n\n\t\t\tAs of Hub 10/Nextcloud 31, admins must be members of a team to assign it a Team Folder. The app supports advanced\n\t\t\tfeatures such as quota management, granular access control, and integration with Nextcloud’s trash and versioning\n\t\t\tsystems.",
      "homepage": "https://github.com/nextcloud/groupfolders",
      "licenses": [
        "agpl"
-@@ -190,9 +190,9 @@
+@@ -170,9 +170,9 @@
      ]
    },
    "integration_paperless": {
@@ -116,7 +116,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "Integration with the [Paperless](https://docs.paperless-ngx.com) Document Management System.\nIt adds a file action menu item that can be used to upload a file from your Nextcloud Files to Paperless.",
      "homepage": "",
      "licenses": [
-@@ -200,9 +200,9 @@
+@@ -180,9 +180,9 @@
      ]
    },
    "mail": {
@@ -129,7 +129,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://www.horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
      "homepage": "https://github.com/nextcloud/mail#readme",
      "licenses": [
-@@ -240,9 +240,9 @@
+@@ -210,9 +210,9 @@
      ]
    },
    "nextpod": {
@@ -142,7 +142,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "This Nextcloud app lets you visualize your podcast subscriptions and episode downloads from\n[GPodderSync](https://apps.nextcloud.com/apps/gpoddersync), which acts as a basic gpodder.net\napi to sync podcast consumer apps (podcatchers) like AntennaPod.\n\nYou need to have [GPodderSync](https://apps.nextcloud.com/apps/gpoddersync) installed to use this app!",
      "homepage": "https://github.com/pbek/nextcloud-nextpod",
      "licenses": [
-@@ -250,9 +250,9 @@
+@@ -220,9 +220,9 @@
      ]
    },
    "notes": {
@@ -155,7 +155,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "The Notes app is a distraction free notes taking app for [Nextcloud](https://www.nextcloud.com/). It provides categories for better organization and supports formatting using [Markdown](https://en.wikipedia.org/wiki/Markdown) syntax. Notes are saved as files in your Nextcloud, so you can view and edit them with every Nextcloud client. Furthermore, a separate [REST API](https://github.com/nextcloud/notes/blob/master/docs/api/README.md) allows for an easy integration into apps ([Android](https://github.com/nextcloud/notes-android), [iOS](https://github.com/nextcloud/notes-ios), as well as [3rd-party apps](https://github.com/nextcloud/notes/wiki#3rd-party-clients) which allow convenient access to your Nextcloud notes). Further features include marking notes as favorites.",
      "homepage": "https://github.com/nextcloud/notes",
      "licenses": [
-@@ -260,10 +260,10 @@
+@@ -230,10 +230,10 @@
      ]
    },
    "oidc_login": {
@@ -170,7 +170,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "homepage": "https://github.com/pulsejet/nextcloud-single-openid-connect",
      "licenses": [
        "agpl"
-@@ -290,9 +290,9 @@
+@@ -260,9 +260,9 @@
      ]
    },
    "polls": {
@@ -183,7 +183,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "A polls app, similar to Doodle/DuD-Poll with the possibility to restrict access (members, certain groups/users, hidden and public).",
      "homepage": "https://github.com/nextcloud/polls",
      "licenses": [
-@@ -310,9 +310,9 @@
+@@ -280,9 +280,9 @@
      ]
    },
    "qownnotesapi": {
@@ -196,7 +196,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "QOwnNotesAPI is the Nextcloud/ownCloud API for [QOwnNotes](http://www.qownnotes.org), the open source notepad for Linux, macOS and Windows, that works together with the notes application of Nextcloud/ownCloud.\n\nThe only purpose of this App is to provide API access to your Nextcloud/ownCloud server for your QOwnNotes desktop installation, you cannot use this App for anything else, if you don't have QOwnNotes installed on your desktop computer!",
      "homepage": "https://github.com/pbek/qownnotesapi",
      "licenses": [
-@@ -320,9 +320,9 @@
+@@ -290,9 +290,9 @@
      ]
    },
    "quota_warning": {
@@ -209,7 +209,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "This app sends notifications to users when they reached 85, 90 and 95% of their quota (checked once a day).\nIn addition an email can be sent to the users. The three percentages can be changed in the admin settings.\nIt is also possible to have a link in the email and the notification for upsell options.",
      "homepage": "https://github.com/nextcloud/quota_warning",
      "licenses": [
-@@ -380,9 +380,9 @@
+@@ -350,9 +350,9 @@
      ]
    },
    "tables": {
@@ -222,7 +222,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "Manage data the way you need it.\n\nWith this app you are able to create your own tables with individual columns. You can start with a template or from scratch and add your wanted columns.\nYou can choose from the following column types:\n- Text line or rich text\n- Link to urls or other nextcloud resources\n- Numbers\n- Progress bar\n- Stars rating\n- Yes/No tick\n- Date and/or time\n- (Multi) selection\n- Users, groups and teams\n\nShare your tables and views with users and groups within your cloud.\n\nHave a good time and manage whatever you want.",
      "homepage": "https://github.com/nextcloud/tables",
      "licenses": [
-@@ -470,9 +470,9 @@
+@@ -430,9 +430,9 @@
      ]
    },
    "user_saml": {
@@ -235,7 +235,7 @@ index c7d903f06dff..e5cc987596a8 100644
      "description": "Using the SSO & SAML app of your Nextcloud you can make it easily possible to integrate your existing Single-Sign-On solution with Nextcloud. In addition, you can use the Nextcloud LDAP user provider to keep the convenience for users. (e.g. when sharing)\nThe following providers are supported and tested at the moment:\n\n* **SAML 2.0**\n\t* OneLogin\n\t* Shibboleth\n\t* Active Directory Federation Services (ADFS)\n\n* **Authentication via Environment Variable**\n\t* Kerberos (mod_auth_kerb)\n\t* Any other provider that authenticates using the environment variable\n\nWhile theoretically any other authentication provider implementing either one of those standards is compatible, we like to note that they are not part of any internal test matrix.",
      "homepage": "https://github.com/nextcloud/user_saml",
      "licenses": [
-@@ -480,9 +480,9 @@
+@@ -440,9 +440,9 @@
      ]
    },
    "whiteboard": {
