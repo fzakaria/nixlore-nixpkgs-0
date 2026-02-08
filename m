@@ -1,44 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paqet: init at 1.0.0-alpha.13
-Date: Sun, 08 Feb 2026 01:47:34 +0000
-Message-ID: <487000.c3865919609@nixpkgs.nixlore.dev>
-In-Reply-To: <487000@nixpkgs.nixlore.dev>
-References: <487000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.58.5 -> 0.59.1
+Date: Sun, 08 Feb 2026 01:57:55 +0000
+Message-ID: <486915.merged.1770515875@nixpkgs.nixlore.dev>
+In-Reply-To: <486915@nixpkgs.nixlore.dev>
+References: <486915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487000#issuecomment-3865919609
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486915
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 487000`
-Commit: [`30247bdf3d44d1a9d479a3be4e168c417b2c10fe`](https://github.com/NixOS/nixpkgs/commit/30247bdf3d44d1a9d479a3be4e168c417b2c10fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30247bdf3d44d1a9d479a3be4e168c417b2c10fe..pull/487000/head))
-Merge: [`1e24475828f1e9e1e1ff47402e626646164d2d32`](https://github.com/NixOS/nixpkgs/commit/1e24475828f1e9e1e1ff47402e626646164d2d32)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21790286338
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- paqet
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- paqet
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- paqet
+Merged into master as 9cf0e49c5bc1033b4bde4aa9bef62d7e3b9356c4.
