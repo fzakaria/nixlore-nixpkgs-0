@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgmq: 1.9.0 -> 1.10.0
-Date: Sat, 07 Feb 2026 23:59:17 +0000
-Message-ID: <488144.patch.4387ff150cc4@nixpkgs.nixlore.dev>
-In-Reply-To: <488144@nixpkgs.nixlore.dev>
-References: <488144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walker: 0.13.26 -> 2.14.1
+Date: Sun, 08 Feb 2026 00:01:38 +0000
+Message-ID: <488135.c3865787510@nixpkgs.nixlore.dev>
+In-Reply-To: <488135@nixpkgs.nixlore.dev>
+References: <488135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488144/commits/4387ff150cc482304377d2c229286b37825de368
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488135#issuecomment-3865787510
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-index ca1ab9c44226..1ee1ead36226 100644
---- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
-@@ -7,13 +7,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgmq";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "tembo-io";
-     repo = "pgmq";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Rgs3iZfnKAijz8mk9A2tM1WuL8uMFYE3IRa+JgWk0LE=";
-+    hash = "sha256-sNOFr3tiZATFBvRBm4pSsn8YR62zqN06VBOBnvdXgts=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/pgmq-extension";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488135`
+Commit: [`dfcdd0f8466a7b76d4856a82edc3ed7c1c760038`](https://github.com/NixOS/nixpkgs/commit/dfcdd0f8466a7b76d4856a82edc3ed7c1c760038) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfcdd0f8466a7b76d4856a82edc3ed7c1c760038..pull/488135/head))
+Merge: [`19105fdc0e26faf3e79747c978597883c06154cf`](https://github.com/NixOS/nixpkgs/commit/19105fdc0e26faf3e79747c978597883c06154cf)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/21788914366
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- walker
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- walker
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
