@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volanta: 1.15.2 -> 1.15.3
-Date: Sun, 08 Feb 2026 00:34:02 +0000
-Message-ID: <488147.patch.b5ddf143bf82@nixpkgs.nixlore.dev>
-In-Reply-To: <488147@nixpkgs.nixlore.dev>
-References: <488147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.4.1 -> 1.4.2
+Date: Sun, 08 Feb 2026 00:37:22 +0000
+Message-ID: <488102.c3865839657@nixpkgs.nixlore.dev>
+In-Reply-To: <488102@nixpkgs.nixlore.dev>
+References: <488102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488147/commits/b5ddf143bf82f56cdb2f47528283fea1186b0c2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488102#issuecomment-3865839657
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/volanta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vo/volanta/package.nix b/pkgs/by-name/vo/volanta/package.nix
-index 99a7d2e49be8..50e195594a5e 100644
---- a/pkgs/by-name/vo/volanta/package.nix
-+++ b/pkgs/by-name/vo/volanta/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "volanta";
--  version = "1.15.2";
--  build = "32c42adb";
-+  version = "1.15.3";
-+  build = "64ba2e0c";
-   src = fetchurl {
-     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
--    hash = "sha256-2f6/zl+N3sZ6en50T8lo2EDMGi/sBk2SHKKBxm/oGQw=";
-+    hash = "sha256-rTonFExYHXLuRWf98IsNE7KqGrRMRC+Hke6CGKJWLAA=";
-   };
-   appImageContents = appimageTools.extract { inherit pname version src; };
- in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488102`
+Commit: [`fe716bba2b7428307693fec20a756def624d670e`](https://github.com/NixOS/nixpkgs/commit/fe716bba2b7428307693fec20a756def624d670e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe716bba2b7428307693fec20a756def624d670e..pull/488102/head))
+Merge: [`2a8cfc9d6f1afd08f32e57413a863c6326aa371f`](https://github.com/NixOS/nixpkgs/commit/2a8cfc9d6f1afd08f32e57413a863c6326aa371f)
+
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/21789439384
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proton-pass-cli
