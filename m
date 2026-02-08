@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "N4CH723HR3R" <n4ch7@n3831.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] matrix-continuwuity: 0.5.3 -> 0.5.4
-Date: Sun, 08 Feb 2026 20:56:49 +0000
-Message-ID: <488461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity: 0.5.3 -> 0.5.4
+Date: Sun, 08 Feb 2026 20:56:50 +0000
+Message-ID: <488461.patch.b0f029be4f41@nixpkgs.nixlore.dev>
+In-Reply-To: <488461@nixpkgs.nixlore.dev>
+References: <488461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488461/commits/b0f029be4f4144fde4c3150f2a481db91acca750
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #488454.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e52bb036c1f42fadc1863c59ba28f2c7da5500ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488461
-base-commit: bc3f8ab7cf935e72430986e8195e9ce6bafd8187
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+index 15449b7f7e73..b690feadbf80 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+@@ -72,17 +72,17 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "0.5.3";
++  version = "0.5.4";
+ 
+   src = fetchFromGitea {
+     domain = "forgejo.ellis.link";
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9gDVhBuWBiXkzOxx0DyJFRV32QFwkKKpORb4I4xtdKw=";
++    hash = "sha256-E2BJh0ynzUm3gHJXM0qKIgTyEEMD02PG+uPPdr/MKaQ=";
+   };
+ 
+-  cargoHash = "sha256-seJ9zaFMfSm/77n33SJ60/Ux1ovWUbkyi5M8x3kuBhU=";
++  cargoHash = "sha256-yPQxEZwMQv7HqlQzQxwGrUzZOL21cfNymkNdkOA4GIk=";
+ 
+   nativeBuildInputs = [
+     pkg-config
