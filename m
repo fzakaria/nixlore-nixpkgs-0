@@ -1,48 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.banks: 2.3.0 -> 2.4.0
-Date: Sun, 08 Feb 2026 20:16:06 +0000
-Message-ID: <488443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.banks: 2.3.0 -> 2.4.0
+Date: Sun, 08 Feb 2026 20:16:07 +0000
+Message-ID: <488443.patch.0cfa328921d6@nixpkgs.nixlore.dev>
+In-Reply-To: <488443@nixpkgs.nixlore.dev>
+References: <488443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488443/commits/0cfa328921d6d82142ab8e9f6dfed3ca07505410
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/masci/banks/releases/tag/v2.4.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488443
-base-commit: b7041883e9dcd539ba70050578a85e628f8900ef
+ pkgs/development/python-modules/banks/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
+index 213b90d4e75d..120e26ceda35 100644
+--- a/pkgs/development/python-modules/banks/default.nix
++++ b/pkgs/development/python-modules/banks/default.nix
+@@ -5,6 +5,7 @@
+   deprecated,
+   eval-type-backport,
+   fetchFromGitHub,
++  filetype,
+   griffe,
+   hatchling,
+   jinja2,
+@@ -18,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "banks";
+-  version = "2.3.0";
++  version = "2.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "masci";
+     repo = "banks";
+     tag = "v${version}";
+-    hash = "sha256-6+BQS9srj2VT2XcGe9g5Ios6g/vk3GcOXgCWEKq6YHI=";
++    hash = "sha256-rIN90R/olhBvOUlgh9KUV/1MxO814g561gTJam98Ny0=";
+   };
+ 
+   SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+   dependencies = [
+     deprecated
+     eval-type-backport
++    filetype
+     griffe
+     jinja2
+     platformdirs
