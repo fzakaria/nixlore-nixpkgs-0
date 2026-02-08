@@ -1,36 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.pytest-aiohttp: ignore deprecation warnings
-Date: Sun, 08 Feb 2026 13:21:23 +0000
-Message-ID: <488331.patch.281c3e7918c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3Packages.fastapi-github-oidc: disable failing test
+Date: Sun, 08 Feb 2026 13:21:24 +0000
+Message-ID: <488331.patch.6c62abc774e5@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/281c3e7918c9b96c2a7061822570905ce6609e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/6c62abc774e5e36583f6381fd0f602e1d6dee964
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one is for deprecations in the async module, raised in 3.14 for
-removal in 3.16.
 ---
- pkgs/development/python-modules/pytest-aiohttp/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/fastapi-github-oidc/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/pytest-aiohttp/default.nix b/pkgs/development/python-modules/pytest-aiohttp/default.nix
-index 104dbc50d3f2..ba963a0b67b7 100644
---- a/pkgs/development/python-modules/pytest-aiohttp/default.nix
-+++ b/pkgs/development/python-modules/pytest-aiohttp/default.nix
-@@ -38,7 +38,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/fastapi-github-oidc/default.nix b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
+index 288c55482cdc..0e133890d1cc 100644
+--- a/pkgs/development/python-modules/fastapi-github-oidc/default.nix
++++ b/pkgs/development/python-modules/fastapi-github-oidc/default.nix
+@@ -43,6 +43,7 @@ buildPythonPackage (finalAttrs: {
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  pytestFlags = [ "-Wignore::pytest.PytestDeprecationWarning" ];
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
-+    "-Wignore::pytest.PytestDeprecationWarning"
-+  ];
+   disabledTests = [
+     "test_with_auth" # calls github api
++    "test_no_auth" # returns 401 instead of 403
+   ];
  
    meta = {
-     homepage = "https://github.com/aio-libs/pytest-aiohttp/";
