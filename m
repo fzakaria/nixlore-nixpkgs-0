@@ -1,32 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.torchtune: remove huggingface-hub optional deps
-Date: Sun, 08 Feb 2026 13:20:55 +0000
-Message-ID: <488331.patch.f76014f6f145@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pdm: 2.26.2 -> 2.26.6
+Date: Sun, 08 Feb 2026 13:20:56 +0000
+Message-ID: <488331.patch.e6152ccc1f54@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/f76014f6f145066eaeba2a9335ee68d7fdf2ef00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/e6152ccc1f5437adb85c586167d0c36ffdc0b85d
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pdm-project/pdm/releases/tag/2.26.6
 ---
- pkgs/development/python-modules/torchtune/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/pd/pdm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
-index 61d4a5e1eefa..df6795d344f9 100644
---- a/pkgs/development/python-modules/torchtune/default.nix
-+++ b/pkgs/development/python-modules/torchtune/default.nix
-@@ -71,8 +71,7 @@ buildPythonPackage (finalAttrs: {
-     # Not explicitly listed as requirements, but effectively imported at runtime
-     torchao
-     torchvision
--  ]
--  ++ huggingface-hub.optional-dependencies.hf_transfer;
-+  ];
+diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
+index 3700f96f4a3e..fd15fc336149 100644
+--- a/pkgs/by-name/pd/pdm/package.nix
++++ b/pkgs/by-name/pd/pdm/package.nix
+@@ -30,14 +30,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "pdm";
+-  version = "2.26.2";
++  version = "2.26.6";
+   pyproject = true;
  
-   pythonImportsCheck = [ "torchtune" ];
+   src = fetchFromGitHub {
+     owner = "pdm-project";
+     repo = "pdm";
+     tag = version;
+-    hash = "sha256-l5ALdpRSN7gzN+KPfFcfMno7gxs0E7VhtKip/LasyEo=";
++    hash = "sha256-khgaI9ivwF6i2zlW57vQtBwQpk5mzYVCV4lMOio7ibw=";
+   };
  
+   pythonRelaxDeps = [ "hishel" ];
