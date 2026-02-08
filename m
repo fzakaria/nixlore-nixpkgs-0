@@ -1,36 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.iamdata: 0.1.202602061 -> 0.1.202602071
-Date: Sun, 08 Feb 2026 09:12:26 +0000
-Message-ID: <487965.c3866616485@nixpkgs.nixlore.dev>
-In-Reply-To: <487965@nixpkgs.nixlore.dev>
-References: <487965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.13.1 -> 2.14.1
+Date: Sun, 08 Feb 2026 09:12:51 +0000
+Message-ID: <487814.r3769328309@nixpkgs.nixlore.dev>
+In-Reply-To: <487814@nixpkgs.nixlore.dev>
+References: <487814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487965#issuecomment-3866616485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487814#pullrequestreview-3769328309
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 487965`
-Commit: `94bca42d7b1198a0ca0c771d6e3dbf554a8de57e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python313Packages.iamdata
-- python313Packages.iamdata.dist
-- python313Packages.py-iam-expand
-- python313Packages.py-iam-expand.dist
-- python314Packages.iamdata
-- python314Packages.iamdata.dist
-- python314Packages.py-iam-expand
-- python314Packages.py-iam-expand.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
