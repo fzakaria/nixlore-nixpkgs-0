@@ -1,34 +1,40 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] blightmud: fix build with gcc15
-Date: Sun, 08 Feb 2026 21:45:55 +0000
-Message-ID: <488500.patch.ed03dae4a941@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] cloc: 2.06 -> 2.08
+Date: Sun, 08 Feb 2026 21:45:56 +0000
+Message-ID: <488500.patch.65dfd7f27582@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/ed03dae4a9411e96d8b1e4c8a3da9a504496ff69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/65dfd7f27582e48faa2235f1fb517650cb0befcc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, the onig_sys create breaks.
 ---
- pkgs/by-name/bl/blightmud/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/cl/cloc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blightmud/package.nix b/pkgs/by-name/bl/blightmud/package.nix
-index aa9341e472c3..62a254ee54cd 100644
---- a/pkgs/by-name/bl/blightmud/package.nix
-+++ b/pkgs/by-name/bl/blightmud/package.nix
-@@ -35,6 +35,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals (withTTS && stdenv.hostPlatform.isLinux) [ speechd-minimal ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
+diff --git a/pkgs/by-name/cl/cloc/package.nix b/pkgs/by-name/cl/cloc/package.nix
+index 520ad324e978..b9faaaa2fa16 100644
+--- a/pkgs/by-name/cl/cloc/package.nix
++++ b/pkgs/by-name/cl/cloc/package.nix
+@@ -7,7 +7,7 @@
+ }:
  
-+  env = lib.optionalAttrs (!stdenv.cc.isClang) {
-+    NIX_CFLAGS_COMPILE = "-std=gnu17";
-+  };
-+
-   checkFlags =
-     let
-       # Most of Blightmud's unit tests pass without trouble in the isolated
+ let
+-  version = "2.06";
++  version = "2.08";
+ in
+ stdenv.mkDerivation {
+   pname = "cloc";
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+     owner = "AlDanial";
+     repo = "cloc";
+     rev = "v${version}";
+-    sha256 = "sha256-u/qIkoN8xFA/aggjbSfVHbhUvRo6fWqcJWSMO/Q0hQo=";
++    sha256 = "sha256-FRby6mhaeTPU0G0rEDszfrTMcrNviFmjbJ8jJnjaZN4=";
+   };
+ 
+   setSourceRoot = ''
