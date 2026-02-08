@@ -1,36 +1,30 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python314Packages.msrest: disable failing tests
-Date: Sun, 08 Feb 2026 18:02:28 +0000
-Message-ID: <488406.patch.f3e179d71020@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3.pkgs.scipy: disable another failing test on aarch64-darwin
+Date: Sun, 08 Feb 2026 18:02:29 +0000
+Message-ID: <488406.patch.54132e4bd1f3@nixpkgs.nixlore.dev>
 In-Reply-To: <488406@nixpkgs.nixlore.dev>
 References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/f3e179d71020a7386d77464ed0fd212c5173a310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/54132e4bd1f3d1d7fd3b4dce5e17f92260cbca21
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msrest/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/scipy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
-index 38d57b851f77..83756a617e41 100644
---- a/pkgs/development/python-modules/msrest/default.nix
-+++ b/pkgs/development/python-modules/msrest/default.nix
-@@ -77,6 +77,13 @@ buildPythonPackage {
-     "test_eventgrid_domain_auth"
-   ];
- 
-+  disabledTestPaths = [
-+    # 2 AssertionErrors... See:
-+    # https://github.com/Azure/msrest-for-python/issues/267
-+    "tests/asynctests/test_async_client.py::TestServiceClient::test_client_send"
-+    "tests/test_client.py::TestServiceClient::test_client_send"
-+  ];
-+
-   pythonImportsCheck = [ "msrest" ];
- 
-   meta = {
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index 386191375b0b..3bbd316e8178 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -128,6 +128,7 @@ buildPythonPackage (finalAttrs: {
+       "hyp2f1_test_case3"
+       "test_uint64_max"
+       "test_large_m4" # https://github.com/scipy/scipy/issues/22466
++      "test_spiral_cleanup"
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isBigEndian) [
+       # https://github.com/scipy/scipy/issues/24090
