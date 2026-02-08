@@ -1,30 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnxcmp: init at 4.2.0
-Date: Sun, 08 Feb 2026 03:31:27 +0000
-Message-ID: <476718.rc2778446345@nixpkgs.nixlore.dev>
-In-Reply-To: <476718.patch.a87c4b30fb15@nixpkgs.nixlore.dev>
-References: <476718@nixpkgs.nixlore.dev> <476718.patch.a87c4b30fb15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/crowdsec-firewall-bouncer: Fix missing systemd dependencies to firewall services
+Date: Sun, 08 Feb 2026 03:36:22 +0000
+Message-ID: <476651.rc2778449080@nixpkgs.nixlore.dev>
+In-Reply-To: <476651.patch.e931ac1f0a9c@nixpkgs.nixlore.dev>
+References: <476651@nixpkgs.nixlore.dev> <476651.patch.e931ac1f0a9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476718#discussion_r2778446345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476651#discussion_r2778449080
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rn/rnxcmp/test.nix b/pkgs/by-name/rn/rnxcmp/test.nix
-> @@ -0,0 +1,142 @@
+> diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
+> @@ -306,17 +306,25 @@ in
 > [...]
-> +  files-unzipped = unzip files;
-> +
-> +  # Convert the file from CompactRINEX format to RINEX
-> +  file-rnx = runCommand "file-rnx" { } ''
-> +    mkdir "$out"
-> +    unset PATH
-> +    '${lib.getExe' rnxcmp "CRX2RNX"}' '${files-unzipped}/${file-1-name}.crx' - > "$out/${file-1-name}.rnx"
-> +    '${assert-dir-not-empty}' "$out"
+>              wantedBy = [ "multi-user.target" ];
+> -            after = [ "network.target" ] ++ (lib.optional config.services.crowdsec.enable "crowdsec.service");
+> +            partOf =
+> +              (lib.optional isNftables "nftables.service") ++ (lib.optional isIptables "firewall.service");
+> +            after =
+> +              (lib.optional isNftables "nftables.service")
+> +              ++ (lib.optional isIptables "firewall.service")
+> +              ++ (lib.optional config.services.crowdsec.enable "crowdsec.service");
 
 ```suggestion
-    [[ -e $out/* ]]
+              lib.optional isNftables "nftables.service" ++ lib.optional isIptables "firewall.service";
+            after =
+              lib.optional isNftables "nftables.service"
+              ++ lib.optional isIptables "firewall.service"
+              ++ lib.optional config.services.crowdsec.enable "crowdsec.service";
 ```
-Wouldn't do that the same?
+those are all optional
