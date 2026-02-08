@@ -1,44 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.fava: 1.30.7 -> 1.30.11
-Date: Sun, 08 Feb 2026 13:21:32 +0000
-Message-ID: <488331.patch.91ddfe9e278c@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.fiona: replace deprecated parseString with parse_string
+Date: Sun, 08 Feb 2026 13:21:33 +0000
+Message-ID: <488331.patch.929cdad558d2@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/91ddfe9e278c800aee3aa758563cacf6c4c9ae3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/929cdad558d2f08c3b5bcfe44fe445204dd0e695
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/beancount/fava/compare/v1.30.7...v1.30.11
 ---
- pkgs/development/python-modules/fava/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fiona/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
-index c8c5f7c2461b..2d45a92473b1 100644
---- a/pkgs/development/python-modules/fava/default.nix
-+++ b/pkgs/development/python-modules/fava/default.nix
-@@ -24,17 +24,17 @@
- let
-   src = buildNpmPackage (finalAttrs: {
-     pname = "fava-frontend";
--    version = "1.30.7";
-+    version = "1.30.11";
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index 04d5d9b8f5f6..04db9811aa1d 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -42,6 +42,10 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "cython~=3.0.2" cython
++
++    # pyparsing deprecated parseString in favor of parse_string
++    substituteInPlace fiona/fio/features.py fiona/_vendor/snuggs.py \
++      --replace-fail parseString parse_string
+   '';
  
-     src = fetchFromGitHub {
-       owner = "beancount";
-       repo = "fava";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-gO6eJIFp/yWAXFWhUcqkkfk2pA8/vyTxgPRPBmv4a6Q=";
-+      hash = "sha256-/e3HNAlezqUTt0RYxjrdktM/mwBpZ4CqRuYbLTzww0w=";
-     };
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
--    npmDepsHash = "sha256-cXIhEzYFpLOxUEY7lhTWW7R3/ptkx7hB9K92Fd2m1Ng=";
-+    npmDepsHash = "sha256-K0XDMTqqSq0wbCqs8HXXP0XgADJQaiYD2AN5ilAXfRM=";
-     makeCacheWritable = true;
- 
-     preBuild = ''
+   build-system = [
