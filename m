@@ -1,15 +1,19 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
-Date: Sun, 08 Feb 2026 17:50:26 +0000
-Message-ID: <488272.c3867740563@nixpkgs.nixlore.dev>
-In-Reply-To: <488272@nixpkgs.nixlore.dev>
-References: <488272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mise: 2026.2.1 -> 2026.2.7, cleanup
+Date: Sun, 08 Feb 2026 17:53:11 +0000
+Message-ID: <488179.r3770078659@nixpkgs.nixlore.dev>
+In-Reply-To: <488179@nixpkgs.nixlore.dev>
+References: <488179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488272#issuecomment-3867740563
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488179#pullrequestreview-3770078659
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🙏want me to give fixing the breakages a whirl?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
