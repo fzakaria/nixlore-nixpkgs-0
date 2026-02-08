@@ -1,34 +1,74 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.ftfy: skip test broken by wcwidth 0.2.14
-Date: Sun, 08 Feb 2026 13:20:50 +0000
-Message-ID: <488331.patch.2af5a88efd96@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.bleach: prune deps, refactor
+Date: Sun, 08 Feb 2026 13:20:51 +0000
+Message-ID: <488331.patch.f292ede1b797@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2af5a88efd96d53c8c1f17df743906c29fdc478b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/f292ede1b797a81afc8d9db4498206aaddd8a580
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ftfy/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/bleach/default.nix         | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
-index 0f6295323c05..883459222443 100644
---- a/pkgs/development/python-modules/ftfy/default.nix
-+++ b/pkgs/development/python-modules/ftfy/default.nix
-@@ -41,6 +41,11 @@ buildPythonPackage rec {
-     export PATH=$out/bin:$PATH
-   '';
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index 4a25ba76177e..eddb5f9e159a 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -1,31 +1,28 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   pytestCheckHook,
+-  html5lib,
+   setuptools,
+   tinycss2,
+-  packaging,
+   webencodings,
+ }:
  
-+  disabledTests = [
-+    # https://github.com/rspeer/python-ftfy/issues/226
-+    "ftfy.formatting.monospaced_width"
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/rspeer/python-ftfy/blob/${src.rev}/CHANGELOG.md";
-     description = "Given Unicode text, make its representation consistent and possibly less broken";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "bleach";
+   version = "6.3.0";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-bzuRscCgK7mni1pFTJJQaqD98Zfh1eEU0uAMb2QwbSI=";
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = "bleach";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-a85gLy0Ix4cWvXY0s3m+ZD+ga7en6bYu1iAA22OaSwk=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    html5lib
+-    packaging
+-    setuptools
++  dependencies = [
+     webencodings
+   ];
+ 
+@@ -57,8 +54,8 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/mozilla/bleach";
+     downloadPage = "https://github.com/mozilla/bleach/releases";
+-    changelog = "https://github.com/mozilla/bleach/blob/v${version}/CHANGES";
++    changelog = "https://github.com/mozilla/bleach/blob/${finalAttrs.src.tag}/CHANGES";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ prikhi ];
+   };
+-}
++})
