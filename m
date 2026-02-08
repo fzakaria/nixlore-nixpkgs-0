@@ -1,15 +1,15 @@
-From: "Trivaris" <Trivaris@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add millennium package
-Date: Sun, 08 Feb 2026 15:54:52 +0000
-Message-ID: <487045.c3867448437@nixpkgs.nixlore.dev>
-In-Reply-To: <487045@nixpkgs.nixlore.dev>
-References: <487045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.15.3 -> 1.16.0
+Date: Sun, 08 Feb 2026 15:55:48 +0000
+Message-ID: <486842.merged.1770566148@nixpkgs.nixlore.dev>
+In-Reply-To: <486842@nixpkgs.nixlore.dev>
+References: <486842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3867448437
-X-GitHub-Login: Trivaris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486842
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh god wrong button
+Merged into master as cc0c25fea62b0c19fb072ad3403548b04a21018a.
