@@ -1,17 +1,31 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] invidious: 2.20250913.0 -> 2.20260207.0
-Date: Sun, 08 Feb 2026 23:38:37 +0000
-Message-ID: <488507.r3770610828@nixpkgs.nixlore.dev>
-In-Reply-To: <488507@nixpkgs.nixlore.dev>
-References: <488507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 17.1.2 -> 17.1.5
+Date: Sun, 08 Feb 2026 23:40:55 +0000
+Message-ID: <488447.c3868570232@nixpkgs.nixlore.dev>
+In-Reply-To: <488447@nixpkgs.nixlore.dev>
+References: <488447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488507#pullrequestreview-3770610828
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488447#issuecomment-3868570232
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@tebriel wants to merge this PR.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
