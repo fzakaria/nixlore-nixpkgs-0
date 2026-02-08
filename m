@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaction: fix build by disabling a test
-Date: Sun, 08 Feb 2026 01:46:44 +0000
-Message-ID: <487335.c3865918861@nixpkgs.nixlore.dev>
-In-Reply-To: <487335@nixpkgs.nixlore.dev>
-References: <487335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.3.0 -> 2.3.10
+Date: Sun, 08 Feb 2026 01:47:46 +0000
+Message-ID: <487251.merged.1770515266@nixpkgs.nixlore.dev>
+In-Reply-To: <487251@nixpkgs.nixlore.dev>
+References: <487251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487335#issuecomment-3865918861
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487251
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #488166
+Merged into master as c874033a24d4b437613a3f4bc5f134fcf5615f67.
