@@ -1,42 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] libxmu: 1.3.0 -> 1.3.1
-Date: Sun, 08 Feb 2026 13:22:13 +0000
-Message-ID: <488331.patch.2e550f082d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] libxmu: 1.3.0 -> 1.3.1 (#486231)
+Date: Sun, 08 Feb 2026 13:22:14 +0000
+Message-ID: <488331.patch.2fdedadfa188@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2e550f082d72afefdf2fdea93a961fe863d44179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2fdedadfa18844ad362b865d298227cd6e5e842e
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes compilation for 32-bit targets:
-https://gitlab.freedesktop.org/xorg/lib/libxmu/-/commit/3d207f8600adbc8fad6f5a5daaa66bf3961d9bdd
----
- pkgs/by-name/li/libxmu/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libxmu/package.nix b/pkgs/by-name/li/libxmu/package.nix
-index 85443e33af8f..ca531f255210 100644
---- a/pkgs/by-name/li/libxmu/package.nix
-+++ b/pkgs/by-name/li/libxmu/package.nix
-@@ -12,7 +12,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libxmu";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   outputs = [
-     "out"
-@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/lib/libXmu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mDsJCiRaM/LqVhiVv4rtW3Ce8lrAavDhzP/s8VrMCdU=";
-+    hash = "sha256-gamelMRQHoHEJ8uqShF0i1hJM+lLehVoMMNiElaFe8Q=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit 2fdedadfa18844ad362b865d298227cd6e5e842e is a merge and has no patch of its own.]
