@@ -1,15 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Notarin" <Notarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: fetchFromGitea -> fetchFromCodeberg
-Date: Sun, 08 Feb 2026 10:04:45 +0000
-Message-ID: <488173.merged.1770545085@nixpkgs.nixlore.dev>
-In-Reply-To: <488173@nixpkgs.nixlore.dev>
-References: <488173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: revise line in Fixed-point arguments of `mkDerivation`
+Date: Sun, 08 Feb 2026 10:05:02 +0000
+Message-ID: <488263.c3866868944@nixpkgs.nixlore.dev>
+In-Reply-To: <488263@nixpkgs.nixlore.dev>
+References: <488263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488173
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488263#issuecomment-3866868944
+X-GitHub-Login: Notarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05afd4029914fc289b5188e809f9cfccf5c01946.
+Ah, I finally parsed it, the "final arguments" bit being plural really threw me off. However just converting that to singular still wouldn't fix it, I still think it is a very confusing way to put it and the revision is far more clear.
+Especially given that "it" in "it will receive as its argument the final arguments" isn't super clear as to what it refers to.
