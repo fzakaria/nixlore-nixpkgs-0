@@ -1,39 +1,21 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] micropython: fix CVE-2026-1998
-Date: Sun, 08 Feb 2026 08:24:24 +0000
-Message-ID: <488247.patch.47bb5f6bd80e@nixpkgs.nixlore.dev>
-In-Reply-To: <488247@nixpkgs.nixlore.dev>
-References: <488247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.11.5 -> 1.11.6
+Date: Sun, 08 Feb 2026 08:26:35 +0000
+Message-ID: <488238.c3866519542@nixpkgs.nixlore.dev>
+In-Reply-To: <488238@nixpkgs.nixlore.dev>
+References: <488238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488247/commits/47bb5f6bd80ee4ebbf3f0db636116ada1a7ec4b3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488238#issuecomment-3866519542
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/488034
+> fixes: https://github.com/NixOS/nixpkgs/issues/488123
 
-(cherry picked from commit 3f880d9fc723cf65e62ce3c4f3fadbafcc976c92)
----
- pkgs/by-name/mi/micropython/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> fixes: [CVE-2026-23892](https://nvd.nist.gov/vuln/detail/CVE-2026-23892)
 
-diff --git a/pkgs/by-name/mi/micropython/package.nix b/pkgs/by-name/mi/micropython/package.nix
-index 22bdf0d7d156..bb7745fd2849 100644
---- a/pkgs/by-name/mi/micropython/package.nix
-+++ b/pkgs/by-name/mi/micropython/package.nix
-@@ -46,6 +46,13 @@ stdenv.mkDerivation rec {
-     })
-     ./fix-cross-compilation.patch
-     ./fix-mpy-cross-path.patch
-+    # fix CVE-2026-1998
-+    # https://github.com/micropython/micropython/issues/18639
-+    # https://github.com/micropython/micropython/pull/18671
-+    (fetchpatch {
-+      url = "https://github.com/dpgeorge/micropython/commit/570744d06c5ba9dba59b4c3f432ca4f0abd396b6.patch";
-+      hash = "sha256-j8xr4oqmrsYumJvyA71bx+/dg2HiUxSxdjKUR/2sclI=";
-+    })
-   ];
- 
-   postPatch = ''
+> Diff: https://github.com/OctoPrint/OctoPrint/compare/1.11.5...1.11.6
+
+Why isn't this part of the commit message?
