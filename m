@@ -1,48 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.boschshcpy: 0.2.107 -> 0.2.109
-Date: Sun, 08 Feb 2026 09:54:46 +0000
-Message-ID: <488266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.boschshcpy: 0.2.107 -> 0.2.109
+Date: Sun, 08 Feb 2026 09:54:47 +0000
+Message-ID: <488266.patch.d927e23ac4be@nixpkgs.nixlore.dev>
+In-Reply-To: <488266@nixpkgs.nixlore.dev>
+References: <488266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488266/commits/d927e23ac4bef3db74bfd4659f8353d3fc6018bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/tschamm/boschshcpy/compare/0.2.107...0.2.109
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488266
-base-commit: 47bd959e3d0d5306929c499b8483d207da9a28bb
+ pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
+index 472b1f29cd22..a9a872f6d94c 100644
+--- a/pkgs/development/python-modules/boschshcpy/default.nix
++++ b/pkgs/development/python-modules/boschshcpy/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "boschshcpy";
+-  version = "0.2.107";
++  version = "0.2.109";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tschamm";
+     repo = "boschshcpy";
+     tag = version;
+-    hash = "sha256-JHOaviN8pjG/VcYCZUk7vRTLKCfj5TMCQYo+dNDdX5I=";
++    hash = "sha256-CHACdcFYmtDgq2eGMa8f5nsIbl8murFsieG2xA5/tVc=";
+   };
+ 
+   build-system = [ setuptools ];
