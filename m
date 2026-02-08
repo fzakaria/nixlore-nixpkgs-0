@@ -1,34 +1,50 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logrotate: split man output
-Date: Sun, 08 Feb 2026 15:36:29 +0000
-Message-ID: <488376.patch.8caf68c0e5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <488376@nixpkgs.nixlore.dev>
-References: <488376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vvvvvv: 2.4.2 -> 2.4.3
+Date: Sun, 08 Feb 2026 15:36:37 +0000
+Message-ID: <488377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488376/commits/8caf68c0e5d98a0657faf52450981b58e4357e39
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488377
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/logrotate/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Changelog: https://github.com/TerryCavanagh/VVVVVV/releases/tag/2.4.3
 
-diff --git a/pkgs/by-name/lo/logrotate/package.nix b/pkgs/by-name/lo/logrotate/package.nix
-index 7e8139df25aa..b0c08570fc13 100644
---- a/pkgs/by-name/lo/logrotate/package.nix
-+++ b/pkgs/by-name/lo/logrotate/package.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ popt ] ++ lib.optionals aclSupport [ acl ];
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   preCheck = ''
-     sed -i 's#/bin/date#${lib.getExe' coreutils "date"}#' test/*.sh
-     # Exiting with 77 signals that a test is skipped, and we only place it on line 2 because the shebang is on line 1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Resolves https://github.com/NixOS/nixpkgs/issues/425425
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488377
+base-commit: 169bbf0bfcad3beedc46540d09efb92411f8db24
