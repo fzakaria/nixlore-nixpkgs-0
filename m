@@ -1,48 +1,51 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] niri: update repo owner
-Date: Sun, 08 Feb 2026 13:55:39 +0000
-Message-ID: <488340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] niri: update repo owner
+Date: Sun, 08 Feb 2026 13:55:40 +0000
+Message-ID: <488340.patch.f32582e1d58e@nixpkgs.nixlore.dev>
+In-Reply-To: <488340@nixpkgs.nixlore.dev>
+References: <488340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488340/commits/f32582e1d58e3f54d06cab521ba07135612a671a
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the source repo, since it got moved.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488340
-base-commit: 7c33b603fc9baa60caef3d52bf33a6d327a3d3f8
+ pkgs/by-name/ni/niri/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+index e5358ff18462..0013bfceb1de 100644
+--- a/pkgs/by-name/ni/niri/package.nix
++++ b/pkgs/by-name/ni/niri/package.nix
+@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "25.11";
+ 
+   src = fetchFromGitHub {
+-    owner = "YaLTeR";
++    owner = "niri-wm";
+     repo = "niri";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-FC9eYtSmplgxllCX4/3hJq5J3sXWKLSc7at8ZUxycVw=";
+@@ -118,7 +118,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+     # Upstream recommends setting the commit hash manually when in a
+     # build environment where the Git repository is unavailable.
+-    # See https://github.com/YaLTeR/niri/wiki/Packaging-niri#version-string
++    # See https://github.com/niri-wm/niri/wiki/Packaging-niri#version-string
+     NIRI_BUILD_COMMIT = "Nixpkgs";
+   };
+ 
+@@ -133,8 +133,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Scrollable-tiling Wayland compositor";
+-    homepage = "https://github.com/YaLTeR/niri";
+-    changelog = "https://github.com/YaLTeR/niri/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/niri-wm/niri";
++    changelog = "https://github.com/niri-wm/niri/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
+       sodiboo
