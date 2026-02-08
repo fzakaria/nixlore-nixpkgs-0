@@ -1,1580 +1,651 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/24] cdparanoia-iii: rename from cdparanoiaIII
-Date: Sun, 08 Feb 2026 11:06:28 +0000
-Message-ID: <488280.patch.c91601f2abd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] cisco-packet-tracer_{8,9}: rename from ciscoPacketTracer{8,9}
+Date: Sun, 08 Feb 2026 11:06:29 +0000
+Message-ID: <488280.patch.62ad015063ae@nixpkgs.nixlore.dev>
 In-Reply-To: <488280@nixpkgs.nixlore.dev>
 References: <488280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/c91601f2abd77aea5a0e69840454c37f626fb22f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/62ad015063ae5de8c65c8429aff801f2e6a5faf1
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream package name is "cdparanoia III",
-so i converted that into lower-kebap-case for the package name.
+The upstream package name seems to be in Title Case,
+so i converted that to lower-kebap-case to fit package naming conventions.
 ---
- .../by-name/cd/cdparanoia-iii/configure.patch |  22 +
- .../cdparanoia-iii/fix_private_keyword.patch  | 468 ++++++++++++++++++
- pkgs/by-name/cd/cdparanoia-iii/package.nix    | 177 +++++++
- pkgs/by-name/cd/cdparanoia-iii/utils.patch    |  68 +++
- pkgs/by-name/cd/cdparanoiaIII/configure.patch |  22 -
- .../cdparanoiaIII/fix_private_keyword.patch   | 468 ------------------
- pkgs/by-name/cd/cdparanoiaIII/package.nix     | 177 -------
- pkgs/by-name/cd/cdparanoiaIII/utils.patch     |  68 ---
- pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   2 +-
- 10 files changed, 737 insertions(+), 736 deletions(-)
- create mode 100644 pkgs/by-name/cd/cdparanoia-iii/configure.patch
- create mode 100644 pkgs/by-name/cd/cdparanoia-iii/fix_private_keyword.patch
- create mode 100644 pkgs/by-name/cd/cdparanoia-iii/package.nix
- create mode 100644 pkgs/by-name/cd/cdparanoia-iii/utils.patch
- delete mode 100644 pkgs/by-name/cd/cdparanoiaIII/configure.patch
- delete mode 100644 pkgs/by-name/cd/cdparanoiaIII/fix_private_keyword.patch
- delete mode 100644 pkgs/by-name/cd/cdparanoiaIII/package.nix
- delete mode 100644 pkgs/by-name/cd/cdparanoiaIII/utils.patch
+ .../ci/cisco-packet-tracer_8/package.nix      | 202 ++++++++++++++++++
+ .../ci/cisco-packet-tracer_9/package.nix      |  90 ++++++++
+ .../by-name/ci/ciscoPacketTracer8/package.nix | 202 ------------------
+ .../by-name/ci/ciscoPacketTracer9/package.nix |  90 --------
+ pkgs/top-level/aliases.nix                    |   4 +-
+ 5 files changed, 295 insertions(+), 293 deletions(-)
+ create mode 100644 pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
+ create mode 100644 pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
+ delete mode 100644 pkgs/by-name/ci/ciscoPacketTracer8/package.nix
+ delete mode 100644 pkgs/by-name/ci/ciscoPacketTracer9/package.nix
 
-diff --git a/pkgs/by-name/cd/cdparanoia-iii/configure.patch b/pkgs/by-name/cd/cdparanoia-iii/configure.patch
+diff --git a/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
 new file mode 100644
-index 000000000000..81c50cec814a
+index 000000000000..77a74bc27305
 --- /dev/null
-+++ b/pkgs/by-name/cd/cdparanoia-iii/configure.patch
-@@ -0,0 +1,22 @@
-+diff --git a/configure.in b/configure.ac
-+similarity index 90%
-+rename from configure.in
-+rename to configure.ac
-+index 3ad98ca11da..8fad378faf4 100644
-+--- a/configure.in
-++++ b/configure.ac
-+@@ -1,13 +1,8 @@
-+ AC_INIT(interface/interface.c)
-+ 
-+-cp $srcdir/configure.guess $srcdir/config.guess
-+-cp $srcdir/configure.sub $srcdir/config.sub
-+-
-+ AC_CANONICAL_HOST
-+ 
-+-if test -z "$CC"; then
-+-	AC_PROG_CC	
-+-fi
-++AC_PROG_CC
-+ AC_PROG_RANLIB
-+ AC_CHECK_PROG(AR,ar,ar)
-+ AC_CHECK_PROG(INSTALL,install,install)
-diff --git a/pkgs/by-name/cd/cdparanoia-iii/fix_private_keyword.patch b/pkgs/by-name/cd/cdparanoia-iii/fix_private_keyword.patch
-new file mode 100644
-index 000000000000..3e9cbe2bd8c2
---- /dev/null
-+++ b/pkgs/by-name/cd/cdparanoia-iii/fix_private_keyword.patch
-@@ -0,0 +1,468 @@
-+--- cdparanoia-III-10.2/interface/cdda_interface.h	(revision 15337)
-++++ cdparanoia-III-10.2/interface/cdda_interface.h	(revision 15338)
-+@@ -85,5 +85,5 @@
-+   int is_mmc;
-+ 
-+-  cdda_private_data_t *private;
-++  cdda_private_data_t *private_data;
-+   void         *reserved;
-+   unsigned char inqbytes[4];
-+--- cdparanoia-III-10.2/interface/cooked_interface.c	(revision 15337)
-++++ cdparanoia-III-10.2/interface/cooked_interface.c	(revision 15338)
-+@@ -14,11 +14,11 @@
-+   struct timespec tv1;
-+   struct timespec tv2;
-+-  int ret1=clock_gettime(d->private->clock,&tv1);
-++  int ret1=clock_gettime(d->private_data->clock,&tv1);
-+   int ret2=ioctl(fd, command,arg);
-+-  int ret3=clock_gettime(d->private->clock,&tv2);
-++  int ret3=clock_gettime(d->private_data->clock,&tv2);
-+   if(ret1<0 || ret3<0){
-+-    d->private->last_milliseconds=-1;
-++    d->private_data->last_milliseconds=-1;
-+   }else{
-+-    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
-++    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
-+   }
-+   return ret2;
-+--- cdparanoia-III-10.2/interface/interface.c	(revision 15337)
-++++ cdparanoia-III-10.2/interface/interface.c	(revision 15338)
-+@@ -40,7 +40,7 @@
-+     if(d->cdda_fd!=-1)close(d->cdda_fd);
-+     if(d->ioctl_fd!=-1 && d->ioctl_fd!=d->cdda_fd)close(d->ioctl_fd);
-+-    if(d->private){
-+-      if(d->private->sg_hd)free(d->private->sg_hd);
-+-      free(d->private);
-++    if(d->private_data){
-++      if(d->private_data->sg_hd)free(d->private_data->sg_hd);
-++      free(d->private_data);
-+     }
-+ 
-+@@ -128,5 +128,5 @@
-+       }	
-+     }
-+-    if(ms)*ms=d->private->last_milliseconds;
-++    if(ms)*ms=d->private_data->last_milliseconds;
-+     return(sectors);
-+   }
-+--- cdparanoia-III-10.2/interface/scan_devices.c	(revision 15337)
-++++ cdparanoia-III-10.2/interface/scan_devices.c	(revision 15338)
-+@@ -265,9 +265,9 @@
-+   d->bigendianp=-1; /* We don't know yet... */
-+   d->nsectors=-1;
-+-  d->private=calloc(1,sizeof(*d->private));
-++  d->private_data=calloc(1,sizeof(*d->private_data));
-+   {
-+     /* goddamnit */
-+     struct timespec tv;
-+-    d->private->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
-++    d->private_data->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
-+   }
-+   idmessage(messagedest,messages,"\t\tCDROM sensed: %s\n",description);
-+@@ -675,13 +675,13 @@
-+   d->nsectors=-1;
-+   d->messagedest = messagedest;
-+-  d->private=calloc(1,sizeof(*d->private));
-++  d->private_data=calloc(1,sizeof(*d->private_data));
-+   {
-+     /* goddamnit */
-+     struct timespec tv;
-+-    d->private->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
-++    d->private_data->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
-+   }
-+   if(use_sgio){
-+     d->interface=SGIO_SCSI;
-+-    d->private->sg_buffer=(unsigned char *)(d->private->sg_hd=malloc(MAX_BIG_BUFF_SIZE));
-++    d->private_data->sg_buffer=(unsigned char *)(d->private_data->sg_hd=malloc(MAX_BIG_BUFF_SIZE));
-+     g_fd=d->cdda_fd=dup(d->ioctl_fd);
-+   }else{
-+@@ -697,6 +697,6 @@
-+ 
-+     /* malloc our big buffer for scsi commands */
-+-    d->private->sg_hd=malloc(MAX_BIG_BUFF_SIZE);
-+-    d->private->sg_buffer=((unsigned char *)d->private->sg_hd)+SG_OFF;
-++    d->private_data->sg_hd=malloc(MAX_BIG_BUFF_SIZE);
-++    d->private_data->sg_buffer=((unsigned char *)d->private_data->sg_hd)+SG_OFF;
-+   }
-+ 
-+@@ -773,7 +773,7 @@
-+   if(g_fd!=-1)close(g_fd);
-+   if(d){
-+-    if(d->private){
-+-      if(d->private->sg_hd)free(d->private->sg_hd);
-+-      free(d->private);
-++    if(d->private_data){
-++      if(d->private_data->sg_hd)free(d->private_data->sg_hd);
-++      free(d->private_data);
-+     }
-+     free(d);
-+@@ -822,5 +822,5 @@
-+   d->bigendianp=-1; /* We don't know yet... */
-+   d->nsectors=-1;
-+-  d->private=calloc(1,sizeof(*d->private));
-++  d->private_data=calloc(1,sizeof(*d->private_data));
-+   d->drive_model=copystring("File based test interface");
-+   idmessage(messagedest,messages,"\t\tCDROM sensed: %s\n",d->drive_model);
-+--- cdparanoia-III-10.2/interface/scsi_interface.c	(revision 15337)
-++++ cdparanoia-III-10.2/interface/scsi_interface.c	(revision 15338)
-+@@ -16,11 +16,11 @@
-+   struct timespec tv1;
-+   struct timespec tv2;
-+-  int ret1=clock_gettime(d->private->clock,&tv1);
-++  int ret1=clock_gettime(d->private_data->clock,&tv1);
-+   int ret2=ioctl(fd, command,arg);
-+-  int ret3=clock_gettime(d->private->clock,&tv2);
-++  int ret3=clock_gettime(d->private_data->clock,&tv2);
-+   if(ret1<0 || ret3<0){
-+-    d->private->last_milliseconds=-1;
-++    d->private_data->last_milliseconds=-1;
-+   }else{
-+-    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
-++    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
-+   }
-+   return ret2;
-+@@ -97,5 +97,5 @@
-+   fd_set fdset;
-+   struct timeval tv;
-+-  struct sg_header *sg_hd=d->private->sg_hd;
-++  struct sg_header *sg_hd=d->private_data->sg_hd;
-+   int flag=0;
-+ 
-+@@ -186,5 +186,5 @@
-+   int tret1,tret2;
-+   int status = 0;
-+-  struct sg_header *sg_hd=d->private->sg_hd;
-++  struct sg_header *sg_hd=d->private_data->sg_hd;
-+   long writebytes=SG_OFF+cmd_len+in_size;
-+ 
-+@@ -196,5 +196,5 @@
-+   memset(sg_hd,0,sizeof(sg_hd)); 
-+   memset(sense_buffer,0,SG_MAX_SENSE); 
-+-  memcpy(d->private->sg_buffer,cmd,cmd_len+in_size);
-++  memcpy(d->private_data->sg_buffer,cmd,cmd_len+in_size);
-+   sg_hd->twelve_byte = cmd_len == 12;
-+   sg_hd->result = 0;
-+@@ -210,5 +210,5 @@
-+ 
-+   if(bytecheck && out_size>in_size){
-+-    memset(d->private->sg_buffer+cmd_len+in_size,bytefill,out_size-in_size); 
-++    memset(d->private_data->sg_buffer+cmd_len+in_size,bytefill,out_size-in_size); 
-+     /* the size does not remove cmd_len due to the way the kernel
-+        driver copies buffers */
-+@@ -244,5 +244,5 @@
-+ 
-+   sigprocmask (SIG_BLOCK, &(d->sigset), NULL );
-+-  tret1=clock_gettime(d->private->clock,&tv1);  
-++  tret1=clock_gettime(d->private_data->clock,&tv1);  
-+   errno=0;
-+   status = write(d->cdda_fd, sg_hd, writebytes );
-+@@ -290,5 +290,5 @@
-+   }
-+ 
-+-  tret2=clock_gettime(d->private->clock,&tv2);  
-++  tret2=clock_gettime(d->private_data->clock,&tv2);  
-+   errno=0;
-+   status = read(d->cdda_fd, sg_hd, SG_OFF + out_size);
-+@@ -314,5 +314,5 @@
-+     long i,flag=0;
-+     for(i=in_size;i<out_size;i++)
-+-      if(d->private->sg_buffer[i]!=bytefill){
-++      if(d->private_data->sg_buffer[i]!=bytefill){
-+ 	flag=1;
-+ 	break;
-+@@ -327,7 +327,7 @@
-+   errno=0;
-+   if(tret1<0 || tret2<0){
-+-    d->private->last_milliseconds=-1;
-++    d->private_data->last_milliseconds=-1;
-+   }else{
-+-    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000 + (tv2.tv_nsec-tv1.tv_nsec)/1000000;
-++    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000 + (tv2.tv_nsec-tv1.tv_nsec)/1000000;
-+   }
-+   return(0);
-+@@ -348,5 +348,5 @@
-+   memset(&hdr,0,sizeof(hdr));
-+   memset(sense,0,sizeof(sense));
-+-  memcpy(d->private->sg_buffer,cmd+cmd_len,in_size);
-++  memcpy(d->private_data->sg_buffer,cmd+cmd_len,in_size);
-+ 
-+   hdr.cmdp = cmd;
-+@@ -356,5 +356,5 @@
-+   hdr.timeout = 50000;
-+   hdr.interface_id = 'S';
-+-  hdr.dxferp =  d->private->sg_buffer;
-++  hdr.dxferp =  d->private_data->sg_buffer;
-+   hdr.flags = SG_FLAG_DIRECT_IO;  /* direct IO if we can get it */
-+ 
-+@@ -401,5 +401,5 @@
-+     long i,flag=0;
-+     for(i=in_size;i<out_size;i++)
-+-      if(d->private->sg_buffer[i]!=bytefill){
-++      if(d->private_data->sg_buffer[i]!=bytefill){
-+ 	flag=1;
-+ 	break;
-+@@ -413,5 +413,5 @@
-+ 
-+   /* Can't rely on .duration because we can't be certain kernel has HZ set to something useful */
-+-  /* d->private->last_milliseconds = hdr.duration; */
-++  /* d->private_data->last_milliseconds = hdr.duration; */
-+ 
-+   errno = 0;
-+@@ -446,7 +446,7 @@
-+   handle_scsi_cmd(d, cmd, 6, 0, 56, 0,0, sense);
-+ 
-+-  key = d->private->sg_buffer[2] & 0xf;
-+-  ASC = d->private->sg_buffer[12];
-+-  ASCQ = d->private->sg_buffer[13];
-++  key = d->private_data->sg_buffer[2] & 0xf;
-++  ASC = d->private_data->sg_buffer[12];
-++  ASCQ = d->private_data->sg_buffer[13];
-+   
-+   if(key == 2 && ASC == 4 && ASCQ == 1) return 0;
-+@@ -493,5 +493,5 @@
-+ 
-+   {
-+-    unsigned char *b=d->private->sg_buffer;
-++    unsigned char *b=d->private_data->sg_buffer;
-+     if(b[0])return(1); /* Handles only up to 256 bytes */
-+     if(b[6])return(1); /* Handles only up to 256 bytes */
-+@@ -605,6 +605,6 @@
-+   if(mode_sense(d,12,0x01))return(-1);
-+ 
-+-  d->orgdens = d->private->sg_buffer[4];
-+-  return(d->orgsize = ((int)(d->private->sg_buffer[10])<<8)+d->private->sg_buffer[11]);
-++  d->orgdens = d->private_data->sg_buffer[4];
-++  return(d->orgsize = ((int)(d->private_data->sg_buffer[10])<<8)+d->private_data->sg_buffer[11]);
-+ }
-+ 
-+@@ -665,6 +665,6 @@
-+   }
-+ 
-+-  first=d->private->sg_buffer[2];
-+-  last=d->private->sg_buffer[3];
-++  first=d->private_data->sg_buffer[2];
-++  last=d->private_data->sg_buffer[3];
-+   tracks=last-first+1;
-+ 
-+@@ -684,5 +684,5 @@
-+     }
-+     {
-+-      scsi_TOC *toc=(scsi_TOC *)(d->private->sg_buffer+4);
-++      scsi_TOC *toc=(scsi_TOC *)(d->private_data->sg_buffer+4);
-+ 
-+       d->disc_toc[i-first].bFlags=toc->bFlags;
-+@@ -705,5 +705,5 @@
-+   }
-+   {
-+-    scsi_TOC *toc=(scsi_TOC *)(d->private->sg_buffer+4);
-++    scsi_TOC *toc=(scsi_TOC *)(d->private_data->sg_buffer+4);
-+     
-+     d->disc_toc[i-first].bFlags=toc->bFlags;
-+@@ -739,5 +739,5 @@
-+ 
-+   /* copy to our structure and convert start sector */
-+-  tracks = d->private->sg_buffer[1];
-++  tracks = d->private_data->sg_buffer[1];
-+   if (tracks > MAXTRK) {
-+     cderror(d,"003: CDROM reporting illegal number of tracks\n");
-+@@ -755,31 +755,31 @@
-+     }
-+     
-+-    d->disc_toc[i].bFlags = d->private->sg_buffer[10];
-++    d->disc_toc[i].bFlags = d->private_data->sg_buffer[10];
-+     d->disc_toc[i].bTrack = i + 1;
-+ 
-+     d->disc_toc[i].dwStartSector= d->adjust_ssize * 
-+-	(((signed char)(d->private->sg_buffer[2])<<24) | 
-+-	 (d->private->sg_buffer[3]<<16)|
-+-	 (d->private->sg_buffer[4]<<8)|
-+-	 (d->private->sg_buffer[5]));
-++	(((signed char)(d->private_data->sg_buffer[2])<<24) | 
-++	 (d->private_data->sg_buffer[3]<<16)|
-++	 (d->private_data->sg_buffer[4]<<8)|
-++	 (d->private_data->sg_buffer[5]));
-+   }
-+ 
-+   d->disc_toc[i].bFlags = 0;
-+   d->disc_toc[i].bTrack = i + 1;
-+-  memcpy (&foo, d->private->sg_buffer+2, 4);
-+-  memcpy (&bar, d->private->sg_buffer+6, 4);
-++  memcpy (&foo, d->private_data->sg_buffer+2, 4);
-++  memcpy (&bar, d->private_data->sg_buffer+6, 4);
-+   d->disc_toc[i].dwStartSector = d->adjust_ssize * (be32_to_cpu(foo) +
-+ 						    be32_to_cpu(bar));
-+ 
-+   d->disc_toc[i].dwStartSector= d->adjust_ssize * 
-+-    ((((signed char)(d->private->sg_buffer[2])<<24) | 
-+-      (d->private->sg_buffer[3]<<16)|
-+-      (d->private->sg_buffer[4]<<8)|
-+-      (d->private->sg_buffer[5]))+
-++    ((((signed char)(d->private_data->sg_buffer[2])<<24) | 
-++      (d->private_data->sg_buffer[3]<<16)|
-++      (d->private_data->sg_buffer[4]<<8)|
-++      (d->private_data->sg_buffer[5]))+
-+      
-+-     ((((signed char)(d->private->sg_buffer[6])<<24) | 
-+-       (d->private->sg_buffer[7]<<16)|
-+-       (d->private->sg_buffer[8]<<8)|
-+-       (d->private->sg_buffer[9]))));
-++     ((((signed char)(d->private_data->sg_buffer[6])<<24) | 
-++       (d->private_data->sg_buffer[7]<<16)|
-++       (d->private_data->sg_buffer[8]<<8)|
-++       (d->private_data->sg_buffer[9]))));
-+ 
-+ 
-+@@ -818,5 +818,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -837,5 +837,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -855,5 +855,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -873,5 +873,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -891,5 +891,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -909,5 +909,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -923,5 +923,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -937,5 +937,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -951,5 +951,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -965,5 +965,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -979,5 +979,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -993,5 +993,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -1027,5 +1027,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -1040,5 +1040,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -1053,5 +1053,5 @@
-+   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
-+     return(ret);
-+-  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-++  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
-+   return(0);
-+ }
-+@@ -1276,5 +1276,5 @@
-+   long i;
-+   for(i=2351;i>=0;i--)
-+-    if(d->private->sg_buffer[i]!=(unsigned char)'\177')
-++    if(d->private_data->sg_buffer[i]!=(unsigned char)'\177')
-+       return(((i+3)>>2)<<2);
-+ 
-+@@ -1285,5 +1285,5 @@
-+   long i,flag=0;
-+   for(i=0;i<2352;i++)
-+-    if(d->private->sg_buffer[i]!=0){
-++    if(d->private_data->sg_buffer[i]!=0){
-+       flag=1;
-+       break;
-+@@ -1622,5 +1622,5 @@
-+   if(mode_sense(d,22,0x2A)==0){
-+   
-+-    b=d->private->sg_buffer;
-++    b=d->private_data->sg_buffer;
-+     b+=b[3]+4;
-+     
-+@@ -1670,5 +1670,5 @@
-+     return(NULL);
-+   }
-+-  return (d->private->sg_buffer);
-++  return (d->private_data->sg_buffer);
-+ }
-+ 
-+@@ -1726,6 +1726,6 @@
-+ 
-+   d->error_retry=1;
-+-  d->private->sg_hd=realloc(d->private->sg_hd,d->nsectors*CD_FRAMESIZE_RAW + SG_OFF + 128);
-+-  d->private->sg_buffer=((unsigned char *)d->private->sg_hd)+SG_OFF;
-++  d->private_data->sg_hd=realloc(d->private_data->sg_hd,d->nsectors*CD_FRAMESIZE_RAW + SG_OFF + 128);
-++  d->private_data->sg_buffer=((unsigned char *)d->private_data->sg_hd)+SG_OFF;
-+   d->report_all=1;
-+   return(0);
-+--- cdparanoia-III-10.2/interface/test_interface.c	(revision 15337)
-++++ cdparanoia-III-10.2/interface/test_interface.c	(revision 15338)
-+@@ -67,7 +67,7 @@
-+ 
-+   if(begin<lastread)
-+-    d->private->last_milliseconds=20;
-++    d->private_data->last_milliseconds=20;
-+   else
-+-    d->private->last_milliseconds=sectors;
-++    d->private_data->last_milliseconds=sectors;
-+ 
-+ #ifdef CDDA_TEST_UNDERRUN
-diff --git a/pkgs/by-name/cd/cdparanoia-iii/package.nix b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-new file mode 100644
-index 000000000000..39d5bfb97b32
---- /dev/null
-+++ b/pkgs/by-name/cd/cdparanoia-iii/package.nix
-@@ -0,0 +1,177 @@
++++ b/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
+@@ -0,0 +1,202 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  fetchpatch,
-+  updateAutotoolsGnuConfigScriptsHook,
-+  autoreconfHook,
-+  freebsd,
++  stdenvNoCC,
++  requireFile,
++  autoPatchelfHook,
++  dpkg,
++  makeWrapper,
++  alsa-lib,
++  dbus,
++  expat,
++  fontconfig,
++  glib,
++  libdrm,
++  libglvnd,
++  libpulseaudio,
++  libudev0-shim,
++  libxkbcommon,
++  libxml2_13,
++  libxslt,
++  nspr,
++  nss,
++  wayland,
++  libxcb-wm,
++  libxcb-render-util,
++  libxcb-keysyms,
++  libxcb-image,
++  libxtst,
++  libxscrnsaver,
++  libxrender,
++  libxrandr,
++  libxi,
++  libxfixes,
++  libxext,
++  libxdamage,
++  libxcursor,
++  libxcomposite,
++  libx11,
++  libsm,
++  libice,
++  libxcb,
++  buildFHSEnv,
++  copyDesktopItems,
++  makeDesktopItem,
++  libsForQt5,
++  version ? "8.2.2",
++  packetTracerSource ? null,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cdparanoia-iii";
-+  version = "10.2";
-+
-+  src = fetchurl {
-+    url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
-+    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
++let
++  hashes = {
++    "8.2.0" = "sha256-GxmIXVn2Ew7lVBT7AuIRoXc0YGids4v9Gsfw1FEX7RY=";
++    "8.2.1" = "sha256-QoM4rDKkdNTJ6TBDPCAs+l17JLnspQFlly9B60hOB7o=";
++    "8.2.2" = "sha256-bNK4iR35LSyti2/cR0gPwIneCFxPP+leuA1UUKKn9y0=";
++  };
++  names = {
++    "8.2.0" = "CiscoPacketTracer_820_Ubuntu_64bit.deb";
++    "8.2.1" = "CiscoPacketTracer_821_Ubuntu_64bit.deb";
++    "8.2.2" = "CiscoPacketTracer822_amd64_signed.deb";
 +  };
 +
-+  patches =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      (fetchpatch {
-+        url = "https://github.com/macports/macports-ports/raw/c8e15973bc3c1e1ab371bc0ee2de14209e639f17/audio/cdparanoia/files/osx_interface.patch";
-+        hash = "sha256-9p4+9dRvqLHkpR0RWLQcNL1m7fb7L6r+c9Q2tt4jh0U=";
-+        # Our configure patch will subsume it, but we want our configure
-+        # patch to be used on all platforms so we cannot just start where
-+        # this leaves off.
-+        excludes = [ "configure.in" ];
-+      })
-+      (fetchurl {
-+        url = "https://trac.macports.org/export/70964/trunk/dports/audio/cdparanoia/files/patch-paranoia_paranoia.c.10.4.diff";
-+        hash = "sha256-TW1RkJ0bKaPIrDSfUTKorNlmKDVRF++z8ZJAjSzEgp4=";
-+      })
-+      # add missing include files needed for function prototypes
-+      (fetchpatch {
-+        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-include.patch";
-+        hash = "sha256-6a/u4b8/H/4XjyFup23xySgyAI9SMVMom4PLvH8KzhE=";
-+      })
-+    ]
-+    ++ [
-+      # Has to come after darwin patches and before freebsd patches
-+      ./fix_private_keyword.patch
-+      # Order does not matter
-+      ./configure.patch
-+      # labs for long
-+      (fetchpatch {
-+        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-labs.patch";
-+        hash = "sha256-BMMQ5bbPP3eevuwWUVjQCtRBiWbkAHD+O0C0fp+BPaw=";
-+      })
-+      # use "%s" for passing a buffer to fprintf
-+      (fetchpatch {
-+        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-fprintf.patch";
-+        hash = "sha256-2dJl16p+f5l3wxVOJhsuLiQ9a4prq7jsRZP8/ygEae4=";
-+      })
-+      # add support for IDE4-9
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/optical-media-team/cdparanoia/-/raw/bbf353721834b3784ccc0fd54a36a6b25181f5a4/debian/patches/02-ide-devices.patch";
-+        hash = "sha256-S6OzftUIPPq9JHsoAE2K51ltsI1WkVaQrpgCjgm5AG4=";
-+      })
-+      # check buffer is non-null before dereferencing
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/optical-media-team/cdparanoia/-/raw/f7bab3024c5576da1fdb7497abbd6abc8959a98c/debian/patches/04-endian.patch";
-+        hash = "sha256-krfprwls0L3hsNfoj2j69J5k1RTKEQtzE0fLYG9EJKo=";
-+      })
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
-+    ++ [
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
-+        hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_scan__devices.c";
-+        hash = "sha256-UD7SXeypF3bAqT7Y24UOrGZNaD8ZmpS2V7XQU+3VKXk=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<private\>/private_data/g' $out
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_cdda__interface.h";
-+        hash = "sha256-JL4qe4LwmNp2jQFqTvyRjc6bixGqYr6BZmqsYIY9xhw=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_common__interface.c";
-+        hash = "sha256-vw0oFM6w15YBaAK01FwVcSN+oztSfo5jL6OlGy0iWBg=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_cooked__interface.c";
-+        hash = "sha256-g39dhxb8+K9BIb2/5cmkQ9GYjg4gDjj6sv+dXx93kQ4=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_interface.c";
-+        hash = "sha256-LMWfbqLjbQM3L4H3orAxyyAHf1hVtFwfmZY8NmBLKzs=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<private\>/private_data/g' $out
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_scsi__interface.c";
-+        hash = "sha256-dx6YCWW8J0e455phaYDUMiOCvp4DsfINjSEiEfnHaNI=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<private\>/private_data/g' $out
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-Makefile.in";
-+        hash = "sha256-Wje2d58xrSWHJNktQRHcNSbh5yh6vMtpgc/3G4D1vrI=";
-+        extraPrefix = "";
-+        postFetch = ''
-+          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
-+        '';
-+      })
++  unwrapped = stdenvNoCC.mkDerivation {
++    name = "cisco-packet-tracer-unwrapped";
++    inherit version;
++
++    src =
++      if (packetTracerSource != null) then
++        packetTracerSource
++      else
++        requireFile {
++          name = names.${version};
++          hash = hashes.${version};
++          url = "https://www.netacad.com";
++        };
++
++    nativeBuildInputs = [
++      autoPatchelfHook
++      dpkg
++      makeWrapper
 +    ];
++
++    buildInputs = [
++      alsa-lib
++      dbus
++      expat
++      fontconfig
++      glib
++      libdrm
++      libglvnd
++      libpulseaudio
++      libudev0-shim
++      libxkbcommon
++      libxml2_13
++      libxslt
++      nspr
++      nss
++      wayland
++      libice
++      libsm
++      libx11
++      libxscrnsaver
++      libxcomposite
++      libxcursor
++      libxdamage
++      libxext
++      libxfixes
++      libxi
++      libxrandr
++      libxrender
++      libxtst
++      libxcb
++      libxcb-image
++      libxcb-keysyms
++      libxcb-render-util
++      libxcb-wm
++    ];
++
++    unpackPhase = ''
++      runHook preUnpack
++
++      dpkg-deb -x $src $out
++      chmod 755 "$out"
++
++      runHook postUnpack
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer8" \
++        --set QT_QPA_PLATFORM xcb \
++        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
++
++      runHook postInstall
++    '';
++  };
++
++  fhs-env = buildFHSEnv {
++    name = "cisco-packet-tracer-fhs-env";
++    runScript = lib.getExe' unwrapped "packettracer8";
++    targetPkgs = _: [ libudev0-shim ];
++  };
++in
++
++stdenvNoCC.mkDerivation {
++  pname = "cisco-packet-tracer";
++  inherit version;
++
++  dontUnpack = true;
 +
 +  nativeBuildInputs = [
-+    updateAutotoolsGnuConfigScriptsHook
-+    autoreconfHook
++    copyDesktopItems
 +  ];
 +
-+  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    # cdparanoia shipped headers have #include <libcam.h>
-+    # (it is part of the freebsd base system so this is reasonable
-+    # but we want to keep the default freebsd libs, freebsd.libc, small)
-+    freebsd.libcam
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    ln -s ${fhs-env}/bin/${fhs-env.name} $out/bin/packettracer8
++
++    mkdir -p $out/share/icons/hicolor/48x48/apps
++    ln -s ${unwrapped}/opt/pt/art/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-8.png
++    ln -s ${unwrapped}/usr/share/icons/gnome/48x48/mimetypes $out/share/icons/hicolor/48x48/mimetypes
++    ln -s ${unwrapped}/usr/share/mime $out/share/mime
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "cisco-pt8.desktop";
++      desktopName = "Cisco Packet Tracer 8";
++      icon = "cisco-packet-tracer-8";
++      exec = "packettracer8 %f";
++      mimeTypes = [
++        "application/x-pkt"
++        "application/x-pka"
++        "application/x-pkz"
++        "application/x-pksz"
++        "application/x-pks"
++      ];
++    })
 +  ];
-+
-+  env =
-+    lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
-+      NIX_LDFLAGS = "-lcam";
-+    }
-+    // {
-+      BSD_INSTALL_PROGRAM = "install";
-+      BSD_INSTALL_LIB = "install";
-+    };
-+
-+  # Build system reuses the same object file names for shared and static
-+  # library. Occasionally fails in the middle:
-+  #    gcc -O2 -fsigned-char -g -O2 -c scan_devices.c
-+  #    rm  -f *.o core *~ *.out
-+  #    gcc -O2 -fsigned-char -g -O2 -fpic -c scan_devices.c
-+  #    gcc -fpic -shared -o libcdda_interface.so.0.10.2 ... scan_devices.o ...
-+  #    scan_devices.o: file not recognized: file format not recognized
-+  enableParallelBuilding = false;
 +
 +  meta = {
-+    homepage = "https://xiph.org/paranoia";
-+    description = "Tool and library for reading digital audio from CDs";
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      lgpl21Plus
++    description = "Network simulation tool from Cisco";
++    homepage = "https://www.netacad.com/courses/packet-tracer";
++    license = lib.licenses.unfree;
++    mainProgram = "packettracer8";
++    maintainers = with lib.maintainers; [
++      gepbird
 +    ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "cdparanoia";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    knownVulnerabilities = [
++      ''
++        Cisco Packet Tracer 8 ships with qt5 qtwebengine.
++
++        ${lib.head libsForQt5.qtwebengine.meta.knownVulnerabilities}
++      ''
++    ];
 +  };
-+})
-diff --git a/pkgs/by-name/cd/cdparanoia-iii/utils.patch b/pkgs/by-name/cd/cdparanoia-iii/utils.patch
++}
+diff --git a/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
 new file mode 100644
-index 000000000000..338e5303dcd0
+index 000000000000..8fc360fef57a
 --- /dev/null
-+++ b/pkgs/by-name/cd/cdparanoia-iii/utils.patch
-@@ -0,0 +1,68 @@
-+diff --git cdparanoia-III-10.2/interface/utils.h cdparanoia-III-10.2/interface/utils.h
-+index c9647da..68c1a3a 100644
-+--- cdparanoia-III-10.2/interface/utils.h
-++++ cdparanoia-III-10.2/interface/utils.h
-+@@ -1,4 +1,6 @@
-+-#include <endian.h>
-++#include <unistd.h>
-++#include <stdint.h>
-++#include <stdlib.h>
-+ #include <stdio.h>
-+ #include <errno.h>
-+ #include <string.h>
-+@@ -14,15 +16,15 @@ static inline int bigendianp(void){
-+ }
-+ 
-+ static inline int32_t swap32(int32_t x){
-+-  return((((u_int32_t)x & 0x000000ffU) << 24) | 
-+-	 (((u_int32_t)x & 0x0000ff00U) <<  8) | 
-+-	 (((u_int32_t)x & 0x00ff0000U) >>  8) | 
-+-	 (((u_int32_t)x & 0xff000000U) >> 24));
-++  return((((uint32_t)x & 0x000000ffU) << 24) | 
-++	 (((uint32_t)x & 0x0000ff00U) <<  8) | 
-++	 (((uint32_t)x & 0x00ff0000U) >>  8) | 
-++	 (((uint32_t)x & 0xff000000U) >> 24));
-+ }
-+ 
-+ static inline int16_t swap16(int16_t x){
-+-  return((((u_int16_t)x & 0x00ffU) <<  8) | 
-+-	 (((u_int16_t)x & 0xff00U) >>  8));
-++  return((((uint16_t)x & 0x00ffU) <<  8) | 
-++	 (((uint16_t)x & 0xff00U) >>  8));
-+ }
-+ 
-+ #if BYTE_ORDER == LITTLE_ENDIAN
-+diff --git cdparanoia-III-10.2/utils.h cdparanoia-III-10.2/utils.h
-+index 10dce58..6211ce3 100644
-+--- cdparanoia-III-10.2/utils.h
-++++ cdparanoia-III-10.2/utils.h
-+@@ -1,5 +1,6 @@
-++#include <unistd.h>
-++#include <stdint.h>
-+ #include <stdlib.h>
-+-#include <endian.h>
-+ #include <stdio.h>
-+ #include <errno.h>
-+ #include <string.h>
-+@@ -18,15 +19,15 @@ static inline int bigendianp(void){
-+ }
-+ 
-+ static inline int32_t swap32(int32_t x){
-+-  return((((u_int32_t)x & 0x000000ffU) << 24) | 
-+-	 (((u_int32_t)x & 0x0000ff00U) <<  8) | 
-+-	 (((u_int32_t)x & 0x00ff0000U) >>  8) | 
-+-	 (((u_int32_t)x & 0xff000000U) >> 24));
-++  return((((uint32_t)x & 0x000000ffU) << 24) | 
-++	 (((uint32_t)x & 0x0000ff00U) <<  8) | 
-++	 (((uint32_t)x & 0x00ff0000U) >>  8) | 
-++	 (((uint32_t)x & 0xff000000U) >> 24));
-+ }
-+ 
-+ static inline int16_t swap16(int16_t x){
-+-  return((((u_int16_t)x & 0x00ffU) <<  8) | 
-+-	 (((u_int16_t)x & 0xff00U) >>  8));
-++  return((((uint16_t)x & 0x00ffU) <<  8) | 
-++	 (((uint16_t)x & 0xff00U) >>  8));
-+ }
-+ 
-+ #if BYTE_ORDER == LITTLE_ENDIAN
-diff --git a/pkgs/by-name/cd/cdparanoiaIII/configure.patch b/pkgs/by-name/cd/cdparanoiaIII/configure.patch
++++ b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
+@@ -0,0 +1,90 @@
++{
++  appimageTools,
++  dpkg,
++  lib,
++  libpng,
++  libxkbfile,
++  requireFile,
++  stdenvNoCC,
++  version ? "9.0.0",
++}:
++
++let
++  appimage = stdenvNoCC.mkDerivation {
++    pname = "cisco-packet-tracer-appimage";
++    inherit version;
++
++    src =
++      let
++        sources = {
++          "9.0.0" = {
++            name = "CiscoPacketTracer_900_Ubuntu_64bit.deb";
++            hash = "sha256-3ZrA1Mf8N9y2j2J/18fm+m1CAMFEklJuVhi5vRcu2SA=";
++          };
++        };
++      in
++      requireFile {
++        inherit (sources."${version}") name hash;
++        url = "https://www.netacad.com/resources/lab-downloads";
++      };
++
++    nativeBuildInputs = [
++      dpkg
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      cp opt/pt/packettracer.AppImage $out
++
++      runHook postInstall
++    '';
++  };
++
++in
++appimageTools.wrapType2 rec {
++  pname = "cisco-packet-tracer";
++  inherit version;
++
++  src = appimage;
++
++  extraPkgs = _: [
++    libpng
++    libxkbfile
++  ];
++
++  extraBwrapArgs = [
++    # fixes launch on wayland when the user sets QT_QPA_PLATFORM=wayland:
++    # "Fatal: This application failed to start because no Qt platform plugin could be initialized."
++    "--setenv QT_QPA_PLATFORM xcb"
++  ];
++
++  extraInstallCommands =
++    let
++      contents = appimageTools.extract { inherit pname version src; };
++    in
++    ''
++      mv $out/bin/${pname} $out/bin/packettracer9
++
++      install -Dm444 ${contents}/CiscoPacketTracer-9.0.0.desktop $out/share/applications/cisco-packet-tracer-9.desktop
++      install -Dm444 ${contents}/CiscoPacketTracerPtsa-9.0.0.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
++      substituteInPlace $out/share/applications/* \
++        --replace-fail "Exec=@EXEC_PATH@" "Exec=packettracer9" \
++        --replace-fail "Icon=app" "Icon=cisco-packet-tracer-9"
++
++      install -Dm444 ${contents}/usr/share/icons/hicolor/48x48/apps/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-9.png
++      cp -r ${contents}/usr/share/icons/gnome/48x48/mimetypes $out/share/icons/hicolor/48x48/
++    '';
++
++  meta = {
++    description = "Network simulation tool from Cisco";
++    homepage = "https://www.netacad.com/courses/packet-tracer";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      gepbird
++    ];
++    mainProgram = "packettracer9";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
 deleted file mode 100644
-index 81c50cec814a..000000000000
---- a/pkgs/by-name/cd/cdparanoiaIII/configure.patch
+index acae24140b3d..000000000000
+--- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/configure.in b/configure.ac
--similarity index 90%
--rename from configure.in
--rename to configure.ac
--index 3ad98ca11da..8fad378faf4 100644
----- a/configure.in
--+++ b/configure.ac
--@@ -1,13 +1,8 @@
-- AC_INIT(interface/interface.c)
-- 
---cp $srcdir/configure.guess $srcdir/config.guess
---cp $srcdir/configure.sub $srcdir/config.sub
---
-- AC_CANONICAL_HOST
-- 
---if test -z "$CC"; then
---	AC_PROG_CC	
---fi
--+AC_PROG_CC
-- AC_PROG_RANLIB
-- AC_CHECK_PROG(AR,ar,ar)
-- AC_CHECK_PROG(INSTALL,install,install)
-diff --git a/pkgs/by-name/cd/cdparanoiaIII/fix_private_keyword.patch b/pkgs/by-name/cd/cdparanoiaIII/fix_private_keyword.patch
-deleted file mode 100644
-index 3e9cbe2bd8c2..000000000000
---- a/pkgs/by-name/cd/cdparanoiaIII/fix_private_keyword.patch
-+++ /dev/null
-@@ -1,468 +0,0 @@
----- cdparanoia-III-10.2/interface/cdda_interface.h	(revision 15337)
--+++ cdparanoia-III-10.2/interface/cdda_interface.h	(revision 15338)
--@@ -85,5 +85,5 @@
--   int is_mmc;
-- 
---  cdda_private_data_t *private;
--+  cdda_private_data_t *private_data;
--   void         *reserved;
--   unsigned char inqbytes[4];
----- cdparanoia-III-10.2/interface/cooked_interface.c	(revision 15337)
--+++ cdparanoia-III-10.2/interface/cooked_interface.c	(revision 15338)
--@@ -14,11 +14,11 @@
--   struct timespec tv1;
--   struct timespec tv2;
---  int ret1=clock_gettime(d->private->clock,&tv1);
--+  int ret1=clock_gettime(d->private_data->clock,&tv1);
--   int ret2=ioctl(fd, command,arg);
---  int ret3=clock_gettime(d->private->clock,&tv2);
--+  int ret3=clock_gettime(d->private_data->clock,&tv2);
--   if(ret1<0 || ret3<0){
---    d->private->last_milliseconds=-1;
--+    d->private_data->last_milliseconds=-1;
--   }else{
---    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
--+    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
--   }
--   return ret2;
----- cdparanoia-III-10.2/interface/interface.c	(revision 15337)
--+++ cdparanoia-III-10.2/interface/interface.c	(revision 15338)
--@@ -40,7 +40,7 @@
--     if(d->cdda_fd!=-1)close(d->cdda_fd);
--     if(d->ioctl_fd!=-1 && d->ioctl_fd!=d->cdda_fd)close(d->ioctl_fd);
---    if(d->private){
---      if(d->private->sg_hd)free(d->private->sg_hd);
---      free(d->private);
--+    if(d->private_data){
--+      if(d->private_data->sg_hd)free(d->private_data->sg_hd);
--+      free(d->private_data);
--     }
-- 
--@@ -128,5 +128,5 @@
--       }	
--     }
---    if(ms)*ms=d->private->last_milliseconds;
--+    if(ms)*ms=d->private_data->last_milliseconds;
--     return(sectors);
--   }
----- cdparanoia-III-10.2/interface/scan_devices.c	(revision 15337)
--+++ cdparanoia-III-10.2/interface/scan_devices.c	(revision 15338)
--@@ -265,9 +265,9 @@
--   d->bigendianp=-1; /* We don't know yet... */
--   d->nsectors=-1;
---  d->private=calloc(1,sizeof(*d->private));
--+  d->private_data=calloc(1,sizeof(*d->private_data));
--   {
--     /* goddamnit */
--     struct timespec tv;
---    d->private->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
--+    d->private_data->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
--   }
--   idmessage(messagedest,messages,"\t\tCDROM sensed: %s\n",description);
--@@ -675,13 +675,13 @@
--   d->nsectors=-1;
--   d->messagedest = messagedest;
---  d->private=calloc(1,sizeof(*d->private));
--+  d->private_data=calloc(1,sizeof(*d->private_data));
--   {
--     /* goddamnit */
--     struct timespec tv;
---    d->private->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
--+    d->private_data->clock=(clock_gettime(CLOCK_MONOTONIC,&tv)<0?CLOCK_REALTIME:CLOCK_MONOTONIC);
--   }
--   if(use_sgio){
--     d->interface=SGIO_SCSI;
---    d->private->sg_buffer=(unsigned char *)(d->private->sg_hd=malloc(MAX_BIG_BUFF_SIZE));
--+    d->private_data->sg_buffer=(unsigned char *)(d->private_data->sg_hd=malloc(MAX_BIG_BUFF_SIZE));
--     g_fd=d->cdda_fd=dup(d->ioctl_fd);
--   }else{
--@@ -697,6 +697,6 @@
-- 
--     /* malloc our big buffer for scsi commands */
---    d->private->sg_hd=malloc(MAX_BIG_BUFF_SIZE);
---    d->private->sg_buffer=((unsigned char *)d->private->sg_hd)+SG_OFF;
--+    d->private_data->sg_hd=malloc(MAX_BIG_BUFF_SIZE);
--+    d->private_data->sg_buffer=((unsigned char *)d->private_data->sg_hd)+SG_OFF;
--   }
-- 
--@@ -773,7 +773,7 @@
--   if(g_fd!=-1)close(g_fd);
--   if(d){
---    if(d->private){
---      if(d->private->sg_hd)free(d->private->sg_hd);
---      free(d->private);
--+    if(d->private_data){
--+      if(d->private_data->sg_hd)free(d->private_data->sg_hd);
--+      free(d->private_data);
--     }
--     free(d);
--@@ -822,5 +822,5 @@
--   d->bigendianp=-1; /* We don't know yet... */
--   d->nsectors=-1;
---  d->private=calloc(1,sizeof(*d->private));
--+  d->private_data=calloc(1,sizeof(*d->private_data));
--   d->drive_model=copystring("File based test interface");
--   idmessage(messagedest,messages,"\t\tCDROM sensed: %s\n",d->drive_model);
----- cdparanoia-III-10.2/interface/scsi_interface.c	(revision 15337)
--+++ cdparanoia-III-10.2/interface/scsi_interface.c	(revision 15338)
--@@ -16,11 +16,11 @@
--   struct timespec tv1;
--   struct timespec tv2;
---  int ret1=clock_gettime(d->private->clock,&tv1);
--+  int ret1=clock_gettime(d->private_data->clock,&tv1);
--   int ret2=ioctl(fd, command,arg);
---  int ret3=clock_gettime(d->private->clock,&tv2);
--+  int ret3=clock_gettime(d->private_data->clock,&tv2);
--   if(ret1<0 || ret3<0){
---    d->private->last_milliseconds=-1;
--+    d->private_data->last_milliseconds=-1;
--   }else{
---    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
--+    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000. + (tv2.tv_nsec-tv1.tv_nsec)/1000000.;
--   }
--   return ret2;
--@@ -97,5 +97,5 @@
--   fd_set fdset;
--   struct timeval tv;
---  struct sg_header *sg_hd=d->private->sg_hd;
--+  struct sg_header *sg_hd=d->private_data->sg_hd;
--   int flag=0;
-- 
--@@ -186,5 +186,5 @@
--   int tret1,tret2;
--   int status = 0;
---  struct sg_header *sg_hd=d->private->sg_hd;
--+  struct sg_header *sg_hd=d->private_data->sg_hd;
--   long writebytes=SG_OFF+cmd_len+in_size;
-- 
--@@ -196,5 +196,5 @@
--   memset(sg_hd,0,sizeof(sg_hd)); 
--   memset(sense_buffer,0,SG_MAX_SENSE); 
---  memcpy(d->private->sg_buffer,cmd,cmd_len+in_size);
--+  memcpy(d->private_data->sg_buffer,cmd,cmd_len+in_size);
--   sg_hd->twelve_byte = cmd_len == 12;
--   sg_hd->result = 0;
--@@ -210,5 +210,5 @@
-- 
--   if(bytecheck && out_size>in_size){
---    memset(d->private->sg_buffer+cmd_len+in_size,bytefill,out_size-in_size); 
--+    memset(d->private_data->sg_buffer+cmd_len+in_size,bytefill,out_size-in_size); 
--     /* the size does not remove cmd_len due to the way the kernel
--        driver copies buffers */
--@@ -244,5 +244,5 @@
-- 
--   sigprocmask (SIG_BLOCK, &(d->sigset), NULL );
---  tret1=clock_gettime(d->private->clock,&tv1);  
--+  tret1=clock_gettime(d->private_data->clock,&tv1);  
--   errno=0;
--   status = write(d->cdda_fd, sg_hd, writebytes );
--@@ -290,5 +290,5 @@
--   }
-- 
---  tret2=clock_gettime(d->private->clock,&tv2);  
--+  tret2=clock_gettime(d->private_data->clock,&tv2);  
--   errno=0;
--   status = read(d->cdda_fd, sg_hd, SG_OFF + out_size);
--@@ -314,5 +314,5 @@
--     long i,flag=0;
--     for(i=in_size;i<out_size;i++)
---      if(d->private->sg_buffer[i]!=bytefill){
--+      if(d->private_data->sg_buffer[i]!=bytefill){
-- 	flag=1;
-- 	break;
--@@ -327,7 +327,7 @@
--   errno=0;
--   if(tret1<0 || tret2<0){
---    d->private->last_milliseconds=-1;
--+    d->private_data->last_milliseconds=-1;
--   }else{
---    d->private->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000 + (tv2.tv_nsec-tv1.tv_nsec)/1000000;
--+    d->private_data->last_milliseconds = (tv2.tv_sec-tv1.tv_sec)*1000 + (tv2.tv_nsec-tv1.tv_nsec)/1000000;
--   }
--   return(0);
--@@ -348,5 +348,5 @@
--   memset(&hdr,0,sizeof(hdr));
--   memset(sense,0,sizeof(sense));
---  memcpy(d->private->sg_buffer,cmd+cmd_len,in_size);
--+  memcpy(d->private_data->sg_buffer,cmd+cmd_len,in_size);
-- 
--   hdr.cmdp = cmd;
--@@ -356,5 +356,5 @@
--   hdr.timeout = 50000;
--   hdr.interface_id = 'S';
---  hdr.dxferp =  d->private->sg_buffer;
--+  hdr.dxferp =  d->private_data->sg_buffer;
--   hdr.flags = SG_FLAG_DIRECT_IO;  /* direct IO if we can get it */
-- 
--@@ -401,5 +401,5 @@
--     long i,flag=0;
--     for(i=in_size;i<out_size;i++)
---      if(d->private->sg_buffer[i]!=bytefill){
--+      if(d->private_data->sg_buffer[i]!=bytefill){
-- 	flag=1;
-- 	break;
--@@ -413,5 +413,5 @@
-- 
--   /* Can't rely on .duration because we can't be certain kernel has HZ set to something useful */
---  /* d->private->last_milliseconds = hdr.duration; */
--+  /* d->private_data->last_milliseconds = hdr.duration; */
-- 
--   errno = 0;
--@@ -446,7 +446,7 @@
--   handle_scsi_cmd(d, cmd, 6, 0, 56, 0,0, sense);
-- 
---  key = d->private->sg_buffer[2] & 0xf;
---  ASC = d->private->sg_buffer[12];
---  ASCQ = d->private->sg_buffer[13];
--+  key = d->private_data->sg_buffer[2] & 0xf;
--+  ASC = d->private_data->sg_buffer[12];
--+  ASCQ = d->private_data->sg_buffer[13];
--   
--   if(key == 2 && ASC == 4 && ASCQ == 1) return 0;
--@@ -493,5 +493,5 @@
-- 
--   {
---    unsigned char *b=d->private->sg_buffer;
--+    unsigned char *b=d->private_data->sg_buffer;
--     if(b[0])return(1); /* Handles only up to 256 bytes */
--     if(b[6])return(1); /* Handles only up to 256 bytes */
--@@ -605,6 +605,6 @@
--   if(mode_sense(d,12,0x01))return(-1);
-- 
---  d->orgdens = d->private->sg_buffer[4];
---  return(d->orgsize = ((int)(d->private->sg_buffer[10])<<8)+d->private->sg_buffer[11]);
--+  d->orgdens = d->private_data->sg_buffer[4];
--+  return(d->orgsize = ((int)(d->private_data->sg_buffer[10])<<8)+d->private_data->sg_buffer[11]);
-- }
-- 
--@@ -665,6 +665,6 @@
--   }
-- 
---  first=d->private->sg_buffer[2];
---  last=d->private->sg_buffer[3];
--+  first=d->private_data->sg_buffer[2];
--+  last=d->private_data->sg_buffer[3];
--   tracks=last-first+1;
-- 
--@@ -684,5 +684,5 @@
--     }
--     {
---      scsi_TOC *toc=(scsi_TOC *)(d->private->sg_buffer+4);
--+      scsi_TOC *toc=(scsi_TOC *)(d->private_data->sg_buffer+4);
-- 
--       d->disc_toc[i-first].bFlags=toc->bFlags;
--@@ -705,5 +705,5 @@
--   }
--   {
---    scsi_TOC *toc=(scsi_TOC *)(d->private->sg_buffer+4);
--+    scsi_TOC *toc=(scsi_TOC *)(d->private_data->sg_buffer+4);
--     
--     d->disc_toc[i-first].bFlags=toc->bFlags;
--@@ -739,5 +739,5 @@
-- 
--   /* copy to our structure and convert start sector */
---  tracks = d->private->sg_buffer[1];
--+  tracks = d->private_data->sg_buffer[1];
--   if (tracks > MAXTRK) {
--     cderror(d,"003: CDROM reporting illegal number of tracks\n");
--@@ -755,31 +755,31 @@
--     }
--     
---    d->disc_toc[i].bFlags = d->private->sg_buffer[10];
--+    d->disc_toc[i].bFlags = d->private_data->sg_buffer[10];
--     d->disc_toc[i].bTrack = i + 1;
-- 
--     d->disc_toc[i].dwStartSector= d->adjust_ssize * 
---	(((signed char)(d->private->sg_buffer[2])<<24) | 
---	 (d->private->sg_buffer[3]<<16)|
---	 (d->private->sg_buffer[4]<<8)|
---	 (d->private->sg_buffer[5]));
--+	(((signed char)(d->private_data->sg_buffer[2])<<24) | 
--+	 (d->private_data->sg_buffer[3]<<16)|
--+	 (d->private_data->sg_buffer[4]<<8)|
--+	 (d->private_data->sg_buffer[5]));
--   }
-- 
--   d->disc_toc[i].bFlags = 0;
--   d->disc_toc[i].bTrack = i + 1;
---  memcpy (&foo, d->private->sg_buffer+2, 4);
---  memcpy (&bar, d->private->sg_buffer+6, 4);
--+  memcpy (&foo, d->private_data->sg_buffer+2, 4);
--+  memcpy (&bar, d->private_data->sg_buffer+6, 4);
--   d->disc_toc[i].dwStartSector = d->adjust_ssize * (be32_to_cpu(foo) +
-- 						    be32_to_cpu(bar));
-- 
--   d->disc_toc[i].dwStartSector= d->adjust_ssize * 
---    ((((signed char)(d->private->sg_buffer[2])<<24) | 
---      (d->private->sg_buffer[3]<<16)|
---      (d->private->sg_buffer[4]<<8)|
---      (d->private->sg_buffer[5]))+
--+    ((((signed char)(d->private_data->sg_buffer[2])<<24) | 
--+      (d->private_data->sg_buffer[3]<<16)|
--+      (d->private_data->sg_buffer[4]<<8)|
--+      (d->private_data->sg_buffer[5]))+
--      
---     ((((signed char)(d->private->sg_buffer[6])<<24) | 
---       (d->private->sg_buffer[7]<<16)|
---       (d->private->sg_buffer[8]<<8)|
---       (d->private->sg_buffer[9]))));
--+     ((((signed char)(d->private_data->sg_buffer[6])<<24) | 
--+       (d->private_data->sg_buffer[7]<<16)|
--+       (d->private_data->sg_buffer[8]<<8)|
--+       (d->private_data->sg_buffer[9]))));
-- 
-- 
--@@ -818,5 +818,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -837,5 +837,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -855,5 +855,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -873,5 +873,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -891,5 +891,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,10,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -909,5 +909,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -923,5 +923,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -937,5 +937,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -951,5 +951,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -965,5 +965,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -979,5 +979,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -993,5 +993,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -1027,5 +1027,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -1040,5 +1040,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -1053,5 +1053,5 @@
--   if((ret=handle_scsi_cmd(d,cmd,12,0,sectors * CD_FRAMESIZE_RAW,'\177',1,sense)))
--     return(ret);
---  if(p)memcpy(p,d->private->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--+  if(p)memcpy(p,d->private_data->sg_buffer,sectors*CD_FRAMESIZE_RAW);
--   return(0);
-- }
--@@ -1276,5 +1276,5 @@
--   long i;
--   for(i=2351;i>=0;i--)
---    if(d->private->sg_buffer[i]!=(unsigned char)'\177')
--+    if(d->private_data->sg_buffer[i]!=(unsigned char)'\177')
--       return(((i+3)>>2)<<2);
-- 
--@@ -1285,5 +1285,5 @@
--   long i,flag=0;
--   for(i=0;i<2352;i++)
---    if(d->private->sg_buffer[i]!=0){
--+    if(d->private_data->sg_buffer[i]!=0){
--       flag=1;
--       break;
--@@ -1622,5 +1622,5 @@
--   if(mode_sense(d,22,0x2A)==0){
--   
---    b=d->private->sg_buffer;
--+    b=d->private_data->sg_buffer;
--     b+=b[3]+4;
--     
--@@ -1670,5 +1670,5 @@
--     return(NULL);
--   }
---  return (d->private->sg_buffer);
--+  return (d->private_data->sg_buffer);
-- }
-- 
--@@ -1726,6 +1726,6 @@
-- 
--   d->error_retry=1;
---  d->private->sg_hd=realloc(d->private->sg_hd,d->nsectors*CD_FRAMESIZE_RAW + SG_OFF + 128);
---  d->private->sg_buffer=((unsigned char *)d->private->sg_hd)+SG_OFF;
--+  d->private_data->sg_hd=realloc(d->private_data->sg_hd,d->nsectors*CD_FRAMESIZE_RAW + SG_OFF + 128);
--+  d->private_data->sg_buffer=((unsigned char *)d->private_data->sg_hd)+SG_OFF;
--   d->report_all=1;
--   return(0);
----- cdparanoia-III-10.2/interface/test_interface.c	(revision 15337)
--+++ cdparanoia-III-10.2/interface/test_interface.c	(revision 15338)
--@@ -67,7 +67,7 @@
-- 
--   if(begin<lastread)
---    d->private->last_milliseconds=20;
--+    d->private_data->last_milliseconds=20;
--   else
---    d->private->last_milliseconds=sectors;
--+    d->private_data->last_milliseconds=sectors;
-- 
-- #ifdef CDDA_TEST_UNDERRUN
-diff --git a/pkgs/by-name/cd/cdparanoiaIII/package.nix b/pkgs/by-name/cd/cdparanoiaIII/package.nix
-deleted file mode 100644
-index 4b3243c1415b..000000000000
---- a/pkgs/by-name/cd/cdparanoiaIII/package.nix
-+++ /dev/null
-@@ -1,177 +0,0 @@
+@@ -1,202 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  fetchpatch,
--  updateAutotoolsGnuConfigScriptsHook,
--  autoreconfHook,
--  freebsd,
+-  stdenvNoCC,
+-  requireFile,
+-  autoPatchelfHook,
+-  dpkg,
+-  makeWrapper,
+-  alsa-lib,
+-  dbus,
+-  expat,
+-  fontconfig,
+-  glib,
+-  libdrm,
+-  libglvnd,
+-  libpulseaudio,
+-  libudev0-shim,
+-  libxkbcommon,
+-  libxml2_13,
+-  libxslt,
+-  nspr,
+-  nss,
+-  wayland,
+-  libxcb-wm,
+-  libxcb-render-util,
+-  libxcb-keysyms,
+-  libxcb-image,
+-  libxtst,
+-  libxscrnsaver,
+-  libxrender,
+-  libxrandr,
+-  libxi,
+-  libxfixes,
+-  libxext,
+-  libxdamage,
+-  libxcursor,
+-  libxcomposite,
+-  libx11,
+-  libsm,
+-  libice,
+-  libxcb,
+-  buildFHSEnv,
+-  copyDesktopItems,
+-  makeDesktopItem,
+-  libsForQt5,
+-  version ? "8.2.2",
+-  packetTracerSource ? null,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "cdparanoia-III";
--  version = "10.2";
--
--  src = fetchurl {
--    url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
--    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
+-let
+-  hashes = {
+-    "8.2.0" = "sha256-GxmIXVn2Ew7lVBT7AuIRoXc0YGids4v9Gsfw1FEX7RY=";
+-    "8.2.1" = "sha256-QoM4rDKkdNTJ6TBDPCAs+l17JLnspQFlly9B60hOB7o=";
+-    "8.2.2" = "sha256-bNK4iR35LSyti2/cR0gPwIneCFxPP+leuA1UUKKn9y0=";
+-  };
+-  names = {
+-    "8.2.0" = "CiscoPacketTracer_820_Ubuntu_64bit.deb";
+-    "8.2.1" = "CiscoPacketTracer_821_Ubuntu_64bit.deb";
+-    "8.2.2" = "CiscoPacketTracer822_amd64_signed.deb";
 -  };
 -
--  patches =
--    lib.optionals stdenv.hostPlatform.isDarwin [
--      (fetchpatch {
--        url = "https://github.com/macports/macports-ports/raw/c8e15973bc3c1e1ab371bc0ee2de14209e639f17/audio/cdparanoia/files/osx_interface.patch";
--        hash = "sha256-9p4+9dRvqLHkpR0RWLQcNL1m7fb7L6r+c9Q2tt4jh0U=";
--        # Our configure patch will subsume it, but we want our configure
--        # patch to be used on all platforms so we cannot just start where
--        # this leaves off.
--        excludes = [ "configure.in" ];
--      })
--      (fetchurl {
--        url = "https://trac.macports.org/export/70964/trunk/dports/audio/cdparanoia/files/patch-paranoia_paranoia.c.10.4.diff";
--        hash = "sha256-TW1RkJ0bKaPIrDSfUTKorNlmKDVRF++z8ZJAjSzEgp4=";
--      })
--      # add missing include files needed for function prototypes
--      (fetchpatch {
--        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-include.patch";
--        hash = "sha256-6a/u4b8/H/4XjyFup23xySgyAI9SMVMom4PLvH8KzhE=";
--      })
--    ]
--    ++ [
--      # Has to come after darwin patches and before freebsd patches
--      ./fix_private_keyword.patch
--      # Order does not matter
--      ./configure.patch
--      # labs for long
--      (fetchpatch {
--        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-labs.patch";
--        hash = "sha256-BMMQ5bbPP3eevuwWUVjQCtRBiWbkAHD+O0C0fp+BPaw=";
--      })
--      # use "%s" for passing a buffer to fprintf
--      (fetchpatch {
--        url = "https://github.com/macports/macports-ports/raw/f210a6061bc53c746730a37922399c6de6d69cb7/audio/cdparanoia/files/fixing-fprintf.patch";
--        hash = "sha256-2dJl16p+f5l3wxVOJhsuLiQ9a4prq7jsRZP8/ygEae4=";
--      })
--      # add support for IDE4-9
--      (fetchpatch {
--        url = "https://salsa.debian.org/optical-media-team/cdparanoia/-/raw/bbf353721834b3784ccc0fd54a36a6b25181f5a4/debian/patches/02-ide-devices.patch";
--        hash = "sha256-S6OzftUIPPq9JHsoAE2K51ltsI1WkVaQrpgCjgm5AG4=";
--      })
--      # check buffer is non-null before dereferencing
--      (fetchpatch {
--        url = "https://salsa.debian.org/optical-media-team/cdparanoia/-/raw/f7bab3024c5576da1fdb7497abbd6abc8959a98c/debian/patches/04-endian.patch";
--        hash = "sha256-krfprwls0L3hsNfoj2j69J5k1RTKEQtzE0fLYG9EJKo=";
--      })
--    ]
--    ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
--    ++ [
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
--        hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_scan__devices.c";
--        hash = "sha256-UD7SXeypF3bAqT7Y24UOrGZNaD8ZmpS2V7XQU+3VKXk=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<private\>/private_data/g' $out
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_cdda__interface.h";
--        hash = "sha256-JL4qe4LwmNp2jQFqTvyRjc6bixGqYr6BZmqsYIY9xhw=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_common__interface.c";
--        hash = "sha256-vw0oFM6w15YBaAK01FwVcSN+oztSfo5jL6OlGy0iWBg=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_cooked__interface.c";
--        hash = "sha256-g39dhxb8+K9BIb2/5cmkQ9GYjg4gDjj6sv+dXx93kQ4=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_interface.c";
--        hash = "sha256-LMWfbqLjbQM3L4H3orAxyyAHf1hVtFwfmZY8NmBLKzs=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<private\>/private_data/g' $out
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_scsi__interface.c";
--        hash = "sha256-dx6YCWW8J0e455phaYDUMiOCvp4DsfINjSEiEfnHaNI=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<private\>/private_data/g' $out
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
--      (fetchpatch {
--        url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-Makefile.in";
--        hash = "sha256-Wje2d58xrSWHJNktQRHcNSbh5yh6vMtpgc/3G4D1vrI=";
--        extraPrefix = "";
--        postFetch = ''
--          sed -E -i -e 's/\<Linux\>/__linux__/g' $out
--        '';
--      })
+-  unwrapped = stdenvNoCC.mkDerivation {
+-    name = "ciscoPacketTracer8-unwrapped";
+-    inherit version;
+-
+-    src =
+-      if (packetTracerSource != null) then
+-        packetTracerSource
+-      else
+-        requireFile {
+-          name = names.${version};
+-          hash = hashes.${version};
+-          url = "https://www.netacad.com";
+-        };
+-
+-    nativeBuildInputs = [
+-      autoPatchelfHook
+-      dpkg
+-      makeWrapper
 -    ];
+-
+-    buildInputs = [
+-      alsa-lib
+-      dbus
+-      expat
+-      fontconfig
+-      glib
+-      libdrm
+-      libglvnd
+-      libpulseaudio
+-      libudev0-shim
+-      libxkbcommon
+-      libxml2_13
+-      libxslt
+-      nspr
+-      nss
+-      wayland
+-      libice
+-      libsm
+-      libx11
+-      libxscrnsaver
+-      libxcomposite
+-      libxcursor
+-      libxdamage
+-      libxext
+-      libxfixes
+-      libxi
+-      libxrandr
+-      libxrender
+-      libxtst
+-      libxcb
+-      libxcb-image
+-      libxcb-keysyms
+-      libxcb-render-util
+-      libxcb-wm
+-    ];
+-
+-    unpackPhase = ''
+-      runHook preUnpack
+-
+-      dpkg-deb -x $src $out
+-      chmod 755 "$out"
+-
+-      runHook postUnpack
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      makeWrapper "$out/opt/pt/bin/PacketTracer" "$out/bin/packettracer8" \
+-        --set QT_QPA_PLATFORM xcb \
+-        --prefix LD_LIBRARY_PATH : "$out/opt/pt/bin"
+-
+-      runHook postInstall
+-    '';
+-  };
+-
+-  fhs-env = buildFHSEnv {
+-    name = "ciscoPacketTracer8-fhs-env";
+-    runScript = lib.getExe' unwrapped "packettracer8";
+-    targetPkgs = _: [ libudev0-shim ];
+-  };
+-in
+-
+-stdenvNoCC.mkDerivation {
+-  pname = "ciscoPacketTracer8";
+-  inherit version;
+-
+-  dontUnpack = true;
 -
 -  nativeBuildInputs = [
--    updateAutotoolsGnuConfigScriptsHook
--    autoreconfHook
+-    copyDesktopItems
 -  ];
 -
--  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [
--    # cdparanoia shipped headers have #include <libcam.h>
--    # (it is part of the freebsd base system so this is reasonable
--    # but we want to keep the default freebsd libs, freebsd.libc, small)
--    freebsd.libcam
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    ln -s ${fhs-env}/bin/${fhs-env.name} $out/bin/packettracer8
+-
+-    mkdir -p $out/share/icons/hicolor/48x48/apps
+-    ln -s ${unwrapped}/opt/pt/art/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-8.png
+-    ln -s ${unwrapped}/usr/share/icons/gnome/48x48/mimetypes $out/share/icons/hicolor/48x48/mimetypes
+-    ln -s ${unwrapped}/usr/share/mime $out/share/mime
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "cisco-pt8.desktop";
+-      desktopName = "Cisco Packet Tracer 8";
+-      icon = "cisco-packet-tracer-8";
+-      exec = "packettracer8 %f";
+-      mimeTypes = [
+-        "application/x-pkt"
+-        "application/x-pka"
+-        "application/x-pkz"
+-        "application/x-pksz"
+-        "application/x-pks"
+-      ];
+-    })
 -  ];
--
--  env =
--    lib.optionalAttrs stdenv.hostPlatform.isFreeBSD {
--      NIX_LDFLAGS = "-lcam";
--    }
--    // {
--      BSD_INSTALL_PROGRAM = "install";
--      BSD_INSTALL_LIB = "install";
--    };
--
--  # Build system reuses the same object file names for shared and static
--  # library. Occasionally fails in the middle:
--  #    gcc -O2 -fsigned-char -g -O2 -c scan_devices.c
--  #    rm  -f *.o core *~ *.out
--  #    gcc -O2 -fsigned-char -g -O2 -fpic -c scan_devices.c
--  #    gcc -fpic -shared -o libcdda_interface.so.0.10.2 ... scan_devices.o ...
--  #    scan_devices.o: file not recognized: file format not recognized
--  enableParallelBuilding = false;
 -
 -  meta = {
--    homepage = "https://xiph.org/paranoia";
--    description = "Tool and library for reading digital audio from CDs";
--    license = with lib.licenses; [
--      gpl2Plus
--      lgpl21Plus
+-    description = "Network simulation tool from Cisco";
+-    homepage = "https://www.netacad.com/courses/packet-tracer";
+-    license = lib.licenses.unfree;
+-    mainProgram = "packettracer8";
+-    maintainers = with lib.maintainers; [
+-      gepbird
 -    ];
--    platforms = lib.platforms.unix;
--    mainProgram = "cdparanoia";
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    knownVulnerabilities = [
+-      ''
+-        Cisco Packet Tracer 8 ships with qt5 qtwebengine.
+-
+-        ${lib.head libsForQt5.qtwebengine.meta.knownVulnerabilities}
+-      ''
+-    ];
 -  };
--})
-diff --git a/pkgs/by-name/cd/cdparanoiaIII/utils.patch b/pkgs/by-name/cd/cdparanoiaIII/utils.patch
+-}
+diff --git a/pkgs/by-name/ci/ciscoPacketTracer9/package.nix b/pkgs/by-name/ci/ciscoPacketTracer9/package.nix
 deleted file mode 100644
-index 338e5303dcd0..000000000000
---- a/pkgs/by-name/cd/cdparanoiaIII/utils.patch
+index d0e59507f916..000000000000
+--- a/pkgs/by-name/ci/ciscoPacketTracer9/package.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--diff --git cdparanoia-III-10.2/interface/utils.h cdparanoia-III-10.2/interface/utils.h
--index c9647da..68c1a3a 100644
----- cdparanoia-III-10.2/interface/utils.h
--+++ cdparanoia-III-10.2/interface/utils.h
--@@ -1,4 +1,6 @@
---#include <endian.h>
--+#include <unistd.h>
--+#include <stdint.h>
--+#include <stdlib.h>
-- #include <stdio.h>
-- #include <errno.h>
-- #include <string.h>
--@@ -14,15 +16,15 @@ static inline int bigendianp(void){
-- }
-- 
-- static inline int32_t swap32(int32_t x){
---  return((((u_int32_t)x & 0x000000ffU) << 24) | 
---	 (((u_int32_t)x & 0x0000ff00U) <<  8) | 
---	 (((u_int32_t)x & 0x00ff0000U) >>  8) | 
---	 (((u_int32_t)x & 0xff000000U) >> 24));
--+  return((((uint32_t)x & 0x000000ffU) << 24) | 
--+	 (((uint32_t)x & 0x0000ff00U) <<  8) | 
--+	 (((uint32_t)x & 0x00ff0000U) >>  8) | 
--+	 (((uint32_t)x & 0xff000000U) >> 24));
-- }
-- 
-- static inline int16_t swap16(int16_t x){
---  return((((u_int16_t)x & 0x00ffU) <<  8) | 
---	 (((u_int16_t)x & 0xff00U) >>  8));
--+  return((((uint16_t)x & 0x00ffU) <<  8) | 
--+	 (((uint16_t)x & 0xff00U) >>  8));
-- }
-- 
-- #if BYTE_ORDER == LITTLE_ENDIAN
--diff --git cdparanoia-III-10.2/utils.h cdparanoia-III-10.2/utils.h
--index 10dce58..6211ce3 100644
----- cdparanoia-III-10.2/utils.h
--+++ cdparanoia-III-10.2/utils.h
--@@ -1,5 +1,6 @@
--+#include <unistd.h>
--+#include <stdint.h>
-- #include <stdlib.h>
---#include <endian.h>
-- #include <stdio.h>
-- #include <errno.h>
-- #include <string.h>
--@@ -18,15 +19,15 @@ static inline int bigendianp(void){
-- }
-- 
-- static inline int32_t swap32(int32_t x){
---  return((((u_int32_t)x & 0x000000ffU) << 24) | 
---	 (((u_int32_t)x & 0x0000ff00U) <<  8) | 
---	 (((u_int32_t)x & 0x00ff0000U) >>  8) | 
---	 (((u_int32_t)x & 0xff000000U) >> 24));
--+  return((((uint32_t)x & 0x000000ffU) << 24) | 
--+	 (((uint32_t)x & 0x0000ff00U) <<  8) | 
--+	 (((uint32_t)x & 0x00ff0000U) >>  8) | 
--+	 (((uint32_t)x & 0xff000000U) >> 24));
-- }
-- 
-- static inline int16_t swap16(int16_t x){
---  return((((u_int16_t)x & 0x00ffU) <<  8) | 
---	 (((u_int16_t)x & 0xff00U) >>  8));
--+  return((((uint16_t)x & 0x00ffU) <<  8) | 
--+	 (((uint16_t)x & 0xff00U) >>  8));
-- }
-- 
-- #if BYTE_ORDER == LITTLE_ENDIAN
+@@ -1,90 +0,0 @@
+-{
+-  appimageTools,
+-  dpkg,
+-  lib,
+-  libpng,
+-  libxkbfile,
+-  requireFile,
+-  stdenvNoCC,
+-  version ? "9.0.0",
+-}:
+-
+-let
+-  pname = "ciscoPacketTracer9";
+-
+-  appimage = stdenvNoCC.mkDerivation {
+-    pname = "ciscoPacketTracer9-appimage";
+-    inherit version;
+-
+-    src =
+-      let
+-        sources = {
+-          "9.0.0" = {
+-            name = "CiscoPacketTracer_900_Ubuntu_64bit.deb";
+-            hash = "sha256-3ZrA1Mf8N9y2j2J/18fm+m1CAMFEklJuVhi5vRcu2SA=";
+-          };
+-        };
+-      in
+-      requireFile {
+-        inherit (sources."${version}") name hash;
+-        url = "https://www.netacad.com/resources/lab-downloads";
+-      };
+-
+-    nativeBuildInputs = [
+-      dpkg
+-    ];
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      cp opt/pt/packettracer.AppImage $out
+-
+-      runHook postInstall
+-    '';
+-  };
+-
+-in
+-appimageTools.wrapType2 rec {
+-  inherit pname version;
+-  src = appimage;
+-
+-  extraPkgs = _: [
+-    libpng
+-    libxkbfile
+-  ];
+-
+-  extraBwrapArgs = [
+-    # fixes launch on wayland when the user sets QT_QPA_PLATFORM=wayland:
+-    # "Fatal: This application failed to start because no Qt platform plugin could be initialized."
+-    "--setenv QT_QPA_PLATFORM xcb"
+-  ];
+-
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      mv $out/bin/${pname} $out/bin/packettracer9
+-
+-      install -Dm444 ${contents}/CiscoPacketTracer-9.0.0.desktop $out/share/applications/cisco-packet-tracer-9.desktop
+-      install -Dm444 ${contents}/CiscoPacketTracerPtsa-9.0.0.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
+-      substituteInPlace $out/share/applications/* \
+-        --replace-fail "Exec=@EXEC_PATH@" "Exec=packettracer9" \
+-        --replace-fail "Icon=app" "Icon=cisco-packet-tracer-9"
+-
+-      install -Dm444 ${contents}/usr/share/icons/hicolor/48x48/apps/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-9.png
+-      cp -r ${contents}/usr/share/icons/gnome/48x48/mimetypes $out/share/icons/hicolor/48x48/
+-    '';
+-
+-  meta = {
+-    description = "Network simulation tool from Cisco";
+-    homepage = "https://www.netacad.com/courses/packet-tracer";
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [
+-      gepbird
+-    ];
+-    mainProgram = "packettracer9";
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b91961756d64..d0c1c0f1d1d0 100644
+index d0c1c0f1d1d0..5d17a5a125b7 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -423,6 +423,7 @@ mapAliases {
-   cataract-unstable = throw "'cataract-unstable' has been removed due to a lack of maintenace"; # Added 2025-08-25
-   catch = throw "catch has been removed. Please upgrade to catch2 or catch2_3"; # Added 2025-08-21
-   catnip-gtk4 = throw "'catnip-gtk4' has been removed, as it has been unmaintained upstream since June 2023, use cavasik or cavalier instead"; # Added 2026-01-01
-+  cdparanoiaIII = cdparanoia-iii; # Added 2026-02-08
-   cdwe = throw "'cdwe' has been removed, as it has been unmaintained upstream since June 2023"; # Added 2026-01-01
-   cedille = throw "'cedille' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   cereal_1_3_0 = throw "cereal_1_3_0 has been removed as it was unused; use cereal intsead"; # Added 2025-09-12
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb280c9117db..98fba4800126 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9670,7 +9670,7 @@ with pkgs;
- 
-   cbconvert-gui = cbconvert.gui;
- 
--  cdparanoia = cdparanoiaIII;
-+  cdparanoia = cdparanoia-iii;
- 
-   cdxj-indexer = with python3Packages; toPythonApplication cdxj-indexer;
- 
+@@ -456,7 +456,9 @@ mapAliases {
+   chrome-gnome-shell = throw "'chrome-gnome-shell' has been renamed to/replaced by 'gnome-browser-connector'"; # Converted to throw 2025-10-27
+   ci-edit = throw "'ci-edit' has been removed due to lack of maintenance upstream"; # Added 2025-08-26
+   cinnamon-common = cinnamon; # Added 2025-08-06
+-  ciscoPacketTracer7 = throw "'ciscoPacketTracer7' has been removed in favor of 'ciscoPacketTracer8' and 'ciscoPacketTracer9'";
++  ciscoPacketTracer7 = throw "'ciscoPacketTracer7' has been removed in favor of 'cisco-packet-tracer_8' and 'cisco-packet-tracer_9'";
++  ciscoPacketTracer8 = cisco-packet-tracer_8; # Added 2026-02-08
++  ciscoPacketTracer9 = cisco-packet-tracer_9; # Added 2026-02-08
+   citrix_workspace_23_11_0 = throw "'citrix_workspace_23_11_0' has been removed because it has reached EOL."; # Added 2025-11-25
+   citrix_workspace_24_02_0 = throw "'citrix_workspace_24_02_0' has been removed because it has reached EOL."; # Added 2025-11-25
+   citrix_workspace_24_05_0 = throw "'citrix_workspace_24_05_0' has been removed because it depended on the removed webkitgtk_4_0."; # Added 2025-11-25
