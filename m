@@ -1,17 +1,39 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vllm
-Date: Sun, 08 Feb 2026 05:22:36 +0000
-Message-ID: <469677.c3866197059@nixpkgs.nixlore.dev>
-In-Reply-To: <469677@nixpkgs.nixlore.dev>
-References: <469677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix CVS on Darwin
+Date: Sun, 08 Feb 2026 07:34:26 +0000
+Message-ID: <469976.c3866412819@nixpkgs.nixlore.dev>
+In-Reply-To: <469976@nixpkgs.nixlore.dev>
+References: <469976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469677#issuecomment-3866197059
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469976#issuecomment-3866412819
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada I'll start compiling on my threadripper build server and edit this comment to report back once I have something built.
+## `nixpkgs-review` result
 
-EDIT: compilation def succeeds in my tests. I've got access to one of the new AI Max 395s -- I will try running a model on it and report back.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 469976`
+Commit: `800b0b62a6665237d07f38977eb4780b92411de1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- cabal2nix
+- cvs
+- cvs-fast-export
+- cvs2svn
+- cvs2svn.dist
+- cvsps
+- cvsq
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- nix-prefetch-cvs
+- nix-prefetch-scripts
+- nix-update-source
+- nix-update-source.dist
