@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireless-regdb: 2025.10.07 -> 2026.02.04
-Date: Sun, 08 Feb 2026 21:40:16 +0000
-Message-ID: <488497.patch.973c40a6326d@nixpkgs.nixlore.dev>
-In-Reply-To: <488497@nixpkgs.nixlore.dev>
-References: <488497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixos/nm-file-secret-agent: add `trim` option
+Date: Sun, 08 Feb 2026 21:41:07 +0000
+Message-ID: <488498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488497/commits/973c40a6326da9f6b19734961d8d00af6d164aa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488498
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wireless-regdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #483675.
 
-diff --git a/pkgs/by-name/wi/wireless-regdb/package.nix b/pkgs/by-name/wi/wireless-regdb/package.nix
-index 58635b86fa2c..84c66f27810c 100644
---- a/pkgs/by-name/wi/wireless-regdb/package.nix
-+++ b/pkgs/by-name/wi/wireless-regdb/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "wireless-regdb";
--  version = "2025.10.07";
-+  version = "2026.02.04";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/wireless-regdb/wireless-regdb-${version}.tar.xz";
--    hash = "sha256-1MhypEFUYEyGn1hR99IdgY1JKDXTcK9/WN6IR5c4AcM=";
-+    hash = "sha256-D/SKXNnpz+joFaJOAjc0kZ6aO3rS8DkkOtEhz1qr9sY=";
-   };
- 
-   dontBuild = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488498
+base-commit: 7abe77cd7a3bbd46bee681fd35fad42ce76c3bc2
