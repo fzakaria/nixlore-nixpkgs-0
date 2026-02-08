@@ -1,31 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.asyncclick: skip failing tests
-Date: Sun, 08 Feb 2026 13:21:02 +0000
-Message-ID: <488331.patch.fd4f45616d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.archinfo: 9.2.193 -> 9.2.154
+Date: Sun, 08 Feb 2026 13:21:03 +0000
+Message-ID: <488331.patch.6833f1cbf421@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/fd4f45616d298e04ac16d1901817b5186b3ec55f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/6833f1cbf421e6a913f7d4250251a6d67dfe503e
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/angr/archinfo/compare/v9.2.193...v9.2.154
 ---
- pkgs/development/python-modules/asyncclick/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncclick/default.nix b/pkgs/development/python-modules/asyncclick/default.nix
-index 3f3d49acc8c0..11508f2eedf9 100644
---- a/pkgs/development/python-modules/asyncclick/default.nix
-+++ b/pkgs/development/python-modules/asyncclick/default.nix
-@@ -36,6 +36,8 @@ buildPythonPackage rec {
-   disabledTests = [
-     # AttributeError: 'Context' object has no attribute '_ctx_mgr'
-     "test_context_pushing"
-+    # https://github.com/python-trio/asyncclick/issues/47
-+    "test_echo_via_pager"
-   ];
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 07e4e3520c36..6a047838ef0b 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -10,7 +10,7 @@
  
-   pythonImportsCheck = [ "asyncclick" ];
+ buildPythonPackage rec {
+   pname = "archinfo";
+-  version = "9.2.193";
++  version = "9.2.154";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "archinfo";
+     tag = "v${version}";
+-    hash = "sha256-n7tbm+BHeCtKwsqcj56LB4YyQZRAp6Ehj7m91QFQrFM=";
++    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
+   };
+ 
+   build-system = [ setuptools ];
