@@ -1,17 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.cbor2: 5.7.0 -> 5.8.0
-Date: Sun, 08 Feb 2026 13:25:13 +0000
-Message-ID: <488331.r3769730661@nixpkgs.nixlore.dev>
-In-Reply-To: <488331@nixpkgs.nixlore.dev>
-References: <488331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.4 -> 26.0
+Date: Sun, 08 Feb 2026 13:27:11 +0000
+Message-ID: <488185.c3867167256@nixpkgs.nixlore.dev>
+In-Reply-To: <488185@nixpkgs.nixlore.dev>
+References: <488185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331#pullrequestreview-3769730661
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488185#issuecomment-3867167256
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 3566 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488185 --package nixosTests.nzbget --package nzbget`
+Commit: `b95b5ce69a3502eb68146a748869af2cbf786891`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbget
+
+  :white_check_mark: 1 package built:
+
+- nzbget
