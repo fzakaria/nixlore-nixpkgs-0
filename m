@@ -1,102 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "easrng" <easrng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.md2pdf: 2.1.0 -> 3.1.0
-Date: Sun, 08 Feb 2026 20:54:40 +0000
-Message-ID: <488393.c3868250871@nixpkgs.nixlore.dev>
-In-Reply-To: <488393@nixpkgs.nixlore.dev>
-References: <488393@nixpkgs.nixlore.dev>
+Subject: coreboot-utils: nvramtool fails to build on aarch64-linux
+Date: Sun, 08 Feb 2026 20:54:55 +0000
+Message-ID: <488459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488393#issuecomment-3868250871
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488459
+X-GitHub-Login: easrng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.05)
 
-Command: `nixpkgs-review pr 488393`
-Commit: `a27e93efdf2cea556856e05744a6963a54b5d521`
+### Describe the bug
+
+nvramtool has failed to build on aarch64-linux since 2024-12-02 https://hydra.nixos.org/build/280731687 was the last good build, [current builds](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.nvramtool.aarch64-linux) are failing with this error:
+```
+gcc -O2 -g -Wall -Wextra -Wmissing-prototypes -I. -DCMOS_HAL=1   -c -o accessors/cmos-hw-unix.o accessors/cmos-hw-unix.c
+accessors/cmos-hw-unix.c: In function 'cmos_hal_read':
+accessors/cmos-hw-unix.c:179:9: error: 'return' with no value, in function returning non-void [-Wreturn-mismatch]
+  179 |         return;
+      |         ^~~~~~
+accessors/cmos-hw-unix.c:177:22: note: declared here
+  177 | static unsigned char cmos_hal_read(__attribute__((unused)) unsigned index)
+      |                      ^~~~~~~~~~~~~
+make: *** [<builtin>: accessors/cmos-hw-unix.o] Error 1
+```
+### Steps to reproduce
+
+- [check hydra build history for nixpkgs.nvramtool.aarch64-linux](https://hydra.nixos.org/job/nixos/unstable/nixpkgs.nvramtool.aarch64-linux)
+- observe that it is all build failures
+
+### Expected behaviour
+
+the package should successfully build, or it should not include aarch64-linux in its supported platforms.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+I don't have an aarch64-linux machine to test on at the moment.
+
+### Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- md2pdf
-- md2pdf.dist
-- python313Packages.md2pdf
-- python313Packages.md2pdf.dist
-- python314Packages.md2pdf
-- python314Packages.md2pdf.dist
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Error logs: `x86_64-linux`
-
-md2pdf
-<pre>        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
------------------------------- Captured log call -------------------------------
-WARNING  weasyprint:text.py:190 .notdef glyph rendered for Unicode string unsupported by fonts: &quot;👋&quot; (U+1F44B)
-=========================== short test summary info ============================
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_and_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey Jane 👋\nID: 2&#x27;
-========================= 3 failed, 24 passed in 2.44s =========================</pre>
-
-python313Packages.md2pdf
-<pre>        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
------------------------------- Captured log call -------------------------------
-WARNING  weasyprint:text.py:190 .notdef glyph rendered for Unicode string unsupported by fonts: &quot;👋&quot; (U+1F44B)
-=========================== short test summary info ============================
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_and_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey Jane 👋\nID: 2&#x27;
-========================= 3 failed, 24 passed in 2.45s =========================</pre>
-
-python314Packages.md2pdf
-<pre>        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
-
-Fontconfig error: No writable cache directories
-        /var/cache/fontconfig
-        /homeless-shelter/.cache/fontconfig
------------------------------- Captured log call -------------------------------
-WARNING  weasyprint:text.py:190 .notdef glyph rendered for Unicode string unsupported by fonts: &quot;👋&quot; (U+1F44B)
-=========================== short test summary info ============================
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey John 👋\nID: 2&#x27;
-FAILED tests/test_core.py::test_generate_pdf_with_jinja_frontmatter_and_context_input - AssertionError: assert &#x27;\x00H\x00e\x...00:\x00 \x002&#x27; == &#x27;Hey Jane 👋\nID: 2&#x27;
-========================= 3 failed, 24 passed in 2.34s =========================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/488459
