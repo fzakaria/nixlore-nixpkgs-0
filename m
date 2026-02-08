@@ -1,16 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] micropython: 1.26.0 -> 1.27.0 + fix CVE-2026-1998
+Subject: [PATCH 1/2] micropython: 1.26.0 -> 1.27.0
 Date: Sun, 08 Feb 2026 08:24:23 +0000
-Message-ID: <488242.c3866516409@nixpkgs.nixlore.dev>
-In-Reply-To: <488242@nixpkgs.nixlore.dev>
-References: <488242@nixpkgs.nixlore.dev>
+Message-ID: <488247.patch.0eca0b968d2a@nixpkgs.nixlore.dev>
+In-Reply-To: <488247@nixpkgs.nixlore.dev>
+References: <488247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488242#issuecomment-3866516409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488247/commits/0eca0b968d2a69c1778a7954cfaa5fc1830fa461
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #488247
+(cherry picked from commit 74fe65b1796de1cafe104830580d859d76e52a6c)
+---
+ pkgs/by-name/mi/micropython/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/micropython/package.nix b/pkgs/by-name/mi/micropython/package.nix
+index 19eb005ba52b..22bdf0d7d156 100644
+--- a/pkgs/by-name/mi/micropython/package.nix
++++ b/pkgs/by-name/mi/micropython/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "micropython";
+-  version = "1.26.0";
++  version = "1.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "micropython";
+     repo = "micropython";
+     tag = "v${version}";
+-    hash = "sha256-T0yaTXRQFEdx6lap+S68I2RRA2kQnjbKGz+YB6okJkY=";
++    hash = "sha256-q1lpWEZbguH9EbDKa121C1Rro2Rjn6duVKcwj8RZtdQ=";
+     fetchSubmodules = true;
+ 
+     # remove unused libraries from rp2 port's SDK. we leave this and the other
