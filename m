@@ -1,224 +1,236 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/52] mate.marco: move to top-level
-Date: Sun, 08 Feb 2026 21:24:56 +0000
-Message-ID: <488488.patch.05f36948dd32@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/52] mate.mate-applets: move to top-level
+Date: Sun, 08 Feb 2026 21:24:57 +0000
+Message-ID: <488488.patch.5aac7361a992@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/05f36948dd329d10c075a0cd639163fa03758293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/5aac7361a992e9a7c0fb34c7aabfdfdc41ea5079
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/marco/package.nix    | 86 ++++++++++++++++++++++++++++
- pkgs/desktops/mate/default.nix       |  2 +-
- pkgs/desktops/mate/marco/default.nix | 86 ----------------------------
- 3 files changed, 87 insertions(+), 87 deletions(-)
- create mode 100644 pkgs/by-name/ma/marco/package.nix
- delete mode 100644 pkgs/desktops/mate/marco/default.nix
+ pkgs/by-name/ma/mate-applets/package.nix    | 92 +++++++++++++++++++++
+ pkgs/desktops/mate/default.nix              |  2 +-
+ pkgs/desktops/mate/mate-applets/default.nix | 92 ---------------------
+ 3 files changed, 93 insertions(+), 93 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mate-applets/package.nix
+ delete mode 100644 pkgs/desktops/mate/mate-applets/default.nix
 
-diff --git a/pkgs/by-name/ma/marco/package.nix b/pkgs/by-name/ma/marco/package.nix
+diff --git a/pkgs/by-name/ma/mate-applets/package.nix b/pkgs/by-name/ma/mate-applets/package.nix
 new file mode 100644
-index 000000000000..296c681f6282
+index 000000000000..e612960e63ed
 --- /dev/null
-+++ b/pkgs/by-name/ma/marco/package.nix
-@@ -0,0 +1,86 @@
++++ b/pkgs/by-name/ma/mate-applets/package.nix
+@@ -0,0 +1,92 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  autoconf-archive,
-+  autoreconfHook,
-+  mate-common,
++  fetchurl,
 +  pkg-config,
 +  gettext,
 +  itstool,
-+  libxml2,
-+  libcanberra-gtk3,
-+  libgtop,
-+  libxdamage,
-+  libxpresent,
-+  libxres,
-+  libstartup_notification,
-+  zenity,
++  dbus-glib,
 +  glib,
 +  gtk3,
++  gucharmap,
++  libmateweather,
++  libnl,
++  libwnck,
++  libgtop,
++  libxml2,
++  libnotify,
 +  mate-desktop,
-+  mate-settings-daemon,
++  mate-panel,
++  polkit,
++  upower,
++  wirelesstools,
++  hicolor-icon-theme,
 +  wrapGAppsHook3,
-+  yelp-tools,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "marco";
-+  version = "1.28.2";
++  pname = "mate-applets";
++  version = "1.28.1";
++  outputs = [
++    "out"
++    "man"
++  ];
 +
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "marco";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k45k49mPxy4vmDtCFHaqk0kwZ5wXVAaTj3kanK79n7I=";
++  src = fetchurl {
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-applets-${finalAttrs.version}.tar.xz";
++    sha256 = "pZZxQVJ9xbFy0yKmADwjruwlMWD2ULs2QwoG3a76fi4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    autoconf-archive
-+    autoreconfHook
-+    pkg-config
 +    gettext
 +    itstool
-+    libxml2 # xmllint
-+    mate-common # mate-common.m4 macros
++    pkg-config
 +    wrapGAppsHook3
-+    yelp-tools
 +  ];
 +
 +  buildInputs = [
-+    libcanberra-gtk3
-+    libgtop
-+    libxdamage
-+    libxpresent
-+    libxres
-+    libstartup_notification
++    dbus-glib
 +    gtk3
-+    zenity
-+    mate-desktop
-+    mate-settings-daemon
++    gucharmap
++    hicolor-icon-theme
++    libgtop
++    libmateweather
++    libnl
++    libnotify
++    libwnck
++    libxml2
++    mate-desktop # for org.mate.lockdown
++    mate-panel
++    polkit
++    upower
++    wirelesstools
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace src/core/util.c \
-+      --replace-fail 'argvl[i++] = "zenity"' 'argvl[i++] = "${lib.getExe zenity}"'
-+  '';
++  configureFlags = [
++    "--enable-suid=no"
++    "--enable-in-process"
++  ];
 +
 +  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
-+  env.ZENITY = lib.getExe zenity;
 +
 +  enableParallelBuilding = true;
 +
 +  passthru.updateScript = gitUpdater {
++    url = "https://git.mate-desktop.org/mate-applets";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
 +
 +  meta = {
-+    description = "MATE default window manager";
-+    homepage = "https://github.com/mate-desktop/marco";
-+    license = [ lib.licenses.gpl2Plus ];
-+    platforms = lib.platforms.unix;
++    description = "Applets for use with the MATE panel";
++    mainProgram = "mate-cpufreq-selector";
++    homepage = "https://mate-desktop.org";
++    license = with lib.licenses; [
++      gpl2Plus
++      lgpl2Plus
++    ];
++    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.mate ];
 +  };
 +})
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 81da5e4fa019..2e7b6ba9804b 100644
+index 2e7b6ba9804b..725913d208f6 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
 @@ -25,7 +25,6 @@ let
        caja-dropbox = callPackage ./caja-dropbox { };
        caja-extensions = callPackage ./caja-extensions { };
        caja-with-extensions = callPackage ./caja/with-extensions.nix { };
--      marco = callPackage ./marco { };
-       mate-applets = callPackage ./mate-applets { };
+-      mate-applets = callPackage ./mate-applets { };
        mate-backgrounds = callPackage ./mate-backgrounds { };
        mate-calc = callPackage ./mate-calc { };
+       mate-common = callPackage ./mate-common { };
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   libmatekbd = lib.warnOnInstantiate "‘mate.libmatekbd’ was moved to top-level. Please use ‘pkgs.libmatekbd’ directly" pkgs.libmatekbd; # Added on 2026-02-08
    libmatemixer = lib.warnOnInstantiate "‘mate.libmatemixer’ was moved to top-level. Please use ‘pkgs.libmatemixer’ directly" pkgs.libmatemixer; # Added on 2026-02-08
    libmateweather = lib.warnOnInstantiate "‘mate.libmateweather’ was moved to top-level. Please use ‘pkgs.libmateweather’ directly" pkgs.libmateweather; # Added on 2026-02-08
-+  marco = lib.warnOnInstantiate "‘mate.marco’ was moved to top-level. Please use ‘pkgs.marco’ directly" pkgs.marco; # Added on 2026-02-08
+   marco = lib.warnOnInstantiate "‘mate.marco’ was moved to top-level. Please use ‘pkgs.marco’ directly" pkgs.marco; # Added on 2026-02-08
++  mate-applets = lib.warnOnInstantiate "‘mate.mate-applets’ was moved to top-level. Please use ‘pkgs.mate-applets’ directly" pkgs.mate-applets; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/marco/default.nix b/pkgs/desktops/mate/marco/default.nix
+diff --git a/pkgs/desktops/mate/mate-applets/default.nix b/pkgs/desktops/mate/mate-applets/default.nix
 deleted file mode 100644
-index 296c681f6282..000000000000
---- a/pkgs/desktops/mate/marco/default.nix
+index e612960e63ed..000000000000
+--- a/pkgs/desktops/mate/mate-applets/default.nix
 +++ /dev/null
-@@ -1,86 +0,0 @@
+@@ -1,92 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  autoconf-archive,
--  autoreconfHook,
--  mate-common,
+-  fetchurl,
 -  pkg-config,
 -  gettext,
 -  itstool,
--  libxml2,
--  libcanberra-gtk3,
--  libgtop,
--  libxdamage,
--  libxpresent,
--  libxres,
--  libstartup_notification,
--  zenity,
+-  dbus-glib,
 -  glib,
 -  gtk3,
+-  gucharmap,
+-  libmateweather,
+-  libnl,
+-  libwnck,
+-  libgtop,
+-  libxml2,
+-  libnotify,
 -  mate-desktop,
--  mate-settings-daemon,
+-  mate-panel,
+-  polkit,
+-  upower,
+-  wirelesstools,
+-  hicolor-icon-theme,
 -  wrapGAppsHook3,
--  yelp-tools,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "marco";
--  version = "1.28.2";
+-  pname = "mate-applets";
+-  version = "1.28.1";
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
 -
--  src = fetchFromGitHub {
--    owner = "mate-desktop";
--    repo = "marco";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-k45k49mPxy4vmDtCFHaqk0kwZ5wXVAaTj3kanK79n7I=";
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-applets-${finalAttrs.version}.tar.xz";
+-    sha256 = "pZZxQVJ9xbFy0yKmADwjruwlMWD2ULs2QwoG3a76fi4=";
 -  };
 -
 -  nativeBuildInputs = [
--    autoconf-archive
--    autoreconfHook
--    pkg-config
 -    gettext
 -    itstool
--    libxml2 # xmllint
--    mate-common # mate-common.m4 macros
+-    pkg-config
 -    wrapGAppsHook3
--    yelp-tools
 -  ];
 -
 -  buildInputs = [
--    libcanberra-gtk3
--    libgtop
--    libxdamage
--    libxpresent
--    libxres
--    libstartup_notification
+-    dbus-glib
 -    gtk3
--    zenity
--    mate-desktop
--    mate-settings-daemon
+-    gucharmap
+-    hicolor-icon-theme
+-    libgtop
+-    libmateweather
+-    libnl
+-    libnotify
+-    libwnck
+-    libxml2
+-    mate-desktop # for org.mate.lockdown
+-    mate-panel
+-    polkit
+-    upower
+-    wirelesstools
 -  ];
 -
--  postPatch = ''
--    substituteInPlace src/core/util.c \
--      --replace-fail 'argvl[i++] = "zenity"' 'argvl[i++] = "${lib.getExe zenity}"'
--  '';
+-  configureFlags = [
+-    "--enable-suid=no"
+-    "--enable-in-process"
+-  ];
 -
 -  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
--  env.ZENITY = lib.getExe zenity;
 -
 -  enableParallelBuilding = true;
 -
 -  passthru.updateScript = gitUpdater {
+-    url = "https://git.mate-desktop.org/mate-applets";
 -    odd-unstable = true;
 -    rev-prefix = "v";
 -  };
 -
 -  meta = {
--    description = "MATE default window manager";
--    homepage = "https://github.com/mate-desktop/marco";
--    license = [ lib.licenses.gpl2Plus ];
--    platforms = lib.platforms.unix;
+-    description = "Applets for use with the MATE panel";
+-    mainProgram = "mate-cpufreq-selector";
+-    homepage = "https://mate-desktop.org";
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      lgpl2Plus
+-    ];
+-    platforms = lib.platforms.linux;
 -    teams = [ lib.teams.mate ];
 -  };
 -})
