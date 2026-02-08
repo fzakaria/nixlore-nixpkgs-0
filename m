@@ -1,50 +1,50 @@
-From: "isker" <isker@users.noreply.github.com>
+From: "YuriNek0" <YuriNek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: 2.20250913.0 -> 2.20260207.0
-Date: Sun, 08 Feb 2026 07:08:00 +0000
-Message-ID: <488234.rc2778701913@nixpkgs.nixlore.dev>
-In-Reply-To: <488234.patch.03e0392f5c9a@nixpkgs.nixlore.dev>
-References: <488234@nixpkgs.nixlore.dev> <488234.patch.03e0392f5c9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnsmonster: 1.2.9 -> 1.2.5; re-syncing version from mosajjal/dnsmonster
+Date: Sun, 08 Feb 2026 07:11:38 +0000
+Message-ID: <488236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488234#discussion_r2778701913
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488236
+X-GitHub-Login: YuriNek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invidious/update.sh b/pkgs/by-name/in/invidious/update.sh
-> @@ -51,7 +51,7 @@ json_set '.invidious.date' "$date"
->  json_set '.invidious.commit' "$commit"
->  json_set '.invidious.version' "$new_version"
->  
-> -new_hash=$(nix-prefetch -I 'nixpkgs=../../../..' "$pkg")
-> +new_hash=$(nix-prefetch -I 'nixpkgs=../../..' "$pkg")
+Issue: Version 1.2.9 has been removed from https://github.com/mosajjal/dnsmonster/releases, causing failed build.
 
-This change let me progress beyond this issue:
-```
-λ ./update.sh
-fetching https://github.com/iv-org/invidious.git...
-From https://github.com/iv-org/invidious
- * branch              master     -> FETCH_HEAD
-updating to v2.20260207.0
-error:
-       … while evaluating attribute 'bash_vars'
+Fix: The latest release version is now 1.2.5. Fixed by reverting the version.
 
-       … while evaluating attribute 'drv_path'
+## Things done
 
-       … while calling the 'head' builtin
-         at /home/isker/nixpkgs/lib/attrsets.nix:1713:13:
-         1712|           if length values == 1 || pred here (elemAt values 1) (head values) then
-         1713|             head values
-             |             ^
-         1714|           else
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-       error: attribute 'getRevWithTag' missing
-       at /home/isker/nixpkgs/pkgs/build-support/fetchgithub/default.nix:190:21:
-          189|                 ;
-          190|               rev = fetchgit.getRevWithTag {
-             |                     ^
-          191|                 inherit (finalAttrs) tag;
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488236
+base-commit: c6bcc8659dedd931d69b49c1fc1e294ab79eb719
