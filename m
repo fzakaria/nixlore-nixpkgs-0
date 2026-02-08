@@ -1,30 +1,36 @@
-From: "zwizwa" <zwizwa@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-fhsenv-bubblewrap: bad directory pattern match
-Date: Sun, 08 Feb 2026 12:47:53 +0000
-Message-ID: <487629.c3867115037@nixpkgs.nixlore.dev>
-In-Reply-To: <487629@nixpkgs.nixlore.dev>
-References: <487629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-*: set pname and version
+Date: Sun, 08 Feb 2026 13:34:35 +0000
+Message-ID: <487672.c3867181761@nixpkgs.nixlore.dev>
+In-Reply-To: <487672@nixpkgs.nixlore.dev>
+References: <487672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487629#issuecomment-3867115037
-X-GitHub-Login: zwizwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487672#issuecomment-3867181761
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure this is a bug. See line 239 in current unstable
-https://github.com/NixOS/nixpkgs/blob/f3e67a29bbf0686994d93ce1c7e1b64055c489cd/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+This seems to break everything that uses `nix-prefetch-*` binaries.
+From matrix (https://matrix.to/#/#dev:nixos.org/$l8lQzTFT5Skgm3iVIy0DdmWapXd2i1wRDycQ6ADjYDs) using `rustPlatform.fetchCargoVendor`:
+```text
+self._execute_child(args, executable, preexec_fn, close_fds,
+...
+FileNotFoundError: [Errno 2] No such file or directory: 'nix-prefetch-git'
+```
+As now binaries have version in filenames:
+```bash
+nix-build -A nix-prefetch-git
+/nix/store/d9469djswj7lir4d33mvad06f3m6qang-nix-prefetch-git-26.05.git.40a7eec56716
+ls /nix/store/d9469djswj7lir4d33mvad06f3m6qang-nix-prefetch-git-26.05.git.40a7eec56716/bin/
+nix-prefetch-git-26.05.git.40a7eec56716
 
-That `=~` is a pattern match, not a literal match.
+# with revert of 93d623ed0d657f59559bba5d4fbf7d0330dc6458:
+nix-build -A nix-prefetch-git
+/nix/store/4cnc7jflvd27hil9mdjwalcibgamsahi-nix-prefetch-git
+ls /nix/store/4cnc7jflvd27hil9mdjwalcibgamsahi-nix-prefetch-git/bin/
+nix-prefetch-git
 ```
-      # loop through all directories in the root
-      for dir in /*; do
-        # if it is a directory and it is not ignored
-        if [[ -d "$dir" ]] && [[ ! "''${ignored[@]}" =~ "$dir" ]]; then
-          # add it to the mount list
-          auto_mounts+=(--bind "$dir" "$dir")
-        fi
-      done
-```
-Should be the same for `/n` `/d` `/p` and `/e` because they will all match a directory in `ignored`.
-The result is that the user's directories that somehow _pattern-match_ the directories in `ignored` do not get bind-mounted.
+If not reverted, probably need extra fix changing `$name` to `$pname` here (unless there are different issues with that):
+https://github.com/NixOS/nixpkgs/blob/b6053bd31c76d74b28409ec7ce8aa4af6d160b7e/pkgs/tools/package-management/nix-prefetch-scripts/default.nix#L39-L40
