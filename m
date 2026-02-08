@@ -1,48 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python313Packages.goodwe: 0.4.8 -> 0.4.9
-Date: Sun, 08 Feb 2026 15:47:56 +0000
-Message-ID: <488379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python313Packages.goodwe: 0.4.8 -> 0.4.9
+Date: Sun, 08 Feb 2026 15:47:57 +0000
+Message-ID: <488379.patch.ec41ac2498e5@nixpkgs.nixlore.dev>
+In-Reply-To: <488379@nixpkgs.nixlore.dev>
+References: <488379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488379/commits/ec41ac2498e54d6d09dd2c8cbbfbaa3bc21ab2bb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.4.9
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488379
-base-commit: 865ee79f09174d24915d03557e5957be9a8285c0
+ pkgs/development/python-modules/goodwe/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/goodwe/default.nix b/pkgs/development/python-modules/goodwe/default.nix
+index ae1029b6dfe7..3055e526d397 100644
+--- a/pkgs/development/python-modules/goodwe/default.nix
++++ b/pkgs/development/python-modules/goodwe/default.nix
+@@ -8,22 +8,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "goodwe";
+-  version = "0.4.8";
++  version = "0.4.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "marcelblijleven";
+     repo = "goodwe";
+     tag = "v${version}";
+-    hash = "sha256-EsMv4hzGsAV9OTFo2b/omM4hx7XxUcdO6rrMzQ3DmNQ=";
++    hash = "sha256-WHLvfAlwhcA0JFSWfwUPsJ9dWmadIjyonXEP3Bb6WKE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace-fail "'marcelblijleven@gmail.com" "marcelblijleven@gmail.com" \
+-      --replace-fail "version: file: VERSION" "version = ${version}"
+-  '';
+-
+   build-system = [ setuptools ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
