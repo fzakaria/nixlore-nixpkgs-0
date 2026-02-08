@@ -1,36 +1,45 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rumdl: optimize checkPhase
-Date: Sun, 08 Feb 2026 13:55:55 +0000
-Message-ID: <488341.patch.421eae3bf5f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rumdl: 0.1.14 -> 0.1.15
+Date: Sun, 08 Feb 2026 13:55:56 +0000
+Message-ID: <488341.patch.517fd2733657@nixpkgs.nixlore.dev>
 In-Reply-To: <488341@nixpkgs.nixlore.dev>
 References: <488341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488341/commits/421eae3bf5f35a5e9a90b6437947bac8e0a24da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488341/commits/517fd2733657dbea9bd98416be2ca74d71627b4d
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/rvben/rumdl/compare/v0.1.14...v0.1.15
+
+Changelog: https://github.com/rvben/rumdl/blob/v0.1.15/CHANGELOG.md
 ---
- pkgs/by-name/ru/rumdl/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index f54b6627d42a..e8717d41214c 100644
+index e8717d41214c..71b0279c5f32 100644
 --- a/pkgs/by-name/ru/rumdl/package.nix
 +++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -37,6 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useNextest = true;
+@@ -11,16 +11,16 @@
  
-   cargoTestFlags = [
-+    "--bins"
-+
-+    # Building all tests takes too long, and filtering by profile does not solve it.
-+    # It also causes flaky results on Darwin in Hydra.
-+    "--test"
-+    "cli_*"
-+
-     # Prefer the "smoke" profile over "ci" to exclude flaky tests: https://github.com/rvben/rumdl/pull/341
-     "--profile"
-     "smoke"
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.1.14";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qaxDVycNszmgqvDwZxHEowkoHGz4FC1g6DZhH+xwBBk=";
++    hash = "sha256-jIkEKFEdNbSwgYTqNvz6XM8E+cIdtsCCYCxvbCu03sc=";
+   };
+ 
+-  cargoHash = "sha256-h80IiE5PMuRP/eBrm3wlNSPHAKQASioQt3Fyoh253PI=";
++  cargoHash = "sha256-eP6IaebCj3OYunlPTJZmB4wUy5Mzh7VQNCmWz/n4MR8=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
