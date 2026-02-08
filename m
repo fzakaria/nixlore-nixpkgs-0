@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.2.3 -> 2.2.4
-Date: Sun, 08 Feb 2026 08:21:20 +0000
-Message-ID: <488161.c3866511534@nixpkgs.nixlore.dev>
-In-Reply-To: <488161@nixpkgs.nixlore.dev>
-References: <488161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.8.2.3 -> 1.8.2.4
+Date: Sun, 08 Feb 2026 08:21:34 +0000
+Message-ID: <488211.r3769208097@nixpkgs.nixlore.dev>
+In-Reply-To: <488211@nixpkgs.nixlore.dev>
+References: <488211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488161#issuecomment-3866511534
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488211#pullrequestreview-3769208097
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport conflicts are caused by #483216, waiting for that one to get backported in #488172
+Approved.
+
+https://github.com/89luca89/distrobox/releases/tag/1.8.2.4
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
