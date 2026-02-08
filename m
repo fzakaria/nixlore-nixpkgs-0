@@ -1,23 +1,48 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyguard: 2.3.3 -> 2.3.4
-Date: Sun, 08 Feb 2026 12:00:34 +0000
-Message-ID: <488073.c3867063094@nixpkgs.nixlore.dev>
-In-Reply-To: <488073@nixpkgs.nixlore.dev>
-References: <488073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gimagereader{,-qt}: rename from gImageReader{,-qt}
+Date: Sun, 08 Feb 2026 12:00:45 +0000
+Message-ID: <488297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488073#issuecomment-3867063094
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488297
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have used nixpkgs-review-gha's upterm functionality to connect to an ARM64 machine and then manually run `$(NIXPKGS_ALLOW_UNFREE=1 nix-build -A keyguard.mitmCache.updateScript)` which generated this:
-[arm64-deps.json](https://github.com/user-attachments/files/25160965/arm64-deps.json)
+rename to lowercase to fit package naming conventions
 
-I then merged this on top of the existing [deps.json](https://github.com/r-ryantm/nixpkgs/blob/a0db00623d93121bdcd9753124e5ad899d922af5/pkgs/by-name/ke/keyguard/deps.json) from this PR using `jq -s '.[0] * .[1]' pkgs/by-name/ke/keyguard/deps.json arm64-deps.json`, which resulted in:
-[merged-deps.json](https://github.com/user-attachments/files/25160971/merged-deps.json)
+## Things done
 
-I am not sure why there is a mismatch between the version of some dependencies, like `androidx/activity#activity-compose/1.12.2` from `arm64-deps.json` vs. `androidx/activity#activity-compose/1.12.3` from the original file.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-But in any case the package built successfully locally on my amd64 machine and I trigger another nixpkgs-review-gha run after I push the merged-deps.json.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488297
+base-commit: 54976e3e465886fe3faac44bb0e2185a347ed905
