@@ -1,27 +1,60 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Nothing4You" <Nothing4You@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/power-management: run powerUpCommands in service instead of stage2-init.sh and deprecate powerUpCommands
-Date: Sun, 08 Feb 2026 21:34:53 +0000
-Message-ID: <488429.rc2779899142@nixpkgs.nixlore.dev>
-In-Reply-To: <488429.rc2779814413@nixpkgs.nixlore.dev>
-References: <488429@nixpkgs.nixlore.dev> <488429.rc2779814413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_prettier_3.6.2_=E2=86=92_3.8.1?=
+Date: Sun, 08 Feb 2026 21:36:17 +0000
+Message-ID: <488495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488429#discussion_r2779899142
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488495
+X-GitHub-Login: Nothing4You
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-> @@ -81,14 +90,25 @@ in
-> [...]
->      };
->  
-> +    systemd.services.post-boot = {
-> +      description = "Post-boot Actions";
-> +      # It's not well defined at what point in the bootup sequence this should run
-> +      # we should eventually just remove this.
-> +      after = [ "basic.target" ];
-> +      wantedBy = [ "basic.target" ];
+### Nixpkgs version
 
-If it's supposed to run asap after systemd started, it should be run before sysinit.target. basic.target is weirdly placed in the middle of the boot process. But I'd vote for multi-user.target.
+- Unstable (26.05)
+
+### Package name
+
+prettier
+
+### Upstream version
+
+3.8.1
+
+### Nixpkgs version
+
+3.6.2
+
+### Changelog
+
+https://github.com/prettier/prettier/blob/3.8.1/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@l0b0 @S0AndS0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488495
