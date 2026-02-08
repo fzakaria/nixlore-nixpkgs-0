@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.40.0 -> 0.41.0
-Date: Sun, 08 Feb 2026 02:23:04 +0000
-Message-ID: <488132.c3865968604@nixpkgs.nixlore.dev>
-In-Reply-To: <488132@nixpkgs.nixlore.dev>
-References: <488132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 08 Feb 2026 02:24:38 +0000
+Message-ID: <488158.r3768682891@nixpkgs.nixlore.dev>
+In-Reply-To: <488158@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488132#issuecomment-3865968604
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#pullrequestreview-3768682891
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Welcome to Nixpkgs! Thanks for building this from source.
