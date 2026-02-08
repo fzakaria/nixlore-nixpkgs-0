@@ -1,136 +1,113 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblastfm-vambrose: rename from liblastfmSF
-Date: Sun, 08 Feb 2026 21:09:01 +0000
-Message-ID: <488486.patch.25c8bd3dc217@nixpkgs.nixlore.dev>
-In-Reply-To: <488486@nixpkgs.nixlore.dev>
-References: <488486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.3.3 -> 0.3.4
+Date: Sun, 08 Feb 2026 21:11:09 +0000
+Message-ID: <488422.c3868276889@nixpkgs.nixlore.dev>
+In-Reply-To: <488422@nixpkgs.nixlore.dev>
+References: <488422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488486/commits/25c8bd3dc217eeca1d04588fb79f96777bd8bbc4
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488422#issuecomment-3868276889
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LastFM has an official "liblastfm" library.
-liblastfmSF was called this way probably due to be hosted on
-SourceForge, i don't think that is a good way to distinguish the
-packages. It also doesn't fit the package naming conventions.
-The developer is called Vikram Ambrose, username vambrose, so liblastfm-vambrose.
----
- .../by-name/li/liblastfm-vambrose/package.nix | 31 +++++++++++++++++++
- pkgs/by-name/li/liblastfmSF/package.nix       | 31 -------------------
- pkgs/by-name/pr/pragha/package.nix            |  4 +--
- pkgs/top-level/aliases.nix                    |  1 +
- 4 files changed, 34 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/li/liblastfm-vambrose/package.nix
- delete mode 100644 pkgs/by-name/li/liblastfmSF/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liblastfm-vambrose/package.nix b/pkgs/by-name/li/liblastfm-vambrose/package.nix
-new file mode 100644
-index 000000000000..5591abee5e4a
---- /dev/null
-+++ b/pkgs/by-name/li/liblastfm-vambrose/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  curl,
-+  openssl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "liblastfm-vambrose";
-+  version = "0.5";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  propagatedBuildInputs = [
-+    curl
-+    openssl
-+  ];
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/liblastfm/libclastfm-${finalAttrs.version}.tar.gz";
-+    sha256 = "0hpfflvfx6r4vvsbvdc564gkby8kr07p8ma7hgpxiy2pnlbpian9";
-+  };
-+
-+  meta = {
-+    homepage = "https://liblastfm.sourceforge.net";
-+    description = "Unofficial C lastfm library";
-+    license = lib.licenses.gpl3;
-+  };
-+})
-diff --git a/pkgs/by-name/li/liblastfmSF/package.nix b/pkgs/by-name/li/liblastfmSF/package.nix
-deleted file mode 100644
-index 9a5cd7e77f63..000000000000
---- a/pkgs/by-name/li/liblastfmSF/package.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  pkg-config,
--  curl,
--  openssl,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "liblastfm-SF";
--  version = "0.5";
--
--  nativeBuildInputs = [ pkg-config ];
--
--  propagatedBuildInputs = [
--    curl
--    openssl
--  ];
--
--  src = fetchurl {
--    url = "mirror://sourceforge/liblastfm/libclastfm-${finalAttrs.version}.tar.gz";
--    sha256 = "0hpfflvfx6r4vvsbvdc564gkby8kr07p8ma7hgpxiy2pnlbpian9";
--  };
--
--  meta = {
--    homepage = "https://liblastfm.sourceforge.net";
--    description = "Unofficial C lastfm library";
--    license = lib.licenses.gpl3;
--  };
--})
-diff --git a/pkgs/by-name/pr/pragha/package.nix b/pkgs/by-name/pr/pragha/package.nix
-index 7ea647aeec8a..e4d45b2e43c1 100644
---- a/pkgs/by-name/pr/pragha/package.nix
-+++ b/pkgs/by-name/pr/pragha/package.nix
-@@ -20,7 +20,7 @@
-   withGstPlugins ? true,
-   glyr,
-   withGlyr ? true,
--  liblastfmSF,
-+  liblastfm-vambrose,
-   withLastfm ? true,
-   libcdio-paranoia,
-   withCD ? true,
-@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optional withGudev libgudev
-     ++ lib.optional withKeybinder keybinder3
-     ++ lib.optional withLibnotify libnotify
--    ++ lib.optional withLastfm liblastfmSF
-+    ++ lib.optional withLastfm liblastfm-vambrose
-     ++ lib.optional withGlyr glyr
-     ++ lib.optional withLibsoup libsoup_2_4
-     ++ lib.optional withMtp libmtp
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f317475a41b1..34b3fff7d0eb 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1002,6 +1002,7 @@ mapAliases {
-   libkkc = throw "'libkkc' has been removed due to lack of maintenance. Consider using anthy instead"; # Added 2025-08-28
-   libkkc-data = throw "'libkkc-data' has been removed as it depended on libkkc which was removed"; # Added 2025-08-28
-   libLAS = liblas; # Added 2026-02-08
-+  liblastfmSF = warnAlias "'liblastfmSF' has been renamed to 'liblastfm-vambrose'" liblastfm-vambrose; # Added 2026-02-08
-   liblinphone = throw "'liblinphone' has been moved to 'linphonePackages.liblinphone'"; # Added 2025-09-20
-   libmesode = throw "'libmesode' has been removed because it was deprecated and archived upstream. Consider using 'libstrophe' instead"; # Added 2026-01-15
-   libmp3splt = throw "'libmp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488422`
+Commit: `601014a1609168632896a26bb264b9331051ebb3`
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.torchtune
+- python313Packages.torchtune.dist
+
+  :white_check_mark: 82 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- langgraph-cli.dist (python313Packages.langgraph-cli.dist)
+- mlflow-server
+- mlflow-server.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-anthropic.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-classic
+- python313Packages.langchain-classic.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-deepseek.dist
+- python313Packages.langchain-experimental
+- python313Packages.langchain-experimental.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-xai
+- python313Packages.langchain-xai.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-mongodb.dist
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-runtime-inmem.dist
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-sdk.dist
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-store-mongodb.dist
+- python313Packages.langgraph.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.mmcv
+- python313Packages.mmcv.dist
+- python313Packages.mmengine
+- python313Packages.mmengine.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python314Packages.databricks-sdk
+- python314Packages.databricks-sdk.dist
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-anthropic.dist
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-azure-dynamic-sessions.dist
+- python314Packages.langchain-classic
+- python314Packages.langchain-classic.dist
+- python314Packages.langchain-community
+- python314Packages.langchain-community.dist
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-deepseek.dist
+- python314Packages.langchain-experimental
+- python314Packages.langchain-experimental.dist
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-mongodb.dist
+- python314Packages.langchain-openai
+- python314Packages.langchain-openai.dist
+- python314Packages.langchain-xai
+- python314Packages.langchain-xai.dist
+- python314Packages.langchain.dist
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-mongodb.dist
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-cli.dist
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-runtime-inmem.dist
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-sdk.dist
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langgraph-store-mongodb.dist
+- python314Packages.langgraph.dist
+- python314Packages.mlflow
+- python314Packages.mlflow.dist
+- python314Packages.sagemaker-mlflow
+- python314Packages.sagemaker-mlflow.dist
