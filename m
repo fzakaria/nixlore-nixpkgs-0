@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isker" <isker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sif: init at 0-unstable-2026-01-11
-Date: Sun, 08 Feb 2026 22:50:51 +0000
-Message-ID: <488317.merged.1770591051@nixpkgs.nixlore.dev>
-In-Reply-To: <488317@nixpkgs.nixlore.dev>
-References: <488317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20250913.0 -> 2.20260207.0
+Date: Sun, 08 Feb 2026 22:52:03 +0000
+Message-ID: <488234.c3868485704@nixpkgs.nixlore.dev>
+In-Reply-To: <488234@nixpkgs.nixlore.dev>
+References: <488234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488234#issuecomment-3868485704
+X-GitHub-Login: isker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51ac2a5e18850ebf690889dcc5bc84b6f22c413c.
+Alright, sounds good.
+
+@GaetanLepage I will now shamelessly beg you to apply your Nix+CUDA knowledge to [a question](https://discourse.nixos.org/t/jellyfin-ffmpeg-fails-to-transcode-using-nvidia-gpu/75064) I asked a few days ago on Discourse. If you could spare a few minutes to look at it, I would be very grateful!
