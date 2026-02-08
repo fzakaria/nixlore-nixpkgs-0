@@ -1,36 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.typst: 0.14.7 -> 0.14.8
-Date: Sun, 08 Feb 2026 22:28:05 +0000
-Message-ID: <488449.c3868429610@nixpkgs.nixlore.dev>
-In-Reply-To: <488449@nixpkgs.nixlore.dev>
-References: <488449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/power-management: run powerUpCommands in service instead of stage2-init.sh and deprecate powerUpCommands
+Date: Sun, 08 Feb 2026 22:28:58 +0000
+Message-ID: <488429.rc2779955937@nixpkgs.nixlore.dev>
+In-Reply-To: <488429.patch.df0b0d2f147e@nixpkgs.nixlore.dev>
+References: <488429@nixpkgs.nixlore.dev> <488429.patch.df0b0d2f147e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488449#issuecomment-3868429610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488429#discussion_r2779955937
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
+> @@ -81,14 +90,25 @@ in
+>        serviceConfig.Type = "oneshot";
+>      };
+>  
+> +    systemd.services.post-boot = {
+> +      description = "Post-boot Actions";
+> +      # It's not well defined at what point in the bootup sequence this should run
+> +      # we should eventually just remove this.
+> +      after = [ "multi-user.target" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This needs to be removed now.
 
-Command: `nixpkgs-review pr 488449`
-Commit: `75b6f21ac380e1e29fb04a20e21de7c93cf7aca2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- touying (python313Packages.touying)
-- touying.dist (python313Packages.touying.dist)
-- python313Packages.typst
-- python313Packages.typst.dist
-- python314Packages.touying
-- python314Packages.touying.dist
-- python314Packages.typst
-- python314Packages.typst.dist
-- rendercv
-- rendercv.dist
+```suggestion
+```
