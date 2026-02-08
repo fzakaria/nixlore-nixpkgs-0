@@ -1,27 +1,17 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memtier-benchmark: adds Darwin/macOS support
-Date: Sun, 08 Feb 2026 07:42:09 +0000
-Message-ID: <485124.c3866429124@nixpkgs.nixlore.dev>
-In-Reply-To: <485124@nixpkgs.nixlore.dev>
-References: <485124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] netbox_4_5: init at 4.5.5
+Date: Sun, 08 Feb 2026 08:24:31 +0000
+Message-ID: <485109.c3866516518@nixpkgs.nixlore.dev>
+In-Reply-To: <485109@nixpkgs.nixlore.dev>
+References: <485109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485124#issuecomment-3866429124
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485109#issuecomment-3866516518
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Netbox 4.2 and 4.3 have been removed. With the new Token format, the login tests in the CI no longer work as previously, and have been restructured.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 485124`
-Commit: `6864eea99eb2b782dc958e79f45a3b2283b3e5de`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- memtier-benchmark
+The server-side pepper is mandatory as of 4.5, and a new option for it has been added.
