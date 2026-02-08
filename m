@@ -1,15 +1,47 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "rsynnest" <rsynnest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gnomeExtensions.freon_58_=E2=86=92_60?=
-Date: Sat, 07 Feb 2026 14:05:04 +0000
-Message-ID: <466203.c3864559949@nixpkgs.nixlore.dev>
-In-Reply-To: <466203@nixpkgs.nixlore.dev>
-References: <466203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commonsDaemon: 1.4.1 -> 1.5.1
+Date: Sun, 08 Feb 2026 01:33:02 +0000
+Message-ID: <466429.c3865904383@nixpkgs.nixlore.dev>
+In-Reply-To: <466429@nixpkgs.nixlore.dev>
+References: <466429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466203#issuecomment-3864559949
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466429#issuecomment-3865904383
+X-GitHub-Login: rsynnest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for late, this will be resolved in #487971
+Thank you wegank!
+
+I have less time to maintain these lately, may remove myself.  
+Was having trouble building without a nix environment handy.
+
+For my own future reference, was able to test using nixos-shell with the following vm.nix
+```
+{ pkgs, ... }:
+
+{
+  environment.systemPackages = [
+    (pkgs.commonsDaemon.overrideAttrs (old: {
+      version = "1.5.1";
+    }))
+    (pkgs.jsvc.overrideAttrs (old: {
+      version = "1.5.1";
+    }))
+  ];
+
+  # Add Nix cache servers
+  nix.settings.substituters = [
+    "https://cache.nixos.org/"
+    "https://nixpkgs-update-cache.nix-community.org/"
+  ];
+
+  # Add trusted public keys for cache servers
+  nix.settings.trusted-public-keys = [
+    "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+    "nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM="
+  ];
+}
+
+```
