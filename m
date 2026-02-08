@@ -1,29 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-02-08
-Date: Sun, 08 Feb 2026 18:01:03 +0000
-Message-ID: <488406@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] munge: 0.5.17 -> 0.5.18
+Date: Sun, 08 Feb 2026 18:01:04 +0000
+Message-ID: <488406.patch.2bf091919b69@nixpkgs.nixlore.dev>
+In-Reply-To: <488406@nixpkgs.nixlore.dev>
+References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/2bf091919b695e1dcbd4592058e5bf656f2e8db7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/479279
-##### Important breakages
-_nothing so far :-)_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488406
-base-commit: 7e04758e1f76cc60e22e5d61374836ad2ff733cc
+ pkgs/by-name/mu/munge/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mu/munge/package.nix b/pkgs/by-name/mu/munge/package.nix
+index 47551a1755b5..f955a5668e56 100644
+--- a/pkgs/by-name/mu/munge/package.nix
++++ b/pkgs/by-name/mu/munge/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "munge";
+-  version = "0.5.17";
++  version = "0.5.18";
+ 
+   src = fetchFromGitHub {
+     owner = "dun";
+     repo = "munge";
+     rev = "munge-${finalAttrs.version}";
+-    sha256 = "sha256-MfxED81P4ipdP4fuxwmpNrAeej3ZH+qiHIt5bSrct1o=";
++    sha256 = "sha256-Hoaldm55E0HC3qqqBS5uZvlgcWepnVLyJNQMB2P/t9Q=";
+   };
+ 
+   nativeBuildInputs = [
