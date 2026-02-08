@@ -1,47 +1,54 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deadlock-mod-manager: 0.13.0 -> 0.14.1
-Date: Sun, 08 Feb 2026 04:03:05 +0000
-Message-ID: <488202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deadlock-mod-manager: 0.13.0 -> 0.14.1
+Date: Sun, 08 Feb 2026 04:03:06 +0000
+Message-ID: <488202.patch.f1132ee21b8f@nixpkgs.nixlore.dev>
+In-Reply-To: <488202@nixpkgs.nixlore.dev>
+References: <488202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488202/commits/f1132ee21b8f6a80a8e55fe4748d358344543fde
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488202
-base-commit: fddd547bc237aef5e77da1d0a377e58a962ba4f0
+ pkgs/by-name/de/deadlock-mod-manager/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/de/deadlock-mod-manager/package.nix b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+index 432c08e7c040..68510994039c 100644
+--- a/pkgs/by-name/de/deadlock-mod-manager/package.nix
++++ b/pkgs/by-name/de/deadlock-mod-manager/package.nix
+@@ -27,19 +27,19 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "deadlock-mod-manager";
+-  version = "0.13.0";
++  version = "0.14.1";
+ 
+   src = fetchFromGitHub {
+     owner = "deadlock-mod-manager";
+     repo = "deadlock-mod-manager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ja7B48UVpwj1gCZfrFWZjtTTaUh1QLTAE88oXwDt18Y=";
++    hash = "sha256-A7RsgPi3NlcLSBkLg7/pWcSduaZyCspz19sjGjzEkqM=";
+   };
+ 
+   cargoRoot = "apps/desktop";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-PeY59bvL/JGl8KyE0X+nPY3XC4TNa15lGcG2i///bCI=";
++  cargoHash = "sha256-L4orWiK1s1hfC2QDJ8G4hI1iqrdPHBaVTVHoW0hdlGo=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+@@ -79,7 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pnpm = pnpm_9;
+     fetcherVersion = 2;
+     sourceRoot = "source";
+-    hash = "sha256-dS9s5oy8GtRek7OwiGDwv7280zZuyjxIhiA6BqH8C1w=";
++    hash = "sha256-KhBWFujjo3FW3intvGA2Y7eLIdJ1B/4P5xIRPvzygT8=";
+   };
+ 
+   patches = [
