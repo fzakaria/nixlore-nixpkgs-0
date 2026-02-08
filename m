@@ -1,46 +1,39 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "algorithmiker" <104317939+algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tango-cpp: 10.1.1 -> 10.1.2
-Date: Sun, 08 Feb 2026 11:02:40 +0000
-Message-ID: <488279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tango-cpp: 10.1.1 -> 10.1.2
+Date: Sun, 08 Feb 2026 11:02:41 +0000
+Message-ID: <488279.patch.de6f8620ed5c@nixpkgs.nixlore.dev>
+In-Reply-To: <488279@nixpkgs.nixlore.dev>
+References: <488279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488279/commits/de6f8620ed5c870a72a4ed877d9c07e3e89b2e5e
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488279
-base-commit: f3441cbf3afd303e11253f0ef54f765850582ecc
+ pkgs/by-name/ta/tango-cpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tango-cpp/package.nix b/pkgs/by-name/ta/tango-cpp/package.nix
+index 20fb08f22a3c..3f172dfe7092 100644
+--- a/pkgs/by-name/ta/tango-cpp/package.nix
++++ b/pkgs/by-name/ta/tango-cpp/package.nix
+@@ -16,14 +16,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tango-cpp";
+-  version = "10.1.1";
++  version = "10.1.2";
+ 
+   src = fetchFromGitLab {
+     owner = "tango-controls";
+     repo = "cppTango";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-Edv7ZGnESjpuwt0Hentl0qgV2PfBgXWED7v9pUvTW0o=";
++    hash = "sha256-8AFQMw3mUKbHFJBm3Xmme2ehqgZowLQsU0cn1gMLbTc=";
+   };
+ 
+   patches = [
