@@ -1,40 +1,39 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] vvvvvv: 2.4.2 -> 2.4.3
-Date: Sun, 08 Feb 2026 21:46:36 +0000
-Message-ID: <488500.patch.8ca33461aec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] exploitdb: 2026-02-03 -> 2026-02-05
+Date: Sun, 08 Feb 2026 21:46:37 +0000
+Message-ID: <488500.patch.15b8ccf5ffba@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/8ca33461aec95c8b0aba1561243685419386f359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/15b8ccf5ffba8e504ac672e4ed2f326e91287ff3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/TerryCavanagh/VVVVVV/releases/tag/2.4.3
-Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-02-03...2026-02-05
 ---
- pkgs/by-name/vv/vvvvvv/package.nix | 4 ++--
+ pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vv/vvvvvv/package.nix b/pkgs/by-name/vv/vvvvvv/package.nix
-index 5ebedb3fc7d7..765a671a02eb 100644
---- a/pkgs/by-name/vv/vvvvvv/package.nix
-+++ b/pkgs/by-name/vv/vvvvvv/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
+index b050554f54cc..909fe9d18880 100644
+--- a/pkgs/by-name/ex/exploitdb/package.nix
++++ b/pkgs/by-name/ex/exploitdb/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "exploitdb";
+-  version = "2026-02-03";
++  version = "2026-02-05";
  
- stdenv.mkDerivation rec {
-   pname = "vvvvvv";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "TerryCavanagh";
-     repo = "VVVVVV";
-     rev = version;
--    hash = "sha256-SYXuA7RJ0x4d1Lyvmk/R2nofEt5k7OJ91X6w3sGQOhg=";
-+    hash = "sha256-IEspPNsKGWgukqmnb6nDORRetQp9jvUzJ/mSOTLGdmQ=";
-     fetchSubmodules = true;
+   src = fetchFromGitLab {
+     owner = "exploit-database";
+     repo = "exploitdb";
+     tag = finalAttrs.version;
+-    hash = "sha256-NEav9U7rqPRtDTZPRIP7UTa/cbbRRz5G2YOWZmAabO8=";
++    hash = "sha256-ec5XB+L/4qRErK/0VOsidkor52aBjuR87ja3V7C3YSw=";
    };
  
+   nativeBuildInputs = [ makeWrapper ];
