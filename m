@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onethirtyfive" <onethirtyfive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.evdev: 1.9.2 -> 1.9.3
-Date: Sun, 08 Feb 2026 06:13:15 +0000
-Message-ID: <488222.patch.7a92503d5153@nixpkgs.nixlore.dev>
-In-Reply-To: <488222@nixpkgs.nixlore.dev>
-References: <488222@nixpkgs.nixlore.dev>
+Subject: Re: fetchCargoVendor: fails on git deps containing Cargo.toml files requiring nightly
+Date: Sun, 08 Feb 2026 06:15:46 +0000
+Message-ID: <488218.c3866280925@nixpkgs.nixlore.dev>
+In-Reply-To: <488218@nixpkgs.nixlore.dev>
+References: <488218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488222/commits/7a92503d5153b81cef6614fbf45dec32e2d0bea5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488218#issuecomment-3866280925
+X-GitHub-Login: onethirtyfive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/evdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ah, ok, thanks for the info. Any interest in also having a repeatable `--exclude-glob` argument on the py util script? It makes opting out of undesirable toml files explicit.
 
-diff --git a/pkgs/development/python-modules/evdev/default.nix b/pkgs/development/python-modules/evdev/default.nix
-index 51ba3950b81b..7606b61fd07b 100644
---- a/pkgs/development/python-modules/evdev/default.nix
-+++ b/pkgs/development/python-modules/evdev/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "evdev";
--  version = "1.9.2";
-+  version = "1.9.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XTJ4iSzh+Sp01r+IjMhSXZ9or4Xb4zbJXRyH+49CMGk=";
-+    hash = "sha256-LBQOAayEN3WPoj/lyHE5dBJGH0LUIaogJB3I/oz8y8k=";
-   };
- 
-   patchPhase = ''
+I'm omitting the python guts, which are working locally. Something like this, additive and backward-compatible:
+
+```diff
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+index 15b6214a4ae3..026ea3eea1c3 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
++++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+@@ -38,6 +38,7 @@ in
+   name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
+   hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
+   nativeBuildInputs ? [ ],
++  excludeGlobs ? [ ],
+   ...
+ }@args:
+
+@@ -50,6 +51,7 @@ let
+     "version"
+     "nativeBuildInputs"
+     "hash"
++    "excludeGlobs"
+   ];
+
+   vendorStaging = stdenvNoCC.mkDerivation (
+@@ -103,5 +105,6 @@ runCommand "${name}-vendor"
+     ];
+   }
+   ''
+-    fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out"
++    fetch-cargo-vendor-util create-vendor "$vendorStaging" "$out" \
++      ${lib.optionalString (excludeGlobs != [ ]) (lib.concatMapStringsSep " " (glob: "--exclude-glob ${lib.escapeShellArg glob}") excludeGlobs)}
+   ''
+```
+
+This would obviously be more useful for one-off `buildRustPackage` calls, but it makes the opt-out explicit and parameterized at the nix expression. Overkill?
