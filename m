@@ -1,40 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-rs: 0.9.3 -> 0.10.0
-Date: Sun, 08 Feb 2026 23:00:55 +0000
-Message-ID: <488517.patch.152c5dae4f26@nixpkgs.nixlore.dev>
-In-Reply-To: <488517@nixpkgs.nixlore.dev>
-References: <488517@nixpkgs.nixlore.dev>
+Subject: onlyoffice-desktopeditors: fonts installed in the system not found
+Date: Sun, 08 Feb 2026 23:02:00 +0000
+Message-ID: <488518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488517/commits/152c5dae4f268e8bec44752d0bfab253de30d463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488518
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonup-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pr/protonup-rs/package.nix b/pkgs/by-name/pr/protonup-rs/package.nix
-index 6e5cb47f7abe..75c6276a9317 100644
---- a/pkgs/by-name/pr/protonup-rs/package.nix
-+++ b/pkgs/by-name/pr/protonup-rs/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protonup-rs";
--  version = "0.9.3";
-+  version = "0.10.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-GpKiecfEV66TGgU3f/WlQZZ4mVJD4+quZSb+45fsWpM=";
-+    hash = "sha256-Ro5bYnmWs+Yjj6x5qkY2X1qBuQlvV7WIw4Oluvono54=";
-   };
- 
--  cargoHash = "sha256-15K6n7npZmbxDroIN09Tr5L8oTUJ0js9/cfiPQDeTTQ=";
-+  cargoHash = "sha256-w6SBIsyxtbRtWRocskAG/UqBVRSvLoVS2fy9pTpWL4U=";
- 
-   checkFlags = [
-     # Requires internet access
+- Stable (25.11)
+
+### Describe the bug
+
+I would expect fonts installed with `fonts.packages` to be found. I also have `fontDir.enable`. 
+
+However, system fonts are not found. Only a small selection of free fonts is available.
+
+### Steps to reproduce
+
+Open the software. System fonts are not available.
+
+### Expected behaviour
+
+System fonts are available and can be used in document styles.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.68, NixOS, 25.11 (Xantusia), 25.11.20260203.e576e3c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-24.11, nixos-21.11-21.11, nixos-23.05-23.05, nixos-23.11-23.11, nixos-24.05-24.05, nixos-24.11-24.11, nixos-unstable, nixpkgs"`
+ - channels(raskolnikov): `"nixpkgs"`
+ - nixpkgs: `/nix/store/p0viy6c21l1z2gvv0jqkhf0na7j97skc-nixpkgs/nixpkgs`
+
+
+
+### Notify maintainers
+
+@nh2
+@gtrunsec
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488518
