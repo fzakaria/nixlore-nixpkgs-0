@@ -1,34 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.shap: relax numba and llvmlite constraints
-Date: Sun, 08 Feb 2026 13:21:26 +0000
-Message-ID: <488331.patch.b24dc8845a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.dask-image: fix tests
+Date: Sun, 08 Feb 2026 13:21:27 +0000
+Message-ID: <488331.patch.957016bb9ba4@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/b24dc8845a07d9ceacd8b24536add671ac313acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/957016bb9ba4a48b1a70c67f78f75e1c48396701
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shap/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/dask-image/default.nix         | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
-index fa862d48f351..c8ae99419eef 100644
---- a/pkgs/development/python-modules/shap/default.nix
-+++ b/pkgs/development/python-modules/shap/default.nix
-@@ -64,6 +64,11 @@ buildPythonPackage rec {
-     tqdm
+diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
+index c022db21a26a..e17ebb975c62 100644
+--- a/pkgs/development/python-modules/dask-image/default.nix
++++ b/pkgs/development/python-modules/dask-image/default.nix
+@@ -16,7 +16,6 @@
+ 
+   # tests
+   pyarrow,
+-  pytest-flake8,
+   pytestCheckHook,
+   scikit-image,
+ }:
+@@ -33,6 +32,14 @@ buildPythonPackage rec {
+     hash = "sha256-+nzYthnobcemunMcAWwRpHOQy6yFtjdib/7VZqWEiqc=";
+   };
+ 
++  postPatch = ''
++    sed -i "/--flake8/d" pyproject.toml
++
++    # https://numpy.org/doc/stable//release/2.4.0-notes.html#removed-numpy-in1d
++    substituteInPlace tests/test_dask_image/test_ndmeasure/test_core.py \
++      --replace-fail "np.in1d" "np.isin"
++  '';
++
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -48,7 +55,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pyarrow
+-    pytest-flake8
+     pytestCheckHook
+     scikit-image
+   ];
+@@ -64,6 +70,11 @@ buildPythonPackage rec {
+ 
+     # AssertionError (comparing slices)
+     "test_find_objects_with_empty_chunks"
++
++    # scipy compat issue
++    # TypeError: only 0-dimensional arrays can be converted to Python scalars
++    "test_generic_filter_identity"
++    "test_generic_filter_comprehensions"
    ];
  
-+  pythonRelaxDeps = [
-+    "numba"
-+    "llvmlite"
-+  ];
-+
-   optional-dependencies = {
-     plots = [
-       matplotlib
+   meta = {
