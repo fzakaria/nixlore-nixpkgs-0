@@ -1,18 +1,17 @@
-From: "ejalxndr" <ejalxndr@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add millennium package
-Date: Sun, 08 Feb 2026 16:02:50 +0000
-Message-ID: <487045.c3867462030@nixpkgs.nixlore.dev>
-In-Reply-To: <487045@nixpkgs.nixlore.dev>
-References: <487045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: Adjust config to allow booting of installer ISO on ppc64
+Date: Sun, 08 Feb 2026 16:30:24 +0000
+Message-ID: <486572.c3867507184@nixpkgs.nixlore.dev>
+In-Reply-To: <486572@nixpkgs.nixlore.dev>
+References: <486572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3867462030
-X-GitHub-Login: ejalxndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486572#issuecomment-3867507184
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, how are the forks of luajit/luajson different?
+Yep, that booted fine from disc. Added those.
 
-* LuaJIT doesn't support CMake, and therefor isn't properly *fetch-able* by CMakes dependency API. The fork adds CMake support.
-* LuaJSON - minor changes, but still required for Millennium to work. If the fork is not kept it will lack future features/bug fixes other platforms have.
+https://github.com/user-attachments/assets/8f15b7f9-1db2-4d48-8be1-680163dc7251
