@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] albert: 33.0.1 -> 34.0.5
-Date: Sun, 08 Feb 2026 21:59:28 +0000
-Message-ID: <481865.reopened.1770587968@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 22:04:34 +0000
+Message-ID: <481865.merged.1770588274@nixpkgs.nixlore.dev>
 In-Reply-To: <481865@nixpkgs.nixlore.dev>
 References: <481865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as db18c3780dc262a74701165e13dbd4a4baeda1d1.
