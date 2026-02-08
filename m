@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Trivaris" <Trivaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: Adjust config to allow booting of installer ISO on ppc64
-Date: Sun, 08 Feb 2026 16:30:24 +0000
-Message-ID: <486572.c3867507184@nixpkgs.nixlore.dev>
-In-Reply-To: <486572@nixpkgs.nixlore.dev>
-References: <486572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sun, 08 Feb 2026 16:38:40 +0000
+Message-ID: <487045.c3867518164@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486572#issuecomment-3867507184
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3867518164
+X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that booted fine from disc. Added those.
-
-https://github.com/user-attachments/assets/8f15b7f9-1db2-4d48-8be1-680163dc7251
+Just cleaned up the diff a bit and fixed up the `steam-millennium` package.
+`curlWithGnuTls` sadly didn't work, it produced the same error for some reason.
+Also now the path of the millennium library is baked into the bootstrap library so no environmental variables are needed anymore in `steam-millennium`
