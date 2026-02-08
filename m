@@ -1,53 +1,27 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] irrd: migrate to finalAttrs
-Date: Sun, 08 Feb 2026 18:55:10 +0000
-Message-ID: <488417.patch.da00d9fd55fd@nixpkgs.nixlore.dev>
-In-Reply-To: <488417@nixpkgs.nixlore.dev>
-References: <488417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.pyrate-limiter_2: init at 2.10.0
+Date: Sun, 08 Feb 2026 18:56:46 +0000
+Message-ID: <488243.rc2779670534@nixpkgs.nixlore.dev>
+In-Reply-To: <488243.patch.4731e2e2734c@nixpkgs.nixlore.dev>
+References: <488243@nixpkgs.nixlore.dev> <488243.patch.4731e2e2734c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417/commits/da00d9fd55fda1d222ff174db2ef26908c6d6afe
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488243#discussion_r2779670534
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irrd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyrate-limiter_2/default.nix b/pkgs/development/python-modules/pyrate-limiter_2/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    hash = "sha256-CPusPeyTS+QyWiMHsU0ii9ZxPuizsqv0wQy3uicrDw0=";
+> +  };
+> +
+> +  nativeBuildInputs = [ poetry-core ];
+> +
+> +  pythonImportsCheck = [ "pyrate_limiter" ];
+> +
+> +  # The only consumer of this is Lutris (via python-moddb), and it requires 2.x,
 
-diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-index 731679f16a30..97b464f8f068 100644
---- a/pkgs/by-name/ir/irrd/package.nix
-+++ b/pkgs/by-name/ir/irrd/package.nix
-@@ -51,7 +51,7 @@ let
-   };
- in
- 
--py.pkgs.buildPythonPackage rec {
-+py.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "irrd";
-   version = "4.5.0";
-   pyproject = true;
-@@ -59,7 +59,7 @@ py.pkgs.buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "irrdnet";
-     repo = "irrd";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-6z94Ha2QQ0LE4o3hzsNl4y/nPv849cSP8on3UeegE4c=";
-   };
- 
-@@ -160,10 +160,10 @@ py.pkgs.buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://irrd.readthedocs.io/en/${src.tag}/releases/";
-+    changelog = "https://irrd.readthedocs.io/en/${finalAttrs.src.tag}/releases/";
-     description = "Internet Routing Registry database server, processing IRR objects in the RPSL format";
-     license = lib.licenses.mit;
-     homepage = "https://github.com/irrdnet/irrd";
-     maintainers = with lib.maintainers; [ yureka-wdz ];
-   };
--}
-+})
+Did you not want to change that module in this PR as well? https://github.com/NixOS/nixpkgs/blob/0e04b37b26a7a7f6245155840b8bcb3f20dadbff/pkgs/development/python-modules/moddb/default.nix#L25
