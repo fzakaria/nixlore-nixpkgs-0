@@ -1,76 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.wcwidth: 0.2.14 -> 0.4.0
-Date: Sun, 08 Feb 2026 13:20:49 +0000
-Message-ID: <488331.patch.3002493894d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.ftfy: skip test broken by wcwidth 0.2.14
+Date: Sun, 08 Feb 2026 13:20:50 +0000
+Message-ID: <488331.patch.2af5a88efd96@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/3002493894d36459c5662b110ac80eb1cc74ec8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2af5a88efd96d53c8c1f17df743906c29fdc478b
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jquast/wcwidth/compare/0.2.14...0.4.0
-
-Changelog: https://github.com/jquast/wcwidth/releases/tag/0.4.0
 ---
- .../python-modules/wcwidth/default.nix        | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/ftfy/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
-index 91cb29b29650..8d81d4770def 100644
---- a/pkgs/development/python-modules/wcwidth/default.nix
-+++ b/pkgs/development/python-modules/wcwidth/default.nix
-@@ -1,27 +1,30 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytest-cov-stub,
-   pytestCheckHook,
--  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
+index 0f6295323c05..883459222443 100644
+--- a/pkgs/development/python-modules/ftfy/default.nix
++++ b/pkgs/development/python-modules/ftfy/default.nix
+@@ -41,6 +41,11 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
  
- buildPythonPackage rec {
-   pname = "wcwidth";
--  version = "0.2.14";
-+  version = "0.4.0";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-TUeDddMbxTlaPFXEDM3zNUaINkzWHE9q2sqpIV0LNgU=";
-+  src = fetchFromGitHub {
-+    owner = "jquast";
-+    repo = "wcwidth";
-+    tag = version;
-+    hash = "sha256-TQFvXmYkcsDojZSPAR76Dyq2vRUO41sII0nhC78Fd7Y=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  # To prevent infinite recursion with pytest
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
++  disabledTests = [
++    # https://github.com/rspeer/python-ftfy/issues/226
++    "ftfy.formatting.monospaced_width"
 +  ];
- 
-   pythonImportsCheck = [ "wcwidth" ];
- 
-@@ -34,7 +37,7 @@ buildPythonPackage rec {
-       no 3rd-party dependencies.
-     '';
-     homepage = "https://github.com/jquast/wcwidth";
--    changelog = "https://github.com/jquast/wcwidth/releases/tag/${version}";
-+    changelog = "https://github.com/jquast/wcwidth/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
++
+   meta = {
+     changelog = "https://github.com/rspeer/python-ftfy/blob/${src.rev}/CHANGELOG.md";
+     description = "Given Unicode text, make its representation consistent and possibly less broken";
