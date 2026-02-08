@@ -1,51 +1,76 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.magicgui: move QT deps to optional-dependendencies
-Date: Sun, 08 Feb 2026 21:46:11 +0000
-Message-ID: <488500.patch.c3604dbf0378@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] napari: migrate to qt6
+Date: Sun, 08 Feb 2026 21:46:12 +0000
+Message-ID: <488500.patch.3dca85fc28a1@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/c3604dbf0378049a856eb99a173e0f62982a6336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/3dca85fc28a188fbdb1eb98650b8d9bb3560f2ca
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/magicgui/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/napari/default.nix | 11 +++++++----
+ pkgs/top-level/python-packages.nix                 |  4 +---
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/magicgui/default.nix b/pkgs/development/python-modules/magicgui/default.nix
-index f671756010c2..15482f676b2c 100644
---- a/pkgs/development/python-modules/magicgui/default.nix
-+++ b/pkgs/development/python-modules/magicgui/default.nix
-@@ -8,6 +8,9 @@
-   napari, # a reverse-dependency, for tests
-   psygnal,
-   pyside2,
-+  pyside6,
-+  pyqt6,
-+  pyqt5,
-   pytestCheckHook,
-   superqt,
-   typing-extensions,
-@@ -33,11 +36,17 @@ buildPythonPackage rec {
-   dependencies = [
-     typing-extensions
-     superqt
--    pyside2
-     psygnal
-     docstring-parser
+diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
+index b2832485eae8..18d79d06ceb0 100644
+--- a/pkgs/development/python-modules/napari/default.nix
++++ b/pkgs/development/python-modules/napari/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  mkDerivationWith,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -9,7 +8,7 @@
+   setuptools-scm,
+ 
+   # nativeBuildInputs
+-  wrapQtAppsHook,
++  qt6,
+ 
+   # dependencies
+   app-model,
+@@ -54,7 +53,7 @@
+   zarr,
+ }:
+ 
+-mkDerivationWith buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "napari";
+   version = "0.6.6";
+   pyproject = true;
+@@ -76,7 +75,11 @@ mkDerivationWith buildPythonPackage rec {
+     setuptools-scm
    ];
  
-+  optional-dependencies = {
-+    pyside2 = [ pyside2 ];
-+    pyside6 = [ pyside6 ];
-+    pyqt6 = [ pyqt6 ];
-+    pyqt5 = [ pyqt5 ];
-+  };
+-  nativeBuildInputs = [ wrapQtAppsHook ];
++  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
 +
-   nativeCheckInputs = [ pytestCheckHook ];
++  buildInputs = [
++    qt6.qtbase
++  ];
  
-   doCheck = false; # Reports "Fatal Python error"
+   pythonRelaxDeps = [
+     "app-model"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 781bc36ba786..1f1927b6caf0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10667,9 +10667,7 @@ self: super: with self; {
+ 
+   napalm-ros = callPackage ../development/python-modules/napalm/ros.nix { };
+ 
+-  napari = callPackage ../development/python-modules/napari {
+-    inherit (pkgs.libsForQt5) mkDerivationWith wrapQtAppsHook;
+-  };
++  napari = callPackage ../development/python-modules/napari { };
+ 
+   napari-console = callPackage ../development/python-modules/napari-console { };
+ 
