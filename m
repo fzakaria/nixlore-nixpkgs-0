@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 2.234.0 -> 2.237.0
-Date: Sun, 08 Feb 2026 20:58:53 +0000
-Message-ID: <488464.patch.51f79077189a@nixpkgs.nixlore.dev>
-In-Reply-To: <488464@nixpkgs.nixlore.dev>
-References: <488464@nixpkgs.nixlore.dev>
+Subject: Libsoup: null pointer deference on libsoup via /auth/soup-auth-digest.c through "soup_auth_digest_authenticate" on client when server omits the "realm" parameter in an unauthorized response with digest authentication
+Date: Sun, 08 Feb 2026 20:59:20 +0000
+Message-ID: <488465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488464/commits/51f79077189a82437020db5c3f8e2589621701f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488465
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [CVE-2025-32910](https://nvd.nist.gov/vuln/detail/CVE-2025-32910)
+- [Nixpkgs security tracker issue](http://tracker.security.nixos.org/issues/NIXPKGS-2026-0184)
+- affected package maintainers: cc @jtojnar, @hedning, @dasj19, @7c6f434c, @lovek323, @bobby285271
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index b5982a605336..a65002d09af3 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -11,13 +11,13 @@
- 
- buildNpmPackage rec {
-   pname = "ghostfolio";
--  version = "2.234.0";
-+  version = "2.237.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = version;
--    hash = "sha256-kj7KCgk4s9Ua//UPGXBh3pI91FTGC90bqMdUrvH4Bhc=";
-+    hash = "sha256-udko0oiO5tLEDBKxkGiTRU0Qd/Yd0bvPB6iPM5wJ7Ls=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildNpmPackage rec {
-     '';
-   };
- 
--  npmDepsHash = "sha256-FA5T95nii7pk36YwQQVMSJAvKgOWKFbGwKeyCuygDIQ=";
-+  npmDepsHash = "sha256-2j/u++63qaOzvsgdhWeDsH+TUVmOLvgQQRNY14LZI2k=";
- 
-   nativeBuildInputs = [
-     prisma_6
+## Description
+
+A flaw was found in libsoup, where soup_auth_digest_authenticate() is vulnerable to a NULL pointer dereference. This issue may cause the libsoup client to crash.
+
+CVSS CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version: 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+
+Affected packages
+- `libsoup_2_4`
+
+## Additional comment
+```
+Upstream issue: https://gitlab.gnome.org/GNOME/libsoup/-/issues/432
+Upstream patch: https://gitlab.gnome.org/GNOME/libsoup/-/commit/ea16eeacb052e423eb5c3b0b705e5eab34b13832
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488465
