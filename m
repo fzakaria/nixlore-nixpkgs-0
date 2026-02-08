@@ -1,17 +1,15 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaiasky: init at 3.7.1
-Date: Sun, 08 Feb 2026 09:06:29 +0000
-Message-ID: <477262.r3769303795@nixpkgs.nixlore.dev>
-In-Reply-To: <477262@nixpkgs.nixlore.dev>
-References: <477262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sherpa: build with CMake, fix SHERPA_LIBRARY_PATH
+Date: Sun, 08 Feb 2026 18:41:12 +0000
+Message-ID: <477271.merged.1770576072@nixpkgs.nixlore.dev>
+In-Reply-To: <477271@nixpkgs.nixlore.dev>
+References: <477271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477262#pullrequestreview-3769303795
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477271
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
+Merged into master as 0e04b37b26a7a7f6245155840b8bcb3f20dadbff.
