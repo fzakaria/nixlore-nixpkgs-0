@@ -1,104 +1,15 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.py-multiaddr: 0.0.10 -> 0.0.11; fix build
-Date: Sun, 08 Feb 2026 18:01:59 +0000
-Message-ID: <488406.patch.7bf96d32730f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] Merge master into staging-next
+Date: Sun, 08 Feb 2026 18:02:00 +0000
+Message-ID: <488406.patch.26b74cb05897@nixpkgs.nixlore.dev>
 In-Reply-To: <488406@nixpkgs.nixlore.dev>
 References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/7bf96d32730f9217ac9ddfdcad3b69a171321aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/26b74cb05897d12c15c6b5983148024b5feb2b39
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/multiformats/py-multiaddr/releases/tag/v0.0.11
-
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- .../python-modules/py-multiaddr/default.nix   | 40 ++++++++++++++-----
- 1 file changed, 30 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/py-multiaddr/default.nix b/pkgs/development/python-modules/py-multiaddr/default.nix
-index b2ad11184d14..9b002fd4058e 100644
---- a/pkgs/development/python-modules/py-multiaddr/default.nix
-+++ b/pkgs/development/python-modules/py-multiaddr/default.nix
-@@ -1,38 +1,45 @@
- {
-   lib,
-+  base58,
-   buildPythonPackage,
-   fetchFromGitHub,
--  varint,
--  base58,
--  netaddr,
-   idna,
-+  netaddr,
-   py-cid,
-   py-multicodec,
-+  trio,
-   pytestCheckHook,
-+  setuptools,
-+  psutil,
-+  varint,
-+  dnspython,
-+  trio-typing,
- }:
- 
- buildPythonPackage rec {
-   pname = "py-multiaddr";
--  version = "0.0.10";
--  format = "setuptools";
-+  version = "0.0.11";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "multiformats";
-     repo = "py-multiaddr";
-     tag = "v${version}";
--    hash = "sha256-N46D2H3RG6rtdBrSyDjh8UxD+Ph/FXEa4FcEI2uz4y8=";
-+    hash = "sha256-mlHcuLVtczp3APXJFkWbjeY7xU39eFERa8hhiOEwBSU=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "'pytest-runner'," ""
--  '';
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     varint
-     base58
-     netaddr
-+    dnspython
-+    trio-typing
-+    trio
-     idna
-     py-cid
-+    psutil
-     py-multicodec
-   ];
- 
-@@ -40,9 +47,22 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "multiaddr" ];
- 
-+  disabledTests = [
-+    # Test is outdated
-+    "test_resolve_cancellation_with_error"
-+    # AssertionError
-+    "test_ipv4_wildcard"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/test_resolvers.py"
-+  ];
-+
-   meta = {
-     description = "Composable and future-proof network addresses";
-     homepage = "https://github.com/multiformats/py-multiaddr";
-+    changelog = "https://github.com/multiformats/py-multiaddr/releases/tag/${src.tag}";
-     license = with lib.licenses; [
-       mit
-       asl20
+[nixlore: commit 26b74cb05897d12c15c6b5983148024b5feb2b39 is a merge and has no patch of its own.]
