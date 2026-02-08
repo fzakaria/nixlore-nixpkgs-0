@@ -1,10 +1,12 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openav-artyfx: rename from artyFX
-Date: Sun, 08 Feb 2026 14:30:16 +0000
-Message-ID: <488352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openav-artyfx: rename from artyFX
+Date: Sun, 08 Feb 2026 14:30:17 +0000
+Message-ID: <488352.patch.4919462a0fc2@nixpkgs.nixlore.dev>
+In-Reply-To: <488352@nixpkgs.nixlore.dev>
+References: <488352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488352/commits/4919462a0fc2b2d94af907dfbd7ec744f5035e6a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,157 @@ Content-Transfer-Encoding: 8bit
 
 The upstream repo name is openAV-artyFX,
 so the package name is the lowercase of that.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488352
-base-commit: 5a7f3188bd636909f85cf0ea76725b73585f50bd
+ pkgs/by-name/ar/artyFX/package.nix        | 61 -----------------------
+ pkgs/by-name/op/openav-artyfx/package.nix | 61 +++++++++++++++++++++++
+ pkgs/top-level/aliases.nix                |  1 +
+ 3 files changed, 62 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/ar/artyFX/package.nix
+ create mode 100644 pkgs/by-name/op/openav-artyfx/package.nix
+
+diff --git a/pkgs/by-name/ar/artyFX/package.nix b/pkgs/by-name/ar/artyFX/package.nix
+deleted file mode 100644
+index 650b83b4dda1..000000000000
+--- a/pkgs/by-name/ar/artyFX/package.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cairomm,
+-  cmake,
+-  libjack2,
+-  libpthread-stubs,
+-  libxdmcp,
+-  libxshmfence,
+-  libsndfile,
+-  lv2,
+-  ntk,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "artyFX";
+-  version = "1.3.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "openAVproductions";
+-    repo = "openAV-ArtyFX";
+-    rev = "release-${finalAttrs.version}";
+-    hash = "sha256-GD9nwXdXSJX5OvAMxEAnngkvRW+E1jrNfWXK122bsTM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-  ];
+-  buildInputs = [
+-    cairomm
+-    libjack2
+-    libpthread-stubs
+-    libxdmcp
+-    libxshmfence
+-    libsndfile
+-    lv2
+-    ntk
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt --replace-fail \
+-      'cmake_minimum_required (VERSION 2.6)' \
+-      'cmake_minimum_required(VERSION 4.0)'
+-    substituteInPlace src/avtk/CMakeLists.txt --replace-fail \
+-      'cmake_minimum_required (VERSION 2.6)' \
+-      'cmake_minimum_required(VERSION 4.0)'
+-  '';
+-
+-  meta = {
+-    homepage = "http://openavproductions.com/artyfx/";
+-    description = "LV2 plugin bundle of artistic realtime effects";
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.linux;
+-    # Build uses `-msse` and `-mfpmath=sse`
+-    badPlatforms = [ "aarch64-linux" ];
+-  };
+-})
+diff --git a/pkgs/by-name/op/openav-artyfx/package.nix b/pkgs/by-name/op/openav-artyfx/package.nix
+new file mode 100644
+index 000000000000..cc615bb1fb98
+--- /dev/null
++++ b/pkgs/by-name/op/openav-artyfx/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cairomm,
++  cmake,
++  libjack2,
++  libpthread-stubs,
++  libxdmcp,
++  libxshmfence,
++  libsndfile,
++  lv2,
++  ntk,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openav-artyfx";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "openAVproductions";
++    repo = "openAV-ArtyFX";
++    rev = "release-${finalAttrs.version}";
++    hash = "sha256-GD9nwXdXSJX5OvAMxEAnngkvRW+E1jrNfWXK122bsTM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    cairomm
++    libjack2
++    libpthread-stubs
++    libxdmcp
++    libxshmfence
++    libsndfile
++    lv2
++    ntk
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required (VERSION 2.6)' \
++      'cmake_minimum_required(VERSION 4.0)'
++    substituteInPlace src/avtk/CMakeLists.txt --replace-fail \
++      'cmake_minimum_required (VERSION 2.6)' \
++      'cmake_minimum_required(VERSION 4.0)'
++  '';
++
++  meta = {
++    homepage = "http://openavproductions.com/artyfx/";
++    description = "LV2 plugin bundle of artistic realtime effects";
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++    # Build uses `-msse` and `-mfpmath=sse`
++    badPlatforms = [ "aarch64-linux" ];
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 45239bd1f633..9240ad96d5b5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -320,6 +320,7 @@ mapAliases {
+   arrayfire = throw "arrayfire was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
+   artichoke = throw "artichoke has been removed due to being archived upstream."; # Added 2025-11-04
+   artim-dark = aritim-dark; # Added 2025-07-27
++  artyFX = openav-artyfx; # Added 2026-02-08
+   aseprite-unfree = throw "'aseprite-unfree' has been renamed to/replaced by 'aseprite'"; # Converted to throw 2025-10-27
+   asio_1_10 = throw "'asio_1_10' has been removed as it is outdated and unused. Use 'asio' instead"; # Added 2025-12-03
+   asitop = throw "'asitop' has been renamed to/replaced by 'macpm'"; # Converted to throw 2025-10-27
