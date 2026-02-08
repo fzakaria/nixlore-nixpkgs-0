@@ -1,39 +1,39 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] micropython: 1.26.0 -> 1.27.0
-Date: Sun, 08 Feb 2026 08:24:23 +0000
-Message-ID: <488247.patch.0eca0b968d2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] micropython: fix CVE-2026-1998
+Date: Sun, 08 Feb 2026 08:24:24 +0000
+Message-ID: <488247.patch.47bb5f6bd80e@nixpkgs.nixlore.dev>
 In-Reply-To: <488247@nixpkgs.nixlore.dev>
 References: <488247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488247/commits/0eca0b968d2a69c1778a7954cfaa5fc1830fa461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488247/commits/47bb5f6bd80ee4ebbf3f0db636116ada1a7ec4b3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74fe65b1796de1cafe104830580d859d76e52a6c)
+closes https://github.com/NixOS/nixpkgs/issues/488034
+
+(cherry picked from commit 3f880d9fc723cf65e62ce3c4f3fadbafcc976c92)
 ---
- pkgs/by-name/mi/micropython/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/micropython/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/mi/micropython/package.nix b/pkgs/by-name/mi/micropython/package.nix
-index 19eb005ba52b..22bdf0d7d156 100644
+index 22bdf0d7d156..bb7745fd2849 100644
 --- a/pkgs/by-name/mi/micropython/package.nix
 +++ b/pkgs/by-name/mi/micropython/package.nix
-@@ -12,13 +12,13 @@
+@@ -46,6 +46,13 @@ stdenv.mkDerivation rec {
+     })
+     ./fix-cross-compilation.patch
+     ./fix-mpy-cross-path.patch
++    # fix CVE-2026-1998
++    # https://github.com/micropython/micropython/issues/18639
++    # https://github.com/micropython/micropython/pull/18671
++    (fetchpatch {
++      url = "https://github.com/dpgeorge/micropython/commit/570744d06c5ba9dba59b4c3f432ca4f0abd396b6.patch";
++      hash = "sha256-j8xr4oqmrsYumJvyA71bx+/dg2HiUxSxdjKUR/2sclI=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "micropython";
--  version = "1.26.0";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "micropython";
-     repo = "micropython";
-     tag = "v${version}";
--    hash = "sha256-T0yaTXRQFEdx6lap+S68I2RRA2kQnjbKGz+YB6okJkY=";
-+    hash = "sha256-q1lpWEZbguH9EbDKa121C1Rro2Rjn6duVKcwj8RZtdQ=";
-     fetchSubmodules = true;
- 
-     # remove unused libraries from rp2 port's SDK. we leave this and the other
+   postPatch = ''
