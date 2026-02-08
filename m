@@ -1,31 +1,27 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: withEmacsPlus, patches for darwin
-Date: Sat, 07 Feb 2026 22:26:04 +0000
-Message-ID: <481563.rc2778164755@nixpkgs.nixlore.dev>
-In-Reply-To: <481563.rc2728793210@nixpkgs.nixlore.dev>
-References: <481563@nixpkgs.nixlore.dev> <481563.rc2728793210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xray: fix TUN functionality with DeviceAllow
+Date: Sun, 08 Feb 2026 03:44:23 +0000
+Message-ID: <482023.rc2778453672@nixpkgs.nixlore.dev>
+In-Reply-To: <482023.patch.00ca95ae5a64@nixpkgs.nixlore.dev>
+References: <482023@nixpkgs.nixlore.dev> <482023.patch.00ca95ae5a64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563#discussion_r2778164755
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482023#discussion_r2778453672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -162,6 +172,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> @@ -75,32 +65,33 @@ with lib;
 > [...]
-> +    let
-> +      emacsPlusPatches = "${emacsPlus}/patches/emacs-${lib.versions.major finalAttrs.version}";
-> +    in
-> +    lib.optionalString withEmacsPlus ''
-> +      for f in ${emacsPlusPatches}/*; do
-> +        appendToVar patches "$f"
-> +      done
-> +    '';
+>        assertions = [
+>          {
+>            assertion = (cfg.settingsFile == null) != (cfg.settings == null);
+>            message = "Either but not both `settingsFile` and `settings` should be specified for xray.";
+>          }
+>        ];
+>  
+> +      system.activationScripts.xray-config-test = ''
 
-https://github.com/linj-fork/nixpkgs/commit/992c4adafce32df538275e9b16d16f3a7cdba09a looks fine to me, although I might be missing what the difference is with the current PR but I'm happy to do either of the two--in the end it's just trying to conform to the existing organization of emacs variants, for which emacs-plus is an awkward fit no matter how you hold it, I think. But happy to do it that way, too, seems fine to me, thanks.
-
-Just re the other suggestion: yeah, that's so many hashes and explicit babysitting of patch urls. I can already predict upgrading would become a chore.
-
-(of course personally I'd rather do a bash time list of upstream patches so updating really is just a matter of updating the FOD hash, but I'm fine to settle for this :) )
+I don't think this should be an activation script. If it cannot run in the sandbox, we sadly need to remove it.
