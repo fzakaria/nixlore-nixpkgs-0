@@ -1,188 +1,49 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lastools: rename from LAStools
-Date: Sun, 08 Feb 2026 11:57:47 +0000
-Message-ID: <488290.patch.4bb4fd61eb6e@nixpkgs.nixlore.dev>
-In-Reply-To: <488290@nixpkgs.nixlore.dev>
-References: <488290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ladspa-header: refactor and rename from ladspaH
+Date: Sun, 08 Feb 2026 11:58:25 +0000
+Message-ID: <488291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488290/commits/4bb4fd61eb6e372782ef1aafbf927c055ab2f2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488291
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rename to lowercase to fit package naming conventions
----
- pkgs/by-name/la/LAStools/drop-64-suffix.patch | 10 -----
- pkgs/by-name/la/LAStools/package.nix          | 41 -------------------
- pkgs/by-name/la/lastools/drop-64-suffix.patch | 10 +++++
- pkgs/by-name/la/lastools/package.nix          | 41 +++++++++++++++++++
- .../python-modules/cgal/default.nix           |  4 +-
- pkgs/top-level/aliases.nix                    |  1 +
- 6 files changed, 54 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/by-name/la/LAStools/drop-64-suffix.patch
- delete mode 100644 pkgs/by-name/la/LAStools/package.nix
- create mode 100644 pkgs/by-name/la/lastools/drop-64-suffix.patch
- create mode 100644 pkgs/by-name/la/lastools/package.nix
+There isn't really an upstream package name since this header file is normally just part of ladspa-sdk.
+ladspa-header seems like a more fitting name for this package. Could also be ladspa-sdk-header, but there are also probably other headers than ladspa.h in ladspa-sdk.
 
-diff --git a/pkgs/by-name/la/LAStools/drop-64-suffix.patch b/pkgs/by-name/la/LAStools/drop-64-suffix.patch
-deleted file mode 100644
-index ef065fc61be2..000000000000
---- a/pkgs/by-name/la/LAStools/drop-64-suffix.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
----- a/src/CMakeLists.txt
--+++ b/src/CMakeLists.txt
--@@ -40,6 +41,6 @@
--   set_property(TARGET ${TARGET} PROPERTY CXX_STANDARD 17)
--   target_link_libraries(${TARGET} LASlib ${CMAKE_DL_LIBS})
--   set_target_properties(${TARGET} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../bin64)
---  set_target_properties(${TARGET} PROPERTIES OUTPUT_NAME ${TARGET}64)
--+  set_target_properties(${TARGET} PROPERTIES OUTPUT_NAME ${TARGET})
--   install(TARGETS ${TARGET} RUNTIME DESTINATION bin)
-- endforeach(TARGET)
-diff --git a/pkgs/by-name/la/LAStools/package.nix b/pkgs/by-name/la/LAStools/package.nix
-deleted file mode 100644
-index 35da3703adb5..000000000000
---- a/pkgs/by-name/la/LAStools/package.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "LAStools";
--  version = "2.0.4";
--
--  src = fetchFromGitHub {
--    owner = "LAStools";
--    repo = "LAStools";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-ow7zcvkenJ2j+tj2TxuEtK0dQEwzUtJ9f0wzt5/qimM=";
--  };
--
--  patches = [
--    ./drop-64-suffix.patch # necessary to prevent '64' from being appended to the names of the executables
--  ];
--
--  hardeningDisable = [
--    "format"
--  ];
--
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-Wno-narrowing";
--
--  nativeBuildInputs = [
--    cmake
--  ];
--
--  meta = {
--    description = "Software for rapid LiDAR processing";
--    homepage = "http://lastools.org/";
--    license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ stephenwithph ];
--    teams = [ lib.teams.geospatial ];
--    platforms = lib.platforms.unix;
--  };
--})
-diff --git a/pkgs/by-name/la/lastools/drop-64-suffix.patch b/pkgs/by-name/la/lastools/drop-64-suffix.patch
-new file mode 100644
-index 000000000000..ef065fc61be2
---- /dev/null
-+++ b/pkgs/by-name/la/lastools/drop-64-suffix.patch
-@@ -0,0 +1,10 @@
-+--- a/src/CMakeLists.txt
-++++ b/src/CMakeLists.txt
-+@@ -40,6 +41,6 @@
-+   set_property(TARGET ${TARGET} PROPERTY CXX_STANDARD 17)
-+   target_link_libraries(${TARGET} LASlib ${CMAKE_DL_LIBS})
-+   set_target_properties(${TARGET} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../bin64)
-+-  set_target_properties(${TARGET} PROPERTIES OUTPUT_NAME ${TARGET}64)
-++  set_target_properties(${TARGET} PROPERTIES OUTPUT_NAME ${TARGET})
-+   install(TARGETS ${TARGET} RUNTIME DESTINATION bin)
-+ endforeach(TARGET)
-diff --git a/pkgs/by-name/la/lastools/package.nix b/pkgs/by-name/la/lastools/package.nix
-new file mode 100644
-index 000000000000..e66f3144d4e2
---- /dev/null
-+++ b/pkgs/by-name/la/lastools/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lastools";
-+  version = "2.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "LAStools";
-+    repo = "LAStools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ow7zcvkenJ2j+tj2TxuEtK0dQEwzUtJ9f0wzt5/qimM=";
-+  };
-+
-+  patches = [
-+    ./drop-64-suffix.patch # necessary to prevent '64' from being appended to the names of the executables
-+  ];
-+
-+  hardeningDisable = [
-+    "format"
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-Wno-narrowing";
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  meta = {
-+    description = "Software for rapid LiDAR processing";
-+    homepage = "http://lastools.org/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ stephenwithph ];
-+    teams = [ lib.teams.geospatial ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
-index cc34575d0018..127651984f31 100644
---- a/pkgs/development/python-modules/cgal/default.nix
-+++ b/pkgs/development/python-modules/cgal/default.nix
-@@ -11,7 +11,7 @@
-   cmake,
-   gmp,
-   onetbb,
--  LAStools,
-+  lastools,
-   eigen,
-   mpfr,
-   numpy,
-@@ -60,7 +60,7 @@ buildPythonPackage rec {
-     eigen
-   ]
-   ++ lib.optionals withLAS [
--    LAStools
-+    lastools
-   ];
- 
-   dependencies = [
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 45239bd1f633..b1e9f6aef2d8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -952,6 +952,7 @@ mapAliases {
-   lanzaboote-tool = throw "lanzaboote-tool has been removed due to lack of integration maintenance with nixpkgs. Consider using the Nix expressions provided by https://github.com/nix-community/lanzaboote"; # Added 2025-07-23
-   larynx = throw "'larynx' has been renamed to/replaced by 'piper-tts'"; # Converted to throw 2025-10-27
-   lash = throw "'lash' has been removed, as it is unmaintained upstream"; # Added 2026-01-02
-+  LAStools = lastools; # Added 2026-02-08
-   LASzip2 = throw "'LASzip2' has been renamed to/replaced by 'laszip_2'"; # Converted to throw 2025-10-27
-   LASzip = throw "'LASzip' has been renamed to/replaced by 'laszip'"; # Converted to throw 2025-10-27
-   latinmodern-math = throw "'latinmodern-math' has been renamed to/replaced by 'lmmath'"; # Converted to throw 2025-10-27
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488291
+base-commit: 10fa396b851a4982145e7115efd14772298114b3
