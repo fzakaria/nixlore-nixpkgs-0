@@ -1,12 +1,12 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimagereader{,-qt}: rename from gImageReader{,-qt}
-Date: Sun, 08 Feb 2026 15:38:44 +0000
-Message-ID: <488297.c3867419804@nixpkgs.nixlore.dev>
-In-Reply-To: <488297@nixpkgs.nixlore.dev>
-References: <488297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusioninventory-agent: rename from fusionInventory
+Date: Sun, 08 Feb 2026 15:38:58 +0000
+Message-ID: <488298.c3867420127@nixpkgs.nixlore.dev>
+In-Reply-To: <488298@nixpkgs.nixlore.dev>
+References: <488298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488297#issuecomment-3867419804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488298#issuecomment-3867420127
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 488297`
-Commit: `eef63946e6e6fc63057dd374446264cc6f42f457`
+Command: `nixpkgs-review pr 488298`
+Commit: `0784dca26fdb6f031dd76ac2b2248a89a5e5a638`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 2 packages blacklisted:
 
-- gimagereader
-- gimagereader-qt
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- fusioninventory-agent
