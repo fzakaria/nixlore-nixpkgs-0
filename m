@@ -1,15 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: disable broken test on x86_64-darwin
-Date: Sun, 08 Feb 2026 02:37:25 +0000
-Message-ID: <488184.reopened.1770518245@nixpkgs.nixlore.dev>
-In-Reply-To: <488184@nixpkgs.nixlore.dev>
-References: <488184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 25.4 -> 26.0
+Date: Sun, 08 Feb 2026 02:37:50 +0000
+Message-ID: <488185.c3865982012@nixpkgs.nixlore.dev>
+In-Reply-To: <488185@nixpkgs.nixlore.dev>
+References: <488185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488184
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488185#issuecomment-3865982012
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488185 --package nzbget --package nixosTests.nzbget`
+Commit: `b95b5ce69a3502eb68146a748869af2cbf786891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nzbget
+
+  :white_check_mark: 1 package built:
+
+- nzbget
