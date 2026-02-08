@@ -1,17 +1,19 @@
-From: "sleroq" <sleroq@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beans: init at 0.4.0
-Date: Sun, 08 Feb 2026 14:33:27 +0000
-Message-ID: <481702.c3867314324@nixpkgs.nixlore.dev>
-In-Reply-To: <481702@nixpkgs.nixlore.dev>
-References: <481702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] watchman: 2025.10.13.00 -> 2026.01.19.00
+Date: Sun, 08 Feb 2026 15:44:45 +0000
+Message-ID: <481833.r3769888014@nixpkgs.nixlore.dev>
+In-Reply-To: <481833@nixpkgs.nixlore.dev>
+References: <481833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481702#issuecomment-3867314324
-X-GitHub-Login: sleroq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481833#pullrequestreview-3769888014
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to the latest release and added version check. Sorry for the delay.
+Approved.
 
-Updated nix-review result [here](https://github.com/NixOS/nixpkgs/pull/481702#issuecomment-3769655255)
+Looks good to me, thank you! And sorry for the delay – https://github.com/NixOS/nixpkgs/blob/865ee79f09174d24915d03557e5957be9a8285c0/CONTRIBUTING.md#practical-contributing-advice has some good advice about our general flow and its limitations; in this case I was just busy with other things :)
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
