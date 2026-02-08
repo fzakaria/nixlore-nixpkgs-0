@@ -1,114 +1,175 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] et-book: add homepage & rename from etBook
-Date: Sun, 08 Feb 2026 11:06:32 +0000
-Message-ID: <488280.patch.629e57383fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] libfastjson: rename from fastJson
+Date: Sun, 08 Feb 2026 11:06:33 +0000
+Message-ID: <488280.patch.ddc54955aab8@nixpkgs.nixlore.dev>
 In-Reply-To: <488280@nixpkgs.nixlore.dev>
 References: <488280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/629e57383fdf0bbb4df94b78daab89244b31492e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/ddc54955aab8b87d69272d830320e1245610e948
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream package name is et-book...
+The upstream repo and package is called libfastjson.
+Why was this package named fastJson?
 ---
- pkgs/by-name/et/et-book/package.nix | 34 +++++++++++++++++++++++++++++
- pkgs/by-name/et/etBook/package.nix  | 33 ----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 3 files changed, 35 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/et/et-book/package.nix
- delete mode 100644 pkgs/by-name/et/etBook/package.nix
+ pkgs/by-name/fa/fastJson/package.nix    | 29 -------------------------
+ pkgs/by-name/li/libfastjson/package.nix | 29 +++++++++++++++++++++++++
+ pkgs/by-name/li/liblognorm/package.nix  |  4 ++--
+ pkgs/by-name/mm/mmdoc/package.nix       |  4 ++--
+ pkgs/tools/system/rsyslog/default.nix   |  4 ++--
+ pkgs/top-level/aliases.nix              |  1 +
+ 6 files changed, 36 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/fa/fastJson/package.nix
+ create mode 100644 pkgs/by-name/li/libfastjson/package.nix
 
-diff --git a/pkgs/by-name/et/et-book/package.nix b/pkgs/by-name/et/et-book/package.nix
-new file mode 100644
-index 000000000000..a25b27d5c6a9
---- /dev/null
-+++ b/pkgs/by-name/et/et-book/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "et-book";
-+  version = "0-unstable-2015-10-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "edwardtufte";
-+    repo = "et-book";
-+    rev = "7e8f02dadcc23ba42b491b39e5bdf16e7b383031";
-+    hash = "sha256-B6ryC9ibNop08TJC/w9LSHHwqV/81EezXsTUJFq8xpo=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/fonts/truetype
-+    cp -t $out/share/fonts/truetype source/4-ttf/*.ttf
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Typeface used in Edward Tufte’s books";
-+    homepage = "https://edwardtufte.github.io/et-book/";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ jethro ];
-+  };
-+}
-diff --git a/pkgs/by-name/et/etBook/package.nix b/pkgs/by-name/et/etBook/package.nix
+diff --git a/pkgs/by-name/fa/fastJson/package.nix b/pkgs/by-name/fa/fastJson/package.nix
 deleted file mode 100644
-index b76b8ae1b210..000000000000
---- a/pkgs/by-name/et/etBook/package.nix
+index 1f86fc65caab..000000000000
+--- a/pkgs/by-name/fa/fastJson/package.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
+@@ -1,29 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
+-  stdenv,
 -  fetchFromGitHub,
+-  autoreconfHook,
 -}:
 -
--stdenvNoCC.mkDerivation {
--  pname = "et-book";
--  version = "0-unstable-2015-10-05";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "fastjson";
+-  version = "1.2304.0";
 -
 -  src = fetchFromGitHub {
--    owner = "edwardtufte";
--    repo = "et-book";
--    rev = "7e8f02dadcc23ba42b491b39e5bdf16e7b383031";
--    hash = "sha256-B6ryC9ibNop08TJC/w9LSHHwqV/81EezXsTUJFq8xpo=";
+-    owner = "rsyslog";
+-    repo = "libfastjson";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-WnM6lQjHz0n5BwWWZoDBavURokcaROXJW46RZen9vj4=";
 -  };
 -
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/fonts/truetype
--    cp -t $out/share/fonts/truetype source/4-ttf/*.ttf
--
--    runHook postInstall
--  '';
+-  nativeBuildInputs = [
+-    autoreconfHook
+-  ];
 -
 -  meta = {
--    description = "Typeface used in Edward Tufte’s books";
+-    description = "Fast json library for C";
+-    homepage = "https://github.com/rsyslog/libfastjson";
 -    license = lib.licenses.mit;
--    platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ jethro ];
+-    platforms = with lib.platforms; unix;
 -  };
--}
+-})
+diff --git a/pkgs/by-name/li/libfastjson/package.nix b/pkgs/by-name/li/libfastjson/package.nix
+new file mode 100644
+index 000000000000..be26d83e895f
+--- /dev/null
++++ b/pkgs/by-name/li/libfastjson/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libfastjson";
++  version = "1.2304.0";
++
++  src = fetchFromGitHub {
++    owner = "rsyslog";
++    repo = "libfastjson";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WnM6lQjHz0n5BwWWZoDBavURokcaROXJW46RZen9vj4=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  meta = {
++    description = "Fast json library for C";
++    homepage = "https://github.com/rsyslog/libfastjson";
++    license = lib.licenses.mit;
++    platforms = with lib.platforms; unix;
++  };
++})
+diff --git a/pkgs/by-name/li/liblognorm/package.nix b/pkgs/by-name/li/liblognorm/package.nix
+index 9240bdb87ea3..cd59051050d5 100644
+--- a/pkgs/by-name/li/liblognorm/package.nix
++++ b/pkgs/by-name/li/liblognorm/package.nix
+@@ -6,7 +6,7 @@
+   libestr,
+   json_c,
+   pcre,
+-  fastJson,
++  libfastjson,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libestr
+     json_c
+     pcre
+-    fastJson
++    libfastjson
+   ];
+ 
+   configureFlags = [ "--enable-regexp" ];
+diff --git a/pkgs/by-name/mm/mmdoc/package.nix b/pkgs/by-name/mm/mmdoc/package.nix
+index f7945b81c88f..dd09c19978ec 100644
+--- a/pkgs/by-name/mm/mmdoc/package.nix
++++ b/pkgs/by-name/mm/mmdoc/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmark-gfm,
+   xxd,
+-  fastJson,
++  libfastjson,
+   libzip,
+   ninja,
+   meson,
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     cmark-gfm
+-    fastJson
++    libfastjson
+     libzip
+   ];
+ 
+diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
+index 4820a367912c..f9e2b7668110 100644
+--- a/pkgs/tools/system/rsyslog/default.nix
++++ b/pkgs/tools/system/rsyslog/default.nix
+@@ -8,7 +8,7 @@
+   json_c,
+   zlib,
+   docutils,
+-  fastJson,
++  libfastjson,
+   withKrb5 ? true,
+   libkrb5,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    fastJson
++    libfastjson
+     libestr
+     json_c
+     zlib
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 383d8456a354..d84412e686af 100644
+index d84412e686af..1b9fecf2ac7b 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -644,6 +644,7 @@ mapAliases {
-   eris-go = throw "'eris-go' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
-   eriscmd = throw "'eriscmd' has been removed due to a hostile upstream moving tags and breaking src FODs"; # Added 2025-09-01
-   erlang-ls = throw "'erlang-ls' has been removed as it has been archived upstream. Consider using 'erlang-language-platform' instead"; # Added 2025-10-02
-+  etBook = et-book; # Added 2026-02-08
-   ethercalc = throw "'ethercalc' has been removed from nixpkgs as the project was old, unmaintained, and could not be packaged well in nixpkgs"; # Added 2025-11-28
-   ethersync = warnAlias "'ethersync' has been renamed to 'teamtype'" teamtype; # Added 2025-10-31
-   evolve-core = throw "'evolve-core' has been removed, as it hindered the removal of flutter329"; # Added 2026-01-25
+@@ -651,6 +651,7 @@ mapAliases {
+   eww-wayland = throw "'eww-wayland' has been renamed to/replaced by 'eww'"; # Converted to throw 2025-10-27
+   f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
+   fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
++  fastJson = libfastjson; # Added 2026-02-08
+   fastnlo_toolkit = throw "'fastnlo_toolkit' has been renamed to/replaced by 'fastnlo-toolkit'"; # Converted to throw 2025-10-27
+   faustStk = throw "'faustStk' has been renamed to/replaced by 'faustPhysicalModeling'"; # Converted to throw 2025-10-27
+   fbjni = throw "fbjni has been removed, as it was broken"; # Added 2025-08-25
