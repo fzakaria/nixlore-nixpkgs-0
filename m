@@ -1,55 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hashrat: fix `gcc-15` build failure
-Date: Sun, 08 Feb 2026 14:52:55 +0000
-Message-ID: <488360.patch.e4374a3b2f03@nixpkgs.nixlore.dev>
-In-Reply-To: <488360@nixpkgs.nixlore.dev>
-References: <488360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwc: 0.22-06 -> 0.22-07
+Date: Sun, 08 Feb 2026 14:56:25 +0000
+Message-ID: <488342.c3867346346@nixpkgs.nixlore.dev>
+In-Reply-To: <488342@nixpkgs.nixlore.dev>
+References: <488342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488360/commits/e4374a3b2f03b9c72be6a08b0181e9744214f79f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488342#issuecomment-3867346346
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on master as
-https://hydra.nixos.org/build/319912510:
+## `nixpkgs-review` result
 
-```
-xdialog.c:74:9: error: conflicting types for 'XDialogDisplayPage'; have 'STREAM *(const char *, HashratCtx *)'
-   74 | STREAM *XDialogDisplayPage(const char *Dialog, HashratCtx *Config)
-      |         ^~~~~~~~~~~~~~~~~~
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488342`
+Commit: [`20efc7b51662200b12f23576c47a17b2006dc7aa`](https://github.com/NixOS/nixpkgs/commit/20efc7b51662200b12f23576c47a17b2006dc7aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20efc7b51662200b12f23576c47a17b2006dc7aa..pull/488342/head))
+Merge: [`a93ff0add7822caa01248610112f90a3a9fbb412`](https://github.com/NixOS/nixpkgs/commit/a93ff0add7822caa01248610112f90a3a9fbb412)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/21800109184
+
 ---
- pkgs/by-name/ha/hashrat/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ha/hashrat/package.nix b/pkgs/by-name/ha/hashrat/package.nix
-index e8947b1ad201..6083257ba8d9 100644
---- a/pkgs/by-name/ha/hashrat/package.nix
-+++ b/pkgs/by-name/ha/hashrat/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -17,6 +18,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-nGaOVvy8caySohCGyGdnxXsv2DuqFPRi4JJLlZy+q8o=";
-   };
- 
-+  patches = [
-+    # Upstream fix for gcc-15 build failure:
-+    #   https://github.com/ColumPaget/Hashrat/pull/33
-+    (fetchpatch {
-+      name = "gcc-15.patch";
-+      url = "https://github.com/ColumPaget/Hashrat/commit/5add4a28f34237bf49f37febcf3366d45d4cea4f.patch";
-+      hash = "sha256-+ydRQJfoZx7g6VzDDs2RWKRmWs5kBNgYfFKfzsAaskE=";
-+    })
-+  ];
-+
-   configureFlags = [ "--enable-xattr" ];
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+  :white_check_mark: 1 package built:
+
+- gwc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gwc
