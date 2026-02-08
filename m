@@ -1,50 +1,55 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [25.11] alist: 3.45.0 -> 3.57.0
-Date: Sun, 08 Feb 2026 01:30:58 +0000
-Message-ID: <488163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alist: 3.45.0 -> 3.54.0
+Date: Sun, 08 Feb 2026 01:30:59 +0000
+Message-ID: <488163.patch.e1fa6c911c9c@nixpkgs.nixlore.dev>
+In-Reply-To: <488163@nixpkgs.nixlore.dev>
+References: <488163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488163/commits/e1fa6c911c9ccd10b9cdbd31a8f9f091459d9558
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 18e88d07b06b245df54816de825a5f241ed75960)
-
-Manually backport #487518 to fix [CVE-2026-25160](https://nvd.nist.gov/vuln/detail/CVE-2026-25160) and [CVE-2026-25161](https://nvd.nist.gov/vuln/detail/CVE-2026-25161).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ebfd569e4345f43b8ac8df406b280d56d1da9bf7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488163
-base-commit: 32f43cc12c30a531ecdbb614024fe9239bee482e
+ pkgs/by-name/al/alist/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+index 15e15148b331..8b599e5634dc 100644
+--- a/pkgs/by-name/al/alist/package.nix
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -11,14 +11,14 @@
+ }:
+ buildGoModule rec {
+   pname = "alist";
+-  version = "3.45.0";
+-  webVersion = "3.45.0";
++  version = "3.54.0";
++  webVersion = "3.53.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AlistGo";
+     repo = "alist";
+     tag = "v${version}";
+-    hash = "sha256-h8oWeTX3z3xye5O4+s7LA7Wm36JOrsU+UdKGZXaDKXk=";
++    hash = "sha256-WHQbUIIGcmgEtI5MzfPs+nwAxIsDtm/M5pLXNfcjTb0=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -32,11 +32,11 @@ buildGoModule rec {
+   };
+   web = fetchzip {
+     url = "https://github.com/AlistGo/alist-web/releases/download/${webVersion}/dist.tar.gz";
+-    hash = "sha256-rNVa+dr/SX2aYHBzeV8QdD5XYCFyelhbqkTpvhF+S2g=";
++    hash = "sha256-kBAlvykCq7YLbSdSYag1sAds7bNp7C0gq/lo2CXIiyo=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-IMoLVAgOaVM1xIFDe8BGOpzyBnDMfD9Q6VogFfOWFzU=";
++  vendorHash = "sha256-aRnS3LLG25FK1ELKd7K1e5aGLmKnQ7w/3QVe4P9RRLI=";
+ 
+   buildInputs = [ fuse ];
+ 
