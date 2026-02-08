@@ -1,49 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/captive-browser: replace throw with assertion
-Date: Sun, 08 Feb 2026 01:09:57 +0000
-Message-ID: <488157.patch.a4f7fd7c2bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <488157@nixpkgs.nixlore.dev>
-References: <488157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 08 Feb 2026 01:12:30 +0000
+Message-ID: <488158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488157/commits/a4f7fd7c2bd416f41adc7f6c5940e6cd361fec11
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158
+X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/captive-browser.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## Things done
+Added package for balatro-mod-manager
+As the name implies, it is a mod manager for the game Balatro
 
-diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
-index 368994e8829f..d46b32222dd5 100644
---- a/nixos/modules/programs/captive-browser.nix
-+++ b/nixos/modules/programs/captive-browser.nix
-@@ -122,6 +122,16 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion =
-+          config.networking.networkmanager.enable
-+          || config.networking.dhcpcd.enable
-+          || config.networking.useNetworkd;
-+        message = "captive-browser only works with NetworkManager, dhcpcd or networkd.";
-+      }
-+    ];
-+
-     environment.systemPackages = [
-       (pkgs.runCommand "captive-browser-desktop-item" { } ''
-         install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*.desktop
-@@ -142,7 +152,8 @@ in
-         else if config.networking.useNetworkd then
-           "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
-         else
--          throw "programs.captive-browser.dhcp-dns must be set"
-+          # this is caught by the assertion
-+          ""
-       );
- 
-     security.wrappers.captive-browser = mkIf requiresSetcapWrapper {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488158
+base-commit: 5851afd2442c2c1000d7984a9a1b0cc81804acb7
