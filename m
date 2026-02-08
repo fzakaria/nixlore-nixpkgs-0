@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.8.5 -> 2.8.8
-Date: Sun, 08 Feb 2026 19:58:38 +0000
-Message-ID: <488437.patch.179616bc6800@nixpkgs.nixlore.dev>
-In-Reply-To: <488437@nixpkgs.nixlore.dev>
-References: <488437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: init at 3.3.0
+Date: Sun, 08 Feb 2026 19:59:07 +0000
+Message-ID: <488436.rc2779765508@nixpkgs.nixlore.dev>
+In-Reply-To: <488436.patch.707b63d8513e@nixpkgs.nixlore.dev>
+References: <488436@nixpkgs.nixlore.dev> <488436.patch.707b63d8513e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488437/commits/179616bc6800f03532ef87ce3c42b6147111940f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488436#discussion_r2779765508
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +buildHomeAssistantComponent rec {
+> +  owner = "andrew-codechimp";
+> +  domain = "battery_notes";
+> +  version = "3.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "andrew-codechimp";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index c997fa131ebb..7956c320c7e1 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "plpgsql-check";
--  version = "2.8.5";
-+  version = "2.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1EMK6WTJ/LBB0oD4i+Lni8wMh80HZtop8uRqwm3XwKw=";
-+    hash = "sha256-jAcQ5gUWjyw4A+pJWKf06EayY/UKeSzlNmnTD4mV/c4=";
-   };
- 
-   passthru.tests.extension = postgresqlTestExtension {
+```suggestion
+    inherit owner;
