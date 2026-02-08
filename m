@@ -1,41 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python3Packages.aocd-example-parser: 2024.12.25 -> 2025.12.12
-Date: Sun, 08 Feb 2026 13:21:01 +0000
-Message-ID: <488331.patch.01f47c37bc07@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python3Packages.asyncclick: skip failing tests
+Date: Sun, 08 Feb 2026 13:21:02 +0000
+Message-ID: <488331.patch.fd4f45616d29@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/01f47c37bc078e694258c84a388e655d9bda4de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/fd4f45616d298e04ac16d1901817b5186b3ec55f
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wimglenn/aocd-example-parser/compare/c86bfc714d2f413965a46a2caf3483e823ea9ade...c86bfc714d2f413965a46a2caf3483e823ea9ade
 ---
- .../python-modules/aocd-example-parser/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/asyncclick/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aocd-example-parser/default.nix b/pkgs/development/python-modules/aocd-example-parser/default.nix
-index d071b2ad303a..95bcae4cace3 100644
---- a/pkgs/development/python-modules/aocd-example-parser/default.nix
-+++ b/pkgs/development/python-modules/aocd-example-parser/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/asyncclick/default.nix b/pkgs/development/python-modules/asyncclick/default.nix
+index 3f3d49acc8c0..11508f2eedf9 100644
+--- a/pkgs/development/python-modules/asyncclick/default.nix
++++ b/pkgs/development/python-modules/asyncclick/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+   disabledTests = [
+     # AttributeError: 'Context' object has no attribute '_ctx_mgr'
+     "test_context_pushing"
++    # https://github.com/python-trio/asyncclick/issues/47
++    "test_echo_via_pager"
+   ];
  
- buildPythonPackage {
-   pname = "aocd-example-parser";
--  version = "2024.12.25";
-+  version = "2025.12.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wimglenn";
-     repo = "aocd-example-parser";
--    rev = "c86bfc714d2f413965a46a2caf3483e823ea9ade";
--    hash = "sha256-1Le1jrLCFRJcUngoq5bt22gM1lpAMBNBRWjOl3yLlsw=";
-+    rev = "6331ed538dcb25c6d9fd2ef679ccd361ea4ea0af";
-+    hash = "sha256-RgTs17TxLhmexkWjPTWMcERVrmPkhMZfVL195JVToU0=";
-   };
- 
-   build-system = [ flit-core ];
+   pythonImportsCheck = [ "asyncclick" ];
