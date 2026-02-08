@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: init at 0.1.8
-Date: Sun, 08 Feb 2026 22:48:36 +0000
-Message-ID: <488197.c3868480806@nixpkgs.nixlore.dev>
-In-Reply-To: <488197@nixpkgs.nixlore.dev>
-References: <488197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ser2net: 4.6.6 -> 4.6.7
+Date: Sun, 08 Feb 2026 22:49:10 +0000
+Message-ID: <488401.merged.1770590950@nixpkgs.nixlore.dev>
+In-Reply-To: <488401@nixpkgs.nixlore.dev>
+References: <488401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488197#issuecomment-3868480806
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488401
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2785
+Merged into master as 75e55afc44c295339c55f7f56eb12c6300b85f3e.
