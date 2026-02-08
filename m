@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxtools: 7.1.0 -> 7.1.2
-Date: Sun, 08 Feb 2026 14:08:15 +0000
-Message-ID: <488345.patch.7e37be79035e@nixpkgs.nixlore.dev>
-In-Reply-To: <488345@nixpkgs.nixlore.dev>
-References: <488345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam26Packages.livebook: 0.18.4 -> 0.18.5
+Date: Sun, 08 Feb 2026 14:13:05 +0000
+Message-ID: <488311.c3867269611@nixpkgs.nixlore.dev>
+In-Reply-To: <488311@nixpkgs.nixlore.dev>
+References: <488311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488345/commits/7e37be79035ed087647957935303364a2c3b34d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488311#issuecomment-3867269611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcxtools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@scvalex wants to merge this PR.
 
-diff --git a/pkgs/by-name/hc/hcxtools/package.nix b/pkgs/by-name/hc/hcxtools/package.nix
-index adfce387a595..302c75079269 100644
---- a/pkgs/by-name/hc/hcxtools/package.nix
-+++ b/pkgs/by-name/hc/hcxtools/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hcxtools";
--  version = "7.1.0";
-+  version = "7.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "ZerBea";
-     repo = "hcxtools";
-     rev = finalAttrs.version;
--    sha256 = "sha256-wfLeHL9xqHAkWPodrz7+dDcLcylwVrS6Kes5meV4UDM=";
-+    sha256 = "sha256-v33RpDKA4OeUU4YXXWhHpdlqQvxk4HIWQKCPskdTSTU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
