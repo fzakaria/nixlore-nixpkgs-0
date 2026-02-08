@@ -1,30 +1,48 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] psysh: add piotrkwiecinski as maintainer
-Date: Sun, 08 Feb 2026 12:02:01 +0000
-Message-ID: <488301.patch.0972214554d3@nixpkgs.nixlore.dev>
-In-Reply-To: <488301@nixpkgs.nixlore.dev>
-References: <488301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfastjson: rename from fastJson
+Date: Sun, 08 Feb 2026 12:02:53 +0000
+Message-ID: <488302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488301/commits/0972214554d3a2be83f69d32f81ef6ef6bd14dfc
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488302
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/psysh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+The upstream repo and package is called libfastjson. Why was this package named fastJson?
 
-diff --git a/pkgs/by-name/ps/psysh/package.nix b/pkgs/by-name/ps/psysh/package.nix
-index 69c097186239..71b4f2a0e422 100644
---- a/pkgs/by-name/ps/psysh/package.nix
-+++ b/pkgs/by-name/ps/psysh/package.nix
-@@ -46,6 +46,7 @@ php.buildComposerProject2 (finalAttrs: {
-     changelog = "https://github.com/bobthecow/psysh/releases/tag/v${finalAttrs.version}";
-     description = "PsySH is a runtime developer console, interactive debugger and REPL for PHP";
-     mainProgram = "psysh";
-+    maintainers = [ lib.maintainers.piotrkwiecinski ];
-     license = lib.licenses.mit;
-     homepage = "https://psysh.org/";
-   };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488302
+base-commit: 93820326d27580c75593b3ff8d13aa5e5b5d364f
