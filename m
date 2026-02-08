@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/lasuite-docs: admin improvements
-Date: Sun, 08 Feb 2026 15:54:21 +0000
-Message-ID: <482329.rc2779441913@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 15:56:22 +0000
+Message-ID: <482329.rc2779443924@nixpkgs.nixlore.dev>
 In-Reply-To: <482329.rc2778364873@nixpkgs.nixlore.dev>
 References: <482329@nixpkgs.nixlore.dev> <482329.rc2778364873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r2779441913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482329#discussion_r2779443924
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    ${lib.getExe' pkgs.util-linux "nsenter"} -t "$(${lib.getExe' config.systemd.package "systemctl"} show -p MainPID lasuite-docs --value)" -a --wdns=${commonServiceConfig.WorkingDirectory} -e -S follow -G follow ${lib.getExe cfg.backendPackage} "$@"
 > +  '';
 
-I couldn't manage to get it working another way. Other packages in nixpkgs do the same thing, is it not acceptable? I can extract it onto multiple lines.
+E.g. https://github.com/NixOS/nixpkgs/blob/865ee79f09174d24915d03557e5957be9a8285c0/nixos/modules/services/misc/tandoor-recipes.nix#L30
