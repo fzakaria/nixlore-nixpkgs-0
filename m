@@ -1,25 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Sun, 08 Feb 2026 19:32:17 +0000
-Message-ID: <478109.rc2779730090@nixpkgs.nixlore.dev>
-In-Reply-To: <478109.rc2720782908@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev> <478109.rc2720782908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refine: 0.6.3 -> 0.7.0
+Date: Sun, 08 Feb 2026 20:21:24 +0000
+Message-ID: <478263.c3868198366@nixpkgs.nixlore.dev>
+In-Reply-To: <478263@nixpkgs.nixlore.dev>
+References: <478263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2779730090
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478263#issuecomment-3868198366
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-> @@ -96,6 +97,8 @@ in
->          requiredSystemFeatures = [
->            "nixos-test"
->          ]
-> +        # Containers use systemd-nspawn, which requires pid 0 inside of the sandbox.
-> +        ++ lib.optional (builtins.length (lib.attrNames containers) > 0) "uid-range"
+## `nixpkgs-review` result
 
-From what I know about `uid-range` this requires the cgroups xp. Did cppnix fix their support for it after we reverted it over in nixos/infra@ae6761b9fea22ac802ead7757d034665cb4e795e?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-And per the discussion on Matrix apparently also blocked on https://github.com/NixOS/nixpkgs/pull/404864
+Command: `nixpkgs-review pr 478263`
+Commit: `e481f02752f6c78de060fa0e10cbf726458969e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- refine
