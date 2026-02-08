@@ -1,30 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-oidc-login: init at 1.35.2
-Date: Sun, 08 Feb 2026 01:02:15 +0000
-Message-ID: <487744.rc2778315705@nixpkgs.nixlore.dev>
-In-Reply-To: <487744.patch.de74d26b2200@nixpkgs.nixlore.dev>
-References: <487744@nixpkgs.nixlore.dev> <487744.patch.de74d26b2200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.22.12 -> 2.22.13
+Date: Sun, 08 Feb 2026 01:02:56 +0000
+Message-ID: <488010.c3865872003@nixpkgs.nixlore.dev>
+In-Reply-To: <488010@nixpkgs.nixlore.dev>
+References: <488010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487744#discussion_r2778315705
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488010#issuecomment-3865872003
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-oidc-login/package.nix b/pkgs/by-name/ku/kubectl-oidc-login/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # (at least on Mac "aarch64-darwin" and "x86_64_linux"), otherwise calling
-> +  # "kubectl oidc-login <subcommand>" fails that it can't find the underlying plugin in $PATH.
-> +  binaryName = "kubectl-oidc_login";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "int128";
-> +    repo = "kubelogin";
-> +    rev = "v${finalAttrs.version}";
+@wangxiaoerYah wants to merge this PR.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
-using tag is safer
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wangxiaoerYah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wangxiaoerYah is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
