@@ -1,69 +1,44 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] uwsgi: move env variable(s) into env for structuredAttrs
-Date: Sun, 08 Feb 2026 23:38:09 +0000
-Message-ID: <488526.patch.093e821d1c5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] verilator: move env variable(s) into env for structuredAttrs
+Date: Sun, 08 Feb 2026 23:38:10 +0000
+Message-ID: <488526.patch.ee33386333ae@nixpkgs.nixlore.dev>
 In-Reply-To: <488526@nixpkgs.nixlore.dev>
 References: <488526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/093e821d1c5fa2eaca7c932ad9cb060ebce24b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/ee33386333ae859b3798d09ca7388ff61bbdbc7f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/uw/uwsgi/package.nix | 33 ++++++++++++++++---------------
- 1 file changed, 17 insertions(+), 16 deletions(-)
+ pkgs/by-name/ve/verilator/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/uw/uwsgi/package.nix b/pkgs/by-name/uw/uwsgi/package.nix
-index 9af8e230f42b..0da10531d2ff 100644
---- a/pkgs/by-name/uw/uwsgi/package.nix
-+++ b/pkgs/by-name/uw/uwsgi/package.nix
-@@ -126,11 +126,23 @@ stdenv.mkDerivation (finalAttrs: {
-     lib.optional withPAM "pam" ++ lib.optional withSystemd "systemd_logger"
-   );
+diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
+index 6447dcf6ce70..6e416d440fad 100644
+--- a/pkgs/by-name/ve/verilator/package.nix
++++ b/pkgs/by-name/ve/verilator/package.nix
+@@ -21,10 +21,6 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "verilator";
+   version = "5.044";
  
--  # UWSGI_INCLUDES environment variable required for "auto" plugins
--  # to be detected. See uwsgiconfig.py for more details.
--  UWSGI_INCLUDES = lib.concatStringsSep "," (
--    map (p: "${lib.getDev p}/include") finalAttrs.buildInputs
--  );
-+  env = {
-+    # UWSGI_INCLUDES environment variable required for "auto" plugins
-+    # to be detected. See uwsgiconfig.py for more details.
-+    UWSGI_INCLUDES = lib.concatStringsSep "," (
-+      map (p: "${lib.getDev p}/include") finalAttrs.buildInputs
-+    );
-+  }
-+  // lib.optionalAttrs (lib.any (x: x.name == "php") needed) {
-+    # this is a hack to make the php plugin link with session.so (which on nixos is a separate package)
-+    # the hack works in coordination with ./additional-php-ldflags.patch
-+    UWSGICONFIG_PHP_LDFLAGS = lib.concatStringsSep "," [
-+      "-Wl"
-+      "-rpath=${php-embed.extensions.session}/lib/php/extensions/"
-+      "--library-path=${php-embed.extensions.session}/lib/php/extensions/"
-+      "-l:session.so"
-+    ];
-+  };
- 
-   passthru = {
-     inherit python3;
-@@ -154,17 +166,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postConfigure
+-  # Verilator gets the version from this environment variable
+-  # if it can't do git describe while building.
+-  VERILATOR_SRC_VERSION = "v${finalAttrs.version}";
+-
+   src = fetchFromGitHub {
+     owner = "verilator";
+     repo = "verilator";
+@@ -88,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
--  # this is a hack to make the php plugin link with session.so (which on nixos is a separate package)
--  # the hack works in coordination with ./additional-php-ldflags.patch
--  UWSGICONFIG_PHP_LDFLAGS = lib.optionalString (lib.any (x: x.name == "php") needed) (
--    lib.concatStringsSep "," [
--      "-Wl"
--      "-rpath=${php-embed.extensions.session}/lib/php/extensions/"
--      "--library-path=${php-embed.extensions.session}/lib/php/extensions/"
--      "-l:session.so"
--    ]
--  );
--
-   buildPhase = ''
-     runHook preBuild
- 
+   env = {
++    # Verilator gets the version from this environment variable
++    # if it can't do git describe while building.
++    VERILATOR_SRC_VERSION = "v${finalAttrs.version}";
++
+     SYSTEMC_INCLUDE = "${lib.getDev systemc}/include";
+     SYSTEMC_LIBDIR = "${lib.getLib systemc}/lib";
+   };
