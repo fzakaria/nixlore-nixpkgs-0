@@ -1,16 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rumdl: optimize checkPhase, 0.1.14 -> 0.1.15
+Subject: [PATCH 1/2] rumdl: optimize checkPhase
 Date: Sun, 08 Feb 2026 14:34:03 +0000
-Message-ID: <488341.c3867315063@nixpkgs.nixlore.dev>
-In-Reply-To: <488341@nixpkgs.nixlore.dev>
-References: <488341@nixpkgs.nixlore.dev>
+Message-ID: <488358.patch.a7e946485afb@nixpkgs.nixlore.dev>
+In-Reply-To: <488358@nixpkgs.nixlore.dev>
+References: <488358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488341#issuecomment-3867315063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488358/commits/a7e946485afb48d4105d61f4c98bec09e6d62986
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #488358
+(cherry picked from commit 421eae3bf5f35a5e9a90b6437947bac8e0a24da5)
+---
+ pkgs/by-name/ru/rumdl/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 4d9519026f09..2e9550ce1f22 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -37,6 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   useNextest = true;
+ 
+   cargoTestFlags = [
++    "--bins"
++
++    # Building all tests takes too long, and filtering by profile does not solve it.
++    # It also causes flaky results on Darwin in Hydra.
++    "--test"
++    "cli_*"
++
+     # Prefer the "smoke" profile over "ci" to exclude flaky tests: https://github.com/rvben/rumdl/pull/341
+     "--profile smoke"
+   ];
