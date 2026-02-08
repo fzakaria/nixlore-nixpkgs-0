@@ -1,17 +1,24 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-*: fix binary name
-Date: Sun, 08 Feb 2026 13:53:59 +0000
-Message-ID: <488336.r3769774291@nixpkgs.nixlore.dev>
-In-Reply-To: <488336@nixpkgs.nixlore.dev>
-References: <488336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] searxng: 0-unstable-2026-01-11 -> 0-unstable-2026-01-30
+Date: Sun, 08 Feb 2026 13:54:44 +0000
+Message-ID: <488339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488336#pullrequestreview-3769774291
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488339
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #485721.
 
-Reviewed-by: timon-schelling <timon-schelling@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488339
+base-commit: 3960de1d9e73c079b3e6c48fab83695465d7757d
