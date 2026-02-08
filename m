@@ -1,35 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] hiredis: move env variable(s) into env for structuredAttrs
-Date: Sun, 08 Feb 2026 23:38:01 +0000
-Message-ID: <488526.patch.7294380213fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] keyscope: move env variable(s) into env for structuredAttrs
+Date: Sun, 08 Feb 2026 23:38:02 +0000
+Message-ID: <488526.patch.ef21d4920824@nixpkgs.nixlore.dev>
 In-Reply-To: <488526@nixpkgs.nixlore.dev>
 References: <488526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/7294380213fd9e88e5b2974caafbc8f9c4b86f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/ef21d492082458a3bd65e1090df76874427ce836
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hi/hiredis/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ke/keyscope/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/hi/hiredis/package.nix b/pkgs/by-name/hi/hiredis/package.nix
-index 2ad7a1c14aac..c692c92fd0ec 100644
---- a/pkgs/by-name/hi/hiredis/package.nix
-+++ b/pkgs/by-name/hi/hiredis/package.nix
-@@ -20,8 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
-   ];
+diff --git a/pkgs/by-name/ke/keyscope/package.nix b/pkgs/by-name/ke/keyscope/package.nix
+index 2a3ee5db8dcf..7ad7b8bb246b 100644
+--- a/pkgs/by-name/ke/keyscope/package.nix
++++ b/pkgs/by-name/ke/keyscope/package.nix
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     echo "fn main() {}" > build.rs
+   '';
  
--  PREFIX = "\${out}";
--  USE_SSL = 1;
-+  env = {
-+    PREFIX = "\${out}";
-+    USE_SSL = 1;
-+  };
+-  VERGEN_GIT_SEMVER = "v${finalAttrs.version}";
++  env.VERGEN_GIT_SEMVER = "v${finalAttrs.version}";
  
-   meta = {
-     homepage = "https://github.com/redis/hiredis";
+   # Test require network access
+   doCheck = false;
