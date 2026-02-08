@@ -1,170 +1,206 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] openav-artyfx: rename from artyFX
-Date: Sun, 08 Feb 2026 11:06:25 +0000
-Message-ID: <488280.patch.52d1bba3490e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] b43-fwcutter: refactor and rename from b43FirmwareCutter
+Date: Sun, 08 Feb 2026 11:06:26 +0000
+Message-ID: <488280.patch.d2dc764d3af0@nixpkgs.nixlore.dev>
 In-Reply-To: <488280@nixpkgs.nixlore.dev>
 References: <488280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/52d1bba3490e4f68105bdaa4c07cf86fa69e8944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/d2dc764d3af086b208c1693e6fec244b9a6dc2cd
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream repo name is openAV-artyFX,
-so the package name is the lowercase of that.
+b43-fwcutter is the upstream package name.
+It also happens to not break the no uppercase package naming rule.
 ---
- pkgs/by-name/ar/artyFX/package.nix        | 61 -----------------------
- pkgs/by-name/op/openav-artyfx/package.nix | 61 +++++++++++++++++++++++
- pkgs/top-level/aliases.nix                |  1 +
- 3 files changed, 62 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/by-name/ar/artyFX/package.nix
- create mode 100644 pkgs/by-name/op/openav-artyfx/package.nix
+ .../b4/b43-fwcutter/no-root-install.patch     | 18 +++++++++++
+ pkgs/by-name/b4/b43-fwcutter/package.nix      | 30 +++++++++++++++++++
+ .../b43FirmwareCutter/no-root-install.patch   | 18 -----------
+ pkgs/by-name/b4/b43FirmwareCutter/package.nix | 30 -------------------
+ .../linux/firmware/b43-firmware/5.1.138.nix   |  4 +--
+ .../firmware/b43-firmware/6.30.163.46.nix     |  4 +--
+ pkgs/top-level/aliases.nix                    |  1 +
+ 7 files changed, 53 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/b4/b43-fwcutter/no-root-install.patch
+ create mode 100644 pkgs/by-name/b4/b43-fwcutter/package.nix
+ delete mode 100644 pkgs/by-name/b4/b43FirmwareCutter/no-root-install.patch
+ delete mode 100644 pkgs/by-name/b4/b43FirmwareCutter/package.nix
 
-diff --git a/pkgs/by-name/ar/artyFX/package.nix b/pkgs/by-name/ar/artyFX/package.nix
-deleted file mode 100644
-index 650b83b4dda1..000000000000
---- a/pkgs/by-name/ar/artyFX/package.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cairomm,
--  cmake,
--  libjack2,
--  libpthread-stubs,
--  libxdmcp,
--  libxshmfence,
--  libsndfile,
--  lv2,
--  ntk,
--  pkg-config,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "artyFX";
--  version = "1.3.1";
--
--  src = fetchFromGitHub {
--    owner = "openAVproductions";
--    repo = "openAV-ArtyFX";
--    rev = "release-${finalAttrs.version}";
--    hash = "sha256-GD9nwXdXSJX5OvAMxEAnngkvRW+E1jrNfWXK122bsTM=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--  buildInputs = [
--    cairomm
--    libjack2
--    libpthread-stubs
--    libxdmcp
--    libxshmfence
--    libsndfile
--    lv2
--    ntk
--  ];
--
--  postPatch = ''
--    substituteInPlace CMakeLists.txt --replace-fail \
--      'cmake_minimum_required (VERSION 2.6)' \
--      'cmake_minimum_required(VERSION 4.0)'
--    substituteInPlace src/avtk/CMakeLists.txt --replace-fail \
--      'cmake_minimum_required (VERSION 2.6)' \
--      'cmake_minimum_required(VERSION 4.0)'
--  '';
--
--  meta = {
--    homepage = "http://openavproductions.com/artyfx/";
--    description = "LV2 plugin bundle of artistic realtime effects";
--    license = lib.licenses.gpl2;
--    maintainers = [ lib.maintainers.magnetophon ];
--    platforms = lib.platforms.linux;
--    # Build uses `-msse` and `-mfpmath=sse`
--    badPlatforms = [ "aarch64-linux" ];
--  };
--})
-diff --git a/pkgs/by-name/op/openav-artyfx/package.nix b/pkgs/by-name/op/openav-artyfx/package.nix
+diff --git a/pkgs/by-name/b4/b43-fwcutter/no-root-install.patch b/pkgs/by-name/b4/b43-fwcutter/no-root-install.patch
 new file mode 100644
-index 000000000000..cc615bb1fb98
+index 000000000000..578812e0ad0b
 --- /dev/null
-+++ b/pkgs/by-name/op/openav-artyfx/package.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/by-name/b4/b43-fwcutter/no-root-install.patch
+@@ -0,0 +1,18 @@
++diff -Naur b43-fwcutter-015-orig/Makefile b43-fwcutter-015/Makefile
++--- b43-fwcutter-015-orig/Makefile	2011-08-21 08:17:01.000000000 -0400
+++++ b43-fwcutter-015/Makefile	2012-07-13 17:57:53.002154557 -0400
++@@ -51,10 +51,10 @@
++ 	$(QUIET_CC) $(CFLAGS) -o $(BIN) $(call OBJS,$(SRCS)) $(LDFLAGS)
++ 
++ install: all
++-	install -d -o 0 -g 0 -m 755 $(PREFIX)/bin/
++-	install -o 0 -g 0 -m 755 $(BIN) $(PREFIX)/bin/
++-	install -d -o 0 -g 0 -m 755 $(PREFIX)/man/man1/
++-	install -o 0 -g 0 -m 644 $(BIN).1 $(PREFIX)/man/man1/
+++	install -d -m 755 $(PREFIX)/bin/
+++	install -m 755 $(BIN) $(PREFIX)/bin/
+++	install -d -m 755 $(PREFIX)/man/man1/
+++	install -m 644 $(BIN).1 $(PREFIX)/man/man1/
++ 
++ clean:
++ 	-rm -Rf obj dep *.orig *.rej *~
+diff --git a/pkgs/by-name/b4/b43-fwcutter/package.nix b/pkgs/by-name/b4/b43-fwcutter/package.nix
+new file mode 100644
+index 000000000000..139757343a61
+--- /dev/null
++++ b/pkgs/by-name/b4/b43-fwcutter/package.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  cairomm,
-+  cmake,
-+  libjack2,
-+  libpthread-stubs,
-+  libxdmcp,
-+  libxshmfence,
-+  libsndfile,
-+  lv2,
-+  ntk,
-+  pkg-config,
++  fetchurl,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "openav-artyfx";
-+  version = "1.3.1";
++  pname = "b43-fwcutter";
++  version = "019";
 +
-+  src = fetchFromGitHub {
-+    owner = "openAVproductions";
-+    repo = "openAV-ArtyFX";
-+    rev = "release-${finalAttrs.version}";
-+    hash = "sha256-GD9nwXdXSJX5OvAMxEAnngkvRW+E1jrNfWXK122bsTM=";
++  src = fetchurl {
++    url = "https://bues.ch/b43/fwcutter/b43-fwcutter-${finalAttrs.version}.tar.bz2";
++    sha256 = "1ki1f5fy3yrw843r697f8mqqdz0pbsbqnvg4yzkhibpn1lqqbsnn";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    cairomm
-+    libjack2
-+    libpthread-stubs
-+    libxdmcp
-+    libxshmfence
-+    libsndfile
-+    lv2
-+    ntk
-+  ];
++  patches = [ ./no-root-install.patch ];
 +
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required (VERSION 2.6)' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+    substituteInPlace src/avtk/CMakeLists.txt --replace-fail \
-+      'cmake_minimum_required (VERSION 2.6)' \
-+      'cmake_minimum_required(VERSION 4.0)'
-+  '';
++  makeFlags = [
++    "PREFIX=$(out)"
++    "CC=${stdenv.cc.targetPrefix}cc"
++  ];
 +
 +  meta = {
-+    homepage = "http://openavproductions.com/artyfx/";
-+    description = "LV2 plugin bundle of artistic realtime effects";
-+    license = lib.licenses.gpl2;
-+    maintainers = [ lib.maintainers.magnetophon ];
++    description = "Firmware extractor for cards supported by the b43 kernel module";
++    mainProgram = "b43-fwcutter";
++    homepage = "https://wireless.docs.kernel.org/en/latest/en/users/drivers/b43.html";
++    license = lib.licenses.bsd2;
 +    platforms = lib.platforms.linux;
-+    # Build uses `-msse` and `-mfpmath=sse`
-+    badPlatforms = [ "aarch64-linux" ];
 +  };
 +})
+diff --git a/pkgs/by-name/b4/b43FirmwareCutter/no-root-install.patch b/pkgs/by-name/b4/b43FirmwareCutter/no-root-install.patch
+deleted file mode 100644
+index 578812e0ad0b..000000000000
+--- a/pkgs/by-name/b4/b43FirmwareCutter/no-root-install.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff -Naur b43-fwcutter-015-orig/Makefile b43-fwcutter-015/Makefile
+---- b43-fwcutter-015-orig/Makefile	2011-08-21 08:17:01.000000000 -0400
+-+++ b43-fwcutter-015/Makefile	2012-07-13 17:57:53.002154557 -0400
+-@@ -51,10 +51,10 @@
+- 	$(QUIET_CC) $(CFLAGS) -o $(BIN) $(call OBJS,$(SRCS)) $(LDFLAGS)
+- 
+- install: all
+--	install -d -o 0 -g 0 -m 755 $(PREFIX)/bin/
+--	install -o 0 -g 0 -m 755 $(BIN) $(PREFIX)/bin/
+--	install -d -o 0 -g 0 -m 755 $(PREFIX)/man/man1/
+--	install -o 0 -g 0 -m 644 $(BIN).1 $(PREFIX)/man/man1/
+-+	install -d -m 755 $(PREFIX)/bin/
+-+	install -m 755 $(BIN) $(PREFIX)/bin/
+-+	install -d -m 755 $(PREFIX)/man/man1/
+-+	install -m 644 $(BIN).1 $(PREFIX)/man/man1/
+- 
+- clean:
+- 	-rm -Rf obj dep *.orig *.rej *~
+diff --git a/pkgs/by-name/b4/b43FirmwareCutter/package.nix b/pkgs/by-name/b4/b43FirmwareCutter/package.nix
+deleted file mode 100644
+index b590b3ab6408..000000000000
+--- a/pkgs/by-name/b4/b43FirmwareCutter/package.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "b43-fwcutter";
+-  version = "019";
+-
+-  src = fetchurl {
+-    url = "https://bues.ch/b43/fwcutter/b43-fwcutter-${finalAttrs.version}.tar.bz2";
+-    sha256 = "1ki1f5fy3yrw843r697f8mqqdz0pbsbqnvg4yzkhibpn1lqqbsnn";
+-  };
+-
+-  patches = [ ./no-root-install.patch ];
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    "CC=${stdenv.cc.targetPrefix}cc"
+-  ];
+-
+-  meta = {
+-    description = "Firmware extractor for cards supported by the b43 kernel module";
+-    mainProgram = "b43-fwcutter";
+-    homepage = "http://wireless.kernel.org/en/users/Drivers/b43";
+-    license = lib.licenses.bsd2;
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix b/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
+index 62ba72222d4b..9b6070005f45 100644
+--- a/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
++++ b/pkgs/os-specific/linux/firmware/b43-firmware/5.1.138.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
+-  b43FirmwareCutter,
++  b43-fwcutter,
+ }:
+ 
+ let
+@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation {
+     sha256 = "0vz4ka8gycf72gmnaq61k8rh8y17j1wm2k3fidxvcqjvmix0drzi";
+   };
+ 
+-  nativeBuildInputs = [ b43FirmwareCutter ];
++  nativeBuildInputs = [ b43-fwcutter ];
+ 
+   installPhase = ''
+     mkdir -p $out/lib/firmware
+diff --git a/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix b/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
+index b85f5f60385c..67c2d4706965 100644
+--- a/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
++++ b/pkgs/os-specific/linux/firmware/b43-firmware/6.30.163.46.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
+-  b43FirmwareCutter,
++  b43-fwcutter,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation rec {
+     sha256 = "0baw6gcnrhxbb447msv34xg6rmlcj0gm3ahxwvdwfcvq4xmknz50";
+   };
+ 
+-  nativeBuildInputs = [ b43FirmwareCutter ];
++  nativeBuildInputs = [ b43-fwcutter ];
+ 
+   sourceRoot = ".";
+ 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ba5899e772b8..893174a1741b 100644
+index 893174a1741b..87872cc6770f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -325,6 +325,7 @@ mapAliases {
-   arrayfire = throw "arrayfire was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
-   artichoke = throw "artichoke has been removed due to being archived upstream."; # Added 2025-11-04
-   artim-dark = aritim-dark; # Added 2025-07-27
-+  artyFX = openav-artyfx; # Added 2026-02-08
-   aseprite-unfree = throw "'aseprite-unfree' has been renamed to/replaced by 'aseprite'"; # Converted to throw 2025-10-27
-   asio_1_10 = throw "'asio_1_10' has been removed as it is outdated and unused. Use 'asio' instead"; # Added 2025-12-03
-   asitop = throw "'asitop' has been renamed to/replaced by 'macpm'"; # Converted to throw 2025-10-27
+@@ -349,6 +349,7 @@ mapAliases {
+   aws-shell = throw "'aws-shell' has been removed because it is unmaintained upstream"; # Added 2026-01-18
+   aws_mturk_clt = throw "'aws_mturk_clt' has been removed due to being unmaintained upstream. Use 'awscli' with 'mturk' subcommands instead."; # Added 2026-01-19
+   axmldec = throw "'axmldec' has been removed as it was broken and unmaintained for 8 years"; # Added 2025-05-17
++  b43FirmwareCutter = b43-fwcutter; # Added 2026-02-08
+   backlight-auto = throw "'backlight-auto' has been removed as it relies on Zig 0.12 which has been dropped."; # Added 2025-08-22
+   badtouch = throw "'badtouch' has been renamed to/replaced by 'authoscope'"; # Converted to throw 2025-10-27
+   bandwidth = throw "'bandwidth' has been removed due to lack of maintenance"; # Added 2025-09-01
