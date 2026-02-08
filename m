@@ -1,17 +1,15 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhx: rename from libHX
-Date: Sun, 08 Feb 2026 22:29:32 +0000
-Message-ID: <488481.r3770510028@nixpkgs.nixlore.dev>
-In-Reply-To: <488481@nixpkgs.nixlore.dev>
-References: <488481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anonymous-pro-fonts: refactor and rename from anonymousPro
+Date: Sun, 08 Feb 2026 22:30:45 +0000
+Message-ID: <488354.merged.1770589845@nixpkgs.nixlore.dev>
+In-Reply-To: <488354@nixpkgs.nixlore.dev>
+References: <488354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488481#pullrequestreview-3770510028
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488354
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
+Merged into master as 7d7616894ec49a9ef1959295dd0be90f46f2c5b6.
