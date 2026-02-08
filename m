@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Merge master into staging-next
-Date: Sun, 08 Feb 2026 18:02:01 +0000
-Message-ID: <488406.patch.8bd44f904f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] zlib: disable static output on windows
+Date: Sun, 08 Feb 2026 18:02:02 +0000
+Message-ID: <488406.patch.09fafb198f01@nixpkgs.nixlore.dev>
 In-Reply-To: <488406@nixpkgs.nixlore.dev>
 References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/8bd44f904f9949619122990daf2a8cfd4aabd0ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/09fafb198f01a0aa9ea52650ba8a535d0cacc84e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8bd44f904f9949619122990daf2a8cfd4aabd0ff is a merge and has no patch of its own.]
+The install script ignores the configured libdir in case of
+windows. We could move it manually like it was done before
+<https://github.com/NixOS/nixpkgs/pull/476830> but even before that we
+did not move `libz.dll.a` so I think it makes sense to just disable this
+split on windows.
+
+Fixes: https://github.com/NixOS/nixpkgs/pull/476830#issuecomment-3902993079
+Signed-off-by: Marcin Serwin <marcin@serwin.dev>
+---
+ pkgs/development/libraries/zlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 2329e91c87e7..d7f8229e17a9 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -6,7 +6,7 @@
+   static ? true,
+   # If true, a separate .static output is created and the .a is moved there.
+   # If false, and if `{ static = true; }`, the .a stays in the main output.
+-  splitStaticOutput ? shared && static,
++  splitStaticOutput ? shared && static && !stdenv.hostPlatform.isWindows,
+   testers,
+   minizip,
+ }:
