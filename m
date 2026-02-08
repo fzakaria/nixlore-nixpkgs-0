@@ -1,54 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equibop: 3.1.7 -> 3.1.8
-Date: Sun, 08 Feb 2026 12:39:19 +0000
-Message-ID: <488320.patch.113e3b952abf@nixpkgs.nixlore.dev>
-In-Reply-To: <488320@nixpkgs.nixlore.dev>
-References: <488320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] psysh: 0.12.7 -> 0.12.19
+Date: Sun, 08 Feb 2026 12:40:10 +0000
+Message-ID: <488301.c3867106008@nixpkgs.nixlore.dev>
+In-Reply-To: <488301@nixpkgs.nixlore.dev>
+References: <488301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488320/commits/113e3b952abfe48f58247e0abf6cafc78cf4ae81
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488301#issuecomment-3867106008
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equibop/node-modules.nix | 4 ++--
- pkgs/by-name/eq/equibop/package.nix      | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result for [#488301](https://github.com/NixOS/nixpkgs/pull/488301)
 
-diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
-index b8e9d3fb67a0..5b630f0031a6 100644
---- a/pkgs/by-name/eq/equibop/node-modules.nix
-+++ b/pkgs/by-name/eq/equibop/node-modules.nix
-@@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
- 
-   outputHash =
-     {
--      x86_64-linux = "sha256-YqUAP11oSxfKifa8QL4VXGCWV5xGG2+vk60f4NdIXIA=";
--      aarch64-linux = "sha256-q7adhMY95g5BCcoiCVIwCpnqJAidE4a2cxGOjuE2YDk=";
-+      x86_64-linux = "sha256-os/+0Xb3N1NMtTMP/G9bhELoQF3kDfqzuKUP5RcelJI=";
-+      aarch64-linux = "sha256-EvHJQGtW62AOyMnWAEK0HsrwU875JrbMeqD+ctBEI3k=";
-     }
-     .${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
-diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-index 51163aad809b..8d8df583b91b 100644
---- a/pkgs/by-name/eq/equibop/package.nix
-+++ b/pkgs/by-name/eq/equibop/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "equibop";
--  version = "3.1.7";
-+  version = "3.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
-     repo = "Equibop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AzXBANUcm/DYYkNlO7q++/Dx826o5Hg/1cYJ84rMY0U=";
-+    hash = "sha256-OcD4xcD/A48oJcsKuhYBc/UigK+1NfTEuJivL+qdfeA=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488301`
+Commit: [`0972214554d3a2be83f69d32f81ef6ef6bd14dfc`](https://github.com/NixOS/nixpkgs/commit/0972214554d3a2be83f69d32f81ef6ef6bd14dfc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0972214554d3a2be83f69d32f81ef6ef6bd14dfc..pull/488301/head))
+Merge: [`9731ece8278f01e4123a27b1cbb1443d3ee31d02`](https://github.com/NixOS/nixpkgs/commit/9731ece8278f01e4123a27b1cbb1443d3ee31d02)
+
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/21797999494
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psysh
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- psysh
