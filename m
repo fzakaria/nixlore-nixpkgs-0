@@ -1,56 +1,84 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] ccid: 1.6.2 -> 1.7.0
-Date: Sun, 08 Feb 2026 13:22:00 +0000
-Message-ID: <488331.patch.1b6de4b006bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pcsclite: 2.3.0 -> 2.4.1
+Date: Sun, 08 Feb 2026 13:22:01 +0000
+Message-ID: <488331.patch.c15181077bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/1b6de4b006bf576ad0b6c15bb35ac78281a97e9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/c15181077bfcb9a1fd17dc25a8665a1a21821b06
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LudovicRousseau/CCID/releases/tag/1.7.0
+Changelog: https://github.com/LudovicRousseau/PCSC/blob/2.4.1/ChangeLog
 
-Notably, this updates the udev rules to give the 'pcscd' group access to
-CCID devices. That's needed for pcsclite>=2.4.0.
-
-Upstream have added installation of the udev rules, but it does so
-outside of PREFIX. Keep using our own installation code instead, which
-is simpler than patching upstream build system.
+Remove patch that is now included in upstream release.
 ---
- pkgs/by-name/cc/ccid/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/pc/pcsclite/package.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/cc/ccid/package.nix b/pkgs/by-name/cc/ccid/package.nix
-index b1792ddd96be..3157c01c0fd2 100644
---- a/pkgs/by-name/cc/ccid/package.nix
-+++ b/pkgs/by-name/cc/ccid/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/by-name/pc/pcsclite/package.nix b/pkgs/by-name/pc/pcsclite/package.nix
+index 0312b812f1eb..c4d14fe7a137 100644
+--- a/pkgs/by-name/pc/pcsclite/package.nix
++++ b/pkgs/by-name/pc/pcsclite/package.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
+-  fetchpatch,
+   meson,
+   ninja,
+   flex,
+@@ -26,7 +25,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ccid";
--  version = "1.6.2";
-+  version = "1.7.0";
+   inherit pname;
+-  version = "2.3.0";
++  version = "2.4.1";
  
-   src = fetchFromGitHub {
-     owner = "LudovicRousseau";
-     repo = "CCID";
+   outputs = [
+     "out"
+@@ -41,18 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rousseau";
+     repo = "PCSC";
      tag = finalAttrs.version;
--    hash = "sha256-n7rOjnLZH4RLmddtBycr3FK2Bi/OLR+9IjWBRbWjnUw=";
-+    hash = "sha256-6eaznSIQZl1bpIe1F9EtwotF9BjOruJ9g/c2QrTgfUg=";
+-    hash = "sha256-37qeWGEuutF0cOOidoLchKJLQCvJFdVRZXepWzD4pZs=";
++    hash = "sha256-I4kWToLixfkP0XaONiWqNLXXmz+3n+LafbITfZOxLZw=";
    };
  
-   postPatch = ''
-@@ -33,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
+-  # fix build with macOS 11 SDK
+-  patches = [
+-    (fetchpatch {
+-      url = "https://salsa.debian.org/rousseau/PCSC/-/commit/f41fdaaf7c82bc270af6d7439c6da037bf149be8.patch";
+-      revert = true;
+-      hash = "sha256-8A76JfYqcILi52X9l/uIpJXeRJDf2dkrNEToOsxGZXk=";
+-    })
+-  ];
+-
    mesonFlags = [
-     (lib.mesonBool "serial" true)
-+    # Upstream tries to install udev outside of PREFIX. It's easier to disable
-+    # this and install it ourself than to patch meson.build.
-+    (lib.mesonBool "udev-rules" false)
-   ];
- 
-   # error: call to undeclared function 'InterruptRead';
+     (lib.mesonOption "sysconfdir" "/etc")
+     # The OS should care on preparing the drivers into this location
+@@ -71,12 +61,20 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src/libredirect.c src/spy/libpcscspy.c \
+       --replace-fail "libpcsclite_real.so.1" "$lib/lib/libpcsclite_real.so.1"
++    substituteInPlace meson.build \
++      --replace-fail \
++        "install_dir : get_option('sysconfdir') / 'default'" \
++        "install_dir : '${placeholder "out"}/etc/default'"
+   ''
+   + lib.optionalString systemdSupport ''
+     substituteInPlace meson.build \
+       --replace-fail \
+-        "systemdsystemunitdir = systemd.get_variable(pkgconfig : 'systemd' + unit + 'unitdir')" \
++        "systemdsystemunitdir = systemd.get_variable(pkgconfig : 'systemd' + systemdunit + 'unitdir')" \
+         "systemdsystemunitdir = '${placeholder "out"}/lib/systemd/system'"
++    substituteInPlace meson.build \
++      --replace-fail \
++        "sysusersdir = systemd.get_variable(pkgconfig : 'sysusersdir')" \
++        "sysusersdir = '${placeholder "out"}/lib/sysusers.d'"
+   ''
+   + lib.optionalString polkitSupport ''
+     substituteInPlace meson.build \
