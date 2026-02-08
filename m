@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.12.1 -> 5.12.3
-Date: Sat, 07 Feb 2026 23:55:40 +0000
-Message-ID: <484813.merged.1770508540@nixpkgs.nixlore.dev>
-In-Reply-To: <484813@nixpkgs.nixlore.dev>
-References: <484813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: 3.10.7 -> 3.10.9
+Date: Sun, 08 Feb 2026 00:56:51 +0000
+Message-ID: <484614.c3865865622@nixpkgs.nixlore.dev>
+In-Reply-To: <484614@nixpkgs.nixlore.dev>
+References: <484614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484813
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484614#issuecomment-3865865622
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c01be80b14e1af41291df96af8ec52606f5d54f6.
+@dotlambda The error is due to a problem with the device itself and is unrelated to the content of this PR
