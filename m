@@ -1,27 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: patch math_functions.h signatures
-Date: Sun, 08 Feb 2026 19:23:09 +0000
-Message-ID: <484031.rc2779715504@nixpkgs.nixlore.dev>
-In-Reply-To: <484031.rc2779671645@nixpkgs.nixlore.dev>
-References: <484031@nixpkgs.nixlore.dev> <484031.rc2779671645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nm-file-secret-agent: add `trim` option
+Date: Sun, 08 Feb 2026 20:19:40 +0000
+Message-ID: <483675.c3868195861@nixpkgs.nixlore.dev>
+In-Reply-To: <483675@nixpkgs.nixlore.dev>
+References: <483675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484031#discussion_r2779715504
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483675#issuecomment-3868195861
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-> @@ -163,6 +164,32 @@ buildRedist (finalAttrs: {
->            "''${!outputBin:?}/bin/nvcc" \
->            --prefix PATH : ${lib.makeBinPath [ backendStdenv.cc ]}
->        ''
-> +      # Fix compatibility with glibc 2.42:
-> +      # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
-> +      # glibc 2.42's.
-> +      # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
-> +      + lib.optionals (lib.versionAtLeast glibc.version "2.42") ''
-
-Ugh kill me
-Can you make a hotfix and I’ll merge it
+@jopejoe1 could you merge this please? :blush:
