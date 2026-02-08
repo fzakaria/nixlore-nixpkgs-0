@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ifstate: 2.2.3 -> 2.2.4
-Date: Sun, 08 Feb 2026 08:10:30 +0000
-Message-ID: <488161.merged.1770538230@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 08:11:06 +0000
+Message-ID: <488161.c3866498576@nixpkgs.nixlore.dev>
 In-Reply-To: <488161@nixpkgs.nixlore.dev>
 References: <488161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488161
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488161#issuecomment-3866498576
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e1788a6455a3c5ee0656fc78b7b75ed988c678d.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-488161-to-release-25.11 origin/release-25.11
+cd .worktree/backport-488161-to-release-25.11
+git switch --create backport-488161-to-release-25.11
+git cherry-pick -x 8e0e119e54f40dfb871f5b3e2c15be64723ec050
+```
