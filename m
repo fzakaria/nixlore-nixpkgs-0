@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xray: fix TUN functionality with DeviceAllow
-Date: Sun, 08 Feb 2026 03:44:23 +0000
-Message-ID: <482023.rc2778453672@nixpkgs.nixlore.dev>
-In-Reply-To: <482023.patch.00ca95ae5a64@nixpkgs.nixlore.dev>
-References: <482023@nixpkgs.nixlore.dev> <482023.patch.00ca95ae5a64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: withEmacsPlus, patches for darwin
+Date: Sun, 08 Feb 2026 04:03:37 +0000
+Message-ID: <481563.c3866083648@nixpkgs.nixlore.dev>
+In-Reply-To: <481563@nixpkgs.nixlore.dev>
+References: <481563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482023#discussion_r2778453672
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481563#issuecomment-3866083648
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-> @@ -75,32 +65,33 @@ with lib;
-> [...]
->        assertions = [
->          {
->            assertion = (cfg.settingsFile == null) != (cfg.settings == null);
->            message = "Either but not both `settingsFile` and `settings` should be specified for xray.";
->          }
->        ];
->  
-> +      system.activationScripts.xray-config-test = ''
-
-I don't think this should be an activation script. If it cannot run in the sandbox, we sadly need to remove it.
+It seems all comment threads are resolved.  However, there is no new code change.  Do you forget to push it? @hraban I can also make necessary code change for you if you do not mind.
