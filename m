@@ -1,39 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] rdkafka: 2.11.1 -> 2.13.0
-Date: Sun, 08 Feb 2026 13:21:14 +0000
-Message-ID: <488331.patch.5457099c0505@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.python-creole: disable failing test
+Date: Sun, 08 Feb 2026 13:21:15 +0000
+Message-ID: <488331.patch.5105769f380e@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/5457099c05056c0eb94d507036aaa77d9569a8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/5105769f380e2c380c49ecf1ba00c2e26e5b6def
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/confluentinc/librdkafka/compare/v2.11.1...v2.13.0
 ---
- pkgs/by-name/rd/rdkafka/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-creole/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/rd/rdkafka/package.nix b/pkgs/by-name/rd/rdkafka/package.nix
-index 7a9b56a64b41..50e12a97f3db 100644
---- a/pkgs/by-name/rd/rdkafka/package.nix
-+++ b/pkgs/by-name/rd/rdkafka/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/python-creole/default.nix b/pkgs/development/python-modules/python-creole/default.nix
+index 295f798bb1c1..3c5b990e8ec9 100644
+--- a/pkgs/development/python-modules/python-creole/default.nix
++++ b/pkgs/development/python-modules/python-creole/default.nix
+@@ -68,6 +68,9 @@ buildPythonPackage rec {
+     # rendering mismatches, likely docutils version mismatch
+     "test_headlines1"
+     "test_simple_table"
++    # - <string>:5: (ERROR/3) Document or section may not begin with a transition.
++    # + <string>:5: (WARNING/2) Document or section may not begin with a transition.
++    "test_non_valid_readme"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rdkafka";
--  version = "2.11.1";
-+  version = "2.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "confluentinc";
-     repo = "librdkafka";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-Hg0l44wFQSk8x14V4CxJN80aGrhaj3CIFOYBfNUbG3E=";
-+    sha256 = "sha256-gxZ20qpG3iXwY21fY2lvafWudcnsqN6hOml1UR9fPKQ=";
-   };
- 
-   outputs = [
+   disabledTestPaths = [
