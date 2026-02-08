@@ -1,17 +1,28 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkpasswd: split man output
-Date: Sun, 08 Feb 2026 13:57:02 +0000
-Message-ID: <488325.r3769779519@nixpkgs.nixlore.dev>
-In-Reply-To: <488325@nixpkgs.nixlore.dev>
-References: <488325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] markitdown-mcp: init at 0.1.5b1
+Date: Sun, 08 Feb 2026 13:58:34 +0000
+Message-ID: <488333.c3867229301@nixpkgs.nixlore.dev>
+In-Reply-To: <488333@nixpkgs.nixlore.dev>
+References: <488333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488325#pullrequestreview-3769779519
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488333#issuecomment-3867229301
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488333`
+Commit: `88212fbc2db953c82041d62a062a9dce4566c520`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- markitdown-mcp
+- markitdown-mcp.dist
