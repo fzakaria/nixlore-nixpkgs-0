@@ -1,26 +1,49 @@
-From: "Johan Yngman" <johan.yngman@gmail.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codex: use vendored Cargo.lock for cargoLock
-Date: Sun, 08 Feb 2026 14:23:48 +0000
-Message-ID: <488347.patch.c20a48613c65@nixpkgs.nixlore.dev>
-In-Reply-To: <488347@nixpkgs.nixlore.dev>
-References: <488347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdparanoia-iii: rename from cdparanoiaIII
+Date: Sun, 08 Feb 2026 14:24:29 +0000
+Message-ID: <488348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488347/commits/c20a48613c65b23bc340b22af82438435d617f5b
-X-GitHub-Login: realbogart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488348
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The upstream package name is "cdparanoia III",
+so i converted that into lower-kebap-case for the package name.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/co/codex/Cargo.lock  | 10928 ++++++++++++++++++++++++++++
- pkgs/by-name/co/codex/package.nix |     2 +-
- 2 files changed, 10929 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/co/codex/Cargo.lock
-
-[nixlore: this patch is 266993 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/co/codex/Cargo.lock b/pkgs/by-name/co/codex/Cargo.lock
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c20a48613c65b23bc340b22af82438435d617f5b.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/488348
+base-commit: 3c04c957b16937d81e7ed4b4249b31bdb67f2f5c
