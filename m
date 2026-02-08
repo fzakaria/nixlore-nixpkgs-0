@@ -1,46 +1,15 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rumdl: 0.1.14 -> 0.1.15
-Date: Sun, 08 Feb 2026 14:34:04 +0000
-Message-ID: <488358.patch.5d3633b84274@nixpkgs.nixlore.dev>
-In-Reply-To: <488358@nixpkgs.nixlore.dev>
-References: <488358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rumdl: optimize checkPhase, 0.1.14 -> 0.1.15
+Date: Sun, 08 Feb 2026 14:34:31 +0000
+Message-ID: <488341.c3867315608@nixpkgs.nixlore.dev>
+In-Reply-To: <488341@nixpkgs.nixlore.dev>
+References: <488341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488358/commits/5d3633b84274dbae59ca38d9ae9a6e1fc1bc4e7a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488341#issuecomment-3867315608
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rvben/rumdl/compare/v0.1.14...v0.1.15
-
-Changelog: https://github.com/rvben/rumdl/blob/v0.1.15/CHANGELOG.md
-(cherry picked from commit 517fd2733657dbea9bd98416be2ca74d71627b4d)
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 2e9550ce1f22..34f572804514 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.1.14";
-+  version = "0.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qaxDVycNszmgqvDwZxHEowkoHGz4FC1g6DZhH+xwBBk=";
-+    hash = "sha256-jIkEKFEdNbSwgYTqNvz6XM8E+cIdtsCCYCxvbCu03sc=";
-   };
- 
--  cargoHash = "sha256-h80IiE5PMuRP/eBrm3wlNSPHAKQASioQt3Fyoh253PI=";
-+  cargoHash = "sha256-eP6IaebCj3OYunlPTJZmB4wUy5Mzh7VQNCmWz/n4MR8=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+Thank you for :zap: quick merging!
