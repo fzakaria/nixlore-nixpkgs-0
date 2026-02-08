@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trivy: modernize
-Date: Sun, 08 Feb 2026 22:54:40 +0000
-Message-ID: <488450.c3868495292@nixpkgs.nixlore.dev>
-In-Reply-To: <488450@nixpkgs.nixlore.dev>
-References: <488450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: 3.7.4 -> 3.7.6, mark as broken
+Date: Sun, 08 Feb 2026 22:54:45 +0000
+Message-ID: <488513.c3868495473@nixpkgs.nixlore.dev>
+In-Reply-To: <488513@nixpkgs.nixlore.dev>
+References: <488513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488450#issuecomment-3868495292
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488513#issuecomment-3868495473
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488450`
-Commit: `b765d82e7ecf8e983df88604f0a9fc6ad1bf84fa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lazytrivy
-- trivy
+This PR can be backported because `release-25.11` has `pyannote-audio` at 4.0.1, and `whisperx` at 3.7.4, so the breakage occurred over there as well.
