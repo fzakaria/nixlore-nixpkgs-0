@@ -1,159 +1,215 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/52] mate.mate-user-guide: move to top-level
-Date: Sun, 08 Feb 2026 21:25:20 +0000
-Message-ID: <488488.patch.ae610270b0a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/52] mate.mate-user-share: move to top-level
+Date: Sun, 08 Feb 2026 21:25:21 +0000
+Message-ID: <488488.patch.be2dc3a25dd7@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/ae610270b0a83e282028801b5b755d54273622ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/be2dc3a25dd700f54202bb9005a4e45bb91e27e3
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mate-user-guide/package.nix   | 54 +++++++++++++++++++
+ pkgs/by-name/ma/mate-user-share/package.nix   | 82 +++++++++++++++++++
  pkgs/desktops/mate/default.nix                |  2 +-
- .../desktops/mate/mate-user-guide/default.nix | 54 -------------------
- 3 files changed, 55 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/by-name/ma/mate-user-guide/package.nix
- delete mode 100644 pkgs/desktops/mate/mate-user-guide/default.nix
+ .../desktops/mate/mate-user-share/default.nix | 82 -------------------
+ 3 files changed, 83 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mate-user-share/package.nix
+ delete mode 100644 pkgs/desktops/mate/mate-user-share/default.nix
 
-diff --git a/pkgs/by-name/ma/mate-user-guide/package.nix b/pkgs/by-name/ma/mate-user-guide/package.nix
+diff --git a/pkgs/by-name/ma/mate-user-share/package.nix b/pkgs/by-name/ma/mate-user-share/package.nix
 new file mode 100644
-index 000000000000..35d3b97283d0
+index 000000000000..3df42a10b273
 --- /dev/null
-+++ b/pkgs/by-name/ma/mate-user-guide/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/ma/mate-user-share/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  pkg-config,
 +  gettext,
 +  itstool,
++  gtk3,
++  caja,
++  dbus-glib,
++  libnotify,
 +  libxml2,
-+  yelp,
++  libcanberra-gtk3,
++  apacheHttpdPackages,
++  hicolor-icon-theme,
++  mate,
++  wrapGAppsHook3,
 +  gitUpdater,
 +}:
 +
++let
++  inherit (apacheHttpdPackages) apacheHttpd mod_dnssd;
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mate-user-guide";
++  pname = "mate-user-share";
 +  version = "1.28.0";
 +
 +  src = fetchurl {
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-guide-${finalAttrs.version}.tar.xz";
-+    sha256 = "U+8IFPUGVEYU7WGre+UiHMjTqfFPfvlpjJD+fkYBS54=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-share-${finalAttrs.version}.tar.xz";
++    sha256 = "iYVgmZkXllE0jkl+8I81C4YIG5expKcwQHfurlc5rjg=";
 +  };
 +
 +  nativeBuildInputs = [
-+    itstool
++    pkg-config
 +    gettext
++    itstool
 +    libxml2
++    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
-+    yelp
++    gtk3
++    caja
++    dbus-glib
++    libnotify
++    libcanberra-gtk3
++    hicolor-icon-theme
++    # Should mod_dnssd and apacheHttpd be runtime dependencies?
++    # In gnome-user-share they are not.
++    #mod_dnssd
++    #apacheHttpd
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace mate-user-guide.desktop.in.in \
-+      --replace-fail "Exec=yelp" "Exec=${yelp}/bin/yelp"
++  preConfigure = ''
++    sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
++      -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
++      -i data/dav_user_2.4.conf
 +  '';
++
++  configureFlags = [
++    "--with-httpd=${apacheHttpd.out}/bin/httpd"
++    "--with-modules-path=${apacheHttpd}/modules"
++    "--with-cajadir=$(out)/lib/caja/extensions-2.0"
++  ];
 +
 +  enableParallelBuilding = true;
 +
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-user-guide";
++    url = "https://git.mate-desktop.org/mate-user-share";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
 +
 +  meta = {
-+    description = "MATE User Guide";
-+    homepage = "https://mate-desktop.org";
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      fdl11Plus
-+    ];
++    description = "User level public file sharing for the MATE desktop";
++    mainProgram = "mate-file-share-properties";
++    homepage = "https://github.com/mate-desktop/mate-user-share";
++    license = with lib.licenses; [ gpl2Plus ];
 +    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.mate ];
 +  };
 +})
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 466d74abddaf..fedd6a7d5628 100644
+index fedd6a7d5628..aaaa5a2cca25 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
 @@ -30,7 +30,6 @@ let
        mate-settings-daemon = callPackage ./mate-settings-daemon { };
        mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
  
--      mate-user-guide = callPackage ./mate-user-guide { };
-       mate-user-share = callPackage ./mate-user-share { };
+-      mate-user-share = callPackage ./mate-user-share { };
        mate-utils = callPackage ./mate-utils { };
        mate-wayland-session = callPackage ./mate-wayland-session { };
+       mozo = callPackage ./mozo { };
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   mate-terminal = lib.warnOnInstantiate "‘mate.mate-terminal’ was moved to top-level. Please use ‘pkgs.mate-terminal’ directly" pkgs.mate-terminal; # Added on 2026-02-08
    mate-themes = lib.warnOnInstantiate "‘mate.mate-themes’ was moved to top-level. Please use ‘pkgs.mate-themes’ directly" pkgs.mate-themes; # Added on 2026-02-08
    mate-tweak = lib.warnOnInstantiate "‘mate.mate-tweak’ was moved to top-level. Please use ‘pkgs.mate-tweak’ directly" pkgs.mate-tweak; # Added on 2026-02-08
-+  mate-user-guide = lib.warnOnInstantiate "‘mate.mate-user-guide’ was moved to top-level. Please use ‘pkgs.mate-user-guide’ directly" pkgs.mate-user-guide; # Added on 2026-02-08
+   mate-user-guide = lib.warnOnInstantiate "‘mate.mate-user-guide’ was moved to top-level. Please use ‘pkgs.mate-user-guide’ directly" pkgs.mate-user-guide; # Added on 2026-02-08
++  mate-user-share = lib.warnOnInstantiate "‘mate.mate-user-share’ was moved to top-level. Please use ‘pkgs.mate-user-share’ directly" pkgs.mate-user-share; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
+diff --git a/pkgs/desktops/mate/mate-user-share/default.nix b/pkgs/desktops/mate/mate-user-share/default.nix
 deleted file mode 100644
-index 35d3b97283d0..000000000000
---- a/pkgs/desktops/mate/mate-user-guide/default.nix
+index 3df42a10b273..000000000000
+--- a/pkgs/desktops/mate/mate-user-share/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
+-  pkg-config,
 -  gettext,
 -  itstool,
+-  gtk3,
+-  caja,
+-  dbus-glib,
+-  libnotify,
 -  libxml2,
--  yelp,
+-  libcanberra-gtk3,
+-  apacheHttpdPackages,
+-  hicolor-icon-theme,
+-  mate,
+-  wrapGAppsHook3,
 -  gitUpdater,
 -}:
 -
+-let
+-  inherit (apacheHttpdPackages) apacheHttpd mod_dnssd;
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "mate-user-guide";
+-  pname = "mate-user-share";
 -  version = "1.28.0";
 -
 -  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-guide-${finalAttrs.version}.tar.xz";
--    sha256 = "U+8IFPUGVEYU7WGre+UiHMjTqfFPfvlpjJD+fkYBS54=";
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-share-${finalAttrs.version}.tar.xz";
+-    sha256 = "iYVgmZkXllE0jkl+8I81C4YIG5expKcwQHfurlc5rjg=";
 -  };
 -
 -  nativeBuildInputs = [
--    itstool
+-    pkg-config
 -    gettext
+-    itstool
 -    libxml2
+-    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
--    yelp
+-    gtk3
+-    caja
+-    dbus-glib
+-    libnotify
+-    libcanberra-gtk3
+-    hicolor-icon-theme
+-    # Should mod_dnssd and apacheHttpd be runtime dependencies?
+-    # In gnome-user-share they are not.
+-    #mod_dnssd
+-    #apacheHttpd
 -  ];
 -
--  postPatch = ''
--    substituteInPlace mate-user-guide.desktop.in.in \
--      --replace-fail "Exec=yelp" "Exec=${yelp}/bin/yelp"
+-  preConfigure = ''
+-    sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
+-      -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
+-      -i data/dav_user_2.4.conf
 -  '';
+-
+-  configureFlags = [
+-    "--with-httpd=${apacheHttpd.out}/bin/httpd"
+-    "--with-modules-path=${apacheHttpd}/modules"
+-    "--with-cajadir=$(out)/lib/caja/extensions-2.0"
+-  ];
 -
 -  enableParallelBuilding = true;
 -
 -  passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/mate-user-guide";
+-    url = "https://git.mate-desktop.org/mate-user-share";
 -    odd-unstable = true;
 -    rev-prefix = "v";
 -  };
 -
 -  meta = {
--    description = "MATE User Guide";
--    homepage = "https://mate-desktop.org";
--    license = with lib.licenses; [
--      gpl2Plus
--      fdl11Plus
--    ];
+-    description = "User level public file sharing for the MATE desktop";
+-    mainProgram = "mate-file-share-properties";
+-    homepage = "https://github.com/mate-desktop/mate-user-share";
+-    license = with lib.licenses; [ gpl2Plus ];
 -    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.mate ];
 -  };
