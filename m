@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arrow-cpp: disable broken test on x86_64-darwin
-Date: Sun, 08 Feb 2026 02:34:56 +0000
-Message-ID: <488184.reopened.1770518096@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 02:37:23 +0000
+Message-ID: <488184.closed.1770518243@nixpkgs.nixlore.dev>
 In-Reply-To: <488184@nixpkgs.nixlore.dev>
 References: <488184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
