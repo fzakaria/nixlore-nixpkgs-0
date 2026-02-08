@@ -1,36 +1,127 @@
 From: "mdask" <me@mdask.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mhdask
-Date: Sun, 08 Feb 2026 01:12:31 +0000
-Message-ID: <488158.patch.3a15735e49a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 08 Feb 2026 01:12:32 +0000
+Message-ID: <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
 In-Reply-To: <488158@nixpkgs.nixlore.dev>
 References: <488158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158/commits/3a15735e49a000f9b8bdc32c148a3897db51bdcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158/commits/4fba5ba083c919029eaaf607c179d0397a60a0db
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../ba/balatro-mod-manager/package.nix        | 102 ++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/ba/balatro-mod-manager/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ddd4fd41604f..6ff93d50ae9a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17151,6 +17151,13 @@
-     githubId = 20536514;
-     name = "Magdalena Haselsteiner";
-   };
-+  mhdask = {
-+    email = "nixpkgs@mdask.dk";
-+    matrix = "@mhdask:matrix.org";
-+    github = "mhdask";
-+    githubId = 55240757;
-+    name = "mhdask";
+diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+new file mode 100644
+index 000000000000..765d48a54e04
+--- /dev/null
++++ b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  glib,
++  gtk3,
++  webkitgtk_4_1,
++  bun,
++  cargo-tauri,
++  writableTmpDirAsHomeHook,
++  nodejs,
++  wrapGAppsHook4,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "balatro-mod-manager";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "skyline69";
++    repo = "balatro-mod-manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ISEgmyGA96r+OolKc/8qiKee43ruNonmWdqfM4pr3p8=";
 +  };
-   mhemeryck = {
-     email = "martijn.hemeryck@gmail.com";
-     github = "mhemeryck";
++
++  nodeModules = stdenv.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++      bun install --frozen-lockfile --allow-scripts --no-progress
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp -r node_modules $out/node_modules
++      runHook postInstall
++    '';
++
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = "sha256-97O4DrnjZO2mhSrCQz9xbcRCSaxMNNa4NaLNPlmecJg=";
++  };
++
++  cargoHash = "sha256-TPZf4jtv/3mIpe6ASzPkIusQC/iPFpYN51XiiH6pkZc=";
++
++  dontUseCargoParallelTests = true;
++  checkFlags = [
++    # skip tests that depend on networking
++    "--skip paging_stops_when_cursor_is_none"
++    "--skip apply_changed_updates_and_deletes"
++    # skip tests that looks for CA certificates
++    "--skip test_is_installed_with_no_dir"
++    "--skip test_mod_installer_new"
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    cargo-tauri.hook
++    bun
++    wrapGAppsHook4
++    nodejs
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    webkitgtk_4_1
++  ];
++
++  postPatch = ''
++    cp -r ${finalAttrs.nodeModules}/node_modules .
++    chmod -R +w node_modules
++    patchShebangs --build node_modules
++  '';
++
++  postInstall = ''
++    for size in 32 128 512; do
++      install -Dm644 src-tauri/icons/"$size"x"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/balatro-mod-manager.png
++    done
++  '';
++
++  meta = {
++    description = "A mod manager for the game Balatro";
++    homepage = "https://balatro-mod-manager.dasguney.com/";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ mhdask ];
++    mainProgram = "BMM";
++  };
++})
