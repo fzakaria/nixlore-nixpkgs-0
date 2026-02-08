@@ -1,113 +1,71 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] diffoscope: add asar, cctools for darwin, and dexdump, hardcode pname
-Date: Sun, 08 Feb 2026 00:51:54 +0000
-Message-ID: <488153.patch.c56c2b2571ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dexdump: reduce closure size, extract from zip file, patch ELF binary
+Date: Sun, 08 Feb 2026 00:51:55 +0000
+Message-ID: <488153.patch.f14edbcd0158@nixpkgs.nixlore.dev>
 In-Reply-To: <488153@nixpkgs.nixlore.dev>
 References: <488153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488153/commits/c56c2b2571add68181f9d388b4c97fcfe0e1da67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488153/commits/f14edbcd015827b6f3d69a447a09c5cc30168a3f
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/diffoscope/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/by-name/de/dexdump/package.nix | 35 +++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index a803809da717..185c0e2cf5a6 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -7,15 +7,18 @@
-   apksigcopier,
-   apksigner,
-   apktool,
-+  asar,
-   binutils-unwrapped-all-targets,
-   bzip2,
-   cbfstool,
-+  cctools,
-   cdrkit,
-   colord,
-   colordiff,
-   coreutils,
-   cpio,
-   db,
-+  dexdump,
-   diffutils,
-   docutils,
-   dtc,
-@@ -54,6 +57,7 @@
-   oggvideotools,
-   openssh,
-   openssl,
-+  p7zip,
-   pdftk,
-   perl,
-   pgpdump,
-@@ -143,11 +147,6 @@ python.pkgs.buildPythonApplication rec {
-   # To help figuring out what's missing from the list, run: ./pkgs/tools/misc/diffoscope/list-missing-tools.sh
-   #
-   # Still missing these tools:
--  # Android-specific tools:
--  # dexdump
--  # Darwin-specific tools:
--  # lipo
--  # otool
-   # Other tools:
-   # docx2txt <- makes tests broken:
-   # > FAILED tests/comparators/test_docx.py::test_diff - IndexError: list index out of range
-@@ -163,6 +162,7 @@ python.pkgs.buildPythonApplication rec {
-   pythonPath = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (
-     [
-       acl
-+      asar
-       binutils-unwrapped-all-targets
-       bzip2
-       cdrkit
-@@ -185,6 +185,7 @@ python.pkgs.buildPythonApplication rec {
-       lz4
-       lzip
-       openssl
-+      p7zip
-       pgpdump
-       sng
-       sqlite
-@@ -216,6 +217,7 @@ python.pkgs.buildPythonApplication rec {
-         apksigner
-         cbfstool
-         colord
-+        dexdump
-         enjarify
-         ffmpeg
-         fpc
-@@ -224,7 +226,7 @@ python.pkgs.buildPythonApplication rec {
-         giflib
-         gnumeric
-         gnupg
--        hdf5
-+        hdf5.bin
-         imagemagick
-         jdk8
-         libcaca
-@@ -263,6 +265,9 @@ python.pkgs.buildPythonApplication rec {
-         aapt
-         apktool
-       ]
-+      # Add lipo and otool
-+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ]
+diff --git a/pkgs/by-name/de/dexdump/package.nix b/pkgs/by-name/de/dexdump/package.nix
+index b738f699295a..ef0666036035 100755
+--- a/pkgs/by-name/de/dexdump/package.nix
++++ b/pkgs/by-name/de/dexdump/package.nix
+@@ -1,22 +1,39 @@
+ {
+-  androidenv,
+   stdenv,
++  fetchurl,
++  unzip,
++  patchelf,
++  lib,
+ }:
+-let
+-  buildTools = builtins.head androidenv.androidPkgs.build-tools;
+-in
 +
-     )
-   );
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dexdump";
+-  version = buildTools.version;
++  version = "36.1";
++
++  src = fetchurl {
++    url = "https://dl.google.com/android/repository/build-tools_r${finalAttrs.version}_linux.zip";
++    hash = "sha256-p7WInkp5/POwl2vvQNQB9CQPse7YkdnZEWnaERHhHXg=";
++  };
  
-@@ -323,7 +328,7 @@ python.pkgs.buildPythonApplication rec {
+-  buildCommand = ''
++  nativeBuildInputs = [
++    unzip
++    patchelf
++  ];
++
++  installPhase = ''
+     mkdir -p $out/bin
+-    ln -s ${buildTools}/libexec/android-sdk/build-tools/${finalAttrs.version}/dexdump \
+-    $out/bin/dexdump
++    cp dexdump $out/bin/
++
++    # Patch ELF interpreter and RPATH so the binary runs on NixOS
++    patchelf \
++      --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
++      --set-rpath ${stdenv.cc.cc.lib}/lib \
++      $out/bin/dexdump
+   '';
  
-       # Expect the text in format of "Latest release: 198 (31 Dec 2021)"'.
-       newVersion="$(curl -s https://diffoscope.org/ | pcregrep -o1 'Latest release: ([0-9]+)')"
--      update-source-version ${pname} "$newVersion"
-+      update-source-version diffoscope "$newVersion"
-     '';
+   meta = {
+-    inherit (buildTools.meta) license platforms;
+     description = "Dexdump from Android SDK build-tools";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
    };
- 
+ })
