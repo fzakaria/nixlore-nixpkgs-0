@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vvvvvv: 2.4.2 -> 2.4.3
-Date: Sun, 08 Feb 2026 15:49:53 +0000
-Message-ID: <488377.c3867438876@nixpkgs.nixlore.dev>
-In-Reply-To: <488377@nixpkgs.nixlore.dev>
-References: <488377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddrescue: split man & info outputs
+Date: Sun, 08 Feb 2026 15:50:37 +0000
+Message-ID: <488365.merged.1770565837@nixpkgs.nixlore.dev>
+In-Reply-To: <488365@nixpkgs.nixlore.dev>
+References: <488365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488377#issuecomment-3867438876
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488365
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2783
+Merged into master as b280dfc10c94e8957bd4d9adfdf4f8218961b6fb.
