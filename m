@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.flet: mark broken
-Date: Sun, 08 Feb 2026 01:57:28 +0000
-Message-ID: <488170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.flet: mark broken
+Date: Sun, 08 Feb 2026 01:57:29 +0000
+Message-ID: <488170.patch.df212ee5d153@nixpkgs.nixlore.dev>
+In-Reply-To: <488170@nixpkgs.nixlore.dev>
+References: <488170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488170/commits/df212ee5d153f4b94ec27dc300ab34e837d1bb72
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,21 @@ It fails to build with
 
     pyproject_hooks._impl.BackendUnavailable: Cannot import 'setuptools.build_meta'
 
-but adding setuptools to the build-system and updating the dependencies is not sufficient to make it build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+but adding setuptools to the build-system and updating the dependencies
+is not sufficient to make it build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488170
-base-commit: c874033a24d4b437613a3f4bc5f134fcf5615f67
+ pkgs/development/python-modules/flet/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
+index c7e2775fe153..523d944e4184 100644
+--- a/pkgs/development/python-modules/flet/default.nix
++++ b/pkgs/development/python-modules/flet/default.nix
+@@ -74,6 +74,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "flet" ];
+ 
+   meta = {
++    broken = true;
+     description = "Framework that enables you to easily build realtime web, mobile, and desktop apps in Python";
+     homepage = "https://flet.dev/";
+     changelog = "https://github.com/flet-dev/flet/releases/tag/v${version}";
