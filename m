@@ -1,60 +1,58 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
-Date: Sun, 08 Feb 2026 08:55:04 +0000
-Message-ID: <488091.c3866557847@nixpkgs.nixlore.dev>
-In-Reply-To: <488091@nixpkgs.nixlore.dev>
-References: <488091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3.pkgs.beets: 2.5.1 -> 2.6.2
+Date: Sun, 08 Feb 2026 08:56:21 +0000
+Message-ID: <488255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3866557847
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488255
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## srcbot: Full Evaluation Results for PR #488091
+~~Currently a draft due to several~~ **solved** upstream regressions:
 
-compared base commit `6ea241d9` against head of PR commit `451a7d74`
+- [x] (Severe) https://github.com/beetbox/beets/issues/6335
+- [x] (Medium) https://github.com/beetbox/beets/issues/6355
+- [ ] (Small) https://github.com/beetbox/beets/issues/6338
+- [x] Not a deal breaker but still annoying - https://github.com/JWCook/requests-ratelimiter/issues/78
 
-Command
-```bash
-target/release/srcbot verify \
-  --full-eval \
-  --prs 488091 \
-  --aggressively-check-fods true \
-  --nixpkgs /home/jrestivo/dev/nixpkgs \
-  --remote-builder jrestivo@100.104.74.94 \
-  --remote-system aarch64-linux \
-  --remote-build-jobs 2 \
-  --build-jobs 2 \
-  --eval-workers 1 \
-  --false-positive \
-  --verify-full-drvs \
-  --save-location /srv/srcbot \
-  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
-  --remote-gc-threshold 180G \
-  --remote-gc-keep-days 1
-```
-**Status**: 4/4 packages passed, 0 failed across 2 architectures
-**Tests**: 3/4 passed, 1 failed
+See also:
 
-### x86_64-linux
+- https://github.com/NixOS/nixpkgs/pull/488243
+- #488256 
 
-2 packages passed (all with tests)
-| Package | Steps Built | Tests |
-|---------|-------------|-------|
-| navidrome | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.src.log), [goModules](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.goModules.log), [npmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.npmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.package.log) | [navidrome](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.test.navidrome.log) |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.nixpkgs-manual.test.manpage-urls.log) |
+## Things done
 
-### aarch64-linux
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-Test Failures - 1 packages with failing tests
-| Package | Failed Tests |
-|---------|-------------|
-| navidrome | [navidrome](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.test.navidrome.log) |
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-2 packages passed (all with tests)
-| Package | Steps Built | Tests |
-|---------|-------------|-------|
-| navidrome | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.src.log), [goModules](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.goModules.log), [npmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.npmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.package.log) | - |
-| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.nixpkgs-manual.test.manpage-urls.log) |
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488255
+base-commit: 13860eeeb903336c869c3a870b3567f4481eb906
