@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] lingua-franca: move env variable(s) into env for structuredAttrs
-Date: Sun, 08 Feb 2026 23:38:15 +0000
-Message-ID: <488526.patch.7c8dbb4ac20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] ngt: move env variable(s) into env for structuredAttrs
+Date: Sun, 08 Feb 2026 23:38:16 +0000
+Message-ID: <488526.patch.5be8aba05229@nixpkgs.nixlore.dev>
 In-Reply-To: <488526@nixpkgs.nixlore.dev>
 References: <488526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/7c8dbb4ac20b93f7bbae58846f02e4814a2ece01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/5be8aba05229f038fafff9966ad9448e97c54d27
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lingua-franca/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ng/ngt/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lingua-franca/package.nix b/pkgs/by-name/li/lingua-franca/package.nix
-index 1950d43a33b0..cf62ecd7d974 100644
---- a/pkgs/by-name/li/lingua-franca/package.nix
-+++ b/pkgs/by-name/li/lingua-franca/package.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ng/ngt/package.nix b/pkgs/by-name/ng/ngt/package.nix
+index f892bfde284b..bf59304befe7 100644
+--- a/pkgs/by-name/ng/ngt/package.nix
++++ b/pkgs/by-name/ng/ngt/package.nix
+@@ -25,8 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
+     openblas
+   ];
  
-   buildInputs = [ jdk17_headless ];
+-  NIX_ENFORCE_NO_NATIVE = !enableAVX;
+-  __AVX2__ = if enableAVX then 1 else 0;
++  env = {
++    NIX_ENFORCE_NO_NATIVE = !enableAVX;
++    __AVX2__ = if enableAVX then 1 else 0;
++  };
  
--  _JAVA_HOME = "${jdk17_headless}/";
-+  env._JAVA_HOME = "${jdk17_headless}/";
- 
-   postPatch = ''
-     substituteInPlace bin/lfc \
+   meta = {
+     homepage = "https://github.com/yahoojapan/NGT";
