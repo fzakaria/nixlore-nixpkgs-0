@@ -1,27 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 1.11.3 -> 1.12.0
-Date: Sun, 08 Feb 2026 03:18:52 +0000
-Message-ID: <487408.rc2778436581@nixpkgs.nixlore.dev>
-In-Reply-To: <487408.rc2774553596@nixpkgs.nixlore.dev>
-References: <487408@nixpkgs.nixlore.dev> <487408.rc2774553596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: fix the build against `boost-1.89`
+Date: Sun, 08 Feb 2026 03:26:22 +0000
+Message-ID: <487541.rc2778442902@nixpkgs.nixlore.dev>
+In-Reply-To: <487541.rc2772585768@nixpkgs.nixlore.dev>
+References: <487541@nixpkgs.nixlore.dev> <487541.rc2772585768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487408#discussion_r2778436581
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487541#discussion_r2778442902
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-> @@ -14,20 +15,21 @@
+> diff --git a/pkgs/development/tools/language-servers/nixd/boost-1.89.patch b/pkgs/development/tools/language-servers/nixd/boost-1.89.patch
+> @@ -0,0 +1,16 @@
 > [...]
-> +  version = "1.12.0";
->  
->    src = fetchFromGitHub {
->      owner = "clockworklabs";
->      repo = "spacetimedb";
-> -    rev = "02449737ca3b29e7e39679fccbef541a50f32094";
-> -    hash = "sha256-3e/uxyvxWsEpKV0ynDZ2rqLNIeuBtiG8EEoawswg+0o=";
-> +    rev = "v${finalAttrs.version}";
+> +     return TU ? getAST(*TU) : nullptr;
+> +   }
+> +
+> +-  // Default constructor is broken in Boost 1.87:
+> +-  // https://github.com/boostorg/asio/commit/30b5974ed34bfa321d268b3135ffaffcb261461a
+> +-  boost::asio::thread_pool Pool{
+> +-      static_cast<size_t>(boost::asio::detail::default_thread_pool_size())};
+> ++  boost::asio::thread_pool Pool{};
 
-Thanks, I will further look into the tag mismatch you mentioned, just to make sure.
+This looks like a bug in boost 1.87.0. Have you tested whether nixd can pass all unit tests with boost 1.89.0? Or do we need to update the nixpkgs version in the nixd repo?
