@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.cython_3_1: init at 3.1.8
-Date: Sun, 08 Feb 2026 13:21:10 +0000
-Message-ID: <488331.patch.99fb22ca0431@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pandas: build with cython 3.1
+Date: Sun, 08 Feb 2026 13:21:11 +0000
+Message-ID: <488331.patch.2e2fbe8d04d9@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/99fb22ca04316d16787e5fa5df3a3ce38d8d40b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2e2fbe8d04d9843eb438ff273e72341f3e7a7c8a
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With Cython 3.2 the serialization of some objects fails and breaks tests
+downstream in dask.
 ---
- pkgs/top-level/python-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e483cd45b820..552384500d18 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3464,6 +3464,17 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 1b6138529d56..c14031a20e21 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
  
-   cython_0 = callPackage ../development/python-modules/cython/0.nix { };
+   # build-system
+-  cython,
++  cython_3_1,
+   meson-python,
+   meson,
+   pkg-config,
+@@ -90,7 +90,7 @@ let
+     '';
  
-+  cython_3_1 = self.cython.overrideAttrs rec {
-+    version = "3.1.8";
-+
-+    src = pkgs.fetchFromGitHub {
-+      owner = "cython";
-+      repo = "cython";
-+      tag = version;
-+      hash = "sha256-U/vxKpLT4BvjpIfwvZTJ93oiZJT7fvh+doz51KPRGAs=";
-+    };
-+  };
-+
-   cytoolz = callPackage ../development/python-modules/cytoolz { };
- 
-   cyvest = callPackage ../development/python-modules/cyvest { };
+     build-system = [
+-      cython
++      cython_3_1
+       meson-python
+       meson
+       numpy
