@@ -1,48 +1,35 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] treewide: move env variable(s) into env for structuredAttrs (U-Z)
-Date: Sun, 08 Feb 2026 23:37:55 +0000
-Message-ID: <488526@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] adoptopenjdk-icedtea-web: move env variable(s) into env for structuredAttrs
+Date: Sun, 08 Feb 2026 23:37:56 +0000
+Message-ID: <488526.patch.d390d0b58ad7@nixpkgs.nixlore.dev>
+In-Reply-To: <488526@nixpkgs.nixlore.dev>
+References: <488526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/d390d0b58ad7760740cd0b3f3356130ee439bf40
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving by variable name this time, moving backwards: U-Z.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488526
-base-commit: 40f466ce351e2c4364b145485f94cff2ec0e44b8
+ pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix b/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
+index ddbd9a2d9f0c..6695557259d2 100644
+--- a/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
++++ b/pkgs/by-name/ad/adoptopenjdk-icedtea-web/package.nix
+@@ -62,8 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
+     touch $XDG_CONFIG_HOME/icedtea-web/deployment.properties
+   '';
+ 
+-  HOME = "/build";
+-  XDG_CONFIG_HOME = "/build";
++  env = {
++    HOME = "/build";
++    XDG_CONFIG_HOME = "/build";
++  };
+ 
+   configureFlags = [
+     "--with-itw-libs=DISTRIBUTION"
