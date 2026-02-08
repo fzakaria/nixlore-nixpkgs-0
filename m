@@ -1,46 +1,71 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qobuz-player: init at 0.7.1
-Date: Sun, 08 Feb 2026 00:39:45 +0000
-Message-ID: <488148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qobuz-player: init at 0.7.1
+Date: Sun, 08 Feb 2026 00:39:46 +0000
+Message-ID: <488148.patch.f50542642ea2@nixpkgs.nixlore.dev>
+In-Reply-To: <488148@nixpkgs.nixlore.dev>
+References: <488148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488148/commits/f50542642ea29b70d60c553402e1dc7792313324
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488148
-base-commit: b4dcac819b7bd4bd58a5be6a2fa973558f285088
+ pkgs/by-name/qo/qobuz-player/package.nix | 45 ++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/qo/qobuz-player/package.nix
+
+diff --git a/pkgs/by-name/qo/qobuz-player/package.nix b/pkgs/by-name/qo/qobuz-player/package.nix
+new file mode 100644
+index 000000000000..c193aaac2216
+--- /dev/null
++++ b/pkgs/by-name/qo/qobuz-player/package.nix
+@@ -0,0 +1,45 @@
++{
++  alsa-lib,
++  fetchFromGitHub,
++  lib,
++  openssl,
++  pkg-config,
++  protobuf,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "qobuz-player";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "SofusA";
++    repo = "qobuz-player";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LStCoBr3BblXRpuno+QKxyJstvrNmP+wub61491NkPY=";
++  };
++
++  cargoHash = "sha256-6fUwZkXurjV9yM2Mur0lAkgFxTAEmt92DFKzbPj3Vo4=";
++
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
++
++  buildInputs = [
++    alsa-lib
++    openssl
++  ];
++
++  meta = {
++    description = "Tui, web and rfid player for Qobuz";
++    homepage = "https://github.com/SofusA/qobuz-player";
++    changelog = "https://github.com/SofusA/qobuz-player/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      felixsinger
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "qobuz-player";
++  };
++})
