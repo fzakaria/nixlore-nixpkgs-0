@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.urwid: 3.0.4 -> 3.0.5
-Date: Sun, 08 Feb 2026 20:41:35 +0000
-Message-ID: <487674.closed.1770583295@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 20:41:37 +0000
+Message-ID: <487674.reopened.1770583297@nixpkgs.nixlore.dev>
 In-Reply-To: <487674@nixpkgs.nixlore.dev>
 References: <487674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
