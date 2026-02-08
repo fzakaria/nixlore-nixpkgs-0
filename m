@@ -1,46 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3.pkgs.scipy: revive Numpy 1 pyproject.toml substitution
-Date: Sun, 08 Feb 2026 13:22:12 +0000
-Message-ID: <488331.patch.d30896c60b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] libxmu: 1.3.0 -> 1.3.1
+Date: Sun, 08 Feb 2026 13:22:13 +0000
+Message-ID: <488331.patch.2e550f082d72@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/d30896c60b5ddc7239e40741e3ad6dd1433f1134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2e550f082d72afefdf2fdea93a961fe863d44179
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit reverts most of 3cadb0cf908455a617a29bc08ab317a28aecec11.
-See comment within.
+Fixes compilation for 32-bit targets:
+https://gitlab.freedesktop.org/xorg/lib/libxmu/-/commit/3d207f8600adbc8fad6f5a5daaa66bf3961d9bdd
 ---
- pkgs/development/python-modules/scipy/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/by-name/li/libxmu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 43f471b1638d..38172b3fb813 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -64,6 +64,21 @@ buildPythonPackage (finalAttrs: {
-       excludes = [ "doc/source/dev/contributor/meson_advanced.rst" ];
-     })
-   ];
-+  # A NOTE regarding the Numpy version relaxing: Both Numpy versions 1.x &
-+  # 2.x are supported. However upstream wants to always build with Numpy 2,
-+  # and with it to still be able to run with a Numpy 1 or 2. We insist to
-+  # perform this substitution even though python3.pkgs.numpy is of version 2
-+  # nowadays, because our ecosystem unfortunately doesn't allow easily
-+  # separating runtime and build-system dependencies. See also:
-+  #
-+  # https://discourse.nixos.org/t/several-comments-about-priorities-and-new-policies-in-the-python-ecosystem/51790
-+  #
-+  # Being able to build (& run) with Numpy 1 helps for python environments
-+  # that override globally the `numpy` attribute to point to `numpy_1`.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "numpy>=2.0.0,<2.6" numpy
-+  '';
+diff --git a/pkgs/by-name/li/libxmu/package.nix b/pkgs/by-name/li/libxmu/package.nix
+index 85443e33af8f..ca531f255210 100644
+--- a/pkgs/by-name/li/libxmu/package.nix
++++ b/pkgs/by-name/li/libxmu/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxmu";
+-  version = "1.3.0";
++  version = "1.3.1";
  
-   build-system = [
-     cython
+   outputs = [
+     "out"
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/lib/libXmu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-mDsJCiRaM/LqVhiVv4rtW3Ce8lrAavDhzP/s8VrMCdU=";
++    hash = "sha256-gamelMRQHoHEJ8uqShF0i1hJM+lLehVoMMNiElaFe8Q=";
+   };
+ 
+   strictDeps = true;
