@@ -1,48 +1,54 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] equibop: 3.1.7 -> 3.1.8
-Date: Sun, 08 Feb 2026 12:39:18 +0000
-Message-ID: <488320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] equibop: 3.1.7 -> 3.1.8
+Date: Sun, 08 Feb 2026 12:39:19 +0000
+Message-ID: <488320.patch.113e3b952abf@nixpkgs.nixlore.dev>
+In-Reply-To: <488320@nixpkgs.nixlore.dev>
+References: <488320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488320/commits/113e3b952abfe48f58247e0abf6cafc78cf4ae81
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/Equicord/Equibop/releases/tag/v3.1.8
-Diff: https://github.com/Equicord/Equibop/compare/v3.1.7...v3.1.8
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488320
-base-commit: f976f73e36b154d171ad5957d22324c19fffa6cf
+ pkgs/by-name/eq/equibop/node-modules.nix | 4 ++--
+ pkgs/by-name/eq/equibop/package.nix      | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
+index b8e9d3fb67a0..5b630f0031a6 100644
+--- a/pkgs/by-name/eq/equibop/node-modules.nix
++++ b/pkgs/by-name/eq/equibop/node-modules.nix
+@@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
+ 
+   outputHash =
+     {
+-      x86_64-linux = "sha256-YqUAP11oSxfKifa8QL4VXGCWV5xGG2+vk60f4NdIXIA=";
+-      aarch64-linux = "sha256-q7adhMY95g5BCcoiCVIwCpnqJAidE4a2cxGOjuE2YDk=";
++      x86_64-linux = "sha256-os/+0Xb3N1NMtTMP/G9bhELoQF3kDfqzuKUP5RcelJI=";
++      aarch64-linux = "sha256-EvHJQGtW62AOyMnWAEK0HsrwU875JrbMeqD+ctBEI3k=";
+     }
+     .${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
+index 51163aad809b..8d8df583b91b 100644
+--- a/pkgs/by-name/eq/equibop/package.nix
++++ b/pkgs/by-name/eq/equibop/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "equibop";
+-  version = "3.1.7";
++  version = "3.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Equicord";
+     repo = "Equibop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AzXBANUcm/DYYkNlO7q++/Dx826o5Hg/1cYJ84rMY0U=";
++    hash = "sha256-OcD4xcD/A48oJcsKuhYBc/UigK+1NfTEuJivL+qdfeA=";
+   };
+ 
+   postPatch = ''
