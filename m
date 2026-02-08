@@ -1,62 +1,24 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.40.0 -> 0.41.0
-Date: Sun, 08 Feb 2026 02:22:03 +0000
-Message-ID: <488132.r3768689469@nixpkgs.nixlore.dev>
-In-Reply-To: <488132@nixpkgs.nixlore.dev>
-References: <488132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ci/github-script/lint-commits: fix development branch check
+Date: Sun, 08 Feb 2026 02:22:13 +0000
+Message-ID: <488182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488132#pullrequestreview-3768689469
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488182
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #488154.
 
-```console
-> tree -h /nix/store/576frrxxx3v6fv198v776jkcxjdvg8ji-jsonschema-cli-0.41.0
-[4.0K]  /nix/store/576frrxxx3v6fv198v776jkcxjdvg8ji-jsonschema-cli-0.41.0
-└── [4.0K]  bin
-    └── [ 11M]  jsonschema-cli
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-2 directories, 1 file
-```
-Tested by https://github.com/NixOS/nixpkgs/pull/467911#issuecomment-3614923300
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488132`
-Commit: `9d7576efb4b97c66a93147f42bb87dbab41f51f7`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jsonschema-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/488182
+base-commit: a3600cc60dd31584920580e1cff0c091268e2b23
