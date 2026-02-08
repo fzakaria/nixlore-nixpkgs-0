@@ -1,50 +1,46 @@
-From: "gerandios" <gerandios@gmail.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply formatting fixes
-Date: Sun, 08 Feb 2026 10:34:56 +0000
-Message-ID: <488271.patch.9fead811c476@nixpkgs.nixlore.dev>
-In-Reply-To: <488271@nixpkgs.nixlore.dev>
-References: <488271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chickenPackages.chickenEggs: update
+Date: Sun, 08 Feb 2026 10:35:37 +0000
+Message-ID: <488272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488271/commits/9fead811c47632c233560789651e613cf5d07bea
-X-GitHub-Login: gerandios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488272
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/authelia.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-index c2392670320b..754f9ed408c4 100644
---- a/nixos/modules/services/security/authelia.nix
-+++ b/nixos/modules/services/security/authelia.nix
-@@ -297,19 +297,21 @@ in
-               default_2fa_method = "totp";
-               log.level = "debug";
-               server.disable_healthcheck = true;
--              
-+
-               # Minimal session configuration example
-               session = {
-                 name = "authelia_session";
-                 secret = "YOUR_SESSION_SECRET";
-                 expiration = "1h";
-                 inactivity = "5m";
--                cookies = [{
--                  domain = "example.com";
--                  authelia_url = "https://auth.example.com";
--                }];
-+                cookies = [
-+                  {
-+                    domain = "example.com";
-+                    authelia_url = "https://auth.example.com";
-+                  }
-+                ];
-               };
--              
-+
-               authentication_backend.file.path = "/var/lib/authelia/users_database.yml";
-               access_control.default_policy = "deny";
-             };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488272
+base-commit: c67c1f44bbfebcceda8daddb0130d5e0f67aad64
