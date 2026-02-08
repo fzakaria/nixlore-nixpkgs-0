@@ -1,40 +1,18 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptography: 46.0.3 -> 46.0.4
-Date: Sun, 08 Feb 2026 00:23:16 +0000
-Message-ID: <488145.patch.15a77549d27a@nixpkgs.nixlore.dev>
-In-Reply-To: <488145@nixpkgs.nixlore.dev>
-References: <488145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
+Date: Sun, 08 Feb 2026 00:25:19 +0000
+Message-ID: <488068.c3865818197@nixpkgs.nixlore.dev>
+In-Reply-To: <488068@nixpkgs.nixlore.dev>
+References: <488068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488145/commits/15a77549d27acf6ce7b86d3b4463094574e3100c
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3865818197
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v46-0-4
----
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Rebuilding `cdxgen.pnpmDeps` works with pnpm 10.28.0 and 10.28.2, but fails with 10.29.1 as the lockfile is not up to date. I cloned it's repo and I can confirm the same thing. It did many changes to the lockfile:
+> 1 file changed, 14505 insertions(+), 1594 deletions(-)                                                                                                                                                                                      
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 61a65b165fc5..debc1dc8cb5c 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "46.0.3";
-+  version = "46.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyca";
-     repo = "cryptography";
-     tag = version;
--    hash = "sha256-6t7f/BaMkA24MY05B7aYa0myxnCjrCsh1qk6RgAjeQc=";
-+    hash = "sha256-vT99F/wmd/ipgASmIcQITXNgng69Nn7cN66W2cXOzZY=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+I reported this at https://github.com/pnpm/pnpm/issues/10571.
