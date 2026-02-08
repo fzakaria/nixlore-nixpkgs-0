@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] phpExtensions.luasandbox: 4.1.2 -> 4.1.3
-Date: Sun, 08 Feb 2026 08:49:50 +0000
-Message-ID: <488252@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.slip10: drop ecdsa from inputs
+Date: Sun, 08 Feb 2026 08:49:51 +0000
+Message-ID: <488251.patch.e84208280140@nixpkgs.nixlore.dev>
+In-Reply-To: <488251@nixpkgs.nixlore.dev>
+References: <488251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488252
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488251/commits/e84208280140e5879816e8400c0f78eb07492def
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #473141.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 078273222e0d2d9454fad3c6bf0d83ccfe0980f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488252
-base-commit: 005be28b0c45ea80a455382452b2e90f79ed5c9b
+ pkgs/development/python-modules/slip10/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/slip10/default.nix b/pkgs/development/python-modules/slip10/default.nix
+index 556919bfc9fb..dad9b34b25fe 100644
+--- a/pkgs/development/python-modules/slip10/default.nix
++++ b/pkgs/development/python-modules/slip10/default.nix
+@@ -5,7 +5,6 @@
+   poetry-core,
+   base58,
+   cryptography,
+-  ecdsa,
+ }:
+ 
+ buildPythonPackage rec {
