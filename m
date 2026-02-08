@@ -1,52 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] windsurf: 1.9544.26 -> 1.9544.35
-Date: Sun, 08 Feb 2026 21:46:41 +0000
-Message-ID: <488500.patch.1cfdcfa5620e@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] vvvvvv: 2.4.2 -> 2.4.3 (#488377)
+Date: Sun, 08 Feb 2026 21:46:42 +0000
+Message-ID: <488500.patch.8c1385085c17@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/1cfdcfa5620e13451b5c869742dd7cc00fb02e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/8c1385085c174df20a5912df908f903c84a9a730
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/windsurf/info.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/wi/windsurf/info.json b/pkgs/by-name/wi/windsurf/info.json
-index 96a3a0a23ee2..456b7e375b34 100644
---- a/pkgs/by-name/wi/windsurf/info.json
-+++ b/pkgs/by-name/wi/windsurf/info.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "version": "1.9544.26",
-+    "version": "1.9544.35",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-darwin-arm64-1.9544.26.zip",
--    "sha256": "1809bae6f96738a84f200f6f8d6cd4715094bc706cae85a7524191827407c733"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-darwin-arm64-1.9544.35.zip",
-+    "sha256": "84a0e84b5270e5f258ce968aa6bef1de649d90e35085109adb6aa30173dd74bd"
-   },
-   "x86_64-darwin": {
--    "version": "1.9544.26",
-+    "version": "1.9544.35",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-darwin-x64-1.9544.26.zip",
--    "sha256": "14a0a46ff1ab0fec7fbc9eae3b550e00df1523b0b7a973ae595c5911f970a8ed"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-x64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-darwin-x64-1.9544.35.zip",
-+    "sha256": "72d94091ea83b0c97ff7d8d372d096e4323c9fdadbd9276b6fc4b3f43d43fc96"
-   },
-   "x86_64-linux": {
--    "version": "1.9544.26",
-+    "version": "1.9544.35",
-     "vscodeVersion": "1.106.0",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/c378df247aa57450376bd5346440192e1549717d/Windsurf-linux-x64-1.9544.26.tar.gz",
--    "sha256": "8f5b5eed328f27875d7536dc09b4d6729bf10ea38b8a043e221c9434bda01170"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/cb270b70c3a55fd43530de48988912a8d9cccb20/Windsurf-linux-x64-1.9544.35.tar.gz",
-+    "sha256": "8e5a0e41e5caca80072db812b170ad3918923c10c0bdbce1fa851ae403034aa8"
-   }
- }
+[nixlore: commit 8c1385085c174df20a5912df908f903c84a9a730 is a merge and has no patch of its own.]
