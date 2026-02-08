@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 0.16.0 -> 0.17.0
-Date: Sun, 08 Feb 2026 07:38:02 +0000
-Message-ID: <488240.patch.2cbb8c301628@nixpkgs.nixlore.dev>
-In-Reply-To: <488240@nixpkgs.nixlore.dev>
-References: <488240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openmvs: 2.2.0 -> 2.4.0
+Date: Sun, 08 Feb 2026 07:40:08 +0000
+Message-ID: <488214.c3866424762@nixpkgs.nixlore.dev>
+In-Reply-To: <488214@nixpkgs.nixlore.dev>
+References: <488214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488240/commits/2cbb8c3016282bf02068bdf2a264593f68bd7f58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488214#issuecomment-3866424762
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#488214](https://github.com/NixOS/nixpkgs/pull/488214)
 
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index 8eb615193ebc..354fe5800892 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -18,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TU2WI927ECSqbvIcQbxSLXLxmos4pxqPuDV7LCOY2bY=";
-+    hash = "sha256-FMkn5yNfMdQyKXFz9oBgvbPrwpjPrsssoU4MAmPsIdQ=";
-   };
- 
--  cargoHash = "sha256-rgKvfOsP85THalkr412aLOxl6gmFKPpBann1i9BEB20=";
-+  cargoHash = "sha256-wjb3GWl7mXn3aM/gqcmK6uM/odGylRs9jwotxqHo0QQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488214`
+Commit: [`95c4b4d33ba2ff71574fc1a338533719971b6873`](https://github.com/NixOS/nixpkgs/commit/95c4b4d33ba2ff71574fc1a338533719971b6873) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95c4b4d33ba2ff71574fc1a338533719971b6873..pull/488214/head))
+Merge: [`59987bb1085ff1cbbc2bb55fc673f550b473fc1e`](https://github.com/NixOS/nixpkgs/commit/59987bb1085ff1cbbc2bb55fc673f550b473fc1e)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/21793959311
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmvs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openmvs
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- openmvs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- openmvs
