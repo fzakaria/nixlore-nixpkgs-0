@@ -1,31 +1,46 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/authelia: add minimal working example for settings
-Date: Sun, 08 Feb 2026 11:18:38 +0000
-Message-ID: <488274.rc2779152284@nixpkgs.nixlore.dev>
-In-Reply-To: <488274.patch.95380db4b7f7@nixpkgs.nixlore.dev>
-References: <488274@nixpkgs.nixlore.dev> <488274.patch.95380db4b7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: fix riscv cross compile
+Date: Sun, 08 Feb 2026 11:19:11 +0000
+Message-ID: <488284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488274#discussion_r2779152284
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488284
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-> @@ -297,24 +297,25 @@ in
-> [...]
-> +                    domain = "example.com";
-> +                    authelia_url = "https://auth.example.com";
-> +                  }
-> +                ];
-> +              };
-> +
-> +              authentication_backend.file.path = "/var/lib/authelia/users_database.yml";
-> +              access_control.default_policy = "deny";
+## Things done
 
-Since the `access_control.default_policy` is optional and `deny` is already the default and recommended value, I don't think it is useful to explicit it in the example.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-But instead, defining one or two rules in the example would provide more useful documentation for users.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://www.authelia.com/configuration/security/access-control/#default_policy
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488284
+base-commit: 706875e243208bf850415a730a7ffe242c4ff9b8
