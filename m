@@ -1,19 +1,28 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.pyrate-limiter_2: init at 2.10.0
-Date: Sun, 08 Feb 2026 18:53:54 +0000
-Message-ID: <488243.rc2779667582@nixpkgs.nixlore.dev>
-In-Reply-To: <488243.patch.83c868c860d5@nixpkgs.nixlore.dev>
-References: <488243@nixpkgs.nixlore.dev> <488243.patch.83c868c860d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge: 1.11.1 -> 1.11.2
+Date: Sun, 08 Feb 2026 18:55:04 +0000
+Message-ID: <488343.c3867967697@nixpkgs.nixlore.dev>
+In-Reply-To: <488343@nixpkgs.nixlore.dev>
+References: <488343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488243#discussion_r2779667582
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488343#issuecomment-3867967697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/requests-ratelimiter/default.nix b/pkgs/development/python-modules/requests-ratelimiter/default.nix
+@fmoda3 wants to merge this PR.
 
-Is it worth unmarking this as broken but pinning it to pyrate-limiter_v2?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: fmoda3 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fmoda3 is a maintainer of all touched packages.
 
-Alternatively it sounds like 0.9 should support pyrate-limiter 4 if we could wait
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
