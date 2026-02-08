@@ -1,37 +1,46 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rumdl: optimize checkPhase
-Date: Sun, 08 Feb 2026 14:34:03 +0000
-Message-ID: <488358.patch.a7e946485afb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rumdl: 0.1.14 -> 0.1.15
+Date: Sun, 08 Feb 2026 14:34:04 +0000
+Message-ID: <488358.patch.5d3633b84274@nixpkgs.nixlore.dev>
 In-Reply-To: <488358@nixpkgs.nixlore.dev>
 References: <488358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488358/commits/a7e946485afb48d4105d61f4c98bec09e6d62986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488358/commits/5d3633b84274dbae59ca38d9ae9a6e1fc1bc4e7a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 421eae3bf5f35a5e9a90b6437947bac8e0a24da5)
+Diff: https://github.com/rvben/rumdl/compare/v0.1.14...v0.1.15
+
+Changelog: https://github.com/rvben/rumdl/blob/v0.1.15/CHANGELOG.md
+(cherry picked from commit 517fd2733657dbea9bd98416be2ca74d71627b4d)
 ---
- pkgs/by-name/ru/rumdl/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 4d9519026f09..2e9550ce1f22 100644
+index 2e9550ce1f22..34f572804514 100644
 --- a/pkgs/by-name/ru/rumdl/package.nix
 +++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -37,6 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useNextest = true;
+@@ -11,16 +11,16 @@
  
-   cargoTestFlags = [
-+    "--bins"
-+
-+    # Building all tests takes too long, and filtering by profile does not solve it.
-+    # It also causes flaky results on Darwin in Hydra.
-+    "--test"
-+    "cli_*"
-+
-     # Prefer the "smoke" profile over "ci" to exclude flaky tests: https://github.com/rvben/rumdl/pull/341
-     "--profile smoke"
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rumdl";
+-  version = "0.1.14";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "rvben";
+     repo = "rumdl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qaxDVycNszmgqvDwZxHEowkoHGz4FC1g6DZhH+xwBBk=";
++    hash = "sha256-jIkEKFEdNbSwgYTqNvz6XM8E+cIdtsCCYCxvbCu03sc=";
+   };
+ 
+-  cargoHash = "sha256-h80IiE5PMuRP/eBrm3wlNSPHAKQASioQt3Fyoh253PI=";
++  cargoHash = "sha256-eP6IaebCj3OYunlPTJZmB4wUy5Mzh7VQNCmWz/n4MR8=";
+ 
+   cargoBuildFlags = [
+     "--bin=rumdl"
