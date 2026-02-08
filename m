@@ -1,49 +1,44 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.buildcatrust: modernize package definition to use finalAttrs
-Date: Sun, 08 Feb 2026 21:21:29 +0000
-Message-ID: <488487.patch.ecc2030ab6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <488487@nixpkgs.nixlore.dev>
-References: <488487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pybrowsers: 1.3.1 -> 1.3.2
+Date: Sun, 08 Feb 2026 21:23:35 +0000
+Message-ID: <488451.c3868317805@nixpkgs.nixlore.dev>
+In-Reply-To: <488451@nixpkgs.nixlore.dev>
+References: <488451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488487/commits/ecc2030ab6ffe7fb1e54b794610cdf0197843e2a
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488451#issuecomment-3868317805
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/buildcatrust/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/buildcatrust/default.nix b/pkgs/development/python-modules/buildcatrust/default.nix
-index 957b0a7c41fc..2b859b5ad3f8 100644
---- a/pkgs/development/python-modules/buildcatrust/default.nix
-+++ b/pkgs/development/python-modules/buildcatrust/default.nix
-@@ -6,17 +6,17 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "buildcatrust";
-   version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-GYw/RN1OK5fqo3em8hia2l/IwN76hnPnFuYprqeX144=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -37,4 +37,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ lukegb ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488451`
+Commit: `3f14c15b8516aa328391e5491112a3c908236e2c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- open-interpreter (python313Packages.open-interpreter)
+- open-interpreter.dist (python313Packages.open-interpreter.dist)
+- python313Packages.html2pdf4doc
+- python313Packages.html2pdf4doc.dist
+- python313Packages.pybrowsers
+- python313Packages.pybrowsers.dist
+- python313Packages.webdriver-manager
+- python313Packages.webdriver-manager.dist
+- python314Packages.html2pdf4doc
+- python314Packages.html2pdf4doc.dist
+- python314Packages.open-interpreter
+- python314Packages.open-interpreter.dist
+- python314Packages.pybrowsers
+- python314Packages.pybrowsers.dist
+- python314Packages.webdriver-manager
+- python314Packages.webdriver-manager.dist
+- strictdoc
+- strictdoc.dist
