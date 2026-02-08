@@ -1,31 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] heisenbridge: relax deps
-Date: Sun, 08 Feb 2026 18:01:40 +0000
-Message-ID: <488406.patch.39362b655451@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] libsForQt5.kconfig: nixfmt
+Date: Sun, 08 Feb 2026 18:01:41 +0000
+Message-ID: <488406.patch.b5109e40045e@nixpkgs.nixlore.dev>
 In-Reply-To: <488406@nixpkgs.nixlore.dev>
 References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/39362b655451aa2cfed8d251582655f05be774ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/b5109e40045e5ef8b25a45b20d830bfe207bd895
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/heisenbridge/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/kde-frameworks/kconfig.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/he/heisenbridge/package.nix b/pkgs/by-name/he/heisenbridge/package.nix
-index 625ff384a2c5..e4193a0eaad1 100644
---- a/pkgs/by-name/he/heisenbridge/package.nix
-+++ b/pkgs/by-name/he/heisenbridge/package.nix
-@@ -27,6 +27,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/development/libraries/kde-frameworks/kconfig.nix b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+index 25bd8d183090..f703b4e56472 100644
+--- a/pkgs/development/libraries/kde-frameworks/kconfig.nix
++++ b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+@@ -7,7 +7,10 @@
  
-   pythonRelaxDeps = [
-     "irc"
-+    "ruamel.yaml"
-+    "mautrix"
-   ];
- 
-   dependencies = with python3.pkgs; [
+ mkDerivation {
+   pname = "kconfig";
+-  outputs = [ "out" "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ qttools ];
+   propagatedBuildInputs = [ qtbase ];
