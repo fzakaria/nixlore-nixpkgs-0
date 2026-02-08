@@ -1,42 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] television: 0.15.0 -> 0.15.2
+Subject: [PATCH 1/1] nixos/espanso: replace activation script in test with tmpfiles
 Date: Sun, 08 Feb 2026 21:46:23 +0000
-Message-ID: <488500.patch.3f2d2c93b0d2@nixpkgs.nixlore.dev>
-In-Reply-To: <488500@nixpkgs.nixlore.dev>
-References: <488500@nixpkgs.nixlore.dev>
+Message-ID: <488501.patch.c048fa6eab59@nixpkgs.nixlore.dev>
+In-Reply-To: <488501@nixpkgs.nixlore.dev>
+References: <488501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/3f2d2c93b0d2ae48d311dd7a9aa8e0d6251eee96
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488501/commits/c048fa6eab597a44acf379bf4c9a93b3d99d9d03
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/NixOS/nixpkgs/issues/475305
 ---
- pkgs/by-name/te/television/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/espanso.nix | 64 ++++++++++++++++++++++-------------------
+ 1 file changed, 35 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
-index 10bea78cd5f8..0f8f15d93b56 100644
---- a/pkgs/by-name/te/television/package.nix
-+++ b/pkgs/by-name/te/television/package.nix
-@@ -20,16 +20,16 @@ let
-   television = rustPlatform.buildRustPackage (finalAttrs: {
-     pname = "television";
+diff --git a/nixos/tests/espanso.nix b/nixos/tests/espanso.nix
+index eb4bc6f2020b..1634d9b0de37 100644
+--- a/nixos/tests/espanso.nix
++++ b/nixos/tests/espanso.nix
+@@ -13,37 +13,43 @@ let
+             {
+               imports = [ ./common/user-account.nix ];
+               services.espanso.enable = true;
+-              system.activationScripts.espanso-config = {
+-                deps = [ "users" ];
+-                text =
+-                  let
+-                    confdir = "${config.users.users.alice.home}/.config/espanso";
+-                    espanso_conf =
+-                      let
+-                        settingsFormat = pkgs.formats.yaml { };
+-                      in
+-                      settingsFormat.generate "base.yaml" {
+-                        matches = [
+-                          {
+-                            trigger = ":nixostest";
+-                            replace = "My NixOS Test Passed!";
+-                          }
+-                        ];
+-                      };
+-                  in
+-                  ''
+-                    mkdir -p ${confdir}/{config,match}
+-                    touch ${confdir}/config/default.yml
+-                    cp ${espanso_conf} ${confdir}/match/base.yml
+-                    chown -R ${config.users.users.alice.name} ${confdir}
+-                  '';
+-              };
++              systemd.tmpfiles.settings.espanso =
++                let
++                  confdir = "${config.users.users.alice.home}/.config/espanso";
++                  mode = "0755";
++                  user = config.users.users.alice.name;
++                  group = config.users.users.alice.group;
++                in
++                {
++                  "${config.users.users.alice.home}/.config".d = { inherit mode user group; };
++                  "${confdir}".d = { inherit mode user group; };
++                  "${confdir}/config".d = { inherit mode user group; };
++                  "${confdir}/match".d = { inherit mode user group; };
++                  "${confdir}/config/default.yml".f = {
++                    mode = "0644";
++                    inherit user group;
++                  };
++                  "${confdir}/match/base.yml".f = {
++                    mode = "0644";
++                    inherit user group;
++                    argument = lib.toJSON {
++                      matches = [
++                        {
++                          trigger = ":nixostest";
++                          replace = "My NixOS Test Passed!";
++                        }
++                      ];
++                    };
++                  };
++                };
+             };
+         in
+-        lib.mkMerge [
+-          base
+-          conf
+-        ];
++        {
++          imports = [
++            base
++            conf
++          ];
++        };
  
--    version = "0.15.0";
-+    version = "0.15.2";
- 
-     src = fetchFromGitHub {
-       owner = "alexpasmantier";
-       repo = "television";
-       tag = finalAttrs.version;
--      hash = "sha256-WjIvsLO+LIDNEx2fEn0oe6YwrQYMhmRqWTomIoSH3Co=";
-+      hash = "sha256-IE5l6j7sWRBcnujmCh78H5dGIAZtr5Nl62f2F5aQX1g=";
-     };
- 
--    cargoHash = "sha256-AI7B4z8C+q3xcaB+BpPb0IIyZeDpWxx2qZVWPJkG/sY=";
-+    cargoHash = "sha256-WHRSjq7J6qugWHiKlvVeLCmkg+M81AXbghavM1sVsLE=";
- 
-     strictDeps = true;
-     nativeBuildInputs = [
+       enableOCR = true;
+       testScript = ''
