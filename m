@@ -1,18 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.id: 1.5.0 -> 1.6.1
+Subject: [PATCH 1/2] python313Packages.piccolo: 1.30.0 -> 1.31.0
 Date: Sun, 08 Feb 2026 20:15:51 +0000
-Message-ID: <488438.r3770298777@nixpkgs.nixlore.dev>
-In-Reply-To: <488438@nixpkgs.nixlore.dev>
-References: <488438@nixpkgs.nixlore.dev>
+Message-ID: <488442.patch.6acc5dde70f0@nixpkgs.nixlore.dev>
+In-Reply-To: <488442@nixpkgs.nixlore.dev>
+References: <488442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488438#pullrequestreview-3770298777
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488442/commits/6acc5dde70f0fc379307488a86c07e4f6ef5ab81
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 522 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Diff: https://github.com/piccolo-orm/piccolo/compare/1.30.0...1.31.0
+
+Changelog: https://github.com/piccolo-orm/piccolo/blob/1.31.0/CHANGES.rst
+---
+ pkgs/development/python-modules/piccolo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/piccolo/default.nix b/pkgs/development/python-modules/piccolo/default.nix
+index 7e803cc6d87a..d4cbd4f1ba9c 100644
+--- a/pkgs/development/python-modules/piccolo/default.nix
++++ b/pkgs/development/python-modules/piccolo/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "piccolo";
+-  version = "1.30.0";
++  version = "1.31.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "piccolo-orm";
+     repo = "piccolo";
+     tag = version;
+-    hash = "sha256-CR6zdaWFwhCGQsSxxUU9f3+A3RcuksG0+EUN2IotovA=";
++    hash = "sha256-ZREsvxj9fWNwbbO2erUchiXCuaFh9vziWQjdaJBl/QI=";
+   };
+ 
+   build-system = [ setuptools ];
