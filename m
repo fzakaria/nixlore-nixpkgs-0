@@ -1,17 +1,25 @@
-From: "spacedentist" <spacedentist@users.noreply.github.com>
+From: "Trivaris" <Trivaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia-shell: 4.3.0 -> 4.4.1
-Date: Sun, 08 Feb 2026 10:21:48 +0000
-Message-ID: <486679.r3769569169@nixpkgs.nixlore.dev>
-In-Reply-To: <486679@nixpkgs.nixlore.dev>
-References: <486679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sun, 08 Feb 2026 10:21:50 +0000
+Message-ID: <487045.rc2779092770@nixpkgs.nixlore.dev>
+In-Reply-To: <487045.rc2779083069@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev> <487045.rc2779083069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486679#pullrequestreview-3769569169
-X-GitHub-Login: spacedentist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#discussion_r2779092770
+X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/steam-millennium/package.nix b/pkgs/by-name/st/steam-millennium/package.nix
+> @@ -9,34 +8,18 @@ let
+>      millennium
+>      libPkgs.openssl
+>    ];
+> -
+>    millenniumEnv = {
+> -    OPENSSL_CONF = "/dev/null";
+> -    STEAM_RUNTIME_LOGGER = "0";
 
-Reviewed-by: spacedentist <spacedentist@users.noreply.github.com>
+They were used in the arch package, so I had added them quite a while back, so I tried removing them and nothing changed haha
