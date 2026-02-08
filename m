@@ -1,17 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentrack: fix desktop icon & window title
-Date: Sun, 08 Feb 2026 18:56:55 +0000
-Message-ID: <486900.r3770166027@nixpkgs.nixlore.dev>
-In-Reply-To: <486900@nixpkgs.nixlore.dev>
-References: <486900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: 0.18.1 -> 0.19.0
+Date: Sun, 08 Feb 2026 19:01:28 +0000
+Message-ID: <487023.merged.1770577288@nixpkgs.nixlore.dev>
+In-Reply-To: <487023@nixpkgs.nixlore.dev>
+References: <487023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486900#pullrequestreview-3770166027
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487023
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as 98bfdf1e7d8cee8cf3e4207beb0a25c3aa47a001.
