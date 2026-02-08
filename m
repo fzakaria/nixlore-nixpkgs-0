@@ -1,32 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hfsutils: init at 3.2.6
-Date: Sun, 08 Feb 2026 22:39:17 +0000
-Message-ID: <488494.rc2779977723@nixpkgs.nixlore.dev>
-In-Reply-To: <488494.patch.bbc4f8a7ffca@nixpkgs.nixlore.dev>
-References: <488494@nixpkgs.nixlore.dev> <488494.patch.bbc4f8a7ffca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: fix remote binary name
+Date: Sun, 08 Feb 2026 22:40:18 +0000
+Message-ID: <488384.rc2779980380@nixpkgs.nixlore.dev>
+In-Reply-To: <488384.patch.1d647e7aaf54@nixpkgs.nixlore.dev>
+References: <488384@nixpkgs.nixlore.dev> <488384.patch.1d647e7aaf54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488494#discussion_r2779977723
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488384#discussion_r2779980380
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hf/hfsutils/package.nix b/pkgs/by-name/hf/hfsutils/package.nix
-> @@ -0,0 +1,139 @@
-> [...]
-> +  tk,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "hfsutils";
-> +  version = "3.2.6";
-> +
-> +  src = fetchzip {
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -318,7 +319,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      tests = {
+>        remoteServerVersion = testers.testVersion {
+>          package = finalAttrs.finalPackage.remote_server;
+> -        command = "zed-remote-server-stable-${finalAttrs.version} version";
+> +        command = "zed-remote-server-${channel}-${finalAttrs.version}+${channel} version";
 
-```suggestion
-  src = fetchurl {
-```
-Single file tarballs are preferred (they are backed up to tarballs.nixos.org too)
-
-You'd need to change the hash `sha256-vJ0i1tJSuSDsnN8Y4At2VaYYmz809C5Y1bsVKVcomEA=`
+Why not adding `remoteServerExecName = "...";` in the `let`-`in` block so as to not duplicate its annoying name?
