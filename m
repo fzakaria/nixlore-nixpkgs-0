@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] roundcube: 1.6.12 -> 1.6.13
-Date: Sun, 08 Feb 2026 15:03:27 +0000
-Message-ID: <488363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcube: 1.6.12 -> 1.6.13
+Date: Sun, 08 Feb 2026 15:03:28 +0000
+Message-ID: <488363.patch.7dbdf728be5c@nixpkgs.nixlore.dev>
+In-Reply-To: <488363@nixpkgs.nixlore.dev>
+References: <488363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488363/commits/7dbdf728be5c10df1352282be5a6d7e8cfc730c8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #488326.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7d07e02cae741729c84b15a93ccbdb42642f8f79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488363
-base-commit: 3960de1d9e73c079b3e6c48fab83695465d7757d
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 7dcc33c8d2ec..e724088ce1e4 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.12";
++  version = "1.6.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-GAtIXf3hiYsvGsgEazQGOJjSY9dgX8ZMQeIw40GPKjA=";
++    sha256 = "sha256-vdG6/nkUmmtj9pn6lOdiYYnsYOLDeVTefoTuaF279bs=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
