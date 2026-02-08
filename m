@@ -1,27 +1,19 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.19.1 -> 1.23.2
-Date: Sun, 08 Feb 2026 12:14:08 +0000
-Message-ID: <488307.c3867077897@nixpkgs.nixlore.dev>
-In-Reply-To: <488307@nixpkgs.nixlore.dev>
-References: <488307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimagereader{,-qt}: rename from gImageReader{,-qt}
+Date: Sun, 08 Feb 2026 12:15:12 +0000
+Message-ID: <488297.r3769681464@nixpkgs.nixlore.dev>
+In-Reply-To: <488297@nixpkgs.nixlore.dev>
+References: <488297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307#issuecomment-3867077897
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488297#pullrequestreview-3769681464
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+as per https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming, pname must be lowercase so approved ty
 
-Command: `nixpkgs-review pr 488307`
-Commit: `e67c518342b7e55574ceba71adf800ab80bd082e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- goose-cli
+Reviewed-by: teto <teto@users.noreply.github.com>
