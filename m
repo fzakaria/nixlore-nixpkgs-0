@@ -1,17 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ser2net: 4.6.6 -> 4.6.7
-Date: Sun, 08 Feb 2026 17:47:03 +0000
-Message-ID: <488401.r3770066084@nixpkgs.nixlore.dev>
-In-Reply-To: <488401@nixpkgs.nixlore.dev>
-References: <488401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1769573834-gf25e1e -> 0.0.1770552107-g48e892
+Date: Sun, 08 Feb 2026 17:47:08 +0000
+Message-ID: <488338.merged.1770572828@nixpkgs.nixlore.dev>
+In-Reply-To: <488338@nixpkgs.nixlore.dev>
+References: <488338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488401#pullrequestreview-3770066084
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488338
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+Merged into master as 07b6e6e68625e61b79c34ece5450f46f9f5c18fc.
