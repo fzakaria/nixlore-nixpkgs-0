@@ -1,73 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] evdev-proto: move env variable(s) into env for structuredAttrs
-Date: Sun, 08 Feb 2026 23:38:14 +0000
-Message-ID: <488526.patch.99f15e1d3ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] lingua-franca: move env variable(s) into env for structuredAttrs
+Date: Sun, 08 Feb 2026 23:38:15 +0000
+Message-ID: <488526.patch.7c8dbb4ac20b@nixpkgs.nixlore.dev>
 In-Reply-To: <488526@nixpkgs.nixlore.dev>
 References: <488526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/99f15e1d3ed1e9331c03bd21c8db8c3e0fa949d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488526/commits/7c8dbb4ac20b93f7bbae58846f02e4814a2ece01
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ev/evdev-proto/package.nix | 42 +++++++++++++------------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+ pkgs/by-name/li/lingua-franca/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ev/evdev-proto/package.nix b/pkgs/by-name/ev/evdev-proto/package.nix
-index ed4e1acf7f50..db41ff6b7ac8 100644
---- a/pkgs/by-name/ev/evdev-proto/package.nix
-+++ b/pkgs/by-name/ev/evdev-proto/package.nix
-@@ -19,28 +19,30 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/li/lingua-franca/package.nix b/pkgs/by-name/li/lingua-franca/package.nix
+index 1950d43a33b0..cf62ecd7d974 100644
+--- a/pkgs/by-name/li/lingua-franca/package.nix
++++ b/pkgs/by-name/li/lingua-franca/package.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [ freebsd.makeMinimal ];
+   buildInputs = [ jdk17_headless ];
  
--  ARCH = freebsd.makeMinimal.MACHINE_ARCH;
--  OPSYS = "FreeBSD";
--  _OSRELEASE = "${lib.versions.majorMinor freebsd.makeMinimal.version}-RELEASE";
-+  env = {
-+    ARCH = freebsd.makeMinimal.MACHINE_ARCH;
-+    OPSYS = "FreeBSD";
-+    _OSRELEASE = "${lib.versions.majorMinor freebsd.makeMinimal.version}-RELEASE";
+-  _JAVA_HOME = "${jdk17_headless}/";
++  env._JAVA_HOME = "${jdk17_headless}/";
  
--  AWK = "awk";
--  CHMOD = "chmod";
--  FIND = "find";
--  MKDIR = "mkdir -p";
--  PKG_BIN = "${buildPackages.pkg}/bin/pkg";
--  RM = "rm -f";
--  SED = "${buildPackages.freebsd.sed}/bin/sed";
--  SETENV = "env";
--  SH = "sh";
--  TOUCH = "touch";
--  XARGS = "xargs";
-+    AWK = "awk";
-+    CHMOD = "chmod";
-+    FIND = "find";
-+    MKDIR = "mkdir -p";
-+    PKG_BIN = "${buildPackages.pkg}/bin/pkg";
-+    RM = "rm -f";
-+    SED = "${buildPackages.freebsd.sed}/bin/sed";
-+    SETENV = "env";
-+    SH = "sh";
-+    TOUCH = "touch";
-+    XARGS = "xargs";
- 
--  ABI_FILE = runCommandCC "abifile" { } "$CC -shared -o $out";
--  CLEAN_FETCH_ENV = true;
--  INSTALL_AS_USER = true;
--  NO_CHECKSUM = true;
--  NO_MTREE = true;
--  SRC_BASE = freebsd.source;
-+    ABI_FILE = runCommandCC "abifile" { } "$CC -shared -o $out";
-+    CLEAN_FETCH_ENV = true;
-+    INSTALL_AS_USER = true;
-+    NO_CHECKSUM = true;
-+    NO_MTREE = true;
-+    SRC_BASE = freebsd.source;
-+  };
- 
-   preUnpack = ''
-     export MAKE_JOBS_NUMBER="$NIX_BUILD_CORES"
+   postPatch = ''
+     substituteInPlace bin/lfc \
