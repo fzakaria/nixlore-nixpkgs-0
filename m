@@ -1,35 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openmvs: fix build with boost 1.89
-Date: Sun, 08 Feb 2026 05:16:08 +0000
-Message-ID: <488214.patch.28b77c3038b6@nixpkgs.nixlore.dev>
-In-Reply-To: <488214@nixpkgs.nixlore.dev>
-References: <488214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limine: 10.6.4 -> 10.6.6
+Date: Sun, 08 Feb 2026 05:20:18 +0000
+Message-ID: <488215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488214/commits/28b77c3038b643f48b5c5a2bb63e05d8a9147e1b
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488215
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/openmvs/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+https://codeberg.org/Limine/Limine/releases/tag/v10.6.6
+Diff: https://codeberg.org/Limine/Limine/compare/v10.6.4...v10.6.6
 
-diff --git a/pkgs/applications/science/misc/openmvs/default.nix b/pkgs/applications/science/misc/openmvs/default.nix
-index dad099bf11b3..ff6d7bf9faac 100644
---- a/pkgs/applications/science/misc/openmvs/default.nix
-+++ b/pkgs/applications/science/misc/openmvs/default.nix
-@@ -46,6 +46,12 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optional (!stdenv.hostPlatform.isx86_64) "-DOpenMVS_USE_SSE=OFF";
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options system serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})' \
-+      'FIND_PACKAGE(Boost REQUIRED COMPONENTS iostreams program_options serialization OPTIONAL_COMPONENTS ''${Boost_EXTRA_COMPONENTS})'
-+  '';
-+
-   buildInputs = [
-     boostWithZstd
-     ceres-solver
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488215
+base-commit: bb8cc978f2dc2fa6db887e514033f9fecb9d348b
