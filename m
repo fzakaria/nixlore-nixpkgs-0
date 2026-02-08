@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "vmfunc" <vmfunc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 20.18.1 -> 20.18.2, 21.12.0 -> 21.12.1, 22.8.1 -> 22.8.2, 23.2.1 -> 23.2.2 (CVE fixes)
-Date: Sun, 08 Feb 2026 12:59:09 +0000
-Message-ID: <488287.c3867128676@nixpkgs.nixlore.dev>
-In-Reply-To: <488287@nixpkgs.nixlore.dev>
-References: <488287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sif: init at 0-unstable-2026-01-11
+Date: Sun, 08 Feb 2026 13:01:09 +0000
+Message-ID: <488317.c3867131463@nixpkgs.nixlore.dev>
+In-Reply-To: <488317@nixpkgs.nixlore.dev>
+References: <488317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488287#issuecomment-3867128676
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488317#issuecomment-3867131463
+X-GitHub-Login: vmfunc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @auntieNeo, @DerTim1
+resolves https://github.com/vmfunc/sif/issues/44 and #476680
