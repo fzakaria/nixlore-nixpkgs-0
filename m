@@ -1,26 +1,28 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/authelia: add minimal working example for settings
-Date: Sun, 08 Feb 2026 11:09:42 +0000
-Message-ID: <488274.rc2779145052@nixpkgs.nixlore.dev>
-In-Reply-To: <488274.patch.95380db4b7f7@nixpkgs.nixlore.dev>
-References: <488274@nixpkgs.nixlore.dev> <488274.patch.95380db4b7f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tango-cpp: 10.1.1 -> 10.1.2
+Date: Sun, 08 Feb 2026 11:10:14 +0000
+Message-ID: <488279.c3867012921@nixpkgs.nixlore.dev>
+In-Reply-To: <488279@nixpkgs.nixlore.dev>
+References: <488279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488274#discussion_r2779145052
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488279#issuecomment-3867012921
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-> @@ -297,24 +297,25 @@ in
->                default_2fa_method = "totp";
->                log.level = "debug";
->                server.disable_healthcheck = true;
-> +
-> +              # Minimal session configuration example
-> +              session = {
-> +                name = "authelia_session";
-> +                secret = "YOUR_SESSION_SECRET";
+## `nixpkgs-review` result
 
-Instead defining this secret in an insecure way, it would be better to use `secrets.sessionSecretFile` like the others above
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488279`
+Commit: `de6f8620ed5c870a72a4ed877d9c07e3e89b2e5e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- tango-cpp
+- tango-database
