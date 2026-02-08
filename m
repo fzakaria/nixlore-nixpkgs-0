@@ -1,19 +1,67 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: wait for `network-online.target`
-Date: Sun, 08 Feb 2026 20:24:22 +0000
-Message-ID: <485643.r3770311478@nixpkgs.nixlore.dev>
-In-Reply-To: <485643@nixpkgs.nixlore.dev>
-References: <485643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primecount: 8.0 -> 8.2
+Date: Sun, 08 Feb 2026 20:51:59 +0000
+Message-ID: <485718.c3868246849@nixpkgs.nixlore.dev>
+In-Reply-To: <485718@nixpkgs.nixlore.dev>
+References: <485718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485643#pullrequestreview-3770311478
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485718#issuecomment-3868246849
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Command: `nixpkgs-review pr 485718`
+Commit: `cdeeb7e117a7309dfdf08e9bf3cf2411c789d4e8`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- haskellPackages.primecount
+- haskellPackages.primecount.doc
+
+  :white_check_mark: 10 packages built:
+
+- primecount
+- primecount.dev
+- primecount.lib
+- primecount.man
+- python313Packages.primecountpy
+- python313Packages.primecountpy.dist
+- python314Packages.primecountpy
+- python314Packages.primecountpy.dist
+- sage
+- sageWithDoc
+
+---
+
+Error logs: `x86_64-linux`
+
+haskellPackages.primecount
+<pre>[2 of 2] Compiling Math.NumberTheory.Prime.Count ( src/Math/NumberTheory/Prime/Count.hs, dist/build/Math/NumberTheory/Prime/Count.o, dist/build/Math/NumberTheory/Prime/Count.dyn_o )
+[1 of 2] Compiling Math.NumberTheory.Prime.Count.FFI ( src/Math/NumberTheory/Prime/Count/FFI.hs, dist/build/Math/NumberTheory/Prime/Count/FFI.p_o )
+[2 of 2] Compiling Math.NumberTheory.Prime.Count ( src/Math/NumberTheory/Prime/Count.hs, dist/build/Math/NumberTheory/Prime/Count.p_o )
+Preprocessing test suite &#x27;primecount-tests&#x27; for primecount-0.1.0.2...
+Building test suite &#x27;primecount-tests&#x27; for primecount-0.1.0.2...
+[1 of 2] Compiling Test.Math.NumberTheory.Prime.Count ( test/Test/Math/NumberTheory/Prime/Count.hs, dist/build/primecount-tests/primecount-tests-tmp/Test/Math/NumberTheory/Prime/Count.o )
+[2 of 2] Compiling Main             ( test/Main.hs, dist/build/primecount-tests/primecount-tests-tmp/Main.o )
+[3 of 3] Linking dist/build/primecount-tests/primecount-tests
+/build/primecount-0.1.0.2/dist/build/libHSprimecount-0.1.0.2-DAx7bL0SwFE6lO8oh9VMwm.a(Count.o)(.text..Lr37a_info+0xce): error: undefined reference to &#x27;primecount_get_max_x&#x27;
+/build/primecount-0.1.0.2/dist/build/libHSprimecount-0.1.0.2-DAx7bL0SwFE6lO8oh9VMwm.a(Count.o)(.text..Ls39Q_info+0xa8): error: undefined reference to &#x27;primecount_pi_str&#x27;
+collect2: error: ld returned 1 exit status
+ghc-9.10.3: `cc&#x27; failed in phase `Linker&#x27;. (Exit code: 1)
+HasCallStack backtrace:
+  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception
+  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO
+  throwIO, called at libraries/exceptions/src/Control/Monad/Catch.hs:308:12 in exceptions-0.10.9-3276:Control.Monad.Catch
+  throwM, called at libraries/exceptions/src/Control/Monad/Catch.hs:797:84 in exceptions-0.10.9-3276:Control.Monad.Catch
+  onException, called at compiler/GHC/Driver/Make.hs:2983:23 in ghc-9.10.3-d332:GHC.Driver.Make
+
+</pre>
