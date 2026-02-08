@@ -1,42 +1,32 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.6.3 -> 12.6.4
-Date: Sun, 08 Feb 2026 22:47:27 +0000
-Message-ID: <488514.patch.4c56caf868b3@nixpkgs.nixlore.dev>
-In-Reply-To: <488514@nixpkgs.nixlore.dev>
-References: <488514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: 3.7.4 -> 3.7.6, mark as broken
+Date: Sun, 08 Feb 2026 22:48:10 +0000
+Message-ID: <488513.c3868480231@nixpkgs.nixlore.dev>
+In-Reply-To: <488513@nixpkgs.nixlore.dev>
+References: <488513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488514/commits/4c56caf868b339c3e5dc6569e5980e318e3d5d4d
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488513#issuecomment-3868480231
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.6.4
+## `nixpkgs-review` result
 
-(cherry picked from commit e9255f7bbc6c81178e3a78717853e48d6cf429d2)
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 06aee8ff052b..9712b8397c3e 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -49,14 +49,14 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo-runner";
--  version = "12.6.3";
-+  version = "12.6.4";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-YBPUxKFHB6eqYyDAFBEbVVTLe5tfHwtLYfR+uCU73hc=";
-+    hash = "sha256-v+b1YGUoIwzSGYUq/aUc5DceKUqWm0LA1Fd1/X/rf5w=";
-   };
- 
-   vendorHash = "sha256-MrumzEpSuLVmtrySnlI7Nb7GqxmW8Yk9agsaH4HA6QU=";
+Command: `nixpkgs-review pr 488513`
+Commit: `d0f89cbde319e5665a723f190383f6f8d6a8d460`
+
+```console
+$ nom-build -A whisperx -A python3Packages.whisperx
+Finished at 23:48:40 after 9s
+/nix/store/zd2adiv8i0id098ipmjjr0ynariri082-python3.13-whisperx-3.7.6
+/nix/store/zd2adiv8i0id098ipmjjr0ynariri082-python3.13-whisperx-3.7.6
+
+$ nom-build -A whisperx -A python3Packages.whisperx --system aarch64-linux
+Finished at 23:49:08 after 21s
+/nix/store/0hfh5djb6mp754xqj7wf3qd3m3kbrjy2-python3.13-whisperx-3.7.6
+/nix/store/0hfh5djb6mp754xqj7wf3qd3m3kbrjy2-python3.13-whisperx-3.7.6
+```
