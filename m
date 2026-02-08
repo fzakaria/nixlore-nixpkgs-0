@@ -1,157 +1,242 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/52] mate.python-caja: move to top-level
-Date: Sun, 08 Feb 2026 21:25:26 +0000
-Message-ID: <488488.patch.298eafcfd1a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/52] mate.caja-dropbox: move to top-level
+Date: Sun, 08 Feb 2026 21:25:27 +0000
+Message-ID: <488488.patch.1d9e1f5049b8@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/298eafcfd1a5b35dfab09cf86ecea715f16d6a38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/1d9e1f5049b80e705974a6cd900114dfcbb971ec
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/python-caja/package.nix    | 52 ++++++++++++++++++++++
- pkgs/desktops/mate/default.nix             |  3 +-
- pkgs/desktops/mate/python-caja/default.nix | 52 ----------------------
- 3 files changed, 53 insertions(+), 54 deletions(-)
- create mode 100644 pkgs/by-name/py/python-caja/package.nix
- delete mode 100644 pkgs/desktops/mate/python-caja/default.nix
+ .../ca/caja-dropbox/fix-cli-paths.patch       | 11 +++
+ pkgs/by-name/ca/caja-dropbox/package.nix      | 76 +++++++++++++++++++
+ pkgs/desktops/mate/caja-dropbox/default.nix   | 76 -------------------
+ .../mate/caja-dropbox/fix-cli-paths.patch     | 11 ---
+ pkgs/desktops/mate/default.nix                |  2 +-
+ 5 files changed, 88 insertions(+), 88 deletions(-)
+ create mode 100644 pkgs/by-name/ca/caja-dropbox/fix-cli-paths.patch
+ create mode 100644 pkgs/by-name/ca/caja-dropbox/package.nix
+ delete mode 100644 pkgs/desktops/mate/caja-dropbox/default.nix
+ delete mode 100644 pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch
 
-diff --git a/pkgs/by-name/py/python-caja/package.nix b/pkgs/by-name/py/python-caja/package.nix
+diff --git a/pkgs/by-name/ca/caja-dropbox/fix-cli-paths.patch b/pkgs/by-name/ca/caja-dropbox/fix-cli-paths.patch
 new file mode 100644
-index 000000000000..b06000ba2e13
+index 000000000000..de591f493f6f
 --- /dev/null
-+++ b/pkgs/by-name/py/python-caja/package.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/by-name/ca/caja-dropbox/fix-cli-paths.patch
+@@ -0,0 +1,11 @@
++--- a/caja-dropbox.in
+++++ b/caja-dropbox.in
++@@ -70,7 +70,7 @@ DOWNLOADING = "Downloading Dropbox... %d%%"
++ UNPACKING = "Unpacking Dropbox... %d%%"
++
++ PARENT_DIR = os.path.expanduser("~")
++-DROPBOXD_PATH = "%s/.dropbox-dist/dropboxd" % PARENT_DIR
+++DROPBOXD_PATH = "@dropboxd@"
++ DESKTOP_FILE = "@DESKTOP_FILE_DIR@/caja-dropbox.desktop"
++
++ enc = locale.getpreferredencoding()
+diff --git a/pkgs/by-name/ca/caja-dropbox/package.nix b/pkgs/by-name/ca/caja-dropbox/package.nix
+new file mode 100644
+index 000000000000..e6e999fad8ff
+--- /dev/null
++++ b/pkgs/by-name/ca/caja-dropbox/package.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
++  replaceVars,
 +  pkg-config,
-+  gettext,
++  gobject-introspection,
++  gdk-pixbuf,
 +  caja,
 +  gtk3,
-+  python3Packages,
++  python3,
++  dropbox,
 +  gitUpdater,
 +}:
 +
++let
++  dropboxd = "${dropbox}/bin/dropbox";
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "python-caja";
++  pname = "caja-dropbox";
 +  version = "1.28.0";
 +
 +  src = fetchurl {
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/python-caja-${finalAttrs.version}.tar.xz";
-+    sha256 = "sFbCOdvf4z7QzIQx+zUAqTj3h7Weh19f+TV4umb2gNY=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/caja-dropbox-${finalAttrs.version}.tar.xz";
++    sha256 = "t0w4qZQlS9PPfLxxK8LsdRagypQqpleFJs29aqYgGWM=";
 +  };
++
++  patches = [
++    (replaceVars ./fix-cli-paths.patch {
++      inherit dropboxd;
++      # patch context
++      DESKTOP_FILE_DIR = null;
++    })
++  ];
++
++  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    pkg-config
-+    gettext
-+    python3Packages.wrapPython
++    gobject-introspection
++    gdk-pixbuf
++    (python3.withPackages (
++      ps: with ps; [
++        docutils
++        pygobject3
++      ]
++    ))
 +  ];
 +
 +  buildInputs = [
 +    caja
 +    gtk3
-+    python3Packages.python
-+    python3Packages.pygobject3
++    python3
 +  ];
 +
-+  configureFlags = [ "--with-cajadir=$$out/lib/caja/extensions-2.0" ];
++  configureFlags = [ "--with-caja-extension-dir=$$out/lib/caja/extensions-2.0" ];
 +
 +  enableParallelBuilding = true;
 +
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/python-caja";
++    url = "https://git.mate-desktop.org/caja-dropbox";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
 +
 +  meta = {
-+    description = "Python binding for Caja components";
-+    homepage = "https://github.com/mate-desktop/python-caja";
-+    license = [ lib.licenses.gpl2Plus ];
++    description = "Dropbox extension for Caja file manager";
++    homepage = "https://github.com/mate-desktop/caja-dropbox";
++    license = with lib.licenses; [
++      gpl3Plus
++      cc-by-nd-30
++    ];
 +    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.mate ];
 +  };
 +})
-diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index ceb96c744687..52a55880c9fa 100644
---- a/pkgs/desktops/mate/default.nix
-+++ b/pkgs/desktops/mate/default.nix
-@@ -30,8 +30,6 @@ let
-       mate-settings-daemon = callPackage ./mate-settings-daemon { };
-       mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
- 
--      python-caja = callPackage ./python-caja { };
--
-       # Caja and mate-panel are managed in NixOS module.
-       basePackages = [
-         libmatekbd
-@@ -128,4 +126,5 @@ lib.makeScope pkgs.newScope packages
-   mate-wayland-session = lib.warnOnInstantiate "‘mate.mate-wayland-session’ was moved to top-level. Please use ‘pkgs.mate-wayland-session’ directly" pkgs.mate-wayland-session; # Added on 2026-02-08
-   mozo = lib.warnOnInstantiate "‘mate.mozo’ was moved to top-level. Please use ‘pkgs.mozo’ directly" pkgs.mozo; # Added on 2026-02-08
-   pluma = lib.warnOnInstantiate "‘mate.pluma’ was moved to top-level. Please use ‘pkgs.pluma’ directly" pkgs.pluma; # Added on 2026-02-08
-+  python-caja = lib.warnOnInstantiate "‘mate.python-caja’ was moved to top-level. Please use ‘pkgs.python-caja’ directly" pkgs.python-caja; # Added on 2026-02-08
- }
-diff --git a/pkgs/desktops/mate/python-caja/default.nix b/pkgs/desktops/mate/python-caja/default.nix
+diff --git a/pkgs/desktops/mate/caja-dropbox/default.nix b/pkgs/desktops/mate/caja-dropbox/default.nix
 deleted file mode 100644
-index b06000ba2e13..000000000000
---- a/pkgs/desktops/mate/python-caja/default.nix
+index e6e999fad8ff..000000000000
+--- a/pkgs/desktops/mate/caja-dropbox/default.nix
 +++ /dev/null
-@@ -1,52 +0,0 @@
+@@ -1,76 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
+-  replaceVars,
 -  pkg-config,
--  gettext,
+-  gobject-introspection,
+-  gdk-pixbuf,
 -  caja,
 -  gtk3,
--  python3Packages,
+-  python3,
+-  dropbox,
 -  gitUpdater,
 -}:
 -
+-let
+-  dropboxd = "${dropbox}/bin/dropbox";
+-in
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "python-caja";
+-  pname = "caja-dropbox";
 -  version = "1.28.0";
 -
 -  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/python-caja-${finalAttrs.version}.tar.xz";
--    sha256 = "sFbCOdvf4z7QzIQx+zUAqTj3h7Weh19f+TV4umb2gNY=";
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/caja-dropbox-${finalAttrs.version}.tar.xz";
+-    sha256 = "t0w4qZQlS9PPfLxxK8LsdRagypQqpleFJs29aqYgGWM=";
 -  };
+-
+-  patches = [
+-    (replaceVars ./fix-cli-paths.patch {
+-      inherit dropboxd;
+-      # patch context
+-      DESKTOP_FILE_DIR = null;
+-    })
+-  ];
+-
+-  strictDeps = true;
 -
 -  nativeBuildInputs = [
 -    pkg-config
--    gettext
--    python3Packages.wrapPython
+-    gobject-introspection
+-    gdk-pixbuf
+-    (python3.withPackages (
+-      ps: with ps; [
+-        docutils
+-        pygobject3
+-      ]
+-    ))
 -  ];
 -
 -  buildInputs = [
 -    caja
 -    gtk3
--    python3Packages.python
--    python3Packages.pygobject3
+-    python3
 -  ];
 -
--  configureFlags = [ "--with-cajadir=$$out/lib/caja/extensions-2.0" ];
+-  configureFlags = [ "--with-caja-extension-dir=$$out/lib/caja/extensions-2.0" ];
 -
 -  enableParallelBuilding = true;
 -
 -  passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/python-caja";
+-    url = "https://git.mate-desktop.org/caja-dropbox";
 -    odd-unstable = true;
 -    rev-prefix = "v";
 -  };
 -
 -  meta = {
--    description = "Python binding for Caja components";
--    homepage = "https://github.com/mate-desktop/python-caja";
--    license = [ lib.licenses.gpl2Plus ];
+-    description = "Dropbox extension for Caja file manager";
+-    homepage = "https://github.com/mate-desktop/caja-dropbox";
+-    license = with lib.licenses; [
+-      gpl3Plus
+-      cc-by-nd-30
+-    ];
 -    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.mate ];
 -  };
 -})
+diff --git a/pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch b/pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch
+deleted file mode 100644
+index de591f493f6f..000000000000
+--- a/pkgs/desktops/mate/caja-dropbox/fix-cli-paths.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/caja-dropbox.in
+-+++ b/caja-dropbox.in
+-@@ -70,7 +70,7 @@ DOWNLOADING = "Downloading Dropbox... %d%%"
+- UNPACKING = "Unpacking Dropbox... %d%%"
+-
+- PARENT_DIR = os.path.expanduser("~")
+--DROPBOXD_PATH = "%s/.dropbox-dist/dropboxd" % PARENT_DIR
+-+DROPBOXD_PATH = "@dropboxd@"
+- DESKTOP_FILE = "@DESKTOP_FILE_DIR@/caja-dropbox.desktop"
+-
+- enc = locale.getpreferredencoding()
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index 52a55880c9fa..d80422f66777 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -22,7 +22,6 @@ let
+         };
+ 
+       caja = callPackage ./caja { };
+-      caja-dropbox = callPackage ./caja-dropbox { };
+       caja-extensions = callPackage ./caja-extensions { };
+       caja-with-extensions = callPackage ./caja/with-extensions.nix { };
+       mate-panel = callPackage ./mate-panel { };
+@@ -127,4 +126,5 @@ lib.makeScope pkgs.newScope packages
+   mozo = lib.warnOnInstantiate "‘mate.mozo’ was moved to top-level. Please use ‘pkgs.mozo’ directly" pkgs.mozo; # Added on 2026-02-08
+   pluma = lib.warnOnInstantiate "‘mate.pluma’ was moved to top-level. Please use ‘pkgs.pluma’ directly" pkgs.pluma; # Added on 2026-02-08
+   python-caja = lib.warnOnInstantiate "‘mate.python-caja’ was moved to top-level. Please use ‘pkgs.python-caja’ directly" pkgs.python-caja; # Added on 2026-02-08
++  caja-dropbox = lib.warnOnInstantiate "‘mate.caja-dropbox’ was moved to top-level. Please use ‘pkgs.caja-dropbox’ directly" pkgs.caja-dropbox; # Added on 2026-02-08
+ }
