@@ -1,17 +1,30 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "zwizwa" <zwizwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.11.2 -> 1.11.3
-Date: Sun, 08 Feb 2026 12:25:22 +0000
-Message-ID: <487948.r3769687353@nixpkgs.nixlore.dev>
-In-Reply-To: <487948@nixpkgs.nixlore.dev>
-References: <487948@nixpkgs.nixlore.dev>
+Subject: Re: build-fhsenv-bubblewrap: bad directory pattern match
+Date: Sun, 08 Feb 2026 12:47:53 +0000
+Message-ID: <487629.c3867115037@nixpkgs.nixlore.dev>
+In-Reply-To: <487629@nixpkgs.nixlore.dev>
+References: <487629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487948#pullrequestreview-3769687353
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487629#issuecomment-3867115037
+X-GitHub-Login: zwizwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Pretty sure this is a bug. See line 239 in current unstable
+https://github.com/NixOS/nixpkgs/blob/f3e67a29bbf0686994d93ce1c7e1b64055c489cd/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+That `=~` is a pattern match, not a literal match.
+```
+      # loop through all directories in the root
+      for dir in /*; do
+        # if it is a directory and it is not ignored
+        if [[ -d "$dir" ]] && [[ ! "''${ignored[@]}" =~ "$dir" ]]; then
+          # add it to the mount list
+          auto_mounts+=(--bind "$dir" "$dir")
+        fi
+      done
+```
+Should be the same for `/n` `/d` `/p` and `/e` because they will all match a directory in `ignored`.
+The result is that the user's directories that somehow _pattern-match_ the directories in `ignored` do not get bind-mounted.
