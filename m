@@ -1,40 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] cloc: 2.06 -> 2.08
-Date: Sun, 08 Feb 2026 21:45:56 +0000
-Message-ID: <488500.patch.65dfd7f27582@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] cygwin-dll-link: fix indentation
+Date: Sun, 08 Feb 2026 21:45:57 +0000
+Message-ID: <488500.patch.b23c8ab81697@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/65dfd7f27582e48faa2235f1fb517650cb0befcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/b23c8ab816970e41fc982334896e1fc0fa0dffa5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../setup-hooks/cygwin-dll-link.sh            | 52 +++++++++----------
+ 1 file changed, 26 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cloc/package.nix b/pkgs/by-name/cl/cloc/package.nix
-index 520ad324e978..b9faaaa2fa16 100644
---- a/pkgs/by-name/cl/cloc/package.nix
-+++ b/pkgs/by-name/cl/cloc/package.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
+index d5724794921d..8a409a8a488c 100644
+--- a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
++++ b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
+@@ -1,6 +1,6 @@
+ addLinkDLLPaths() {
+-    addToSearchPath "LINK_DLL_FOLDERS" "$1/lib"
+-    addToSearchPath "LINK_DLL_FOLDERS" "$1/bin"
++  addToSearchPath "LINK_DLL_FOLDERS" "$1/lib"
++  addToSearchPath "LINK_DLL_FOLDERS" "$1/bin"
+ }
  
- let
--  version = "2.06";
-+  version = "2.08";
- in
- stdenv.mkDerivation {
-   pname = "cloc";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-     owner = "AlDanial";
-     repo = "cloc";
-     rev = "v${version}";
--    sha256 = "sha256-u/qIkoN8xFA/aggjbSfVHbhUvRo6fWqcJWSMO/Q0hQo=";
-+    sha256 = "sha256-FRby6mhaeTPU0G0rEDszfrTMcrNviFmjbJ8jJnjaZN4=";
-   };
+ addEnvHooks "$targetOffset" addLinkDLLPaths
+@@ -15,33 +15,33 @@ addOutputDLLPaths() {
+ postInstallHooks+=(addOutputDLLPaths)
  
-   setSourceRoot = ''
+ _dllDeps() {
+-    "$OBJDUMP" -p "$1" \
+-        | sed -n 's/.*DLL Name: \(.*\)/\1/p' \
+-        | sort -u
++  "$OBJDUMP" -p "$1" \
++    | sed -n 's/.*DLL Name: \(.*\)/\1/p' \
++    | sort -u
+ }
+ 
+ _linkDeps() {
+-    local target="$1" dir="$2" check="$3"
+-    echo 'target:' "$target"
+-    local dll
+-    _dllDeps "$target" | while read dll; do
+-        echo '  dll:' "$dll"
+-        if [[ -e "$dir/$dll" ]]; then continue; fi
+-        # Locate the DLL - it should be an *executable* file on $LINK_DLL_FOLDERS.
+-        local dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"
+-        if [[ -z "$dllPath" ]]; then
+-          if [[ -z "$check" || -n "${allowedImpureDLLsMap[$dll]}" ]]; then
+-             continue
+-          fi
+-          echo unable to find $dll in $LINK_DLL_FOLDERS >&2
+-          exit 1
+-        fi
+-        echo '    linking to:' "$dllPath"
+-        CYGWIN+=\ winsymlinks:nativestrict ln -sr "$dllPath" "$dir"
+-        # That DLL might have its own (transitive) dependencies,
+-        # so add also all DLLs from its directory to be sure.
+-        _linkDeps "$dllPath" "$dir" ""
+-    done
++  local target="$1" dir="$2" check="$3"
++  echo 'target:' "$target"
++  local dll
++  _dllDeps "$target" | while read dll; do
++    echo '  dll:' "$dll"
++    if [[ -e "$dir/$dll" ]]; then continue; fi
++    # Locate the DLL - it should be an *executable* file on $LINK_DLL_FOLDERS.
++    local dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"
++    if [[ -z "$dllPath" ]]; then
++      if [[ -z "$check" || -n "${allowedImpureDLLsMap[$dll]}" ]]; then
++        continue
++      fi
++      echo unable to find $dll in $LINK_DLL_FOLDERS >&2
++      exit 1
++    fi
++    echo '    linking to:' "$dllPath"
++    CYGWIN+=\ winsymlinks:nativestrict ln -sr "$dllPath" "$dir"
++    # That DLL might have its own (transitive) dependencies,
++    # so add also all DLLs from its directory to be sure.
++    _linkDeps "$dllPath" "$dir" ""
++  done
+ }
+ 
+ linkDLLs() {
