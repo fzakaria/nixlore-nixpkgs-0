@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencascade-occt: move 404-ing src to github
-Date: Sat, 07 Feb 2026 22:01:17 +0000
-Message-ID: <472228.closed.1770501677@nixpkgs.nixlore.dev>
-In-Reply-To: <472228@nixpkgs.nixlore.dev>
-References: <472228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] outline: 1.1.0 -> 1.4.0
+Date: Sun, 08 Feb 2026 10:59:34 +0000
+Message-ID: <472190.merged.1770548374@nixpkgs.nixlore.dev>
+In-Reply-To: <472190@nixpkgs.nixlore.dev>
+References: <472190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472228
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472190
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f3441cbf3afd303e11253f0ef54f765850582ecc.
