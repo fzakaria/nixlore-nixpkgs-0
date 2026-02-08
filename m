@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] artisan: 4.0.0 -> 4.0.2
-Date: Sun, 08 Feb 2026 02:21:29 +0000
-Message-ID: <488181.patch.25ef2dda03de@nixpkgs.nixlore.dev>
-In-Reply-To: <488181@nixpkgs.nixlore.dev>
-References: <488181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 08 Feb 2026 02:21:38 +0000
+Message-ID: <488158.rc2778393219@nixpkgs.nixlore.dev>
+In-Reply-To: <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev> <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488181/commits/25ef2dda03dea001aea28b15d1c51ed57ee538c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2778393219
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/artisan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "balatro-mod-manager";
+> +      exec = "balatro-mod-manager";
+> +      icon = "balatro-mod-manager";
+> +      desktopName = "Balatro Mod Manager";
+> +      genericName = "Game Mod Manager";
 
-diff --git a/pkgs/by-name/ar/artisan/package.nix b/pkgs/by-name/ar/artisan/package.nix
-index 3924b5a89545..ac579b8dec1f 100644
---- a/pkgs/by-name/ar/artisan/package.nix
-+++ b/pkgs/by-name/ar/artisan/package.nix
-@@ -6,11 +6,11 @@
- }:
- let
-   pname = "artisan";
--  version = "4.0.0";
-+  version = "4.0.2";
- 
-   src = fetchurl {
-     url = "https://github.com/artisan-roaster-scope/artisan/releases/download/v${version}/${pname}-linux-${version}.AppImage";
--    hash = "sha256-Oe671eWyiQtddCZM8dydh/YldNRV7qmdA7lwQhE9sag=";
-+    hash = "sha256-KmjqM3gYpxxjEBaXjF5zvL8bgfgD8IKvAX0xYf29J48=";
-   };
- 
-   appimageContents = appimageTools.extract {
+```suggestion
+      genericName = "Balatro Mod Manager";
+```
+In this case, the generic name also needs to mention Balatro, as this mod manager isn't related to any other games. This attribute is for when an application has a completely unrelated name, like the example below:
+
+https://github.com/NixOS/nixpkgs/blob/1b541aa91a83222e79b231020eace56a4d921161/pkgs/development/tools/alloy/default.nix#L26-L27
