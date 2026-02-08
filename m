@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] invidious: 2.20250913.0 -> 2.20260207.0
-Date: Sun, 08 Feb 2026 23:43:26 +0000
-Message-ID: <488507.merged.1770594206@nixpkgs.nixlore.dev>
-In-Reply-To: <488507@nixpkgs.nixlore.dev>
-References: <488507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 17.1.2 -> 17.1.5
+Date: Sun, 08 Feb 2026 23:45:51 +0000
+Message-ID: <488447.merged.1770594351@nixpkgs.nixlore.dev>
+In-Reply-To: <488447@nixpkgs.nixlore.dev>
+References: <488447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488507
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488447
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 80c4bd1038920d540cb4617394d7b950eb989e7f.
+Merged into master as f6109244c8886417451099141af28823a114f648.
