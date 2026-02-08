@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrep: 1.48.3 -> 1.49.0
-Date: Sun, 08 Feb 2026 08:17:11 +0000
-Message-ID: <488241.r3769201705@nixpkgs.nixlore.dev>
-In-Reply-To: <488241@nixpkgs.nixlore.dev>
-References: <488241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifstate: 2.2.3 -> 2.2.4
+Date: Sun, 08 Feb 2026 08:21:20 +0000
+Message-ID: <488161.c3866511534@nixpkgs.nixlore.dev>
+In-Reply-To: <488161@nixpkgs.nixlore.dev>
+References: <488161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488241#pullrequestreview-3769201705
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488161#issuecomment-3866511534
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Backport conflicts are caused by #483216, waiting for that one to get backported in #488172
