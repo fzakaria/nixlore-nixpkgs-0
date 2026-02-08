@@ -1,31 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pretix: fix overriden stripe package build
-Date: Sun, 08 Feb 2026 13:21:21 +0000
-Message-ID: <488331.patch.948d221c37b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.scspell: 2.3 -> 2.3.0-unstable-2025-04-06
+Date: Sun, 08 Feb 2026 13:21:22 +0000
+Message-ID: <488331.patch.11b9f64ea4af@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/948d221c37b451bba1fd64923e594e7b9ed985f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/11b9f64ea4af30c4415c675d8c03a27b7a4512e5
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build with python314.
 ---
- pkgs/by-name/pr/pretix/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/scspell/default.nix            | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 38c172057e2a..bd247161b4a7 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -35,6 +35,8 @@ let
-           inherit version;
-           hash = "sha256-hOXkMINaSwzU/SpXzjhTJp0ds0OREc2mtu11LjSc9KE=";
-         };
-+
-+        build-system = with self; [ setuptools ];
-       };
+diff --git a/pkgs/development/python-modules/scspell/default.nix b/pkgs/development/python-modules/scspell/default.nix
+index 4d85c77e9a92..79483166de88 100644
+--- a/pkgs/development/python-modules/scspell/default.nix
++++ b/pkgs/development/python-modules/scspell/default.nix
+@@ -2,35 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pyxdg,
+   setuptools,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
  
-       pretix = self.toPythonModule pretix;
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "scspell";
+-  version = "2.3";
++  version = "2.3.0-unstable-2025-04-06";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "myint";
+     repo = "scspell";
+-    tag = "v${version}";
+-    hash = "sha256-XiUdz+uHOJlqo+TWd1V/PvzkGJ2kPXzJJSe5Smfdgec=";
++    rev = "df550351f255c572c1a74852d233c83bbfbd49fb"; # Switch back to tag and remove preVersionCheck next release
++    hash = "sha256-mqU7Z6MluHTVYJ8fFbnN0OMWKjQFglD34YRnmJSE/jQ=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    pyxdg
+-  ];
+-
+   nativeCheckInputs = [
+     versionCheckHook
+     writableTmpDirAsHomeHook
+   ];
+ 
++  preVersionCheck = "export version=2.3";
++
+   pythonImportsCheck = [ "scspell" ];
+ 
+   meta = {
