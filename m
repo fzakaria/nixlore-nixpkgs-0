@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] primesieve: 12.12 -> 12.13
-Date: Sun, 08 Feb 2026 09:58:05 +0000
-Message-ID: <488267.patch.70552073fc20@nixpkgs.nixlore.dev>
-In-Reply-To: <488267@nixpkgs.nixlore.dev>
-References: <488267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.boschshcpy: 0.2.107 -> 0.2.109
+Date: Sun, 08 Feb 2026 10:00:01 +0000
+Message-ID: <488266.c3866857086@nixpkgs.nixlore.dev>
+In-Reply-To: <488266@nixpkgs.nixlore.dev>
+References: <488266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488267/commits/70552073fc20021e2d6df7ddfdc85117c2ad56a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488266#issuecomment-3866857086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/primesieve/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/primesieve/package.nix b/pkgs/by-name/pr/primesieve/package.nix
-index b4d24f891a32..a275167e425a 100644
---- a/pkgs/by-name/pr/primesieve/package.nix
-+++ b/pkgs/by-name/pr/primesieve/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "primesieve";
--  version = "12.12";
-+  version = "12.13";
- 
-   src = fetchFromGitHub {
-     owner = "kimwalisch";
-     repo = "primesieve";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6cYQDQ7lbs0zqLAO/aBIGw47idFaz9VVSm3nqGLDTAM=";
-+    hash = "sha256-BO+hhTSF2KdkC8ctwHZQQeI/biF1yEDyR4lCi4QOB/I=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488266`
+Commit: `d927e23ac4bef3db74bfd4659f8353d3fc6018bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.boschshcpy
+- python313Packages.boschshcpy.dist
+- python314Packages.boschshcpy
+- python314Packages.boschshcpy.dist
+- tests.home-assistant-component-tests.bosch_shc
