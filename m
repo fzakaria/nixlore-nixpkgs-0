@@ -1,31 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.slip10: drop ecdsa from inputs
+Subject: [PATCH 1/1] phpExtensions.luasandbox: 4.1.2 -> 4.1.3
 Date: Sun, 08 Feb 2026 08:49:51 +0000
-Message-ID: <488251.patch.e84208280140@nixpkgs.nixlore.dev>
-In-Reply-To: <488251@nixpkgs.nixlore.dev>
-References: <488251@nixpkgs.nixlore.dev>
+Message-ID: <488252.patch.b90077433f2a@nixpkgs.nixlore.dev>
+In-Reply-To: <488252@nixpkgs.nixlore.dev>
+References: <488252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488251/commits/e84208280140e5879816e8400c0f78eb07492def
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488252/commits/b90077433f2a9c9ab833024dc8741378cef135a6
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 078273222e0d2d9454fad3c6bf0d83ccfe0980f5)
+(cherry picked from commit fde6ec3ce18a05651de1fb1e8880a4204647dfb4)
 ---
- pkgs/development/python-modules/slip10/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/php-packages/luasandbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slip10/default.nix b/pkgs/development/python-modules/slip10/default.nix
-index 556919bfc9fb..dad9b34b25fe 100644
---- a/pkgs/development/python-modules/slip10/default.nix
-+++ b/pkgs/development/python-modules/slip10/default.nix
-@@ -5,7 +5,6 @@
-   poetry-core,
-   base58,
-   cryptography,
--  ecdsa,
- }:
+diff --git a/pkgs/development/php-packages/luasandbox/default.nix b/pkgs/development/php-packages/luasandbox/default.nix
+index c6b436c8cf8a..1f6e937e5459 100644
+--- a/pkgs/development/php-packages/luasandbox/default.nix
++++ b/pkgs/development/php-packages/luasandbox/default.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
+ buildPecl rec {
+   pname = "luasandbox";
+-  version = "4.1.2";
++  version = "4.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wikimedia";
+     repo = "mediawiki-php-luasandbox";
+     tag = version;
+-    hash = "sha256-HWObytoHBvxF9+QC62yJfi6MuHOOXFbSNkhuz5zWPCY=";
++    hash = "sha256-YQ7mxrAjtpYCThy0UPHlB0bkf86qpKqXxH4XV0hB+YU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
