@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yourkit-java: 2025.9-b161 -> 2025.9-b175
-Date: Sun, 01 Feb 2026 23:10:54 +0000
-Message-ID: <474552.merged.1769987454@nixpkgs.nixlore.dev>
-In-Reply-To: <474552@nixpkgs.nixlore.dev>
-References: <474552@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hledger_1.50.2_=E2=86=92_1.51.1?=
+Date: Sun, 08 Feb 2026 11:56:35 +0000
+Message-ID: <474541.closed.1770551795@nixpkgs.nixlore.dev>
+In-Reply-To: <474541@nixpkgs.nixlore.dev>
+References: <474541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474552
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/474541
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7061b58e9dc751604da9c0bdc36d0e8cf460992a.
+Closed.
