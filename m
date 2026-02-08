@@ -1,31 +1,163 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/52] doc/release-notes: mention mate scope
-Date: Sun, 08 Feb 2026 21:25:36 +0000
-Message-ID: <488488.patch.f9d53a87265f@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/52] mate.{base,extra}Packages: drop
+Date: Sun, 08 Feb 2026 21:25:37 +0000
+Message-ID: <488488.patch.5dc27a087f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/f9d53a87265f1728590b546ec106293dd9cc1825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/5dc27a087f6d80e51dcb1a2198fee54edfbd3945
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Moved to nixos module.
 ---
- nixos/doc/manual/release-notes/rl-2605.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ .../services/x11/desktop-managers/mate.nix    | 70 ++++++++++++++-----
+ pkgs/desktops/mate/default.nix                | 44 +-----------
+ 2 files changed, 55 insertions(+), 59 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2605.section.md b/nixos/doc/manual/release-notes/rl-2605.section.md
-index 2396dcef6fa3..a457c53e84e5 100644
---- a/nixos/doc/manual/release-notes/rl-2605.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2605.section.md
-@@ -94,6 +94,8 @@ of pulling the upstream container image from Docker Hub. If you want the old beh
+diff --git a/nixos/modules/services/x11/desktop-managers/mate.nix b/nixos/modules/services/x11/desktop-managers/mate.nix
+index 2e658cb83c66..764e903cc2c5 100644
+--- a/nixos/modules/services/x11/desktop-managers/mate.nix
++++ b/nixos/modules/services/x11/desktop-managers/mate.nix
+@@ -70,24 +70,58 @@ in
+       # Debugging
+       environment.sessionVariables.MATE_SESSION_DEBUG = mkIf cfg.debug "1";
  
- - `services.desktopManager.gnome` no longer installs the Geary e-mail client since it is not part of the GNOME [core applications](https://apps.gnome.org/) list. Geary's position in the default favorite apps section has been replaced by GNOME Text Editor. To keep it installed, add `programs.geary.enable = true;` to your configuration.
- 
-+- MATE packages have been moved to top level (e.g. if you previously added `pkgs.mate.caja` to `environment.systemPackages`, you will need to change it to `pkgs.caja`).
+-      environment.systemPackages = utils.removePackagesByName (
+-        pkgs.mate.basePackages
+-        ++ pkgs.mate.extraPackages
+-        ++ [
+-          (pkgs.caja-with-extensions.override {
+-            extensions = cfg.extraCajaExtensions;
+-          })
+-          (pkgs.mate-panel-with-applets.override {
+-            applets = cfg.extraPanelApplets;
+-          })
+-          pkgs.desktop-file-utils
+-          pkgs.glib
+-          pkgs.gtk3.out
+-          pkgs.shared-mime-info
+-          pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+-          pkgs.yelp # for 'Contents' in 'Help' menus
+-        ]
+-      ) config.environment.mate.excludePackages;
++      environment.systemPackages = utils.removePackagesByName (with pkgs; [
++        # Base packages.
++        libmatekbd
++        libmatemixer
++        libmateweather
++        marco
++        mate-common
++        mate-control-center
++        mate-desktop
++        mate-icon-theme
++        mate-menus
++        mate-notification-daemon
++        mate-polkit
++        mate-session-manager
++        mate-settings-daemon
++        mate-settings-daemon-wrapped
++        mate-themes
 +
- - `walker` has been updated to 2.0.0+, which is a complete rewrite in rust.
++        # Extra packages.
++        atril
++        caja-extensions # for caja-sendto
++        engrampa
++        eom
++        mate-applets
++        mate-backgrounds
++        mate-calc
++        mate-indicator-applet
++        mate-media
++        mate-netbook
++        mate-power-manager
++        mate-screensaver
++        mate-system-monitor
++        mate-terminal
++        mate-user-guide
++        # mate-user-share
++        mate-utils
++        mozo
++        pluma
++
++        (caja-with-extensions.override {
++          extensions = cfg.extraCajaExtensions;
++        })
++        (mate-panel-with-applets.override {
++          applets = cfg.extraPanelApplets;
++        })
++        desktop-file-utils
++        glib
++        gtk3.out
++        shared-mime-info
++        xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
++        yelp # for 'Contents' in 'Help' menus
++      ]) config.environment.mate.excludePackages;
  
-   It now requires a running `elephant` application launcher backend service, which can be enabled using the new `services.elephpant.enable`.
+       programs.dconf.enable = true;
+       # Shell integration for VTE terminals
+diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
+index f4b59506712f..7d4ab54139a9 100644
+--- a/pkgs/desktops/mate/default.nix
++++ b/pkgs/desktops/mate/default.nix
+@@ -21,47 +21,6 @@ let
+           url = if url == null then "https://git.mate-desktop.org/${pname}" else url;
+         };
+ 
+-      # Caja and mate-panel are managed in NixOS module.
+-      basePackages = with pkgs; [
+-        libmatekbd
+-        libmatemixer
+-        libmateweather
+-        marco
+-        mate-common
+-        mate-control-center
+-        mate-desktop
+-        mate-icon-theme
+-        mate-menus
+-        mate-notification-daemon
+-        mate-polkit
+-        mate-session-manager
+-        mate-settings-daemon
+-        mate-settings-daemon-wrapped
+-        mate-themes
+-      ];
+-
+-      extraPackages = with pkgs; [
+-        atril
+-        caja-extensions # for caja-sendto
+-        engrampa
+-        eom
+-        mate-applets
+-        mate-backgrounds
+-        mate-calc
+-        mate-indicator-applet
+-        mate-media
+-        mate-netbook
+-        mate-power-manager
+-        mate-screensaver
+-        mate-system-monitor
+-        mate-terminal
+-        mate-user-guide
+-        # mate-user-share
+-        mate-utils
+-        mozo
+-        pluma
+-      ];
+-
+       cajaExtensions = [ pkgs.caja-extensions ];
+ 
+       panelApplets = with pkgs; [
+@@ -79,6 +38,9 @@ let
+ in
+ lib.makeScope pkgs.newScope packages
+ // lib.optionalAttrs config.allowAliases {
++  basePackages = throw "‘mate.basePackages’ was removed. Please list the packages you need explicitly"; # Added on 2026-02-14
++  extraPackages = throw "‘mate.extraPackages’ was removed. Please list the packages you need explicitly"; # Added on 2026-02-14
++
+   atril = lib.warnOnInstantiate "‘mate.atril’ was moved to top-level. Please use ‘pkgs.atril’ directly" pkgs.atril; # Added on 2026-02-08
+   engrampa = lib.warnOnInstantiate "‘mate.engrampa’ was moved to top-level. Please use ‘pkgs.engrampa’ directly" pkgs.engrampa; # Added on 2026-02-08
+   eom = lib.warnOnInstantiate "‘mate.eom’ was moved to top-level. Please use ‘pkgs.eom’ directly" pkgs.eom; # Added on 2026-02-08
