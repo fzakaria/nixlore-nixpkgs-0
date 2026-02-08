@@ -1,190 +1,228 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/52] mate.mate-themes: move to top-level
-Date: Sun, 08 Feb 2026 21:25:18 +0000
-Message-ID: <488488.patch.c1714be4674f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/52] mate.mate-tweak: move to top-level
+Date: Sun, 08 Feb 2026 21:25:19 +0000
+Message-ID: <488488.patch.536e81d90ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/c1714be4674f80d60235c7dc8e2cafa241ab957f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/536e81d90ffa09ca3b0f48b19a89f32eff72e97e
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mate-themes/package.nix    | 69 ++++++++++++++++++++++
- pkgs/desktops/mate/default.nix             |  2 +-
- pkgs/desktops/mate/mate-themes/default.nix | 69 ----------------------
- 3 files changed, 70 insertions(+), 70 deletions(-)
- create mode 100644 pkgs/by-name/ma/mate-themes/package.nix
- delete mode 100644 pkgs/desktops/mate/mate-themes/default.nix
+ pkgs/by-name/ma/mate-tweak/package.nix    | 88 +++++++++++++++++++++++
+ pkgs/desktops/mate/default.nix            |  2 +-
+ pkgs/desktops/mate/mate-tweak/default.nix | 88 -----------------------
+ 3 files changed, 89 insertions(+), 89 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mate-tweak/package.nix
+ delete mode 100644 pkgs/desktops/mate/mate-tweak/default.nix
 
-diff --git a/pkgs/by-name/ma/mate-themes/package.nix b/pkgs/by-name/ma/mate-themes/package.nix
+diff --git a/pkgs/by-name/ma/mate-tweak/package.nix b/pkgs/by-name/ma/mate-tweak/package.nix
 new file mode 100644
-index 000000000000..f5b5faa2010a
+index 000000000000..f7225cf363d0
 --- /dev/null
-+++ b/pkgs/by-name/ma/mate-themes/package.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/by-name/ma/mate-tweak/package.nix
+@@ -0,0 +1,88 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  gettext,
-+  mate-icon-theme,
-+  gtk2,
++  fetchFromGitHub,
++  python3Packages,
++  intltool,
++  mate,
++  libnotify,
 +  gtk3,
-+  gtk_engines,
-+  gtk-engine-murrine,
 +  gdk-pixbuf,
-+  librsvg,
++  gobject-introspection,
++  wrapGAppsHook3,
++  glib,
 +  gitUpdater,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mate-themes";
-+  version = "3.22.26";
++python3Packages.buildPythonApplication rec {
++  pname = "mate-tweak";
++  version = "22.10.0";
++  format = "setuptools";
 +
-+  src = fetchurl {
-+    url = "https://pub.mate-desktop.org/releases/themes/${lib.versions.majorMinor finalAttrs.version}/mate-themes-${finalAttrs.version}.tar.xz";
-+    sha256 = "Ik6J02TrO3Pxz3VtBUlKmEIak8v1Q0miyF/GB+t1Xtc=";
++  src = fetchFromGitHub {
++    owner = "ubuntu-mate";
++    repo = "mate-tweak";
++    rev = version;
++    sha256 = "emeNgCzMhHMeLOyUkXe+8OzQMEWuwNdD4xkGXIFgbh4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    pkg-config
-+    gettext
-+    gtk3
++    wrapGAppsHook3
++    intltool
++    python3Packages.distutils-extra
++    gobject-introspection
 +  ];
 +
 +  buildInputs = [
-+    mate-icon-theme
-+    gtk2
-+    gtk_engines
++    gtk3
 +    gdk-pixbuf
-+    librsvg
++    libnotify
++    glib
++    mate.mate-applets
++    mate.mate-panel
++    mate.marco
++    mate.libmatekbd
++    mate.mate-session-manager
 +  ];
 +
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
++  propagatedBuildInputs = with python3Packages; [
++    distro
++    pygobject3
++    psutil
++    setproctitle
 +  ];
 +
-+  dontDropIconThemeCache = true;
++  strictDeps = false;
 +
-+  postInstall = ''
-+    gtk-update-icon-cache "$out"/share/icons/ContrastHigh
++  dontWrapGApps = true;
++
++  postPatch = ''
++    # mate-tweak hardcodes absolute paths everywhere. Nuke from orbit.
++    find . -type f -exec sed -i \
++      -e s,/usr/lib/mate-tweak,$out/lib/mate-tweak,g \
++      {} +
++
++    sed -i 's,{prefix}/,,g' setup.py
 +  '';
 +
-+  enableParallelBuilding = true;
++  # Arguments to be passed to `makeWrapper`, only used by buildPython*
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
 +
-+  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-themes";
-+    odd-unstable = true;
-+    rev-prefix = "v";
-+  };
++  postFixup = ''
++    for i in bin/.mate-tweak-wrapped lib/mate-tweak/mate-tweak-helper; do
++      sed -i "s,usr,run/current-system/sw,g" $out/$i
++    done
++  '';
++
++  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "Set of themes from MATE";
-+    homepage = "https://mate-desktop.org";
-+    license = with lib.licenses; [
-+      lgpl21Plus
-+      lgpl3Only
-+      gpl3Plus
-+    ];
-+    platforms = lib.platforms.unix;
++    description = "Tweak tool for the MATE Desktop";
++    homepage = "https://github.com/ubuntu-mate/mate-tweak";
++    changelog = "https://github.com/ubuntu-mate/mate-tweak/releases/tag/${version}";
++    license = [ lib.licenses.gpl2Plus ];
++    platforms = lib.platforms.linux;
 +    teams = [ lib.teams.mate ];
 +  };
-+})
++}
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 156ab7ca2cf4..6c42706b5c28 100644
+index 6c42706b5c28..466d74abddaf 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
 @@ -30,7 +30,6 @@ let
        mate-settings-daemon = callPackage ./mate-settings-daemon { };
        mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
  
--      mate-themes = callPackage ./mate-themes { };
-       mate-tweak = callPackage ./mate-tweak { };
+-      mate-tweak = callPackage ./mate-tweak { };
        mate-user-guide = callPackage ./mate-user-guide { };
        mate-user-share = callPackage ./mate-user-share { };
+       mate-utils = callPackage ./mate-utils { };
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   mate-session-manager = lib.warnOnInstantiate "‘mate.mate-session-manager’ was moved to top-level. Please use ‘pkgs.mate-session-manager’ directly" pkgs.mate-session-manager; # Added on 2026-02-08
    mate-system-monitor = lib.warnOnInstantiate "‘mate.mate-system-monitor’ was moved to top-level. Please use ‘pkgs.mate-system-monitor’ directly" pkgs.mate-system-monitor; # Added on 2026-02-08
    mate-terminal = lib.warnOnInstantiate "‘mate.mate-terminal’ was moved to top-level. Please use ‘pkgs.mate-terminal’ directly" pkgs.mate-terminal; # Added on 2026-02-08
-+  mate-themes = lib.warnOnInstantiate "‘mate.mate-themes’ was moved to top-level. Please use ‘pkgs.mate-themes’ directly" pkgs.mate-themes; # Added on 2026-02-08
+   mate-themes = lib.warnOnInstantiate "‘mate.mate-themes’ was moved to top-level. Please use ‘pkgs.mate-themes’ directly" pkgs.mate-themes; # Added on 2026-02-08
++  mate-tweak = lib.warnOnInstantiate "‘mate.mate-tweak’ was moved to top-level. Please use ‘pkgs.mate-tweak’ directly" pkgs.mate-tweak; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/mate-themes/default.nix b/pkgs/desktops/mate/mate-themes/default.nix
+diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
 deleted file mode 100644
-index f5b5faa2010a..000000000000
---- a/pkgs/desktops/mate/mate-themes/default.nix
+index f7225cf363d0..000000000000
+--- a/pkgs/desktops/mate/mate-tweak/default.nix
 +++ /dev/null
-@@ -1,69 +0,0 @@
+@@ -1,88 +0,0 @@
 -{
 -  lib,
--  stdenv,
--  fetchurl,
--  pkg-config,
--  gettext,
--  mate-icon-theme,
--  gtk2,
+-  fetchFromGitHub,
+-  python3Packages,
+-  intltool,
+-  mate,
+-  libnotify,
 -  gtk3,
--  gtk_engines,
--  gtk-engine-murrine,
 -  gdk-pixbuf,
--  librsvg,
+-  gobject-introspection,
+-  wrapGAppsHook3,
+-  glib,
 -  gitUpdater,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "mate-themes";
--  version = "3.22.26";
+-python3Packages.buildPythonApplication rec {
+-  pname = "mate-tweak";
+-  version = "22.10.0";
+-  format = "setuptools";
 -
--  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/themes/${lib.versions.majorMinor finalAttrs.version}/mate-themes-${finalAttrs.version}.tar.xz";
--    sha256 = "Ik6J02TrO3Pxz3VtBUlKmEIak8v1Q0miyF/GB+t1Xtc=";
+-  src = fetchFromGitHub {
+-    owner = "ubuntu-mate";
+-    repo = "mate-tweak";
+-    rev = version;
+-    sha256 = "emeNgCzMhHMeLOyUkXe+8OzQMEWuwNdD4xkGXIFgbh4=";
 -  };
 -
 -  nativeBuildInputs = [
--    pkg-config
--    gettext
--    gtk3
+-    wrapGAppsHook3
+-    intltool
+-    python3Packages.distutils-extra
+-    gobject-introspection
 -  ];
 -
 -  buildInputs = [
--    mate-icon-theme
--    gtk2
--    gtk_engines
+-    gtk3
 -    gdk-pixbuf
--    librsvg
+-    libnotify
+-    glib
+-    mate.mate-applets
+-    mate.mate-panel
+-    mate.marco
+-    mate.libmatekbd
+-    mate.mate-session-manager
 -  ];
 -
--  propagatedUserEnvPkgs = [
--    gtk-engine-murrine
+-  propagatedBuildInputs = with python3Packages; [
+-    distro
+-    pygobject3
+-    psutil
+-    setproctitle
 -  ];
 -
--  dontDropIconThemeCache = true;
+-  strictDeps = false;
 -
--  postInstall = ''
--    gtk-update-icon-cache "$out"/share/icons/ContrastHigh
+-  dontWrapGApps = true;
+-
+-  postPatch = ''
+-    # mate-tweak hardcodes absolute paths everywhere. Nuke from orbit.
+-    find . -type f -exec sed -i \
+-      -e s,/usr/lib/mate-tweak,$out/lib/mate-tweak,g \
+-      {} +
+-
+-    sed -i 's,{prefix}/,,g' setup.py
 -  '';
 -
--  enableParallelBuilding = true;
+-  # Arguments to be passed to `makeWrapper`, only used by buildPython*
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
 -
--  passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/mate-themes";
--    odd-unstable = true;
--    rev-prefix = "v";
--  };
+-  postFixup = ''
+-    for i in bin/.mate-tweak-wrapped lib/mate-tweak/mate-tweak-helper; do
+-      sed -i "s,usr,run/current-system/sw,g" $out/$i
+-    done
+-  '';
+-
+-  passthru.updateScript = gitUpdater { };
 -
 -  meta = {
--    description = "Set of themes from MATE";
--    homepage = "https://mate-desktop.org";
--    license = with lib.licenses; [
--      lgpl21Plus
--      lgpl3Only
--      gpl3Plus
--    ];
--    platforms = lib.platforms.unix;
+-    description = "Tweak tool for the MATE Desktop";
+-    homepage = "https://github.com/ubuntu-mate/mate-tweak";
+-    changelog = "https://github.com/ubuntu-mate/mate-tweak/releases/tag/${version}";
+-    license = [ lib.licenses.gpl2Plus ];
+-    platforms = lib.platforms.linux;
 -    teams = [ lib.teams.mate ];
 -  };
--})
+-}
