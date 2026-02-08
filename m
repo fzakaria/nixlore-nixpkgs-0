@@ -1,48 +1,123 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amb-plugins: rename from AMB-plugins
-Date: Sun, 08 Feb 2026 14:31:26 +0000
-Message-ID: <488357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amb-plugins: rename from AMB-plugins
+Date: Sun, 08 Feb 2026 14:31:27 +0000
+Message-ID: <488357.patch.65fd7c5ee29a@nixpkgs.nixlore.dev>
+In-Reply-To: <488357@nixpkgs.nixlore.dev>
+References: <488357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488357/commits/65fd7c5ee29afa4d660a027bbd70275843f16935
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 rename to lowercase to fit package naming conventions
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488357
-base-commit: cb2a661a40c49a943e0ce51f36d6fdf959aa7783
+ pkgs/by-name/am/AMB-plugins/package.nix | 38 -------------------------
+ pkgs/by-name/am/amb-plugins/package.nix | 38 +++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix              |  1 +
+ 3 files changed, 39 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/by-name/am/AMB-plugins/package.nix
+ create mode 100644 pkgs/by-name/am/amb-plugins/package.nix
+
+diff --git a/pkgs/by-name/am/AMB-plugins/package.nix b/pkgs/by-name/am/AMB-plugins/package.nix
+deleted file mode 100644
+index 83858d68f9d3..000000000000
+--- a/pkgs/by-name/am/AMB-plugins/package.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  ladspaH,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "AMB-plugins";
+-  version = "0.8.1";
+-  src = fetchurl {
+-    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/AMB-plugins-${finalAttrs.version}.tar.bz2";
+-    sha256 = "0x4blm4visjqj0ndqr0cg776v3b7lvplpc8cgi9n51llhavn0jpl";
+-  };
+-
+-  buildInputs = [ ladspaH ];
+-
+-  patchPhase = ''
+-    sed -i 's@/usr/bin/install@install@g' Makefile
+-    sed -i 's@/bin/rm@rm@g' Makefile
+-    sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
+-    sed -i 's@g++@$(CXX)@g' Makefile
+-  '';
+-
+-  preInstall = "mkdir -p $out/lib/ladspa";
+-
+-  meta = {
+-    description = "Set of ambisonics ladspa plugins";
+-    longDescription = ''
+-      Mono and stereo to B-format panning, horizontal rotator, square, hexagon and cube decoders.
+-    '';
+-    version = finalAttrs.version;
+-    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/am/amb-plugins/package.nix b/pkgs/by-name/am/amb-plugins/package.nix
+new file mode 100644
+index 000000000000..92d34e51fe98
+--- /dev/null
++++ b/pkgs/by-name/am/amb-plugins/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  ladspaH,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "amb-plugins";
++  version = "0.8.1";
++  src = fetchurl {
++    url = "http://kokkinizita.linuxaudio.org/linuxaudio/downloads/AMB-plugins-${finalAttrs.version}.tar.bz2";
++    sha256 = "0x4blm4visjqj0ndqr0cg776v3b7lvplpc8cgi9n51llhavn0jpl";
++  };
++
++  buildInputs = [ ladspaH ];
++
++  patchPhase = ''
++    sed -i 's@/usr/bin/install@install@g' Makefile
++    sed -i 's@/bin/rm@rm@g' Makefile
++    sed -i 's@/usr/lib/ladspa@$(out)/lib/ladspa@g' Makefile
++    sed -i 's@g++@$(CXX)@g' Makefile
++  '';
++
++  preInstall = "mkdir -p $out/lib/ladspa";
++
++  meta = {
++    description = "Set of ambisonics ladspa plugins";
++    longDescription = ''
++      Mono and stereo to B-format panning, horizontal rotator, square, hexagon and cube decoders.
++    '';
++    version = finalAttrs.version;
++    homepage = "http://kokkinizita.linuxaudio.org/linuxaudio/ladspa/index.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 45239bd1f633..321b43f5997d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -281,6 +281,7 @@ mapAliases {
+   akkoma-frontends.akkoma-fe = throw "'akkoma-frontends.akkoma-fe' has been renamed to/replaced by 'akkoma-fe'"; # Converted to throw 2025-10-27
+   amazon-ecs-cli = throw "'amazon-ecs-cli' has been removed due to being unmaintained upstream"; # Added 2026-01-19
+   amazon-qldb-shell = throw "'amazon-qldb-shell' has been removed due to being unmaintained upstream"; # Added 2025-07-30
++  AMB-plugins = amb-plugins; # Added 2026-02-08
+   amdvlk = throw "'amdvlk' has been removed since it was deprecated by AMD. Its replacement, RADV, is enabled by default."; # Added 2025-09-20
+   ams-lv2 = throw "'ams-lv2' has been removed due to being archived upstream."; # Added 2025-10-26
+   android-udev-rules = throw "'android-udev-rules' has been removed due to being superseded by built-in systemd uaccess rules."; # Added 2025-10-21
