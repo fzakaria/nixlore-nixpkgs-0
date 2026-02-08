@@ -1,55 +1,73 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3.pkgs.requests-ratelimiter: 0.7.0 -> 0.8.0
-Date: Sun, 08 Feb 2026 08:09:53 +0000
-Message-ID: <488243.patch.83c868c860d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3.pkgs.pyrate-limiter_2: init at 2.10.0
+Date: Sun, 08 Feb 2026 08:09:54 +0000
+Message-ID: <488243.patch.4731e2e2734c@nixpkgs.nixlore.dev>
 In-Reply-To: <488243@nixpkgs.nixlore.dev>
 References: <488243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488243/commits/83c868c860d5c64b6d860b8f66cddb3ac77a1fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488243/commits/4731e2e2734cb64706bcdfe9b203220d54afc890
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/JWCook/requests-ratelimiter/compare/v0.7.0...v0.8.0
-
-Changelog: https://github.com/JWCook/requests-ratelimiter/blob/refs/tags/v0.8.0/HISTORY.md
 ---
- .../python-modules/requests-ratelimiter/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../pyrate-limiter_2/default.nix              | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrate-limiter_2/default.nix
 
-diff --git a/pkgs/development/python-modules/requests-ratelimiter/default.nix b/pkgs/development/python-modules/requests-ratelimiter/default.nix
-index 7b54cbdb4a19..d945b9c869af 100644
---- a/pkgs/development/python-modules/requests-ratelimiter/default.nix
-+++ b/pkgs/development/python-modules/requests-ratelimiter/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-   pyrate-limiter,
-   pytestCheckHook,
-   requests-mock,
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/development/python-modules/pyrate-limiter_2/default.nix b/pkgs/development/python-modules/pyrate-limiter_2/default.nix
+new file mode 100644
+index 000000000000..ebfafeb6176f
+--- /dev/null
++++ b/pkgs/development/python-modules/pyrate-limiter_2/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pyrate-limiter";
++  # nixpkgs-update: no auto update
++  version = "2.10.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "vutran1710";
++    repo = "PyrateLimiter";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CPusPeyTS+QyWiMHsU0ii9ZxPuizsqv0wQy3uicrDw0=";
++  };
++
++  build-system = [ poetry-core ];
++
++  pythonImportsCheck = [ "pyrate_limiter" ];
++
++  passthru.skipBulkUpdate = true;
++
++  meta = {
++    description = "Python Rate-Limiter using Leaky-Bucket Algorimth Family";
++    homepage = "https://github.com/vutran1710/PyrateLimiter";
++    changelog = "https://github.com/vutran1710/PyrateLimiter/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ doronbehar ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5ec00f4bb2a6..a8274ac1acf0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14513,6 +14513,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "requests-ratelimiter";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
+   pyrate-limiter = callPackage ../development/python-modules/pyrate-limiter { };
  
-   src = fetchFromGitHub {
-     owner = "JWCook";
-     repo = "requests-ratelimiter";
-     tag = "v${version}";
--    hash = "sha256-DS4BzS8AD4axniyV6jVYXWZ6cQLvMPp8tdGoBhYu51o=";
-+    hash = "sha256-/fyZ+fjboAw97FPI6TgcjHRUAJbdNomvh7xJqTrTmuY=";
-   };
++  pyrate-limiter_2 = callPackage ../development/python-modules/pyrate-limiter_2 { };
++
+   pyrdfa3 = callPackage ../development/python-modules/pyrdfa3 { };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     pyrate-limiter
+   pyre-extensions = callPackage ../development/python-modules/pyre-extensions { };
