@@ -1,228 +1,160 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/52] mate.mate-tweak: move to top-level
-Date: Sun, 08 Feb 2026 21:25:19 +0000
-Message-ID: <488488.patch.536e81d90ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/52] mate.mate-user-guide: move to top-level
+Date: Sun, 08 Feb 2026 21:25:20 +0000
+Message-ID: <488488.patch.ae610270b0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/536e81d90ffa09ca3b0f48b19a89f32eff72e97e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/ae610270b0a83e282028801b5b755d54273622ab
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mate-tweak/package.nix    | 88 +++++++++++++++++++++++
- pkgs/desktops/mate/default.nix            |  2 +-
- pkgs/desktops/mate/mate-tweak/default.nix | 88 -----------------------
- 3 files changed, 89 insertions(+), 89 deletions(-)
- create mode 100644 pkgs/by-name/ma/mate-tweak/package.nix
- delete mode 100644 pkgs/desktops/mate/mate-tweak/default.nix
+ pkgs/by-name/ma/mate-user-guide/package.nix   | 54 +++++++++++++++++++
+ pkgs/desktops/mate/default.nix                |  2 +-
+ .../desktops/mate/mate-user-guide/default.nix | 54 -------------------
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mate-user-guide/package.nix
+ delete mode 100644 pkgs/desktops/mate/mate-user-guide/default.nix
 
-diff --git a/pkgs/by-name/ma/mate-tweak/package.nix b/pkgs/by-name/ma/mate-tweak/package.nix
+diff --git a/pkgs/by-name/ma/mate-user-guide/package.nix b/pkgs/by-name/ma/mate-user-guide/package.nix
 new file mode 100644
-index 000000000000..f7225cf363d0
+index 000000000000..35d3b97283d0
 --- /dev/null
-+++ b/pkgs/by-name/ma/mate-tweak/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/ma/mate-user-guide/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  intltool,
-+  mate,
-+  libnotify,
-+  gtk3,
-+  gdk-pixbuf,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  glib,
++  stdenv,
++  fetchurl,
++  gettext,
++  itstool,
++  libxml2,
++  yelp,
 +  gitUpdater,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "mate-tweak";
-+  version = "22.10.0";
-+  format = "setuptools";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mate-user-guide";
++  version = "1.28.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "ubuntu-mate";
-+    repo = "mate-tweak";
-+    rev = version;
-+    sha256 = "emeNgCzMhHMeLOyUkXe+8OzQMEWuwNdD4xkGXIFgbh4=";
++  src = fetchurl {
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-guide-${finalAttrs.version}.tar.xz";
++    sha256 = "U+8IFPUGVEYU7WGre+UiHMjTqfFPfvlpjJD+fkYBS54=";
 +  };
 +
 +  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    intltool
-+    python3Packages.distutils-extra
-+    gobject-introspection
++    itstool
++    gettext
++    libxml2
 +  ];
 +
 +  buildInputs = [
-+    gtk3
-+    gdk-pixbuf
-+    libnotify
-+    glib
-+    mate.mate-applets
-+    mate.mate-panel
-+    mate.marco
-+    mate.libmatekbd
-+    mate.mate-session-manager
++    yelp
 +  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    distro
-+    pygobject3
-+    psutil
-+    setproctitle
-+  ];
-+
-+  strictDeps = false;
-+
-+  dontWrapGApps = true;
 +
 +  postPatch = ''
-+    # mate-tweak hardcodes absolute paths everywhere. Nuke from orbit.
-+    find . -type f -exec sed -i \
-+      -e s,/usr/lib/mate-tweak,$out/lib/mate-tweak,g \
-+      {} +
-+
-+    sed -i 's,{prefix}/,,g' setup.py
++    substituteInPlace mate-user-guide.desktop.in.in \
++      --replace-fail "Exec=yelp" "Exec=${yelp}/bin/yelp"
 +  '';
 +
-+  # Arguments to be passed to `makeWrapper`, only used by buildPython*
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
++  enableParallelBuilding = true;
 +
-+  postFixup = ''
-+    for i in bin/.mate-tweak-wrapped lib/mate-tweak/mate-tweak-helper; do
-+      sed -i "s,usr,run/current-system/sw,g" $out/$i
-+    done
-+  '';
-+
-+  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = gitUpdater {
++    url = "https://git.mate-desktop.org/mate-user-guide";
++    odd-unstable = true;
++    rev-prefix = "v";
++  };
 +
 +  meta = {
-+    description = "Tweak tool for the MATE Desktop";
-+    homepage = "https://github.com/ubuntu-mate/mate-tweak";
-+    changelog = "https://github.com/ubuntu-mate/mate-tweak/releases/tag/${version}";
-+    license = [ lib.licenses.gpl2Plus ];
-+    platforms = lib.platforms.linux;
++    description = "MATE User Guide";
++    homepage = "https://mate-desktop.org";
++    license = with lib.licenses; [
++      gpl2Plus
++      fdl11Plus
++    ];
++    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.mate ];
 +  };
-+}
++})
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index 6c42706b5c28..466d74abddaf 100644
+index 466d74abddaf..fedd6a7d5628 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
 @@ -30,7 +30,6 @@ let
        mate-settings-daemon = callPackage ./mate-settings-daemon { };
        mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
  
--      mate-tweak = callPackage ./mate-tweak { };
-       mate-user-guide = callPackage ./mate-user-guide { };
+-      mate-user-guide = callPackage ./mate-user-guide { };
        mate-user-share = callPackage ./mate-user-share { };
        mate-utils = callPackage ./mate-utils { };
+       mate-wayland-session = callPackage ./mate-wayland-session { };
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   mate-system-monitor = lib.warnOnInstantiate "‘mate.mate-system-monitor’ was moved to top-level. Please use ‘pkgs.mate-system-monitor’ directly" pkgs.mate-system-monitor; # Added on 2026-02-08
    mate-terminal = lib.warnOnInstantiate "‘mate.mate-terminal’ was moved to top-level. Please use ‘pkgs.mate-terminal’ directly" pkgs.mate-terminal; # Added on 2026-02-08
    mate-themes = lib.warnOnInstantiate "‘mate.mate-themes’ was moved to top-level. Please use ‘pkgs.mate-themes’ directly" pkgs.mate-themes; # Added on 2026-02-08
-+  mate-tweak = lib.warnOnInstantiate "‘mate.mate-tweak’ was moved to top-level. Please use ‘pkgs.mate-tweak’ directly" pkgs.mate-tweak; # Added on 2026-02-08
+   mate-tweak = lib.warnOnInstantiate "‘mate.mate-tweak’ was moved to top-level. Please use ‘pkgs.mate-tweak’ directly" pkgs.mate-tweak; # Added on 2026-02-08
++  mate-user-guide = lib.warnOnInstantiate "‘mate.mate-user-guide’ was moved to top-level. Please use ‘pkgs.mate-user-guide’ directly" pkgs.mate-user-guide; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
+diff --git a/pkgs/desktops/mate/mate-user-guide/default.nix b/pkgs/desktops/mate/mate-user-guide/default.nix
 deleted file mode 100644
-index f7225cf363d0..000000000000
---- a/pkgs/desktops/mate/mate-tweak/default.nix
+index 35d3b97283d0..000000000000
+--- a/pkgs/desktops/mate/mate-user-guide/default.nix
 +++ /dev/null
-@@ -1,88 +0,0 @@
+@@ -1,54 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
--  python3Packages,
--  intltool,
--  mate,
--  libnotify,
--  gtk3,
--  gdk-pixbuf,
--  gobject-introspection,
--  wrapGAppsHook3,
--  glib,
+-  stdenv,
+-  fetchurl,
+-  gettext,
+-  itstool,
+-  libxml2,
+-  yelp,
 -  gitUpdater,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "mate-tweak";
--  version = "22.10.0";
--  format = "setuptools";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "mate-user-guide";
+-  version = "1.28.0";
 -
--  src = fetchFromGitHub {
--    owner = "ubuntu-mate";
--    repo = "mate-tweak";
--    rev = version;
--    sha256 = "emeNgCzMhHMeLOyUkXe+8OzQMEWuwNdD4xkGXIFgbh4=";
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-user-guide-${finalAttrs.version}.tar.xz";
+-    sha256 = "U+8IFPUGVEYU7WGre+UiHMjTqfFPfvlpjJD+fkYBS54=";
 -  };
 -
 -  nativeBuildInputs = [
--    wrapGAppsHook3
--    intltool
--    python3Packages.distutils-extra
--    gobject-introspection
+-    itstool
+-    gettext
+-    libxml2
 -  ];
 -
 -  buildInputs = [
--    gtk3
--    gdk-pixbuf
--    libnotify
--    glib
--    mate.mate-applets
--    mate.mate-panel
--    mate.marco
--    mate.libmatekbd
--    mate.mate-session-manager
+-    yelp
 -  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    distro
--    pygobject3
--    psutil
--    setproctitle
--  ];
--
--  strictDeps = false;
--
--  dontWrapGApps = true;
 -
 -  postPatch = ''
--    # mate-tweak hardcodes absolute paths everywhere. Nuke from orbit.
--    find . -type f -exec sed -i \
--      -e s,/usr/lib/mate-tweak,$out/lib/mate-tweak,g \
--      {} +
--
--    sed -i 's,{prefix}/,,g' setup.py
+-    substituteInPlace mate-user-guide.desktop.in.in \
+-      --replace-fail "Exec=yelp" "Exec=${yelp}/bin/yelp"
 -  '';
 -
--  # Arguments to be passed to `makeWrapper`, only used by buildPython*
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--  '';
+-  enableParallelBuilding = true;
 -
--  postFixup = ''
--    for i in bin/.mate-tweak-wrapped lib/mate-tweak/mate-tweak-helper; do
--      sed -i "s,usr,run/current-system/sw,g" $out/$i
--    done
--  '';
--
--  passthru.updateScript = gitUpdater { };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://git.mate-desktop.org/mate-user-guide";
+-    odd-unstable = true;
+-    rev-prefix = "v";
+-  };
 -
 -  meta = {
--    description = "Tweak tool for the MATE Desktop";
--    homepage = "https://github.com/ubuntu-mate/mate-tweak";
--    changelog = "https://github.com/ubuntu-mate/mate-tweak/releases/tag/${version}";
--    license = [ lib.licenses.gpl2Plus ];
--    platforms = lib.platforms.linux;
+-    description = "MATE User Guide";
+-    homepage = "https://mate-desktop.org";
+-    license = with lib.licenses; [
+-      gpl2Plus
+-      fdl11Plus
+-    ];
+-    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.mate ];
 -  };
--}
+-})
