@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 1.0.6 -> 1.1.1
-Date: Sun, 08 Feb 2026 19:15:57 +0000
-Message-ID: <487954.merged.1770578157@nixpkgs.nixlore.dev>
-In-Reply-To: <487954@nixpkgs.nixlore.dev>
-References: <487954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Various: Move to Qt6
+Date: Sun, 08 Feb 2026 19:17:31 +0000
+Message-ID: <487941.merged.1770578251@nixpkgs.nixlore.dev>
+In-Reply-To: <487941@nixpkgs.nixlore.dev>
+References: <487941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487941
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e68224e98dbd000d24a0dd07d04bcb8d9f9efea.
+Merged into master as 01d7510264f258a4732dc543387ebbbf0987ab55.
