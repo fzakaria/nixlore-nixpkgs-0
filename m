@@ -1,27 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] altair: add darwin support
-Date: Thu, 05 Feb 2026 00:11:57 +0000
-Message-ID: <436155.rc2766494564@nixpkgs.nixlore.dev>
-In-Reply-To: <436155.rc2766412793@nixpkgs.nixlore.dev>
-References: <436155@nixpkgs.nixlore.dev> <436155.rc2766412793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] objection: init at 1.12.3
+Date: Sun, 08 Feb 2026 05:21:03 +0000
+Message-ID: <436279.rc2778592973@nixpkgs.nixlore.dev>
+In-Reply-To: <436279.patch.0d0230faad1c@nixpkgs.nixlore.dev>
+References: <436279@nixpkgs.nixlore.dev> <436279.patch.0d0230faad1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436155#discussion_r2766494564
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436279#discussion_r2778592973
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/altair/package.nix b/pkgs/by-name/al/altair/package.nix
-> @@ -1,42 +1,94 @@
+> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> +      kashw2
-> +    ];
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +  };
+> +  python3,
+> +  fetchPypi,
+> +  frida-tools,
+> +}:
 > +
-> +  appimageContents = appimageTools.extract {
-> +    inherit pname version;
-> +    src = sources.x86_64-linux;
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "objection";
+> +  version = "1.11.0";
 
-I've resolved this with a throwSystem call
+There's a new version [1.12.3](https://github.com/sensepost/objection/releases/tag/1.12.3)
