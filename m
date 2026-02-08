@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add millennium package
-Date: Sun, 08 Feb 2026 10:23:12 +0000
-Message-ID: <487045.rc2779095681@nixpkgs.nixlore.dev>
-In-Reply-To: <487045.rc2779081213@nixpkgs.nixlore.dev>
-References: <487045@nixpkgs.nixlore.dev> <487045.rc2779081213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.4.9.1 -> 1.5.0
+Date: Sun, 08 Feb 2026 10:43:27 +0000
+Message-ID: <486585.c3866986866@nixpkgs.nixlore.dev>
+In-Reply-To: <486585@nixpkgs.nixlore.dev>
+References: <486585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#discussion_r2779095681
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486585#issuecomment-3866986866
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
-> @@ -52,6 +33,110 @@ stdenv.mkDerivation {
-> [...]
-> +
-> +  cmakeGenerator = "Ninja";
-> +  cmakeBuildType = "Release";
-> +  enableParallelBuilding = true;
-> +
-> +  cmakeFlags = [
-> +    "-DCMAKE_CXX_FLAGS=-m32"
-> +    "-DCMAKE_C_FLAGS=-m32"
-
-OK so more upstream holding cmake horribly wrong. The -m32 flags should be set in the upstream cmake targets if they're intentionally compiling 32-bit code on a 64-bit host (which they are).
+Thank you!
