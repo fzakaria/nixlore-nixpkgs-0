@@ -1,68 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.aioautomower: modernize
-Date: Sun, 08 Feb 2026 20:56:34 +0000
-Message-ID: <488460.patch.5fcf025beced@nixpkgs.nixlore.dev>
-In-Reply-To: <488460@nixpkgs.nixlore.dev>
-References: <488460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-continuwuity: 0.5.3 -> 0.5.4
+Date: Sun, 08 Feb 2026 20:56:49 +0000
+Message-ID: <488461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488460/commits/5fcf025beced1a8d29774fe30fece495f08c2b63
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioautomower/default.nix         | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #488454.
 
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index 16ba3207b0cf..0fcbae274a7a 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -14,31 +14,28 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
--  pythonOlder,
-   python-dateutil,
-   syrupy,
-   time-machine,
-   tzlocal,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aioautomower";
-   version = "2.7.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.11";
--
-   src = fetchFromGitHub {
-     owner = "Thomas55555";
-     repo = "aioautomower";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-O1z0dhVtKfIOr7TrXFiPElC11isD4aDDLmzc0+OX+B8=";
-   };
- 
-   postPatch = ''
-     # Upstream doesn't set a version
-     substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-   '';
- 
-   build-system = [
-@@ -78,8 +75,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to communicate with the Automower Connect API";
-     homepage = "https://github.com/Thomas55555/aioautomower";
--    changelog = "https://github.com/Thomas55555/aioautomower/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Thomas55555/aioautomower/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488461
+base-commit: bc3f8ab7cf935e72430986e8195e9ce6bafd8187
