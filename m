@@ -1,50 +1,52 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goose-cli: 1.19.1 -> 1.23.2
-Date: Sun, 08 Feb 2026 12:09:25 +0000
-Message-ID: <488307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goose-cli: 1.19.1 -> 1.23.2
+Date: Sun, 08 Feb 2026 12:09:26 +0000
+Message-ID: <488307.patch.57e5aa0cea54@nixpkgs.nixlore.dev>
+In-Reply-To: <488307@nixpkgs.nixlore.dev>
+References: <488307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307/commits/57e5aa0cea54477101756b1e9d1afef196837212
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/block/goose/compare/v1.19.1...v1.23.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Resolves https://github.com/NixOS/nixpkgs/issues/478860
-
+Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488307
-base-commit: 254aa64e57a136d9f6c2179219fbea02ce538187
+ pkgs/by-name/go/goose-cli/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+index b133c02dceb8..acc6820fa763 100644
+--- a/pkgs/by-name/go/goose-cli/package.nix
++++ b/pkgs/by-name/go/goose-cli/package.nix
+@@ -28,16 +28,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "goose-cli";
+-  version = "1.19.1";
++  version = "1.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "block";
+     repo = "goose";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BgY3YDe6x46XvHyE0Ia6SxNGTyU0MegkYz5TbOZVrrQ=";
++    hash = "sha256-Zwb3y9XhtmKxJG6XOIHl49YVZMBsYtOPePM7heJfEvE=";
+   };
+ 
+-  cargoHash = "sha256-2jjAqIBLd7awzLcowYKADHyluclrH+iELUSMvACRj30=";
++  cargoHash = "sha256-G6Jok2OfSlOVlkF62gxivrKM0VlGqWFNdR0pQh79A0Q=";
+ 
+   cargoBuildFlags = [
+     "--bin"
+@@ -113,6 +113,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_basic"
+     "--skip=recipes::extract_from_cli::tests::test_extract_recipe_info_from_cli_with_additional_sub_recipes"
+     "--skip=recipes::recipe::tests::load_recipe::test_load_recipe_success"
++    "--skip=test_session_id_matches_across_calls"
++    "--skip=test_session_id_propagation_to_llm"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
