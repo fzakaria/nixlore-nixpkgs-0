@@ -1,227 +1,189 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/52] mate.mate-session-manager: move to top-level
-Date: Sun, 08 Feb 2026 21:25:15 +0000
-Message-ID: <488488.patch.5d8fea3625ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/52] mate.mate-system-monitor: move to top-level
+Date: Sun, 08 Feb 2026 21:25:16 +0000
+Message-ID: <488488.patch.3bcf3376e6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/5d8fea3625edf27746032de48cadf241a0ce912d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/3bcf3376e6f616cebceb62fc37868bb3c87487b3
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ma/mate-session-manager/package.nix       | 88 +++++++++++++++++++
+ .../ma/mate-system-monitor/package.nix        | 69 +++++++++++++++++++
  pkgs/desktops/mate/default.nix                |  2 +-
- .../mate/mate-session-manager/default.nix     | 88 -------------------
- 3 files changed, 89 insertions(+), 89 deletions(-)
- create mode 100644 pkgs/by-name/ma/mate-session-manager/package.nix
- delete mode 100644 pkgs/desktops/mate/mate-session-manager/default.nix
+ .../mate/mate-system-monitor/default.nix      | 69 -------------------
+ 3 files changed, 70 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mate-system-monitor/package.nix
+ delete mode 100644 pkgs/desktops/mate/mate-system-monitor/default.nix
 
-diff --git a/pkgs/by-name/ma/mate-session-manager/package.nix b/pkgs/by-name/ma/mate-session-manager/package.nix
+diff --git a/pkgs/by-name/ma/mate-system-monitor/package.nix b/pkgs/by-name/ma/mate-system-monitor/package.nix
 new file mode 100644
-index 000000000000..ce3705193afb
+index 000000000000..bc8715962c5e
 --- /dev/null
-+++ b/pkgs/by-name/ma/mate-session-manager/package.nix
-@@ -0,0 +1,88 @@
++++ b/pkgs/by-name/ma/mate-system-monitor/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
 +  gettext,
-+  xtrans,
-+  dbus-glib,
-+  systemd,
-+  libsm,
-+  libxtst,
-+  glib,
-+  gtk3,
-+  libepoxy,
++  itstool,
++  gtkmm3,
++  libxml2,
++  libgtop,
++  librsvg,
 +  polkit,
-+  hicolor-icon-theme,
-+  mate-desktop,
-+  mate-screensaver,
++  systemd,
 +  wrapGAppsHook3,
-+  fetchpatch,
++  mate-desktop,
 +  gitUpdater,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mate-session-manager";
-+  version = "1.28.0";
++  pname = "mate-system-monitor";
++  version = "1.28.1";
 +
 +  src = fetchurl {
-+    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-session-manager-${finalAttrs.version}.tar.xz";
-+    sha256 = "0yzkWVuh2mUpB3cgPyvIK9lzshSjoECAoe9caJkKLXs=";
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-system-monitor-${finalAttrs.version}.tar.xz";
++    sha256 = "QtZj1rkPtTYevBP2VHmD1vHirHXcKuTxysbqYymWWiU=";
 +  };
 +
-+  patches = [
-+    # allow turning on debugging from environment variable
-+    (fetchpatch {
-+      url = "https://github.com/mate-desktop/mate-session-manager/commit/3ab6fbfc811d00100d7a2959f8bbb157b536690d.patch";
-+      sha256 = "0yjaklq0mp44clymyhy240kxlw95z3azmravh4f5pfm9dys33sg0";
-+    })
-+  ];
++  strictDeps = true;
 +
 +  nativeBuildInputs = [
 +    pkg-config
 +    gettext
-+    xtrans
++    itstool
++    libxml2 # xmllint
 +    wrapGAppsHook3
 +  ];
 +
 +  buildInputs = [
-+    dbus-glib
-+    systemd
-+    libsm
-+    libxtst
-+    gtk3
-+    mate-desktop
-+    mate-screensaver # for gsm_manager_init
-+    hicolor-icon-theme
-+    libepoxy
++    gtkmm3
++    libxml2
++    libgtop
++    librsvg
 +    polkit
++    systemd
 +  ];
++
++  postPatch = ''
++    # This package does not provide mate-version.xml.
++    substituteInPlace src/sysinfo.cpp \
++      --replace-fail 'DATADIR "/mate-about/mate-version.xml"' '"${mate-desktop}/share/mate-about/mate-version.xml"'
++  '';
 +
 +  enableParallelBuilding = true;
 +
-+  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
-+
-+  postFixup = ''
-+    substituteInPlace $out/share/xsessions/mate.desktop \
-+      --replace-fail "Exec=mate-session" "Exec=$out/bin/mate-session"
-+  '';
-+
-+  passthru.providedSessions = [ "mate" ];
-+
 +  passthru.updateScript = gitUpdater {
-+    url = "https://git.mate-desktop.org/mate-session-manager";
++    url = "https://git.mate-desktop.org/mate-system-monitor";
 +    odd-unstable = true;
 +    rev-prefix = "v";
 +  };
 +
 +  meta = {
-+    description = "MATE Desktop session manager";
-+    homepage = "https://github.com/mate-desktop/mate-session-manager";
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      lgpl2Plus
-+    ];
++    description = "System monitor for the MATE desktop";
++    mainProgram = "mate-system-monitor";
++    homepage = "https://mate-desktop.org";
++    license = [ lib.licenses.gpl2Plus ];
 +    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.mate ];
 +  };
 +})
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index e833700925f1..aa6eddeda42d 100644
+index aa6eddeda42d..cf3da48776f9 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
-@@ -27,7 +27,6 @@ let
-       caja-with-extensions = callPackage ./caja/with-extensions.nix { };
-       mate-panel = callPackage ./mate-panel { };
+@@ -29,7 +29,6 @@ let
        mate-panel-with-applets = callPackage ./mate-panel/with-applets.nix { };
--      mate-session-manager = callPackage ./mate-session-manager { };
        mate-settings-daemon = callPackage ./mate-settings-daemon { };
        mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
-       mate-system-monitor = callPackage ./mate-system-monitor { };
+-      mate-system-monitor = callPackage ./mate-system-monitor { };
+ 
+       mate-terminal = callPackage ./mate-terminal { };
+       mate-themes = callPackage ./mate-themes { };
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   mate-power-manager = lib.warnOnInstantiate "‘mate.mate-power-manager’ was moved to top-level. Please use ‘pkgs.mate-power-manager’ directly" pkgs.mate-power-manager; # Added on 2026-02-08
    mate-screensaver = lib.warnOnInstantiate "‘mate.mate-screensaver’ was moved to top-level. Please use ‘pkgs.mate-screensaver’ directly" pkgs.mate-screensaver; # Added on 2026-02-08
    mate-sensors-applet = lib.warnOnInstantiate "‘mate.mate-sensors-applet’ was moved to top-level. Please use ‘pkgs.mate-sensors-applet’ directly" pkgs.mate-sensors-applet; # Added on 2026-02-08
-+  mate-session-manager = lib.warnOnInstantiate "‘mate.mate-session-manager’ was moved to top-level. Please use ‘pkgs.mate-session-manager’ directly" pkgs.mate-session-manager; # Added on 2026-02-08
+   mate-session-manager = lib.warnOnInstantiate "‘mate.mate-session-manager’ was moved to top-level. Please use ‘pkgs.mate-session-manager’ directly" pkgs.mate-session-manager; # Added on 2026-02-08
++  mate-system-monitor = lib.warnOnInstantiate "‘mate.mate-system-monitor’ was moved to top-level. Please use ‘pkgs.mate-system-monitor’ directly" pkgs.mate-system-monitor; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/mate-session-manager/default.nix b/pkgs/desktops/mate/mate-session-manager/default.nix
+diff --git a/pkgs/desktops/mate/mate-system-monitor/default.nix b/pkgs/desktops/mate/mate-system-monitor/default.nix
 deleted file mode 100644
-index ce3705193afb..000000000000
---- a/pkgs/desktops/mate/mate-session-manager/default.nix
+index bc8715962c5e..000000000000
+--- a/pkgs/desktops/mate/mate-system-monitor/default.nix
 +++ /dev/null
-@@ -1,88 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
 -  pkg-config,
 -  gettext,
--  xtrans,
--  dbus-glib,
--  systemd,
--  libsm,
--  libxtst,
--  glib,
--  gtk3,
--  libepoxy,
+-  itstool,
+-  gtkmm3,
+-  libxml2,
+-  libgtop,
+-  librsvg,
 -  polkit,
--  hicolor-icon-theme,
--  mate-desktop,
--  mate-screensaver,
+-  systemd,
 -  wrapGAppsHook3,
--  fetchpatch,
+-  mate-desktop,
 -  gitUpdater,
 -}:
 -
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "mate-session-manager";
--  version = "1.28.0";
+-  pname = "mate-system-monitor";
+-  version = "1.28.1";
 -
 -  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-session-manager-${finalAttrs.version}.tar.xz";
--    sha256 = "0yzkWVuh2mUpB3cgPyvIK9lzshSjoECAoe9caJkKLXs=";
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-system-monitor-${finalAttrs.version}.tar.xz";
+-    sha256 = "QtZj1rkPtTYevBP2VHmD1vHirHXcKuTxysbqYymWWiU=";
 -  };
 -
--  patches = [
--    # allow turning on debugging from environment variable
--    (fetchpatch {
--      url = "https://github.com/mate-desktop/mate-session-manager/commit/3ab6fbfc811d00100d7a2959f8bbb157b536690d.patch";
--      sha256 = "0yjaklq0mp44clymyhy240kxlw95z3azmravh4f5pfm9dys33sg0";
--    })
--  ];
+-  strictDeps = true;
 -
 -  nativeBuildInputs = [
 -    pkg-config
 -    gettext
--    xtrans
+-    itstool
+-    libxml2 # xmllint
 -    wrapGAppsHook3
 -  ];
 -
 -  buildInputs = [
--    dbus-glib
--    systemd
--    libsm
--    libxtst
--    gtk3
--    mate-desktop
--    mate-screensaver # for gsm_manager_init
--    hicolor-icon-theme
--    libepoxy
+-    gtkmm3
+-    libxml2
+-    libgtop
+-    librsvg
 -    polkit
+-    systemd
 -  ];
+-
+-  postPatch = ''
+-    # This package does not provide mate-version.xml.
+-    substituteInPlace src/sysinfo.cpp \
+-      --replace-fail 'DATADIR "/mate-about/mate-version.xml"' '"${mate-desktop}/share/mate-about/mate-version.xml"'
+-  '';
 -
 -  enableParallelBuilding = true;
 -
--  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
--
--  postFixup = ''
--    substituteInPlace $out/share/xsessions/mate.desktop \
--      --replace-fail "Exec=mate-session" "Exec=$out/bin/mate-session"
--  '';
--
--  passthru.providedSessions = [ "mate" ];
--
 -  passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/mate-session-manager";
+-    url = "https://git.mate-desktop.org/mate-system-monitor";
 -    odd-unstable = true;
 -    rev-prefix = "v";
 -  };
 -
 -  meta = {
--    description = "MATE Desktop session manager";
--    homepage = "https://github.com/mate-desktop/mate-session-manager";
--    license = with lib.licenses; [
--      gpl2Plus
--      lgpl2Plus
--    ];
+-    description = "System monitor for the MATE desktop";
+-    mainProgram = "mate-system-monitor";
+-    homepage = "https://mate-desktop.org";
+-    license = [ lib.licenses.gpl2Plus ];
 -    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.mate ];
 -  };
