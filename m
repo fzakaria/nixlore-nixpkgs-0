@@ -1,39 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2026-02-03 -> 2026-02-05
-Date: Sun, 08 Feb 2026 15:44:43 +0000
-Message-ID: <488378.patch.15b8ccf5ffba@nixpkgs.nixlore.dev>
-In-Reply-To: <488378@nixpkgs.nixlore.dev>
-References: <488378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mise: 2026.2.1 -> 2026.2.7, cleanup
+Date: Sun, 08 Feb 2026 15:45:44 +0000
+Message-ID: <488179.c3867430637@nixpkgs.nixlore.dev>
+In-Reply-To: <488179@nixpkgs.nixlore.dev>
+References: <488179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488378/commits/15b8ccf5ffba8e504ac672e4ed2f326e91287ff3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488179#issuecomment-3867430637
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-02-03...2026-02-05
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index b050554f54cc..909fe9d18880 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-02-03";
-+  version = "2026-02-05";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-NEav9U7rqPRtDTZPRIP7UTa/cbbRRz5G2YOWZmAabO8=";
-+    hash = "sha256-ec5XB+L/4qRErK/0VOsidkor52aBjuR87ja3V7C3YSw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488179`
+Commit: `713e4d0f99dd05e5a9f62f0b997cbf2eb69e5440`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mise
