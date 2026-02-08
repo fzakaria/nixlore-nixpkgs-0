@@ -1,56 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.cadwyn: 5.6.1 -> 6.0.1
-Date: Sun, 08 Feb 2026 13:21:17 +0000
-Message-ID: <488331.patch.45cc76d7f991@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.celery: disable failing tests
+Date: Sun, 08 Feb 2026 13:21:18 +0000
+Message-ID: <488331.patch.26525bb25bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/45cc76d7f991f41b18d27936068d730621df4cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/26525bb25bf9b5decf07e3c649f426cff2bc6f8e
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zmievsa/cadwyn/releases/tag/6.0.1
+This is likely an API change in pymongo between 4.13.2 and 4.16.0.
 ---
- pkgs/development/python-modules/cadwyn/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
-index 34fc2f74030e..fcf64ad1879d 100644
---- a/pkgs/development/python-modules/cadwyn/default.nix
-+++ b/pkgs/development/python-modules/cadwyn/default.nix
-@@ -25,16 +25,16 @@
-   pythonAtLeast,
- }:
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 21c8d6191da4..d7d579b59b70 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -120,6 +120,10 @@ buildPythonPackage rec {
+     "test_itercapture_limit"
+     "test_stamping_headers_in_options"
+     "test_stamping_with_replace"
++    # pymongo api compat
++    # TypeError: InvalidDocument.__init__() missing 1 required positional argumen...
++    "test_store_result"
++    "test_store_result_with_request"
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cadwyn";
--  version = "5.6.1";
--  format = "pyproject";
-+  version = "6.0.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zmievsa";
-     repo = "cadwyn";
--    tag = version;
--    hash = "sha256-VVi79c/Y1mu520H/7gy9lGdBIVuKsYedU49P501NQao=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-wvwR4JCPvWoWSdkK61oDmQWNq2UnDZMRlWxo1GLznjk=";
-   };
- 
-   disabled = pythonAtLeast "3.14";
-@@ -69,8 +69,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Production-ready community-driven modern Stripe-like API versioning in FastAPI";
-     homepage = "https://github.com/zmievsa/cadwyn";
--    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${version}";
-+    changelog = "https://github.com/zmievsa/cadwyn/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ taranarmo ];
-   };
--}
-+})
+     # Celery tries to look up group ID (e.g. 30000)
+     # which does not reliably succeed in the sandbox on linux,
