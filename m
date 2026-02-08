@@ -1,23 +1,48 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clearly-u: rename from clearlyU
-Date: Sun, 08 Feb 2026 22:43:27 +0000
-Message-ID: <488305.rc2779988549@nixpkgs.nixlore.dev>
-In-Reply-To: <488305@nixpkgs.nixlore.dev>
-References: <488305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] invidious: 2.20250913.0 -> 2.20260207.0
+Date: Sun, 08 Feb 2026 22:43:48 +0000
+Message-ID: <488507.c3868474515@nixpkgs.nixlore.dev>
+In-Reply-To: <488507@nixpkgs.nixlore.dev>
+References: <488507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488305#discussion_r2779988549
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488507#issuecomment-3868474515
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clearlyu/package.nix b/pkgs/by-name/cl/clearlyu/package.nix
-> @@ -8,7 +8,7 @@
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
-> -  pname = "clearlyU";
-> +  pname = "clearlyu";
+## `nixpkgs-review` result
 
-Without capitalisation it needs a dash.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488507`
+Commit: `e57a74208fdf16b8b8f70e175542f80235184d8f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious
