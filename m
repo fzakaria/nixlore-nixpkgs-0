@@ -1,15 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] roundcube: 1.6.12 -> 1.6.13
-Date: Sun, 08 Feb 2026 18:03:19 +0000
-Message-ID: <488363.merged.1770573799@nixpkgs.nixlore.dev>
-In-Reply-To: <488363@nixpkgs.nixlore.dev>
-References: <488363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.9544.26 -> 1.9544.35
+Date: Sun, 08 Feb 2026 18:03:36 +0000
+Message-ID: <488399.c3867770112@nixpkgs.nixlore.dev>
+In-Reply-To: <488399@nixpkgs.nixlore.dev>
+References: <488399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488363
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488399#issuecomment-3867770112
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 17b3e84e1a0997797f0c33fbee42ea273deaf56f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488399`
+Commit: `1cfdcfa5620e13451b5c869742dd7cc00fb02e81`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- windsurf
