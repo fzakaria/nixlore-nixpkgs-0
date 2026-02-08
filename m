@@ -1,56 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.banks: 2.3.0 -> 2.4.0
-Date: Sun, 08 Feb 2026 20:16:07 +0000
-Message-ID: <488443.patch.0cfa328921d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.banks: migrate to finalAttrs
+Date: Sun, 08 Feb 2026 20:16:08 +0000
+Message-ID: <488443.patch.63d3c57cf32e@nixpkgs.nixlore.dev>
 In-Reply-To: <488443@nixpkgs.nixlore.dev>
 References: <488443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488443/commits/0cfa328921d6d82142ab8e9f6dfed3ca07505410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488443/commits/63d3c57cf32ecfbced6e8d62a1c030e49e6c5bf4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/masci/banks/releases/tag/v2.4.0
 ---
- pkgs/development/python-modules/banks/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/banks/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
-index 213b90d4e75d..120e26ceda35 100644
+index 120e26ceda35..d4feaeaaf940 100644
 --- a/pkgs/development/python-modules/banks/default.nix
 +++ b/pkgs/development/python-modules/banks/default.nix
-@@ -5,6 +5,7 @@
-   deprecated,
-   eval-type-backport,
-   fetchFromGitHub,
-+  filetype,
-   griffe,
-   hatchling,
-   jinja2,
-@@ -18,14 +19,14 @@
+@@ -17,7 +17,7 @@
+   redis,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "banks";
--  version = "2.3.0";
-+  version = "2.4.0";
+   version = "2.4.0";
    pyproject = true;
- 
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "masci";
      repo = "banks";
-     tag = "v${version}";
--    hash = "sha256-6+BQS9srj2VT2XcGe9g5Ios6g/vk3GcOXgCWEKq6YHI=";
-+    hash = "sha256-rIN90R/olhBvOUlgh9KUV/1MxO814g561gTJam98Ny0=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-rIN90R/olhBvOUlgh9KUV/1MxO814g561gTJam98Ny0=";
    };
  
-   SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-@@ -35,6 +36,7 @@ buildPythonPackage rec {
-   dependencies = [
-     deprecated
-     eval-type-backport
-+    filetype
-     griffe
-     jinja2
-     platformdirs
+@@ -54,15 +54,15 @@ buildPythonPackage rec {
+     pytest-asyncio
+     pytestCheckHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [ "banks" ];
+ 
+   meta = {
+     description = "Module that provides tools and functions to build prompts text and chat messages from generic blueprints";
+     homepage = "https://github.com/masci/banks";
+-    changelog = "https://github.com/masci/banks/releases/tag/${src.tag}";
++    changelog = "https://github.com/masci/banks/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
