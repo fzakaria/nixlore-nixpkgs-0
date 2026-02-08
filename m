@@ -1,13 +1,13 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-lsp: init at 261.13587.0
-Date: Sun, 08 Feb 2026 21:35:03 +0000
-Message-ID: <482845.c3868343159@nixpkgs.nixlore.dev>
-In-Reply-To: <482845@nixpkgs.nixlore.dev>
-References: <482845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tixati: init at 3.42
+Date: Sun, 08 Feb 2026 22:49:50 +0000
+Message-ID: <483026.c3868482383@nixpkgs.nixlore.dev>
+In-Reply-To: <483026@nixpkgs.nixlore.dev>
+References: <483026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482845#issuecomment-3868343159
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483026#issuecomment-3868482383
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 482845`
-Commit: [`fa96183c01d97ba1a270eacc89621125f24dfbdc`](https://github.com/NixOS/nixpkgs/commit/fa96183c01d97ba1a270eacc89621125f24dfbdc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa96183c01d97ba1a270eacc89621125f24dfbdc..pull/482845/head))
-Merge: [`75e96646605740bde74069a3899abf364863a77c`](https://github.com/NixOS/nixpkgs/commit/75e96646605740bde74069a3899abf364863a77c)
+Command: `nixpkgs-review pr 483026`
+Commit: [`b40906ccaa6b4d70446c4221b653895980bc66e8`](https://github.com/NixOS/nixpkgs/commit/b40906ccaa6b4d70446c4221b653895980bc66e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b40906ccaa6b4d70446c4221b653895980bc66e8..pull/483026/head))
+Merge: [`fd1dbe5d38f9c69c717836159ac8ca28fe862d4f`](https://github.com/NixOS/nixpkgs/commit/fd1dbe5d38f9c69c717836159ac8ca28fe862d4f)
 
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/21805757913
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21806800605
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- kotlin-lsp
+- tixati
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kotlin-lsp
+:white_check_mark: *No rebuilds*
