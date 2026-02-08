@@ -1,29 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] typ2docx: init at 0.8.0; python3Packages.{saxonche, pdfservices-sdk}: init
-Date: Sun, 08 Feb 2026 22:59:18 +0000
-Message-ID: <467150.rc2780010162@nixpkgs.nixlore.dev>
-In-Reply-To: <467150.patch.a3a919e22707@nixpkgs.nixlore.dev>
-References: <467150@nixpkgs.nixlore.dev> <467150.patch.a3a919e22707@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 22:59:29 +0000
+Message-ID: <467150.r3770570481@nixpkgs.nixlore.dev>
+In-Reply-To: <467150@nixpkgs.nixlore.dev>
+References: <467150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467150#discussion_r2780010162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467150#pullrequestreview-3770570481
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/saxonche/default.nix b/pkgs/development/python-modules/saxonche/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +  python,
-> +  stdenv,
-> +  zlib,
-> +}:
-> +let
-> +  pythonVersionNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
+Approved.
 
-```suggestion
-  pythonVersionNoDot = builtins.replaceString "." "" python.pythonVersion;
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
