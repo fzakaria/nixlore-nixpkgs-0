@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anyio: update dependencies
-Date: Sun, 08 Feb 2026 20:40:27 +0000
-Message-ID: <487753.reopened.1770583227@nixpkgs.nixlore.dev>
-In-Reply-To: <487753@nixpkgs.nixlore.dev>
-References: <487753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urwid: 3.0.4 -> 3.0.5
+Date: Sun, 08 Feb 2026 20:41:35 +0000
+Message-ID: <487674.closed.1770583295@nixpkgs.nixlore.dev>
+In-Reply-To: <487674@nixpkgs.nixlore.dev>
+References: <487674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487674
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
