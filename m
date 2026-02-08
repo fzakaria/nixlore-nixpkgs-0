@@ -1,15 +1,17 @@
-From: "conroy-cheers" <conroy-cheers@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.vllm: fix rocm build
-Date: Sun, 08 Feb 2026 00:46:59 +0000
-Message-ID: <487987.c3865854870@nixpkgs.nixlore.dev>
-In-Reply-To: <487987@nixpkgs.nixlore.dev>
-References: <487987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sail: init at 0.5.0
+Date: Sun, 08 Feb 2026 00:59:26 +0000
+Message-ID: <487889.rc2778314294@nixpkgs.nixlore.dev>
+In-Reply-To: <487889.patch.bfb46724c334@nixpkgs.nixlore.dev>
+References: <487889@nixpkgs.nixlore.dev> <487889.patch.bfb46724c334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487987#issuecomment-3865854870
-X-GitHub-Login: conroy-cheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487889#discussion_r2778314294
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unpinned `vllm` package from `python312Packages`, as python313 support has been added upstream for a while now.
+> diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
+
+using `lib.getExe` might be better here? not sure
