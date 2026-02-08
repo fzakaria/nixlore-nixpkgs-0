@@ -1,76 +1,50 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fairywren: 0-unstable-2024-06-10 -> 0-unstable-2026-02-08
-Date: Sun, 08 Feb 2026 06:34:40 +0000
-Message-ID: <488228.patch.b2662711b382@nixpkgs.nixlore.dev>
-In-Reply-To: <488228@nixpkgs.nixlore.dev>
-References: <488228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dateparser: 1.2.2 -> 1.3.0
+Date: Sun, 08 Feb 2026 06:34:59 +0000
+Message-ID: <488229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488228/commits/b2662711b38290e9f011312dfeff5956412c2c05
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488229
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fairywren/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+Diff: https://github.com/scrapinghub/dateparser/compare/v1.2.2...v1.3.0
 
-diff --git a/pkgs/by-name/fa/fairywren/package.nix b/pkgs/by-name/fa/fairywren/package.nix
-index 090ac2bd533f..b7191088a237 100644
---- a/pkgs/by-name/fa/fairywren/package.nix
-+++ b/pkgs/by-name/fa/fairywren/package.nix
-@@ -2,6 +2,10 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitLab,
-+  hicolor-icon-theme,
-+  kdePackages,
-+  papirus-icon-theme,
-+  unstableGitUpdater,
-   colorVariants ? [ ], # default: install all icons
- }:
- 
-@@ -18,15 +22,24 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2024-06-10";
-+    version = "0-unstable-2026-02-08";
- 
-     src = fetchFromGitLab {
-       owner = "aiyahm";
-       repo = "FairyWren-Icons";
--      rev = "a86736cc9ff50af0ca59ef31c464da2f9e9da103";
--      hash = "sha256-IzTq45lMdlAt+mEb7gpp1hWKBUSeLWINK53Sv4RithI=";
-+      rev = "66295dee92a34c01174ac7fa3ac7d677d60af32e";
-+      hash = "sha256-6NK0+pggoezpBhOM+XxrzipT5Pv2vhSlwyEJ0M8WtBM=";
-     };
- 
-+    propagatedBuildInputs = [
-+      hicolor-icon-theme
-+      kdePackages.breeze-icons
-+      papirus-icon-theme
-+    ];
-+
-+    dontDropIconThemeCache = true;
-+    dontWrapQtApps = true;
-+
-     installPhase = ''
-       runHook preInstall
-       mkdir -p $out/share/icons
-@@ -38,11 +51,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
- 
-     dontFixup = true;
- 
-+    passthru.updateScript = unstableGitUpdater { };
-+
-     meta = {
-       description = "FairyWren Icon Set";
-       homepage = "https://gitlab.com/aiyahm/FairyWren-Icons";
-       maintainers = with lib.maintainers; [ iamanaws ];
-       platforms = lib.platforms.all;
--      license = with lib.licenses; [ gpl3Plus ];
-+      license = lib.licenses.gpl3Plus;
-     };
-   }
+Changelog: https://github.com/scrapinghub/dateparser/blob/v1.3.0/HISTORY.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488229
+base-commit: 9bb6213873aea2bf9e900d2dbc710d34d0a8c905
