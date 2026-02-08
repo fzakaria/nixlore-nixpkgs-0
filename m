@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ladspa-header: refactor and rename from ladspaH
-Date: Sun, 08 Feb 2026 12:11:40 +0000
-Message-ID: <488291.closed.1770552700@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 12:11:41 +0000
+Message-ID: <488291.reopened.1770552701@nixpkgs.nixlore.dev>
 In-Reply-To: <488291@nixpkgs.nixlore.dev>
 References: <488291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
