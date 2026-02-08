@@ -1,51 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.id: migrate to finalAttrs
-Date: Sun, 08 Feb 2026 20:09:25 +0000
-Message-ID: <488438.patch.93ef99f1c864@nixpkgs.nixlore.dev>
-In-Reply-To: <488438@nixpkgs.nixlore.dev>
-References: <488438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heynote: 2.7.2 -> 2.8.0
+Date: Sun, 08 Feb 2026 20:10:01 +0000
+Message-ID: <488346.c3868169575@nixpkgs.nixlore.dev>
+In-Reply-To: <488346@nixpkgs.nixlore.dev>
+References: <488346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488438/commits/93ef99f1c86483ac11ad80d3a6e6fd0a7bcec964
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488346#issuecomment-3868169575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/id/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@jasoncrevier wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/id/default.nix b/pkgs/development/python-modules/id/default.nix
-index 414d1430c287..a014693aa510 100644
---- a/pkgs/development/python-modules/id/default.nix
-+++ b/pkgs/development/python-modules/id/default.nix
-@@ -8,7 +8,7 @@
-   requests,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "id";
-   version = "1.6.1";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "di";
-     repo = "id";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-qO9zUjJ2ATpulFANJw7XJexIs71XXMuEB8C0acoDnxI=";
-   };
- 
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Tool for generating OIDC identities";
-     homepage = "https://github.com/di/id";
--    changelog = "https://github.com/di/id/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/di/id/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: jasoncrevier is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jasoncrevier is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
