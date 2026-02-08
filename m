@@ -1,30 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.mitogen: 0.3.39 -> 0.3.40
-Date: Sun, 08 Feb 2026 21:15:07 +0000
-Message-ID: <488440.c3868285650@nixpkgs.nixlore.dev>
-In-Reply-To: <488440@nixpkgs.nixlore.dev>
-References: <488440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.luasandbox: 4.1.2 -> 4.1.3
+Date: Sun, 08 Feb 2026 21:16:08 +0000
+Message-ID: <488252.r3770420152@nixpkgs.nixlore.dev>
+In-Reply-To: <488252@nixpkgs.nixlore.dev>
+References: <488252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488440#issuecomment-3868285650
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488252#pullrequestreview-3770420152
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Looks fine.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 488440`
-Commit: `d819b519130131972f452b9c684701c06d5da44a`
+Command: `nixpkgs-review pr 488252`
+Commit: `b90077433f2a9c9ab833024dc8741378cef135a6`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.mitogen
-- python313Packages.mitogen.dist
-- python314Packages.mitogen
-- python314Packages.mitogen.dist
+- php82Extensions.luasandbox
+- php83Extensions.luasandbox
+- phpExtensions.luasandbox (php84Extensions.luasandbox)
+- php85Extensions.luasandbox
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
