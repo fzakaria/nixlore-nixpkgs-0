@@ -1,48 +1,44 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bolt-launcher: fetchFromGitea -> fetchFromCodeberg
-Date: Sun, 08 Feb 2026 02:03:01 +0000
-Message-ID: <488173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bolt-launcher: fetchFromGitea -> fetchFromCodeberg
+Date: Sun, 08 Feb 2026 02:03:02 +0000
+Message-ID: <488173.patch.1cd5edf6eb8f@nixpkgs.nixlore.dev>
+In-Reply-To: <488173@nixpkgs.nixlore.dev>
+References: <488173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488173/commits/1cd5edf6eb8f7591153335a99c72b8174cc5f52b
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package was merged after the [`fetchFromCodeberg` treewide](https://github.com/NixOS/nixpkgs/pull/483216).
+This package was merged after the fetchFromCodeberg treewide.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488173
-base-commit: f2f110ccd8debcd70f18d131487957201dd79307
+ pkgs/by-name/bo/bolt-launcher/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
+index f23f36a303ee..8c063c22c932 100644
+--- a/pkgs/by-name/bo/bolt-launcher/package.nix
++++ b/pkgs/by-name/bo/bolt-launcher/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitea,
++  fetchFromCodeberg,
+   makeWrapper,
+   cmake,
+   ninja,
+@@ -44,8 +44,7 @@ let
+     pname = "bolt-launcher";
+     version = "0.21.1";
+ 
+-    src = fetchFromGitea {
+-      domain = "codeberg.org";
++    src = fetchFromCodeberg {
+       owner = "AdamCake";
+       repo = "Bolt";
+       tag = finalAttrs.version;
