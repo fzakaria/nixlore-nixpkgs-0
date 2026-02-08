@@ -1,30 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libsForQt5.kxmlgui: unsplit bin output
-Date: Sun, 08 Feb 2026 18:01:39 +0000
-Message-ID: <488406.patch.ed0dbf1c1180@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] heisenbridge: relax deps
+Date: Sun, 08 Feb 2026 18:01:40 +0000
+Message-ID: <488406.patch.39362b655451@nixpkgs.nixlore.dev>
 In-Reply-To: <488406@nixpkgs.nixlore.dev>
 References: <488406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/ed0dbf1c118055631b6f2e97c964509c712210c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488406/commits/39362b655451aa2cfed8d251582655f05be774ea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kde-frameworks/kxmlgui.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/he/heisenbridge/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
-index ac1a8273362c..c28c6642704b 100644
---- a/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
-@@ -17,6 +17,7 @@
+diff --git a/pkgs/by-name/he/heisenbridge/package.nix b/pkgs/by-name/he/heisenbridge/package.nix
+index 625ff384a2c5..e4193a0eaad1 100644
+--- a/pkgs/by-name/he/heisenbridge/package.nix
++++ b/pkgs/by-name/he/heisenbridge/package.nix
+@@ -27,6 +27,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
  
- mkDerivation {
-   pname = "kxmlgui";
-+  outputs = [ "out" "dev" ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
-     attica
+   pythonRelaxDeps = [
+     "irc"
++    "ruamel.yaml"
++    "mautrix"
+   ];
+ 
+   dependencies = with python3.pkgs; [
