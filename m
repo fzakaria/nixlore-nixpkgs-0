@@ -1,36 +1,29 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] phpExtensions.luasandbox: 4.1.2 -> 4.1.3
-Date: Sun, 08 Feb 2026 21:16:08 +0000
-Message-ID: <488252.r3770420152@nixpkgs.nixlore.dev>
-In-Reply-To: <488252@nixpkgs.nixlore.dev>
-References: <488252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/power-management: run powerUpCommands in service instead of stage2-init.sh and deprecate powerUpCommands
+Date: Sun, 08 Feb 2026 21:16:39 +0000
+Message-ID: <488429.rc2779872239@nixpkgs.nixlore.dev>
+In-Reply-To: <488429.rc2779814413@nixpkgs.nixlore.dev>
+References: <488429@nixpkgs.nixlore.dev> <488429.rc2779814413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488252#pullrequestreview-3770420152
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488429#discussion_r2779872239
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
+> @@ -81,14 +90,25 @@ in
+> [...]
+>      };
+>  
+> +    systemd.services.post-boot = {
+> +      description = "Post-boot Actions";
+> +      # It's not well defined at what point in the bootup sequence this should run
+> +      # we should eventually just remove this.
+> +      after = [ "basic.target" ];
+> +      wantedBy = [ "basic.target" ];
 
-Looks fine.
+Well, before this PR, with scripted initrd, we run this even before starting stage 2 systemd...
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488252`
-Commit: `b90077433f2a9c9ab833024dc8741378cef135a6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- php82Extensions.luasandbox
-- php83Extensions.luasandbox
-- phpExtensions.luasandbox (php84Extensions.luasandbox)
-- php85Extensions.luasandbox
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+But I don't mind running it later, since we never clearly defined when it runs anyway.
