@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rumdl: optimize checkPhase, 0.1.14 -> 0.1.15
-Date: Sun, 08 Feb 2026 14:33:30 +0000
-Message-ID: <488341.merged.1770561210@nixpkgs.nixlore.dev>
-In-Reply-To: <488341@nixpkgs.nixlore.dev>
-References: <488341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] rumdl: optimize checkPhase, 0.1.14 -> 0.1.15
+Date: Sun, 08 Feb 2026 14:34:02 +0000
+Message-ID: <488358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488341
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb6f4d670a0bc6071165580f4722bb2b589d83b.
+Bot-based backport to `release-25.11`, triggered by a label in #488341.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488358
+base-commit: 3960de1d9e73c079b3e6c48fab83695465d7757d
