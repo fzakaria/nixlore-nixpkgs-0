@@ -1,42 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.pandas: build with cython 3.1
-Date: Sun, 08 Feb 2026 13:21:11 +0000
-Message-ID: <488331.patch.2e2fbe8d04d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.bleach: relax tinycss2 dep
+Date: Sun, 08 Feb 2026 13:21:12 +0000
+Message-ID: <488331.patch.7dfe226109b9@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/2e2fbe8d04d9843eb438ff273e72341f3e7a7c8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/7dfe226109b93fe280619aaa406cc450ef07bca2
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Cython 3.2 the serialization of some objects fails and breaks tests
-downstream in dask.
 ---
- pkgs/development/python-modules/pandas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bleach/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 1b6138529d56..c14031a20e21 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
+index eddb5f9e159a..69200ec70f9c 100644
+--- a/pkgs/development/python-modules/bleach/default.nix
++++ b/pkgs/development/python-modules/bleach/default.nix
+@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-a85gLy0Ix4cWvXY0s3m+ZD+ga7en6bYu1iAA22OaSwk=";
+   };
  
-   # build-system
--  cython,
-+  cython_3_1,
-   meson-python,
-   meson,
-   pkg-config,
-@@ -90,7 +90,7 @@ let
-     '';
++  pythonRelaxDeps = [
++    # Upstream views pins as known-good versions: https://github.com/mozilla/bleach/pull/741
++    "tinycss2"
++  ];
++
+   build-system = [ setuptools ];
  
-     build-system = [
--      cython
-+      cython_3_1
-       meson-python
-       meson
-       numpy
+   dependencies = [
