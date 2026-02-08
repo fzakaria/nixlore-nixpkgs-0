@@ -1,46 +1,57 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abcm2ps: 8.14.17 -> 8.14.18
-Date: Sun, 08 Feb 2026 03:52:58 +0000
-Message-ID: <488198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abcm2ps: 8.14.17 -> 8.14.18
+Date: Sun, 08 Feb 2026 03:52:59 +0000
+Message-ID: <488198.patch.12818a6900ff@nixpkgs.nixlore.dev>
+In-Reply-To: <488198@nixpkgs.nixlore.dev>
+References: <488198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488198/commits/12818a6900ffd48a25c905a5efaec7a3543cdd18
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488198
-base-commit: fc60ad514d53e20a6015ed3c0496edfab65ab22f
+ pkgs/by-name/ab/abcm2ps/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/ab/abcm2ps/package.nix b/pkgs/by-name/ab/abcm2ps/package.nix
+index 04e1bc40be09..c86060ee167a 100644
+--- a/pkgs/by-name/ab/abcm2ps/package.nix
++++ b/pkgs/by-name/ab/abcm2ps/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchfossil,
+-  fetchpatch2,
+   docutils,
+   pkg-config,
+   freetype,
+@@ -12,24 +11,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "abcm2ps";
+-  version = "8.14.17";
++  version = "8.14.18";
+ 
+   src = fetchfossil {
+     url = "https://chiselapp.com/user/moinejf/repository/abcm2ps";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-YA36wfj7owKu/KyWgCj6U8EJEh831cFtQj4/JtH6kVg=";
++    hash = "sha256-2nmKjLEZ9dTk+oE16gBm9iheVlLvQFvcdc5FPcxaq6M=";
+   };
+ 
+-  patches = [
+-    # fix build with C23
+-    #   'bool' is a keyword with '-std=c23' onwards
+-    #   error: 'bool' cannot be used here
+-    (fetchpatch2 {
+-      url = "https://salsa.debian.org/debian/abcm2ps/-/raw/f741931567bb8cac8c9ed8e73b7ba838e4c17eb3/debian/patches/c23.diff";
+-      hash = "sha256-+2LuHqY5+nWykCYGEOazDeJAf9sggPNp2yiqMQRepfM=";
+-    })
+-  ];
+-
+   configureFlags = [
+     "--INSTALL=install"
+   ];
