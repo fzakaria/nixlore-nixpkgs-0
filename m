@@ -1,40 +1,63 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] forgejo-runner: 12.6.3 -> 12.6.4
-Date: Sun, 08 Feb 2026 21:46:39 +0000
-Message-ID: <488500.patch.e9255f7bbc6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] cygwin-dll-link: fix shellcheck warnings
+Date: Sun, 08 Feb 2026 21:46:40 +0000
+Message-ID: <488500.patch.208e7dd03b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/e9255f7bbc6c81178e3a78717853e48d6cf429d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/208e7dd03b5c4e2527ee45ded59fbf1028d6ba0f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v12.6.4
 ---
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/setup-hooks/cygwin-dll-link.sh | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 16fde0536cb1..21988b9c6d40 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -49,14 +49,14 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.6.3";
-+  version = "12.6.4";
+diff --git a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
+index 8a409a8a488c..a9309925e658 100644
+--- a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
++++ b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
+@@ -1,8 +1,11 @@
++# shellcheck shell=bash
++
+ addLinkDLLPaths() {
+   addToSearchPath "LINK_DLL_FOLDERS" "$1/lib"
+   addToSearchPath "LINK_DLL_FOLDERS" "$1/bin"
+ }
  
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YBPUxKFHB6eqYyDAFBEbVVTLe5tfHwtLYfR+uCU73hc=";
-+    hash = "sha256-v+b1YGUoIwzSGYUq/aUc5DceKUqWm0LA1Fd1/X/rf5w=";
-   };
++# shellcheck disable=SC2154
+ addEnvHooks "$targetOffset" addLinkDLLPaths
  
-   vendorHash = "sha256-MrumzEpSuLVmtrySnlI7Nb7GqxmW8Yk9agsaH4HA6QU=";
+ addOutputDLLPaths() {
+@@ -24,16 +27,16 @@ _linkDeps() {
+   local target="$1" dir="$2" check="$3"
+   echo 'target:' "$target"
+   local dll
+-  _dllDeps "$target" | while read dll; do
++  _dllDeps "$target" | while read -r dll; do
+     echo '  dll:' "$dll"
+     if [[ -e "$dir/$dll" ]]; then continue; fi
+     # Locate the DLL - it should be an *executable* file on $LINK_DLL_FOLDERS.
+-    local dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"
+-    if [[ -z "$dllPath" ]]; then
++    local dllPath
++    if ! dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"; then
+       if [[ -z "$check" || -n "${allowedImpureDLLsMap[$dll]}" ]]; then
+         continue
+       fi
+-      echo unable to find $dll in $LINK_DLL_FOLDERS >&2
++      echo unable to find "$dll" in "$LINK_DLL_FOLDERS" >&2
+       exit 1
+     fi
+     echo '    linking to:' "$dllPath"
+@@ -45,6 +48,7 @@ _linkDeps() {
+ }
+ 
+ linkDLLs() {
++  # shellcheck disable=SC2154
+   if [ ! -d "$prefix" ]; then return; fi
+   (
+     set -e
