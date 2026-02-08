@@ -1,16 +1,24 @@
-From: "Notarin" <Notarin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: revise line in Fixed-point arguments of `mkDerivation`
-Date: Sun, 08 Feb 2026 10:05:02 +0000
-Message-ID: <488263.c3866868944@nixpkgs.nixlore.dev>
-In-Reply-To: <488263@nixpkgs.nixlore.dev>
-References: <488263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bolt-launcher: fetchFromGitea -> fetchFromCodeberg
+Date: Sun, 08 Feb 2026 10:05:24 +0000
+Message-ID: <488268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488263#issuecomment-3866868944
-X-GitHub-Login: Notarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I finally parsed it, the "final arguments" bit being plural really threw me off. However just converting that to singular still wouldn't fix it, I still think it is a very confusing way to put it and the revision is far more clear.
-Especially given that "it" in "it will receive as its argument the final arguments" isn't super clear as to what it refers to.
+Bot-based backport to `release-25.11`, triggered by a label in #488173.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488268
+base-commit: 8c0cbe66eb346401f91d30e704b9c2a918ddeb5d
