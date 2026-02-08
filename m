@@ -1,33 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arrow-cpp: disable broken test on x86_64-darwin
-Date: Sun, 08 Feb 2026 02:24:44 +0000
-Message-ID: <488184.patch.3f68c9cfb1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <488184@nixpkgs.nixlore.dev>
-References: <488184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] ci/github-script/lint-commits: fix development branch check
+Date: Sun, 08 Feb 2026 02:27:44 +0000
+Message-ID: <488182.merged.1770517664@nixpkgs.nixlore.dev>
+In-Reply-To: <488182@nixpkgs.nixlore.dev>
+References: <488182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488184/commits/3f68c9cfb1b8d00febfb4b1fa51cdc01c8213c83
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488182
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arrow-cpp/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 64ac4b96483d..30876ddfce4a 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -304,6 +304,10 @@ stdenv.mkDerivation (finalAttrs: {
-         # Failing with "run-test.sh: line 88: 63682 Abort trap: 6"
-         "arrow-flight-internals-test"
-         "arrow-flight-sql-test"
-+      ]
-+      ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-+        # https://github.com/apache/arrow/issues/41505
-+        "TestAzuriteGeneric.Empty"
-       ];
-     in
-     ''
+Merged into release-25.11 as 0e5cf5e38092a636aea254af1be641c6b9957d03.
