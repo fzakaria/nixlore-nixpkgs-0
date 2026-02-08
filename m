@@ -1,71 +1,34 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dexdump: reduce closure size, extract from zip file, patch ELF binary
-Date: Sun, 08 Feb 2026 00:51:55 +0000
-Message-ID: <488153.patch.f14edbcd0158@nixpkgs.nixlore.dev>
-In-Reply-To: <488153@nixpkgs.nixlore.dev>
-References: <488153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script/lint-commits: fix development branch check
+Date: Sun, 08 Feb 2026 00:54:02 +0000
+Message-ID: <488154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488153/commits/f14edbcd015827b6f3d69a447a09c5cc30168a3f
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488154
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dexdump/package.nix | 35 +++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 9 deletions(-)
+#487628 should have had this job fail, but [didn't](https://github.com/NixOS/nixpkgs/actions/runs/21753302803/job/62756645701?pr=487628#step:3:18), because the head branch was named `master`.
 
-diff --git a/pkgs/by-name/de/dexdump/package.nix b/pkgs/by-name/de/dexdump/package.nix
-index b738f699295a..ef0666036035 100755
---- a/pkgs/by-name/de/dexdump/package.nix
-+++ b/pkgs/by-name/de/dexdump/package.nix
-@@ -1,22 +1,39 @@
- {
--  androidenv,
-   stdenv,
-+  fetchurl,
-+  unzip,
-+  patchelf,
-+  lib,
- }:
--let
--  buildTools = builtins.head androidenv.androidPkgs.build-tools;
--in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dexdump";
--  version = buildTools.version;
-+  version = "36.1";
-+
-+  src = fetchurl {
-+    url = "https://dl.google.com/android/repository/build-tools_r${finalAttrs.version}_linux.zip";
-+    hash = "sha256-p7WInkp5/POwl2vvQNQB9CQPse7YkdnZEWnaERHhHXg=";
-+  };
- 
--  buildCommand = ''
-+  nativeBuildInputs = [
-+    unzip
-+    patchelf
-+  ];
-+
-+  installPhase = ''
-     mkdir -p $out/bin
--    ln -s ${buildTools}/libexec/android-sdk/build-tools/${finalAttrs.version}/dexdump \
--    $out/bin/dexdump
-+    cp dexdump $out/bin/
-+
-+    # Patch ELF interpreter and RPATH so the binary runs on NixOS
-+    patchelf \
-+      --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-+      --set-rpath ${stdenv.cc.cc.lib}/lib \
-+      $out/bin/dexdump
-   '';
- 
-   meta = {
--    inherit (buildTools.meta) license platforms;
-     description = "Dexdump from Android SDK build-tools";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-   };
- })
+## Things done
+
+
+- [x] Tested locally (dry) with PRs 487628 and 487701.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488154
+base-commit: aa737833642da55992f3a11108e6fb139f6753af
