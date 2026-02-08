@@ -1,51 +1,23 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
-Date: Sun, 08 Feb 2026 05:57:29 +0000
-Message-ID: <473896.c3866237300@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 06:02:45 +0000
+Message-ID: <473896.c3866243507@nixpkgs.nixlore.dev>
 In-Reply-To: <473896@nixpkgs.nixlore.dev>
 References: <473896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-3866237300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#issuecomment-3866243507
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The darwin builds fail because the pnpm deps are different and the hash for them are different:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 473896`
-Commit: [`50d69bc3df45794f925ff49cb630adf8afae93cd`](https://github.com/NixOS/nixpkgs/commit/50d69bc3df45794f925ff49cb630adf8afae93cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50d69bc3df45794f925ff49cb630adf8afae93cd..pull/473896/head))
-Merge: [`f7cb21dce81d9eb87dc9b55e980b033c232c09a1`](https://github.com/NixOS/nixpkgs/commit/f7cb21dce81d9eb87dc9b55e980b033c232c09a1)
-
-Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/21793040664
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aonsoku
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- aonsoku
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- aonsoku
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- aonsoku
+```
+[1](https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/21793040664/job/62875887345#step:6:592)
+aonsoku-pnpm-deps> fixupPhase completed in 44 seconds
+error: hash mismatch in fixed-output derivation '/nix/store/7x9gf0qmdzfjpv5wd4l468k8ii99kp71-aonsoku-pnpm-deps.drv':
+         specified: sha256-N17Quh0YECJ5eyumq8y/8GFcbLSV2mLxFxT2WKKzWTo=
+            got:    sha256-ILZ9pAwHVch9R2S88wgia/zD6g+7rlOsSL/op8k1eHw=
+```
