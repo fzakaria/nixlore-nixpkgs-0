@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heynote: 2.7.2 -> 2.8.0
-Date: Sun, 08 Feb 2026 14:22:38 +0000
-Message-ID: <488346.patch.236d77db17b9@nixpkgs.nixlore.dev>
-In-Reply-To: <488346@nixpkgs.nixlore.dev>
-References: <488346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fail2ban: split doc output
+Date: Sun, 08 Feb 2026 14:23:27 +0000
+Message-ID: <488322.c3867300597@nixpkgs.nixlore.dev>
+In-Reply-To: <488322@nixpkgs.nixlore.dev>
+References: <488322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488346/commits/236d77db17b9b9fc1c5f3f1c760e93c7090e3714
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488322#issuecomment-3867300597
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heynote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Probably delete the empty folder `/var/lib/fal2ban`?
 
-diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
-index 4f26a0393107..f83fd9aae82d 100644
---- a/pkgs/by-name/he/heynote/package.nix
-+++ b/pkgs/by-name/he/heynote/package.nix
-@@ -7,11 +7,11 @@
- }:
- let
-   pname = "heynote";
--  version = "2.7.2";
-+  version = "2.8.0";
- 
-   src = fetchurl {
-     url = "https://github.com/heyman/heynote/releases/download/v${version}/Heynote_${version}_x86_64.AppImage";
--    sha256 = "sha256-MEMZAWmLGdLZxBb/XPEJl8l3RriCfUH4Ogqs4GL0lAw=";
-+    sha256 = "sha256-XZMG7MDNcJqO//PvACczL+ydy729rh860KmtONhrUQE=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Sure. For the record this folder is already present on branch master and this is no regression of the split outputs changes.
