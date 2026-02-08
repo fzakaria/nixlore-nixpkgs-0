@@ -1,46 +1,37 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus: fix riscv cross compile
-Date: Sun, 08 Feb 2026 11:19:11 +0000
-Message-ID: <488284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: fix riscv cross compile
+Date: Sun, 08 Feb 2026 11:19:12 +0000
+Message-ID: <488284.patch.0a8f57cc3706@nixpkgs.nixlore.dev>
+In-Reply-To: <488284@nixpkgs.nixlore.dev>
+References: <488284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488284/commits/0a8f57cc3706a0aab1f5aa9def603ef4bab57125
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488284
-base-commit: 706875e243208bf850415a730a7ffe242c4ff9b8
+ pkgs/by-name/pr/prometheus/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
+index 0018ed929d5f..7388b7a2bf94 100644
+--- a/pkgs/by-name/pr/prometheus/package.nix
++++ b/pkgs/by-name/pr/prometheus/package.nix
+@@ -138,7 +138,13 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   preBuild = ''
+-    if [[ -d vendor ]]; then GOARCH= make -o assets plugins; fi
++    # CC and LD required to fix cross-compilation
++    # go generate -tags plugins ./plugins
++    # /nix/store/...-go-1.25.5/share/go/pkg/tool/linux_amd64/link: running riscv64-unknown-linux-gnu-gcc failed: exit status 1
++    # /nix/store/...-riscv64-unknown-linux-gnu-gcc-wrapper-15.2.0/bin/riscv64-unknown-linux-gnu-gcc -m64 -s -o $WORK/b001/exe/generate -rdynamic /build/go-link-1349994969/go.o
++    # riscv64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
++    # Above log is due to https://github.com/golang/go/blob/b194f5d24a71e34f147c90e4351d80ac75be55de/src/cmd/cgo/gcc.go#L1763
++    if [[ -d vendor ]]; then GOARCH= CC="$CC_FOR_BUILD" LD="$CC_FOR_BUILD" make -o assets plugins; fi
+ 
+     # Recreate the `make assets-compress` target here - workaround permissions
+     # errors
