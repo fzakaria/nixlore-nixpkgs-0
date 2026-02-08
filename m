@@ -1,93 +1,51 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] spyder: move to qt6
-Date: Sun, 08 Feb 2026 21:46:10 +0000
-Message-ID: <488500.patch.5fafdd05ab64@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.magicgui: move QT deps to optional-dependendencies
+Date: Sun, 08 Feb 2026 21:46:11 +0000
+Message-ID: <488500.patch.c3604dbf0378@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/5fafdd05ab640b29959d96c4863bb95696388c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/c3604dbf0378049a856eb99a173e0f62982a6336
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spyder/default.nix            | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/magicgui/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index d92e7e56b634..7e0a1ecba5d3 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -4,7 +4,7 @@
-   fetchPypi,
- 
-   # nativeBuildInputs
--  pyqtwebengine,
-+  pyqt6-webengine,
- 
-   # build-system
-   setuptools,
-@@ -36,6 +36,7 @@
-   pylint-venv,
-   pyls-spyder,
-   pyopengl,
+diff --git a/pkgs/development/python-modules/magicgui/default.nix b/pkgs/development/python-modules/magicgui/default.nix
+index f671756010c2..15482f676b2c 100644
+--- a/pkgs/development/python-modules/magicgui/default.nix
++++ b/pkgs/development/python-modules/magicgui/default.nix
+@@ -8,6 +8,9 @@
+   napari, # a reverse-dependency, for tests
+   psygnal,
+   pyside2,
++  pyside6,
 +  pyqt6,
-   python-lsp-black,
-   python-lsp-ruff,
-   python-lsp-server,
-@@ -55,6 +56,7 @@
-   three-merge,
-   watchdog,
-   yarl,
-+  qt6,
- }:
- 
- buildPythonPackage rec {
-@@ -69,7 +71,7 @@ buildPythonPackage rec {
- 
-   patches = [ ./dont-clear-pythonpath.patch ];
- 
--  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
-+  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
- 
-   build-system = [ setuptools ];
- 
-@@ -78,6 +80,11 @@ buildPythonPackage rec {
-     "python-lsp-server"
++  pyqt5,
+   pytestCheckHook,
+   superqt,
+   typing-extensions,
+@@ -33,11 +36,17 @@ buildPythonPackage rec {
+   dependencies = [
+     typing-extensions
+     superqt
+-    pyside2
+     psygnal
+     docstring-parser
    ];
  
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwayland
-+  ];
++  optional-dependencies = {
++    pyside2 = [ pyside2 ];
++    pyside6 = [ pyside6 ];
++    pyqt6 = [ pyqt6 ];
++    pyqt5 = [ pyqt5 ];
++  };
 +
-   dependencies = [
-     aiohttp
-     asyncssh
-@@ -105,7 +112,7 @@ buildPythonPackage rec {
-     pylint-venv
-     pyls-spyder
-     pyopengl
--    pyqtwebengine
-+    pyqt6-webengine
-     python-lsp-black
-     python-lsp-ruff
-     python-lsp-server
-@@ -125,12 +132,15 @@ buildPythonPackage rec {
-     three-merge
-     watchdog
-     yarl
-+    pyqt6
-   ]
-   ++ python-lsp-server.optional-dependencies.all;
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   # There is no test for spyder
-   doCheck = false;
- 
-+  env.SPYDER_QT_BINDING = "pyqt6";
-+
-   postInstall = ''
-     # Add Python libs to env so Spyder subprocesses
-     # created to run compute kernels don't fail with ImportErrors
+   doCheck = false; # Reports "Fatal Python error"
