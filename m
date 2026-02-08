@@ -1,44 +1,60 @@
-From: "Jean-Marie Gaillourdet" <jm@gaillourdet.net>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: meta.mainProgram attribute set to 'sbt'
-Date: Sun, 08 Feb 2026 08:52:58 +0000
-Message-ID: <488254.patch.2b15fac9ffef@nixpkgs.nixlore.dev>
-In-Reply-To: <488254@nixpkgs.nixlore.dev>
-References: <488254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.60.0 -> 0.60.3
+Date: Sun, 08 Feb 2026 08:55:04 +0000
+Message-ID: <488091.c3866557847@nixpkgs.nixlore.dev>
+In-Reply-To: <488091@nixpkgs.nixlore.dev>
+References: <488091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488254/commits/2b15fac9ffef56c2628fb78f53d9ad07a432e7fa
-X-GitHub-Login: jm-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488091#issuecomment-3866557847
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. when applying bubblewrap jails with jail.nix to sbt, to reduce the
-blast radius of software delivery chain attacks, a warning is emitted by
-the lib.meta.getExe function. But this does not depend on the external
-jails.nix project, at all. This happens with every caller of the getExe
-function on sbt inside nixpkgs as well.
+## srcbot: Full Evaluation Results for PR #488091
 
-    evaluation warning: getExe: Package "sbt-1.11.7" does not have the
-    meta.mainProgram attribute. We'll assume that the main program has
-    the same name for now, but this behavior is deprecated, because it
-    leads to surprising errors when the assumption does not hold. If the
-    package has a main program, please set `meta.mainProgram` in its
-    definition to make this warning go away. Otherwise, if the package
-    does not have a main program, or if you don't control its
-    definition, use getExe' to specify the name to the program, such as
-    lib.getExe' foo "bar".
----
- pkgs/development/tools/build-managers/sbt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+compared base commit `6ea241d9` against head of PR commit `451a7d74`
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 8fa5fbc30eeb..1df2ea37c8a3 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -63,5 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-       kashw2
-     ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "sbt";
-   };
- })
+Command
+```bash
+target/release/srcbot verify \
+  --full-eval \
+  --prs 488091 \
+  --aggressively-check-fods true \
+  --nixpkgs /home/jrestivo/dev/nixpkgs \
+  --remote-builder jrestivo@100.104.74.94 \
+  --remote-system aarch64-linux \
+  --remote-build-jobs 2 \
+  --build-jobs 2 \
+  --eval-workers 1 \
+  --false-positive \
+  --verify-full-drvs \
+  --save-location /srv/srcbot \
+  --log-base-url https://nixos-arm.tail5ca7.ts.net/srcbot-srv/ \
+  --remote-gc-threshold 180G \
+  --remote-gc-keep-days 1
+```
+**Status**: 4/4 packages passed, 0 failed across 2 architectures
+**Tests**: 3/4 passed, 1 failed
+
+### x86_64-linux
+
+2 packages passed (all with tests)
+| Package | Steps Built | Tests |
+|---------|-------------|-------|
+| navidrome | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.src.log), [goModules](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.goModules.log), [npmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.npmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.package.log) | [navidrome](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.navidrome.test.navidrome.log) |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/x86_64-linux.nixpkgs-manual.test.manpage-urls.log) |
+
+### aarch64-linux
+
+Test Failures - 1 packages with failing tests
+| Package | Failed Tests |
+|---------|-------------|
+| navidrome | [navidrome](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.test.navidrome.log) |
+
+2 packages passed (all with tests)
+| Package | Steps Built | Tests |
+|---------|-------------|-------|
+| navidrome | [src](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.src.log), [goModules](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.goModules.log), [npmDeps](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.npmDeps.log), [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.navidrome.package.log) | - |
+| nixpkgs-manual | [package](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.nixpkgs-manual.package.log) | [manpage-urls](https://nixos-arm.tail5ca7.ts.net/srcbot-srv//logs/488091_1/aarch64-linux.nixpkgs-manual.test.manpage-urls.log) |
