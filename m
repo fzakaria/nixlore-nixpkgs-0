@@ -1,33 +1,19 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.docx2txt: modernize to use pyproject
-Date: Sun, 08 Feb 2026 20:53:53 +0000
-Message-ID: <488452.c3868249768@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 20:54:29 +0000
+Message-ID: <488452.r3770363723@nixpkgs.nixlore.dev>
 In-Reply-To: <488452@nixpkgs.nixlore.dev>
 References: <488452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488452#issuecomment-3868249768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488452#pullrequestreview-3770363723
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you!
 
-Command: `nixpkgs-review pr 488452`
-Commit: `b4acd949cb07e5ac4abaf38b57c8740d6d6f32c3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- open-webui
-- open-webui.dist
-- python313Packages.docx2txt
-- python313Packages.docx2txt.dist
-- python314Packages.docx2txt
-- python314Packages.docx2txt.dist
-- rlama
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
