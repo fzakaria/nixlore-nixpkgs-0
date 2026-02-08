@@ -1,48 +1,52 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.auth_oidc: 0.6.3-alpha -> 0.6.5-alpha; build css from source
-Date: Sun, 08 Feb 2026 02:42:36 +0000
-Message-ID: <488186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant-custom-components.auth_oidc: 0.6.3-alpha -> 0.6.5-alpha
+Date: Sun, 08 Feb 2026 02:42:37 +0000
+Message-ID: <488186.patch.3636d93f8989@nixpkgs.nixlore.dev>
+In-Reply-To: <488186@nixpkgs.nixlore.dev>
+References: <488186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488186/commits/3636d93f8989f84fcde181139c585aef631b8470
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could go without the second commit. I originally did it because I didn’t realize the compiled style was committed to the repo already.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488186
-base-commit: d81541a0e20d8e0f2b8f3ea7633b13f959a88f07
+ .../home-assistant/custom-components/auth_oidc/package.nix  | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+index afe3f08d8307..bfb8233a4892 100644
+--- a/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/auth_oidc/package.nix
+@@ -5,25 +5,27 @@
+   aiofiles,
+   bcrypt,
+   jinja2,
++  joserfc,
+   python-jose,
+ }:
+ 
+ buildHomeAssistantComponent rec {
+   owner = "christaangoossens";
+   domain = "auth_oidc";
+-  version = "0.6.3-alpha";
++  version = "0.6.5-alpha";
+ 
+   src = fetchFromGitHub {
+     owner = "christiaangoossens";
+     repo = "hass-oidc-auth";
+     tag = "v${version}";
+-    hash = "sha256-+R2IIs9MixR8epVpk4QycN8PjOfRITlZ+oUbdPEk2eA=";
++    hash = "sha256-nclrSO6KmPnwXRPuuFwR6iYHsyfqcelPRGERWVJpdyk=";
+   };
+ 
+   dependencies = [
+     aiofiles
+     bcrypt
+     jinja2
++    joserfc
+     python-jose
+   ];
+ 
