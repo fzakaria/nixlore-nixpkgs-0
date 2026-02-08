@@ -1,164 +1,172 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/52] mate.mate-wayland-session: move to top-level
-Date: Sun, 08 Feb 2026 21:25:23 +0000
-Message-ID: <488488.patch.429c04e13750@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/52] mate.mozo: move to top-level
+Date: Sun, 08 Feb 2026 21:25:24 +0000
+Message-ID: <488488.patch.a064ee094c16@nixpkgs.nixlore.dev>
 In-Reply-To: <488488@nixpkgs.nixlore.dev>
 References: <488488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/429c04e13750155e7f7ea262db478bcfa80f28d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488/commits/a064ee094c16ccf32e7316e506adf3a21fe6f1cb
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ma/mate-wayland-session/package.nix       | 56 +++++++++++++++++++
- pkgs/desktops/mate/default.nix                |  2 +-
- .../mate/mate-wayland-session/default.nix     | 56 -------------------
- 3 files changed, 57 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/ma/mate-wayland-session/package.nix
- delete mode 100644 pkgs/desktops/mate/mate-wayland-session/default.nix
+ pkgs/by-name/mo/mozo/package.nix    | 60 +++++++++++++++++++++++++++++
+ pkgs/desktops/mate/default.nix      |  2 +-
+ pkgs/desktops/mate/mozo/default.nix | 60 -----------------------------
+ 3 files changed, 61 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/mo/mozo/package.nix
+ delete mode 100644 pkgs/desktops/mate/mozo/default.nix
 
-diff --git a/pkgs/by-name/ma/mate-wayland-session/package.nix b/pkgs/by-name/ma/mate-wayland-session/package.nix
+diff --git a/pkgs/by-name/mo/mozo/package.nix b/pkgs/by-name/mo/mozo/package.nix
 new file mode 100644
-index 000000000000..d9f9ca89ef30
+index 000000000000..f90066f4e1fe
 --- /dev/null
-+++ b/pkgs/by-name/ma/mate-wayland-session/package.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/mo/mozo/package.nix
+@@ -0,0 +1,60 @@
 +{
-+  stdenvNoCC,
 +  lib,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
++  python3,
++  fetchurl,
++  pkg-config,
++  gettext,
++  mate-menus,
++  gtk3,
 +  glib,
-+  mate-polkit,
-+  mate-notification-daemon,
-+  mate-settings-daemon,
-+  wayfire,
++  wrapGAppsHook3,
++  gobject-introspection,
 +  gitUpdater,
 +}:
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "mate-wayland-session";
-+  version = "1.28.4";
++python3.pkgs.buildPythonApplication rec {
++  pname = "mozo";
++  version = "1.28.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "mate-desktop";
-+    repo = "mate-wayland-session";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-jcYkiJOo1k0bMP/LkBW+QIrSyoj6qi8zZMTxqmuNQd0=";
++  pyproject = false;
++  doCheck = false;
++
++  src = fetchurl {
++    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/mozo-${version}.tar.xz";
++    sha256 = "/piYT/1qqMNtBZS879ugPeObQtQeAHJRaAOE8870SSQ=";
 +  };
 +
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    pkg-config
++    gettext
++    gobject-introspection
++    wrapGAppsHook3
++  ];
++
++  propagatedBuildInputs = [
++    mate-menus
++    python3.pkgs.pygobject3
++  ];
++
++  buildInputs = [
++    gtk3
 +    glib
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace session/mate-wayland-components.sh \
-+      --replace-fail "polkit-mate-authentication-agent-1" "${mate-polkit}/libexec/polkit-mate-authentication-agent-1" \
-+      --replace-fail "mate-notification-daemon" "${mate-notification-daemon}/libexec/mate-notification-daemon" \
-+      --replace-fail "mate-settings-daemon" "${mate-settings-daemon}/libexec/mate-settings-daemon" \
-+      --replace-fail "cat /usr/bin/blueman-applet" "command -v blueman-applet" \
-+      --replace-fail "cat /usr/bin/gnome-keyring-daemon" "command -v gnome-keyring-daemon"
++  enableParallelBuilding = true;
 +
-+    substituteInPlace session/mate-wayland.sh \
-+      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini"
-+  '';
-+
-+  passthru = {
-+    providedSessions = [ "MATE" ];
-+    updateScript = gitUpdater { rev-prefix = "v"; };
++  passthru.updateScript = gitUpdater {
++    url = "https://git.mate-desktop.org/mozo";
++    odd-unstable = true;
++    rev-prefix = "v";
 +  };
 +
 +  meta = {
-+    description = "Wayland session using Wayfire for the MATE desktop";
-+    homepage = "https://mate-desktop.org";
-+    license = lib.licenses.gpl2Plus;
++    description = "MATE Desktop menu editor";
++    mainProgram = "mozo";
++    homepage = "https://github.com/mate-desktop/mozo";
++    license = with lib.licenses; [ lgpl2Plus ];
 +    platforms = lib.platforms.unix;
 +    teams = [ lib.teams.mate ];
 +  };
-+})
++}
 diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-index f91feb7cf5bc..80c43633997d 100644
+index 80c43633997d..b6de083d8ca6 100644
 --- a/pkgs/desktops/mate/default.nix
 +++ b/pkgs/desktops/mate/default.nix
 @@ -30,7 +30,6 @@ let
        mate-settings-daemon = callPackage ./mate-settings-daemon { };
        mate-settings-daemon-wrapped = callPackage ./mate-settings-daemon/wrapped.nix { };
  
--      mate-wayland-session = callPackage ./mate-wayland-session { };
-       mozo = callPackage ./mozo { };
+-      mozo = callPackage ./mozo { };
        pluma = callPackage ./pluma { };
        python-caja = callPackage ./python-caja { };
+ 
 @@ -128,4 +127,5 @@ lib.makeScope pkgs.newScope packages
-   mate-user-guide = lib.warnOnInstantiate "‘mate.mate-user-guide’ was moved to top-level. Please use ‘pkgs.mate-user-guide’ directly" pkgs.mate-user-guide; # Added on 2026-02-08
    mate-user-share = lib.warnOnInstantiate "‘mate.mate-user-share’ was moved to top-level. Please use ‘pkgs.mate-user-share’ directly" pkgs.mate-user-share; # Added on 2026-02-08
    mate-utils = lib.warnOnInstantiate "‘mate.mate-utils’ was moved to top-level. Please use ‘pkgs.mate-utils’ directly" pkgs.mate-utils; # Added on 2026-02-08
-+  mate-wayland-session = lib.warnOnInstantiate "‘mate.mate-wayland-session’ was moved to top-level. Please use ‘pkgs.mate-wayland-session’ directly" pkgs.mate-wayland-session; # Added on 2026-02-08
+   mate-wayland-session = lib.warnOnInstantiate "‘mate.mate-wayland-session’ was moved to top-level. Please use ‘pkgs.mate-wayland-session’ directly" pkgs.mate-wayland-session; # Added on 2026-02-08
++  mozo = lib.warnOnInstantiate "‘mate.mozo’ was moved to top-level. Please use ‘pkgs.mozo’ directly" pkgs.mozo; # Added on 2026-02-08
  }
-diff --git a/pkgs/desktops/mate/mate-wayland-session/default.nix b/pkgs/desktops/mate/mate-wayland-session/default.nix
+diff --git a/pkgs/desktops/mate/mozo/default.nix b/pkgs/desktops/mate/mozo/default.nix
 deleted file mode 100644
-index d9f9ca89ef30..000000000000
---- a/pkgs/desktops/mate/mate-wayland-session/default.nix
+index f90066f4e1fe..000000000000
+--- a/pkgs/desktops/mate/mozo/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
+@@ -1,60 +0,0 @@
 -{
--  stdenvNoCC,
 -  lib,
--  fetchFromGitHub,
--  meson,
--  ninja,
+-  python3,
+-  fetchurl,
+-  pkg-config,
+-  gettext,
+-  mate-menus,
+-  gtk3,
 -  glib,
--  mate-polkit,
--  mate-notification-daemon,
--  mate-settings-daemon,
--  wayfire,
+-  wrapGAppsHook3,
+-  gobject-introspection,
 -  gitUpdater,
 -}:
 -
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "mate-wayland-session";
--  version = "1.28.4";
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "mozo";
+-  version = "1.28.0";
 -
--  src = fetchFromGitHub {
--    owner = "mate-desktop";
--    repo = "mate-wayland-session";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-jcYkiJOo1k0bMP/LkBW+QIrSyoj6qi8zZMTxqmuNQd0=";
+-  pyproject = false;
+-  doCheck = false;
+-
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/mozo-${version}.tar.xz";
+-    sha256 = "/piYT/1qqMNtBZS879ugPeObQtQeAHJRaAOE8870SSQ=";
 -  };
 -
 -  nativeBuildInputs = [
--    meson
--    ninja
+-    pkg-config
+-    gettext
+-    gobject-introspection
+-    wrapGAppsHook3
+-  ];
+-
+-  propagatedBuildInputs = [
+-    mate-menus
+-    python3.pkgs.pygobject3
+-  ];
+-
+-  buildInputs = [
+-    gtk3
 -    glib
 -  ];
 -
--  postPatch = ''
--    substituteInPlace session/mate-wayland-components.sh \
--      --replace-fail "polkit-mate-authentication-agent-1" "${mate-polkit}/libexec/polkit-mate-authentication-agent-1" \
--      --replace-fail "mate-notification-daemon" "${mate-notification-daemon}/libexec/mate-notification-daemon" \
--      --replace-fail "mate-settings-daemon" "${mate-settings-daemon}/libexec/mate-settings-daemon" \
--      --replace-fail "cat /usr/bin/blueman-applet" "command -v blueman-applet" \
--      --replace-fail "cat /usr/bin/gnome-keyring-daemon" "command -v gnome-keyring-daemon"
+-  enableParallelBuilding = true;
 -
--    substituteInPlace session/mate-wayland.sh \
--      --replace-fail "/usr/share/doc/wayfire/examples/wayfire.ini" "${wayfire.src}/wayfire.ini"
--  '';
--
--  passthru = {
--    providedSessions = [ "MATE" ];
--    updateScript = gitUpdater { rev-prefix = "v"; };
+-  passthru.updateScript = gitUpdater {
+-    url = "https://git.mate-desktop.org/mozo";
+-    odd-unstable = true;
+-    rev-prefix = "v";
 -  };
 -
 -  meta = {
--    description = "Wayland session using Wayfire for the MATE desktop";
--    homepage = "https://mate-desktop.org";
--    license = lib.licenses.gpl2Plus;
+-    description = "MATE Desktop menu editor";
+-    mainProgram = "mozo";
+-    homepage = "https://github.com/mate-desktop/mozo";
+-    license = with lib.licenses; [ lgpl2Plus ];
 -    platforms = lib.platforms.unix;
 -    teams = [ lib.teams.mate ];
 -  };
--})
+-}
