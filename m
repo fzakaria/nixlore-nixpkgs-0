@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] searxng: 0-unstable-2026-01-11 -> 0-unstable-2026-01-30
-Date: Sun, 08 Feb 2026 13:54:44 +0000
-Message-ID: <488339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searxng: 0-unstable-2026-01-11 -> 0-unstable-2026-01-30
+Date: Sun, 08 Feb 2026 13:54:45 +0000
+Message-ID: <488339.patch.8a8723979195@nixpkgs.nixlore.dev>
+In-Reply-To: <488339@nixpkgs.nixlore.dev>
+References: <488339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488339/commits/8a8723979195b03ed711d87f2d73bb486c9b1e92
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #485721.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1622051930acfce48f9fbc98eae960b77f01e886)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488339
-base-commit: 3960de1d9e73c079b3e6c48fab83695465d7757d
+ pkgs/by-name/se/searxng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index bdde132fe399..55ae013c738a 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -13,14 +13,14 @@ in
+ python.pkgs.toPythonModule (
+   python.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2026-01-11";
++    version = "0-unstable-2026-01-30";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "cf74e1d9e9ad662aef450ddd79aedee43554dc3c";
+-      hash = "sha256-hKnfZBPr8rJyZAYBtVXpyzXwBQqg2DPFwqzH08qCITs=";
++      rev = "ad42b553bf80e645f4a5cddf7d9391a501d12371";
++      hash = "sha256-ZHMJ3Ns27tiF/ez4XVNVOkdMw7Rc6xCaJphewttM914=";
+     };
+ 
+     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
