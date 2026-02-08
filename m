@@ -1,44 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.lerobot: 0.4.2 -> 0.4.3
-Date: Sun, 08 Feb 2026 13:20:54 +0000
-Message-ID: <488331.patch.066074ea98e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.torchtune: remove huggingface-hub optional deps
+Date: Sun, 08 Feb 2026 13:20:55 +0000
+Message-ID: <488331.patch.f76014f6f145@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/066074ea98e37a101619629aa509217e65ce7da3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/f76014f6f145066eaeba2a9335ee68d7fdf2ef00
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/lerobot/compare/v0.4.2...v0.4.3
-
-Changelog: https://github.com/huggingface/lerobot/releases/tag/v0.4.3
 ---
- pkgs/development/python-modules/lerobot/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchtune/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
-index 675833d6ec06..0cfd75ad5c6b 100644
---- a/pkgs/development/python-modules/lerobot/default.nix
-+++ b/pkgs/development/python-modules/lerobot/default.nix
-@@ -60,6 +60,7 @@ buildPythonPackage (finalAttrs: {
-     "datasets"
-     "draccus"
-     "gymnasium"
-+    "huggingface-hub"
-     "rerun-sdk"
-     "torch"
-     "torchvision"
-@@ -91,9 +92,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/torchtune/default.nix b/pkgs/development/python-modules/torchtune/default.nix
+index 61d4a5e1eefa..df6795d344f9 100644
+--- a/pkgs/development/python-modules/torchtune/default.nix
++++ b/pkgs/development/python-modules/torchtune/default.nix
+@@ -71,8 +71,7 @@ buildPythonPackage (finalAttrs: {
+     # Not explicitly listed as requirements, but effectively imported at runtime
+     torchao
      torchvision
-     wandb
-   ]
--  ++ imageio.optional-dependencies.ffmpeg
--  ++ huggingface-hub.optional-dependencies.hf_transfer
--  ++ huggingface-hub.optional-dependencies.cli;
-+  ++ imageio.optional-dependencies.ffmpeg;
+-  ]
+-  ++ huggingface-hub.optional-dependencies.hf_transfer;
++  ];
  
-   pythonImportsCheck = [ "lerobot" ];
+   pythonImportsCheck = [ "torchtune" ];
  
