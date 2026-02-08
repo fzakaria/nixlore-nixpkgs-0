@@ -1,13 +1,13 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] clash-verge-rev: 2.4.3 -> 2.4.6; nixos/clash-verge: add group option
-Date: Sun, 08 Feb 2026 03:46:57 +0000
-Message-ID: <486142.rc2778455117@nixpkgs.nixlore.dev>
-In-Reply-To: <486142.patch.881628fa4fad@nixpkgs.nixlore.dev>
-References: <486142@nixpkgs.nixlore.dev> <486142.patch.881628fa4fad@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 04:23:13 +0000
+Message-ID: <486142.rc2778527601@nixpkgs.nixlore.dev>
+In-Reply-To: <486142.rc2778455117@nixpkgs.nixlore.dev>
+References: <486142@nixpkgs.nixlore.dev> <486142.rc2778455117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486142#discussion_r2778455117
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486142#discussion_r2778527601
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/core/server.rs \
 > +      --replace-fail "from_mode(0o2770)" "from_mode(0o770)"
 
-Can we convert these into patches?  It can make the context more obvious.
+Sure
