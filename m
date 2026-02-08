@@ -1,37 +1,201 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] prometheus: fix riscv cross compile
-Date: Sun, 08 Feb 2026 21:46:26 +0000
-Message-ID: <488500.patch.0a8f57cc3706@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] infamousplugins: rename from infamousPlugins
+Date: Sun, 08 Feb 2026 21:46:27 +0000
+Message-ID: <488500.patch.63cba11dc315@nixpkgs.nixlore.dev>
 In-Reply-To: <488500@nixpkgs.nixlore.dev>
 References: <488500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/0a8f57cc3706a0aab1f5aa9def603ef4bab57125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488500/commits/63cba11dc3157018842d272ecb043c7558bd904e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+rename to lowercase to fit package naming conventions
 ---
- pkgs/by-name/pr/prometheus/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/in/infamousPlugins/package.nix | 77 ---------------------
+ pkgs/by-name/in/infamousplugins/package.nix | 77 +++++++++++++++++++++
+ pkgs/top-level/aliases.nix                  |  1 +
+ 3 files changed, 78 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/by-name/in/infamousPlugins/package.nix
+ create mode 100644 pkgs/by-name/in/infamousplugins/package.nix
 
-diff --git a/pkgs/by-name/pr/prometheus/package.nix b/pkgs/by-name/pr/prometheus/package.nix
-index 0018ed929d5f..7388b7a2bf94 100644
---- a/pkgs/by-name/pr/prometheus/package.nix
-+++ b/pkgs/by-name/pr/prometheus/package.nix
-@@ -138,7 +138,13 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   preBuild = ''
--    if [[ -d vendor ]]; then GOARCH= make -o assets plugins; fi
-+    # CC and LD required to fix cross-compilation
-+    # go generate -tags plugins ./plugins
-+    # /nix/store/...-go-1.25.5/share/go/pkg/tool/linux_amd64/link: running riscv64-unknown-linux-gnu-gcc failed: exit status 1
-+    # /nix/store/...-riscv64-unknown-linux-gnu-gcc-wrapper-15.2.0/bin/riscv64-unknown-linux-gnu-gcc -m64 -s -o $WORK/b001/exe/generate -rdynamic /build/go-link-1349994969/go.o
-+    # riscv64-unknown-linux-gnu-gcc: error: unrecognized command-line option '-m64'
-+    # Above log is due to https://github.com/golang/go/blob/b194f5d24a71e34f147c90e4351d80ac75be55de/src/cmd/cgo/gcc.go#L1763
-+    if [[ -d vendor ]]; then GOARCH= CC="$CC_FOR_BUILD" LD="$CC_FOR_BUILD" make -o assets plugins; fi
- 
-     # Recreate the `make assets-compress` target here - workaround permissions
-     # errors
+diff --git a/pkgs/by-name/in/infamousPlugins/package.nix b/pkgs/by-name/in/infamousPlugins/package.nix
+deleted file mode 100644
+index 483fdaddfd72..000000000000
+--- a/pkgs/by-name/in/infamousPlugins/package.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-  cairomm,
+-  cmake,
+-  lv2,
+-  libpthread-stubs,
+-  libxdmcp,
+-  libxft,
+-  ntk,
+-  pcre,
+-  fftwFloat,
+-  zita-resampler,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "infamousPlugins";
+-  version = "0.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "ssj71";
+-    repo = "infamousPlugins";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-AhW4hLmCxz7yHMdxM6kOvtCXk1jEg/XtyPgt4yk1xqs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    cmake
+-  ];
+-  buildInputs = [
+-    cairomm
+-    lv2
+-    libpthread-stubs
+-    libxdmcp
+-    libxft
+-    ntk
+-    pcre
+-    fftwFloat
+-    zita-resampler
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt --replace-fail \
+-      'cmake_minimum_required(VERSION 2.8)' \
+-      'cmake_minimum_required(VERSION 4.0)'
+-    find src -name "CMakeLists.txt" -type f | while read -r file; do
+-      substituteInPlace "$file" --replace-fail \
+-        'cmake_minimum_required(VERSION 2.8)' \
+-        'cmake_minimum_required(VERSION 4.0)'
+-    done
+-  '';
+-
+-  meta = {
+-    homepage = "https://ssj71.github.io/infamousPlugins";
+-    description = "Collection of open-source LV2 plugins";
+-    longDescription = ''
+-      These are audio plugins in the LV2 format, developed for linux. Most are suitable for live use.
+-      This collection contains:
+-        * Cellular Automaton Synth - additive synthesizer, where 16 harmonics are added according to rules of elementary cellular automata
+-        * Envelope Follower - a fully featured envelope follower plugin
+-        * Hip2B - a distortion/destroyer plugin
+-        * cheap distortion - another distortion plugin, but this one I wanted to get it as light as possible
+-        * stuck - a clone of the electro-harmonix freeze
+-        * power cut - this effect is commonly called tape stop
+-        * power up - the opposite of the power cut
+-        * ewham - a whammy style pitchshifter
+-        * lushlife - a simulated double tracking plugin capable of everything from a thin beatle effect to thick lush choruses to weird outlandish effects
+-    '';
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "infamous-rule";
+-  };
+-})
+diff --git a/pkgs/by-name/in/infamousplugins/package.nix b/pkgs/by-name/in/infamousplugins/package.nix
+new file mode 100644
+index 000000000000..89bad210bd0f
+--- /dev/null
++++ b/pkgs/by-name/in/infamousplugins/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cairomm,
++  cmake,
++  lv2,
++  libpthread-stubs,
++  libxdmcp,
++  libxft,
++  ntk,
++  pcre,
++  fftwFloat,
++  zita-resampler,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "infamousplugins";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "ssj71";
++    repo = "infamousPlugins";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-AhW4hLmCxz7yHMdxM6kOvtCXk1jEg/XtyPgt4yk1xqs=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++  ];
++  buildInputs = [
++    cairomm
++    lv2
++    libpthread-stubs
++    libxdmcp
++    libxft
++    ntk
++    pcre
++    fftwFloat
++    zita-resampler
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required(VERSION 2.8)' \
++      'cmake_minimum_required(VERSION 4.0)'
++    find src -name "CMakeLists.txt" -type f | while read -r file; do
++      substituteInPlace "$file" --replace-fail \
++        'cmake_minimum_required(VERSION 2.8)' \
++        'cmake_minimum_required(VERSION 4.0)'
++    done
++  '';
++
++  meta = {
++    homepage = "https://ssj71.github.io/infamousPlugins";
++    description = "Collection of open-source LV2 plugins";
++    longDescription = ''
++      These are audio plugins in the LV2 format, developed for linux. Most are suitable for live use.
++      This collection contains:
++        * Cellular Automaton Synth - additive synthesizer, where 16 harmonics are added according to rules of elementary cellular automata
++        * Envelope Follower - a fully featured envelope follower plugin
++        * Hip2B - a distortion/destroyer plugin
++        * cheap distortion - another distortion plugin, but this one I wanted to get it as light as possible
++        * stuck - a clone of the electro-harmonix freeze
++        * power cut - this effect is commonly called tape stop
++        * power up - the opposite of the power cut
++        * ewham - a whammy style pitchshifter
++        * lushlife - a simulated double tracking plugin capable of everything from a thin beatle effect to thick lush choruses to weird outlandish effects
++    '';
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++    mainProgram = "infamous-rule";
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 45239bd1f633..1c7a13078f13 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -870,6 +870,7 @@ mapAliases {
+   immersed-vr = throw "'immersed-vr' has been renamed to/replaced by 'immersed'"; # Converted to throw 2025-10-27
+   inconsolata-nerdfont = throw "'inconsolata-nerdfont' has been renamed to/replaced by 'nerd-fonts.inconsolata'"; # Converted to throw 2025-10-27
+   incrtcl = throw "'incrtcl' has been renamed to/replaced by 'tclPackages.incrtcl'"; # Converted to throw 2025-10-27
++  infamousPlugins = infamousplugins; # Added 2026-02-08
+   inotifyTools = throw "'inotifyTools' has been renamed to/replaced by 'inotify-tools'"; # Converted to throw 2025-10-27
+   insync-emblem-icons = throw "'insync-emblem-icons' has been removed, use 'insync-nautilus' instead"; # Added 2025-05-14
+   invalidateFetcherByDrvHash = throw "'invalidateFetcherByDrvHash' has been renamed to/replaced by 'testers.invalidateFetcherByDrvHash'"; # Converted to throw 2025-10-27
