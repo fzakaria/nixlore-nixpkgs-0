@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-beta-unwrapped: 148.0b9 -> 148.0b12
-Date: Sun, 08 Feb 2026 10:59:39 +0000
-Message-ID: <488277.patch.d4ceaf1d63d4@nixpkgs.nixlore.dev>
-In-Reply-To: <488277@nixpkgs.nixlore.dev>
-References: <488277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] outline: 1.1.0 -> 1.4.0
+Date: Sun, 08 Feb 2026 11:00:13 +0000
+Message-ID: <488278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488277/commits/d4ceaf1d63d4f65889d151787ecdd24c037ba8b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/packages/firefox-beta.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #472190.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-index a942267f2879..2e56c908a8ed 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-beta.nix
-@@ -10,11 +10,11 @@
- buildMozillaMach rec {
-   pname = "firefox-beta";
-   binaryName = "firefox-beta";
--  version = "148.0b9";
-+  version = "148.0b12";
-   applicationName = "Firefox Beta";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "a9b8f50c76d6919bbdd5e4693ba2e9f5e25b2ffa09dd0bb0d6700f4e0fab2f8ac9852e6d16c64dbdfc12ea64185dc0c2827e4a0d3d15b2d3420953b0466ab18b";
-+    sha512 = "acb728a94790b1df8afb8e868dfbe28e70f6c3635ed00411713b207f3f4eac0ed1f4c2adce470f7a542a917a2c85288ecba07a30569c0bb5421d597ecd80d690";
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488278
+base-commit: 212f5792f245beac5e7fb774d39338f2acb1c326
