@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] treewide: move NIX_LDFLAGS into env for structuredAttrs (t-z)
-Date: Sun, 08 Feb 2026 20:28:17 +0000
-Message-ID: <486082.r3770317337@nixpkgs.nixlore.dev>
+Date: Sun, 08 Feb 2026 21:08:37 +0000
+Message-ID: <486082.c3868272871@nixpkgs.nixlore.dev>
 In-Reply-To: <486082@nixpkgs.nixlore.dev>
 References: <486082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486082#pullrequestreview-3770317337
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486082#issuecomment-3868272871
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good.
-
-I'm not sure if we should target master or staging, the rebuild count is a little too high and rebuild time was around 12 hours on 16 cores.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Do you know if there is there one particular culprit out of these packages? If so I could put that one onto staging separately.
