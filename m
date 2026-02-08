@@ -1,34 +1,35 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.bleach: relax tinycss2 dep
-Date: Sun, 08 Feb 2026 13:21:12 +0000
-Message-ID: <488331.patch.7dfe226109b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pytest-sugar: fix pytest 9 compat
+Date: Sun, 08 Feb 2026 13:21:13 +0000
+Message-ID: <488331.patch.635a8a9cbb25@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/7dfe226109b93fe280619aaa406cc450ef07bca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/635a8a9cbb25d6470d5cbd7822bef4b94a408778
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bleach/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/pytest-sugar/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bleach/default.nix b/pkgs/development/python-modules/bleach/default.nix
-index eddb5f9e159a..69200ec70f9c 100644
---- a/pkgs/development/python-modules/bleach/default.nix
-+++ b/pkgs/development/python-modules/bleach/default.nix
-@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-a85gLy0Ix4cWvXY0s3m+ZD+ga7en6bYu1iAA22OaSwk=";
+diff --git a/pkgs/development/python-modules/pytest-sugar/default.nix b/pkgs/development/python-modules/pytest-sugar/default.nix
+index 3c89086a1db4..d5d761cf6418 100644
+--- a/pkgs/development/python-modules/pytest-sugar/default.nix
++++ b/pkgs/development/python-modules/pytest-sugar/default.nix
+@@ -17,6 +17,12 @@ buildPythonPackage rec {
+     hash = "sha256-c7i2UWPr8Q+fZx76ue7T1W8g0spovag/pkdAqSwI9l0=";
    };
  
-+  pythonRelaxDeps = [
-+    # Upstream views pins as known-good versions: https://github.com/mozilla/bleach/pull/741
-+    "tinycss2"
-+  ];
++  postPatch = ''
++    # pytest 9 compat
++    substituteInPlace test_sugar.py \
++      --replace-fail "startdir" "start_path"
++  '';
 +
-   build-system = [ setuptools ];
- 
-   dependencies = [
+   build-system = [
+     setuptools
+   ];
