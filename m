@@ -1,184 +1,62 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcc.libbpf-tools: init at 0.37.0
-Date: Sun, 08 Feb 2026 06:38:55 +0000
-Message-ID: <488231.patch.e7df8032c5ce@nixpkgs.nixlore.dev>
-In-Reply-To: <488231@nixpkgs.nixlore.dev>
-References: <488231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?invidious_v2.20250913.0_=E2=86=92_v2.20260207.0?=
+Date: Sun, 08 Feb 2026 06:40:26 +0000
+Message-ID: <488232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231/commits/e7df8032c5ce96bec3171b5871f8d928f20d0b4a
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488232
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bc/bcc/libbpf-tools-makefile.patch        | 39 ++++++++++
- pkgs/by-name/bc/bcc/package.nix               | 75 +++++++++++++++++--
- 2 files changed, 109 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/bc/bcc/libbpf-tools-makefile.patch
+https://github.com/iv-org/invidious/releases/tag/v2.20260207.0
 
-diff --git a/pkgs/by-name/bc/bcc/libbpf-tools-makefile.patch b/pkgs/by-name/bc/bcc/libbpf-tools-makefile.patch
-new file mode 100644
-index 000000000000..e3c2997fc21a
---- /dev/null
-+++ b/pkgs/by-name/bc/bcc/libbpf-tools-makefile.patch
-@@ -0,0 +1,39 @@
-+--- a/Makefile
-++++ b/Makefile
-+@@ -122,7 +122,6 @@
-+ ifeq ($(USE_BLAZESYM),1)
-+ COMMON_OBJ += \
-+ 	$(LIBBLAZESYM_OBJ) \
-+-	$(OUTPUT)/blazesym.h \
-+ 	#
-+ endif
-+
-+@@ -166,17 +165,6 @@
-+ 	$(call msg,CLEAN)
-+ 	$(Q)rm -rf $(OUTPUT) $(APPS) $(APP_ALIASES)
-+
-+-$(LIBBLAZESYM_SRC)/target/release/libblazesym_c.a::
-+-	$(Q)cd $(LIBBLAZESYM_SRC) && $(CARGO) build --release --package=blazesym-c
-+-
-+-$(LIBBLAZESYM_OBJ): $(LIBBLAZESYM_SRC)/target/release/libblazesym_c.a | $(OUTPUT)
-+-	$(call msg,LIB,$@)
-+-	$(Q)cp $(LIBBLAZESYM_SRC)/target/release/libblazesym_c.a $@
-+-
-+-$(OUTPUT)/blazesym.h: $(LIBBLAZESYM_SRC)/target/release/libblazesym_c.a | $(OUTPUT)
-+-	$(call msg,INC,$@)
-+-	$(Q)cp $(LIBBLAZESYM_INC)/blazesym.h $@
-+-
-+ $(OUTPUT) $(OUTPUT)/libbpf $(BPFTOOL_OUTPUT):
-+ 	$(call msg,MKDIR,$@)
-+ 	$(Q)mkdir -p $@
-+@@ -189,10 +177,6 @@
-+ 	$(call msg,BINARY,$@)
-+ 	$(Q)$(CC) $(CFLAGS) $^ $(LDFLAGS) -lelf -lz -o $@
-+
-+-ifeq ($(USE_BLAZESYM),1)
-+-$(patsubst %,$(OUTPUT)/%.o,$(BZ_APPS)): $(OUTPUT)/blazesym.h
-+-endif
-+-
-+ $(patsubst %,$(OUTPUT)/%.o,$(APPS)): %.o: %.skel.h
-+
-+ $(OUTPUT)/%.o: %.c $(wildcard %.h) $(LIBBPF_OBJ) | $(OUTPUT)
-diff --git a/pkgs/by-name/bc/bcc/package.nix b/pkgs/by-name/bc/bcc/package.nix
-index 6540240cb62f..9b7d3eea20dc 100644
---- a/pkgs/by-name/bc/bcc/package.nix
-+++ b/pkgs/by-name/bc/bcc/package.nix
-@@ -1,5 +1,7 @@
- {
-+  stdenv,
-   audit,
-+  blazesym-c,
-   bash,
-   bison,
-   cmake,
-@@ -9,22 +11,26 @@
-   iperf,
-   lib,
-   libbpf,
-+  bpftools,
-   llvmPackages,
-   luajit,
-   makeWrapper,
-   netperf,
-   nixosTests,
-+  testers,
-   python3Packages,
-   readline,
-   removeReferencesTo,
-   replaceVars,
-   zip,
-+  linuxHeaders,
-+  openssl,
-+  libbfd,
-+  libcap,
- }:
- 
--python3Packages.buildPythonApplication rec {
--  pname = "bcc";
-+let
-   version = "0.37.0";
--  pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "iovisor";
-@@ -33,6 +39,52 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-OfQWqZ7yyN+rs6PJP5QUIn07QdxOiBoUEetGQPp6KJo=";
-   };
- 
-+  libbpf-tools = stdenv.mkDerivation (finalAttrs: {
-+    pname = "libbpf-tools";
-+    inherit version src;
-+
-+    sourceRoot = "${finalAttrs.src.name}/libbpf-tools";
-+
-+    patches = [
-+      # Use system blazesym instead of building from source
-+      ./libbpf-tools-makefile.patch
-+    ];
-+
-+    nativeBuildInputs = [
-+      bpftools
-+      llvmPackages.clang
-+      llvmPackages.llvm
-+    ];
-+
-+    buildInputs = [
-+      blazesym-c
-+      llvmPackages.libclang
-+      elfutils
-+      libbpf
-+      linuxHeaders
-+      openssl
-+      libbfd
-+      libcap
-+    ];
-+
-+    hardeningDisable = [ "all" ];
-+
-+    makeFlags = [
-+      "prefix=${placeholder "out"}"
-+      "USE_BLAZESYM=1"
-+      "BPFTOOL=${lib.getExe' bpftools "bpftool"}"
-+      "LIBBPF_OBJ=${libbpf}/lib/libbpf.a"
-+      "LIBBLAZESYM_OBJ=${blazesym-c}/lib/libblazesym_c.a"
-+    ];
-+  });
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "bcc";
-+  inherit version;
-+  pyproject = false;
-+
-+  inherit src;
-+
-   patches = [
-     # This is needed until we fix
-     # https://github.com/NixOS/nixpkgs/issues/40427
-@@ -130,8 +182,21 @@ python3Packages.buildPythonApplication rec {
-     "man"
-   ];
- 
--  passthru.tests = {
--    bpf = nixosTests.bpf;
-+  passthru = {
-+    tests = {
-+      bpf = nixosTests.bpf;
-+      libbpf-tools = testers.runCommand {
-+        name = "bcc-libbpf-tools";
-+        nativeBuildInputs = [ libbpf-tools ];
-+        script = ''
-+          ${lib.getExe' libbpf-tools "syscount"} -h >/dev/null
-+
-+          touch $out
-+        '';
-+      };
-+    };
-+
-+    libbpf-tools = libbpf-tools;
-   };
- 
-   meta = {
+### Nixpkgs version
+
+Please select a version.
+
+### Package name
+
+invidious
+
+### Upstream version
+
+v2.20260207.0
+
+### Nixpkgs version
+
+v2.20250913.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@999eagle @GaetanLepage @sbruder
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488232
