@@ -1,15 +1,15 @@
 From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_gi-docgen:_2025.5_=E2=86=92_2026.1_(#484320)?=
-Date: Sun, 08 Feb 2026 13:22:25 +0000
-Message-ID: <488331.patch.0e12564e823e@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] lcms: 2.17 -> 2.18 (#478580)
+Date: Sun, 08 Feb 2026 13:22:26 +0000
+Message-ID: <488331.patch.ea913a5e9525@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/0e12564e823ec3d4238ebfaa3ec31334fc6455d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/ea913a5e952574b64671e73c45c822821fcec4c2
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0e12564e823ec3d4238ebfaa3ec31334fc6455d4 is a merge and has no patch of its own.]
+[nixlore: commit ea913a5e952574b64671e73c45c822821fcec4c2 is a merge and has no patch of its own.]
