@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equibop: 3.1.7 -> 3.1.8
-Date: Sun, 08 Feb 2026 14:31:07 +0000
-Message-ID: <488320.r3769825342@nixpkgs.nixlore.dev>
-In-Reply-To: <488320@nixpkgs.nixlore.dev>
-References: <488320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.17.0 -> 4.18.0
+Date: Sun, 08 Feb 2026 14:31:18 +0000
+Message-ID: <488330.merged.1770561078@nixpkgs.nixlore.dev>
+In-Reply-To: <488330@nixpkgs.nixlore.dev>
+References: <488330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488320#pullrequestreview-3769825342
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488330
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Merged into master as cb2a661a40c49a943e0ce51f36d6fdf959aa7783.
