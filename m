@@ -1,27 +1,48 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: split man, doc & dev outputs
-Date: Sun, 08 Feb 2026 15:40:23 +0000
-Message-ID: <488335.rc2779409963@nixpkgs.nixlore.dev>
-In-Reply-To: <488335.rc2779282513@nixpkgs.nixlore.dev>
-References: <488335@nixpkgs.nixlore.dev> <488335.rc2779282513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2026-02-03 -> 2026-02-05
+Date: Sun, 08 Feb 2026 15:44:42 +0000
+Message-ID: <488378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488335#discussion_r2779409963
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488378
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-> @@ -54,6 +54,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "out"
-> +    "man"
-> +    "doc"
-> +    "dev"
-> +  ];
-> +  # The default stdenv ./configure flags from some reason cause the upstream's
-> +  # Makefile to `mkdir /var/db`, which fails in the sandbox. Since we split
-> +  # only trivial outputs - a single header and documentaiton, we can safely set
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-02-03...2026-02-05
 
-Thanks for the typo corrections :).
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488378
+base-commit: 865ee79f09174d24915d03557e5957be9a8285c0
