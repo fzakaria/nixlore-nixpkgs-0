@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] Mate toplevel
-Date: Sun, 08 Feb 2026 22:29:25 +0000
-Message-ID: <488488.c3868431881@nixpkgs.nixlore.dev>
-In-Reply-To: <488488@nixpkgs.nixlore.dev>
-References: <488488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: split man output
+Date: Sun, 08 Feb 2026 22:29:30 +0000
+Message-ID: <488371.merged.1770589770@nixpkgs.nixlore.dev>
+In-Reply-To: <488371@nixpkgs.nixlore.dev>
+References: <488371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488#issuecomment-3868431881
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488371
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just realized I forgot release notes, I'll add those shortly
+Merged into master as 3f7b5d89ca3e7d7fd0d3b0387b5386f00266c0b7.
