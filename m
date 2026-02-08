@@ -1,52 +1,76 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.seaborn: pin to pytest 8.3, fix numpy 2.4 compat
-Date: Sun, 08 Feb 2026 13:20:48 +0000
-Message-ID: <488331.patch.d36583f327e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.wcwidth: 0.2.14 -> 0.4.0
+Date: Sun, 08 Feb 2026 13:20:49 +0000
+Message-ID: <488331.patch.3002493894d3@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/d36583f327e1045cf3e0179beced314dcd556efb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/3002493894d36459c5662b110ac80eb1cc74ec8c
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/seaborn/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Diff: https://github.com/jquast/wcwidth/compare/0.2.14...0.4.0
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 196176ce5124..290631786c57 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -7,7 +7,7 @@
-   flit-core,
-   matplotlib,
-   pytest-xdist,
--  pytestCheckHook,
-+  pytest8_3CheckHook,
-   numpy,
-   pandas,
-   scipy,
-@@ -39,6 +39,11 @@ buildPythonPackage rec {
-       url = "https://github.com/mwaskom/seaborn/commit/385e54676ca16d0132434bc9df6bc41ea8b2a0d4.patch";
-       hash = "sha256-nwGwTkP7W9QzgbbAVdb2rASgsMxqFnylMk8GnTE445w=";
-     })
-+    (fetchpatch2 {
-+      name = "numpy-2.4-compat.patch";
-+      url = "https://github.com/mwaskom/seaborn/commit/5023f2ee885a45200f5b63156a158ddf7272c29e.patch";
-+      hash = "sha256-T3OfjEEsPRRv1J6gdq9XmwcWEpPMDzul+LmK8UtV7nk=";
-+    })
-   ];
+Changelog: https://github.com/jquast/wcwidth/releases/tag/0.4.0
+---
+ .../python-modules/wcwidth/default.nix        | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wcwidth/default.nix b/pkgs/development/python-modules/wcwidth/default.nix
+index 91cb29b29650..8d81d4770def 100644
+--- a/pkgs/development/python-modules/wcwidth/default.nix
++++ b/pkgs/development/python-modules/wcwidth/default.nix
+@@ -1,27 +1,30 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  hatchling,
++  pytest-cov-stub,
+   pytestCheckHook,
+-  setuptools,
+ }:
  
-   nativeBuildInputs = [ flit-core ];
-@@ -58,7 +63,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "wcwidth";
+-  version = "0.2.14";
++  version = "0.4.0";
+   pyproject = true;
  
-   nativeCheckInputs = [
-     pytest-xdist
--    pytestCheckHook
-+    pytest8_3CheckHook
-   ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-TUeDddMbxTlaPFXEDM3zNUaINkzWHE9q2sqpIV0LNgU=";
++  src = fetchFromGitHub {
++    owner = "jquast";
++    repo = "wcwidth";
++    tag = version;
++    hash = "sha256-TQFvXmYkcsDojZSPAR76Dyq2vRUO41sII0nhC78Fd7Y=";
+   };
  
-   disabledTests = [
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  # To prevent infinite recursion with pytest
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "wcwidth" ];
+ 
+@@ -34,7 +37,7 @@ buildPythonPackage rec {
+       no 3rd-party dependencies.
+     '';
+     homepage = "https://github.com/jquast/wcwidth";
+-    changelog = "https://github.com/jquast/wcwidth/releases/tag/${version}";
++    changelog = "https://github.com/jquast/wcwidth/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
