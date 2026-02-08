@@ -1,38 +1,28 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picom: v12.5 -> v13
-Date: Sun, 08 Feb 2026 00:59:34 +0000
-Message-ID: <488155.patch.bda4d0e2243a@nixpkgs.nixlore.dev>
-In-Reply-To: <488155@nixpkgs.nixlore.dev>
-References: <488155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 1.4.1 -> 1.4.2
+Date: Sun, 08 Feb 2026 01:02:55 +0000
+Message-ID: <488102.c3865871985@nixpkgs.nixlore.dev>
+In-Reply-To: <488102@nixpkgs.nixlore.dev>
+References: <488102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488155/commits/bda4d0e2243ae985d9730e6c2fe0d1ee899faed9
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488102#issuecomment-3865871985
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@delafthi wants to merge this PR.
 
-diff --git a/pkgs/by-name/pi/picom/package.nix b/pkgs/by-name/pi/picom/package.nix
-index 61efbb593b3c..6eb2ec459018 100644
---- a/pkgs/by-name/pi/picom/package.nix
-+++ b/pkgs/by-name/pi/picom/package.nix
-@@ -36,13 +36,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "picom";
--  version = "12.5";
-+  version = "13";
- 
-   src = fetchFromGitHub {
-     owner = "yshui";
-     repo = "picom";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H8IbzzrzF1c63MXbw5mqoll3H+vgcSVpijrlSDNkc+o=";
-+    hash = "sha256-g+ercK7yTtTgnPRLgIcQeDbKOmZDkfq3oflN6AyoAXU=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: delafthi is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
