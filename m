@@ -1,56 +1,34 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gptfdisk: use installShellFiles
-Date: Sun, 08 Feb 2026 15:26:04 +0000
-Message-ID: <488366.patch.3bddec61bc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gptfdisk: split man output
+Date: Sun, 08 Feb 2026 15:26:05 +0000
+Message-ID: <488366.patch.047aa1cba7d5@nixpkgs.nixlore.dev>
 In-Reply-To: <488366@nixpkgs.nixlore.dev>
 References: <488366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488366/commits/3bddec61bc4ddc67f13ed21bed4e3a1d0a01bfce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488366/commits/047aa1cba7d588a1ae7bed7cb0e7b39e24cba076
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gptfdisk/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/gp/gptfdisk/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/gp/gptfdisk/package.nix b/pkgs/by-name/gp/gptfdisk/package.nix
-index 84dc03d3003d..f4beddbe10a5 100644
+index f4beddbe10a5..d64d89b922c8 100644
 --- a/pkgs/by-name/gp/gptfdisk/package.nix
 +++ b/pkgs/by-name/gp/gptfdisk/package.nix
-@@ -7,6 +7,7 @@
-   icu,
-   ncurses,
-   nixosTests,
-+  installShellFiles,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -20,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-Kr7WG8bSuexJiXPARAuLgEt6ctcUQGm1qSCbKtaTooI=";
-   };
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-   postPatch = ''
-     patchShebangs gdisk_test.sh
-   ''
-@@ -47,12 +52,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   installPhase = ''
--    mkdir -p $out/sbin
--    mkdir -p $out/share/man/man8
-     for prog in gdisk sgdisk fixparts cgdisk
-     do
--        install -v -m755 $prog $out/sbin
--        install -v -m644 $prog.8 $out/share/man/man8
-+        installBin $prog
-+        installManPage $prog.8
+@@ -59,6 +59,11 @@ stdenv.mkDerivation (finalAttrs: {
      done
    '';
  
++  outputs = [
++    "out"
++    "man"
++  ];
++
+   passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isx86 {
+     installer-simpleLabels = nixosTests.installer.simpleLabels;
+   };
