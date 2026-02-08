@@ -1,38 +1,44 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistral-inference: init at 1.6.0
-Date: Sun, 08 Feb 2026 01:17:58 +0000
-Message-ID: <487034.rc2778330633@nixpkgs.nixlore.dev>
-In-Reply-To: <487034.patch.e771e3f40c40@nixpkgs.nixlore.dev>
-References: <487034@nixpkgs.nixlore.dev> <487034.patch.e771e3f40c40@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paqet: init at 1.0.0-alpha.13
+Date: Sun, 08 Feb 2026 01:47:34 +0000
+Message-ID: <487000.c3865919609@nixpkgs.nixlore.dev>
+In-Reply-To: <487000@nixpkgs.nixlore.dev>
+References: <487000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487034#discussion_r2778330633
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487000#issuecomment-3865919609
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mistral-inference/default.nix b/pkgs/development/python-modules/mistral-inference/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    requiredSystemFeatures = [ "cuda" ];
-> +    doCheck = true;
-> +  };
-> +
-> +  pythonImportsCheck = [ "mistral_inference" ];
-> +
-> +  meta = {
-> +    description = "minimal code to run Mistral models.";
+## `nixpkgs-review` result
 
-```
-meta.description must:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-    Be short, just one sentence.
-    Be capitalized.
-    Not start with the definite or an indefinite article.
-    Not start with the package name.
-        More generally, it should not refer to the package name.
-    Not end with a period (or any punctuation for that matter).
-```
+Command: `nixpkgs-review pr 487000`
+Commit: [`30247bdf3d44d1a9d479a3be4e168c417b2c10fe`](https://github.com/NixOS/nixpkgs/commit/30247bdf3d44d1a9d479a3be4e168c417b2c10fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30247bdf3d44d1a9d479a3be4e168c417b2c10fe..pull/487000/head))
+Merge: [`1e24475828f1e9e1e1ff47402e626646164d2d32`](https://github.com/NixOS/nixpkgs/commit/1e24475828f1e9e1e1ff47402e626646164d2d32)
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21790286338
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paqet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paqet
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- paqet
