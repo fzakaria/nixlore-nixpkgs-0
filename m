@@ -1,24 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cacert: Improve sourcing
-Date: Sun, 08 Feb 2026 19:11:57 +0000
-Message-ID: <463332.c3868008960@nixpkgs.nixlore.dev>
-In-Reply-To: <463332@nixpkgs.nixlore.dev>
-References: <463332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] b43-firmware: update source, set sourceProvenance, modernize
+Date: Sun, 08 Feb 2026 21:07:18 +0000
+Message-ID: <463448.r3770385685@nixpkgs.nixlore.dev>
+In-Reply-To: <463448@nixpkgs.nixlore.dev>
+References: <463448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463332#issuecomment-3868008960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463448#pullrequestreview-3770385685
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-25.11
-git worktree add -d .worktree/backport-463332-to-staging-25.11 origin/staging-25.11
-cd .worktree/backport-463332-to-staging-25.11
-git switch --create backport-463332-to-staging-25.11
-git cherry-pick -x 0e7826fd7ab978c1d214f4068692ecf89422f65a
-```
+Thanks, diff looks good and built the these 2 packages.
+
+Tracking: https://github.com/NixOS/nixpkgs/issues/471645
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
