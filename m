@@ -1,17 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddrescue: split man & info outputs
-Date: Sun, 08 Feb 2026 15:46:02 +0000
-Message-ID: <488365.r3769890742@nixpkgs.nixlore.dev>
-In-Reply-To: <488365@nixpkgs.nixlore.dev>
-References: <488365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-snippets: refactor and rename from bashSnippets
+Date: Sun, 08 Feb 2026 15:46:04 +0000
+Message-ID: <488349.c3867431271@nixpkgs.nixlore.dev>
+In-Reply-To: <488349@nixpkgs.nixlore.dev>
+References: <488349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488365#pullrequestreview-3769890742
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488349#issuecomment-3867431271
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488349`
+Commit: `39bb27556903537d953cbe7522d0159ead5392e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bash-snippets
