@@ -1,135 +1,201 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/24] hydra-ant-logger: rename from hydraAntLogger
-Date: Sun, 08 Feb 2026 11:06:38 +0000
-Message-ID: <488280.patch.8aa0e1205c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/24] infamousplugins: rename from infamousPlugins
+Date: Sun, 08 Feb 2026 11:06:39 +0000
+Message-ID: <488280.patch.6e3931dfa833@nixpkgs.nixlore.dev>
 In-Reply-To: <488280@nixpkgs.nixlore.dev>
 References: <488280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/8aa0e1205c9e358aecbaf5d4768b777185387092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/6e3931dfa833a5b54fdc4fdc9552b9e14f0763bc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream repo is called hydra-ant-logger, so this is probably another package name relic.
+rename to lowercase to fit package naming conventions
 ---
- pkgs/by-name/hy/hydra-ant-logger/package.nix | 44 ++++++++++++++++++++
- pkgs/by-name/hy/hydraAntLogger/package.nix   | 44 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- 3 files changed, 45 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/hy/hydra-ant-logger/package.nix
- delete mode 100644 pkgs/by-name/hy/hydraAntLogger/package.nix
+ pkgs/by-name/in/infamousPlugins/package.nix | 77 ---------------------
+ pkgs/by-name/in/infamousplugins/package.nix | 77 +++++++++++++++++++++
+ pkgs/top-level/aliases.nix                  |  1 +
+ 3 files changed, 78 insertions(+), 77 deletions(-)
+ delete mode 100644 pkgs/by-name/in/infamousPlugins/package.nix
+ create mode 100644 pkgs/by-name/in/infamousplugins/package.nix
 
-diff --git a/pkgs/by-name/hy/hydra-ant-logger/package.nix b/pkgs/by-name/hy/hydra-ant-logger/package.nix
-new file mode 100644
-index 000000000000..2e643dc3a971
---- /dev/null
-+++ b/pkgs/by-name/hy/hydra-ant-logger/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ant,
-+  jdk,
-+  stripJavaArchivesHook,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "hydra-ant-logger";
-+  version = "2010.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "NixOS";
-+    repo = "hydra-ant-logger";
-+    rev = "dae3224f4ed42418d3492bdf5bee4f825819006f";
-+    hash = "sha256-5oQ/jZfz7izTcYR+N801HYh4lH2MF54PCMnmA4CpRwc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    ant
-+    jdk
-+    stripJavaArchivesHook
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    mkdir lib
-+    ant
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 *.jar -t $out/share/java
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/NixOS/hydra-ant-logger";
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/by-name/hy/hydraAntLogger/package.nix b/pkgs/by-name/hy/hydraAntLogger/package.nix
+diff --git a/pkgs/by-name/in/infamousPlugins/package.nix b/pkgs/by-name/in/infamousPlugins/package.nix
 deleted file mode 100644
-index 2e643dc3a971..000000000000
---- a/pkgs/by-name/hy/hydraAntLogger/package.nix
+index 483fdaddfd72..000000000000
+--- a/pkgs/by-name/in/infamousPlugins/package.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
+@@ -1,77 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchFromGitHub,
--  ant,
--  jdk,
--  stripJavaArchivesHook,
+-  pkg-config,
+-  cairomm,
+-  cmake,
+-  lv2,
+-  libpthread-stubs,
+-  libxdmcp,
+-  libxft,
+-  ntk,
+-  pcre,
+-  fftwFloat,
+-  zita-resampler,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "hydra-ant-logger";
--  version = "2010.2";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "infamousPlugins";
+-  version = "0.3.2";
 -
 -  src = fetchFromGitHub {
--    owner = "NixOS";
--    repo = "hydra-ant-logger";
--    rev = "dae3224f4ed42418d3492bdf5bee4f825819006f";
--    hash = "sha256-5oQ/jZfz7izTcYR+N801HYh4lH2MF54PCMnmA4CpRwc=";
+-    owner = "ssj71";
+-    repo = "infamousPlugins";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-AhW4hLmCxz7yHMdxM6kOvtCXk1jEg/XtyPgt4yk1xqs=";
 -  };
 -
 -  nativeBuildInputs = [
--    ant
--    jdk
--    stripJavaArchivesHook
+-    pkg-config
+-    cmake
+-  ];
+-  buildInputs = [
+-    cairomm
+-    lv2
+-    libpthread-stubs
+-    libxdmcp
+-    libxft
+-    ntk
+-    pcre
+-    fftwFloat
+-    zita-resampler
 -  ];
 -
--  buildPhase = ''
--    runHook preBuild
--    mkdir lib
--    ant
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    install -Dm644 *.jar -t $out/share/java
--    runHook postInstall
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt --replace-fail \
+-      'cmake_minimum_required(VERSION 2.8)' \
+-      'cmake_minimum_required(VERSION 4.0)'
+-    find src -name "CMakeLists.txt" -type f | while read -r file; do
+-      substituteInPlace "$file" --replace-fail \
+-        'cmake_minimum_required(VERSION 2.8)' \
+-        'cmake_minimum_required(VERSION 4.0)'
+-    done
 -  '';
 -
 -  meta = {
--    homepage = "https://github.com/NixOS/hydra-ant-logger";
--    platforms = lib.platforms.unix;
+-    homepage = "https://ssj71.github.io/infamousPlugins";
+-    description = "Collection of open-source LV2 plugins";
+-    longDescription = ''
+-      These are audio plugins in the LV2 format, developed for linux. Most are suitable for live use.
+-      This collection contains:
+-        * Cellular Automaton Synth - additive synthesizer, where 16 harmonics are added according to rules of elementary cellular automata
+-        * Envelope Follower - a fully featured envelope follower plugin
+-        * Hip2B - a distortion/destroyer plugin
+-        * cheap distortion - another distortion plugin, but this one I wanted to get it as light as possible
+-        * stuck - a clone of the electro-harmonix freeze
+-        * power cut - this effect is commonly called tape stop
+-        * power up - the opposite of the power cut
+-        * ewham - a whammy style pitchshifter
+-        * lushlife - a simulated double tracking plugin capable of everything from a thin beatle effect to thick lush choruses to weird outlandish effects
+-    '';
+-    license = lib.licenses.gpl2;
+-    maintainers = [ lib.maintainers.magnetophon ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "infamous-rule";
 -  };
--}
+-})
+diff --git a/pkgs/by-name/in/infamousplugins/package.nix b/pkgs/by-name/in/infamousplugins/package.nix
+new file mode 100644
+index 000000000000..89bad210bd0f
+--- /dev/null
++++ b/pkgs/by-name/in/infamousplugins/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cairomm,
++  cmake,
++  lv2,
++  libpthread-stubs,
++  libxdmcp,
++  libxft,
++  ntk,
++  pcre,
++  fftwFloat,
++  zita-resampler,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "infamousplugins";
++  version = "0.3.2";
++
++  src = fetchFromGitHub {
++    owner = "ssj71";
++    repo = "infamousPlugins";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-AhW4hLmCxz7yHMdxM6kOvtCXk1jEg/XtyPgt4yk1xqs=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++  ];
++  buildInputs = [
++    cairomm
++    lv2
++    libpthread-stubs
++    libxdmcp
++    libxft
++    ntk
++    pcre
++    fftwFloat
++    zita-resampler
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'cmake_minimum_required(VERSION 2.8)' \
++      'cmake_minimum_required(VERSION 4.0)'
++    find src -name "CMakeLists.txt" -type f | while read -r file; do
++      substituteInPlace "$file" --replace-fail \
++        'cmake_minimum_required(VERSION 2.8)' \
++        'cmake_minimum_required(VERSION 4.0)'
++    done
++  '';
++
++  meta = {
++    homepage = "https://ssj71.github.io/infamousPlugins";
++    description = "Collection of open-source LV2 plugins";
++    longDescription = ''
++      These are audio plugins in the LV2 format, developed for linux. Most are suitable for live use.
++      This collection contains:
++        * Cellular Automaton Synth - additive synthesizer, where 16 harmonics are added according to rules of elementary cellular automata
++        * Envelope Follower - a fully featured envelope follower plugin
++        * Hip2B - a distortion/destroyer plugin
++        * cheap distortion - another distortion plugin, but this one I wanted to get it as light as possible
++        * stuck - a clone of the electro-harmonix freeze
++        * power cut - this effect is commonly called tape stop
++        * power up - the opposite of the power cut
++        * ewham - a whammy style pitchshifter
++        * lushlife - a simulated double tracking plugin capable of everything from a thin beatle effect to thick lush choruses to weird outlandish effects
++    '';
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.magnetophon ];
++    platforms = lib.platforms.linux;
++    mainProgram = "infamous-rule";
++  };
++})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1b9dfb2f548b..279d3b6b9079 100644
+index 279d3b6b9079..6f9c9c9d846f 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -888,6 +888,7 @@ mapAliases {
-   hspellDicts = throw "'hspellDicts' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   http-prompt = throw "'http-prompt' has been removed as it was broken and unmaintained upstream"; # Added 2025-11-26
-   hydra_unstable = throw "'hydra_unstable' has been renamed to/replaced by 'hydra'"; # Converted to throw 2025-10-27
-+  hydraAntLogger = hydra-ant-logger; # Added 2026-02-08
-   i3-gaps = throw "'i3-gaps' has been renamed to/replaced by 'i3'"; # Converted to throw 2025-10-27
-   i3lock-pixeled = throw "'i3lock-pixeled' has been unmaintained for several years now."; # Converted to throw 2026-01-24
-   ibm-sw-tpm2 = throw "ibm-sw-tpm2 has been removed, as it was broken"; # Added 2025-08-25
+@@ -899,6 +899,7 @@ mapAliases {
+   immersed-vr = throw "'immersed-vr' has been renamed to/replaced by 'immersed'"; # Converted to throw 2025-10-27
+   inconsolata-nerdfont = throw "'inconsolata-nerdfont' has been renamed to/replaced by 'nerd-fonts.inconsolata'"; # Converted to throw 2025-10-27
+   incrtcl = throw "'incrtcl' has been renamed to/replaced by 'tclPackages.incrtcl'"; # Converted to throw 2025-10-27
++  infamousPlugins = infamousplugins; # Added 2026-02-08
+   inotifyTools = throw "'inotifyTools' has been renamed to/replaced by 'inotify-tools'"; # Converted to throw 2025-10-27
+   insync-emblem-icons = throw "'insync-emblem-icons' has been removed, use 'insync-nautilus' instead"; # Added 2025-05-14
+   invalidateFetcherByDrvHash = throw "'invalidateFetcherByDrvHash' has been renamed to/replaced by 'testers.invalidateFetcherByDrvHash'"; # Converted to throw 2025-10-27
