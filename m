@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain-bittorrent: 2.2.3 -> 2.3.0
-Date: Sun, 08 Feb 2026 02:17:04 +0000
-Message-ID: <488180.patch.3d72eb0e6608@nixpkgs.nixlore.dev>
-In-Reply-To: <488180@nixpkgs.nixlore.dev>
-References: <488180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Sun, 08 Feb 2026 02:18:08 +0000
+Message-ID: <488158.rc2778390906@nixpkgs.nixlore.dev>
+In-Reply-To: <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev> <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488180/commits/3d72eb0e6608ec33ad13a3ae12799c16cc8ace2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2778390906
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rain-bittorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 target/release/BMM $out/bin/balatro-mod-manager
+> +    install -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/balatro-mod-manager.png
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/by-name/ra/rain-bittorrent/package.nix b/pkgs/by-name/ra/rain-bittorrent/package.nix
-index 6128adcb9f73..1df3524d7a2d 100644
---- a/pkgs/by-name/ra/rain-bittorrent/package.nix
-+++ b/pkgs/by-name/ra/rain-bittorrent/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "rain";
--  version = "2.2.3";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cenkalti";
-     repo = "rain";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-phBZ1hIH6o4q8CU6+dheZG78OcO+e7YvJoC6hyHHNb4=";
-+    hash = "sha256-g7KzqQymnB37nngi4CUuFMoLTUpc5iA3YKEoD+nJ814=";
-   };
- 
-   vendorHash = "sha256-U4NZR3vJRLTrhE1CoCAB+7pkVnvxlJpbLmIGMFuZzWc=";
+<h6> Non-blocking nit: Not required for approval. Apply or ignore at your own discretion.</h6>
+<h6>This proposed nit would be beneficial for the code in question, but it may not be directly related to the changes being made in this pull request. If it's not worth the effort to apply this, simply leave a comment stating this is best left for another pull request.</br></br>*For more information, consult Issue <a href=https://www.github.com/NixOS/nixpkgs/issues/387072>#387072</a>.*</h6>
+```suggestion
+  meta = {
+```
+Avoid [wide `with` scopes](https://nix.dev/guides/best-practices#with-scopes) in attribute sets. It's alright to repeat `lib.*` when you need it:
+```nix
+{
+  meta = {
+    license = lib.licenses.publicDomain;
+    maintainers = with lib.maintainers; [ maintainer ];
+  };
+}
+```
