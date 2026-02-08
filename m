@@ -1,19 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
-Date: Sun, 08 Feb 2026 13:40:36 +0000
-Message-ID: <484145.r3769753121@nixpkgs.nixlore.dev>
-In-Reply-To: <484145@nixpkgs.nixlore.dev>
-References: <484145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] winetricks: 20250102 -> 20260125
+Date: Sun, 08 Feb 2026 20:54:26 +0000
+Message-ID: <484159.c3868250590@nixpkgs.nixlore.dev>
+In-Reply-To: <484159@nixpkgs.nixlore.dev>
+References: <484159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145#pullrequestreview-3769753121
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484159#issuecomment-3868250590
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No need to wait for my refactors, I'll land them after :)
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+https://discourse.nixos.org/t/outdated-winetricks-package/75139/2
