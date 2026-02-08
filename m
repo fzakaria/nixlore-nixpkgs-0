@@ -1,65 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.dask-image: fix tests
-Date: Sun, 08 Feb 2026 13:21:27 +0000
-Message-ID: <488331.patch.957016bb9ba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.apache-beam: relax httplib2 constraint
+Date: Sun, 08 Feb 2026 13:21:28 +0000
+Message-ID: <488331.patch.27635f7e370e@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/957016bb9ba4a48b1a70c67f78f75e1c48396701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/27635f7e370ef38300c075238c52f3b291a82eac
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dask-image/default.nix         | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/apache-beam/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/dask-image/default.nix b/pkgs/development/python-modules/dask-image/default.nix
-index c022db21a26a..e17ebb975c62 100644
---- a/pkgs/development/python-modules/dask-image/default.nix
-+++ b/pkgs/development/python-modules/dask-image/default.nix
-@@ -16,7 +16,6 @@
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index 9b2de4e56237..720d55141f88 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -89,6 +89,7 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [
+     "beartype"
+     "grpcio"
++    "httplib2"
+     "jsonpickle"
+     "objsize"
  
-   # tests
-   pyarrow,
--  pytest-flake8,
-   pytestCheckHook,
-   scikit-image,
- }:
-@@ -33,6 +32,14 @@ buildPythonPackage rec {
-     hash = "sha256-+nzYthnobcemunMcAWwRpHOQy6yFtjdib/7VZqWEiqc=";
-   };
- 
-+  postPatch = ''
-+    sed -i "/--flake8/d" pyproject.toml
-+
-+    # https://numpy.org/doc/stable//release/2.4.0-notes.html#removed-numpy-in1d
-+    substituteInPlace tests/test_dask_image/test_ndmeasure/test_core.py \
-+      --replace-fail "np.in1d" "np.isin"
-+  '';
-+
-   build-system = [
-     setuptools
-     setuptools-scm
-@@ -48,7 +55,6 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pyarrow
--    pytest-flake8
-     pytestCheckHook
-     scikit-image
-   ];
-@@ -64,6 +70,11 @@ buildPythonPackage rec {
- 
-     # AssertionError (comparing slices)
-     "test_find_objects_with_empty_chunks"
-+
-+    # scipy compat issue
-+    # TypeError: only 0-dimensional arrays can be converted to Python scalars
-+    "test_generic_filter_identity"
-+    "test_generic_filter_comprehensions"
-   ];
- 
-   meta = {
