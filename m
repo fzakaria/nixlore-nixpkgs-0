@@ -1,63 +1,63 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cygwin-dll-link: fix shellcheck warnings
-Date: Sun, 08 Feb 2026 17:13:49 +0000
-Message-ID: <488398.patch.208e7dd03b5c@nixpkgs.nixlore.dev>
-In-Reply-To: <488398@nixpkgs.nixlore.dev>
-References: <488398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htop: split man output
+Date: Sun, 08 Feb 2026 17:16:34 +0000
+Message-ID: <488367.c3867644449@nixpkgs.nixlore.dev>
+In-Reply-To: <488367@nixpkgs.nixlore.dev>
+References: <488367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488398/commits/208e7dd03b5c4e2527ee45ded59fbf1028d6ba0f
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488367#issuecomment-3867644449
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/cygwin-dll-link.sh | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
-index 8a409a8a488c..a9309925e658 100644
---- a/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
-+++ b/pkgs/build-support/setup-hooks/cygwin-dll-link.sh
-@@ -1,8 +1,11 @@
-+# shellcheck shell=bash
-+
- addLinkDLLPaths() {
-   addToSearchPath "LINK_DLL_FOLDERS" "$1/lib"
-   addToSearchPath "LINK_DLL_FOLDERS" "$1/bin"
- }
- 
-+# shellcheck disable=SC2154
- addEnvHooks "$targetOffset" addLinkDLLPaths
- 
- addOutputDLLPaths() {
-@@ -24,16 +27,16 @@ _linkDeps() {
-   local target="$1" dir="$2" check="$3"
-   echo 'target:' "$target"
-   local dll
--  _dllDeps "$target" | while read dll; do
-+  _dllDeps "$target" | while read -r dll; do
-     echo '  dll:' "$dll"
-     if [[ -e "$dir/$dll" ]]; then continue; fi
-     # Locate the DLL - it should be an *executable* file on $LINK_DLL_FOLDERS.
--    local dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"
--    if [[ -z "$dllPath" ]]; then
-+    local dllPath
-+    if ! dllPath="$(PATH="$(dirname "$target"):$LINK_DLL_FOLDERS" type -P "$dll")"; then
-       if [[ -z "$check" || -n "${allowedImpureDLLsMap[$dll]}" ]]; then
-         continue
-       fi
--      echo unable to find $dll in $LINK_DLL_FOLDERS >&2
-+      echo unable to find "$dll" in "$LINK_DLL_FOLDERS" >&2
-       exit 1
-     fi
-     echo '    linking to:' "$dllPath"
-@@ -45,6 +48,7 @@ _linkDeps() {
- }
- 
- linkDLLs() {
-+  # shellcheck disable=SC2154
-   if [ ! -d "$prefix" ]; then return; fi
-   (
-     set -e
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488367`
+Commit: [`a23aff926f64f6a690df622d15c980659c4797d6`](https://github.com/NixOS/nixpkgs/commit/a23aff926f64f6a690df622d15c980659c4797d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a23aff926f64f6a690df622d15c980659c4797d6..pull/488367/head))
+Merge: [`722d90f4abd83fcf4eee888ca6fa609eb9c96a0a`](https://github.com/NixOS/nixpkgs/commit/722d90f4abd83fcf4eee888ca6fa609eb9c96a0a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/21802014942
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- htop
+- htop-vim
+- htop-vim.man
+- htop.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- htop
+- htop-vim
+- htop-vim.man
+- htop.man
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- htop
+- htop-vim
+- htop-vim.man
+- htop.man
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- htop
+- htop-vim
+- htop-vim.man
+- htop.man
