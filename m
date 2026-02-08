@@ -1,130 +1,119 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] anonymous-pro-fonts: refactor and rename from anonymousPro
-Date: Sun, 08 Feb 2026 11:06:23 +0000
-Message-ID: <488280.patch.caa5fc5bebff@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] arduino-ota: refactor and rename from arduinoOTA
+Date: Sun, 08 Feb 2026 11:06:24 +0000
+Message-ID: <488280.patch.c756990c2cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <488280@nixpkgs.nixlore.dev>
 References: <488280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/caa5fc5bebffdafce14df93673bc0172d34541da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488280/commits/c756990c2cb28f75bb1228cd8d137ad477b45660
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream name is in Title Case, so i took the page title of the
-homepage and converted it into kebap-case.
+Rename to kebap-case to fit package naming conventions.
+I didn't go with arduinoota because the repeated o
+feels weird.
 ---
- .../an/anonymous-pro-fonts/package.nix        | 41 +++++++++++++++++++
- pkgs/by-name/an/anonymousPro/package.nix      | 41 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 42 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/an/anonymous-pro-fonts/package.nix
- delete mode 100644 pkgs/by-name/an/anonymousPro/package.nix
+ pkgs/by-name/ar/arduino-ota/package.nix | 35 +++++++++++++++++++++++++
+ pkgs/by-name/ar/arduinoOTA/package.nix  | 35 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ 3 files changed, 36 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/ar/arduino-ota/package.nix
+ delete mode 100644 pkgs/by-name/ar/arduinoOTA/package.nix
 
-diff --git a/pkgs/by-name/an/anonymous-pro-fonts/package.nix b/pkgs/by-name/an/anonymous-pro-fonts/package.nix
+diff --git a/pkgs/by-name/ar/arduino-ota/package.nix b/pkgs/by-name/ar/arduino-ota/package.nix
 new file mode 100644
-index 000000000000..652889132e9d
+index 000000000000..d296a6ef4a61
 --- /dev/null
-+++ b/pkgs/by-name/an/anonymous-pro-fonts/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/ar/arduino-ota/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  fetchzip,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
 +}:
++buildGoModule (finalAttrs: {
++  pname = "arduino-ota";
++  version = "1.4.1";
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "anonymous-pro-fonts";
-+  version = "1.002";
-+
-+  src = fetchzip {
-+    url = "https://www.marksimonson.com/assets/content/fonts/AnonymousPro-${
-+      lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-+    }.zip";
-+    hash = "sha256-FhyzV4By8XKN9EyukAknzml/7lUuV6Evnt6Ht3H6TUU=";
++  src = fetchFromGitHub {
++    owner = "arduino";
++    repo = "arduinoOTA";
++    tag = finalAttrs.version;
++    hash = "sha256-HaNMkeV/PDEotYp8+rUKFaBxGbZO8qA99Yp2sa6glz8=";
 +  };
 +
-+  installPhase = ''
-+    runHook preInstall
++  vendorHash = null;
 +
-+    install -Dm644 *.ttf -t $out/share/fonts/truetype
-+    install -Dm644 *.txt -t $out/share/doc/AnonymousPro-${finalAttrs.version}
-+
-+    runHook postInstall
++  postPatch = ''
++    substituteInPlace version/version.go \
++      --replace-fail 'versionString        = ""' 'versionString        = "${finalAttrs.version}"'
 +  '';
 +
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    homepage = "https://www.marksimonson.com/fonts/view/anonymous-pro";
-+    description = "TrueType font set intended for source code";
-+    longDescription = ''
-+      Anonymous Pro (2009) is a family of four fixed-width fonts
-+      designed with coding in mind. Anonymous Pro features an
-+      international, Unicode-based character set, with support for
-+      most Western and Central European Latin-based languages, plus
-+      Greek and Cyrillic. It is designed by Mark Simonson.
-+    '';
-+    maintainers = with lib.maintainers; [ raskin ];
-+    license = lib.licenses.ofl;
++    homepage = "https://github.com/arduino/arduinoOTA";
++    description = "Tool for uploading programs to Arduino boards over a network";
++    mainProgram = "arduinoOTA";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ poelzi ];
 +    platforms = lib.platforms.all;
 +  };
 +})
-diff --git a/pkgs/by-name/an/anonymousPro/package.nix b/pkgs/by-name/an/anonymousPro/package.nix
+diff --git a/pkgs/by-name/ar/arduinoOTA/package.nix b/pkgs/by-name/ar/arduinoOTA/package.nix
 deleted file mode 100644
-index 2936a9f0e402..000000000000
---- a/pkgs/by-name/an/anonymousPro/package.nix
+index e6ab848431c8..000000000000
+--- a/pkgs/by-name/ar/arduinoOTA/package.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
--  stdenvNoCC,
--  fetchzip,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  nix-update-script,
 -}:
+-buildGoModule (finalAttrs: {
+-  pname = "arduinoOTA";
+-  version = "1.4.1";
 -
--stdenvNoCC.mkDerivation rec {
--  pname = "anonymouspro";
--  version = "1.002";
--
--  src = fetchzip {
--    url = "https://www.marksimonson.com/assets/content/fonts/AnonymousPro-${
--      lib.replaceStrings [ "." ] [ "_" ] version
--    }.zip";
--    hash = "sha256-FhyzV4By8XKN9EyukAknzml/7lUuV6Evnt6Ht3H6TUU=";
+-  src = fetchFromGitHub {
+-    owner = "arduino";
+-    repo = "arduinoOTA";
+-    tag = finalAttrs.version;
+-    hash = "sha256-HaNMkeV/PDEotYp8+rUKFaBxGbZO8qA99Yp2sa6glz8=";
 -  };
 -
--  installPhase = ''
--    runHook preInstall
+-  vendorHash = null;
 -
--    install -Dm644 *.ttf -t $out/share/fonts/truetype
--    install -Dm644 *.txt -t $out/share/doc/${pname}-${version}
--
--    runHook postInstall
+-  postPatch = ''
+-    substituteInPlace version/version.go \
+-      --replace 'versionString        = ""' 'versionString        = "${finalAttrs.version}"'
 -  '';
 -
+-  passthru.updateScript = nix-update-script { };
+-
 -  meta = {
--    homepage = "https://www.marksimonson.com/fonts/view/anonymous-pro";
--    description = "TrueType font set intended for source code";
--    longDescription = ''
--      Anonymous Pro (2009) is a family of four fixed-width fonts
--      designed with coding in mind. Anonymous Pro features an
--      international, Unicode-based character set, with support for
--      most Western and Central European Latin-based languages, plus
--      Greek and Cyrillic. It is designed by Mark Simonson.
--    '';
--    maintainers = with lib.maintainers; [ raskin ];
--    license = lib.licenses.ofl;
+-    homepage = "https://github.com/arduino/arduinoOTA";
+-    description = "Tool for uploading programs to Arduino boards over a network";
+-    mainProgram = "arduinoOTA";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ poelzi ];
 -    platforms = lib.platforms.all;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1590f162ed73..00bcfff8f10d 100644
+index 00bcfff8f10d..ba5899e772b8 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -294,6 +294,7 @@ mapAliases {
-   androidndkPkgs_25 = throw "androidndkPkgs_25 has been removed, as it is EOL"; # Added 2025-08-09
-   androidndkPkgs_26 = throw "androidndkPkgs_26 has been removed, as it is EOL"; # Added 2025-08-09
-   anew = throw "'anew' has been removed, as it has been unmaintained upstream since March 2022"; # Added 2026-01-01
-+  anonymousPro = anonymous-pro-fonts; # Added 2026-02-08
-   ansible-language-server = throw "ansible-language-server was removed, because it was unmaintained in nixpkgs."; # Added 2025-09-24
-   ansible-later = throw "ansible-later has been discontinued. The author recommends switching to ansible-lint"; # Added 2025-08-24
-   ansible_2_16 = throw "ansible_2_16 has been removed, as it is EOL"; # Added 2025-11-10
+@@ -319,6 +319,7 @@ mapAliases {
+   archivebox = throw "archivebox has been removed, since the packaged version was stuck on django 3."; # Added 2025-08-01
+   archiver = throw "archiver has been removed, as it has been unmaintained upstream since November 2024"; # Added 2026-01-15
+   ardour_7 = throw "ardour_7 has been removed because it relies on gtk2, please use ardour instead."; # Added 2025-10-04
++  arduinoOTA = arduino-ota; # Added 2026-02-08
+   argo = throw "'argo' has been renamed to/replaced by 'argo-workflows'"; # Converted to throw 2025-10-27
+   aria = throw "'aria' has been renamed to/replaced by 'aria2'"; # Converted to throw 2025-10-27
+   arrayfire = throw "arrayfire was removed due to numerous vulnerabilities in freeimage"; # Added 2025-10-23
