@@ -1,145 +1,345 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.huggingface-hub: 1.3.2 -> 1.3.3
-Date: Sun, 08 Feb 2026 13:20:52 +0000
-Message-ID: <488331.patch.57bf2374bb4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.transformers: 4.57.6 -> 5.0.0
+Date: Sun, 08 Feb 2026 13:20:53 +0000
+Message-ID: <488331.patch.f854a1dae80a@nixpkgs.nixlore.dev>
 In-Reply-To: <488331@nixpkgs.nixlore.dev>
 References: <488331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/57bf2374bb4e9e632b1f0d55bd9bfbb0f857e6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488331/commits/f854a1dae80a8ceffb24b0e7a60e84c5866cdea3
 X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/huggingface/huggingface_hub/compare/v1.3.2...v1.3.3
+Diff: https://github.com/huggingface/transformers/compare/v4.57.6...v5.0.0
 
-Changelog:
-https://github.com/huggingface/huggingface_hub/releases/tag/v1.3.3
+Changelog: https://github.com/huggingface/transformers/releases/tag/v5.0.0
 ---
- .../huggingface-hub/default.nix               | 49 +++++--------------
- 1 file changed, 11 insertions(+), 38 deletions(-)
+ .../python-modules/transformers/default.nix   | 266 ++++++++++--------
+ 1 file changed, 147 insertions(+), 119 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 277b3ae4bcf1..52a0ba280cc1 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -13,47 +13,36 @@
-   httpx,
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index 030aad8ae43a..c0679aa8779f 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -14,59 +14,87 @@
    packaging,
    pyyaml,
+   regex,
 -  requests,
-   shellingham,
+-  tokenizers,
+   safetensors,
++  tokenizers,
    tqdm,
-   typer-slim,
-   typing-extensions,
++  typer-slim,
  
    # optional-dependencies
--  # cli
--  inquirerpy,
--  # inference
--  aiohttp,
-   # torch
-   torch,
-   safetensors,
--  # hf_transfer
--  hf-transfer,
-   # fastai
-   toml,
-   fastai,
-   fastcore,
--  # tensorflow
+-  diffusers,
++  # sklearn
+   scikit-learn,
 -  tensorflow,
--  pydot,
--  graphviz,
--  # tensorflow-testing
--  keras,
-+  # mcp
-+  mcp,
- 
-   # tests
-   versionCheckHook,
+-  onnxconverter-common,
+-  opencv4,
+-  tf2onnx,
++  # torch
+   torch,
+   accelerate,
++  # hf_xet
++  hf-xet,
++  # retrieval
+   faiss,
+   datasets,
+-  jax,
+-  jaxlib,
+-  flax,
+-  optax,
++  # tokenizers
++  # ftfy
+   ftfy,
+-  onnxruntime,
+-  onnxruntime-tools,
++  # modelcreation
+   cookiecutter,
++  # sagemaker
+   sagemaker,
+-  fairscale,
++  # optuna
+   optuna,
++  # ray
+   ray,
++  # hub-kernels
++  kernels,
++  # serving
++  openai,
+   pydantic,
+   uvicorn,
+   fastapi,
+   starlette,
++  rich,
++  # audio
+   librosa,
+   phonemizer,
++  # speech
+   torchaudio,
++  # vision
+   pillow,
++  # timm
+   timm,
++  # torch-vision
+   torchvision,
++  # video
+   av,
++  # num2words
++  num2words,
++  # sentencepiece
+   sentencepiece,
+-  hf-xet,
++  # tiktoken
++  tiktoken,
++  blobfile,
++  # mistral-common
++  mistral-common,
++  # chat_template
++  jinja2,
++  jmespath,
++  # quality
++  ruff,
++  gitpython,
++  urllib3,
++  libcst,
++  pandas,
++  # torchhub
++  importlib-metadata,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.3.2";
-+  version = "1.3.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "transformers";
+-  version = "4.57.6";
++  version = "5.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "huggingface_hub";
--    tag = "v${version}";
--    hash = "sha256-G7DkWIjFmNyAyNAfOupncIbDbImITl5Av8r0ibTlDMs=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-okQ5ZhSb3NcFH68pyhFVYEpphXrc/DHqIFUggjB8tMY=";
+     repo = "transformers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a78ornUAYlOpr30iFdq1oUiWQTm6GeT0iq8ras5i3DQ=";
++    hash = "sha256-ART1ARd+hfC0GQNDa225SWF0zTFUKE4eDxFYbWFaTl8=";
    };
  
    build-system = [ setuptools ];
-@@ -65,7 +54,6 @@ buildPythonPackage rec {
-     httpx
+@@ -78,112 +106,112 @@ buildPythonPackage (finalAttrs: {
      packaging
      pyyaml
+     regex
 -    requests
-     shellingham
+-    tokenizers
+     safetensors
++    tokenizers
      tqdm
-     typer-slim
-@@ -75,38 +63,23 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     all = [
++    typer-slim
+   ];
  
--    ];
--    cli = [
--      inquirerpy
--    ];
--    inference = [
--      aiohttp
-     ];
-     torch = [
-       torch
-       safetensors
-     ]
-     ++ safetensors.optional-dependencies.torch;
--    hf_transfer = [
--      hf-transfer
--    ];
-     fastai = [
-       toml
-       fastai
-       fastcore
-     ];
--    tensorflow = [
--      tensorflow
--      pydot
--      graphviz
--    ];
--    tensorflow-testing = [
--      tensorflow
--      keras
--    ];
-     hf_xet = [
-       hf-xet
-     ];
-+    mcp = [
-+      mcp
+-  optional-dependencies =
+-    let
+-      audio = [
+-        librosa
+-        # pyctcdecode
+-        phonemizer
+-        # kenlm
+-      ];
+-      vision = [ pillow ];
+-    in
+-    {
+-      agents = [
+-        diffusers
+-        accelerate
+-        datasets
+-        torch
+-        sentencepiece
+-        opencv4
+-        pillow
+-      ];
+-      ja = [
+-        # fugashi
+-        # ipadic
+-        # rhoknp
+-        # sudachidict_core
+-        # sudachipy
+-        # unidic
+-        # unidic_lite
+-      ];
+-      sklearn = [ scikit-learn ];
+-      tf = [
+-        tensorflow
+-        onnxconverter-common
+-        tf2onnx
+-        # tensorflow-text
+-        # keras-nlp
+-      ];
+-      torch = [
+-        torch
+-        accelerate
+-      ];
+-      retrieval = [
+-        faiss
+-        datasets
+-      ];
+-      flax = [
+-        jax
+-        jaxlib
+-        flax
+-        optax
+-      ];
+-      hf_xet = [
+-        hf-xet
+-      ];
+-      tokenizers = [ tokenizers ];
+-      ftfy = [ ftfy ];
+-      onnxruntime = [
+-        onnxruntime
+-        onnxruntime-tools
+-      ];
+-      onnx = [
+-        onnxconverter-common
+-        tf2onnx
+-        onnxruntime
+-        onnxruntime-tools
+-      ];
+-      modelcreation = [ cookiecutter ];
+-      sagemaker = [ sagemaker ];
+-      deepspeed = [
+-        # deepspeed
+-        accelerate
+-      ];
+-      fairscale = [ fairscale ];
+-      optuna = [ optuna ];
+-      ray = [ ray ] ++ ray.optional-dependencies.tune;
+-      # sigopt = [ sigopt ];
+-      # integrations = ray ++ optuna ++ sigopt;
+-      serving = [
+-        pydantic
+-        uvicorn
+-        fastapi
+-        starlette
+-      ];
+-      audio = audio;
+-      speech = [ torchaudio ] ++ audio;
+-      torch-speech = [ torchaudio ] ++ audio;
+-      tf-speech = audio;
+-      flax-speech = audio;
+-      timm = [ timm ];
+-      torch-vision = [ torchvision ] ++ vision;
+-      # natten = [ natten ];
+-      # codecarbon = [ codecarbon ];
+-      video = [
+-        av
+-      ];
+-      sentencepiece = [
+-        sentencepiece
+-        protobuf
+-      ];
+-    };
++  optional-dependencies = lib.fix (self: {
++    ja = [
++      # fugashi
++      # ipadic
++      # unidic_lite
++      # unidic
++      # sudachipy
++      # sudachidict_core
++      # rhoknp
 +    ];
-   };
++    sklearn = [ scikit-learn ];
++    torch = [
++      torch
++      accelerate
++    ];
++    accelerate = [ accelerate ];
++    hf_xet = [ hf-xet ];
++    retrieval = [
++      faiss
++      datasets
++    ];
++    tokenizers = [ tokenizers ];
++    ftfy = [ ftfy ];
++    modelcreation = [ cookiecutter ];
++    sagemaker = [ sagemaker ];
++    deepspeed = [
++      # deepspeed
++    ]
++    ++ self.accelerate;
++    optuna = [ optuna ];
++    ray = [ ray ] ++ ray.optional-dependencies.tune;
++    hub-kernels = [ kernels ];
++    integrations = self.hub-kernels ++ self.optuna ++ self.ray;
++    serving = [
++      openai
++      pydantic
++      uvicorn
++      fastapi
++      starlette
++      rich
++    ]
++    ++ self.torch;
++    audio = [
++      librosa
++      # pyctcdecode
++      phonemizer
++      # kenlm
++    ];
++    speech = [ torchaudio ] ++ self.audio;
++    torch-speech = [ torchaudio ] ++ self.audio;
++    vision = [ pillow ];
++    timm = [ timm ];
++    torch-vision = [ torchvision ] ++ self.vision;
++    natten = [
++      # natten
++    ];
++    codecarbon = [
++      # codecarbon
++    ];
++    video = [ av ];
++    num2words = [ num2words ];
++    sentencepiece = [
++      sentencepiece
++      protobuf
++    ];
++    tiktoken = [
++      tiktoken
++      blobfile
++    ];
++    mistral-common = [ mistral-common ] ++ mistral-common.optional-dependencies.image;
++    chat_template = [
++      jinja2
++      jmespath
++    ];
++    quality = [
++      datasets
++      ruff
++      gitpython
++      urllib3
++      libcst
++      rich
++      pandas
++    ];
++    torchhub = [
++      filelock
++      huggingface-hub
++      importlib-metadata
++      numpy
++      packaging
++      protobuf
++      regex
++      sentencepiece
++      torch
++      tokenizers
++      tqdm
++    ];
++    benchmark = [
++      # optimum-benchmark
++    ];
++  });
  
-   nativeCheckInputs = [
-@@ -120,11 +93,11 @@ buildPythonPackage rec {
-     description = "Download and publish models and other files on the huggingface.co hub";
-     mainProgram = "hf";
-     homepage = "https://github.com/huggingface/huggingface_hub";
--    changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/${src.tag}";
-+    changelog = "https://github.com/huggingface/huggingface_hub/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       GaetanLepage
-       osbm
-     ];
-   };
--}
-+})
+   # Many tests require internet access.
+   doCheck = false;
