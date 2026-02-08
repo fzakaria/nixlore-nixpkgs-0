@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.14.11 -> 0.14.12
-Date: Sun, 08 Feb 2026 12:55:35 +0000
-Message-ID: <488324.patch.645d19b51cfb@nixpkgs.nixlore.dev>
-In-Reply-To: <488324@nixpkgs.nixlore.dev>
-References: <488324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cisco-packet-tracer_{8,9}: rename from ciscoPacketTracer{8,9}
+Date: Sun, 08 Feb 2026 12:55:41 +0000
+Message-ID: <488313.rc2779237034@nixpkgs.nixlore.dev>
+In-Reply-To: <488313.rc2779230886@nixpkgs.nixlore.dev>
+References: <488313@nixpkgs.nixlore.dev> <488313.rc2779230886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488324/commits/645d19b51cfbd7fb36af4fa719a0106370938fb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488313#discussion_r2779237034
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_8/package.nix
+> @@ -135,14 +135,14 @@ let
+>    };
+>  
+>    fhs-env = buildFHSEnv {
+> -    name = "ciscoPacketTracer8-fhs-env";
+> +    name = "cisco-packet-tracer-fhs-env";
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index 4b4ec597410e..07c12135f812 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -43,13 +43,13 @@ assert (
- );
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.14.11";
-+  version = "0.14.12";
+This requires another change otherwise the build will fail:
+```diff
+@@ -155,7 +155,7 @@ stdenvNoCC.mkDerivation {
+     runHook preInstall
  
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UNiyUujijIAsEvCRuMZ1MVNwoY/v5Sbo3/2r8vdA6HM=";
-+    hash = "sha256-2pNCdrmpqLTDH2CQBbjSh8OPa8mddp+Zsyq2Sc69Fuk=";
-   };
+     mkdir -p $out/bin
+-    ln -s ${fhs-env}/bin/${fhs-env.name} $out/bin/packettracer8
++    ln -s ${fhs-env}/bin/${fhs-env.pname} $out/bin/packettracer8
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -57,7 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
- 
--  cargoHash = "sha256-roa2Akc1XuSGGkBK++qYvmTgVwzA5xNlrf0TdTUoEdM=";
-+  cargoHash = "sha256-ZNItWM+nWhFrvYswn5D9HtW83MWKOSR67KJn7Q+OEM0=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+     mkdir -p $out/share/icons/hicolor/48x48/apps
+     ln -s ${unwrapped}/opt/pt/art/app.png $out/share/icons/hicolor/48x48/apps/cisco-packet-tracer-8.png
+```
