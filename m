@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam26Packages.livebook: 0.18.4 -> 0.18.5
-Date: Sun, 08 Feb 2026 14:13:05 +0000
-Message-ID: <488311.c3867269611@nixpkgs.nixlore.dev>
-In-Reply-To: <488311@nixpkgs.nixlore.dev>
-References: <488311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: 3.1.7 -> 3.1.8
+Date: Sun, 08 Feb 2026 14:14:49 +0000
+Message-ID: <488320.r3769808105@nixpkgs.nixlore.dev>
+In-Reply-To: <488320@nixpkgs.nixlore.dev>
+References: <488320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488311#issuecomment-3867269611
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488320#pullrequestreview-3769808105
+X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@scvalex wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: scvalex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: Rexcrazy804 <Rexcrazy804@users.noreply.github.com>
