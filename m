@@ -1,29 +1,31 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/power-management: run powerUpCommands in service instead of stage2-init.sh and deprecate powerUpCommands
-Date: Sun, 08 Feb 2026 21:16:39 +0000
-Message-ID: <488429.rc2779872239@nixpkgs.nixlore.dev>
-In-Reply-To: <488429.rc2779814413@nixpkgs.nixlore.dev>
-References: <488429@nixpkgs.nixlore.dev> <488429.rc2779814413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aioautomower: 2.7.2 -> 2.7.3
+Date: Sun, 08 Feb 2026 21:18:54 +0000
+Message-ID: <488460.c3868295344@nixpkgs.nixlore.dev>
+In-Reply-To: <488460@nixpkgs.nixlore.dev>
+References: <488460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488429#discussion_r2779872239
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488460#issuecomment-3868295344
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-> @@ -81,14 +90,25 @@ in
-> [...]
->      };
->  
-> +    systemd.services.post-boot = {
-> +      description = "Post-boot Actions";
-> +      # It's not well defined at what point in the bootup sequence this should run
-> +      # we should eventually just remove this.
-> +      after = [ "basic.target" ];
-> +      wantedBy = [ "basic.target" ];
+## `nixpkgs-review` result
 
-Well, before this PR, with scripted initrd, we run this even before starting stage 2 systemd...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But I don't mind running it later, since we never clearly defined when it runs anyway.
+Command: `nixpkgs-review pr 488460`
+Commit: `5fcf025beced1a8d29774fe30fece495f08c2b63`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.aioautomower
+- python313Packages.aioautomower.dist
+- python314Packages.aioautomower
+- python314Packages.aioautomower.dist
+- tests.home-assistant-component-tests.husqvarna_automower
