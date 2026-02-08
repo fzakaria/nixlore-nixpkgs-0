@@ -1,15 +1,15 @@
-From: "starmaid" <starmaid@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptsd: build all debug tools
-Date: Sun, 08 Feb 2026 21:33:49 +0000
-Message-ID: <487830.c3868341700@nixpkgs.nixlore.dev>
-In-Reply-To: <487830@nixpkgs.nixlore.dev>
-References: <487830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sssd: 2.11.1 -> 2.12.0
+Date: Sun, 08 Feb 2026 21:38:52 +0000
+Message-ID: <487727.merged.1770586732@nixpkgs.nixlore.dev>
+In-Reply-To: <487727@nixpkgs.nixlore.dev>
+References: <487727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487830#issuecomment-3868341700
-X-GitHub-Login: starmaid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487727
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message updated.
+Merged into release-25.11 as 7abe77cd7a3bbd46bee681fd35fad42ce76c3bc2.
