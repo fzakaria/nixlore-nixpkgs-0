@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heynote: 2.7.2 -> 2.8.0
-Date: Sun, 08 Feb 2026 20:10:01 +0000
-Message-ID: <488346.c3868169575@nixpkgs.nixlore.dev>
-In-Reply-To: <488346@nixpkgs.nixlore.dev>
-References: <488346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.12 -> 0.11.13
+Date: Sun, 08 Feb 2026 20:10:12 +0000
+Message-ID: <488385.c3868170517@nixpkgs.nixlore.dev>
+In-Reply-To: <488385@nixpkgs.nixlore.dev>
+References: <488385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488346#issuecomment-3868169575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488385#issuecomment-3868170517
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jasoncrevier wants to merge this PR.
+@phanirithvij wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: jasoncrevier is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jasoncrevier is a maintainer of all touched packages.
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
