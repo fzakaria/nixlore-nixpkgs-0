@@ -1,82 +1,78 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] systemd: drop 0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
-Date: Sun, 08 Feb 2026 22:20:58 +0000
-Message-ID: <488508.patch.4f2d03b91ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] systemd: drop 0013-inherit-systemd-environment-when-calling-generators.patch
+Date: Sun, 08 Feb 2026 22:20:59 +0000
+Message-ID: <488508.patch.e73170e38a27@nixpkgs.nixlore.dev>
 In-Reply-To: <488508@nixpkgs.nixlore.dev>
 References: <488508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508/commits/4f2d03b91ad366ecbffda485dea644369a0bb622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508/commits/e73170e38a27be96071b8da0f18c0e2b150dc627
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead set this variable via CFLAGS.
+This is possibile because of the preparations from 4aae99b7d791c4db7a7db534cba10714054c5fdc
 ---
- ...ecute-scripts-in-etc-systemd-system-.patch | 22 -------------------
- pkgs/os-specific/linux/systemd/default.nix    |  8 +++++--
- 2 files changed, 6 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+ ...-environment-when-calling-generators.patch | 39 -------------------
+ pkgs/os-specific/linux/systemd/default.nix    |  1 -
+ 2 files changed, 40 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
 
-diff --git a/pkgs/os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch b/pkgs/os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+diff --git a/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch b/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
 deleted file mode 100644
-index 5da56ce4be17..000000000000
---- a/pkgs/os-specific/linux/systemd/0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+index 4645b2f6d269..000000000000
+--- a/pkgs/os-specific/linux/systemd/0013-inherit-systemd-environment-when-calling-generators.patch
 +++ /dev/null
-@@ -1,22 +0,0 @@
+@@ -1,39 +0,0 @@
 -From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
--From: Nikolay Amiantov <ab@fmap.me>
--Date: Thu, 25 Jul 2019 20:46:58 +0300
--Subject: [PATCH] systemd-sleep: execute scripts in /etc/systemd/system-sleep
+-From: Yuriy Taraday <yorik.sar@gmail.com>
+-Date: Fri, 17 Jun 2022 12:45:10 +0000
+-Subject: [PATCH] inherit systemd environment when calling generators.
 -
--This is needed for NixOS to use such scripts as systemd directory is immutable.
+-Systemd generators need access to the environment configured in
+-stage-2-init.sh since it schedules fsck and mkfs executions based on
+-being able to find an appropriate binary for the target filesystem.
+-
+-With this commit I am altering the systemd behaviour since upstream
+-tries to gather environments with that they call
+-"environment-generators" and then seems to pass that on to all the other
+-executables that are being called from managers.
 ----
-- src/sleep/sleep.c | 1 +
-- 1 file changed, 1 insertion(+)
+- src/core/manager.c | 8 ++++++++
+- 1 file changed, 8 insertions(+)
 -
--diff --git a/src/sleep/sleep.c b/src/sleep/sleep.c
--index 43aaede5b0..a8e5a75e39 100644
----- a/src/sleep/sleep.c
--+++ b/src/sleep/sleep.c
--@@ -248,6 +248,7 @@ static int execute(
--         };
--         static const char* const dirs[] = {
--                 SYSTEM_SLEEP_PATH,
--+                "/etc/systemd/system-sleep",
--                 NULL
--         };
+-diff --git a/src/core/manager.c b/src/core/manager.c
+-index 2115d74595..86f697313b 100644
+---- a/src/core/manager.c
+-+++ b/src/core/manager.c
+-@@ -3999,9 +3999,17 @@ static int build_generator_environment(Manager *m, char ***ret) {
+-          * adjust generated units to that. Let's pass down some bits of information that are easy for us to
+-          * determine (but a bit harder for generator scripts to determine), as environment variables. */
 - 
+-+        // On NixOS we must propagate PATH to generators so they are
+-+        // able to find binaries such as `fsck.${fstype}` and
+-+        // `mkfs.${fstype}`. That is why we ignore transient_environment that
+-+        // overrides the PATH variable. This propagates systemd's
+-+        // environment (e.g. PATH) that was setup
+-+        // before calling systemd from stage-2-init.sh.
+-+#if 0
+-         nl = strv_copy(m->transient_environment);
+-         if (!nl)
+-                 return -ENOMEM;
+-+#endif
+- 
+-         r = strv_env_assign(&nl, "SYSTEMD_SCOPE", runtime_scope_to_string(m->runtime_scope));
+-         if (r < 0)
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 67c27eee878c..ba15848016da 100644
+index ba15848016da..5db5d9136c1f 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -240,7 +240,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0002-Don-t-try-to-unmount-nix-or-nix-store.patch
+@@ -241,7 +241,6 @@ stdenv.mkDerivation (finalAttrs: {
      ./0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
      ./0009-add-rootprefix-to-lookup-dir-paths.patch
--    ./0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
      ./0012-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0013-inherit-systemd-environment-when-calling-generators.patch
+-    ./0013-inherit-systemd-environment-when-calling-generators.patch
      ./0014-core-don-t-taint-on-unmerged-usr.patch
-@@ -707,7 +706,8 @@ stdenv.mkDerivation (finalAttrs: {
-   postConfigure = ''
-     substituteInPlace config.h \
-       --replace-fail "SYSTEMD_BINARY_PATH" "_SYSTEMD_BINARY_PATH" \
--      --replace-fail "SYSTEM_SHUTDOWN_PATH" "_SYSTEM_SHUTDOWN_PATH"
-+      --replace-fail "SYSTEM_SHUTDOWN_PATH" "_SYSTEM_SHUTDOWN_PATH" \
-+      --replace-fail "SYSTEM_SLEEP_PATH" "_SYSTEM_SLEEP_PATH"
-   '';
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-@@ -717,6 +717,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # This path is not exposed via meson
-     "-USYSTEM_SHUTDOWN_PATH"
-     "-DSYSTEM_SHUTDOWN_PATH=\"/etc/systemd/system-shutdown\""
-+
-+    # This path is not exposed via meson
-+    "-USYSTEM_SLEEP_PATH"
-+    "-DSYSTEM_SLEEP_PATH=\"/etc/systemd/system-sleep\""
-   ];
- 
-   doCheck = false;
+     ./0015-tpm2_context_init-fix-driver-name-checking.patch
+     ./0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
