@@ -1,17 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Trivaris" <Trivaris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.221.5 -> 0.222.2
-Date: Sun, 08 Feb 2026 09:49:27 +0000
-Message-ID: <487011.c3866808094@nixpkgs.nixlore.dev>
-In-Reply-To: <487011@nixpkgs.nixlore.dev>
-References: <487011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add millennium package
+Date: Sun, 08 Feb 2026 10:13:29 +0000
+Message-ID: <487045.c3866896824@nixpkgs.nixlore.dev>
+In-Reply-To: <487045@nixpkgs.nixlore.dev>
+References: <487045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487011#issuecomment-3866808094
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487045#issuecomment-3866896824
+X-GitHub-Login: Trivaris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does anyone else see this behavior? If so, the fix would be to simply append `+stable` on line 287. I can also make a separate bug/PR if necessary.
+Okay so I cleaned up `steam-millennium`, merged the x64 and x32 packages with the help of `multiStdenv`, and also moved the bootstrap library symlinking logic into `millennium` itself.
+However in my testing there is still the issue with `extraCompatPackages` not being loaded. I couldn't figure out what exactly was causing it, this is the config I used
+```nix
+    programs.steam = {
+      enable = true;
+      package = pkgs.steam-millennium;
 
-They seem to have changed the remote binary name to not only include the channel name but also commit hash and build id (if you try to use Zed from the official binaries; we omit these in the nixpkgs build). But yes, this is something to open a separate issue for.
+      protontricks.enable = true;
+      dedicatedServer.openFirewall = true;
+      localNetworkGameTransfers.openFirewall = true;
+      remotePlay.openFirewall = true;
+      
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
+    };
+```
