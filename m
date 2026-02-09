@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] smithy-cli: init at version 1.67.0
-Date: Mon, 09 Feb 2026 03:17:31 +0000
-Message-ID: <486815.rc2780401469@nixpkgs.nixlore.dev>
-In-Reply-To: <486815.rc2774236913@nixpkgs.nixlore.dev>
-References: <486815@nixpkgs.nixlore.dev> <486815.rc2774236913@nixpkgs.nixlore.dev>
+Subject: Re: starsector: discussion about settings.json
+Date: Mon, 09 Feb 2026 05:05:46 +0000
+Message-ID: <486751.c3869344320@nixpkgs.nixlore.dev>
+In-Reply-To: <486751@nixpkgs.nixlore.dev>
+References: <486751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815#discussion_r2780401469
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486751#issuecomment-3869344320
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
-> @@ -0,0 +1,115 @@
-> [...]
-> +  fetchzip,
-> +  jdk17,
-> +  testers,
-> +  runCommand,
-> +  writeText,
-> +}:
-> +
-> +let
+We can still make a Nix parser for it, probably in `pkgs/pkgs-lib/formats.nix`, but it'll definitely be more complicated.
 
-???
+Props to Alex for responding though
