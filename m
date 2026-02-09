@@ -1,37 +1,48 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cmtk: handle wrapper invocation without arguments
-Date: Mon, 09 Feb 2026 06:46:40 +0000
-Message-ID: <488619.patch.be21f1f1b3c1@nixpkgs.nixlore.dev>
-In-Reply-To: <488619@nixpkgs.nixlore.dev>
-References: <488619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libx11: 1.8.12 -> 1.8.13
+Date: Mon, 09 Feb 2026 06:47:57 +0000
+Message-ID: <488620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488619/commits/be21f1f1b3c16ccdb2b6fed90f9f840f66ae8493
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488620
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmtk/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes: https://lists.x.org/archives/xorg-announce/2026-February/003669.html
 
-diff --git a/pkgs/by-name/cm/cmtk/package.nix b/pkgs/by-name/cm/cmtk/package.nix
-index acee63f2fcec..8abe4e0fd238 100644
---- a/pkgs/by-name/cm/cmtk/package.nix
-+++ b/pkgs/by-name/cm/cmtk/package.nix
-@@ -31,6 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
-       'EXPORT_LIBRARY_DEPENDENCIES(''${CMTK_BINARY_DIR}/CMTKLibraryDepends.cmake)' ""
-     substituteInPlace CMakeLists.txt --replace-fail \
-       'INSTALL(FILES ''${CMTK_BINARY_DIR}/CMTKLibraryDepends.cmake DESTINATION ''${CMTK_INSTALL_LIB_DIR} COMPONENT libraries)' ""
-+    substituteInPlace scripts/cmtk.in --replace-fail \
-+      'CMD=$1' \
-+      'if [ "$#" -eq 0 ]; then
-+          echo "Usage: cmtk <command> [arguments...]" >&2
-+          exit 1
-+       fi
-+
-+       CMD=$1'
-   '';
- 
-   nativeBuildInputs = [ cmake ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488620
+base-commit: 2ccc5ca19145a5af08c35b65fbe56c828ffe9e99
