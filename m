@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.60.5 -> 0.60.6
-Date: Mon, 09 Feb 2026 21:58:26 +0000
-Message-ID: <488878.patch.9efaa4a383e6@nixpkgs.nixlore.dev>
-In-Reply-To: <488878@nixpkgs.nixlore.dev>
-References: <488878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.argcomplete: 3.6.2 -> 3.6.3
+Date: Mon, 09 Feb 2026 21:59:19 +0000
+Message-ID: <488875.r3775609736@nixpkgs.nixlore.dev>
+In-Reply-To: <488875@nixpkgs.nixlore.dev>
+References: <488875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488878/commits/9efaa4a383e6bd22d1921856a9673d16c401fe83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488875#pullrequestreview-3775609736
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/ponyc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/ponyc/package.nix b/pkgs/by-name/po/ponyc/package.nix
-index 90b514e225ab..ede259fbab2c 100644
---- a/pkgs/by-name/po/ponyc/package.nix
-+++ b/pkgs/by-name/po/ponyc/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ponyc";
--  version = "0.60.5";
-+  version = "0.60.6";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     tag = version;
--    hash = "sha256-ssKpRhMNpA4Sm8qVIZTyT4aDMn6Jz2PpOABtplARhZ4=";
-+    hash = "sha256-mBtSoFOX0dHtb0ojdT+uB1Lmu7Cak/3A8808dv3o1ik=";
-     fetchSubmodules = true;
-   };
- 
+The PR's base branch is set to `master`, but this PR causes 8810 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
