@@ -1,70 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.9.0 -> 1.10.0
-Date: Mon, 09 Feb 2026 08:42:39 +0000
-Message-ID: <488144.c3870176762@nixpkgs.nixlore.dev>
-In-Reply-To: <488144@nixpkgs.nixlore.dev>
-References: <488144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: split man & info outputs
+Date: Mon, 09 Feb 2026 08:43:22 +0000
+Message-ID: <488315.c3870183501@nixpkgs.nixlore.dev>
+In-Reply-To: <488315@nixpkgs.nixlore.dev>
+References: <488315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488144#issuecomment-3870176762
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488315#issuecomment-3870183501
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Looks good. I don't understand why the hardened profile would make the tests fail with multiple outputs though.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I mostly have problems with tests for other packages (git, libvirt, pythonPackages.anyio, pythonPackages.pyfakefs, pythonPackages.asyncssh, pythonPackages.dulwich, pythonPackages.urwid). I have to disable tests, which leads to a massive rebuild.
 
-Command: `nixpkgs-review pr 488144`
-Commit: `4387ff150cc482304377d2c229286b37825de368`
+> I'm getting this build failure on master now, not using hardened profile either. #488504 ?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- haskellPackages.haskell-pgmq
-- haskellPackages.haskell-pgmq.data
-- haskellPackages.haskell-pgmq.doc
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
-- postgresql18Packages.pgmq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- haskellPackages.haskell-pgmq
-- haskellPackages.haskell-pgmq.data
-- haskellPackages.haskell-pgmq.doc
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
-- postgresql18Packages.pgmq
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
-- postgresql18Packages.pgmq
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresqlPackages.pgmq (postgresql17Packages.pgmq)
-- postgresql18Packages.pgmq
+I checked it on the latest branch nixpkgs on a virtual machine - the build is successful.
