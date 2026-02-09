@@ -1,77 +1,59 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] buildFHSEnv: don't overwrite env vars to /usr prefix
-Date: Mon, 09 Feb 2026 10:41:11 +0000
-Message-ID: <488690.patch.b0975e9fdd0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] tor-browser: 15.0.4 -> 15.0.5
+Date: Mon, 09 Feb 2026 10:41:12 +0000
+Message-ID: <488690.patch.2ac96d244faa@nixpkgs.nixlore.dev>
 In-Reply-To: <488690@nixpkgs.nixlore.dev>
 References: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/b0975e9fdd0ba23d9f066585ae5a981e670da783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/2ac96d244faa243e45828e1b4b57c875d48d7f32
 X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overwriting needlessly breaks using buildFHSEnv programs inside other
-derivations / build envs. Fix it by prepending the FHS paths instead.
+Release announcement: https://blog.torproject.org/new-release-tor-browser-1505/
+Changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/maint-15.0/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
 
-(I think the FHS paths should have the lowest priority, by suffixing
-them, but prefixing is a less disruptive change, so do that for now.)
+This is an unscheduled release for Tor Browser designed to fix
+vandalism of Vietnamese translations within the browser. It has no
+corresponding Firefox ESR, and is not security critical (though there is
+an associated update to Tor, which fixes one low-severity security
+issue.)
 
-Test setup:
-
-  $ NIXPKGS_ALLOW_UNFREE=1 nix-build -A quartus-prime-lite
-
-Before:
-
-  $ NIX_CFLAGS_COMPILE="-I /path" NIX_CFLAGS_LINK="-L /path" NIX_LDFLAGS="-L /path" PKG_CONFIG_PATH=/path ACLOCAL_PATH=/path ./result/bin/quartus-prime-lite bash -c 'printf "NIX_CFLAGS_COMPILE=$NIX_CFLAGS_COMPILE\nNIX_CFLAGS_LINK=$NIX_CFLAGS_LINK\nNIX_LDFLAGS=$NIX_LDFLAGS\nPKG_CONFIG_PATH=$PKG_CONFIG_PATH\nACLOCAL_PATH=$ACLOCAL_PATH\n"'
-  NIX_CFLAGS_COMPILE=-idirafter /usr/include
-  NIX_CFLAGS_LINK=-L/usr/lib -L/usr/lib32
-  NIX_LDFLAGS=-L/usr/lib -L/usr/lib32
-  PKG_CONFIG_PATH=/usr/lib/pkgconfig
-  ACLOCAL_PATH=/usr/share/aclocal
-
-After:
-
-  $ NIX_CFLAGS_COMPILE="-I /path" NIX_CFLAGS_LINK="-L /path" NIX_LDFLAGS="-L /path" PKG_CONFIG_PATH=/path ACLOCAL_PATH=/path ./result/bin/quartus-prime-lite bash -c 'printf "NIX_CFLAGS_COMPILE=$NIX_CFLAGS_COMPILE\nNIX_CFLAGS_LINK=$NIX_CFLAGS_LINK\nNIX_LDFLAGS=$NIX_LDFLAGS\nPKG_CONFIG_PATH=$PKG_CONFIG_PATH\nACLOCAL_PATH=$ACLOCAL_PATH\n"'
-  NIX_CFLAGS_COMPILE=-idirafter /usr/include -I /path
-  NIX_CFLAGS_LINK=-L/usr/lib -L/usr/lib32 -L /path
-  NIX_LDFLAGS=-L/usr/lib -L/usr/lib32 -L /path
-  PKG_CONFIG_PATH=/usr/lib/pkgconfig:/path
-  ACLOCAL_PATH=/usr/share/aclocal:/path
-
-(I also included GST_PLUGIN_SYSTEM_PATH_1_0, although it's not a "build"
-oriented variable.)
-
-(cherry picked from commit dfd0be8cd2d8d2c7156e4a74a2ca426315351460)
+(cherry picked from commit 6f8cde21020a6997053540eec2a2a02b2f5abae7)
 ---
- .../build-fhsenv-bubblewrap/buildFHSEnv.nix         | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-index b85cd9a04a6c..e82f80c5ee8a 100644
---- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-+++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
-@@ -117,15 +117,16 @@ let
-       unset NIX_ENFORCE_PURITY
-       export NIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
-       export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
--      export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
--      export NIX_CFLAGS_LINK='-L/usr/lib -L/usr/lib32'
--      export NIX_LDFLAGS='-L/usr/lib -L/usr/lib32'
--      export PKG_CONFIG_PATH=/usr/lib/pkgconfig
--      export ACLOCAL_PATH=/usr/share/aclocal
-+      export NIX_CFLAGS_COMPILE="-idirafter /usr/include"''${NIX_CFLAGS_COMPILE:+" $NIX_CFLAGS_COMPILE"}
-+      export NIX_CFLAGS_LINK="-L/usr/lib -L/usr/lib32"''${NIX_CFLAGS_LINK:+" $NIX_CFLAGS_LINK"}
-+      export NIX_LDFLAGS="-L/usr/lib -L/usr/lib32"''${NIX_LDFLAGS:+" $NIX_LDFLAGS"}
-+      export PKG_CONFIG_PATH=/usr/lib/pkgconfig''${PKG_CONFIG_PATH:+":$PKG_CONFIG_PATH"}
-+      export ACLOCAL_PATH=/usr/share/aclocal''${ACLOCAL_PATH:+":$ACLOCAL_PATH"}
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index 965ea6bc310b..2f986a00db31 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -102,7 +102,7 @@ let
+     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
+   );
  
-       # GStreamer searches for plugins relative to its real binary's location
-       # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/commit/bd97973ce0f2c5495bcda5cccd4f7ef7dcb7febc
--      export GST_PLUGIN_SYSTEM_PATH_1_0=/usr/lib/gstreamer-1.0:/usr/lib32/gstreamer-1.0
-+      export GST_PLUGIN_SYSTEM_PATH_1_0=/usr/lib/gstreamer-1.0:/usr/lib32/gstreamer-1.0''${GST_PLUGIN_SYSTEM_PATH_1_0:+":$GST_PLUGIN_SYSTEM_PATH_1_0"}
-+
+-  version = "15.0.4";
++  version = "15.0.5";
  
-       ${profile}
-     '';
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -112,7 +112,7 @@ let
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-Te7E+x4Jqr1g65+FdVZmUMYwDz97ZnJqJvJx48RpSt0=";
++      hash = "sha256-QD94RdxXl6P7sHPVx11TqpyOvIzq8Y3FMJC91PuyORY=";
+     };
+ 
+     i686-linux = fetchurl {
+@@ -122,7 +122,7 @@ let
+         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-Cb7X9QYk1t6u5sjTtDnLWEubliWxpupDfgMKD9PC9VI=";
++      hash = "sha256-D6umWK8Po+KPLJYfw3NHTX7K2p2Wu+9Jm4ywjMXHte8=";
+     };
+   };
+ 
