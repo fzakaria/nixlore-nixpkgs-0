@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.11 -> 0.2.12
-Date: Mon, 09 Feb 2026 19:22:16 +0000
-Message-ID: <488832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo-rs: 0.2.11 -> 0.2.12
+Date: Mon, 09 Feb 2026 19:22:17 +0000
+Message-ID: <488832.patch.ded7c0dd594a@nixpkgs.nixlore.dev>
+In-Reply-To: <488832@nixpkgs.nixlore.dev>
+References: <488832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488832/commits/ded7c0dd594aaa98634ea863724f6a0a19cd4c04
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #488799.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog:
+https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.12
+Diff:
+https://github.com/trifectatechfoundation/sudo-rs/compare/v0.2.11...v0.2.12
+(cherry picked from commit 9521943d7adf3d974ab14cb14e102221a3e45b7e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488832
-base-commit: 02da8664d4e64f78166ccb5514284a8654dd5758
+ pkgs/by-name/su/sudo-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
+index f112b9b1309a..3814ea01a8d3 100644
+--- a/pkgs/by-name/su/sudo-rs/package.nix
++++ b/pkgs/by-name/su/sudo-rs/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sudo-rs";
+-  version = "0.2.11";
++  version = "0.2.12";
+ 
+   src = fetchFromGitHub {
+     owner = "trifectatechfoundation";
+     repo = "sudo-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F1JwVP2GDzKCfiJXh8PXTBghNwWeD8a+TMiEaPx6wGg=";
++    hash = "sha256-VTqjsbd5CsvsNEItl8tTWnfyKHZVlYQpOQXpah68VH8=";
+   };
+ 
+-  cargoHash = "sha256-6NhyPdOAk2va8Vibsfpfq3xGLIzDBRmqxj4bZhQT9bY=";
++  cargoHash = "sha256-2h7ObKcrhtbJyoIinA1sawfpbY3Kt/8tEyZzjEdSQBI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
