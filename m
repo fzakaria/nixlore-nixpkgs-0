@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scope-lite: 0.2.0 -> 0.3.0
-Date: Mon, 09 Feb 2026 21:28:18 +0000
-Message-ID: <487597.r3775450662@nixpkgs.nixlore.dev>
-In-Reply-To: <487597@nixpkgs.nixlore.dev>
-References: <487597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tana: 1.506.0 -> 1.509.0
+Date: Mon, 09 Feb 2026 21:29:57 +0000
+Message-ID: <487679.merged.1770672597@nixpkgs.nixlore.dev>
+In-Reply-To: <487679@nixpkgs.nixlore.dev>
+References: <487679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487597#pullrequestreview-3775450662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487679
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7d9ccf18cc24b28414b2db139de9c2c88cb44db5.
