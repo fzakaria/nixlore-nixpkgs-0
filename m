@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dstremur" <dstremur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
-Date: Mon, 09 Feb 2026 11:53:47 +0000
-Message-ID: <488395.rc2782218928@nixpkgs.nixlore.dev>
-In-Reply-To: <488395.patch.5d7f64409495@nixpkgs.nixlore.dev>
-References: <488395@nixpkgs.nixlore.dev> <488395.patch.5d7f64409495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb3: 3.0.1 -> 3.8.3
+Date: Mon, 09 Feb 2026 11:58:07 +0000
+Message-ID: <488435.c3871293274@nixpkgs.nixlore.dev>
+In-Reply-To: <488435@nixpkgs.nixlore.dev>
+References: <488435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2782218928
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488435#issuecomment-3871293274
+X-GitHub-Login: dstremur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
-> @@ -65,41 +67,81 @@ in
-> [...]
-> +                {
-> +                  nativeBuildInputs = [ buildPackage ];
-> +                  preferLocalBuild = true;
-> +                }
-> +                ''
-> +                  echo "MANDB_MAP ${cfg.manualPages}/share/man $out" > man.conf
-> +                  mandb -C man.conf -pscq
-> +                '';
+## `nixpkgs-review` result
 
-BTW Maybe it'd be nicer to put a different value here depending on `cfg.generateCachesAtRuntime` and `config.documentation.man.generateCaches`? Then the condition below will be easier to read and maintain (IMO).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488435`
+Commit: `e2a63caad9600415d136b4d05ab5f19003598f13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- influxdb3
