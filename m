@@ -1,15 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] kontainer: init at 1.3.0
-Date: Mon, 09 Feb 2026 08:27:58 +0000
-Message-ID: <488226.c3870088618@nixpkgs.nixlore.dev>
-In-Reply-To: <488226@nixpkgs.nixlore.dev>
-References: <488226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/haskell: record pnames, not attr names to transitive broken
+Date: Mon, 09 Feb 2026 08:29:19 +0000
+Message-ID: <488285.r3771864266@nixpkgs.nixlore.dev>
+In-Reply-To: <488285@nixpkgs.nixlore.dev>
+References: <488285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488226#issuecomment-3870088618
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488285#pullrequestreview-3771864266
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Skimmed the diff; LGTM.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
