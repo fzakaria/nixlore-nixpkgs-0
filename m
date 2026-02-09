@@ -1,19 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] helix: build tree-sitter grammars from source
-Date: Mon, 09 Feb 2026 14:07:32 +0000
-Message-ID: <452275.c3871934736@nixpkgs.nixlore.dev>
-In-Reply-To: <452275@nixpkgs.nixlore.dev>
-References: <452275@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 14:58:45 +0000
+Message-ID: <452275.rc2783117676@nixpkgs.nixlore.dev>
+In-Reply-To: <452275.rc2782810215@nixpkgs.nixlore.dev>
+References: <452275@nixpkgs.nixlore.dev> <452275.rc2782810215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#issuecomment-3871934736
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452275#discussion_r2783117676
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it possible/does it make sense to run helix without any grammars ? in which case, they could be moved to another output if someone doesn't want to download everything. 
+> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+> @@ -1,88 +1,154 @@
+> [...]
+> +          tree-sitter.grammarsScope.overrideScope (
+> +            lib.composeExtensions lockedVersionsOverlay grammarsOverlay
+> +          )
+> +        );
+> +
+> +    # Dynamic libraries for the grammars always use the `.so` extension, also on Darwin
+> +    # See here: https://github.com/helix-editor/helix/pull/14982
+> +    # Switch to `.dylib` once the fix above reaches the next release.
 
-> It would make sense to introduce a helix-unwrapped, similar to neovim-unwrapped, and provide a wrapped helix that allows users to configure or override which grammars are included.
-
-passing a list of grammars might be better than my output suggestion. Can be done later as suggested. My understanding is that derivation closure size remain similar before/after this PR ?
+Yeah I meant using that, not using `.dylib` unconditionally obviously. However better to be explicit, it wasn't clear at all, thanks for noticing.
