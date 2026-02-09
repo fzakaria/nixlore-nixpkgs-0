@@ -1,54 +1,41 @@
 From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kmscon: fix docs
-Date: Mon, 09 Feb 2026 01:16:24 +0000
-Message-ID: <488538.patch.e00ac658db56@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.kmscon: wait for `multi-user.target` and check `$TERM`
+Date: Mon, 09 Feb 2026 01:16:25 +0000
+Message-ID: <488538.patch.06d12de35ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <488538@nixpkgs.nixlore.dev>
 References: <488538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488538/commits/e00ac658db56af76ce8b2a62dd441a1ed4e15797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488538/commits/06d12de35ab46bd159adf75d5937520de8f5f559
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/km/kmscon/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/tests/kmscon.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/km/kmscon/package.nix b/pkgs/by-name/km/kmscon/package.nix
-index 9e649221358e..5723f7bc1568 100644
---- a/pkgs/by-name/km/kmscon/package.nix
-+++ b/pkgs/by-name/km/kmscon/package.nix
-@@ -12,6 +12,7 @@
-   pango,
-   pkg-config,
-   docbook_xsl,
-+  docbook_xml_dtd_42,
-   libxslt,
-   libgbm,
-   ninja,
-@@ -60,10 +61,23 @@ stdenv.mkDerivation (finalAttrs: {
-     libxslt # xsltproc
-   ];
+diff --git a/nixos/tests/kmscon.nix b/nixos/tests/kmscon.nix
+index 0eb7e941bd84..28f2cdd1c3d3 100644
+--- a/nixos/tests/kmscon.nix
++++ b/nixos/tests/kmscon.nix
+@@ -29,8 +29,7 @@
+   enableOCR = true;
  
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   patches = [
-     ./sandbox.patch # Generate system units where they should be (nix store) instead of /etc/systemd/system
-   ];
+   testScript = ''
+-    machine.succeed(":")
+-    # ^ this create a screen
++    machine.wait_for_unit("multi-user.target")
  
-+  postPatch = ''
-+    for i in ./docs/man/*.in; do
-+      substituteInPlace "''${i}" \
-+        --replace-fail "http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd" \
-+                       "${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd"
-+    done
-+  '';
-+
-   passthru = {
-     tests.kmscon = nixosTests.kmscon;
-     updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
+     with subtest("ensure we can open a tty"):
+       machine.wait_for_text("machine login:")
+@@ -38,6 +37,8 @@
+       machine.wait_for_text("Password:")
+       machine.send_chars("foobar\n")
+       machine.wait_for_text("alice@machine")
++      machine.send_chars("echo $TERM\n")
++      machine.wait_for_text("xterm-256color")
+       machine.screenshot("tty.png")
+   '';
+ }
