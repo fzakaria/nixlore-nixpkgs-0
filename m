@@ -1,44 +1,43 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "J0schu" <Joschu2015@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] rumdl: 0.1.10 -> 0.1.14
-Date: Mon, 09 Feb 2026 10:41:23 +0000
-Message-ID: <488690.patch.91e29b944f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] vivaldi: 7.8.3925.56 -> 7.8.3925.62
+Date: Mon, 09 Feb 2026 10:41:24 +0000
+Message-ID: <488690.patch.36b6d9d250f8@nixpkgs.nixlore.dev>
 In-Reply-To: <488690@nixpkgs.nixlore.dev>
 References: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/91e29b944f3b311173af075571749c5ab6138a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/36b6d9d250f80f24698f865099130814bc5e045a
 X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rvben/rumdl/blob/v0.1.14/CHANGELOG.md
-(cherry picked from commit e66a286f346049984d1db9ed48c6386a9f8830ba)
+(cherry picked from commit 679128b1efa35f203960c67e33eefc82f474873d)
 ---
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
+ pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 0a69fce9b182..4d9519026f09 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
+index 772503549fea..5658d0c4cc72 100644
+--- a/pkgs/by-name/vi/vivaldi/package.nix
++++ b/pkgs/by-name/vi/vivaldi/package.nix
+@@ -66,7 +66,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.1.10";
-+  version = "0.1.14";
+ stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "7.8.3925.56";
++  version = "7.8.3925.62";
  
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i2ok4/cel/BDD6evQO1yqewirGD79jsLLTCg2aA3FAg=";
-+    hash = "sha256-qaxDVycNszmgqvDwZxHEowkoHGz4FC1g6DZhH+xwBBk=";
+   suffix =
+     {
+@@ -79,8 +79,8 @@ stdenv.mkDerivation rec {
+     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
+     hash =
+       {
+-        aarch64-linux = "sha256-ZfxeBtArPGxvM6ocCEbcM8afTcLTl0TM2xCILNDB1Bo=";
+-        x86_64-linux = "sha256-j1u0WlOqRPh+/NjowpAXKRPACxmdImi9ma2ILFDgWpQ=";
++        aarch64-linux = "sha256-BdtQC4+IHuJY5B21VcyhVlBeZQyEiCt+eBFShigUGjM=";
++        x86_64-linux = "sha256-Kib+crvjMM2R6wxGoxN0VOEFTZ7j3w7qn2IG1PAiAfU=";
+       }
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
    };
- 
--  cargoHash = "sha256-cz+hUSMzM0TIqOFHCLcQrJNkOi9sbqIMM9BQdXhU89E=";
-+  cargoHash = "sha256-h80IiE5PMuRP/eBrm3wlNSPHAKQASioQt3Fyoh253PI=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
