@@ -1,27 +1,27 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emoji-runner: init at 3.0.5
-Date: Sun, 08 Feb 2026 11:13:46 +0000
-Message-ID: <479812.rc2779148292@nixpkgs.nixlore.dev>
-In-Reply-To: <479812.rc2778449975@nixpkgs.nixlore.dev>
-References: <479812@nixpkgs.nixlore.dev> <479812.rc2778449975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: 1.1.32 -> 1.2.1
+Date: Mon, 09 Feb 2026 00:13:03 +0000
+Message-ID: <479931.c3868638964@nixpkgs.nixlore.dev>
+In-Reply-To: <479931@nixpkgs.nixlore.dev>
+References: <479931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479812#discussion_r2779148292
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479931#issuecomment-3868638964
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emoji-runner/package.nix b/pkgs/by-name/em/emoji-runner/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  version = "3.0.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "alex1701c";
-> +    repo = "EmojiRunner";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-Rt7Z0uEbzqRKxV1EpDr//RYaVr3D+Nj+7JS3EAO+hsM=";
-> +    fetchSubmodules = true;
+## `nixpkgs-review` result
 
-My bad, fixed now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 479931`
+Commit: `1116fbf2dde011b3a16324914862957b00c833af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- doublecmd
