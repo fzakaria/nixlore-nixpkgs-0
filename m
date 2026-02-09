@@ -1,39 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] dawarich: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 01:50:54 +0000
-Message-ID: <488549.patch.484c476c7518@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] entr: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 01:50:55 +0000
+Message-ID: <488549.patch.608470469e20@nixpkgs.nixlore.dev>
 In-Reply-To: <488549@nixpkgs.nixlore.dev>
 References: <488549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/484c476c75186302c82e0ad012d3fcd1dc561094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/608470469e20debf8a98cb4a3017f2964a898a4d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/dawarich/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/en/entr/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/da/dawarich/package.nix b/pkgs/by-name/da/dawarich/package.nix
-index 81154d401d6d..c2b9b425f16d 100644
---- a/pkgs/by-name/da/dawarich/package.nix
-+++ b/pkgs/by-name/da/dawarich/package.nix
-@@ -64,10 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = sources.npmHash;
-   };
+diff --git a/pkgs/by-name/en/entr/package.nix b/pkgs/by-name/en/entr/package.nix
+index 497658013547..daef393b4ffb 100644
+--- a/pkgs/by-name/en/entr/package.nix
++++ b/pkgs/by-name/en/entr/package.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+   checkTarget = "test";
+   installFlags = [ "PREFIX=$(out)" ];
  
--  RAILS_ENV = "production";
--  NODE_ENV = "production";
--  REDIS_URL = ""; # build error if not defined
--  TAILWINDCSS_INSTALL_DIR = "${tailwindcss_3}/bin";
-+  env = {
-+    RAILS_ENV = "production";
-+    NODE_ENV = "production";
-+    REDIS_URL = ""; # build error if not defined
-+    TAILWINDCSS_INSTALL_DIR = "${tailwindcss_3}/bin";
-+  };
+-  TARGET_OS = stdenv.hostPlatform.uname.system;
++  env.TARGET_OS = stdenv.hostPlatform.uname.system;
  
-   nativeBuildInputs = [
-     nodejs
+   meta = {
+     homepage = "https://eradman.com/entrproject/";
