@@ -1,12 +1,12 @@
 From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-shared: 9.0.15 -> 9.0.20
-Date: Mon, 09 Feb 2026 21:35:57 +0000
-Message-ID: <477730.r3775497489@nixpkgs.nixlore.dev>
-In-Reply-To: <477730@nixpkgs.nixlore.dev>
-References: <477730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zoxide: ensure zoxide last in shell init
+Date: Mon, 09 Feb 2026 21:38:47 +0000
+Message-ID: <477745.r3775510937@nixpkgs.nixlore.dev>
+In-Reply-To: <477745@nixpkgs.nixlore.dev>
+References: <477745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477730#pullrequestreview-3775497489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477745#pullrequestreview-3775510937
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
