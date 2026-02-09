@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: ignore unused_assignments warnings in libflux dependency
-Date: Mon, 09 Feb 2026 09:57:01 +0000
-Message-ID: <485941.c3870667101@nixpkgs.nixlore.dev>
-In-Reply-To: <485941@nixpkgs.nixlore.dev>
-References: <485941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.6.6 -> 2.6.7
+Date: Mon, 09 Feb 2026 12:17:02 +0000
+Message-ID: <485583.c3871375932@nixpkgs.nixlore.dev>
+In-Reply-To: <485583@nixpkgs.nixlore.dev>
+References: <485583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941#issuecomment-3870667101
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485583#issuecomment-3871375932
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2789
+Since you made https://github.com/NixOS/nixpkgs/pull/488632 , you should close this one
