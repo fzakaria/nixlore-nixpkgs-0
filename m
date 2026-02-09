@@ -1,48 +1,95 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "hideyosh1" <penelope.zhong@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] Add wine 11
-Date: Mon, 09 Feb 2026 16:49:52 +0000
-Message-ID: <488792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wine: Add stable_11 (wine 11.0)
+Date: Mon, 09 Feb 2026 16:49:53 +0000
+Message-ID: <488792.patch.d6ffbece4b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <488792@nixpkgs.nixlore.dev>
+References: <488792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488792/commits/d6ffbece4b2cec1a5ed0dbceecea8fe8bd81886e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The is a "backport" if https://github.com/NixOS/nixpkgs/pull/484145, except instead of bumping the version, which might cause problems, it adds a new version.
+Add wine 11.0 as a new stable_11 release, keeping stable at 10.0.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux: Built `wineWow64Packages.stable_11`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit b84ad96a148503499c27c1a0613dfd9fdc5d37fb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488792
-base-commit: 633afa9bacfde2bc7371e619c74e0af842c532ee
+ pkgs/applications/emulators/wine/default.nix |  4 ++++
+ pkgs/applications/emulators/wine/sources.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ pkgs/top-level/wine-packages.nix             |  3 +++
+ 4 files changed, 29 insertions(+)
+
+diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
+index 7fc216ef342d..c9dd5b67ae82 100644
+--- a/pkgs/applications/emulators/wine/default.nix
++++ b/pkgs/applications/emulators/wine/default.nix
+@@ -56,6 +56,10 @@ let
+       src = sources.stable;
+       useStaging = false;
+     };
++    stable_11 = {
++      src = sources.stable_11;
++      useStaging = false;
++    };
+     unstable = {
+       src = sources.unstable;
+       useStaging = false;
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index b4450115b026..9e31f7132489 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -131,6 +131,26 @@ rec {
+     '';
+   };
+ 
++  stable_11 = fetchurl rec {
++    version = "11.0";
++    url = "https://dl.winehq.org/wine/source/11.0/wine-${version}.tar.xz";
++    hash = "sha256-wHpoV5M8H8YN/1RI1585ySSBwenbWqYo250DWERuBwE=";
++
++    inherit (stable) gecko32 gecko64;
++
++    ## see http://wiki.winehq.org/Mono
++    mono = fetchurl rec {
++      version = "10.0.0";
++      url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
++      hash = "sha256-26ynPl0J96OnwVetBCia+cpHw87XAS1GVEpgcEaQK4c=";
++    };
++
++    patches = [
++      # Also look for root certificates at $NIX_SSL_CERT_FILE
++      ./cert-path.patch
++    ];
++  };
++
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+     version = "10.20";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91008b59c94e..462758cea33e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14266,6 +14266,8 @@ with pkgs;
+           waylandFull
+           yabridge
+           fonts
++          stable_11
++          stableFull_11
+           ;
+       }
+     );
+diff --git a/pkgs/top-level/wine-packages.nix b/pkgs/top-level/wine-packages.nix
+index 627b190bf5d9..e8dfd56ac989 100644
+--- a/pkgs/top-level/wine-packages.nix
++++ b/pkgs/top-level/wine-packages.nix
+@@ -71,4 +71,7 @@ rec {
+       yabridge = base.override { wineRelease = "yabridge"; };
+     in
+     if wineBuild == "wineWow" then yabridge else lib.dontDistribute yabridge;
++
++  stable_11 = base.override { wineRelease = "stable_11"; };
++  stableFull_11 = full.override { wineRelease = "stable_11"; };
+ }
