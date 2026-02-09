@@ -1,15 +1,15 @@
-From: "noradtux" <noradtux@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winbox4: 4.0beta44 -> 4.0rc1
-Date: Mon, 09 Feb 2026 20:49:01 +0000
-Message-ID: <487628.c3873774596@nixpkgs.nixlore.dev>
-In-Reply-To: <487628@nixpkgs.nixlore.dev>
-References: <487628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mochi: 1.18.11 -> 1.20.10; unbreak
+Date: Mon, 09 Feb 2026 21:08:16 +0000
+Message-ID: <488050.merged.1770671296@nixpkgs.nixlore.dev>
+In-Reply-To: <488050@nixpkgs.nixlore.dev>
+References: <488050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487628#issuecomment-3873774596
-X-GitHub-Login: noradtux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488050
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adjusted for rc3
+Merged into master as 883e08e3b778773a0c632e40a4dbf966cd0ee3f4.
