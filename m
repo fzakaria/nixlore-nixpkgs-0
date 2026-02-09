@@ -1,51 +1,48 @@
-From: "chillcicada" <2210227279@qq.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aasvg-rs: init at 1.0.0
-Date: Mon, 09 Feb 2026 05:57:34 +0000
-Message-ID: <488607.patch.a906f78565ef@nixpkgs.nixlore.dev>
-In-Reply-To: <488607@nixpkgs.nixlore.dev>
-References: <488607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bs-manager: 1.5.4 -> 1.5.6
+Date: Mon, 09 Feb 2026 05:57:47 +0000
+Message-ID: <488608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488607/commits/a906f78565efcf4547078334e3911de7942fb2d8
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488608
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aa/aasvg-rs/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/aa/aasvg-rs/package.nix
+Added `autoPatchelfIgnoreMissingDeps` to ignore the musl libc library
 
-diff --git a/pkgs/by-name/aa/aasvg-rs/package.nix b/pkgs/by-name/aa/aasvg-rs/package.nix
-new file mode 100644
-index 000000000000..1331b8135e05
---- /dev/null
-+++ b/pkgs/by-name/aa/aasvg-rs/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchCrate,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "aasvg-rs";
-+  version = "1.0.0";
-+
-+  src = fetchCrate {
-+    inherit (finalAttrs) version;
-+    pname = "aasvg-cli";
-+    hash = "sha256-0qGCXHSCTg2yXLxREOfY7lOA3ZQCNFvST6GTBIsG/f4=";
-+  };
-+
-+  cargoHash = "sha256-zl3IPKKG738cr1Au4Vw9SRstgOp57hM/JhPRNl0VsII=";
-+
-+  meta = {
-+    description = "CLI tool to convert ASCII art diagrams to SVG";
-+    homepage = "https://github.com/bearcove/aasvg-rs";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ chillcicada ];
-+    mainProgram = "aasvg";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488608
+base-commit: 51050bf79a548ac105094d8d341b7bd6acb20125
