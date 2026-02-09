@@ -1,22 +1,23 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Mon, 09 Feb 2026 20:42:16 +0000
-Message-ID: <488508.rc2784436962@nixpkgs.nixlore.dev>
-In-Reply-To: <488508.rc2780666005@nixpkgs.nixlore.dev>
-References: <488508@nixpkgs.nixlore.dev> <488508.rc2780666005@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 20:45:06 +0000
+Message-ID: <488508.rc2784449552@nixpkgs.nixlore.dev>
+In-Reply-To: <488508.rc2780523521@nixpkgs.nixlore.dev>
+References: <488508@nixpkgs.nixlore.dev> <488508.rc2780523521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2784436962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2784449552
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -242,7 +242,6 @@ stdenv.mkDerivation (finalAttrs: {
->      ./0003-Fix-NixOS-containers.patch
->      ./0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
->      ./0009-add-rootprefix-to-lookup-dir-paths.patch
-> -    ./0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
+> @@ -726,14 +725,18 @@ stdenv.mkDerivation (finalAttrs: {
+>    postConfigure = ''
+>      substituteInPlace config.h \
+>        --replace "POLKIT_AGENT_BINARY_PATH" "_POLKIT_AGENT_BINARY_PATH" \
+> -      --replace "SYSTEMD_CGROUP_AGENTS_PATH" "_SYSTEMD_CGROUP_AGENT_PATH"
+> +      --replace "SYSTEM_SHUTDOWN_PATH" "_SYSTEM_SHUTDOWN_PATH"
 
-Done
+Ah I see thx! Done
