@@ -1,46 +1,37 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] rumdl: 0.1.14 -> 0.1.15
-Date: Mon, 09 Feb 2026 10:42:13 +0000
-Message-ID: <488690.patch.5d3633b84274@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] roundcube: 1.6.12 -> 1.6.13
+Date: Mon, 09 Feb 2026 10:42:14 +0000
+Message-ID: <488690.patch.7dbdf728be5c@nixpkgs.nixlore.dev>
 In-Reply-To: <488690@nixpkgs.nixlore.dev>
 References: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/5d3633b84274dbae59ca38d9ae9a6e1fc1bc4e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/7dbdf728be5c10df1352282be5a6d7e8cfc730c8
 X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rvben/rumdl/compare/v0.1.14...v0.1.15
-
-Changelog: https://github.com/rvben/rumdl/blob/v0.1.15/CHANGELOG.md
-(cherry picked from commit 517fd2733657dbea9bd98416be2ca74d71627b4d)
+(cherry picked from commit 7d07e02cae741729c84b15a93ccbdb42642f8f79)
 ---
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 2e9550ce1f22..34f572804514 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 7dcc33c8d2ec..e724088ce1e4 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -10,11 +10,11 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.1.14";
-+  version = "0.1.15";
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.12";
++  version = "1.6.13";
  
-   src = fetchFromGitHub {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qaxDVycNszmgqvDwZxHEowkoHGz4FC1g6DZhH+xwBBk=";
-+    hash = "sha256-jIkEKFEdNbSwgYTqNvz6XM8E+cIdtsCCYCxvbCu03sc=";
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-GAtIXf3hiYsvGsgEazQGOJjSY9dgX8ZMQeIw40GPKjA=";
++    sha256 = "sha256-vdG6/nkUmmtj9pn6lOdiYYnsYOLDeVTefoTuaF279bs=";
    };
  
--  cargoHash = "sha256-h80IiE5PMuRP/eBrm3wlNSPHAKQASioQt3Fyoh253PI=";
-+  cargoHash = "sha256-eP6IaebCj3OYunlPTJZmB4wUy5Mzh7VQNCmWz/n4MR8=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
