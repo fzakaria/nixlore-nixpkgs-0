@@ -1,19 +1,17 @@
-From: "FPtje" <FPtje@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi-ffmpeg-codecs: update from vivaldi 7.8.3925.62 update-ffmpeg
-Date: Mon, 09 Feb 2026 21:27:08 +0000
-Message-ID: <488855.r3775446858@nixpkgs.nixlore.dev>
-In-Reply-To: <488855@nixpkgs.nixlore.dev>
-References: <488855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ome-zarr: 0.12.2 -> 0.13.0
+Date: Mon, 09 Feb 2026 21:27:42 +0000
+Message-ID: <488800.r3775448685@nixpkgs.nixlore.dev>
+In-Reply-To: <488800@nixpkgs.nixlore.dev>
+References: <488800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488855#pullrequestreview-3775446858
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488800#pullrequestreview-3775448685
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I forgot how to do reviews these days, but LGTM
-
-Reviewed-by: FPtje <FPtje@users.noreply.github.com>
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
