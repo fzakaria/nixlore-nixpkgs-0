@@ -1,60 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pydantic-zarr: init at 0.9.1
-Date: Mon, 09 Feb 2026 17:17:26 +0000
-Message-ID: <488800.patch.8773b4db6a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.ome-zarr-models: init at 1.5
+Date: Mon, 09 Feb 2026 17:17:27 +0000
+Message-ID: <488800.patch.b14041a1d9b4@nixpkgs.nixlore.dev>
 In-Reply-To: <488800@nixpkgs.nixlore.dev>
 References: <488800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488800/commits/8773b4db6a73d54e24e7e3580faf96a0b21b69ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488800/commits/b14041a1d9b4177a1babea811718753f0336dacf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic-zarr/default.nix  | 64 +++++++++++++++++++
+ .../ome-zarr-models/default.nix               | 94 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-zarr/default.nix
+ 2 files changed, 96 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ome-zarr-models/default.nix
 
-diff --git a/pkgs/development/python-modules/pydantic-zarr/default.nix b/pkgs/development/python-modules/pydantic-zarr/default.nix
+diff --git a/pkgs/development/python-modules/ome-zarr-models/default.nix b/pkgs/development/python-modules/ome-zarr-models/default.nix
 new file mode 100644
-index 000000000000..91e8ca9f312a
+index 000000000000..85adf56190ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-zarr/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/ome-zarr-models/default.nix
+@@ -0,0 +1,94 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pythonAtLeast,
 +
 +  # build-system
 +  hatch-vcs,
 +  hatchling,
 +
 +  # dependencies
-+  numpy,
-+  packaging,
 +  pydantic,
++  pydantic-zarr,
++  zarr,
 +
 +  # tests
-+  dask,
-+  pytest-examples,
++  aiohttp,
++  fsspec,
++  pytest-cov-stub,
++  pytest-vcr,
 +  pytestCheckHook,
-+  xarray,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pydantic-zarr";
-+  version = "0.9.1";
++  pname = "ome-zarr-models";
++  version = "1.5";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "zarr-developers";
-+    repo = "pydantic-zarr";
++    owner = "ome-zarr-models";
++    repo = "ome-zarr-models-py";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rgtRN3EXSORa2g2a4aCZacCDLeWM6BosZe5XR0Pg6pU=";
++    hash = "sha256-lEzYP4AcEV6EtE+E8yqNHJPIPJ0RwWtzm77fcdxYGYk=";
 +  };
 +
 +  build-system = [
@@ -63,41 +65,69 @@ index 000000000000..91e8ca9f312a
 +  ];
 +
 +  dependencies = [
-+    numpy
-+    packaging
 +    pydantic
++    pydantic-zarr
++    zarr
 +  ];
 +
-+  pythonImportsCheck = [ "pydantic_zarr" ];
++  pythonImportsCheck = [ "ome_zarr_models" ];
 +
 +  nativeCheckInputs = [
-+    dask
-+    pytest-examples
++    aiohttp
++    fsspec
++    pytest-cov-stub
++    pytest-vcr
 +    pytestCheckHook
-+    xarray
++  ];
++
++  disabledTests = [
++    # Require internet connection
++    "test_bioformats2raw_get_image"
++    "test_load_remote_data"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # pydantic.errors.PydanticUserError: `Image` is not fully defined; you should define all
++    # referenced types, then call `Image.model_rebuild()`.
++    "test_datasets"
++    "test_example_hcs"
++    "test_from_zarr_ectopic_group"
++    "test_from_zarr_missing_array"
++    "test_global_transform"
++    "test_image"
++    "test_multiscale_group_ectopic_group"
++    "test_multiscale_group_missing_arrays"
++    "test_new_image"
++    "test_no_global_transform"
++    "test_non_existent_wells"
++    "test_non_existent_wells_from_zarr"
++    "test_well"
++
++    # RuntimeError: Could not successfully validate
++    # <Group file:///build/source/tests/data/examples/v04/hcs_example.ome.zarr> against any OME-Zarr
++    # group model
++    "test_cli_validate"
++    "test_load_ome_zarr_group"
 +  ];
 +
 +  meta = {
-+    description = "Pydantic models for Zarr";
-+    homepage = "https://github.com/zarr-developers/pydantic-zarr";
-+    changelog = "https://github.com/zarr-developers/pydantic-zarr/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      bsd3
-+      mit
-+    ];
++    description = "Minimal Python package for reading, writing and validating OME-Zarr (meta)data";
++    homepage = "https://ome-zarr-models-py.readthedocs.io/en/stable";
++    downloadPage = "https://github.com/ome-zarr-models/ome-zarr-models-py";
++    changelog = "https://github.com/ome-zarr-models/ome-zarr-models-py/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba53cbfaf701..61905b8100a9 100644
+index 61905b8100a9..b3b151ad0ab9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13312,6 +13312,8 @@ self: super: with self; {
+@@ -11231,6 +11231,8 @@ self: super: with self; {
  
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
+   ome-zarr = callPackage ../development/python-modules/ome-zarr { };
  
-+  pydantic-zarr = callPackage ../development/python-modules/pydantic-zarr { };
++  ome-zarr-models = callPackage ../development/python-modules/ome-zarr-models { };
 +
-   pydantic_1 = callPackage ../development/python-modules/pydantic/1.nix { };
+   omegaconf = callPackage ../development/python-modules/omegaconf { };
  
-   pydash = callPackage ../development/python-modules/pydash { };
+   omemo = callPackage ../development/python-modules/omemo { };
