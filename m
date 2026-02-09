@@ -1,22 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbladerf: rename from libbladeRF, enable structuredAttrs & strictDeps
-Date: Mon, 09 Feb 2026 08:08:31 +0000
-Message-ID: <488485.rc2781194064@nixpkgs.nixlore.dev>
-In-Reply-To: <488485.patch.8905042dd37b@nixpkgs.nixlore.dev>
-References: <488485@nixpkgs.nixlore.dev> <488485.patch.8905042dd37b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tevent: move NIX_LDFLAGS into env for structuredAttrs
+Date: Mon, 09 Feb 2026 08:15:13 +0000
+Message-ID: <488496.merged.1770624913@nixpkgs.nixlore.dev>
+In-Reply-To: <488496@nixpkgs.nixlore.dev>
+References: <488496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488485#discussion_r2781194064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488496
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -975,6 +967,7 @@ mapAliases {
->    libayatana-indicator-gtk3 = throw "'libayatana-indicator-gtk3' has been renamed to/replaced by 'libayatana-indicator'"; # Converted to throw 2025-10-27
->    libbaseencode = throw "'libbaseencode' has been removed because it was deprecated and archived upstream. Consider using 'libcotp' instead"; # Added 2026-01-15
->    libbencodetools = throw "'libbencodetools' has been renamed to/replaced by 'bencodetools'"; # Converted to throw 2025-10-27
-> +  libbladeRF = libbladerf; # Added 2026-02-08
-
-How about making this a warning instead, to start the deprecation?
+Merged into staging as f925bedef466f8bc489aff1ff97347856caf3566.
