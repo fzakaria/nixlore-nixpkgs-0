@@ -1,19 +1,22 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] treewide: move env variable(s) into env for structuredAttrs (S-T)
-Date: Mon, 09 Feb 2026 20:42:09 +0000
-Message-ID: <488549.c3873741540@nixpkgs.nixlore.dev>
-In-Reply-To: <488549@nixpkgs.nixlore.dev>
-References: <488549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] systemd: drop most patches
+Date: Mon, 09 Feb 2026 20:42:16 +0000
+Message-ID: <488508.rc2784436962@nixpkgs.nixlore.dev>
+In-Reply-To: <488508.rc2780666005@nixpkgs.nixlore.dev>
+References: <488508@nixpkgs.nixlore.dev> <488508.rc2780666005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549#issuecomment-3873741540
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2784436962
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder why the darwin rebuild is much higher, I can't easily test it.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -242,7 +242,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      ./0003-Fix-NixOS-containers.patch
+>      ./0007-Change-usr-share-zoneinfo-to-etc-zoneinfo.patch
+>      ./0009-add-rootprefix-to-lookup-dir-paths.patch
+> -    ./0011-systemd-sleep-execute-scripts-in-etc-systemd-system-.patch
 
-I think because of the `wx` packages: it's one of the rare cases where `optionalString` has been changed into `optionalAttrs` with `!stdenv.hostPlatform.isDarwin` as a condition: so it's no rebuild for Linux, but Darwin will see a change from an empty string to `null`. Unfortunately I can't test it either.
-
-Also took the rebase opportunity to an additional tweak to `snapcast` to use `optionalAttrs`.
+Done
