@@ -1,32 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_tracing: init at 0.1.3
-Date: Mon, 09 Feb 2026 08:27:27 +0000
-Message-ID: <488387.rc2781266365@nixpkgs.nixlore.dev>
-In-Reply-To: <488387.patch.ea7983fa06b9@nixpkgs.nixlore.dev>
-References: <488387@nixpkgs.nixlore.dev> <488387.patch.ea7983fa06b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2026-01-24 -> 8.2-unstable-2026-02-08
+Date: Mon, 09 Feb 2026 08:27:42 +0000
+Message-ID: <488312.c3870086574@nixpkgs.nixlore.dev>
+In-Reply-To: <488312@nixpkgs.nixlore.dev>
+References: <488312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488387#discussion_r2781266365
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488312#issuecomment-3870086574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pg_tracing.nix b/pkgs/servers/sql/postgresql/ext/pg_tracing.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  postgresql,
-> +  postgresqlBuildExtension,
-> +  curl,
-> +}:
-> +
-> +postgresqlBuildExtension (finalAttrs: {
-> +  pname = "pg_tracing";
-> +  version = "0.1.13";
+@YvesStraten wants to merge this PR.
 
-This version doesn't exist, but this does:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: YvesStraten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: YvesStraten is a maintainer of all touched packages.
 
-
-```suggestion
-  version = "0.1.3";
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
