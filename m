@@ -1,50 +1,53 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualboxExtpack: set pname and version
-Date: Mon, 09 Feb 2026 09:35:26 +0000
-Message-ID: <488671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualboxExtpack: set pname and version
+Date: Mon, 09 Feb 2026 09:35:27 +0000
+Message-ID: <488671.patch.6d041c13588f@nixpkgs.nixlore.dev>
+In-Reply-To: <488671@nixpkgs.nixlore.dev>
+References: <488671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488671/commits/6d041c13588f60d7a1c2380286a3afae69e3c714
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #485742
-
-Not really sure if this is the best and if `pname` is actually needed here. The package name isn't up to date with our standards I think.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488671
-base-commit: e3a0d7a157a7d997a1a6a823424e38603ec11e4e
+ pkgs/applications/virtualization/virtualbox/extpack.nix | 9 ++++-----
+ pkgs/applications/virtualization/virtualbox/update.sh   | 2 +-
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
+index 408017628228..2822cfd9dd26 100644
+--- a/pkgs/applications/virtualization/virtualbox/extpack.nix
++++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
+@@ -3,12 +3,11 @@
+   lib,
+   virtualbox,
+ }:
+-let
+-  virtualboxExtPackVersion = "7.2.6";
+-in
+ fetchurl rec {
+-  name = "Oracle_VirtualBox_Extension_Pack-${virtualboxExtPackVersion}.vbox-extpack";
+-  url = "https://download.virtualbox.org/virtualbox/${virtualboxExtPackVersion}/${name}";
++  pname = "virtualbox-extpack";
++  version = "7.2.6";
++  name = "Oracle_VirtualBox_Extension_Pack-${version}.vbox-extpack";
++  url = "https://download.virtualbox.org/virtualbox/${version}/${name}";
+   sha256 =
+     # Manually sha256sum the extensionPack file, must be hex!
+     # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
+diff --git a/pkgs/applications/virtualization/virtualbox/update.sh b/pkgs/applications/virtualization/virtualbox/update.sh
+index 51600df4ce5b..34d70069c68b 100755
+--- a/pkgs/applications/virtualization/virtualbox/update.sh
++++ b/pkgs/applications/virtualization/virtualbox/update.sh
+@@ -39,7 +39,7 @@ if [ ! "$oldVersion" = "$latestVersion" ]; then
+       -e "s/virtualboxSha256 = \".*\";/virtualboxSha256 = \"$virtualBoxShaSum\";/g" \
+       -i "$virtualboxNixFile"
+   sed -e 's|value = "'$extpackOldShaSum'"|value = "'$extpackShaSum'"|' \
+-      -e "s/virtualboxExtPackVersion = \".*\";/virtualboxExtPackVersion = \"$latestVersion\";/g" \
++      -e "s/version = \".*\";/version = \"$latestVersion\";/g" \
+       -i $extpackNixFile
+   sed -e "s/sha256 = \".*\";/sha256 = \"$guestAdditionsIsoShaSum\";/g" \
+       -i "$guestAdditionsIsoNixFile"
