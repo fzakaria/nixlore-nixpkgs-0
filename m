@@ -1,19 +1,17 @@
-From: "dbreyfogle" <dbreyfogle@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.0.400 -> 0.0.406
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: do not patch crt/math_functions.h on cuda 13
 Date: Mon, 09 Feb 2026 17:19:50 +0000
-Message-ID: <488651.r3774405215@nixpkgs.nixlore.dev>
-In-Reply-To: <488651@nixpkgs.nixlore.dev>
-References: <488651@nixpkgs.nixlore.dev>
+Message-ID: <488738.c3872927849@nixpkgs.nixlore.dev>
+In-Reply-To: <488738@nixpkgs.nixlore.dev>
+References: <488738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488651#pullrequestreview-3774405215
-X-GitHub-Login: dbreyfogle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488738#issuecomment-3872927849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why is python3Packages in the commit/PR title?
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: dbreyfogle <dbreyfogle@users.noreply.github.com>
+It's a mistake. Now fixed.
