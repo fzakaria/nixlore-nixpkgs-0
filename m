@@ -1,48 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.django-pydantic-field: update dependencies, 0.5.1 -> 0.5.2
-Date: Mon, 09 Feb 2026 16:37:52 +0000
-Message-ID: <488787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-pydantic-field: update dependencies
+Date: Mon, 09 Feb 2026 16:37:53 +0000
+Message-ID: <488787.patch.7a551ca65f03@nixpkgs.nixlore.dev>
+In-Reply-To: <488787@nixpkgs.nixlore.dev>
+References: <488787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488787/commits/7a551ca65f030c65bc580df08308afaed10154f3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build on staging-next but depends on https://github.com/NixOS/nixpkgs/pull/488622.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488787
-base-commit: b011ab25c8870e5f4f48425a105a384208c173ec
+ .../python-modules/django-pydantic-field/default.nix  | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-pydantic-field/default.nix b/pkgs/development/python-modules/django-pydantic-field/default.nix
+index 6a6b743fd47c..f14f68ce71f3 100644
+--- a/pkgs/development/python-modules/django-pydantic-field/default.nix
++++ b/pkgs/development/python-modules/django-pydantic-field/default.nix
+@@ -10,9 +10,10 @@
+   pytest-django,
+   djangorestframework,
+   pyyaml,
+-  setuptools,
+   syrupy,
++  typing-extensions,
+   uritemplate,
++  uv-build,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -27,11 +28,17 @@ buildPythonPackage rec {
+     hash = "sha256-ip8izfITsf15GaukXr8N4DcErq22LJzM7nlGBhfLkpU=";
+   };
+ 
+-  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.17,<0.10.0" uv_build
++  '';
++
++  build-system = [ uv-build ];
+ 
+   dependencies = [
+     django
+     pydantic
++    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [
