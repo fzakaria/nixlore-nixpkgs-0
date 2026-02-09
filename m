@@ -1,67 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.jingoo:_1.4.4_=E2=86=92_1.5.2?=
-Date: Mon, 09 Feb 2026 05:55:14 +0000
-Message-ID: <488601.patch.3f656ac64369@nixpkgs.nixlore.dev>
-In-Reply-To: <488601@nixpkgs.nixlore.dev>
-References: <488601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jj-fzf: 0.34.0 -> 0.37.0
+Date: Mon, 09 Feb 2026 05:55:49 +0000
+Message-ID: <488602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488601/commits/3f656ac643696dc3af7a550e829da46193f594f1
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488602
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/jingoo/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+## Summary
+- Bump jj-fzf from 0.34.0 to 0.37.0
+- Update nix-preflight.patch to match new upstream version strings (jj 0.34 -> 0.37, fzf 0.65.2 -> 0.67.0)
 
-diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
-index ac56e2b44bb0..fdf296aa94b2 100644
---- a/pkgs/development/ocaml-modules/jingoo/default.nix
-+++ b/pkgs/development/ocaml-modules/jingoo/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildDunePackage,
-   fetchFromGitHub,
--  ocaml,
-   menhir,
-   ppxlib,
-   ppx_deriving,
-@@ -12,17 +11,15 @@
-   ounit2,
- }:
- 
--buildDunePackage rec {
-+buildDunePackage (finalAttrs: {
-   pname = "jingoo";
--  version = "1.4.4";
--
--  minimalOCamlVersion = "4.05";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "tategakibunko";
-     repo = "jingoo";
--    rev = "v${version}";
--    sha256 = "sha256-qIw69OE7wYyZYKnIc9QrmF8MzY5Fg5pBFyIpexmaYxA=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1357XOYZseItCrIm/qNP46aL8tQyX8CFh77CBycL1ew=";
-   };
- 
-   nativeBuildInputs = [ menhir ];
-@@ -34,7 +31,7 @@ buildDunePackage rec {
-     uucp
-   ];
-   checkInputs = [ ounit2 ];
--  doCheck = lib.versionAtLeast ocaml.version "4.08";
-+  doCheck = true;
- 
-   meta = {
-     homepage = "https://github.com/tategakibunko/jingoo";
-@@ -43,4 +40,4 @@ buildDunePackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.ericbmerritt ];
-   };
--}
-+})
+Closes #484791
+
+## Test plan
+- [x] `nix-build -A jj-fzf` succeeds
+- [x] `jj-fzf --version` outputs `jj-fzf 0.37.0`
+- [x] `jj-fzf --help` works
+- [x] `nixfmt` passes
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488602
+base-commit: 9db7a797bfc208c0b0a97cb652f14217a89ef09c
