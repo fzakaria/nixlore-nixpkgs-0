@@ -1,80 +1,92 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: 0-unstable-2026-01-27 -> 0-unstable-2026-02-03
-Date: Mon, 09 Feb 2026 22:00:12 +0000
-Message-ID: <488879.patch.1e1e0a148732@nixpkgs.nixlore.dev>
-In-Reply-To: <488879@nixpkgs.nixlore.dev>
-References: <488879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-ydoc: 3.3.4 -> 3.4.0
+Date: Mon, 09 Feb 2026 22:01:02 +0000
+Message-ID: <488864.c3874098970@nixpkgs.nixlore.dev>
+In-Reply-To: <488864@nixpkgs.nixlore.dev>
+References: <488864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488879/commits/1e1e0a1487329a3ba9897c2d52dcfc8239282d8e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488864#issuecomment-3874098970
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solanum/dont-create-logdir.patch |  6 ++++--
- pkgs/by-name/so/solanum/package.nix              | 10 +++++-----
- 2 files changed, 9 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/solanum/dont-create-logdir.patch b/pkgs/by-name/so/solanum/dont-create-logdir.patch
-index e348dd7b85ba..a9d11fe4c610 100644
---- a/pkgs/by-name/so/solanum/dont-create-logdir.patch
-+++ b/pkgs/by-name/so/solanum/dont-create-logdir.patch
-@@ -1,13 +1,15 @@
- diff --git a/Makefile.am b/Makefile.am
--index 19e7b396..21093521 100644
-+index 99444f6c..1804c50a 100644
- --- a/Makefile.am
- +++ b/Makefile.am
--@@ -35,9 +35,6 @@ include/serno.h:
-+@@ -34,11 +34,6 @@ include/serno.h:
-  		echo '#define DATECODE 0UL' >>include/serno.h; \
-  	fi
-  
- -install-data-hook:
- -	test -d ${DESTDIR}${logdir} || mkdir -p ${DESTDIR}${logdir}
-+-	@# needed for FHS paths:
-+-	test -d ${DESTDIR}${pkglocalstatedir} || mkdir -p ${DESTDIR}${pkglocalstatedir}
- -
-  install-exec-hook:
-  	rm -f ${DESTDIR}${libdir}/*.la
-diff --git a/pkgs/by-name/so/solanum/package.nix b/pkgs/by-name/so/solanum/package.nix
-index 3c9a551458e9..d251b455cec3 100644
---- a/pkgs/by-name/so/solanum/package.nix
-+++ b/pkgs/by-name/so/solanum/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation {
-   pname = "solanum";
--  version = "0-unstable-2026-01-27";
-+  version = "0-unstable-2026-02-03";
- 
-   src = fetchFromGitHub {
-     owner = "solanum-ircd";
-     repo = "solanum";
--    rev = "852bef71f56d206aa224231589849c4c9be81867";
--    hash = "sha256-hPlWOHplf6mOMmSX5DWY8kw6YNskTE6YYVqEmGsrnxs=";
-+    rev = "9778247c3dca59370b21c4f34f328c52e8b8c669";
-+    hash = "sha256-qeAO4AcrPPUW+5TA20GcLSzTKGC51IrK53K9qtBxnH4=";
-   };
- 
-   patches = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-   ];
- 
-   postPatch = ''
--    substituteInPlace include/defaults.h --replace 'ETCPATH "' '"/etc/solanum'
-+    substituteInPlace include/defaults.h --replace-fail 'ETCPATH "' '"/etc/solanum'
-   '';
- 
-   preConfigure = ''
-@@ -44,7 +44,7 @@ stdenv.mkDerivation {
-     "--enable-ipv6"
-     "--enable-openssl=${openssl.dev}"
-     "--with-program-prefix=solanum-"
--    "--localstatedir=/var/lib"
-+    "--localstatedir=/var"
-     "--with-rundir=/run"
-     "--with-logdir=/var/log"
-   ]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488864`
+Commit: `4291d4786c73583ec7596e00258f33cc6008f319`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-collaboration.dist
+- python313Packages.jupyter-server-ydoc
+- python313Packages.jupyter-server-ydoc.dist
+- python313Packages.jupyter-ydoc
+- python313Packages.jupyter-ydoc.dist
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-collaboration.dist
+- python314Packages.jupyter-server-ydoc
+- python314Packages.jupyter-server-ydoc.dist
+- python314Packages.jupyter-ydoc
+- python314Packages.jupyter-ydoc.dist
