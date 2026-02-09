@@ -1,27 +1,21 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: 3.0.1 -> 3.8.3
-Date: Mon, 09 Feb 2026 11:58:07 +0000
-Message-ID: <488435.c3871293274@nixpkgs.nixlore.dev>
-In-Reply-To: <488435@nixpkgs.nixlore.dev>
-References: <488435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.1.31 -> 2026.2.4
+Date: Mon, 09 Feb 2026 11:58:23 +0000
+Message-ID: <488219.r3772892367@nixpkgs.nixlore.dev>
+In-Reply-To: <488219@nixpkgs.nixlore.dev>
+References: <488219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488435#issuecomment-3871293274
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488219#pullrequestreview-3772892367
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM 
+That only change.
+https://github.com/metio/matrix-alertmanager-receiver/compare/2026.1.31...2026.2.4
 
-Command: `nixpkgs-review pr 488435`
-Commit: `e2a63caad9600415d136b4d05ab5f19003598f13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- influxdb3
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
