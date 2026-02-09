@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pciutils: split (only) man output
-Date: Mon, 09 Feb 2026 12:57:18 +0000
-Message-ID: <488708.c3871556163@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 13:02:19 +0000
+Message-ID: <488708.r3773170840@nixpkgs.nixlore.dev>
 In-Reply-To: <488708@nixpkgs.nixlore.dev>
 References: <488708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488708#issuecomment-3871556163
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488708#pullrequestreview-3773170840
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But thinking about this again, splitting the `man` output should work and should not break anything, so I pushed this.
+The PR's base branch is set to `master`, but this PR causes 2017 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
