@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] tirith: init at 0.1.8
-Date: Mon, 09 Feb 2026 18:22:39 +0000
-Message-ID: <488197.merged.1770661359@nixpkgs.nixlore.dev>
-In-Reply-To: <488197@nixpkgs.nixlore.dev>
-References: <488197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.8.dev28 -> 1.8.dev30
+Date: Mon, 09 Feb 2026 18:26:18 +0000
+Message-ID: <488276.merged.1770661578@nixpkgs.nixlore.dev>
+In-Reply-To: <488276@nixpkgs.nixlore.dev>
+References: <488276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488276
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 02da8664d4e64f78166ccb5514284a8654dd5758.
+Merged into master as 23bb07b05932b2c8628bf5656050ec34c9d85981.
