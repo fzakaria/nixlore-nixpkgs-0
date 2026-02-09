@@ -1,28 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.42.2 -> 1.43.0
-Date: Mon, 09 Feb 2026 09:59:47 +0000
-Message-ID: <487705.c3870681169@nixpkgs.nixlore.dev>
-In-Reply-To: <487705@nixpkgs.nixlore.dev>
-References: <487705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyscf: 2.12.0 -> 2.12.1
+Date: Mon, 09 Feb 2026 10:02:46 +0000
+Message-ID: <487868.c3870696572@nixpkgs.nixlore.dev>
+In-Reply-To: <487868@nixpkgs.nixlore.dev>
+References: <487868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487705#issuecomment-3870681169
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487868#issuecomment-3870696572
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester wants to merge this PR.
+> AssertionError: np.float64(5.686866711302065e-25) != 0 within 24 places
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: vdemeester is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: vdemeester is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+What an error ... One of the many many too tight numerical thresholds in the PySCF test suite. I will just disable this test.
