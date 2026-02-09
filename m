@@ -1,84 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: 0.0.121 -> 0.0.123
-Date: Mon, 09 Feb 2026 14:06:48 +0000
-Message-ID: <488735.patch.788464f46c77@nixpkgs.nixlore.dev>
-In-Reply-To: <488735@nixpkgs.nixlore.dev>
-References: <488735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unpaper: Depend on a barebone version of ffmpeg to reduce closure size
+Date: Mon, 09 Feb 2026 14:07:07 +0000
+Message-ID: <488736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488735/commits/788464f46c777618227503a0c19488e7be6180a5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488736
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bdefcd4f271c1e994b847bd5293cf13484d95837)
----
- .../instant-messengers/discord/sources.json   | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+unpaper depends on ffmpeg for writing and reading image data. Even the `ffmpeg-headless` build pulls in ridiculous amounts of dependencies, especially when unpaper is just a dependency for paperless-ngx you want to install on a server.
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/sources.json b/pkgs/applications/networking/instant-messengers/discord/sources.json
-index 13ce48003d48..12485beef652 100644
---- a/pkgs/applications/networking/instant-messengers/discord/sources.json
-+++ b/pkgs/applications/networking/instant-messengers/discord/sources.json
-@@ -1,8 +1,8 @@
- {
-   "linux-canary": {
--    "hash": "sha256-HtcgQS8P5R57qV3pKYyVLcT9FCOtZ6UbFBQWFkvU8B0=",
--    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.854/discord-canary-0.0.854.tar.gz",
--    "version": "0.0.854"
-+    "hash": "sha256-kjIrLBHbCvDEi/lyJadyaqR/5z77u5CvOekbptJZnxY=",
-+    "url": "https://canary.dl2.discordapp.net/apps/linux/0.0.862/discord-canary-0.0.862.tar.gz",
-+    "version": "0.0.862"
-   },
-   "linux-development": {
-     "hash": "sha256-EVkjWoqWl9Z+iHCLPOLu4PIUb2wC3HVcPVjOVz++IVw=",
-@@ -10,19 +10,19 @@
-     "version": "0.0.94"
-   },
-   "linux-ptb": {
--    "hash": "sha256-Y+e3HHXE5D9Q9qKE7ipaLijZ+E6yEr9NzEOy5c+Gk54=",
--    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.173/discord-ptb-0.0.173.tar.gz",
--    "version": "0.0.173"
-+    "hash": "sha256-SOShH+EzFN1ti1RcgvRaxaD45nHosi4R6lSXSY3MGYU=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/linux/0.0.176/discord-ptb-0.0.176.tar.gz",
-+    "version": "0.0.176"
-   },
-   "linux-stable": {
--    "hash": "sha256-WR9xyw3Zn/HAZQlfiKMAXqc2TueF6wCfQzvYtnXd1yM=",
--    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.121/discord-0.0.121.tar.gz",
--    "version": "0.0.121"
-+    "hash": "sha256-2cNAfYzPbZ9O8s4b3RBLki8aM9TiFuZcGffFbY4zxJQ=",
-+    "url": "https://stable.dl2.discordapp.net/apps/linux/0.0.123/discord-0.0.123.tar.gz",
-+    "version": "0.0.123"
-   },
-   "osx-canary": {
--    "hash": "sha256-q/PAGdlOTdkQudiH/NFXSgwhz2XBL9ZwrhJXiY9Iibc=",
--    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.958/DiscordCanary.dmg",
--    "version": "0.0.958"
-+    "hash": "sha256-KPneQR4BBC/1CHWYm1ie8m//tiagRCk92e1/Tz+Fx9Y=",
-+    "url": "https://canary.dl2.discordapp.net/apps/osx/0.0.966/DiscordCanary.dmg",
-+    "version": "0.0.966"
-   },
-   "osx-development": {
-     "hash": "sha256-B1//zMlTv2+RWHfWZSaaU8ubVOwWob+EYjNdtFRwlgg=",
-@@ -30,13 +30,13 @@
-     "version": "0.0.107"
-   },
-   "osx-ptb": {
--    "hash": "sha256-QCzJsb1RH6HORk9hw9F9Xu0rE+NCFYJDTJQO9UrdBxo=",
--    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.205/DiscordPTB.dmg",
--    "version": "0.0.205"
-+    "hash": "sha256-EPhQwolrHda8gh+G84quVlbNGYSThqJsg4qjK44nZuc=",
-+    "url": "https://ptb.dl2.discordapp.net/apps/osx/0.0.208/DiscordPTB.dmg",
-+    "version": "0.0.208"
-   },
-   "osx-stable": {
--    "hash": "sha256-/CEN67VbRRwK64Iy7GIhs2XFwHe47njI5X6n45j5Q/E=",
--    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.373/Discord.dmg",
--    "version": "0.0.373"
-+    "hash": "sha256-pRL1fCBXQL3iMNM/po73KrtJRQhWNvED7H8PrOBWTaU=",
-+    "url": "https://stable.dl2.discordapp.net/apps/osx/0.0.375/Discord.dmg",
-+    "version": "0.0.375"
-   }
- }
+For this reason, I changed unpaper to use a barebone version of ffmpeg with next to everything disabled. This brings down closure size from ~290 MiB to ~55 MiB.
+
+The new closure info:
+```
+% nix path-info --recursive --closure-size --size --human-readable ./result
+/nix/store/pkphs076yz5ajnqczzj0588n6miph269-libunistring-1.4.1        	   2.0 MiB	   2.0 MiB
+/nix/store/d0d9wqmw5saaynfvmszsda3dmh5q82z8-libidn2-2.3.8             	 359.6 KiB	   2.3 MiB
+/nix/store/kbijm6lc9va8xann3cfyam0vczzmwkxj-xgcc-15.2.0-libgcc        	 193.1 KiB	 193.1 KiB
+/nix/store/wb6rhpznjfczwlwx23zmdrrw74bayxw4-glibc-2.42-47             	  29.0 MiB	  31.5 MiB
+/nix/store/59k463mhfy0i74i6w7d9jabd2rzand2v-xz-5.8.2                  	 837.8 KiB	  32.3 MiB
+/nix/store/bhz2i66mwm3vdyslixazss6a46h48ib5-bzip2-1.0.8               	  86.9 KiB	  31.6 MiB
+/nix/store/ri9paa3mri4kqakljak8ldvbcp7lpmif-zlib-1.3.1                	 129.2 KiB	  31.6 MiB
+/nix/store/v3ahm7rrydchn62hw1960mm0fpxzs4n7-ffmpeg-headless-8.0.1-data	 245.0 KiB	 245.0 KiB
+/nix/store/d05rdawdd8iw588lq6v78i164w1z2n4l-ffmpeg-headless-8.0.1-lib 	  22.9 MiB	  55.7 MiB
+/nix/store/w76xnyqkgflnbk6cwd5c3k9x7q7dvqs4-unpaper-7.0.0             	  89.7 KiB	  55.7 MiB
+```
+But I completely understand, when this change feels "icky" and should not be incorporated. It's a suggestion :)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488736
+base-commit: c77b2599e7d1055eeddaada27a02a94a7831e71d
