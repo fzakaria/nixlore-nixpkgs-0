@@ -1,41 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.napari: disable on python 3.14
-Date: Mon, 09 Feb 2026 11:17:11 +0000
-Message-ID: <488696.patch.ab9a49b4c166@nixpkgs.nixlore.dev>
-In-Reply-To: <488696@nixpkgs.nixlore.dev>
-References: <488696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `postgresql`: fix overrides being forgotten on `withPackages`
+Date: Mon, 09 Feb 2026 11:24:40 +0000
+Message-ID: <488692.c3871149119@nixpkgs.nixlore.dev>
+In-Reply-To: <488692@nixpkgs.nixlore.dev>
+References: <488692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488696/commits/ab9a49b4c1660732199d88648593764f7b61fc04
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488692#issuecomment-3871149119
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/napari/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/napari/default.nix b/pkgs/development/python-modules/napari/default.nix
-index bafe6f75bbca..725091b56a15 100644
---- a/pkgs/development/python-modules/napari/default.nix
-+++ b/pkgs/development/python-modules/napari/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonAtLeast,
-   fetchFromGitHub,
- 
-   # build-system
-@@ -58,6 +59,10 @@ buildPythonPackage (finalAttrs: {
-   version = "0.6.6";
-   pyproject = true;
- 
-+  # napari uses pydantic v1 which is not compatible with python 3.14
-+  # ValueError: '__slots__' in __slots__ conflicts with class variable
-+  disabled = pythonAtLeast "3.14";
-+
-   src = fetchFromGitHub {
-     owner = "napari";
-     repo = "napari";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488692`
+Commit: `d2e3de3fe1bb8eae2b72f073ee26a9651a3ef95f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
