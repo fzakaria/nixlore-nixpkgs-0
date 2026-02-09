@@ -1,15 +1,24 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maubot: 0.5.1 -> 0.6.0
-Date: Sat, 07 Feb 2026 14:34:12 +0000
-Message-ID: <463640.c3864613743@nixpkgs.nixlore.dev>
-In-Reply-To: <463640@nixpkgs.nixlore.dev>
-References: <463640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffoscope: fix aarch64-linux eval
+Date: Mon, 09 Feb 2026 03:48:45 +0000
+Message-ID: <463877.rc2780454780@nixpkgs.nixlore.dev>
+In-Reply-To: <463877.rc2551337896@nixpkgs.nixlore.dev>
+References: <463877@nixpkgs.nixlore.dev> <463877.rc2551337896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463640#issuecomment-3864613743
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463877#discussion_r2780454780
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yzhou216 are you still interested in pursuing this PR? if yes, it requires resolving conflicts, if not, could you please close it? We need to move things forward, thanks!
+> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+> @@ -257,6 +255,12 @@ python.pkgs.buildPythonApplication rec {
+>        ])
+>        # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+>        ++ lib.optionals stdenv.hostPlatform.isLinux [ oggvideotools ]
+> +      # Causes an eval failure
+> +      # See https://github.com/NixOS/nixpkgs/issues/463873
+> +      ++ lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [
+
+Done
