@@ -1,33 +1,28 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Mon, 09 Feb 2026 10:56:53 +0000
-Message-ID: <488508.rc2781973023@nixpkgs.nixlore.dev>
-In-Reply-To: <488508.rc2780647730@nixpkgs.nixlore.dev>
-References: <488508@nixpkgs.nixlore.dev> <488508.rc2780647730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qobuz-player: init at 0.7.1
+Date: Mon, 09 Feb 2026 10:59:33 +0000
+Message-ID: <488148.c3871029731@nixpkgs.nixlore.dev>
+In-Reply-To: <488148@nixpkgs.nixlore.dev>
+References: <488148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2781973023
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488148#issuecomment-3871029731
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -726,14 +725,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # Can't say ${polkit.bin}/bin/pkttyagent here because that would
->      # lead to a cyclic dependency.
->      "-UPOLKIT_AGENT_BINARY_PATH"
->      "-DPOLKIT_AGENT_BINARY_PATH=\"/run/current-system/sw/bin/pkttyagent\""
-> +
-> +    # This path is not exposed via meson
-> +    "-USYSTEM_SHUTDOWN_PATH"
-> +    "-DSYSTEM_SHUTDOWN_PATH=\"/etc/systemd/system-shutdown\""
+@felixsinger wants to merge this PR.
 
-> Probably the things we're doing this way are things we should ask for help on upstream.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: felixsinger is a maintainer of all touched packages.
 
-I agree but that needs to be done outside of this PR. We should't and do not need to wait for upstream fixes.
-
-> Shutdown scripts are... kind of important.
-
-Sure, I can soften the wording.
+:x: Pull Request could not be merged (#305350)
