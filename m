@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpdf: unmark as vulnerable
-Date: Mon, 09 Feb 2026 16:45:23 +0000
-Message-ID: <488788.r3774290826@nixpkgs.nixlore.dev>
-In-Reply-To: <488788@nixpkgs.nixlore.dev>
-References: <488788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] uutils-coreutils: 0.5.0 -> 0.6.0
+Date: Mon, 09 Feb 2026 16:45:55 +0000
+Message-ID: <488774.r3774292548@nixpkgs.nixlore.dev>
+In-Reply-To: <488774@nixpkgs.nixlore.dev>
+References: <488774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488788#pullrequestreview-3774290826
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488774#pullrequestreview-3774292548
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
