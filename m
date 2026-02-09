@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: do not patch crt/math_functions.h on cuda 13
-Date: Mon, 09 Feb 2026 20:33:28 +0000
-Message-ID: <488738.r3775186136@nixpkgs.nixlore.dev>
-In-Reply-To: <488738@nixpkgs.nixlore.dev>
-References: <488738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.11 -> 0.2.12
+Date: Mon, 09 Feb 2026 20:35:06 +0000
+Message-ID: <488832.merged.1770669306@nixpkgs.nixlore.dev>
+In-Reply-To: <488832@nixpkgs.nixlore.dev>
+References: <488832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488738#pullrequestreview-3775186136
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488832
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into release-25.11 as 3346ca3c26209bc9ffbe9fcfd7ff766373be401a.
