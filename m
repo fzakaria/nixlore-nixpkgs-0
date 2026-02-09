@@ -1,19 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: Fix cross build
-Date: Mon, 09 Feb 2026 13:34:08 +0000
-Message-ID: <484078.c3871743739@nixpkgs.nixlore.dev>
-In-Reply-To: <484078@nixpkgs.nixlore.dev>
-References: <484078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: Drop hardcoded default secret
+Date: Mon, 09 Feb 2026 13:48:28 +0000
+Message-ID: <484374.rc2782742002@nixpkgs.nixlore.dev>
+In-Reply-To: <484374.rc2751581512@nixpkgs.nixlore.dev>
+References: <484374@nixpkgs.nixlore.dev> <484374.rc2751581512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484078#issuecomment-3871743739
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484374#discussion_r2782742002
+X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Matthew Croughan ***@***.***> writes:
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -876,13 +876,17 @@ in
+>  
+>              secret_key = mkOption {
+>                description = ''
+> -                Secret key used for signing. Please note that the contents of this option
+> +                Secret key used for signing. Set this to a unique, random string in production.
+> +                If you change it later you may need to re-encode secrets.
 
-> Nixpkgs doesn't want to hold this.
-
-Not what I said…
+@Ma27 Do you have a preferred action here?
