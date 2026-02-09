@@ -1,31 +1,55 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/25] jay: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 01:50:57 +0000
-Message-ID: <488549.patch.64620cf5a914@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/25] libedgetpu: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 01:50:58 +0000
+Message-ID: <488549.patch.fde063cadde2@nixpkgs.nixlore.dev>
 In-Reply-To: <488549@nixpkgs.nixlore.dev>
 References: <488549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/64620cf5a9149f9efe53ed96b34f664dad30dd83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/fde063cadde228d9d3bac9f4f0c2018650875c19
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jay/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libedgetpu/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
-index 3db6811643d9..2c6352051e79 100644
---- a/pkgs/by-name/ja/jay/package.nix
-+++ b/pkgs/by-name/ja/jay/package.nix
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/li/libedgetpu/package.nix b/pkgs/by-name/li/libedgetpu/package.nix
+index fc5911ffb120..7fc12afe8f19 100644
+--- a/pkgs/by-name/li/libedgetpu/package.nix
++++ b/pkgs/by-name/li/libedgetpu/package.nix
+@@ -14,7 +14,9 @@ let
+   flatbuffers_23_5_26 = flatbuffers.overrideAttrs (oldAttrs: rec {
+     version = "23.5.26";
+     cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [ "-DFLATBUFFERS_BUILD_SHAREDLIB=ON" ];
+-    NIX_CXXSTDLIB_COMPILE = "-std=c++17";
++    env = (oldAttrs.env or { }) // {
++      NIX_CXXSTDLIB_COMPILE = "-std=c++17";
++    };
+     configureFlags = (oldAttrs.configureFlags or [ ]) ++ [ "--enable-shared" ];
+     src = fetchFromGitHub {
+       owner = "google";
+@@ -67,13 +69,15 @@ stdenv.mkDerivation {
  
-   cargoHash = "sha256-T7053eAH3IqkAxNZpYHdC6Z7JZtArrOqGMjoIccjemI=";
+   nativeBuildInputs = [ xxd ];
  
--  SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
-+  env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
+-  NIX_CXXSTDLIB_COMPILE = "-std=c++17";
++  env = {
++    NIX_CXXSTDLIB_COMPILE = "-std=c++17";
  
-   nativeBuildInputs = [
-     autoPatchelfHook
+-  TFROOT = fetchFromGitHub {
+-    owner = "tensorflow";
+-    repo = "tensorflow";
+-    rev = "v2.16.1";
+-    hash = "sha256-UPvK5Kc/FNVJq3FchN5IIBBObvcHtAPVv0ARzWzA35M=";
++    TFROOT = fetchFromGitHub {
++      owner = "tensorflow";
++      repo = "tensorflow";
++      rev = "v2.16.1";
++      hash = "sha256-UPvK5Kc/FNVJq3FchN5IIBBObvcHtAPVv0ARzWzA35M=";
++    };
+   };
+ 
+   enableParallelBuilding = true;
