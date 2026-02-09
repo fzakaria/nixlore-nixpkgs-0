@@ -1,19 +1,27 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dart-source: init
-Date: Mon, 09 Feb 2026 02:18:46 +0000
-Message-ID: <482877.rc2780305357@nixpkgs.nixlore.dev>
-In-Reply-To: <482877.patch.33c711cb9545@nixpkgs.nixlore.dev>
-References: <482877@nixpkgs.nixlore.dev> <482877.patch.33c711cb9545@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 02:19:14 +0000
+Message-ID: <482877.rc2780306056@nixpkgs.nixlore.dev>
+In-Reply-To: <482877.r3770885505@nixpkgs.nixlore.dev>
+References: <482877@nixpkgs.nixlore.dev> <482877.r3770885505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#discussion_r2780305357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#discussion_r2780306056
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
-> @@ -0,0 +1,216 @@
-> +{
+> diff --git a/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch b/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch
+> @@ -0,0 +1,58 @@
+> [...]
+> +--- a/build/toolchain/linux/BUILD.gn
+> ++++ b/build/toolchain/linux/BUILD.gn
+> +@@ -63,7 +63,7 @@ template("gcc_toolchain_suite") {
+> + }
+> + 
+> + gcc_toolchain_suite("arm") {
+> +-  prefix = "arm-linux-gnueabihf-"
+> ++  prefix = ""
 
-imo this file should sit with Dart, something like `pkgs/development/compilers/dart/source.nix`. Then we can easily have an attribute in `dart` which can force the source version. Ideally, we should go to the source version soon since prebuilt binaries suck.
+Why remove the prefix? How does this affect cross?
