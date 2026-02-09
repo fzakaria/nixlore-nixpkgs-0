@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune, opaline: remove top-level inherit, modernize
-Date: Mon, 09 Feb 2026 09:28:55 +0000
-Message-ID: <485689.c3870469186@nixpkgs.nixlore.dev>
-In-Reply-To: <485689@nixpkgs.nixlore.dev>
-References: <485689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb: ignore unused_assignments warnings in libflux dependency
+Date: Mon, 09 Feb 2026 09:57:01 +0000
+Message-ID: <485941.c3870667101@nixpkgs.nixlore.dev>
+In-Reply-To: <485941@nixpkgs.nixlore.dev>
+References: <485941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485689#issuecomment-3870469186
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485941#issuecomment-3870667101
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failure of `pkgsStatic.opaline` in the staging branch is related to the switch of OCaml to version 5.4. Thanks for pointing this out. It is unrelated to this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2789
