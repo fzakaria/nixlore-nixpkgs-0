@@ -1,20 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs-manager: 1.5.4 -> 1.5.6
-Date: Mon, 09 Feb 2026 11:29:38 +0000
-Message-ID: <488608.rc2782119907@nixpkgs.nixlore.dev>
-In-Reply-To: <488608.patch.0f0fc43444d4@nixpkgs.nixlore.dev>
-References: <488608@nixpkgs.nixlore.dev> <488608.patch.0f0fc43444d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] phpExtensions.imap: 1.0.2 -> 1.0.3
+Date: Mon, 09 Feb 2026 11:32:13 +0000
+Message-ID: <488697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488608#discussion_r2782119907
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
-> @@ -20,13 +20,13 @@
->  
->  buildNpmPackage.override { nodejs = nodejs_22; } (finalAttrs: {
+Bot-based backport to `release-25.11`, triggered by a label in #481168.
 
-BTW it seems like we can remove the nodejs pin I put in place last month (PR: https://github.com/NixOS/nixpkgs/pull/476063)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488697
+base-commit: cbe4fdfac8d1c120cb2eb634eaf1773c0af82e30
