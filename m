@@ -1,53 +1,46 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] localsend: patch CVE-2026-25154
-Date: Mon, 09 Feb 2026 18:59:13 +0000
-Message-ID: <488826.patch.ebc5c1b127e5@nixpkgs.nixlore.dev>
-In-Reply-To: <488826@nixpkgs.nixlore.dev>
-References: <488826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tesserocr: drop superfluous patch
+Date: Mon, 09 Feb 2026 19:02:59 +0000
+Message-ID: <488827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488826/commits/ebc5c1b127e53b2dfec1dece09dba92470bb6c34
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488827
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patching:
-https://github.com/localsend/localsend/security/advisories/GHSA-34v6-52hh-x4r4
-Diff:
-https://github.com/localsend/localsend/commit/8f3cec85aa29b2b13fed9b2f8e499e1ac9b0504c
----
- pkgs/by-name/lo/localsend/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
-index 6648bb188a06..f8b254df99f3 100644
---- a/pkgs/by-name/lo/localsend/package.nix
-+++ b/pkgs/by-name/lo/localsend/package.nix
-@@ -10,6 +10,7 @@
-   libayatana-appindicator,
-   undmg,
-   makeBinaryWrapper,
-+  fetchpatch,
- }:
- 
- let
-@@ -35,6 +36,18 @@ let
-       pasteboard = "sha256-lJA5OWoAHfxORqWMglKzhsL1IFr9YcdAQP/NVOLYB4o=";
-     };
- 
-+    patches = [
-+      # Fix for https://github.com/localsend/localsend/security/advisories/GHSA-34v6-52hh-x4r4
-+      # See: https://github.com/NixOS/nixpkgs/issues/488755
-+      # Can be removed with new release > 1.17.0
-+      (fetchpatch {
-+        url = "https://github.com/localsend/localsend/commit/8f3cec85aa29b2b13fed9b2f8e499e1ac9b0504c.patch";
-+        hash = "sha256-Fswir+TebCDPxHVBg8YM3ROx2uoLG92E3E15wnzHz+U=";
-+      })
-+    ];
-+
-+    patchFlags = [ "-p2" ];
-+
-     postPatch = ''
-       substituteInPlace lib/util/native/autostart_helper.dart \
-         --replace-fail 'Exec=''${Platform.resolvedExecutable}' "Exec=localsend_app"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488827
+base-commit: cfade5b963122f1238e2adf14769ff32c24b10d1
