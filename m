@@ -1,80 +1,179 @@
 From: "wyatt" <wyatt@wwalker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] elastic-agent: init at 9.2.4
-Date: Mon, 09 Feb 2026 14:56:16 +0000
-Message-ID: <488750.patch.576a800171a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/elastic-agent: init module
+Date: Mon, 09 Feb 2026 14:56:17 +0000
+Message-ID: <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
 In-Reply-To: <488750@nixpkgs.nixlore.dev>
 References: <488750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750/commits/576a800171a5a632cbe40f2cf386c53e107fe9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750/commits/864d2772e7cf4255d33583cab53a643c8968dd7f
 X-GitHub-Login: rwyattwalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/elastic-agent/package.nix | 55 +++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/el/elastic-agent/package.nix
+ .../services/monitoring/elastic-agent.nix     | 154 ++++++++++++++++++
+ 1 file changed, 154 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/elastic-agent.nix
 
-diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
+diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
 new file mode 100644
-index 000000000000..bd157b72bb31
+index 000000000000..97fa3252e868
 --- /dev/null
-+++ b/pkgs/by-name/el/elastic-agent/package.nix
-@@ -0,0 +1,55 @@
++++ b/nixos/modules/services/monitoring/elastic-agent.nix
+@@ -0,0 +1,154 @@
 +{
-+  stdenv,
-+  autoPatchelfHook,
 +  lib,
-+  fetchzip,
++  config,
++  pkgs,
++  ...
 +}:
 +let
-+  version = "9.2.4";
++  cfg = config.services.elastic-agent;
++  stateDir = "/var/lib/elastic-agent";
++  elasticConfig = pkgs.writeText "elastic-agent.yml" cfg.yml;
 +in
-+stdenv.mkDerivation {
-+  pname = "elastic-agent";
-+  inherit version;
-+  src = fetchzip {
-+    url =
-+      {
-+        x86_64-linux = "https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-${version}-linux-x86_64.tar.gz";
-+        aarch64-linux = "https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-${version}-linux-arm64.tar.gz";
-+      }
-+      .${stdenv.hostPlatform.system}
-+        or (throw "elastic-agent: unsupported system ${stdenv.hostPlatform.system}");
-+    hash =
-+      {
-+        x86_64-linux = "sha256-NR+86/mss/Kol1AQX1orNHjI6GouHWg8UkQj4xO65qo=";
-+        aarch64-linux = "sha256-cN3yEyD/aKp5kvNF2zr1gfSrQo0ZBWuZq3mJftzfgbo=";
-+      }
-+      .${stdenv.hostPlatform.system}
-+        or (throw "elastic-agent: unsupported system ${stdenv.hostPlatform.system}");
++{
++  options = {
++    services.elastic-agent = {
++      enable = lib.mkEnableOption "Elastic Agent";
++      package = lib.mkPackageOption pkgs "elastic-agent" { };
++      ca = lib.mkOption {
++        type = lib.types.path;
++        description = "Path to root certificate for server verification used by Elastic Agent and Fleet Server";
++      };
++      yml = lib.mkOption {
++        type = lib.types.lines;
++        description = "elastic-agent.yml";
++        default = "";
++      };
++      enrollInFleet = {
++        description = "Configuration for enrolling Elastic Agent into Fleet.";
++        enable = lib.mkEnableOption "Enroll Agent in Fleet";
++        enrollmentToken = lib.mkOption {
++          type = lib.types.str;
++          description = "Path to file containing enrollment token to use to enroll Agent into Fleet";
++        };
++        url = lib.mkOption {
++          type = lib.types.str;
++          description = "URL to enroll Agent into Fleet";
++        };
++      };
++      fleetServer = {
++        description = "Config for running Fleet Server";
++        enable = lib.mkEnableOption "Fleet Server";
++        url = lib.mkOption {
++          type = lib.types.str;
++          description = "Fleet Server URL";
++        };
++        es = lib.mkOption {
++          type = lib.types.str;
++          description = "URL or IP Address for Elasticsearch";
++        };
++        serviceToken = lib.mkOption {
++          type = lib.types.str;
++          description = "Path to file containing service token for Fleet Server to use for communication with Elasticsearch";
++        };
++        policy = lib.mkOption {
++          type = lib.types.str;
++          description = "Start and run a Fleet Server on this specific policy";
++        };
++        esCa = lib.mkOption {
++          type = lib.types.path;
++          description = "Path to certificate authority for Fleet Server to use to communicate with Elasticsearch";
++        };
++        cert = lib.mkOption {
++          type = lib.types.path;
++          description = "Path to certificate for Fleet Server to use for exposed HTTPS endpoint";
++        };
++        certKey = lib.mkOption {
++          type = lib.types.str;
++          description = "Path to private key for the certificate used by Fleet Server for exposed HTTPS endpoint";
++        };
++        port = lib.mkOption {
++          type = lib.types.port;
++          description = "Fleet Server HTTP binding port";
++        };
++      };
++    };
 +  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/elastic-agent $out/bin
-+    cp -r $src/* $out/share/elastic-agent/
-+    ln -s $out/share/elastic-agent/elastic-agent $out/bin/elastic-agent
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Elastic Agent";
-+    homepage = "https://www.elastic.co/elastic-agent";
-+    mainProgram = "elastic-agent";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = lib.xor cfg.fleetServer.enable cfg.enrollInFleet.enable;
++        message = "elastic-agent: either services.elastic-agent.enrollInFleet or services.elastic-agent.fleetServer must be enabled";
++      }
 +    ];
-+    license = lib.licenses.elastic20;
++    systemd.tmpfiles.rules = [
++      "d /var/lib/elastic-agent 0750 root root -"
++      "C ${stateDir}/elastic-agent.yml 0640 root root - ${elasticConfig}"
++    ];
++    systemd.services.elastic-agent = {
++      description = "Elastic Agent";
++      wantedBy = [ "multi-user.target" ];
++      after = [
++        "network-online.target"
++        "systemd-tmpfiles-setup.service"
++      ];
++      wants = [
++        "network-online.target"
++        "systemd-tmpfiles-setup.service"
++      ];
++      preStart = ''
++        if [ -f ${stateDir}/fleet.enc ]; then
++          echo "elastic-agent:already enrolled (fleet.enc exists), skipping enrollment."
++          exit 0
++        fi
++
++        ${lib.optionalString cfg.fleetServer.enable ''
++          serviceToken="$(tr -d '\n' < ${cfg.fleetServer.serviceToken})"
++          ${lib.getExe cfg.package} enroll --force \
++            --url=${cfg.fleetServer.url} \
++            --fleet-server-es=${cfg.fleetServer.es} \
++            --fleet-server-es-ca=${cfg.fleetServer.esCa} \
++            --fleet-server-service-token=$serviceToken \
++            --fleet-server-policy=${cfg.fleetServer.policy} \
++            --fleet-server-port=${toString cfg.fleetServer.port} \
++            --fleet-server-cert=${cfg.fleetServer.cert} \
++            --fleet-server-cert-key=${cfg.fleetServer.certKey} \
++            --certificate-authorities=${cfg.ca} \
++            --path.home ${stateDir} \
++            --path.config ${stateDir} \
++            --path.logs ${stateDir}/logs \
++            --path.socket ${stateDir}/elastic-agent.sock
++        ''}
++
++        ${lib.optionalString cfg.enrollInFleet.enable ''
++          enrollmentToken="$(tr -d '\n' < ${cfg.enrollInFleet.enrollmentToken})"
++          ${lib.getExe cfg.package} enroll --delay-enroll \
++            --enrollment-token=$enrollmentToken \
++            --url=${cfg.enrollInFleet.url} \
++            --certificate-authorities=${cfg.ca} \
++            --path.config ${stateDir} \
++            --path.downloads ${stateDir} \
++            --path.home ${stateDir} \
++            --path.logs ${stateDir}/logs
++        ''}
++      '';
++      path = [ pkgs.coreutils ];
++      serviceConfig = {
++        User = "root";
++        Group = "root";
++        StateDirectory = "elastic-agent";
++        WorkingDirectory = stateDir;
++        ExecStart = ''
++          ${lib.getExe cfg.package} run \
++            --path.config ${stateDir} \
++            --path.downloads ${stateDir} \
++            --path.home ${stateDir} \
++            --path.logs ${stateDir}/logs \
++            --path.socket ${stateDir}/elastic-agent.sock
++        '';
++      };
++    };
++  };
++  meta = {
 +    maintainers = [ lib.maintainers.rwyattwalker ];
 +  };
 +}
