@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] redmine: 6.0.8 -> 6.1.1
-Date: Mon, 09 Feb 2026 09:32:00 +0000
-Message-ID: <488537.c3870495603@nixpkgs.nixlore.dev>
-In-Reply-To: <488537@nixpkgs.nixlore.dev>
-References: <488537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcxtools: 7.1.0 -> 7.1.2
+Date: Mon, 09 Feb 2026 09:32:12 +0000
+Message-ID: <488345.merged.1770629532@nixpkgs.nixlore.dev>
+In-Reply-To: <488345@nixpkgs.nixlore.dev>
+References: <488345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488537#issuecomment-3870495603
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488345
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: felixsinger is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+Merged into master as 7bd6073f45a843f92459a50d6cbbe72bcd94610a.
