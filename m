@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 20.18.1 -> 20.18.2, 21.12.0 -> 21.12.1, 22.8.1 -> 22.8.2, 23.2.1 -> 23.2.2 (CVE fixes)
-Date: Mon, 09 Feb 2026 11:25:04 +0000
-Message-ID: <488287.c3871151284@nixpkgs.nixlore.dev>
-In-Reply-To: <488287@nixpkgs.nixlore.dev>
-References: <488287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Mon, 09 Feb 2026 11:34:55 +0000
+Message-ID: <488158.rc2782142110@nixpkgs.nixlore.dev>
+In-Reply-To: <488158.rc2778385853@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev> <488158.rc2778385853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488287#issuecomment-3871151284
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2782142110
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A mod manager for the game Balatro";
+> +    homepage = "https://github.com/skyline69/balatro-mod-manager";
+> +    license = licenses.gpl3;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ mhdask ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2791
+They can add you in this PR or you can do it in a separate PR afer this one has been merged.
