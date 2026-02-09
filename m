@@ -1,19 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ultralytics: 8.4.9 -> 8.4.13
-Date: Mon, 09 Feb 2026 13:30:20 +0000
-Message-ID: <488684.r3773299448@nixpkgs.nixlore.dev>
-In-Reply-To: <488684@nixpkgs.nixlore.dev>
-References: <488684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 12.1.0 -> 12.2.0
+Date: Mon, 09 Feb 2026 13:30:21 +0000
+Message-ID: <488719.c3871722144@nixpkgs.nixlore.dev>
+In-Reply-To: <488719@nixpkgs.nixlore.dev>
+References: <488719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488684#pullrequestreview-3773299448
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488719#issuecomment-3871722144
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, could you do that in a separate **prior** commit as it has nothing to do with this update? (It is currently failing on `master`.
+## `nixpkgs-review` result
 
-- `python3Packages.ultralytics: add mana-byte to maintainers`
-- `python3Packages.ultralytics: disable on x86_64-darwin`
-- `python3Packages.ultralytics: 8.4.9 -> 8.4.13`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488719`
+Commit: `4516ad21fc93c7815228c01550adb30a799ff28d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+- tests.home-assistant-component-tests.minecraft_server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+- tests.home-assistant-component-tests.minecraft_server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mcstatus (python313Packages.mcstatus)
+- mcstatus.dist (python313Packages.mcstatus.dist)
+- python314Packages.mcstatus
+- python314Packages.mcstatus.dist
