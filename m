@@ -1,26 +1,51 @@
-From: "mana-byte" <mana-byte@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pymcuprog: init at 3.19.4.61, pyedbglib: init at 2.24.2.18
-Date: Mon, 09 Feb 2026 14:24:58 +0000
-Message-ID: <488386.rc2782936051@nixpkgs.nixlore.dev>
-In-Reply-To: <488386.patch.12c68a34acef@nixpkgs.nixlore.dev>
-References: <488386@nixpkgs.nixlore.dev> <488386.patch.12c68a34acef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thruster: init at 0.1.19
+Date: Mon, 09 Feb 2026 14:24:59 +0000
+Message-ID: <488532.c3872036365@nixpkgs.nixlore.dev>
+In-Reply-To: <488532@nixpkgs.nixlore.dev>
+References: <488532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488386#discussion_r2782936051
-X-GitHub-Login: mana-byte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532#issuecomment-3872036365
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13422,6 +13422,8 @@ self: super: with self; {
->  
->    pyecowitt = callPackage ../development/python-modules/pyecowitt { };
->  
-> +  pyedbglib = callPackage ../development/python-modules/pyedbglib { };
+## `nixpkgs-review` result
 
-```suggestion
-  pyedbglib = callPackage ../development/python-modules/pyedbglib { };
-  pymcuprog = callPackage ../development/python-modules/pymcuprog { };
-```
-You should also put `pymcuprog` in `python-packages.nix`. Put it alphabetically.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488532`
+Commit: [`0c0c02eaab89357239302881e859f3af4b9713ae`](https://github.com/NixOS/nixpkgs/commit/0c0c02eaab89357239302881e859f3af4b9713ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c0c02eaab89357239302881e859f3af4b9713ae..pull/488532/head))
+Merge: [`0c1e2ebb818f27d5c175fdac92fbb481c4097478`](https://github.com/NixOS/nixpkgs/commit/0c1e2ebb818f27d5c175fdac92fbb481c4097478)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816453136
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thruster
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thruster
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- thruster
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- thruster
