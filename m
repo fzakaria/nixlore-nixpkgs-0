@@ -1,17 +1,32 @@
-From: "mildsunrise" <mildsunrise@users.noreply.github.com>
+From: "Alba Mendez" <me@alba.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [25.11] mesa: allow rusticl zink to find libvulkan
-Date: Mon, 09 Feb 2026 15:59:38 +0000
-Message-ID: <488777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: allow rusticl zink to find libvulkan
+Date: Mon, 09 Feb 2026 15:59:39 +0000
+Message-ID: <488777.patch.5adcb302b47f@nixpkgs.nixlore.dev>
+In-Reply-To: <488777@nixpkgs.nixlore.dev>
+References: <488777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488777/commits/5adcb302b47f512869bbda56dc23b894826f031f
 X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#488702 is a trivial fix so I'd like it to have it backported right away, if possible :)
-
+(cherry picked from commit 51e4265a5a76faed605595e05e7665b4b0e0ef38)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488777
-base-commit: 633afa9bacfde2bc7371e619c74e0af842c532ee
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index ef76dfb43b87..6f19364665d6 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -379,7 +379,7 @@ stdenv.mkDerivation {
+     jdupes --hard-links --link-soft --recurse "$out"
+ 
+     # add RPATH here so Zink can find libvulkan.so
+-    patchelf --add-rpath ${vulkan-loader}/lib $out/lib/libgallium*.so
++    patchelf --add-rpath ${vulkan-loader}/lib $out/lib/libgallium*.so $opencl/lib/libRusticlOpenCL.so
+   '';
+ 
+   passthru = {
