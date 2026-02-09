@@ -1,15 +1,34 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Dinth" <Dinth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.vllm: 0.14.0 -> 0.15.1
-Date: Mon, 09 Feb 2026 10:06:18 +0000
-Message-ID: <483505.merged.1770631578@nixpkgs.nixlore.dev>
-In-Reply-To: <483505@nixpkgs.nixlore.dev>
-References: <483505@nixpkgs.nixlore.dev>
+Subject: Re: nixos/apparmor: causes `audit-rules-nixos.service` to fail
+Date: Mon, 09 Feb 2026 11:04:56 +0000
+Message-ID: <483085.c3871057167@nixpkgs.nixlore.dev>
+In-Reply-To: <483085@nixpkgs.nixlore.dev>
+References: <483085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483505
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483085#issuecomment-3871057167
+X-GitHub-Login: Dinth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d50383b7e9e89f15e80b28feac21976ee17f62ff.
+OK i think i got a workaround:
+```
+  security.audit.enable = true;
+  security.auditd.enable = false;
+  systemd.services.audit-rules-nixos.serviceConfig.ExecStart = lib.mkForce [
+    ""
+    (pkgs.writeShellScript "load-audit-rules" ''
+
+      ${pkgs.audit}/bin/auditctl -D
+
+      ${lib.concatMapStringsSep "\n" (rule:
+        "${pkgs.audit}/bin/auditctl ${rule}"
+      ) config.security.audit.rules}
+
+      ${pkgs.audit}/bin/auditctl -e 1 || true
+
+      exit 0
+    '')
+  ];
+```
