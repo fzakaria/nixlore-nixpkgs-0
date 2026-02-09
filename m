@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpx: init at 0.1.3
-Date: Mon, 09 Feb 2026 14:25:07 +0000
-Message-ID: <488531.c3872036934@nixpkgs.nixlore.dev>
-In-Reply-To: <488531@nixpkgs.nixlore.dev>
-References: <488531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.whisperx: 3.7.4 -> 3.7.6, mark as broken
+Date: Mon, 09 Feb 2026 14:25:09 +0000
+Message-ID: <488522.c3872037203@nixpkgs.nixlore.dev>
+In-Reply-To: <488522@nixpkgs.nixlore.dev>
+References: <488522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488531#issuecomment-3872036934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488522#issuecomment-3872037203
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488531`
-Commit: [`6bc95abd2eba3f8a8a69579379af0d0908cc838e`](https://github.com/NixOS/nixpkgs/commit/6bc95abd2eba3f8a8a69579379af0d0908cc838e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bc95abd2eba3f8a8a69579379af0d0908cc838e..pull/488531/head))
-Merge: [`0f81ad36c0527561b1987b688771a11bc3be310e`](https://github.com/NixOS/nixpkgs/commit/0f81ad36c0527561b1987b688771a11bc3be310e)
+Command: `nixpkgs-review pr 488522`
+Commit: [`69e2efd97578a45eb877f7b5de6532e2c351ca9e`](https://github.com/NixOS/nixpkgs/commit/69e2efd97578a45eb877f7b5de6532e2c351ca9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69e2efd97578a45eb877f7b5de6532e2c351ca9e..pull/488522/head))
+Merge: [`9c0251f3f925a4a6e36dd19f58bbf5baace43120`](https://github.com/NixOS/nixpkgs/commit/9c0251f3f925a4a6e36dd19f58bbf5baace43120)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816453983
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816457253
+
 
 ---
 ### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cpx
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cpx
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin`
