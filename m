@@ -1,13 +1,13 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2026.1.2 -> 2026.2.0
-Date: Mon, 09 Feb 2026 15:51:22 +0000
-Message-ID: <488611.c3872555942@nixpkgs.nixlore.dev>
-In-Reply-To: <488611@nixpkgs.nixlore.dev>
-References: <488611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyside6: Add numpy support
+Date: Mon, 09 Feb 2026 15:52:35 +0000
+Message-ID: <488767.c3872562188@nixpkgs.nixlore.dev>
+In-Reply-To: <488767@nixpkgs.nixlore.dev>
+References: <488767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488611#issuecomment-3872555942
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488767#issuecomment-3872562188
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 488611`
-Commit: `eafba4b1478f6d335c42002964f7f61856286957`
+Command: `nixpkgs-review pr 488767`
+Commit: `dccfa7c2f66135a687d8e115176f31690d7b25da`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- cloudflared
+- python313Packages.pyside6-numpy
+- python313Packages.pyside6-numpy.devtools
+- python313Packages.shiboken6-numpy
+- python314Packages.pyside6-numpy
+- python314Packages.pyside6-numpy.devtools
+- python314Packages.shiboken6-numpy
