@@ -1,79 +1,48 @@
-From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
+From: "felix-hedenstrom" <felix-hedenstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: inetutils: build failure
-Date: Mon, 09 Feb 2026 10:38:52 +0000
-Message-ID: <488689@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Bump intune to 1.2511.11
+Date: Mon, 09 Feb 2026 10:41:08 +0000
+Message-ID: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689
-X-GitHub-Login: Andreas02-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690
+X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bumped intune to 1.2511.11-noble and made sure appropriate services are started. 2503.10 is completely broken for me.
 
-- Stable (25.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-The inetutils package encounters a build failure since 2026-02-08. This is also reproduced on [Hydra](https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-25.11-darwin#tabs-jobs), see this build: https://hydra.nixos.org/build/321176066
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-Build inetutils 2.7 from the latest nixpkgs 25.11 release.
-
-### Expected behaviour
-
-inetutils builds successfully
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Log output is the same as in Hydra: https://cache.nixos.org/log/dsq2qkgpgq6nysisychilwx9gwpcg1i1-inetutils-2.7.drv
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.2.0, macOS 26.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.31.3`
- - nixpkgs: `/nix/store/99f9ksfwybf3naavcfs42wjyssqiliq5-source`
-
-### Are you using nix-darwin?
-
-Yes, I am using nix-darwin.
-
-### Notify maintainers
-
-@matthewbauer 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/488689
+GitHub: https://github.com/NixOS/nixpkgs/pull/488690
+base-commit: 23d72dabcb3b12469f57b37170fcbc1789bd7457
