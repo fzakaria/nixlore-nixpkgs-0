@@ -1,31 +1,103 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.cuda_nvcc: do not patch crt/math_functions.h on cuda 13
-Date: Mon, 09 Feb 2026 14:13:39 +0000
-Message-ID: <488738.patch.71c7f2d50592@nixpkgs.nixlore.dev>
-In-Reply-To: <488738@nixpkgs.nixlore.dev>
-References: <488738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frotz: 2.54 -> 2.55
+Date: Mon, 09 Feb 2026 14:14:23 +0000
+Message-ID: <488606.c3871974240@nixpkgs.nixlore.dev>
+In-Reply-To: <488606@nixpkgs.nixlore.dev>
+References: <488606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488738/commits/71c7f2d50592a6a23fc00d440ef0879b420ef875
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488606#issuecomment-3871974240
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/cuda-modules/packages/cuda_nvcc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-index 5abce2729b4a..cd2b9eee94b2 100644
---- a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-+++ b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
-@@ -168,7 +168,7 @@ buildRedist (finalAttrs: {
-       # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
-       # glibc 2.42's.
-       # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
--      + lib.optionalString (lib.versionAtLeast glibc.version "2.42") ''
-+      + lib.optionalString (cudaOlder "13.0" && lib.versionAtLeast glibc.version "2.42") ''
-         nixLog "Patching math_functions.h signatures to match glibc's ones"
-         substituteInPlace "''${!outputInclude:?}/include/crt/math_functions.h" \
-           --replace-fail \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488606`
+Commit: [`991a0e425f4fce48091451e00736d6ce1c6a4a37`](https://github.com/NixOS/nixpkgs/commit/991a0e425f4fce48091451e00736d6ce1c6a4a37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/991a0e425f4fce48091451e00736d6ce1c6a4a37..pull/488606/head))
+Merge: [`cfa19ecffecf94d2ba1181d3791c396c6ef3aa8b`](https://github.com/NixOS/nixpkgs/commit/cfa19ecffecf94d2ba1181d3791c396c6ef3aa8b)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816437704
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frotz
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- frotz
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- frotz
+
+---
+
+Error logs: `x86_64-darwin`
+
+frotz
+<pre>clang -Wall -std=c99 -O3  -fPIC -fpic -o process.o -c process.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o quetzal.o -c quetzal.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o random.o -c random.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o redirect.o -c redirect.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o screen.o -c screen.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o sound.o -c sound.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o stream.o -c stream.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o table.o -c table.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o text.o -c text.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o variable.o -c variable.c
+ar rc frotz_common.a buffer.o err.o fastmem.o files.o getopt.o hotkey.o input.o main.o math.o missing.o object.o process.o quetzal.o random.o redirect.o screen.o sound.o stream.o table.o text.o variable.o
+ranlib frotz_common.a
+ranlib: file: frotz_common.a(missing.o) has no symbols
+** Done with Frotz core.
+make[1]: Leaving directory &#x27;/nix/build/nix-4946-837215070/source/src/common&#x27;
+make -C src/curses
+make[1]: Entering directory &#x27;/nix/build/nix-4946-837215070/source/src/curses&#x27;
+Makefile:76: *** missing &#x27;endif&#x27;.  Stop.
+make[1]: Leaving directory &#x27;/nix/build/nix-4946-837215070/source/src/curses&#x27;
+make: *** [Makefile:548: src/curses/frotz_curses.a] Error 2</pre>
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- frotz
+
+---
+
+Error logs: `aarch64-darwin`
+
+frotz
+<pre>clang -Wall -std=c99 -O3  -fPIC -fpic -o object.o -c object.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o process.o -c process.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o quetzal.o -c quetzal.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o random.o -c random.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o redirect.o -c redirect.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o screen.o -c screen.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o sound.o -c sound.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o stream.o -c stream.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o table.o -c table.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o text.o -c text.c
+clang -Wall -std=c99 -O3  -fPIC -fpic -o variable.o -c variable.c
+ar rc frotz_common.a buffer.o err.o fastmem.o files.o getopt.o hotkey.o input.o main.o math.o missing.o object.o process.o quetzal.o random.o redirect.o screen.o sound.o stream.o table.o text.o variable.o
+ranlib frotz_common.a
+** Done with Frotz core.
+make[1]: Leaving directory &#x27;/nix/build/nix-5290-1740894176/source/src/common&#x27;
+make -C src/curses
+make[1]: Entering directory &#x27;/nix/build/nix-5290-1740894176/source/src/curses&#x27;
+Makefile:76: *** missing &#x27;endif&#x27;.  Stop.
+make[1]: Leaving directory &#x27;/nix/build/nix-5290-1740894176/source/src/curses&#x27;
+make: *** [Makefile:548: src/curses/frotz_curses.a] Error 2</pre>
