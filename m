@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wine: 10.0->11.0 and wine-staging: 10.20->11.1
-Date: Mon, 09 Feb 2026 15:25:48 +0000
-Message-ID: <484145.merged.1770650748@nixpkgs.nixlore.dev>
-In-Reply-To: <484145@nixpkgs.nixlore.dev>
-References: <484145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 4.11.6 -> 4.13.6
+Date: Mon, 09 Feb 2026 20:23:55 +0000
+Message-ID: <484158.merged.1770668635@nixpkgs.nixlore.dev>
+In-Reply-To: <484158@nixpkgs.nixlore.dev>
+References: <484158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484145
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484158
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff0554c67696d76a0cdd9cfe14403fbdbf1f378.
+Merged into master as d543f77dcf3c5d61a4850945dc5530086528b0b5.
