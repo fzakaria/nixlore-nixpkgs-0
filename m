@@ -1,8 +1,8 @@
 From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cmtk: fix build with cmake 4
-Date: Mon, 09 Feb 2026 08:44:45 +0000
-Message-ID: <488619.closed.1770626685@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 08:44:47 +0000
+Message-ID: <488619.reopened.1770626687@nixpkgs.nixlore.dev>
 In-Reply-To: <488619@nixpkgs.nixlore.dev>
 References: <488619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
