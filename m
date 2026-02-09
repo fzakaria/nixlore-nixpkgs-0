@@ -1,23 +1,17 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reqable: add wrapGAppsHook3 to fix GSettings runtime error
-Date: Mon, 09 Feb 2026 11:29:43 +0000
-Message-ID: <484793.rc2782120193@nixpkgs.nixlore.dev>
-In-Reply-To: <484793.patch.477c1d80fc7a@nixpkgs.nixlore.dev>
-References: <484793@nixpkgs.nixlore.dev> <484793.patch.477c1d80fc7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.45.5 -> 3.48.0
+Date: Mon, 09 Feb 2026 14:13:51 +0000
+Message-ID: <485020.c3871971387@nixpkgs.nixlore.dev>
+In-Reply-To: <485020@nixpkgs.nixlore.dev>
+References: <485020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484793#discussion_r2782120193
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485020#issuecomment-3871971387
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
+> How can i get this merged?
 
-```suggestion
-   makeWrapper $out/share/reqable/reqable $out/bin/reqable \
-     --prefix LD_LIBRARY_PATH : $out/share/reqable/lib \
-     ''${gappsWrapperArgs[@]}
-```
-
-Sorry to bother again. After building on my machine, the `gappsWrapperArgs` parameters should be passed directly to `makeWrapper`.
+We’ll need to wait for someone with merge permissions to review this PR, and ideally also get approval from the package’s maintainer first.
