@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 26.2.1-57371 -> 26.2.2-57373
-Date: Mon, 09 Feb 2026 05:16:41 +0000
-Message-ID: <488595.c3869375958@nixpkgs.nixlore.dev>
-In-Reply-To: <488595@nixpkgs.nixlore.dev>
-References: <488595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picgo: init at 2.5.0
+Date: Mon, 09 Feb 2026 05:19:25 +0000
+Message-ID: <488581.rc2780650660@nixpkgs.nixlore.dev>
+In-Reply-To: <488581.patch.96fcf34d36ad@nixpkgs.nixlore.dev>
+References: <488581@nixpkgs.nixlore.dev> <488581.patch.96fcf34d36ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488595#issuecomment-3869375958
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488581#discussion_r2780650660
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@codgician wants to merge this PR.
+> diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +        # Copy build outputs
+> +        cp -r dist_electron $out/lib/${pname}/
+> +        cp -r public $out/lib/${pname}/
+> +        cp package.json $out/lib/${pname}/
+> +        cp -r node_modules $out/lib/${pname}/
+> +
+> +        # Create launcher script to set application name
+> +        cat > $out/lib/${pname}/.launcher.js <<'EOF'
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_check_mark: Opened by r-ryantm.
-- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: codgician is a maintainer of all touched packages.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Avoid interpolating the `pname` attribute. Ideally, a downstream user can change the `pname` attribute using `overrideAttrs` without altering the output of the derivation in any way.
