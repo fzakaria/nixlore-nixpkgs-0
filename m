@@ -1,28 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.19.1 -> 1.23.2
-Date: Mon, 09 Feb 2026 20:26:20 +0000
-Message-ID: <488307.c3873667830@nixpkgs.nixlore.dev>
-In-Reply-To: <488307@nixpkgs.nixlore.dev>
-References: <488307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ta-lib: 0.4.0 -> 0.6.4, python3Packages.ta-lib: init at 0.6.8
+Date: Mon, 09 Feb 2026 20:30:58 +0000
+Message-ID: <488412.c3873687675@nixpkgs.nixlore.dev>
+In-Reply-To: <488412@nixpkgs.nixlore.dev>
+References: <488412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307#issuecomment-3873667830
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488412#issuecomment-3873687675
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tyler-Hardin wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: Tyler-Hardin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Tyler-Hardin is a maintainer of all touched packages.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 488412`
+Commit: [`16afd644f6f1f1888bdcd3cfb6501dad2c38828d`](https://github.com/NixOS/nixpkgs/commit/16afd644f6f1f1888bdcd3cfb6501dad2c38828d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/16afd644f6f1f1888bdcd3cfb6501dad2c38828d..pull/488412/head))
+Merge: [`8a9c6a4287d2ca80c4b2d8360f7bfb2f9c0cb5a8`](https://github.com/NixOS/nixpkgs/commit/8a9c6a4287d2ca80c4b2d8360f7bfb2f9c0cb5a8)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817452791
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ta-lib
+- python313Packages.ta-lib.dist
+- python314Packages.ta-lib
+- python314Packages.ta-lib.dist
+- ta-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ta-lib
+- python313Packages.ta-lib.dist
+- python314Packages.ta-lib
+- python314Packages.ta-lib.dist
+- ta-lib
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ta-lib
+- python313Packages.ta-lib.dist
+- python314Packages.ta-lib
+- python314Packages.ta-lib.dist
+- ta-lib
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.ta-lib
+- python313Packages.ta-lib.dist
+- python314Packages.ta-lib
+- python314Packages.ta-lib.dist
+- ta-lib
