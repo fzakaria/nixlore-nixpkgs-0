@@ -1,60 +1,35 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] applyPatches: use extendMkDerivation machinery for arg inheritance
-Date: Mon, 09 Feb 2026 21:27:55 +0000
-Message-ID: <488861.patch.3b4c6073c14a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] applyPatches: remove explicit phases
+Date: Mon, 09 Feb 2026 21:27:56 +0000
+Message-ID: <488861.patch.4b67bd98f4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <488861@nixpkgs.nixlore.dev>
 References: <488861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488861/commits/3b4c6073c14a9e4a4b9ec003de7e9c2ee2707fed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488861/commits/4b67bd98f4cd63c91cb54dd40143e9fdac4a892b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/trivial-builders/default.nix | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+ pkgs/build-support/trivial-builders/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index bf93fa840a39..7ebde268f9f0 100644
+index 7ebde268f9f0..ed447c9be101 100644
 --- a/pkgs/build-support/trivial-builders/default.nix
 +++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -1017,9 +1017,6 @@ rec {
-               throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
-           )
-           + "-patched",
--        patches ? [ ],
--        prePatch ? "",
--        postPatch ? "",
-         ...
-       }@args:
-       assert lib.assertMsg (
-@@ -1044,10 +1041,6 @@ rec {
-       {
-         inherit
-           name
--          src
--          patches
--          prePatch
--          postPatch
+@@ -1044,7 +1044,11 @@ rec {
            ;
          preferLocalBuild = true;
          allowSubstitutes = false;
-@@ -1060,15 +1053,7 @@ rec {
-       })
-       // (optionalAttrs (extraPassthru != { } || src ? passthru) {
-         passthru = extraPassthru // src.passthru or { };
--      })
--      # Forward any additional arguments to the derivation
--      // (removeAttrs args [
--        "src"
--        "name"
--        "patches"
--        "prePatch"
--        "postPatch"
--      ]);
-+      });
-   };
- 
-   # TODO: move docs to Nixpkgs manual
+-        phases = "unpackPhase patchPhase installPhase";
++
++        dontConfigure = true;
++        dontBuild = true;
++        doCheck = false;
++
+         installPhase = "cp -R ./ $out";
+       }
+       # Carry (and merge) information from the underlying `src` if present.
