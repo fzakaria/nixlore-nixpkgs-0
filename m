@@ -1,52 +1,35 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] nixos-rebuild-ng: use sys.excepthook() to print CalledProcessError exceptions
-Date: Mon, 09 Feb 2026 12:39:13 +0000
-Message-ID: <488714.patch.206c619d347d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] nixos-rebuild-ng: fix Ctrl+D exit code
+Date: Mon, 09 Feb 2026 12:39:14 +0000
+Message-ID: <488714.patch.eb95d74011df@nixpkgs.nixlore.dev>
 In-Reply-To: <488714@nixpkgs.nixlore.dev>
 References: <488714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714/commits/206c619d347d741bb531ca46b0341509cb21b96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714/commits/eb95d74011dfcf9f51cb934cefa8d2933defe918
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will give a better error output (e.g., colorized).
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py  | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index aeae7b435523..e1a5de0ac21b 100644
+index e1a5de0ac21b..ad0f45b3971b 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -377,7 +377,7 @@ def main() -> None:
+@@ -376,9 +376,11 @@ def main() -> None:
+ 
      try:
          execute(sys.argv)
++    except KeyboardInterrupt:
++        sys.exit(130)
      except CalledProcessError as ex:
--        _handle_called_process_error(ex)
-+        sys.exit(_handle_called_process_error(ex))
-     except (Exception, KeyboardInterrupt) as ex:
+         sys.exit(_handle_called_process_error(ex))
+-    except (Exception, KeyboardInterrupt) as ex:
++    except Exception as ex:
          if logger.isEnabledFor(logging.DEBUG):
              raise
-@@ -385,11 +385,9 @@ def main() -> None:
-             sys.exit(str(ex))
- 
- 
--def _handle_called_process_error(ex: CalledProcessError) -> None:
-+def _handle_called_process_error(ex: CalledProcessError) -> int:
-     if logger.isEnabledFor(logging.DEBUG):
--        import traceback
--
--        traceback.print_exception(ex)
-+        sys.excepthook(*sys.exc_info())
-     else:
-         import shlex
- 
-@@ -410,4 +408,4 @@ def _handle_called_process_error(ex: CalledProcessError) -> None:
-         print(str(ex), file=sys.stderr)
- 
-     # Exit with the error code of the process that failed
--    sys.exit(ex.returncode)
-+    return ex.returncode
+         else:
