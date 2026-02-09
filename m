@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 5.5.3 -> 5.5.5
-Date: Mon, 09 Feb 2026 03:48:57 +0000
-Message-ID: <485015.c3869127101@nixpkgs.nixlore.dev>
-In-Reply-To: <485015@nixpkgs.nixlore.dev>
-References: <485015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reqable: add wrapGAppsHook3 to fix GSettings runtime error
+Date: Mon, 09 Feb 2026 03:49:24 +0000
+Message-ID: <484793.rc2780455948@nixpkgs.nixlore.dev>
+In-Reply-To: <484793.rc2750494006@nixpkgs.nixlore.dev>
+References: <484793@nixpkgs.nixlore.dev> <484793.rc2750494006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485015#issuecomment-3869127101
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484793#discussion_r2780455948
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/re/reqable/package.nix b/pkgs/by-name/re/reqable/package.nix
+> @@ -76,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      mkdir $out/bin
+>      makeWrapper $out/share/reqable/reqable $out/bin/reqable \
+>        --prefix LD_LIBRARY_PATH : $out/share/reqable/lib \
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2788
+```suggestion
+   makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   makeWrapper $out/share/reqable/reqable $out/bin/reqable \
+     --prefix LD_LIBRARY_PATH : $out/share/reqable/lib
+```
+
+and mark `dontWrapGApps = true;`, fyi https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-common-issues-double-wrapped and https://nixos.org/manual/nixpkgs/unstable/#ssec-gnome-common-issues-double-wrapped
