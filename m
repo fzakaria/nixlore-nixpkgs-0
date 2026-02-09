@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/sabnzbd: sabnzbd overwrites config files
-Date: Sun, 08 Feb 2026 22:50:52 +0000
-Message-ID: <482562.closed.1770591052@nixpkgs.nixlore.dev>
-In-Reply-To: <482562@nixpkgs.nixlore.dev>
-References: <482562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ente-web: 1.2.22 -> 1.3.10
+Date: Mon, 09 Feb 2026 01:06:44 +0000
+Message-ID: <482769.c3868766332@nixpkgs.nixlore.dev>
+In-Reply-To: <482769@nixpkgs.nixlore.dev>
+References: <482769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482562
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482769#issuecomment-3868766332
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2787
