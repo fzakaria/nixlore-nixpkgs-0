@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysrdaligateway: 0.19.3 -> 0.20.2
-Date: Mon, 09 Feb 2026 21:15:35 +0000
-Message-ID: <488856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysrdaligateway: 0.19.3 -> 0.20.2
+Date: Mon, 09 Feb 2026 21:15:36 +0000
+Message-ID: <488856.patch.c82d01044423@nixpkgs.nixlore.dev>
+In-Reply-To: <488856@nixpkgs.nixlore.dev>
+References: <488856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488856/commits/c82d01044423e04647aa1b13a84471be0a4dbeb3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/maginawin/PySrDaliGateway/compare/v0.19.3...v0.20.2
 
 Changelog: https://github.com/maginawin/PySrDaliGateway/releases/tag/v0.20.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488856
-base-commit: 0bae301bf4a66224dbe2196f3587715ccdd082ea
+ pkgs/development/python-modules/pysrdaligateway/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysrdaligateway/default.nix b/pkgs/development/python-modules/pysrdaligateway/default.nix
+index 9473a1db7240..c3f3a14a35e9 100644
+--- a/pkgs/development/python-modules/pysrdaligateway/default.nix
++++ b/pkgs/development/python-modules/pysrdaligateway/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysrdaligateway";
+-  version = "0.19.3";
++  version = "0.20.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "maginawin";
+     repo = "PySrDaliGateway";
+     tag = "v${version}";
+-    hash = "sha256-tVnTSpEAZC7DzAiKRQWKhtrp5epnwPZQr4XimG525Rw=";
++    hash = "sha256-JZ4+HJ53p28iqr62E/SCW7/ohv4/skyvRaIea24+mzM=";
+   };
+ 
+   build-system = [ setuptools ];
