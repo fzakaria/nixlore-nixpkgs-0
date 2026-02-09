@@ -1,15 +1,17 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protols: 0.13.2 -> 0.13.3
-Date: Mon, 09 Feb 2026 15:11:13 +0000
-Message-ID: <487975.c3872304161@nixpkgs.nixlore.dev>
-In-Reply-To: <487975@nixpkgs.nixlore.dev>
-References: <487975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
+Date: Mon, 09 Feb 2026 15:20:51 +0000
+Message-ID: <487775.c3872370495@nixpkgs.nixlore.dev>
+In-Reply-To: <487775@nixpkgs.nixlore.dev>
+References: <487775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487975#issuecomment-3872304161
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775#issuecomment-3872370495
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/security-advisory-privilege-escalation-to-the-cap-net-raw-capability-via-the-programs-captive-browser-nixos-module-cve-2026-25740/75162/1
