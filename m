@@ -1,15 +1,17 @@
-From: "sedbytes" <sedbytes@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bombsquad: no icon
-Date: Mon, 09 Feb 2026 17:12:24 +0000
-Message-ID: <488709.c3872897881@nixpkgs.nixlore.dev>
-In-Reply-To: <488709@nixpkgs.nixlore.dev>
-References: <488709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elastic-agent
+Date: Mon, 09 Feb 2026 17:13:24 +0000
+Message-ID: <488750.rc2783653801@nixpkgs.nixlore.dev>
+In-Reply-To: <488750.patch.576a800171a5@nixpkgs.nixlore.dev>
+References: <488750@nixpkgs.nixlore.dev> <488750.patch.576a800171a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488709#issuecomment-3872897881
-X-GitHub-Login: sedbytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2783653801
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coffeeispower can you look into this? I am not on NixOS anymore.
+> diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
+
+they also provide an aarch64 tarball, you can use both sources and make Nix choose based on the architecture
