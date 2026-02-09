@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
-Date: Mon, 09 Feb 2026 21:41:32 +0000
-Message-ID: <486412.r3775517156@nixpkgs.nixlore.dev>
-In-Reply-To: <486412@nixpkgs.nixlore.dev>
-References: <486412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mockgen: modernize
+Date: Mon, 09 Feb 2026 22:49:04 +0000
+Message-ID: <486075.r3775794089@nixpkgs.nixlore.dev>
+In-Reply-To: <486075@nixpkgs.nixlore.dev>
+References: <486075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#pullrequestreview-3775517156
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486075#pullrequestreview-3775794089
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
