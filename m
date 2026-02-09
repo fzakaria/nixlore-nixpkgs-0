@@ -1,89 +1,28 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] dovecot_pigeonhole: fix build on darwin
-Date: Mon, 09 Feb 2026 09:59:52 +0000
-Message-ID: <488676.patch.40446eb2fab7@nixpkgs.nixlore.dev>
-In-Reply-To: <488676@nixpkgs.nixlore.dev>
-References: <488676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redli: 0.16.0 -> 0.17.0
+Date: Mon, 09 Feb 2026 09:59:53 +0000
+Message-ID: <488644.c3870681591@nixpkgs.nixlore.dev>
+In-Reply-To: <488644@nixpkgs.nixlore.dev>
+References: <488644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488676/commits/40446eb2fab734d7a0a8523b647e242694bff728
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488644#issuecomment-3870681591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dovecot_pigeonhole/generic.nix   | 16 +++++++++++++++-
- .../do/dovecot_pigeonhole/max_lookup_size.patch  | 11 +++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/do/dovecot_pigeonhole/max_lookup_size.patch
+@Tchekda wants to merge this PR.
 
-diff --git a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-index c49aa382b0b1..f3e643bf4188 100644
---- a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-+++ b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-@@ -11,12 +11,15 @@
-   fetchzip,
-   dovecot,
-   openssl,
-+  libstemmer,
-+  perl,
-   withLDAP ? true,
-   cyrus_sasl,
-   openldap,
- }:
- let
-   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
-+  isCurrentOnDarwin = lib.strings.versionAtLeast version "2.4" && stdenv.hostPlatform.isDarwin;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dovecot-pigeonhole";
-@@ -30,12 +33,19 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit hash;
-   };
- 
--  patches = patches fetchpatch;
-+  patches = patches fetchpatch ++ lib.optional isCurrentOnDarwin ./max_lookup_size.patch;
-+
-+  postPatch = lib.optionalString isCurrentOnDarwin ''
-+    patchShebangs src/plugins/settings/settings-get.pl
-+  '';
-+
-+  nativeBuildInputs = lib.optional isCurrentOnDarwin perl;
- 
-   buildInputs = [
-     dovecot
-     openssl
-   ]
-+  ++ lib.optional isCurrentOnDarwin libstemmer
-   ++ lib.optionals withLDAP [
-     cyrus_sasl
-     openldap
-@@ -57,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withLDAP "--with-ldap";
- 
-+  preBuild = lib.optionalString (lib.strings.versionOlder version "2.4" && stdenv.isDarwin) ''
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -undefined dynamic_lookup"
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = {
-diff --git a/pkgs/by-name/do/dovecot_pigeonhole/max_lookup_size.patch b/pkgs/by-name/do/dovecot_pigeonhole/max_lookup_size.patch
-new file mode 100644
-index 000000000000..e1168a8f400c
---- /dev/null
-+++ b/pkgs/by-name/do/dovecot_pigeonhole/max_lookup_size.patch
-@@ -0,0 +1,11 @@
-+--- a/src/lib-sieve/plugins/extlists/ext-extlists-settings.h
-++++ b/src/lib-sieve/plugins/extlists/ext-extlists-settings.h
-+@@ -12,7 +12,7 @@
-+ 
-+ 	const char *name;
-+ 	/* Maximum size of lookup value */
-+-	size_t max_lookup_size;
-++	uoff_t max_lookup_size;
-+ 
-+ 	struct {
-+ 		const char *name;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Tchekda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Tchekda is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
