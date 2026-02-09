@@ -1,19 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lux-cli: 0.25.1 -> 0.25.2
-Date: Mon, 09 Feb 2026 21:14:59 +0000
-Message-ID: <488556.c3873901921@nixpkgs.nixlore.dev>
-In-Reply-To: <488556@nixpkgs.nixlore.dev>
-References: <488556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi-ffmpeg-codecs: update from vivaldi 7.8.3925.62 update-ffmpeg
+Date: Mon, 09 Feb 2026 21:15:16 +0000
+Message-ID: <488855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488556#issuecomment-3873901921
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488855
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I was able to build `lux-cli` on `x86_64-darwin` from `master`.
-> 
-> After or before this PR was merged?
+Update to codecs snap urls from the latest update-ffmpeg install script. This also fixes `proprietaryCodecs = true;` on arm since it uses the arm version of the codecs rather than x86 on both platforms. Tested on my aarch64-linux machine with packageOverrides from the branch
 
-Just now, version 0.25.2. So after this PR was merged.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488855
+base-commit: 0bae301bf4a66224dbe2196f3587715ccdd082ea
