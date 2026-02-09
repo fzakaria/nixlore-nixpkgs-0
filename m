@@ -1,17 +1,27 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
-Date: Mon, 09 Feb 2026 05:38:05 +0000
-Message-ID: <482787.r3771281065@nixpkgs.nixlore.dev>
-In-Reply-To: <482787@nixpkgs.nixlore.dev>
-References: <482787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-source: init
+Date: Mon, 09 Feb 2026 05:43:45 +0000
+Message-ID: <482877.rc2780722347@nixpkgs.nixlore.dev>
+In-Reply-To: <482877.rc2780306056@nixpkgs.nixlore.dev>
+References: <482877@nixpkgs.nixlore.dev> <482877.rc2780306056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787#pullrequestreview-3771281065
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#discussion_r2780722347
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch b/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch
+> @@ -0,0 +1,58 @@
+> [...]
+> +--- a/build/toolchain/linux/BUILD.gn
+> ++++ b/build/toolchain/linux/BUILD.gn
+> +@@ -63,7 +63,7 @@ template("gcc_toolchain_suite") {
+> + }
+> + 
+> + gcc_toolchain_suite("arm") {
+> +-  prefix = "arm-linux-gnueabihf-"
+> ++  prefix = ""
 
-Reviewed-by: amaanq <amaanq@users.noreply.github.com>
+because `/bin/sh: x86_64-linux-gnu-gcc: not found`
