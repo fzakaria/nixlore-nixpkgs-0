@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticscm-theme: 11.0.16.9915 -> 11.0.16.9925
-Date: Mon, 09 Feb 2026 21:12:04 +0000
-Message-ID: <488842.c3873888950@nixpkgs.nixlore.dev>
-In-Reply-To: <488842@nixpkgs.nixlore.dev>
-References: <488842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayscriber: 0.9.9.1 -> 0.9.9.3
+Date: Mon, 09 Feb 2026 21:12:08 +0000
+Message-ID: <488803.c3873889297@nixpkgs.nixlore.dev>
+In-Reply-To: <488803@nixpkgs.nixlore.dev>
+References: <488803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488842#issuecomment-3873888950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488803#issuecomment-3873889297
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@musjj wants to merge this PR.
+@leiserfg wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -22,7 +22,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a committer.
   - :white_check_mark: Opened by r-ryantm.
-- :x: musjj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: musjj is a maintainer of all touched packages.
+- :white_check_mark: leiserfg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: leiserfg is a maintainer of all touched packages.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
