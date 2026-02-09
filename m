@@ -1,19 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.8 -> 1.11.9
-Date: Mon, 09 Feb 2026 13:31:20 +0000
-Message-ID: <488402.c3871728057@nixpkgs.nixlore.dev>
-In-Reply-To: <488402@nixpkgs.nixlore.dev>
-References: <488402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyradio: 0.9.3.11.25 -> 0.9.3.11.27
+Date: Mon, 09 Feb 2026 13:34:42 +0000
+Message-ID: <488190.merged.1770644082@nixpkgs.nixlore.dev>
+In-Reply-To: <488190@nixpkgs.nixlore.dev>
+References: <488190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488402#issuecomment-3871728057
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488190
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does this release fix build with gcc15?
-
-I don't think so: commit log doesn't contain anything about gcc (on a shallow look) and https://github.com/JuliaLang/julia/issues/58478 isn't closed yet. Trying to build locally without GCC14 pin now.
-
-upd: it fails to build without GCC14 pin
+Merged into master as 86fed7781b617e4e446bf89ffe052ca84343af6c.
