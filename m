@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shh: 2025.11.3 -> 2026.1.27
-Date: Sun, 08 Feb 2026 23:24:01 +0000
-Message-ID: <484362.c3868551136@nixpkgs.nixlore.dev>
-In-Reply-To: <484362@nixpkgs.nixlore.dev>
-References: <484362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: init at 0.1.28
+Date: Mon, 09 Feb 2026 12:32:45 +0000
+Message-ID: <484232.merged.1770640365@nixpkgs.nixlore.dev>
+In-Reply-To: <484232@nixpkgs.nixlore.dev>
+References: <484232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484362#issuecomment-3868551136
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6380
+Merged into master as 23736a0e4db5e6761a843b0a7fbf33c778e31bd4.
