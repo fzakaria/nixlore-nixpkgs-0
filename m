@@ -1,18 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lux-cli: 0.25.1 -> 0.25.2
-Date: Mon, 09 Feb 2026 18:14:46 +0000
-Message-ID: <488556.c3873196334@nixpkgs.nixlore.dev>
-In-Reply-To: <488556@nixpkgs.nixlore.dev>
-References: <488556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.69 -> 0.16.70
+Date: Mon, 09 Feb 2026 18:16:45 +0000
+Message-ID: <488737.r3774672080@nixpkgs.nixlore.dev>
+In-Reply-To: <488737@nixpkgs.nixlore.dev>
+References: <488737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488556#issuecomment-3873196334
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488737#pullrequestreview-3774672080
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the `x86_64-darwin` seems strange. The linker can't find the Lua symbols.
-No idea why it would work for `aarch64-darwin` and not for `x86_64-darwin`.
+Approved.
 
-It's unlikely to be caused by this PR - Perhaps something is broken on `x86_64-darwin` (pkg-config or Lua)? :thinking:
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
