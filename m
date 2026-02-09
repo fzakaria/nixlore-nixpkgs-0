@@ -1,48 +1,38 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bcachefs: Use kernel 6.18
-Date: Mon, 09 Feb 2026 08:27:25 +0000
-Message-ID: <488645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bcachefs: Use kernel 6.18
+Date: Mon, 09 Feb 2026 08:27:26 +0000
+Message-ID: <488645.patch.43dee1759e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <488645@nixpkgs.nixlore.dev>
+References: <488645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488645/commits/43dee1759e2d8c930d15a6ed0721f45061964acc
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, the module does not set a non-LTS kernel by default, which we have been able to do since 6.18 was labeled LTS. This should have been done before 6.19 became `latest` to avoid having people upgraded to 6.19 and then downgraded to 6.18, but we just missed that. Shouldn't be a problem if we rectify it quickly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Ideally, the module does not set a non-LTS kernel by default, which we
+have been able to do since 6.18 was labeled LTS. This should have been
+done before 6.19 became `latest` to avoid having people upgraded to
+6.19 and then downgraded to 6.18, but we just missed that. Shouldn't
+be a problem if we rectify it quickly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488645
-base-commit: 529c52fbd33a9aeab225a86cc000d93afac96ce1
+ nixos/modules/tasks/filesystems/bcachefs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 362f6ff32b10..d6d08f232738 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -242,8 +242,8 @@ in
+           }
+         ];
+ 
+-        # Bcachefs upstream recommends using the latest kernel
+-        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
++        # Use LTS that bcachefs is compatible with.
++        boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_18;
+ 
+         # needed for systemd-remount-fs
+         system.fsPackages = [ cfg.package ];
