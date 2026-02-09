@@ -1,27 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pikepdf: Make mupdf dependency optional
-Date: Mon, 09 Feb 2026 19:21:59 +0000
-Message-ID: <488659.rc2784147497@nixpkgs.nixlore.dev>
-In-Reply-To: <488659.patch.50d031292926@nixpkgs.nixlore.dev>
-References: <488659@nixpkgs.nixlore.dev> <488659.patch.50d031292926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sudo-rs: 0.2.11 -> 0.2.12
+Date: Mon, 09 Feb 2026 19:22:16 +0000
+Message-ID: <488832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488659#discussion_r2784147497
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-> @@ -38,14 +38,21 @@ buildPythonPackage rec {
-> [...]
-> +    (replaceVars ./paths.patch (
-> +      {
-> +        jbig2dec = lib.getExe' jbig2dec "jbig2dec";
-> +        # replace with not-found path. This is okay, as this is only
-> +        # called by Jupyter/iPython
-> +        mutool = "mutool";
-> +      }
-> +      // lib.optionalAttrs withMupdf {
+Bot-based backport to `release-25.11`, triggered by a label in #488799.
 
-This is not a good idea because it will leave `@mupdf@` in the code. We should rather put it in a separate patch.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488832
+base-commit: 02da8664d4e64f78166ccb5514284a8654dd5758
