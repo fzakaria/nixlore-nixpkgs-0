@@ -1,48 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Necoro" <Necoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-collaboration-ui: 2.2.0 -> 2.2.1
-Date: Mon, 09 Feb 2026 14:18:06 +0000
-Message-ID: <488739.patch.a9eed25c1f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <488739@nixpkgs.nixlore.dev>
-References: <488739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpaper: Depend on a barebone version of ffmpeg to reduce closure size
+Date: Mon, 09 Feb 2026 14:20:26 +0000
+Message-ID: <488736.c3872010659@nixpkgs.nixlore.dev>
+In-Reply-To: <488736@nixpkgs.nixlore.dev>
+References: <488736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488739/commits/a9eed25c1f1c9427601a5cac04e2cb9db72b87bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488736#issuecomment-3872010659
+X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jupyter-collaboration-ui/default.nix               | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-index 18d8dee2add5..baa5c1da7edf 100644
---- a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-@@ -7,15 +7,15 @@
-   jupyter-collaboration,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jupyter-collaboration-ui";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "jupyter_collaboration_ui";
--    inherit version;
--    hash = "sha256-ZQHBVZ/yMxWE+hg8OLIzTBiGdh5xy+CvjV9SXyXqM20=";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-KpqOmQz10rp4+pkzRWhpHEaBXrcp4XM5JWzHplJioZY=";
-   };
- 
-   postPatch = ''
-@@ -41,4 +41,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     teams = [ lib.teams.jupyter ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488736`
+Commit: `053d1a90b0833b1ccfc00c15f39f45333a125a89`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
+- ocrmypdf (python313Packages.ocrmypdf)
+- ocrmypdf.dist (python313Packages.ocrmypdf.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- pdfsandwich
+- python314Packages.ocrmypdf
+- python314Packages.ocrmypdf.dist
+- unpaper
+- unpaper.man
