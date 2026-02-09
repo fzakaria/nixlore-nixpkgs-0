@@ -1,27 +1,16 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
-Date: Mon, 09 Feb 2026 10:35:20 +0000
-Message-ID: <481370.rc2781866488@nixpkgs.nixlore.dev>
-In-Reply-To: <481370.rc2725978627@nixpkgs.nixlore.dev>
-References: <481370@nixpkgs.nixlore.dev> <481370.rc2725978627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.imap: 1.0.2 -> 1.0.3
+Date: Mon, 09 Feb 2026 11:32:14 +0000
+Message-ID: <481168.c3871183365@nixpkgs.nixlore.dev>
+In-Reply-To: <481168@nixpkgs.nixlore.dev>
+References: <481168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#discussion_r2781866488
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481168#issuecomment-3871183365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beets-filetote/default.nix b/pkgs/development/python-modules/beets-filetote/default.nix
-> @@ -61,26 +61,16 @@ buildPythonPackage rec {
-> [...]
-> -
-> -  disabledTestPaths = [
-> -    "tests/test_cli_operation.py"
-> -    "tests/test_pruning.py"
-> -    "tests/test_version.py"
-> -  ];
-> +  # Tests fail with ModuleNotFoundError for beetsplug.filetote_dataclasses
-> +  # This appears to be a test setup issue. The package builds successfully.
-
-I can confirm: My beets with filetote from this PR does not work, no plugins are available.
+Successfully created backport PR for `release-25.11`:
+- #488697
