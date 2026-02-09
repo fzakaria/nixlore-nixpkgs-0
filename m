@@ -1,15 +1,28 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge master into staging-next
-Date: Mon, 09 Feb 2026 21:56:00 +0000
-Message-ID: <488875.patch.7cbba5779c70@nixpkgs.nixlore.dev>
-In-Reply-To: <488875@nixpkgs.nixlore.dev>
-References: <488875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-02-02 -> 0-unstable-2026-02-08
+Date: Mon, 09 Feb 2026 21:56:49 +0000
+Message-ID: <488734.c3874080481@nixpkgs.nixlore.dev>
+In-Reply-To: <488734@nixpkgs.nixlore.dev>
+References: <488734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488875/commits/7cbba5779c70c754665bd273a11d18d5b0eaa691
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488734#issuecomment-3874080481
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7cbba5779c70c754665bd273a11d18d5b0eaa691 is a merge and has no patch of its own.]
+@tuxy wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tuxy is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
