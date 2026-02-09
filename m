@@ -1,33 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "ALameLlama" <ALameLlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages_6_19.bcachefs: allow building on kernel 6.19
-Date: Mon, 09 Feb 2026 08:11:36 +0000
-Message-ID: <488641.patch.7401d2cd3343@nixpkgs.nixlore.dev>
-In-Reply-To: <488641@nixpkgs.nixlore.dev>
-References: <488641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lux-cli: 0.25.1 -> 0.25.2
+Date: Mon, 09 Feb 2026 08:11:52 +0000
+Message-ID: <488556.closed.1770624712@nixpkgs.nixlore.dev>
+In-Reply-To: <488556@nixpkgs.nixlore.dev>
+References: <488556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488641/commits/7401d2cd334324754782863affabc8ac387c78d5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488556
+X-GitHub-Login: ALameLlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works.
-
-(cherry picked from commit d64fcec4de522525949023e31a9510f09716bc3b)
----
- pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-index b9b4667a4d99..6889353cec9c 100644
---- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
-@@ -44,6 +44,6 @@ stdenv.mkDerivation {
-       platforms
-       ;
- 
--    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.19");
-+    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "6.20");
-   };
- }
+Closed without merging.
