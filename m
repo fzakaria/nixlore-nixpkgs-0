@@ -1,61 +1,28 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] rke2: update all packages
-Date: Mon, 09 Feb 2026 12:17:09 +0000
-Message-ID: <488679.r3772973063@nixpkgs.nixlore.dev>
-In-Reply-To: <488679@nixpkgs.nixlore.dev>
-References: <488679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] affine: 0.25.7 -> 0.26.2
+Date: Mon, 09 Feb 2026 12:18:12 +0000
+Message-ID: <488677.c3871381658@nixpkgs.nixlore.dev>
+In-Reply-To: <488677@nixpkgs.nixlore.dev>
+References: <488677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488679#pullrequestreview-3772973063
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488677#issuecomment-3871381658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@xiaoxiangmoe wants to merge this PR.
 
-Beat me to it, thanks!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488679 --additional-package nixosTests.rke2.all`
-Commit: `53d9e552e84b1bbbd4498614e8784d6ded79ac65`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- nixosTests.rke2.all.auto-deploy-rke2_1_31
-- nixosTests.rke2.all.configuration-rke2_1_31
-- nixosTests.rke2.all.etcd-rke2_1_31
-- nixosTests.rke2.all.multi-node-rke2_1_31
-- nixosTests.rke2.all.single-node-rke2_1_31
-
-  :white_check_mark: 15 tests built:
-
-- nixosTests.rke2.all.auto-deploy-rke2_1_32
-- nixosTests.rke2.all.auto-deploy-rke2_1_33
-- nixosTests.rke2.all.auto-deploy-rke2_1_34
-- nixosTests.rke2.all.configuration-rke2_1_32
-- nixosTests.rke2.all.configuration-rke2_1_33
-- nixosTests.rke2.all.configuration-rke2_1_34
-- nixosTests.rke2.all.etcd-rke2_1_32
-- nixosTests.rke2.all.etcd-rke2_1_33
-- nixosTests.rke2.all.etcd-rke2_1_34
-- nixosTests.rke2.all.multi-node-rke2_1_32
-- nixosTests.rke2.all.multi-node-rke2_1_33
-- nixosTests.rke2.all.multi-node-rke2_1_34
-- nixosTests.rke2.all.single-node-rke2_1_32
-- nixosTests.rke2.all.single-node-rke2_1_33
-- nixosTests.rke2.all.single-node-rke2_1_34
-
-  :white_check_mark: 3 packages built:
-
-- rke2 (rke2_1_33, rke2_stable)
-- rke2_1_32
-- rke2_1_34 (rke2_latest)
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
