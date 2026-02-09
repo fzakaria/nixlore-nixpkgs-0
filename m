@@ -1,35 +1,33 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "ALameLlama" <ALameLlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_git: 23.0.0-unstable-2026-02-08 -> 23.0.0-unstable-2026-02-15
-Date: Mon, 09 Feb 2026 03:19:42 +0000
-Message-ID: <488577.patch.1504a30022b7@nixpkgs.nixlore.dev>
-In-Reply-To: <488577@nixpkgs.nixlore.dev>
-References: <488577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lux-cli: 0.25.1 -> 0.25.2
+Date: Mon, 09 Feb 2026 03:29:07 +0000
+Message-ID: <488556.c3869086877@nixpkgs.nixlore.dev>
+In-Reply-To: <488556@nixpkgs.nixlore.dev>
+References: <488556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488577/commits/1504a30022b71480f9cdaadba4fb2f3a77b7062b
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488556#issuecomment-3869086877
+X-GitHub-Login: ALameLlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index f0c186d87aae..8f8f9ba037c0 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -28,9 +28,9 @@ let
-     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
-     "22.1.0-rc2".officialRelease.sha256 = "sha256-j0KSuTANrwLh/siEcztSqCYQQDYHmdBCgVCsPsDCQ+I=";
-     "23.0.0-git".gitRelease = {
--      rev = "80f627e6d5f1adedd5747b265f79e2304a200367";
--      rev-version = "23.0.0-unstable-2026-02-08";
--      sha256 = "sha256-4p43Y/yM5nevL9qIJexkMA0QeFrYKcl2mzJqVneaWhQ=";
-+      rev = "23374f95ed1362cfcabcb1a1a95bc81fc58b70b9";
-+      rev-version = "23.0.0-unstable-2026-02-15";
-+      sha256 = "sha256-CbB+5bFRwbz/k7USBD+h3d0FFGMt58lW7lG3tyeEEyQ=";
-     };
-   }
-   // llvmVersions;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488556`
+Commit: `5b9c4e1b9d0e362c6e915480cb8a742fbf193807`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
