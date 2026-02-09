@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abl030" <abl030@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spoofer: 1.4.12 -> 1.4.13
-Date: Mon, 09 Feb 2026 12:42:03 +0000
-Message-ID: <488717.patch.007c8fa33413@nixpkgs.nixlore.dev>
-In-Reply-To: <488717@nixpkgs.nixlore.dev>
-References: <488717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pfsense-mcp: init at 1.0.0
+Date: Mon, 09 Feb 2026 12:42:50 +0000
+Message-ID: <488718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488717/commits/007c8fa33413634f4ba3f3ae7629384e2431088d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488718
+X-GitHub-Login: abl030
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/spoofer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/tools/networking/spoofer/default.nix b/pkgs/tools/networking/spoofer/default.nix
-index 72ff5de2946e..f5520158c93e 100644
---- a/pkgs/tools/networking/spoofer/default.nix
-+++ b/pkgs/tools/networking/spoofer/default.nix
-@@ -17,11 +17,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "spoofer";
--  version = "1.4.12";
-+  version = "1.4.13";
- 
-   src = fetchurl {
-     url = "https://www.caida.org/projects/spoofer/downloads/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3ljCPmazKz0fHer2yN6baFLu425Dsr9ppdjr2Iv5YJ8=";
-+    sha256 = "sha256-n3B2yAckbcm2kyv5QzBGh4nvKa0S/+EbGCxe0eyWG1U=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+[pfsense-mcp](https://github.com/abl030/pfsense-mcp) is an MCP (Model Context Protocol) server for the pfSense REST API v2. It provides **677 tools** covering firewall rules, NAT, VPN (IPsec, WireGuard, OpenVPN), services (DHCP, DNS, HAProxy, BIND, FreeRADIUS, ACME), routing, certificates, users, and diagnostics.
+
+Auto-generated from the official pfSense OpenAPI spec. Designed for AI agents to manage pfSense firewalls via MCP-compatible clients (Claude Code, Claude Desktop, etc).
+
+- **Homepage**: https://github.com/abl030/pfsense-mcp
+- **License**: MIT
+- **Upstream release**: https://github.com/abl030/pfsense-mcp/releases/tag/v1.0.0
+
+## Build verification
+
+Built and tested locally with `nix-build -A pfsense-mcp`. Binary runs successfully.
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] Added myself to `maintainers/maintainer-list.nix`
+- [x] Package builds from `pkgs/by-name/pf/pfsense-mcp/package.nix`
+- [x] `meta.license` matches upstream (MIT)
+- [x] `meta.mainProgram` set
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488718
+base-commit: 4dadbbb8976a6f291c250f6546b55c2651238c2a
