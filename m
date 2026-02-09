@@ -1,17 +1,15 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix CVS on Darwin
-Date: Sun, 08 Feb 2026 07:38:45 +0000
-Message-ID: <469976.r3769114074@nixpkgs.nixlore.dev>
-In-Reply-To: <469976@nixpkgs.nixlore.dev>
-References: <469976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-discord: refactor
+Date: Mon, 09 Feb 2026 08:43:24 +0000
+Message-ID: <469813.c3870183786@nixpkgs.nixlore.dev>
+In-Reply-To: <469813@nixpkgs.nixlore.dev>
+References: <469813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469976#pullrequestreview-3769114074
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469813#issuecomment-3870183786
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lafrenierejm <lafrenierejm@users.noreply.github.com>
+I forgot to add a reference to the documentation
