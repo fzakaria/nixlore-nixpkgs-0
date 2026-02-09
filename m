@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tsidp: 0.0.10 -> 0.0.11
-Date: Mon, 09 Feb 2026 16:31:50 +0000
-Message-ID: <488582.c3872792294@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 16:32:07 +0000
+Message-ID: <488582.c3872793831@nixpkgs.nixlore.dev>
 In-Reply-To: <488582@nixpkgs.nixlore.dev>
 References: <488582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488582#issuecomment-3872792294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488582#issuecomment-3872793831
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
