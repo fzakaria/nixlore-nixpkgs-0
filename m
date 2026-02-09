@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumo: 1.25.0 -> 1.26.0
-Date: Mon, 09 Feb 2026 21:12:03 +0000
-Message-ID: <485196.merged.1770671523@nixpkgs.nixlore.dev>
-In-Reply-To: <485196@nixpkgs.nixlore.dev>
-References: <485196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cygwin.newlib-cygwin: fix build on darwin
+Date: Mon, 09 Feb 2026 22:53:00 +0000
+Message-ID: <485130.r3775804984@nixpkgs.nixlore.dev>
+In-Reply-To: <485130@nixpkgs.nixlore.dev>
+References: <485130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485196
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485130#pullrequestreview-3775804984
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bae301bf4a66224dbe2196f3587715ccdd082ea.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
