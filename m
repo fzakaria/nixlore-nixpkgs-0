@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 309 -> 312
-Date: Mon, 09 Feb 2026 21:32:03 +0000
-Message-ID: <478552.c3873974516@nixpkgs.nixlore.dev>
-In-Reply-To: <478552@nixpkgs.nixlore.dev>
-References: <478552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.desktop_notifications: Add Darwin platforms
+Date: Mon, 09 Feb 2026 22:35:14 +0000
+Message-ID: <478305.r3775753181@nixpkgs.nixlore.dev>
+In-Reply-To: <478305@nixpkgs.nixlore.dev>
+References: <478305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478552#issuecomment-3873974516
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478305#pullrequestreview-3775753181
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/6384
+Reviewed-by: timon-schelling <timon-schelling@users.noreply.github.com>
