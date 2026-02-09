@@ -1,34 +1,41 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/25] mkpasswd: split man output
-Date: Mon, 09 Feb 2026 12:39:26 +0000
-Message-ID: <488714.patch.ee05797c0c8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/25] sudo: split man, doc & dev outputs
+Date: Mon, 09 Feb 2026 12:39:27 +0000
+Message-ID: <488714.patch.c4a1ebe40935@nixpkgs.nixlore.dev>
 In-Reply-To: <488714@nixpkgs.nixlore.dev>
 References: <488714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714/commits/ee05797c0c8c0f15fa8c9efeedb87373c3bef45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714/commits/c4a1ebe40935fb02a15362acaed48ddae653972e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/mkpasswd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/su/sudo/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/security/mkpasswd/default.nix b/pkgs/tools/security/mkpasswd/default.nix
-index 59c9c411af81..9f2e36ed7bd0 100644
---- a/pkgs/tools/security/mkpasswd/default.nix
-+++ b/pkgs/tools/security/mkpasswd/default.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation {
-   buildPhase = "make mkpasswd";
-   installPhase = "make install-mkpasswd";
+diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
+index f916f8d53377..781761698db3 100644
+--- a/pkgs/by-name/su/sudo/package.nix
++++ b/pkgs/by-name/su/sudo/package.nix
+@@ -54,6 +54,18 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-sssd-lib=${sssd}/lib"
+   ];
  
 +  outputs = [
 +    "out"
 +    "man"
++    "doc"
++    "dev"
 +  ];
++  # The default stdenv ./configure flags for some reason cause the upstream's
++  # Makefile to `mkdir /var/db`, which fails in the sandbox. Since we split
++  # only trivial outputs - a single header and documentation, we can safely set
++  # the following:
++  setOutputFlags = false;
 +
-   meta = {
-     homepage = "https://packages.qa.debian.org/w/whois.html";
-     description = "Overfeatured front-end to crypt, from the Debian whois package";
+   postConfigure = ''
+     cat >> pathnames.h <<'EOF'
+       #undef _PATH_MV
