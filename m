@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl-impersonate: 1.4.2 -> 1.4.3
-Date: Mon, 09 Feb 2026 07:36:56 +0000
-Message-ID: <488635.patch.a89202870ac2@nixpkgs.nixlore.dev>
-In-Reply-To: <488635@nixpkgs.nixlore.dev>
-References: <488635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymobiledevice3: 7.4.0 -> 7.5.1
+Date: Mon, 09 Feb 2026 07:37:43 +0000
+Message-ID: <488583.c3869864456@nixpkgs.nixlore.dev>
+In-Reply-To: <488583@nixpkgs.nixlore.dev>
+References: <488583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488635/commits/a89202870ac2b2885ebe8649bd949be999f1ebff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488583#issuecomment-3869864456
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curl-impersonate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
-index ee93a60d52f4..9ff6df7795e8 100644
---- a/pkgs/by-name/cu/curl-impersonate/package.nix
-+++ b/pkgs/by-name/cu/curl-impersonate/package.nix
-@@ -27,7 +27,7 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "curl-impersonate";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "lexiforest";
-     repo = "curl-impersonate";
-     tag = "v${version}";
--    hash = "sha256-c24KaYc0cH6b+92kg02mMtTp7ZVu36LeDpW5xjxuzk4=";
-+    hash = "sha256-HMJqc7eoV8+Dn19mOfWaQsNYtWmFDSYNIJOrWGUlGBw=";
-   };
- 
-   # Disable blanket -Werror to fix build on `gcc-13` related to minor
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488583`
+Commit: [`c3dd735f175c49a73369e2d65f29b79da8041ba9`](https://github.com/NixOS/nixpkgs/commit/c3dd735f175c49a73369e2d65f29b79da8041ba9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3dd735f175c49a73369e2d65f29b79da8041ba9..pull/488583/head))
+Merge: [`49924782d16be70cf6e9eb4a3ce0b823ea2014ab`](https://github.com/NixOS/nixpkgs/commit/49924782d16be70cf6e9eb4a3ce0b823ea2014ab)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21815797559
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python314Packages.pymobiledevice3
+- python314Packages.pymobiledevice3.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python314Packages.pymobiledevice3
+- python314Packages.pymobiledevice3.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python314Packages.pymobiledevice3
+- python314Packages.pymobiledevice3.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.pymobiledevice3
+- python313Packages.pymobiledevice3.dist
+- python314Packages.pymobiledevice3
+- python314Packages.pymobiledevice3.dist
