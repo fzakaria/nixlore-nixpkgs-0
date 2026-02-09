@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fail2ban: split doc output
-Date: Mon, 09 Feb 2026 10:30:05 +0000
-Message-ID: <488322.merged.1770633005@nixpkgs.nixlore.dev>
-In-Reply-To: <488322@nixpkgs.nixlore.dev>
-References: <488322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgdsii: rename from libGDSII
+Date: Mon, 09 Feb 2026 10:34:47 +0000
+Message-ID: <488482.merged.1770633287@nixpkgs.nixlore.dev>
+In-Reply-To: <488482@nixpkgs.nixlore.dev>
+References: <488482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488322
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488482
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4abec3eb253bd3b8bd4965b22632e824832d8168.
+Merged into master as 79ddcb1bcdc0c64c2fc1f6324d2423e8a6f83874.
