@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyside6: Add numpy support
-Date: Mon, 09 Feb 2026 23:40:09 +0000
-Message-ID: <488767.c3874453475@nixpkgs.nixlore.dev>
-In-Reply-To: <488767@nixpkgs.nixlore.dev>
-References: <488767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.24.0 -> 7.24.1
+Date: Mon, 09 Feb 2026 23:40:29 +0000
+Message-ID: <488616.r3775976047@nixpkgs.nixlore.dev>
+In-Reply-To: <488616@nixpkgs.nixlore.dev>
+References: <488616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488767#issuecomment-3874453475
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488616#pullrequestreview-3775976047
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~where does shiboken support `enableNumpy`? i cannot find it https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/shiboken6/default.nix~~
+Approved.
 
-EDIT: didn't read the whole patch
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
