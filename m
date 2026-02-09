@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victorialogs: 1.44.0 -> 1.45.0
-Date: Mon, 09 Feb 2026 19:28:16 +0000
-Message-ID: <488824.reopened.1770665296@nixpkgs.nixlore.dev>
-In-Reply-To: <488824@nixpkgs.nixlore.dev>
-References: <488824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [25.11] mesa: allow rusticl zink to find libvulkan
+Date: Mon, 09 Feb 2026 19:29:49 +0000
+Message-ID: <488777.c3873457493@nixpkgs.nixlore.dev>
+In-Reply-To: <488777@nixpkgs.nixlore.dev>
+References: <488777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488824
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488777#issuecomment-3873457493
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+thanks a lot!
