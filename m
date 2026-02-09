@@ -1,27 +1,17 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
-Date: Mon, 09 Feb 2026 21:26:46 +0000
-Message-ID: <488158.rc2784605547@nixpkgs.nixlore.dev>
-In-Reply-To: <488158.rc2779067239@nixpkgs.nixlore.dev>
-References: <488158@nixpkgs.nixlore.dev> <488158.rc2779067239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_33: 2.33.1 -> 2.33.2
+Date: Mon, 09 Feb 2026 21:27:08 +0000
+Message-ID: <488088.r3775446852@nixpkgs.nixlore.dev>
+In-Reply-To: <488088@nixpkgs.nixlore.dev>
+References: <488088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2784605547
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488088#pullrequestreview-3775446852
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    cargo tauri build --verbose --no-bundle
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 target/release/BMM $out/bin/balatro-mod-manager
-> +    install -Dm644 src-tauri/icons/128x128.png $out/share/icons/hicolor/128x128/apps/balatro-mod-manager.png
+Approved.
 
-Fixed in latest commit
+Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
