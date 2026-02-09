@@ -1,47 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] meta.problems: Custom package problems [RFC127]
-Date: Mon, 09 Feb 2026 14:58:28 +0000
-Message-ID: <478539.c3872236307@nixpkgs.nixlore.dev>
-In-Reply-To: <478539@nixpkgs.nixlore.dev>
-References: <478539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
+Date: Mon, 09 Feb 2026 15:03:10 +0000
+Message-ID: <478109.c3872261735@nixpkgs.nixlore.dev>
+In-Reply-To: <478109@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478539#issuecomment-3872236307
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-3872261735
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I personally would like to see that, or something which aligns the attributes with the NixOS module system assertions/warnings.
+> @aanderse as an [unusual downstream user](https://github.com/finix-community/finix/blob/3c59c762c163a8565d269716fa396f76b8349a18/tests/lib/driver.nix) of the nixos testing system i would love to validate that this change doesn't bring any hard dependencies on `nspawn` - sounds like there is not, but i thought it would be great to verify :)
 
-Noted, but probably better in a follow-up PR to keep the scope of this one smaller.
+With this PR, the test driver gains a dependency on `pkgs.systemd` so that `systemd-nspawn` is available in its runtime `PATH`. The dependency will only be strictly needed if you use `containers.<name>` in your tests.
 
-> Is that intentional?
+So, as long as you only stick to using `nodes.<name>` in your tests, you can replace the `systemd` dependency by something else, e.g. `pkgs.python3Packages.callPackage /path/to/test-driver { systemd = pkgs.hello; }`
 
-Nope. Really the error format needs some tweaking in general imo, it's too big and contains duplicate info. How about this instead:
-```
-error: Package ‘a-0’ in /nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-default.nix:18 has problems:
-- deprecated: Package is deprecated and replaced by b.
-- maintainerless: This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute.
-- removal: Package will be removed.
+**Update:** As depending on `pkgs.systemd` in the test driver will also bring problems for running tests on MacOS, I will revisit this issue and try to remove the dependency on systemd in cases where no `containers` are defined.
 
-See https://nixos.org/manual/nixpkgs/unstable#sec-problems for info. To allow evaluation regardless, use:
-- Nixpkgs import: import nixpkgs { config = <below code>; }
-- NixOS: nixpkgs.config = <below code>;
-- nix-* commands: Put below code in ~/.config/nixpkgs/config.nix
-
-  {
-    problems.handlers = {
-      a.deprecated = "warn"; # or "ignore"
-      a.maintainerless = "warn"; # or "ignore"
-      a.removal = "warn"; # or "ignore"
-    };
-  }
-```
-> What do you imagine the use-case for the unsupported kind being and how would you say it differs from broken?
-
-That's actually a very good point. These have very different notions:
-- Unsupported: Not supposed to work, fix upstream
-- Broken: Supposed to work according to upstream, fix the Nix side
-
-We'd want to use both of these for CUDA
+**Update to the update:** As of 7156306f4536cbcb21bea8da995ddf426dc86e2a the dependency on systemd is removed if no containers are used.
