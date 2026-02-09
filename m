@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 6.12 -> 6.18
-Date: Mon, 09 Feb 2026 12:37:23 +0000
-Message-ID: <485549.merged.1770640643@nixpkgs.nixlore.dev>
-In-Reply-To: <485549@nixpkgs.nixlore.dev>
-References: <485549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruqola: 2.5.3 -> 2.6.1
+Date: Mon, 09 Feb 2026 13:50:53 +0000
+Message-ID: <485224.c3871846573@nixpkgs.nixlore.dev>
+In-Reply-To: <485224@nixpkgs.nixlore.dev>
+References: <485224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485549
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485224#issuecomment-3871846573
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 9192c8cac2174be8703aea81bcfc685604460d18.
+@NixOS/nixpkgs-merge-bot merge
