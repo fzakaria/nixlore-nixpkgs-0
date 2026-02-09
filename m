@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchItchIo: init
-Date: Sat, 07 Feb 2026 01:47:53 +0000
-Message-ID: <470088.c3863316754@nixpkgs.nixlore.dev>
-In-Reply-To: <470088@nixpkgs.nixlore.dev>
-References: <470088@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic: missing panel icons
+Date: Mon, 09 Feb 2026 07:21:26 +0000
+Message-ID: <470057.c3869803193@nixpkgs.nixlore.dev>
+In-Reply-To: <470057@nixpkgs.nixlore.dev>
+References: <470057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470088#issuecomment-3863316754
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470057#issuecomment-3869803193
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it turns out that it is much more complicated for payed games. I am sorry about not having tested payed games before opening this PR. Anyway now it should work.
+This should be resolved by now by https://github.com/pop-os/cosmic-applets/pull/1261
