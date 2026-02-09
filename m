@@ -1,54 +1,39 @@
-From: "Necoro" <Necoro@users.noreply.github.com>
+From: =?utf-8?q?Ren=C3=A9_Neumann?= <necoro@necoro.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperless-ngx: Remove unpaper as a direct dependency
-Date: Mon, 09 Feb 2026 23:06:20 +0000
-Message-ID: <488893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperless-ngx: Remove unpaper as a direct dependency
+Date: Mon, 09 Feb 2026 23:06:21 +0000
+Message-ID: <488893.patch.5c94a556d58e@nixpkgs.nixlore.dev>
+In-Reply-To: <488893@nixpkgs.nixlore.dev>
+References: <488893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488893/commits/5c94a556d58e961c63b9af7b9b911966550aa64b
 X-GitHub-Login: Necoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unpaper as a direct dependency. It is only an indirect dependency via ocrmypdf.
-
-The setup guide over at paperless-ngx is a bit muddy, because they always explicitly install unpaper but also say "as a dependency for ocrmypdf".
-
-There is no direct gain but it removes the chance to become a dangling, unneeded dependency in the future.
-
-Noted by @dotlambda in https://github.com/NixOS/nixpkgs/pull/488736#issuecomment-3872881636
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It is only an indirect dependency via ocrmypdf.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488893
-base-commit: 114448e7e26c93b812b960fd0473e76469ab6cd5
+ pkgs/by-name/pa/paperless-ngx/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index 252e7a0bc612..0b083ecfeec6 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -16,7 +16,6 @@
+   pngquant,
+   qpdf,
+   tesseract5,
+-  unpaper,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   pnpm,
+@@ -69,7 +68,6 @@ let
+     pngquant
+     qpdf
+     tesseract5
+-    unpaper
+     poppler-utils
+   ];
+ 
