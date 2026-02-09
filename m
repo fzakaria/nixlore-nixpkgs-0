@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocamlPackages.mdx: bad interaction with logs.lwt
-Date: Mon, 09 Feb 2026 12:46:54 +0000
-Message-ID: <488715.c3871508894@nixpkgs.nixlore.dev>
-In-Reply-To: <488715@nixpkgs.nixlore.dev>
-References: <488715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo: always include major version in package name
+Date: Mon, 09 Feb 2026 12:47:08 +0000
+Message-ID: <488713.r3773104170@nixpkgs.nixlore.dev>
+In-Reply-To: <488713@nixpkgs.nixlore.dev>
+References: <488713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488715#issuecomment-3871508894
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488713#pullrequestreview-3773104170
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What if you replace `mdx` by `mdx.bin`?
+Approved.
+
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>
