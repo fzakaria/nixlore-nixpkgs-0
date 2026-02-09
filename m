@@ -1,84 +1,48 @@
-From: "Vitor Pavan" <vipavani@hotmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] n8n-nodes-evolution-api: init 1.0.4
-Date: Mon, 09 Feb 2026 21:25:29 +0000
-Message-ID: <488859.patch.7acd9b4f4db7@nixpkgs.nixlore.dev>
-In-Reply-To: <488859@nixpkgs.nixlore.dev>
-References: <488859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cachecontrol: unpin uv-build
+Date: Mon, 09 Feb 2026 21:27:02 +0000
+Message-ID: <488860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488859/commits/7acd9b4f4db7d70296bda3f6fd78f35e933cb982
-X-GitHub-Login: vitorpavani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488860
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../n8/n8n-nodes-evolution-api/package.nix    | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
+This fixes the build on staging-next.
 
-diff --git a/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix b/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
-new file mode 100644
-index 000000000000..06360a9a03f4
---- /dev/null
-+++ b/pkgs/by-name/n8/n8n-nodes-evolution-api/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  nodejs,
-+  pnpm_9,
-+  pnpmConfigHook,
-+  nix-update-script,
-+  n8n,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "n8n-nodes-evolution-api";
-+  version = "1.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "oriondesign2015";
-+    repo = "n8n-nodes-evolution-api";
-+    rev = "9b42ef43ba408c109666ec4e09a2e5622ad2d016";
-+    hash = "sha256-u9Ps+p5ZX8o65y/dxtz3nmrSXO9MS1Rk1BylzmyR8C0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpmConfigHook
-+    pnpm_9
-+  ];
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    pnpm = pnpm_9;
-+    fetcherVersion = 3;
-+    hash = "sha256-hMjWFjDhc61HGkQOG/q2EU8pPShUhtHSTe+6wUAa5M4=";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    pnpm run build
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/lib/node_modules/n8n-nodes-evolution-api
-+    cp -r dist package.json $out/lib/node_modules/n8n-nodes-evolution-api/
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    inherit (n8n.meta) platforms;
-+    description = "Evolution API hub for WhatsApp integration with n8n";
-+    homepage = "https://github.com/oriondesign2015/n8n-nodes-evolution-api";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ vitorpavani ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488860
+base-commit: 9e0136fca69db9c03dd616c203947b42a9d8c9e7
