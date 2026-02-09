@@ -1,15 +1,27 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "ErmitaVulpe" <ErmitaVulpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.12.2 -> 4.12.3
-Date: Mon, 09 Feb 2026 19:38:07 +0000
-Message-ID: <488580.closed.1770665887@nixpkgs.nixlore.dev>
-In-Reply-To: <488580@nixpkgs.nixlore.dev>
-References: <488580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.12.1
+Date: Mon, 09 Feb 2026 19:40:00 +0000
+Message-ID: <488785.rc2784203762@nixpkgs.nixlore.dev>
+In-Reply-To: <488785.rc2783596345@nixpkgs.nixlore.dev>
+References: <488785@nixpkgs.nixlore.dev> <488785.rc2783596345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488580
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488785#discussion_r2784203762
+X-GitHub-Login: ErmitaVulpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "surge";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-FRuVgj0GXLfvy7Dj272XQO6cs2D8ePQ/PcGMZNUaxfo=";
+> +  };
+> +
+> +  vendorHash = "sha256-IGVt/HanZHglYSZ8WASrzqvTZZtK/bJpJzXNVqSqUfE=";
+> +
+> +  # tests are mostly stress-tests
+
+Done
