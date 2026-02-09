@@ -1,15 +1,19 @@
-From: "fallenbagel" <fallenbagel@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyseerr: rename jellyseerr to seerr
-Date: Fri, 06 Feb 2026 17:09:02 +0000
-Message-ID: <450093.c3861610673@nixpkgs.nixlore.dev>
-In-Reply-To: <450093@nixpkgs.nixlore.dev>
-References: <450093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: init at 1.1.12; maintainers: add v3rm1n0
+Date: Mon, 09 Feb 2026 18:48:20 +0000
+Message-ID: <450455.r3774824860@nixpkgs.nixlore.dev>
+In-Reply-To: <450455@nixpkgs.nixlore.dev>
+References: <450455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450093#issuecomment-3861610673
-X-GitHub-Login: fallenbagel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450455#pullrequestreview-3774824860
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@camillemndn Hi! Jellyseerr creator/maintainor and now member of Seerr core team here :wave:. Do you intend to maintain seerr's nixpkg still? As I would like to maintain it as well
+Approved.
+
+Tested via nix run on my end. Looks clean!
+
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
