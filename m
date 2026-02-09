@@ -1,61 +1,55 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] d2: fix missing playwright dependencies
-Date: Mon, 09 Feb 2026 13:10:37 +0000
-Message-ID: <488723.patch.e69cbb5feaf2@nixpkgs.nixlore.dev>
-In-Reply-To: <488723@nixpkgs.nixlore.dev>
-References: <488723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanata: 1.10.1 -> 1.11.0
+Date: Mon, 09 Feb 2026 13:12:40 +0000
+Message-ID: <488617.c3871627504@nixpkgs.nixlore.dev>
+In-Reply-To: <488617@nixpkgs.nixlore.dev>
+References: <488617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488723/commits/e69cbb5feaf2e46bc1efa3850be1dffe2d92a7cc
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488617#issuecomment-3871627504
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/d2/d2/package.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
-index a082aea94973..62b5ac36525b 100644
---- a/pkgs/by-name/d2/d2/package.nix
-+++ b/pkgs/by-name/d2/d2/package.nix
-@@ -6,6 +6,9 @@
-   git,
-   testers,
-   d2,
-+  libgbm,
-+  makeWrapper,
-+  playwright-driver,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -29,13 +32,25 @@ buildGoModule (finalAttrs: {
-     "-X oss.terrastruct.com/d2/lib/version.Version=v${finalAttrs.version}"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    libgbm
-+    playwright-driver.browsers
-+  ];
-+
-+  nativeCheckInputs = [ git ];
- 
-   postInstall = ''
-     installManPage ci/release/template/man/d2.1
--  '';
- 
--  nativeCheckInputs = [ git ];
-+      # Wrap the d2 executable to set LD_LIBRARY_PATH for Playwright
-+      wrapProgram $out/bin/d2 \
-+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.buildInputs}
-+  '';
- 
-   preCheck = ''
-     # See https://github.com/terrastruct/d2/blob/master/docs/CONTRIBUTING.md#running-tests.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488617`
+Commit: [`e911d239d99893b1b17225f0dfd2a8109d0a16c4`](https://github.com/NixOS/nixpkgs/commit/e911d239d99893b1b17225f0dfd2a8109d0a16c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e911d239d99893b1b17225f0dfd2a8109d0a16c4..pull/488617/head))
+Merge: [`bc28f4d58f5dd9cbd4da88517a988758e24a791e`](https://github.com/NixOS/nixpkgs/commit/bc28f4d58f5dd9cbd4da88517a988758e24a791e)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816432714
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kanata
+- kanata-with-cmd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kanata
+- kanata-with-cmd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kanata
+- kanata-with-cmd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kanata
+- kanata-with-cmd
