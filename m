@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mochi: 1.18.11 -> 1.20.10; unbreak
-Date: Mon, 09 Feb 2026 21:08:16 +0000
-Message-ID: <488050.merged.1770671296@nixpkgs.nixlore.dev>
-In-Reply-To: <488050@nixpkgs.nixlore.dev>
-References: <488050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-monitoring: 2.29.0 -> 2.29.1
+Date: Mon, 09 Feb 2026 21:12:57 +0000
+Message-ID: <487752.r3775395116@nixpkgs.nixlore.dev>
+In-Reply-To: <487752@nixpkgs.nixlore.dev>
+References: <487752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488050
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487752#pullrequestreview-3775395116
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 883e08e3b778773a0c632e40a4dbf966cd0ee3f4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
