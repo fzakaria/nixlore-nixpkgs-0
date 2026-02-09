@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webdavclient3: 3.14.6 -> 3.14.7
-Date: Mon, 09 Feb 2026 22:09:49 +0000
-Message-ID: <488216.r3775651821@nixpkgs.nixlore.dev>
-In-Reply-To: <488216@nixpkgs.nixlore.dev>
-References: <488216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.x-transformers: 2.14.2 -> 2.16.0
+Date: Mon, 09 Feb 2026 22:10:52 +0000
+Message-ID: <488225.r3775656301@nixpkgs.nixlore.dev>
+In-Reply-To: <488225@nixpkgs.nixlore.dev>
+References: <488225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488216#pullrequestreview-3775651821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488225#pullrequestreview-3775656301
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
