@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ci: module maintainer review requests; nixos/modules: init `meta.teams`
-Date: Mon, 09 Feb 2026 21:20:04 +0000
-Message-ID: <488014.rc2784582203@nixpkgs.nixlore.dev>
-In-Reply-To: <488014.rc2783416384@nixpkgs.nixlore.dev>
-References: <488014@nixpkgs.nixlore.dev> <488014.rc2783416384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.10 -> 1.10.2
+Date: Mon, 09 Feb 2026 21:20:19 +0000
+Message-ID: <487636.r3775423437@nixpkgs.nixlore.dev>
+In-Reply-To: <487636@nixpkgs.nixlore.dev>
+References: <487636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488014#discussion_r2784582203
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487636#pullrequestreview-3775423437
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-> @@ -13,6 +13,17 @@ let
-> [...]
->    };
->  
-> +  nixpkgsRoot = toString ../../.. + "/";
-> +  stripNixpkgsRootFromKeys = lib.mapAttrs' (
-> +    file: value: lib.nameValuePair (lib.removePrefix nixpkgsRoot file) value
-> +  );
-> +
-> +  moduleMeta = (pkgs.nixos { }).config.meta;
+Approved.
 
-Probably better for a separate PR, doesn't need to be part of this one
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
