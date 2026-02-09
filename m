@@ -1,17 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vitorpavani" <vitorpavani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] applyPatches: to extendMkDerivation, fix meta.position
-Date: Mon, 09 Feb 2026 21:28:04 +0000
-Message-ID: <488861.c3873958753@nixpkgs.nixlore.dev>
-In-Reply-To: <488861@nixpkgs.nixlore.dev>
-References: <488861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] n8n-nodes-evolution-api: init at 1.0.4
+Date: Mon, 09 Feb 2026 21:30:28 +0000
+Message-ID: <488859.c3873968070@nixpkgs.nixlore.dev>
+In-Reply-To: <488859@nixpkgs.nixlore.dev>
+References: <488859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488861#issuecomment-3873958753
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488859#issuecomment-3873968070
+X-GitHub-Login: vitorpavani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may have to hit staging. Shall see. 
+## `nixpkgs-review` result
 
-Edit: nope :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488859`
+Commit: `7acd9b4f4db7d70296bda3f6fd78f35e933cb982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n-nodes-evolution-api
