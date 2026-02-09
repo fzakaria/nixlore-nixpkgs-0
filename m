@@ -1,197 +1,74 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "cmskog" <cmskog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbutil: migrate to by-name, use python3Packages instead of python310Packages
-Date: Mon, 09 Feb 2026 20:02:46 +0000
-Message-ID: <488835.patch.769e3e8c9f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <488835@nixpkgs.nixlore.dev>
-References: <488835@nixpkgs.nixlore.dev>
+Subject: Build failure: ly
+Date: Mon, 09 Feb 2026 20:04:25 +0000
+Message-ID: <488836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488835/commits/769e3e8c9f1cfe4f5a5def71310549d6c607d045
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488836
+X-GitHub-Login: cmskog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mbutil/default.nix     | 36 ------------------
- .../misc/mbutil/migrate_to_pytest.patch       | 30 ---------------
- .../by-name/mb/mbutil/migrate_to_pytest.patch | 30 +++++++++++++++
- pkgs/by-name/mb/mbutil/package.nix            | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 68 insertions(+), 68 deletions(-)
- delete mode 100644 pkgs/applications/misc/mbutil/default.nix
- delete mode 100644 pkgs/applications/misc/mbutil/migrate_to_pytest.patch
- create mode 100644 pkgs/by-name/mb/mbutil/migrate_to_pytest.patch
- create mode 100644 pkgs/by-name/mb/mbutil/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/misc/mbutil/default.nix b/pkgs/applications/misc/mbutil/default.nix
-deleted file mode 100644
-index 7540b915839f..000000000000
---- a/pkgs/applications/misc/mbutil/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  buildPythonApplication,
--  fetchFromGitHub,
--  setuptools,
--  pytestCheckHook,
--}:
--
--buildPythonApplication rec {
--  pname = "mbutil";
--  version = "0.3.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "mapbox";
--    repo = "mbutil";
--    tag = "v${version}";
--    hash = "sha256-vxAF49NluEI/cZMUv1dlQBpUh1jfZ6KUVkYAmFAWphk=";
--  };
--
--  patches = [ ./migrate_to_pytest.patch ];
--
--  build-system = [ setuptools ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--  enabledTestPaths = [ "test/test.py" ];
--
--  meta = {
--    description = "Importer and exporter for MBTiles";
--    mainProgram = "mb-util";
--    homepage = "https://github.com/mapbox/mbutil";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ sikmir ];
--  };
--}
-diff --git a/pkgs/applications/misc/mbutil/migrate_to_pytest.patch b/pkgs/applications/misc/mbutil/migrate_to_pytest.patch
-deleted file mode 100644
-index dd47f777b928..000000000000
---- a/pkgs/applications/misc/mbutil/migrate_to_pytest.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--diff --git a/test/test.py b/test/test.py
--index e02e259..1452fda 100644
----- a/test/test.py
--+++ b/test/test.py
--@@ -1,13 +1,24 @@
-- import os, shutil
-- import sys
-- import json
---from nose import with_setup
-- from mbutil import mbtiles_to_disk, disk_to_mbtiles
-- 
-- def clear_data():
--     try: shutil.rmtree('test/output')
--     except Exception: pass
-- 
--+
--+def with_setup(setup_func, teardown_func):
--+    def wrapper(func):
--+        def wrapped(*args, **kwargs):
--+            setup_func()
--+            func(*args, **kwargs)
--+            teardown_func()
--+
--+        return wrapped
--+    return wrapper
--+
--+
-- @with_setup(clear_data, clear_data)
-- def test_mbtiles_to_disk():
--     mbtiles_to_disk('test/data/one_tile.mbtiles', 'test/output')
-diff --git a/pkgs/by-name/mb/mbutil/migrate_to_pytest.patch b/pkgs/by-name/mb/mbutil/migrate_to_pytest.patch
-new file mode 100644
-index 000000000000..dd47f777b928
---- /dev/null
-+++ b/pkgs/by-name/mb/mbutil/migrate_to_pytest.patch
-@@ -0,0 +1,30 @@
-+diff --git a/test/test.py b/test/test.py
-+index e02e259..1452fda 100644
-+--- a/test/test.py
-++++ b/test/test.py
-+@@ -1,13 +1,24 @@
-+ import os, shutil
-+ import sys
-+ import json
-+-from nose import with_setup
-+ from mbutil import mbtiles_to_disk, disk_to_mbtiles
-+ 
-+ def clear_data():
-+     try: shutil.rmtree('test/output')
-+     except Exception: pass
-+ 
-++
-++def with_setup(setup_func, teardown_func):
-++    def wrapper(func):
-++        def wrapped(*args, **kwargs):
-++            setup_func()
-++            func(*args, **kwargs)
-++            teardown_func()
-++
-++        return wrapped
-++    return wrapper
-++
-++
-+ @with_setup(clear_data, clear_data)
-+ def test_mbtiles_to_disk():
-+     mbtiles_to_disk('test/data/one_tile.mbtiles', 'test/output')
-diff --git a/pkgs/by-name/mb/mbutil/package.nix b/pkgs/by-name/mb/mbutil/package.nix
-new file mode 100644
-index 000000000000..704d52a382b9
---- /dev/null
-+++ b/pkgs/by-name/mb/mbutil/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "mbutil";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mapbox";
-+    repo = "mbutil";
-+    tag = "v${version}";
-+    hash = "sha256-vxAF49NluEI/cZMUv1dlQBpUh1jfZ6KUVkYAmFAWphk=";
-+  };
-+
-+  patches = [ ./migrate_to_pytest.patch ];
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
-+  enabledTestPaths = [ "test/test.py" ];
-+  disabledTests = [
-+    # sqlite3.OperationalError: database is locked
-+    "test_utf8grid_disk_to_mbtiles"
-+  ];
-+
-+  meta = {
-+    description = "Importer and exporter for MBTiles";
-+    mainProgram = "mb-util";
-+    homepage = "https://github.com/mapbox/mbutil";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a8afd246a4e..feb82f0c88ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2991,8 +2991,6 @@ with pkgs;
- 
-   marimo = with python3Packages; toPythonApplication marimo;
- 
--  mbutil = python310Packages.callPackage ../applications/misc/mbutil { };
--
-   mcstatus = with python3Packages; toPythonApplication mcstatus;
- 
-   miniupnpd = callPackage ../tools/networking/miniupnpd { };
+- Unstable (26.05)
+
+### Steps to reproduce
+
+Build under nixos-unstable d6c71932130818840fc8fe9509cf50be8c64634f
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+In the postPatch function this link command is run "ln -s /nix/store/qzrbq6rhhgsgdad8a0aamjf96j8x39zs-zig-packages $ZIG_GLOBAL_CACHE_DIR/p".
+However, ZIG_GLOBAL_CACHE_DIR env is not set so the command fails with trying to link to the "/p" path.
+In one of the the commits(e20232eab6909f5218da6c8919d155538cca25fb) up to d6c71932130818840fc8fe9509cf50be8c64634f, ZIG_GLOBAL_CACHE_DIR setup is moved configurePhase.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.68, NixOS, 26.05 (Yarara), 26.05pre940249.00c21e4c93d9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.3`
+ - channels(root): `"musnix, nixos"`
+ - nixpkgs: `/nix/store/ddk3kn70m23phndxmw213bp1l9rsx35z-nixos/nixos`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488836
