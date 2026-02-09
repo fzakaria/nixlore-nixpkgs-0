@@ -1,51 +1,33 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.imap: 1.0.2 -> 1.0.3
-Date: Mon, 09 Feb 2026 11:32:14 +0000
-Message-ID: <488697.patch.697b67cfc778@nixpkgs.nixlore.dev>
-In-Reply-To: <488697@nixpkgs.nixlore.dev>
-References: <488697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] dovecot: init at 2.4.2, nixos/dovecot: support 2.4
+Date: Mon, 09 Feb 2026 11:33:14 +0000
+Message-ID: <488676.rc2782134954@nixpkgs.nixlore.dev>
+In-Reply-To: <488676.patch.6d6bf79009c0@nixpkgs.nixlore.dev>
+References: <488676@nixpkgs.nixlore.dev> <488676.patch.6d6bf79009c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488697/commits/697b67cfc778422c852a50bec9f4f48f07ea55be
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488676#discussion_r2782134954
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d958e43f855e1be15de96b2a5ee109cd730f9bcd)
----
- pkgs/development/php-packages/imap/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -105,107 +114,207 @@ let
+> [...]
+> +        '')
+> +
+> +        # General plugin settings:
+> +        # - sieve is mostly generated here, refer to `pluginSettings` to follow
+> +        # the control flow.
+> +        (concatMapAttrsStringSep "\n" (key: value: ''
+> +          ${key} = ${value}
+> +        '') cfg.pluginSettings)
 
-diff --git a/pkgs/development/php-packages/imap/default.nix b/pkgs/development/php-packages/imap/default.nix
-index b37e6e6c6b28..522e751dfd56 100644
---- a/pkgs/development/php-packages/imap/default.nix
-+++ b/pkgs/development/php-packages/imap/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- let
--  version = "1.0.2";
-+  version = "1.0.3";
- in
- buildPecl {
-   inherit version;
-@@ -22,17 +22,9 @@ buildPecl {
-     owner = "php";
-     repo = "pecl-mail-imap";
-     rev = version;
--    hash = "sha256-QVeimxm3rfWMvMpSgadhMKd24yPdDGVuhXIOs8668do=";
-+    hash = "sha256-eDrznw5OtQXJZa7dR9roUiJyINXFZI5qmS+cyoaGHnk=";
-   };
- 
--  patches = [
--    # Fix compilation with PHP 8.4.
--    (fetchpatch {
--      url = "https://github.com/php/pecl-mail-imap/commit/4fc9970a29c205ec328f36edc8c119c158129324.patch";
--      hash = "sha256-MxEaEe4YVeP7W5gDSNJb0thwAhxDj/yRr3qvjlJjRL4=";
--    })
--  ];
--
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
+This fails the test with:
+
+```
+doveconf: Fatal: Error in configuration file /etc/dovecot/dovecot.conf line 39: sieve_extensions: Unknown setting: sieve_extensions
+```
+
+And the test will pass if this is removed.
