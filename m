@@ -1,34 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.Gifcurry: 3.0.0.1 -> 6.0.1.0, unbroken
-Date: Mon, 09 Feb 2026 05:11:03 +0000
-Message-ID: <488237.rc2780629671@nixpkgs.nixlore.dev>
-In-Reply-To: <488237.patch.5873fb22aafa@nixpkgs.nixlore.dev>
-References: <488237@nixpkgs.nixlore.dev> <488237.patch.5873fb22aafa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 2.234.0 -> 2.237.0
+Date: Mon, 09 Feb 2026 05:16:39 +0000
+Message-ID: <488464.c3869375878@nixpkgs.nixlore.dev>
+In-Reply-To: <488464@nixpkgs.nixlore.dev>
+References: <488464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488237#discussion_r2780629671
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488464#issuecomment-3869375878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/gifcurry/default.nix b/pkgs/development/haskell-modules/gifcurry/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +    ];
-> +  };
-> +
-> +  gstPluginsGood = gst_all_1.gst-plugins-good.override {
-> +    gtkSupport = true;
-> +  };
-> +
-> +  base = haskellPackages.callCabal2nix "gifcurry" src { };
+@Moraxyc wants to merge this PR.
 
-> I can build it locally but github actions failed
-> ```
-> nix build .#haskellPackages.Gifcurry
-> ```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages.
 
-This is because `callCabal2nix` is IFD.  Nixpkgs does not allow IFD and builds pkgs with `--option allow-import-from-derivation false`.
-
-FYI, you can change `src`, add patches and (almost?) anything via `overrideCabal` or its thin-wrappers.  No need to use `overrideCabal`, I guess.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
