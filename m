@@ -1,55 +1,49 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fish: add `ignoredCompletionPackages` option
-Date: Mon, 09 Feb 2026 21:40:11 +0000
-Message-ID: <488867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fish: add `ignoredCompletionPackages` option
+Date: Mon, 09 Feb 2026 21:40:12 +0000
+Message-ID: <488867.patch.bed59deb96b6@nixpkgs.nixlore.dev>
+In-Reply-To: <488867@nixpkgs.nixlore.dev>
+References: <488867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488867/commits/bed59deb96b62eb02cc5a0c543360e966fc10594
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When testing some recent man cache improvements, I noticed that generating zero completions for the NixOS configuration reference man page is actually pretty slow.
-
-An alternative to this which probably makes more sense overall is to reduce this and `extraCompletionPackages` into a single `completionPackages` option that defaults to `environment.systemPackages`.
-
-Thoughts?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-cc @SigmaSquadron @diniamo
+ nixos/modules/programs/fish.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/488867
-base-commit: 0677a3a195c59339f87f23f1fde65a40a3cef963
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 1031a0bd8dc0..7ec8a4c256f4 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -86,6 +86,15 @@ in
+         '';
+       };
+ 
++      ignoredCompletionPackages = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
++        default = [ ];
++        example = lib.literalExpression "[ config.system.build.manual.nixos-configuration-reference-manpage ]";
++        description = ''
++          Packages to ignore when generateing completions, if {option}`programs.fish.generateCompletions` is enabled.
++        '';
++      };
++
+       vendor.config.enable = lib.mkOption {
+         type = lib.types.bool;
+         default = true;
+@@ -304,7 +313,9 @@ in
+           pkgs.buildEnv {
+             name = "system_fish-completions";
+             ignoreCollisions = true;
+-            paths = map generateCompletions (config.environment.systemPackages ++ cfg.extraCompletionPackages);
++            paths = map generateCompletions (
++              lib.subtractLists cfg.ignoredCompletionPackages (cfge.systemPackages ++ cfg.extraCompletionPackages)
++            );
+           };
+       })
+ 
