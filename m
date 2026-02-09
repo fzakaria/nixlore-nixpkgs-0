@@ -1,56 +1,27 @@
-From: "Benjamin Sparks" <b.sparks@alugha.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nlopt: optional build docs
-Date: Mon, 09 Feb 2026 23:33:18 +0000
-Message-ID: <488899.patch.5695f82fec76@nixpkgs.nixlore.dev>
-In-Reply-To: <488899@nixpkgs.nixlore.dev>
-References: <488899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.93.0 -> 3.93.1
+Date: Mon, 09 Feb 2026 23:34:32 +0000
+Message-ID: <488896.c3874435684@nixpkgs.nixlore.dev>
+In-Reply-To: <488896@nixpkgs.nixlore.dev>
+References: <488896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488899/commits/5695f82fec767a257015c2f567a994b21ed5c953
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488896#issuecomment-3874435684
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for building pkgsStatic.nlopt on darwin, which
-previously failed due to static python3.13.11 being broken on darwin
----
- pkgs/by-name/nl/nlopt/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nl/nlopt/package.nix b/pkgs/by-name/nl/nlopt/package.nix
-index 9891ad4dc5dd..17cd33778114 100644
---- a/pkgs/by-name/nl/nlopt/package.nix
-+++ b/pkgs/by-name/nl/nlopt/package.nix
-@@ -19,6 +19,10 @@
-   swig,
-   # Optionally exclude Luksan solvers to allow licensing under MIT
-   withoutLuksanSolvers ? false,
-+
-+  # Builds docs on-demand
-+  withDocs ? false,
-+
-   # Build static on-demand
-   withStatic ? stdenv.hostPlatform.isStatic,
- 
-@@ -46,10 +50,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-i+Cd2VLMbI4PUSXennR8jgF+/ZkzKX9WkVTPtayr8vs=";
-   };
- 
--  outputs = [
--    "out"
--    "doc"
--  ];
-+  outputs = [ "out" ] ++ lib.optional withDocs "doc";
- 
-   postPatch = ''
-     substituteInPlace nlopt.pc.in \
-@@ -93,7 +94,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     lib.cmakeFeature "Python_EXECUTABLE" "${buildPythonBindingsEnv.interpreter}"
-   );
- 
--  postBuild = ''
-+  postBuild = lib.optionalString withDocs ''
-     ${buildDocsEnv.interpreter} -m mkdocs build \
-       --config-file ../mkdocs.yml \
-       --site-dir $doc \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488896`
+Commit: `127a8b8bafbe2a8886bf11ce07b9c68955156753`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trufflehog
