@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versatiles: 3.4.0 -> 3.5.0
-Date: Mon, 09 Feb 2026 17:51:18 +0000
-Message-ID: <488809.patch.5994329a67e2@nixpkgs.nixlore.dev>
-In-Reply-To: <488809@nixpkgs.nixlore.dev>
-References: <488809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.39.3 -> 0.41.0
+Date: Mon, 09 Feb 2026 17:52:30 +0000
+Message-ID: <488801.c3873085974@nixpkgs.nixlore.dev>
+In-Reply-To: <488801@nixpkgs.nixlore.dev>
+References: <488801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488809/commits/5994329a67e2dd8ebb249889dd5655739e27b413
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488801#issuecomment-3873085974
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/versatiles/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
-index dec452551203..95aa9ae31cc6 100644
---- a/pkgs/by-name/ve/versatiles/package.nix
-+++ b/pkgs/by-name/ve/versatiles/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "versatiles";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "versatiles-org";
-     repo = "versatiles-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9mguuYR8sc+WpF9Jl+1O3iLkx+0jQxbckw8dUVPL3S4=";
-+    hash = "sha256-bxrx+gjJbOzDvD6/Ov3vGCvDL6x5/tEo1+qFIWl7tTI=";
-   };
- 
--  cargoHash = "sha256-/2gQib4ui7OG0DC+gk+kpNBNznCIcm9XuY0QasIi3Mg=";
-+  cargoHash = "sha256-SN1+ujgaS/lfN/CyTOVwDft8MypdYfnz1LiJE7FtQ2s=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488801`
+Commit: [`c4f0683f29b0f06506c06bf6fc57440514c76cb4`](https://github.com/NixOS/nixpkgs/commit/c4f0683f29b0f06506c06bf6fc57440514c76cb4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4f0683f29b0f06506c06bf6fc57440514c76cb4..pull/488801/head))
+Merge: [`f7a92db49a47a30de9c4b6057eb79a3698b9cae7`](https://github.com/NixOS/nixpkgs/commit/f7a92db49a47a30de9c4b6057eb79a3698b9cae7)
+
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/21834682040
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- crush
