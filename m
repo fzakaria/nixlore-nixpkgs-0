@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.thermopro-ble: 1.1.2 -> 1.1.3
-Date: Mon, 09 Feb 2026 04:14:22 +0000
-Message-ID: <488584.patch.a854537a612e@nixpkgs.nixlore.dev>
-In-Reply-To: <488584@nixpkgs.nixlore.dev>
-References: <488584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hmcl: support wayland for game instances
+Date: Mon, 09 Feb 2026 04:16:53 +0000
+Message-ID: <488585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488584/commits/a854537a612e5573415582e045e2c82b560a119d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488585
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/thermopro-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR improves Wayland support for HMCL by replacing `glfw` with `glfw3-minecraft` and injecting the necessary `JAVA_TOOL_OPTIONS` to force LWJGL to use the system's GLFW library when running on a Wayland session. This allows Minecraft instances to run natively on Wayland, improving performance and input handling.
 
-diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
-index bf29fabcdf17..83c6b11858f1 100644
---- a/pkgs/development/python-modules/thermopro-ble/default.nix
-+++ b/pkgs/development/python-modules/thermopro-ble/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "thermopro-ble";
--  version = "1.1.2";
-+  version = "1.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "thermopro-ble";
-     tag = "v${version}";
--    hash = "sha256-xn6scfK2nz2AU4DkUOVj3drku0hOzZSgeBiBudnH2bU=";
-+    hash = "sha256-LyFA/O7nsmbg8KxT07Z0l+GEnTWF/IG0ykIN/8FK8Es=";
-   };
- 
-   build-system = [ poetry-core ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488585
+base-commit: 279fa8a4bc2f79f255d406ab24929b1e9fd1821d
