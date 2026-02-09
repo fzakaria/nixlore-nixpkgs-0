@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odiff: verified to work on darwin
-Date: Mon, 09 Feb 2026 02:43:38 +0000
-Message-ID: <488512.r3770924748@nixpkgs.nixlore.dev>
-In-Reply-To: <488512@nixpkgs.nixlore.dev>
-References: <488512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfakexinerama: rename from libfakeXinerama
+Date: Mon, 09 Feb 2026 02:45:12 +0000
+Message-ID: <488483.c3868989302@nixpkgs.nixlore.dev>
+In-Reply-To: <488483@nixpkgs.nixlore.dev>
+References: <488483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488512#pullrequestreview-3770924748
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488483#issuecomment-3868989302
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-a common pattern in other files is `with lib.platforms; linux ++ darwin;` but this is also good and don't feel the need to change it. just wanted to put it out there
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I think the xpraWithNvenc build failure is unrelated.
+However when trying to reproduce the failure outside of `nixpkgs-review` i ran into
+`cuda12.8-cuda_cudart-12.8.90` failing instead, which may be #472447.
