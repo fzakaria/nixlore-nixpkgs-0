@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: 1.2.28 -> 1.3.10
-Date: Mon, 09 Feb 2026 01:06:43 +0000
-Message-ID: <487633.c3868766310@nixpkgs.nixlore.dev>
-In-Reply-To: <487633@nixpkgs.nixlore.dev>
-References: <487633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: remove the udhcpc setcap wrapper fallback
+Date: Mon, 09 Feb 2026 01:16:04 +0000
+Message-ID: <487775.rc2780185172@nixpkgs.nixlore.dev>
+In-Reply-To: <487775.rc2777725897@nixpkgs.nixlore.dev>
+References: <487775@nixpkgs.nixlore.dev> <487775.rc2777725897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487633#issuecomment-3868766310
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487775#discussion_r2780185172
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+> @@ -142,20 +142,9 @@ in
+> [...]
+>            "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
+>          else
+> -          "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
+> -            if [ "$1" = bound ]; then
+> -              echo "$dns"
+> -            fi
+> -          ''}"
+> +          throw "programs.captive-browser.dhcp-dns must be set"
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2787
+That is a good question but I think you are right here. Neither is that great.
