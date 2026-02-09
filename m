@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "joshgodsiff" <joshgodsiff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.sqlmodel: 0.0.31 -> 0.0.32
-Date: Sun, 08 Feb 2026 22:53:00 +0000
-Message-ID: <486857.merged.1770591180@nixpkgs.nixlore.dev>
-In-Reply-To: <486857@nixpkgs.nixlore.dev>
-References: <486857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] smithy-cli: init at version 1.67.0
+Date: Mon, 09 Feb 2026 01:40:06 +0000
+Message-ID: <486815.rc2780226521@nixpkgs.nixlore.dev>
+In-Reply-To: <486815.rc2774236913@nixpkgs.nixlore.dev>
+References: <486815@nixpkgs.nixlore.dev> <486815.rc2774236913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486857
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486815#discussion_r2780226521
+X-GitHub-Login: joshgodsiff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc2e663d6bb93e147465e303ce87eb238d1259e.
+> diff --git a/pkgs/by-name/sm/smithy-cli/package.nix b/pkgs/by-name/sm/smithy-cli/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +  fetchzip,
+> +  jdk17,
+> +  testers,
+> +  runCommand,
+> +  writeText,
+> +}:
+> +
+> +let
+
+Done
