@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.10 removal
-Date: Mon, 09 Feb 2026 19:52:05 +0000
-Message-ID: <488818.c3873516304@nixpkgs.nixlore.dev>
-In-Reply-To: <488818@nixpkgs.nixlore.dev>
-References: <488818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: patch CVE-2026-25154
+Date: Mon, 09 Feb 2026 19:55:13 +0000
+Message-ID: <488826.r3775006739@nixpkgs.nixlore.dev>
+In-Reply-To: <488826@nixpkgs.nixlore.dev>
+References: <488826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488818#issuecomment-3873516304
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488826#pullrequestreview-3775006739
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh banana-vera probably can be removed, not sure it belong to nixpkgs anyway, it was one of my first contribution 😅
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
