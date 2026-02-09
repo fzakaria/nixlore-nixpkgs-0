@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyscf: 2.12.0 -> 2.12.1
-Date: Mon, 09 Feb 2026 10:02:46 +0000
-Message-ID: <487868.c3870696572@nixpkgs.nixlore.dev>
-In-Reply-To: <487868@nixpkgs.nixlore.dev>
-References: <487868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.42.2 -> 1.43.0
+Date: Mon, 09 Feb 2026 10:06:18 +0000
+Message-ID: <487705.merged.1770631578@nixpkgs.nixlore.dev>
+In-Reply-To: <487705@nixpkgs.nixlore.dev>
+References: <487705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487868#issuecomment-3870696572
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AssertionError: np.float64(5.686866711302065e-25) != 0 within 24 places
-
-What an error ... One of the many many too tight numerical thresholds in the PySCF test suite. I will just disable this test.
+Merged into master as 3c1fa3981384bac5ee5143661b91292e355ca428.
