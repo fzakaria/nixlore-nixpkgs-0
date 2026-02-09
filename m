@@ -1,46 +1,67 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.jingoo:_1.4.4_=E2=86=92_1.5.2?=
-Date: Mon, 09 Feb 2026 05:55:13 +0000
-Message-ID: <488601@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.jingoo:_1.4.4_=E2=86=92_1.5.2?=
+Date: Mon, 09 Feb 2026 05:55:14 +0000
+Message-ID: <488601.patch.3f656ac64369@nixpkgs.nixlore.dev>
+In-Reply-To: <488601@nixpkgs.nixlore.dev>
+References: <488601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488601/commits/3f656ac643696dc3af7a550e829da46193f594f1
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488601
-base-commit: 9db7a797bfc208c0b0a97cb652f14217a89ef09c
+ pkgs/development/ocaml-modules/jingoo/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/jingoo/default.nix b/pkgs/development/ocaml-modules/jingoo/default.nix
+index ac56e2b44bb0..fdf296aa94b2 100644
+--- a/pkgs/development/ocaml-modules/jingoo/default.nix
++++ b/pkgs/development/ocaml-modules/jingoo/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildDunePackage,
+   fetchFromGitHub,
+-  ocaml,
+   menhir,
+   ppxlib,
+   ppx_deriving,
+@@ -12,17 +11,15 @@
+   ounit2,
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage (finalAttrs: {
+   pname = "jingoo";
+-  version = "1.4.4";
+-
+-  minimalOCamlVersion = "4.05";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tategakibunko";
+     repo = "jingoo";
+-    rev = "v${version}";
+-    sha256 = "sha256-qIw69OE7wYyZYKnIc9QrmF8MzY5Fg5pBFyIpexmaYxA=";
++    tag = finalAttrs.version;
++    hash = "sha256-1357XOYZseItCrIm/qNP46aL8tQyX8CFh77CBycL1ew=";
+   };
+ 
+   nativeBuildInputs = [ menhir ];
+@@ -34,7 +31,7 @@ buildDunePackage rec {
+     uucp
+   ];
+   checkInputs = [ ounit2 ];
+-  doCheck = lib.versionAtLeast ocaml.version "4.08";
++  doCheck = true;
+ 
+   meta = {
+     homepage = "https://github.com/tategakibunko/jingoo";
+@@ -43,4 +40,4 @@ buildDunePackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ericbmerritt ];
+   };
+-}
++})
