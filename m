@@ -1,15 +1,15 @@
-From: "felix-hedenstrom" <felix-hedenstrom@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bump intune to 1.2511.11
-Date: Mon, 09 Feb 2026 10:43:10 +0000
-Message-ID: <488690.closed.1770633790@nixpkgs.nixlore.dev>
-In-Reply-To: <488690@nixpkgs.nixlore.dev>
-References: <488690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysfcgal: init at 2.2.0
+Date: Mon, 09 Feb 2026 10:43:59 +0000
+Message-ID: <488613.merged.1770633839@nixpkgs.nixlore.dev>
+In-Reply-To: <488613@nixpkgs.nixlore.dev>
+References: <488613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690
-X-GitHub-Login: felix-hedenstrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488613
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a8c9f21e64d85ee140d3c52687249c01e4740b90.
