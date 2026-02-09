@@ -1,15 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg/cross/enable build packages
-Date: Mon, 09 Feb 2026 13:55:04 +0000
-Message-ID: <486364.c3871870579@nixpkgs.nixlore.dev>
-In-Reply-To: <486364@nixpkgs.nixlore.dev>
-References: <486364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 0.24.6 -> 1.0.0
+Date: Mon, 09 Feb 2026 14:40:32 +0000
+Message-ID: <486294.c3872135854@nixpkgs.nixlore.dev>
+In-Reply-To: <486294@nixpkgs.nixlore.dev>
+References: <486294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486364#issuecomment-3871870579
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486294#issuecomment-3872135854
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 @lzorkin @fpletz - any chance I can get your sign off on this?
+Vikunja 1.1.0 was released this morning with a security fix, I'd appreciate a review on the update PR: https://github.com/NixOS/nixpkgs/pull/488745
