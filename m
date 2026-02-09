@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-config-inspect: 0-unstable-2026-01-20 -> 0-unstable-2026-02-04
-Date: Mon, 09 Feb 2026 20:24:53 +0000
-Message-ID: <488838.patch.f9bef1db2c2e@nixpkgs.nixlore.dev>
-In-Reply-To: <488838@nixpkgs.nixlore.dev>
-References: <488838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-cli: fix build
+Date: Mon, 09 Feb 2026 20:24:54 +0000
+Message-ID: <488837.c3873660773@nixpkgs.nixlore.dev>
+In-Reply-To: <488837@nixpkgs.nixlore.dev>
+References: <488837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488838/commits/f9bef1db2c2ea483e20dc3988e7315f154d53dd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488837#issuecomment-3873660773
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terraform-config-inspect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/terraform-config-inspect/package.nix b/pkgs/by-name/te/terraform-config-inspect/package.nix
-index 84f5fa01bbc0..c36a532bdb98 100644
---- a/pkgs/by-name/te/terraform-config-inspect/package.nix
-+++ b/pkgs/by-name/te/terraform-config-inspect/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule {
-   pname = "terraform-config-inspect";
--  version = "0-unstable-2026-01-20";
-+  version = "0-unstable-2026-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-config-inspect";
--    rev = "785479628bd75c5577341c4b8730569940439629";
--    hash = "sha256-NZ8YxMrH1mWjgSeSk+vRuegY3EQmx0EL8vwIzDbxm44=";
-+    rev = "477360eb0c774b44c9769c270aa701536576cbd7";
-+    hash = "sha256-ingQyP+DhVvvz9rL+Pbec3dAYS5Qo5b5l75J98KWws4=";
-   };
- 
-   vendorHash = "sha256-iYrSk9JqxvhYSJuSv/nhZep41gRr644ZzGFWXMGQgyc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488837`
+Commit: [`179077d74c228e69a55a764513fc54a8a398bc95`](https://github.com/NixOS/nixpkgs/commit/179077d74c228e69a55a764513fc54a8a398bc95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/179077d74c228e69a55a764513fc54a8a398bc95..pull/488837/head))
+Merge: [`16c1d04e1cd76e9818df6bb9f01d02abf82727f2`](https://github.com/NixOS/nixpkgs/commit/16c1d04e1cd76e9818df6bb9f01d02abf82727f2)
+
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/21839054648
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zabbix-cli
+- zabbix-cli.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zabbix-cli
+- zabbix-cli.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- zabbix-cli
+- zabbix-cli.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- zabbix-cli
+- zabbix-cli.dist
