@@ -1,8 +1,8 @@
 From: "ALameLlama" <ALameLlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lux-cli: 0.25.1 -> 0.25.2
-Date: Mon, 09 Feb 2026 08:11:52 +0000
-Message-ID: <488556.closed.1770624712@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 08:13:00 +0000
+Message-ID: <488556.reopened.1770624780@nixpkgs.nixlore.dev>
 In-Reply-To: <488556@nixpkgs.nixlore.dev>
 References: <488556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
