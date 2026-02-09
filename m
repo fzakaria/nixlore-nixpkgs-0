@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codipack: 3.0.0 -> 3.1.0
-Date: Mon, 09 Feb 2026 05:12:01 +0000
-Message-ID: <488597.patch.03b3fc0cf18b@nixpkgs.nixlore.dev>
-In-Reply-To: <488597@nixpkgs.nixlore.dev>
-References: <488597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiringpi: 3.16 -> 3.18
+Date: Mon, 09 Feb 2026 05:16:40 +0000
+Message-ID: <488567.c3869375910@nixpkgs.nixlore.dev>
+In-Reply-To: <488567@nixpkgs.nixlore.dev>
+References: <488567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488597/commits/03b3fc0cf18bcf86f6f92a762410524f44c059f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488567#issuecomment-3869375910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codipack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/codipack/package.nix b/pkgs/by-name/co/codipack/package.nix
-index 675ec508b7c4..6a3f7a203679 100644
---- a/pkgs/by-name/co/codipack/package.nix
-+++ b/pkgs/by-name/co/codipack/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "codipack";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "SciCompKL";
-     repo = "CoDiPack";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dGzLPU8YOrBdXPwUnEElqfxzbUdkAQxtv2+7+itNsyI=";
-+    hash = "sha256-dHJvCR5IJ7Q/T94XcpbvXuXL41OrCNepqAmDVJ/7m6U=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
