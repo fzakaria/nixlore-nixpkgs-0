@@ -1,43 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.6.2 -> 6.7.0
-Date: Mon, 09 Feb 2026 06:45:19 +0000
-Message-ID: <488618.patch.49ffb4166b45@nixpkgs.nixlore.dev>
-In-Reply-To: <488618@nixpkgs.nixlore.dev>
-References: <488618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmtk: fix build with cmake 4
+Date: Mon, 09 Feb 2026 06:46:38 +0000
+Message-ID: <488619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488618/commits/49ffb4166b45baf31379814238224a35d9472ba3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488619
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.6.2...6.7.0
+## Summary
+- Fix cmtk build failure with cmake 4 (#445447)
+- Remove `EXPORT_LIBRARY_DEPENDENCIES` call (removed in cmake 4, CMP0033) and its related install command. cmtk is a standalone tool, not consumed as a cmake dependency by other packages.
+- Add `CMAKE_POLICY_VERSION_MINIMUM=3.5` to handle `cmake_minimum_required(VERSION 2.8.12)` in upstream CMakeLists.txt
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.7.0/CHANGELOG.md
+This is a simpler alternative to draft PR #455098 which used a 267-line patch to modernize the export system. Since cmtk upstream is abandoned (last release 2016), removing the unused export is more appropriate than modernizing it.
+
+Port of #445447
+
+## Test plan
+- [x] `nix-build -A cmtk` succeeds
+- [x] `cmtk registration --help` works
+- [x] All binaries present in output
+- [x] `nixfmt` passes
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index fe70a2028eec..35f7065a71dd 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.6.2";
-+  version = "6.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-5XgxfVtSh4Q8FksGp7dXk+RCGQi0oqg0jpdn9K/gFq8=";
-+    hash = "sha256-Kd5jBsq6sE5qWdIieVWdAKFA3QiDRsTBwoFerNY9ZRU=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/488619
+base-commit: ab851d8d2b726b5560a9e74e0ada869bd3291990
