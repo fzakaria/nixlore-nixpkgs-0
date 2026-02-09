@@ -1,17 +1,51 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vikunja, vikunja-desktop: 1.0.0 -> 1.1.0
-Date: Mon, 09 Feb 2026 15:35:22 +0000
-Message-ID: <488745.rc2783309456@nixpkgs.nixlore.dev>
-In-Reply-To: <488745.rc2783096837@nixpkgs.nixlore.dev>
-References: <488745@nixpkgs.nixlore.dev> <488745.rc2783096837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages: 12.9.2 -> 13.4.2
+Date: Mon, 09 Feb 2026 15:35:47 +0000
+Message-ID: <488766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488745#discussion_r2783309456
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488766
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vikunja-desktop/update.sh b/pkgs/by-name/vi/vikunja-desktop/update.sh
+## Things done
 
-Updated the PR, now using `nix-update-script` for the desktop package.
+Update treewide `cudaPackages` alias from `cudaPackages_12` (12.9.2) to `cudaPackages_13` (13.4.2).
+
+Fixes #562776.
+
+cc @NixOS/cuda-maintainers 
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488766
+base-commit: ffa8b8b25c2f2e45d970389e7740873373e8b54d
