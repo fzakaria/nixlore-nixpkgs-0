@@ -1,15 +1,15 @@
 From: "felix-hedenstrom" <felix-hedenstrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] [Backport release-25.11] matrix-continuwuity: 0.5.3 -> 0.5.4 (#488461)
-Date: Mon, 09 Feb 2026 10:42:24 +0000
-Message-ID: <488690.patch.b85b81f7b1bf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_[Backport_release-25.11]_phpExtensions.luasandb?= =?utf-8?q?ox:_4.1.2_->_4.1.3_(#4=E2=80=A6?=
+Date: Mon, 09 Feb 2026 10:42:25 +0000
+Message-ID: <488690.patch.e31b2ba26839@nixpkgs.nixlore.dev>
 In-Reply-To: <488690@nixpkgs.nixlore.dev>
 References: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/b85b81f7b1bf03bc3f89f511aac438d5178b560b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/e31b2ba268393e117634e38e6b66ebc2a33aec59
 X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b85b81f7b1bf03bc3f89f511aac438d5178b560b is a merge and has no patch of its own.]
+[nixlore: commit e31b2ba268393e117634e38e6b66ebc2a33aec59 is a merge and has no patch of its own.]
