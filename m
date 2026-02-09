@@ -1,59 +1,71 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python314Packages.vbuild: migrate to finalAttrs
-Date: Mon, 09 Feb 2026 00:20:25 +0000
-Message-ID: <488530.patch.e6529f5da55a@nixpkgs.nixlore.dev>
-In-Reply-To: <488530@nixpkgs.nixlore.dev>
-References: <488530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: 4.5.0b2 -> 4.5.0
+Date: Mon, 09 Feb 2026 00:20:28 +0000
+Message-ID: <488417.c3868655785@nixpkgs.nixlore.dev>
+In-Reply-To: <488417@nixpkgs.nixlore.dev>
+References: <488417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488530/commits/e6529f5da55a1c1d5dc8bcc493aee1a6ab6694b1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417#issuecomment-3868655785
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vbuild/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/vbuild/default.nix b/pkgs/development/python-modules/vbuild/default.nix
-index d2328a3d1f8f..44159eac510b 100644
---- a/pkgs/development/python-modules/vbuild/default.nix
-+++ b/pkgs/development/python-modules/vbuild/default.nix
-@@ -8,7 +8,7 @@
-   pythonAtLeast,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "vbuild";
-   version = "0.8.2";
-   pyproject = true;
-@@ -16,14 +16,14 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "manatlan";
-     repo = "vbuild";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-p9v1FiYn0cI+f/25hvjwm7eb1GqxXvNnmXBGwZe9fk0=";
-   };
- 
-   postPatch = ''
-     # Switch to poetry-core, patch can't be applied, https://github.com/manatlan/vbuild/pull/12
-     substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"' \
-       --replace-fail 'requires = ["poetry>=0.12"]' 'requires = ["poetry-core>=1.0.0"]' \
-       --replace-fail 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
-     # https://github.com/manatlan/vbuild/commit/b9861bffd5d15491d5b5a4cb2a96bb71ceff0c35 is incomplete
-@@ -61,8 +61,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to compile your VueJS components to standalone HTML/JS/CSS";
-     homepage = "https://github.com/manatlan/vbuild";
--    changelog = "https://github.com/manatlan/vbuild/blob/${src.rev}/changelog.md";
-+    changelog = "https://github.com/manatlan/vbuild/blob/${finalAttrs.src.rev}/changelog.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488417`
+Commit: [`da00d9fd55fda1d222ff174db2ef26908c6d6afe`](https://github.com/NixOS/nixpkgs/commit/da00d9fd55fda1d222ff174db2ef26908c6d6afe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da00d9fd55fda1d222ff174db2ef26908c6d6afe..pull/488417/head))
+Merge: [`dad5d9ba0c505841b644ff5347483c7735e6b2e4`](https://github.com/NixOS/nixpkgs/commit/dad5d9ba0c505841b644ff5347483c7735e6b2e4)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/21808054161
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-488417-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/bzplm4fm2ksbj584mz8a30csydxp1z5a-python3.13-irrd-4.5.0 \
+  /nix/store/spirxl8ab0cazxly49bka04zh22g5z6b-python3.13-irrd-4.5.0-dist
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-488417-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://mdaniels5757-nix.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  mdaniels5757-nix.cachix.org-1:iT2D2XMbTS301DFoC8sTOSP86fXMPiGrvPnrEsQN5uo=
+  ' \
+  /nix/store/91pf1msjprkxd8giqqg6hjhawlcz2xi2-python3.13-irrd-4.5.0 \
+  /nix/store/g00ba21k2wbzxgj5zxdwvwwclxp9sl2k-python3.13-irrd-4.5.0-dist
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- irrd
+- irrd.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- irrd
+- irrd.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
