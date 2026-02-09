@@ -1,95 +1,149 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Steven Allen" <steven@stebalien.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] sssd: 2.11.1 -> 2.12.0
-Date: Mon, 09 Feb 2026 10:41:21 +0000
-Message-ID: <488690.patch.3d63a424521c@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nixos/captive-browser: remove the udhcpc wrapper unless required
+Date: Mon, 09 Feb 2026 10:41:22 +0000
+Message-ID: <488690.patch.e95eb05fdcf8@nixpkgs.nixlore.dev>
 In-Reply-To: <488690@nixpkgs.nixlore.dev>
 References: <488690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/3d63a424521c403c35cb550c92bcaf5754e647a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488690/commits/e95eb05fdcf83c86a133a7c6a16890b66b5dc806
 X-GitHub-Login: felix-hedenstrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1fd2eb69d699d6828674f31bfef3486c3bbf569)
----
- pkgs/os-specific/linux/sssd/default.nix         | 17 +++++------------
- .../linux/sssd/fix-ldb-modules-path.patch       | 13 -------------
- 2 files changed, 5 insertions(+), 25 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/sssd/fix-ldb-modules-path.patch
+Remove the udhcpc setcap wrapper unless required as it allows any user
+to execute arbitrary commands with the `cap_net_raw` capability.
+Additionally, if it *is* required, warn the user and explain how they
+can avoid the issue.
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 0be797d4a367..1566d3a1183c 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  replaceVars,
-   autoreconfHook,
-   makeWrapper,
-   glibc,
-@@ -64,30 +63,23 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sssd";
--  version = "2.11.1";
-+  version = "2.12.0";
+Mitigates CVE-2026-25740
+
+https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc
+
+Not-cherry-picked-because: The fix on master simply removes the fallback
+entirely.
+---
+ nixos/modules/programs/captive-browser.nix | 111 +++++++++++++--------
+ 1 file changed, 69 insertions(+), 42 deletions(-)
+
+diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+index 15c4d6237c01..f9f0f7b1fb25 100644
+--- a/nixos/modules/programs/captive-browser.nix
++++ b/nixos/modules/programs/captive-browser.nix
+@@ -121,46 +121,73 @@ in
  
-   src = fetchFromGitHub {
-     owner = "SSSD";
-     repo = "sssd";
-     tag = finalAttrs.version;
--    hash = "sha256-JN4GVx5rBfNBLaMpLcKgyd+CyNDafz85BXUcfg5kDXQ=";
-+    hash = "sha256-9F+D7qZKwnP1U0zJbvzy0f7dQSKkfgJrewDJ4p+Svgk=";
-   };
+   ###### implementation
  
-   patches = [
-+    # Keep in mind to check /src/external/pac_responder.m4 for Kerberos compatibility before update Kerberos !!!
-     # Fix Kerberos Support version for PAC responder
--    ./fix-kerberos-version.patch
+-  config = mkIf cfg.enable {
+-    environment.systemPackages = [
+-      (pkgs.runCommand "captive-browser-desktop-item" { } ''
+-        install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*.desktop
+-      '')
+-      captive-browser-configured
+-    ];
 -
--    (replaceVars ./fix-ldb-modules-path.patch {
--      inherit ldb;
--      out = null; # will be replaced in postPatch https://github.com/NixOS/nixpkgs/pull/446589#discussion_r2384899857
--    })
-+    #./fix-kerberos-version.patch
-   ];
- 
-   postPatch = ''
-     patchShebangs ./sbus_generate.sh.in
+-    programs.captive-browser.dhcp-dns =
+-      let
+-        iface =
+-          prefixes: optionalString cfg.bindInterface (escapeShellArgs (prefixes ++ [ cfg.interface ]));
+-      in
+-      mkOptionDefault (
+-        if config.networking.networkmanager.enable then
+-          "${pkgs.networkmanager}/bin/nmcli dev show ${iface [ ]} | ${pkgs.gnugrep}/bin/fgrep IP4.DNS"
+-        else if config.networking.dhcpcd.enable then
+-          "${pkgs.dhcpcd}/bin/dhcpcd ${iface [ "-U" ]} | ${pkgs.gnugrep}/bin/fgrep domain_name_servers"
+-        else if config.networking.useNetworkd then
+-          "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
+-        else
+-          "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
+-            if [ "$1" = bound ]; then
+-              echo "$dns"
+-            fi
+-          ''}"
+-      );
 -
--    substituteInPlace src/confdb/confdb.c \
--      --replace-fail "@out@" "${placeholder "out"}"
-   '';
- 
-   # Something is looking for <libxml/foo.h> instead of <libxml2/libxml/foo.h>
-@@ -116,6 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-       --with-ldb-lib-dir=$out/modules/ldb
-       --with-nscd=${glibc.bin}/sbin/nscd
-       --with-sssd-user=root
-+      --with-ldb-modules-path="${placeholder "out"}/modules/ldb:${ldb}/modules/ldb"
-     )
-   ''
-   + lib.optionalString withSudo ''
-diff --git a/pkgs/os-specific/linux/sssd/fix-ldb-modules-path.patch b/pkgs/os-specific/linux/sssd/fix-ldb-modules-path.patch
-deleted file mode 100644
-index 8324804a53e6..000000000000
---- a/pkgs/os-specific/linux/sssd/fix-ldb-modules-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/confdb/confdb.c b/src/confdb/confdb.c
--index 8c19142..7865684 100644
----- a/src/confdb/confdb.c
--+++ b/src/confdb/confdb.c
--@@ -775,6 +775,8 @@ int confdb_init(TALLOC_CTX *mem_ctx,
--     int ret = EOK;
--     mode_t old_umask;
-- 
--+    setenv("LDB_MODULES_PATH", "@out@/modules/ldb:@ldb@/modules/ldb", 1);
--+
--     if (cdb_ctx == NULL) {
--         DEBUG(SSSDBG_FATAL_FAILURE, "Bad argument\n");
--         return EFAULT;
+-    security.wrappers.udhcpc = {
+-      owner = "root";
+-      group = "root";
+-      capabilities = "cap_net_raw+p";
+-      source = "${pkgs.busybox}/bin/udhcpc";
+-    };
+-
+-    security.wrappers.captive-browser = mkIf requiresSetcapWrapper {
+-      owner = "root";
+-      group = "root";
+-      capabilities = "cap_net_raw+p";
+-      source = "${captive-browser-configured}/bin/captive-browser";
+-    };
+-  };
++  config = mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [
++          (pkgs.runCommand "captive-browser-desktop-item" { } ''
++            install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*.desktop
++          '')
++          captive-browser-configured
++        ];
++
++        programs.captive-browser.dhcp-dns =
++          let
++            iface =
++              prefixes: optionalString cfg.bindInterface (escapeShellArgs (prefixes ++ [ cfg.interface ]));
++          in
++          mkOptionDefault (
++            if config.networking.networkmanager.enable then
++              "${pkgs.networkmanager}/bin/nmcli dev show ${iface [ ]} | ${pkgs.gnugrep}/bin/fgrep IP4.DNS"
++            else if config.networking.dhcpcd.enable then
++              "${pkgs.dhcpcd}/bin/dhcpcd ${iface [ "-U" ]} | ${pkgs.gnugrep}/bin/fgrep domain_name_servers"
++            else if config.networking.useNetworkd then
++              "${cfg.package}/bin/systemd-networkd-dns ${iface [ ]}"
++            else
++              "${config.security.wrapperDir}/udhcpc --quit --now -f ${iface [ "-i" ]} -O dns --script ${pkgs.writeShellScript "udhcp-script" ''
++                if [ "$1" = bound ]; then
++                  echo "$dns"
++                fi
++              ''}"
++          );
++
++        security.wrappers.captive-browser = mkIf requiresSetcapWrapper {
++          owner = "root";
++          group = "root";
++          capabilities = "cap_net_raw+p";
++          source = "${captive-browser-configured}/bin/captive-browser";
++        };
++      }
++      (lib.mkIf (lib.strings.hasPrefix "${config.security.wrapperDir}/udhcpc" cfg.dhcp-dns) {
++        warnings = [
++          ''
++            CVE-2026-25740: The `programs.captive-portal` module is using an insecure udhcpc setcap
++            wrapper to determine your upstream DNS server. This could allow a local attacker to run
++            arbitrary code with the `cap_net_raw` capability.
++
++            To remedy this, you should do one of the following:
++
++            1. Configure `config.programs.captive-browser.dhcp-dns` to something other than the udhcpc
++               wrapper.
++
++            2. Enable one of NetworkManager (`config.networking.networkmanager.enable`), dhcpcd
++               (`config.networking.dhcpcd.enable`), or systemd-networkd
++               (`config.networking.useNetworkd`). Any one of these will allow captive-browser to
++               determine your upstream DNS server without the udhcpc wrapper.
++
++            3. Set `config.programs.captive-browser.enable` to false in your config to disable the
++               captive-browser module entirely.
++
++            See https://github.com/NixOS/nixpkgs/security/advisories/GHSA-wc3r-c66x-8xmc for details.
++          ''
++        ];
++        security.wrappers.udhcpc = {
++          owner = "root";
++          group = "root";
++          capabilities = "cap_net_raw+p";
++          source = "${pkgs.busybox}/bin/udhcpc";
++        };
++      })
++    ]
++  );
+ }
