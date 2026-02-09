@@ -1,27 +1,20 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `postgresql`: fix overrides being forgotten on `withPackages`
-Date: Mon, 09 Feb 2026 11:24:40 +0000
-Message-ID: <488692.c3871149119@nixpkgs.nixlore.dev>
-In-Reply-To: <488692@nixpkgs.nixlore.dev>
-References: <488692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-manager: 1.5.4 -> 1.5.6
+Date: Mon, 09 Feb 2026 11:29:38 +0000
+Message-ID: <488608.rc2782119907@nixpkgs.nixlore.dev>
+In-Reply-To: <488608.patch.0f0fc43444d4@nixpkgs.nixlore.dev>
+References: <488608@nixpkgs.nixlore.dev> <488608.patch.0f0fc43444d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488692#issuecomment-3871149119
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488608#discussion_r2782119907
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bs/bs-manager/package.nix b/pkgs/by-name/bs/bs-manager/package.nix
+> @@ -20,13 +20,13 @@
+>  
+>  buildNpmPackage.override { nodejs = nodejs_22; } (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488692`
-Commit: `d2e3de3fe1bb8eae2b72f073ee26a9651a3ef95f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+BTW it seems like we can remove the nodejs pin I put in place last month (PR: https://github.com/NixOS/nixpkgs/pull/476063)
