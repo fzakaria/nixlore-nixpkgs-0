@@ -1,17 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mana-byte" <mana-byte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] fetchFrom{Forgejo,Codeberg}: init, treewide: fetchFromGitea -> fetchFromCodeberg, docs
-Date: Mon, 09 Feb 2026 14:06:09 +0000
-Message-ID: <488172.rc2782838617@nixpkgs.nixlore.dev>
-In-Reply-To: <488172@nixpkgs.nixlore.dev>
-References: <488172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pymcuprog: init at 3.19.4.61, pyedbglib: init at 2.24.2.18
+Date: Mon, 09 Feb 2026 14:06:15 +0000
+Message-ID: <488386.rc2782839164@nixpkgs.nixlore.dev>
+In-Reply-To: <488386.patch.12c68a34acef@nixpkgs.nixlore.dev>
+References: <488386@nixpkgs.nixlore.dev> <488386.patch.12c68a34acef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488172#discussion_r2782838617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488386#discussion_r2782839164
+X-GitHub-Login: mana-byte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/librewolf/src.nix b/pkgs/applications/networking/browsers/librewolf/src.nix
+> diff --git a/pkgs/by-name/py/pymcuprog/package.nix b/pkgs/by-name/py/pymcuprog/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    appdirs
+> +    pyedbglib
+> +  ];
+> +
+> +  meta = {
+> +    description = "Low-level protocol library for communicating with Microchip CMSIS-DAP based debuggers";
+> +    mainProgram = "pymcuprog";
+> +    homepage = "https://github.com/microchip-pic-avr-tools/pyedbglib";
 
-That file seems to be here by accident. 😅
+```suggestion
+    homepage = "https://github.com/microchip-pic-avr-tools/pymcuprog";
+    changelog = "https://github.com/microchip-pic-avr-tools/pymcuprog/blob/main/CHANGELOG.md"
+```
