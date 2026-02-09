@@ -1,20 +1,29 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
-Date: Mon, 09 Feb 2026 15:25:31 +0000
-Message-ID: <488068.c3872397812@nixpkgs.nixlore.dev>
-In-Reply-To: <488068@nixpkgs.nixlore.dev>
-References: <488068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/man-db: add option to generate cache at runtime
+Date: Mon, 09 Feb 2026 15:26:06 +0000
+Message-ID: <488395.rc2783260710@nixpkgs.nixlore.dev>
+In-Reply-To: <488395.rc2782218928@nixpkgs.nixlore.dev>
+References: <488395@nixpkgs.nixlore.dev> <488395.rc2782218928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3872397812
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488395#discussion_r2783260710
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-10.29.2 fixed `cdxgen` and `depscan`, but some packages are still newly failing:
-- ghostfolio (depends on prisma_6)
-- linkwarden (depends on prisma_6)
-- prisma_6
-- prisma_7
-- umami (depends on prisma_6)
+> diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+> @@ -65,41 +67,81 @@ in
+> [...]
+> +                {
+> +                  nativeBuildInputs = [ buildPackage ];
+> +                  preferLocalBuild = true;
+> +                }
+> +                ''
+> +                  echo "MANDB_MAP ${cfg.manualPages}/share/man $out" > man.conf
+> +                  mandb -C man.conf -pscq
+> +                '';
+
+> something like this?
+
+Exactly.
