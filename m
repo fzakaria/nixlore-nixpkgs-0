@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kmscon: 9.3.0 -> 9.3.1, test `$TERM`
-Date: Mon, 09 Feb 2026 14:24:41 +0000
-Message-ID: <488538.c3872034760@nixpkgs.nixlore.dev>
-In-Reply-To: <488538@nixpkgs.nixlore.dev>
-References: <488538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.34 -> 2.1.37
+Date: Mon, 09 Feb 2026 14:24:42 +0000
+Message-ID: <488543.c3872034874@nixpkgs.nixlore.dev>
+In-Reply-To: <488543@nixpkgs.nixlore.dev>
+References: <488543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488538#issuecomment-3872034760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488543#issuecomment-3872034874
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488538`
-Commit: [`c7df04ed4a23afb175739d5ff0dab221acf77662`](https://github.com/NixOS/nixpkgs/commit/c7df04ed4a23afb175739d5ff0dab221acf77662) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c7df04ed4a23afb175739d5ff0dab221acf77662..pull/488538/head))
-Merge: [`df2593f158ab08f8c2043d28bccc89af7a1a361f`](https://github.com/NixOS/nixpkgs/commit/df2593f158ab08f8c2043d28bccc89af7a1a361f)
+Command: `nixpkgs-review pr 488543`
+Commit: [`e5b12f92413dd175ccea5240321b393ae2b70b03`](https://github.com/NixOS/nixpkgs/commit/e5b12f92413dd175ccea5240321b393ae2b70b03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5b12f92413dd175ccea5240321b393ae2b70b03..pull/488543/head))
+Merge: [`535a86541ce75157b6d55500e16dcb791e2794fe`](https://github.com/NixOS/nixpkgs/commit/535a86541ce75157b6d55500e16dcb791e2794fe)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816451475
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816449960
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- kmscon
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- kmscon
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
