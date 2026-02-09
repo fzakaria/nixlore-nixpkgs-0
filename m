@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.huggingface-hub: 1.3.4 -> 1.4.0; python3Packages.transformers: 5.0.0 -> 5.1.0
-Date: Mon, 09 Feb 2026 10:59:57 +0000
-Message-ID: <487362.reopened.1770634797@nixpkgs.nixlore.dev>
-In-Reply-To: <487362@nixpkgs.nixlore.dev>
-References: <487362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.25.5 -> 0.27.2
+Date: Mon, 09 Feb 2026 11:07:49 +0000
+Message-ID: <487200.merged.1770635269@nixpkgs.nixlore.dev>
+In-Reply-To: <487200@nixpkgs.nixlore.dev>
+References: <487200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487362
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487200
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 5795a3a62fa6923c3b835687045f1bddd16a9b4a.
