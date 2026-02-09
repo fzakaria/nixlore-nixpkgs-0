@@ -1,15 +1,17 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb3: 3.0.1 -> 3.8.3
-Date: Mon, 09 Feb 2026 12:16:27 +0000
-Message-ID: <488435.closed.1770639387@nixpkgs.nixlore.dev>
-In-Reply-To: <488435@nixpkgs.nixlore.dev>
-References: <488435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: apply fix for CVE-2026-25636
+Date: Mon, 09 Feb 2026 12:21:34 +0000
+Message-ID: <488503.r3772991812@nixpkgs.nixlore.dev>
+In-Reply-To: <488503@nixpkgs.nixlore.dev>
+References: <488503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488435
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488503#pullrequestreview-3772991812
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
