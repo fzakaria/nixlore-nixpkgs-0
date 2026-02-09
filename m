@@ -1,27 +1,22 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "amaanq" <amaanq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart-source: init
-Date: Mon, 09 Feb 2026 05:43:45 +0000
-Message-ID: <482877.rc2780722347@nixpkgs.nixlore.dev>
-In-Reply-To: <482877.rc2780306056@nixpkgs.nixlore.dev>
-References: <482877@nixpkgs.nixlore.dev> <482877.rc2780306056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
+Date: Mon, 09 Feb 2026 06:02:27 +0000
+Message-ID: <482787.rc2780775789@nixpkgs.nixlore.dev>
+In-Reply-To: <482787.patch.60bdfa51c889@nixpkgs.nixlore.dev>
+References: <482787@nixpkgs.nixlore.dev> <482787.patch.60bdfa51c889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482877#discussion_r2780722347
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787#discussion_r2780775789
+X-GitHub-Login: amaanq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch b/pkgs/development/compilers/dart/source/fix-toolchain-prefix.patch
-> @@ -0,0 +1,58 @@
-> [...]
-> +--- a/build/toolchain/linux/BUILD.gn
-> ++++ b/build/toolchain/linux/BUILD.gn
-> +@@ -63,7 +63,7 @@ template("gcc_toolchain_suite") {
-> + }
-> + 
-> + gcc_toolchain_suite("arm") {
-> +-  prefix = "arm-linux-gnueabihf-"
-> ++  prefix = ""
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -8,6 +8,7 @@
+>    runCommand,
+>    which,
+>    rustPlatform,
+> +  libclang,
 
-because `/bin/sh: x86_64-linux-gnu-gcc: not found`
+`bindgenHook` already provides libclang so I think this can be dropped
