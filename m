@@ -1,39 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] vulkan-loader: 1.4.335.0 -> 1.4.341.0
-Date: Mon, 09 Feb 2026 21:55:07 +0000
-Message-ID: <488875.patch.b5cfb5549c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] vulkan-validation-layers: 1.4.335.0 -> 1.4.341.0
+Date: Mon, 09 Feb 2026 21:55:08 +0000
+Message-ID: <488875.patch.3f8d1828c295@nixpkgs.nixlore.dev>
 In-Reply-To: <488875@nixpkgs.nixlore.dev>
 References: <488875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488875/commits/b5cfb5549c4bbd21b9db34f91389a80bf0a916f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488875/commits/3f8d1828c295e92f683f280d073e67b37e923cd3
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-Loader/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
+Diff: https://github.com/KhronosGroup/Vulkan-ValidationLayers/compare/vulkan-sdk-1.4.335.0...vulkan-sdk-1.4.341.0
 ---
- pkgs/by-name/vu/vulkan-loader/package.nix | 4 ++--
+ pkgs/by-name/vu/vulkan-validation-layers/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vu/vulkan-loader/package.nix b/pkgs/by-name/vu/vulkan-loader/package.nix
-index 558ea79570d2..26662b96b944 100644
---- a/pkgs/by-name/vu/vulkan-loader/package.nix
-+++ b/pkgs/by-name/vu/vulkan-loader/package.nix
-@@ -17,13 +17,13 @@
- 
+diff --git a/pkgs/by-name/vu/vulkan-validation-layers/package.nix b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
+index 4d4bb47138dd..1e7c668f3597 100644
+--- a/pkgs/by-name/vu/vulkan-validation-layers/package.nix
++++ b/pkgs/by-name/vu/vulkan-validation-layers/package.nix
+@@ -26,13 +26,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-loader";
+   pname = "vulkan-validation-layers";
 -  version = "1.4.335.0";
 +  version = "1.4.341.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
+     repo = "Vulkan-ValidationLayers";
      rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-1xLT4AynJumzwkYOBS5i0OpCi3EdE8QctctDn+DGrvU=";
-+    hash = "sha256-OcguNyi1yZ2OMnI2HSrx+pYvk4RHbn6IGZqnYwWGmB0=";
+-    hash = "sha256-FRxr33epHe+HIH/7Y7ms+6E9L0yzaNnFzN3YnswZfRo=";
++    hash = "sha256-xUeMqtQ7bR3P50yQN5TXVzCO9Ugp9tUyFMtYnvc3g8s=";
    };
  
-   patches = [ ./fix-pkgconfig.patch ];
+   strictDeps = true;
