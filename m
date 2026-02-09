@@ -1,61 +1,28 @@
-From: "whoomee" <tobias@miglix.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-utils: patch out qtpaths runtime dependency
-Date: Mon, 09 Feb 2026 14:30:42 +0000
-Message-ID: <488742.patch.237148ac91a3@nixpkgs.nixlore.dev>
-In-Reply-To: <488742@nixpkgs.nixlore.dev>
-References: <488742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2026-02-01 -> 0.4.0-unstable-2026-02-06
+Date: Mon, 09 Feb 2026 14:32:15 +0000
+Message-ID: <488686.c3872076822@nixpkgs.nixlore.dev>
+In-Reply-To: <488686@nixpkgs.nixlore.dev>
+References: <488686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488742/commits/237148ac91a36afba809c07a93c6f423fbd74a07
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488686#issuecomment-3872076822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdg-utils/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+@wrmilling wants to merge this PR.
 
-diff --git a/pkgs/by-name/xd/xdg-utils/package.nix b/pkgs/by-name/xd/xdg-utils/package.nix
-index 9e29b0c5a41e..c4ff2b1287c5 100644
---- a/pkgs/by-name/xd/xdg-utils/package.nix
-+++ b/pkgs/by-name/xd/xdg-utils/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchFromGitLab,
-+  fetchpatch,
-   runCommand,
-   writeText,
-   # docs deps
-@@ -142,7 +143,6 @@ let
-         "ktraderclient" # KDE 3
-         "ktradertest" # KDE 3
-         "mimetype" # alternative tool for file, pulls in perl, avoid
--        "qtpaths" # Plasma
-         "qtxdg-mat" # LXQT
-       ];
-       fix."/usr/bin/file" = true;
-@@ -315,6 +315,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ./allow-forcing-portal-use.patch
-     #  Enable build of xdg-terminal
-     ./enable-xdg-terminal.patch
-+    # Get rid of qtpaths runtime dependency (can be dropped in next release)
-+    (fetchpatch {
-+      url = "https://cgit.freedesktop.org/xdg/xdg-utils/patch/?id=e6a6e4f1fbcb029bac0cb8eecdeb2879694e1ba8";
-+      hash = "sha256-toSFzIaw7gCWZH/kvIalWDQYL1xecOsRBAHvpbBlsY8=";
-+    })
-   ];
- 
-   # just needed when built from git
-@@ -367,7 +372,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.freedesktop.org/wiki/Software/xdg-utils/";
-     description = "Set of command line tools that assist applications with a variety of desktop integration tasks";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      tmarkus
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wrmilling is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wrmilling is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
