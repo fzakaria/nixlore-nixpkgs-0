@@ -1,46 +1,62 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "Myles Wirth" <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thruster: init at 0.1.19
-Date: Mon, 09 Feb 2026 00:36:24 +0000
-Message-ID: <488532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thruster: init at 0.1.19
+Date: Mon, 09 Feb 2026 00:36:25 +0000
+Message-ID: <488532.patch.df7b0bc985d5@nixpkgs.nixlore.dev>
+In-Reply-To: <488532@nixpkgs.nixlore.dev>
+References: <488532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488532/commits/df7b0bc985d51a27766aa275cafe77095c93ee4f
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488532
-base-commit: b32c92dd024ca2ea8edbc4a7bfff3c801a3a2226
+ pkgs/by-name/th/thruster/package.nix | 37 ++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/th/thruster/package.nix
+
+diff --git a/pkgs/by-name/th/thruster/package.nix b/pkgs/by-name/th/thruster/package.nix
+new file mode 100644
+index 000000000000..85aeda33fb94
+--- /dev/null
++++ b/pkgs/by-name/th/thruster/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildGo126Module,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGo126Module (finalAttrs: {
++  pname = "thruster";
++  version = "0.1.19";
++
++  src = fetchFromGitHub {
++    owner = "basecamp";
++    repo = "thruster";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Bavw7w/3AWRqiMVGpsazmVOIGcqkZPAWVBOQRRlnaS0=";
++  };
++
++  vendorHash = "sha256-i5u1quR5V0ceFwRDW0Vym+9/dFUwzp9Wc1JrM0KGgY8=";
++
++  subPackages = [ "cmd/thrust" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Zero-config HTTP/2 proxy for Rails applications";
++    homepage = "https://github.com/basecamp/thruster";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ philocalyst ];
++    mainProgram = "thrust";
++  };
++})
