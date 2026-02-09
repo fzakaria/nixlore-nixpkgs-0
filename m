@@ -1,17 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/murmur: Rework TLS settings and simplify use of ACME certificates
-Date: Sun, 08 Feb 2026 20:21:27 +0000
-Message-ID: <445715.r3770307333@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 20:10:40 +0000
+Message-ID: <445715.r3775071274@nixpkgs.nixlore.dev>
 In-Reply-To: <445715@nixpkgs.nixlore.dev>
 References: <445715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#pullrequestreview-3770307333
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445715#pullrequestreview-3775071274
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably include some form of reload or restart of the murmur service. I don't think what the `after` or `wants` does is enough for that.
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme/default.md#ensuring-dependencies-for-services-that-need-to-be-reloaded-when-a-certificate-changes-module-security-acme-reload-dependencies
+Reviewed-by: hax404 <hax404@users.noreply.github.com>
