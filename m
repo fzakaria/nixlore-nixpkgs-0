@@ -1,15 +1,15 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: Remove binaryNativeCode source provenance
-Date: Mon, 09 Feb 2026 15:23:38 +0000
-Message-ID: <488636.c3872387415@nixpkgs.nixlore.dev>
-In-Reply-To: <488636@nixpkgs.nixlore.dev>
-References: <488636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procmail: pin gcc builds to gcc14
+Date: Mon, 09 Feb 2026 15:24:44 +0000
+Message-ID: <488757.merged.1770650684@nixpkgs.nixlore.dev>
+In-Reply-To: <488757@nixpkgs.nixlore.dev>
+References: <488757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488636#issuecomment-3872387415
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488757
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can edit it in vscode via GitHub pull request extension.
+Merged into master as 3495dff84a2cf8a6ab7b4d97194a1b684d354ef9.
