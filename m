@@ -1,44 +1,50 @@
-From: "Lin Jian" <me@linj.tech>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanata: 1.10.1 -> 1.11.0
-Date: Mon, 09 Feb 2026 06:39:17 +0000
-Message-ID: <488617.patch.e911d239d998@nixpkgs.nixlore.dev>
-In-Reply-To: <488617@nixpkgs.nixlore.dev>
-References: <488617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypdf: 6.6.2 -> 6.7.0
+Date: Mon, 09 Feb 2026 06:45:18 +0000
+Message-ID: <488618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488617/commits/e911d239d99893b1b17225f0dfd2a8109d0a16c4
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488618
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- release: https://github.com/jtroo/kanata/releases/tag/v1.11.0
-- diff: https://github.com/jtroo/kanata/compare/v1.10.1...v1.11.0
----
- pkgs/by-name/ka/kanata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/py-pdf/pypdf/compare/6.6.2...6.7.0
 
-diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
-index c277f5472e70..2cc8f653c30a 100644
---- a/pkgs/by-name/ka/kanata/package.nix
-+++ b/pkgs/by-name/ka/kanata/package.nix
-@@ -16,16 +16,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kanata";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "jtroo";
-     repo = "kanata";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-jzTK/ZK9UrXTP/Ow662ENBv3cim6klA8+DQv4DLVSNU=";
-+    hash = "sha256-7rGV0nfI/ntvByz3NQs/2Sa2q/Ml8O3XRD14Mbt5fIU=";
-   };
- 
--  cargoHash = "sha256-qYFt/oHokR+EznugEaE/ZEn26IFVLXePgoYGxoPRi+g=";
-+  cargoHash = "sha256-Qxa90fMZ3c1+jlyxbIkC94DtSQSKFNr2V8GiLII6PNc=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     (writeShellScriptBin "sw_vers" ''
+Changelog: https://github.com/py-pdf/pypdf/blob/6.7.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488618
+base-commit: 3cef59229a1e0dc1c79ac4df92b387c91dd8023a
