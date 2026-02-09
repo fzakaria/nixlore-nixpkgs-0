@@ -1,32 +1,17 @@
-From: "adeci" <alex.decious@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build-support/php: fix updateScript crash when composerVendor lacks composerLock
-Date: Mon, 09 Feb 2026 01:24:41 +0000
-Message-ID: <488541.patch.1a3015f3c32d@nixpkgs.nixlore.dev>
-In-Reply-To: <488541@nixpkgs.nixlore.dev>
-References: <488541@nixpkgs.nixlore.dev>
+Subject: Re: poezio: ModuleNotFoundError: No module named 'pipes'
+Date: Mon, 09 Feb 2026 01:25:22 +0000
+Message-ID: <488520.c3868804473@nixpkgs.nixlore.dev>
+In-Reply-To: <488520@nixpkgs.nixlore.dev>
+References: <488520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488541/commits/1a3015f3c32db9a233b8177b238b487e12666d40
-X-GitHub-Login: adeci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488520#issuecomment-3868804473
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/php/builders/v2/build-composer-project.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> `ModuleNotFoundError: No module named 'pipes'`
 
-diff --git a/pkgs/build-support/php/builders/v2/build-composer-project.nix b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-index b22750a75eac..f3cff848ddab 100644
---- a/pkgs/build-support/php/builders/v2/build-composer-project.nix
-+++ b/pkgs/build-support/php/builders/v2/build-composer-project.nix
-@@ -107,8 +107,7 @@ let
-       # Projects providing a lockfile from upstream can be automatically updated.
-       passthru = passthru // {
-         updateScript =
--          args.passthru.updateScript
--            or (if finalAttrs.composerVendor.composerLock == null then nix-update-script { } else null);
-+          args.passthru.updateScript or (if composerLock == null then nix-update-script { } else null);
-       };
- 
-       meta = meta // {
+We need to add [standard-pipes](https://pypi.org/project/standard-pipes/) to poezio's dependencies.
