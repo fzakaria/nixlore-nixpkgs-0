@@ -1,15 +1,15 @@
-From: "KaiSforza" <KaiSforza@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: Remove custom checkPhase
-Date: Mon, 09 Feb 2026 17:27:17 +0000
-Message-ID: <456595.closed.1770658037@nixpkgs.nixlore.dev>
-In-Reply-To: <456595@nixpkgs.nixlore.dev>
-References: <456595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: Only build OpenCL stuff on platforms where it works, fix build on ppc64
+Date: Mon, 09 Feb 2026 21:48:26 +0000
+Message-ID: <456839.c3874045730@nixpkgs.nixlore.dev>
+In-Reply-To: <456839@nixpkgs.nixlore.dev>
+References: <456839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456595
-X-GitHub-Login: KaiSforza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456839#issuecomment-3874045730
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Patches to mesa got merged upstream, switched to `fetchpatch`ing them instead.
