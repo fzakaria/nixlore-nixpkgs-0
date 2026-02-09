@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpx: init at 0.1.3
-Date: Mon, 09 Feb 2026 03:14:59 +0000
-Message-ID: <488531.r3770972429@nixpkgs.nixlore.dev>
-In-Reply-To: <488531@nixpkgs.nixlore.dev>
-References: <488531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildcatrust: modernize package definition
+Date: Mon, 09 Feb 2026 03:59:25 +0000
+Message-ID: <488487.merged.1770609565@nixpkgs.nixlore.dev>
+In-Reply-To: <488487@nixpkgs.nixlore.dev>
+References: <488487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488531#pullrequestreview-3770972429
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488487
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 279fa8a4bc2f79f255d406ab24929b1e9fd1821d.
