@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: 3.12.1 -> 3.12.2
-Date: Mon, 09 Feb 2026 19:26:34 +0000
-Message-ID: <488833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: 3.12.1 -> 3.12.2
+Date: Mon, 09 Feb 2026 19:26:35 +0000
+Message-ID: <488833.patch.4c542cc66931@nixpkgs.nixlore.dev>
+In-Reply-To: <488833@nixpkgs.nixlore.dev>
+References: <488833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488833/commits/4c542cc66931138342ee4b9dc4889cdace7fcacb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/OSGeo/gdal/compare/v3.12.1...v3.12.2
 
 Changelog: https://github.com/OSGeo/gdal/blob/v3.12.2/NEWS.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488833
-base-commit: 4c3e47bf40b8fa819b72ea8eb24f30156afb729f
+ pkgs/by-name/gd/gdal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+index ea009b46261b..011aa5a3f941 100644
+--- a/pkgs/by-name/gd/gdal/package.nix
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -83,13 +83,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
+-  version = "3.12.1";
++  version = "3.12.2";
+ 
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "gdal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vs9qun9Z8o4KPxWjKOV9Lp/GgAsYW7gseYv4G7+liso=";
++    hash = "sha256-W9MSZP+qmG7r2SzjOXbeYebY5vx8z8cpySv/sGyj42Y=";
+   };
+ 
+   nativeBuildInputs = [
