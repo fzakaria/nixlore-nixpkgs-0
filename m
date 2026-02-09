@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] winbox4: 4.0beta44 -> 4.0rc1
-Date: Mon, 09 Feb 2026 16:23:11 +0000
-Message-ID: <487628.c3872747956@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 16:23:13 +0000
+Message-ID: <487628.c3872748148@nixpkgs.nixlore.dev>
 In-Reply-To: <487628@nixpkgs.nixlore.dev>
 References: <487628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487628#issuecomment-3872747956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487628#issuecomment-3872748148
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
