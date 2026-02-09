@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyjvcprojector: 2.0.0 -> 2.0.1
-Date: Mon, 09 Feb 2026 14:15:52 +0000
-Message-ID: <488586.c3871983014@nixpkgs.nixlore.dev>
-In-Reply-To: <488586@nixpkgs.nixlore.dev>
-References: <488586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] happy-coder: 0.11.2 -> 0.13.0
+Date: Mon, 09 Feb 2026 14:16:02 +0000
+Message-ID: <488591.c3871984175@nixpkgs.nixlore.dev>
+In-Reply-To: <488591@nixpkgs.nixlore.dev>
+References: <488591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488586#issuecomment-3871983014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488591#issuecomment-3871984175
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,50 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488586`
-Commit: [`5ce235f9ef14f1d68a73cc7908fed057de18bf01`](https://github.com/NixOS/nixpkgs/commit/5ce235f9ef14f1d68a73cc7908fed057de18bf01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ce235f9ef14f1d68a73cc7908fed057de18bf01..pull/488586/head))
-Merge: [`6cf5543b0fd7ceb28f6b8c46d350af9b2d453d8c`](https://github.com/NixOS/nixpkgs/commit/6cf5543b0fd7ceb28f6b8c46d350af9b2d453d8c)
+Command: `nixpkgs-review pr 488591`
+Commit: [`2e111b8b7e839e163a8d5e9b7ef28ac527e32e95`](https://github.com/NixOS/nixpkgs/commit/2e111b8b7e839e163a8d5e9b7ef28ac527e32e95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e111b8b7e839e163a8d5e9b7ef28ac527e32e95..pull/488591/head))
+Merge: [`ca93c567be0f1344b5d939e505a5b9ac23d04bbb`](https://github.com/NixOS/nixpkgs/commit/ca93c567be0f1344b5d939e505a5b9ac23d04bbb)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816442862
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816442067
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyjvcprojector
-- python313Packages.pyjvcprojector.dist
-- python314Packages.pyjvcprojector
-- python314Packages.pyjvcprojector.dist
-- tests.home-assistant-component-tests.jvc_projector
+- happy-coder
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyjvcprojector
-- python313Packages.pyjvcprojector.dist
-- python314Packages.pyjvcprojector
-- python314Packages.pyjvcprojector.dist
-- tests.home-assistant-component-tests.jvc_projector
+- happy-coder
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyjvcprojector
-- python313Packages.pyjvcprojector.dist
-- python314Packages.pyjvcprojector
-- python314Packages.pyjvcprojector.dist
+- happy-coder
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyjvcprojector
-- python313Packages.pyjvcprojector.dist
-- python314Packages.pyjvcprojector
-- python314Packages.pyjvcprojector.dist
+- happy-coder
