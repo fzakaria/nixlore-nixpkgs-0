@@ -1,34 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.pyrate-limiter_2: init at 2.10.0
-Date: Mon, 09 Feb 2026 21:03:14 +0000
-Message-ID: <488243.c3873846236@nixpkgs.nixlore.dev>
-In-Reply-To: <488243@nixpkgs.nixlore.dev>
-References: <488243@nixpkgs.nixlore.dev>
+Subject: Re: onlyoffice-desktopeditors: fonts installed in the system not found
+Date: Mon, 09 Feb 2026 21:05:59 +0000
+Message-ID: <488518.c3873863340@nixpkgs.nixlore.dev>
+In-Reply-To: <488518@nixpkgs.nixlore.dev>
+References: <488518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488243#issuecomment-3873846236
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488518#issuecomment-3873863340
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you so much quick responses. And sorry for the duplicate issue... I did a search for the issue before, but clearly not proplerly to my own embarrassment 🤦‍♂️ 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488243`
-Commit: `3a117c5bfc7f9e5b8270135bdf137be890c7640a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- conkeyscan
-- conkeyscan.dist
-- python313Packages.pyrate-limiter_2
-- python313Packages.pyrate-limiter_2.dist
-- python314Packages.pyrate-limiter_2
-- python314Packages.pyrate-limiter_2.dist
-- sbomnix
-- sbomnix.dist
+Perhaps I'd suggest changing the comment so that in the Nix package to mention that this also affects system installed fonts. I had seen the comment but it wasn't clear to me that this was caused by OnlyOffice in the way that is clarified in the other issue.
