@@ -1,46 +1,79 @@
-From: "Jean-Marie Gaillourdet" <jm@gaillourdet.net>
+From: "Andreas02-dev" <Andreas02-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbt: meta.mainProgram attribute set to 'sbt'
-Date: Mon, 09 Feb 2026 10:35:43 +0000
-Message-ID: <488688.patch.e268b5f56369@nixpkgs.nixlore.dev>
-In-Reply-To: <488688@nixpkgs.nixlore.dev>
-References: <488688@nixpkgs.nixlore.dev>
+Subject: inetutils: build failure
+Date: Mon, 09 Feb 2026 10:38:52 +0000
+Message-ID: <488689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488688/commits/e268b5f5636971fef5b64f9fba5299230fc2019d
-X-GitHub-Login: jm-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488689
+X-GitHub-Login: Andreas02-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. when applying bubblewrap jails with jail.nix to sbt, to reduce the
-blast radius of software delivery chain attacks, a warning is emitted by
-the lib.meta.getExe function. But this does not depend on the external
-jails.nix project, at all. This happens with every caller of the getExe
-function on sbt inside nixpkgs as well.
+### Nixpkgs version
 
-    evaluation warning: getExe: Package "sbt-1.11.7" does not have the
-    meta.mainProgram attribute. We'll assume that the main program has
-    the same name for now, but this behavior is deprecated, because it
-    leads to surprising errors when the assumption does not hold. If the
-    package has a main program, please set `meta.mainProgram` in its
-    definition to make this warning go away. Otherwise, if the package
-    does not have a main program, or if you don't control its
-    definition, use getExe' to specify the name to the program, such as
-    lib.getExe' foo "bar".
+- Stable (25.11)
 
-(cherry picked from commit 2b15fac9ffef56c2628fb78f53d9ad07a432e7fa)
+### Describe the bug
+
+The inetutils package encounters a build failure since 2026-02-08. This is also reproduced on [Hydra](https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-25.11-darwin#tabs-jobs), see this build: https://hydra.nixos.org/build/321176066
+
+### Steps to reproduce
+
+Build inetutils 2.7 from the latest nixpkgs 25.11 release.
+
+### Expected behaviour
+
+inetutils builds successfully
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Log output is the same as in Hydra: https://cache.nixos.org/log/dsq2qkgpgq6nysisychilwx9gwpcg1i1-inetutils-2.7.drv
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 25.2.0, macOS 26.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.31.3`
+ - nixpkgs: `/nix/store/99f9ksfwybf3naavcfs42wjyssqiliq5-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+@matthewbauer 
+
 ---
- pkgs/development/tools/build-managers/sbt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 77783c9d1860..5d6815bab564 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -64,5 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-       kashw2
-     ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "sbt";
-   };
- })
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/488689
