@@ -1,19 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpaper: Depend on a barebone version of ffmpeg to reduce closure size
-Date: Mon, 09 Feb 2026 18:28:19 +0000
-Message-ID: <488736.c3873263066@nixpkgs.nixlore.dev>
-In-Reply-To: <488736@nixpkgs.nixlore.dev>
-References: <488736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] asterisk: 20.18.1 -> 20.18.2, 21.12.0 -> 21.12.1, 22.8.1 -> 22.8.2, 23.2.1 -> 23.2.2 (CVE fixes)
+Date: Mon, 09 Feb 2026 18:28:51 +0000
+Message-ID: <488821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488736#issuecomment-3873263066
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488821
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > A bit off topic but why is unpaper a direct dependency of paperless-ngx? I can't find a reference to it in its source code and ocrmypdf hard codes the path to the executable.
-> 
-> Probably that's why: https://docs.paperless-ngx.com/configuration/#PAPERLESS_OCR_CLEAN
+Bot-based backport to `release-25.11`, triggered by a label in #488287.
 
-But that just sets the appropriate flag for OCRmyPDF: https://github.com/paperless-ngx/paperless-ngx/blob/v2.20.6/src/paperless/config.py#L71
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488821
+base-commit: 02da8664d4e64f78166ccb5514284a8654dd5758
