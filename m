@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circus: use python313Packages, move to by-name
-Date: Mon, 09 Feb 2026 23:56:23 +0000
-Message-ID: <488849.c3874520242@nixpkgs.nixlore.dev>
-In-Reply-To: <488849@nixpkgs.nixlore.dev>
-References: <488849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] complgen: 0.7.3 -> 0.7.4
+Date: Mon, 09 Feb 2026 23:56:39 +0000
+Message-ID: <488778.r3776029755@nixpkgs.nixlore.dev>
+In-Reply-To: <488778@nixpkgs.nixlore.dev>
+References: <488778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488849#issuecomment-3874520242
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488778#pullrequestreview-3776029755
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So are we okay with https://github.com/NixOS/nixpkgs/pull/454559#discussion_r2479168948
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
