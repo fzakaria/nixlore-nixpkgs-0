@@ -1,35 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] which: split info & man outputs
-Date: Mon, 09 Feb 2026 13:26:51 +0000
-Message-ID: <488729.patch.cc6942718a98@nixpkgs.nixlore.dev>
-In-Reply-To: <488729@nixpkgs.nixlore.dev>
-References: <488729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ultralytics: 8.4.9 -> 8.4.13
+Date: Mon, 09 Feb 2026 13:28:57 +0000
+Message-ID: <488684.rc2782640826@nixpkgs.nixlore.dev>
+In-Reply-To: <488684.patch.7b282d514ac3@nixpkgs.nixlore.dev>
+References: <488684@nixpkgs.nixlore.dev> <488684.patch.7b282d514ac3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488729/commits/cc6942718a98a06d035a8a0fe573fd322a3f627c
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488684#discussion_r2782640826
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/which/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/ultralytics/default.nix b/pkgs/development/python-modules/ultralytics/default.nix
+> @@ -134,6 +137,9 @@ buildPythonPackage (finalAttrs: {
+>      description = "Train YOLO models for computer vision tasks";
+>      mainProgram = "yolo";
+>      license = lib.licenses.agpl3Only;
+> -    maintainers = with lib.maintainers; [ osbm ];
+> +    maintainers = with lib.maintainers; [
+> +      osbm
+> +      mana-byte
+> +    ];
 
-diff --git a/pkgs/by-name/wh/which/package.nix b/pkgs/by-name/wh/which/package.nix
-index dc4442577ce8..a8f4f1f53d02 100644
---- a/pkgs/by-name/wh/which/package.nix
-+++ b/pkgs/by-name/wh/which/package.nix
-@@ -25,6 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://ftp.gnu.org/gnu/which/";
-   };
- 
-+  outputs = [
-+    "out"
-+    "info"
-+    "man"
-+  ];
-+
-   meta = {
-     homepage = "https://www.gnu.org/software/which/";
-     description = "Shows the full path of (shell) commands";
+```suggestion
+    ];
+    badPlatforms = [
+      # Tests crash with:
+      # Fatal Python error: Segmentation fault for x86_64 Darwin in tests/python.py
+      "x86_64-darwin"
+    ];
+```
+
+I would completely disable it on `x86_64-darwin`.
