@@ -1,21 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "joshprk" <joshprk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget: split man & info outputs
-Date: Mon, 09 Feb 2026 08:43:22 +0000
-Message-ID: <488315.c3870183501@nixpkgs.nixlore.dev>
-In-Reply-To: <488315@nixpkgs.nixlore.dev>
-References: <488315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.9.3 -> 0.10.0
+Date: Mon, 09 Feb 2026 08:45:44 +0000
+Message-ID: <488517.c3870206303@nixpkgs.nixlore.dev>
+In-Reply-To: <488517@nixpkgs.nixlore.dev>
+References: <488517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488315#issuecomment-3870183501
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488517#issuecomment-3870206303
+X-GitHub-Login: joshprk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good. I don't understand why the hardened profile would make the tests fail with multiple outputs though.
-
-I mostly have problems with tests for other packages (git, libvirt, pythonPackages.anyio, pythonPackages.pyfakefs, pythonPackages.asyncssh, pythonPackages.dulwich, pythonPackages.urwid). I have to disable tests, which leads to a massive rebuild.
-
-> I'm getting this build failure on master now, not using hardened profile either. #488504 ?
-
-I checked it on the latest branch nixpkgs on a virtual machine - the build is successful.
+@NixOS/nixpkgs-merge-bot merge
