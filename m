@@ -1,34 +1,15 @@
-From: "Dinth" <Dinth@users.noreply.github.com>
+From: "RobertCraigie" <RobertCraigie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/apparmor: causes `audit-rules-nixos.service` to fail
-Date: Mon, 09 Feb 2026 11:04:56 +0000
-Message-ID: <483085.c3871057167@nixpkgs.nixlore.dev>
-In-Reply-To: <483085@nixpkgs.nixlore.dev>
-References: <483085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktfmt: 0.51 -> 0.61
+Date: Mon, 09 Feb 2026 13:45:03 +0000
+Message-ID: <483326.c3871810783@nixpkgs.nixlore.dev>
+In-Reply-To: <483326@nixpkgs.nixlore.dev>
+References: <483326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483085#issuecomment-3871057167
-X-GitHub-Login: Dinth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483326#issuecomment-3871810783
+X-GitHub-Login: RobertCraigie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK i think i got a workaround:
-```
-  security.audit.enable = true;
-  security.auditd.enable = false;
-  systemd.services.audit-rules-nixos.serviceConfig.ExecStart = lib.mkForce [
-    ""
-    (pkgs.writeShellScript "load-audit-rules" ''
-
-      ${pkgs.audit}/bin/auditctl -D
-
-      ${lib.concatMapStringsSep "\n" (rule:
-        "${pkgs.audit}/bin/auditctl ${rule}"
-      ) config.security.audit.rules}
-
-      ${pkgs.audit}/bin/auditctl -e 1 || true
-
-      exit 0
-    '')
-  ];
-```
+Looks like ktfmt explicitly requires JDK 17, and for some reason it is happy on darwin but not on linux, not sure why. I added `jdk17` as an input and the build was successful for me locally on aarch64-linux.
