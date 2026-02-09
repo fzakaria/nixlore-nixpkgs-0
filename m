@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] par2cmdline-turbo: 1.3.0 -> 1.4.0
-Date: Mon, 09 Feb 2026 13:30:28 +0000
-Message-ID: <488730.patch.98efb2e9b124@nixpkgs.nixlore.dev>
-In-Reply-To: <488730@nixpkgs.nixlore.dev>
-References: <488730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.napari-npe2: 0.7.9 -> 0.8.0
+Date: Mon, 09 Feb 2026 13:30:43 +0000
+Message-ID: <488696.c3871724323@nixpkgs.nixlore.dev>
+In-Reply-To: <488696@nixpkgs.nixlore.dev>
+References: <488696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488730/commits/98efb2e9b1245f6b3751b4020bc914389e123431
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488696#issuecomment-3871724323
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/par2cmdline-turbo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/par2cmdline-turbo/package.nix b/pkgs/by-name/pa/par2cmdline-turbo/package.nix
-index 92fb641e68c4..b4a6e79cc98d 100644
---- a/pkgs/by-name/pa/par2cmdline-turbo/package.nix
-+++ b/pkgs/by-name/pa/par2cmdline-turbo/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "par2cmdline-turbo";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "animetosho";
-     repo = "par2cmdline-turbo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ld0oTaf1IZ0U0KMF4sW7RdTmF0CNobxjwomTLQEhpIc=";
-+    hash = "sha256-7fE5BOyuAakQD/u7YTgKNKYkPhn2OHwEwQAkegc7QTQ=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488696`
+Commit: `ab9a49b4c1660732199d88648593764f7b61fc04`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- napari
+- napari.dist
+- python313Packages.napari
+- python313Packages.napari-npe2
+- python313Packages.napari-npe2.dist
+- python313Packages.napari.dist
+- python314Packages.napari-npe2
+- python314Packages.napari-npe2.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- napari
+- napari.dist
+- python313Packages.napari
+- python313Packages.napari-npe2
+- python313Packages.napari-npe2.dist
+- python313Packages.napari.dist
+- python314Packages.napari-npe2
+- python314Packages.napari-npe2.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.napari-npe2
+- python313Packages.napari-npe2.dist
+- python314Packages.napari-npe2
+- python314Packages.napari-npe2.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.napari-npe2
+- python313Packages.napari-npe2.dist
+- python314Packages.napari-npe2
+- python314Packages.napari-npe2.dist
