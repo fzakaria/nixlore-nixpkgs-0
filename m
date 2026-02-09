@@ -1,31 +1,47 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-cmd: adopt as maintainer
-Date: Mon, 09 Feb 2026 07:59:19 +0000
-Message-ID: <488639.patch.5c7579cd5ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <488639@nixpkgs.nixlore.dev>
-References: <488639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] wiringpi: 3.16 -> 3.18
+Date: Mon, 09 Feb 2026 08:00:22 +0000
+Message-ID: <488615.c3869950525@nixpkgs.nixlore.dev>
+In-Reply-To: <488615@nixpkgs.nixlore.dev>
+References: <488615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488639/commits/5c7579cd5ca906d452541973f0d211e5c65a6f35
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488615#issuecomment-3869950525
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obs-cmd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ob/obs-cmd/package.nix b/pkgs/by-name/ob/obs-cmd/package.nix
-index a09fb90a91cc..5d25387b0ec6 100644
---- a/pkgs/by-name/ob/obs-cmd/package.nix
-+++ b/pkgs/by-name/ob/obs-cmd/package.nix
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/grigio/obs-cmd";
-     changelog = "https://github.com/grigio/obs-cmd/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.ramblurr ];
-     mainProgram = "obs-cmd";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488615`
+Commit: [`91ab7f85d04b61506e1d0e031e2d787f13c9b63d`](https://github.com/NixOS/nixpkgs/commit/91ab7f85d04b61506e1d0e031e2d787f13c9b63d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91ab7f85d04b61506e1d0e031e2d787f13c9b63d..pull/488615/head))
+Merge: [`3ebfd95d6326689a0e33fbfb4b1a70ce7d0e284c`](https://github.com/NixOS/nixpkgs/commit/3ebfd95d6326689a0e33fbfb4b1a70ce7d0e284c)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816433538
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wiringpi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- haskellPackages.wiringPi
+- haskellPackages.wiringPi.doc
+- wiringpi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
