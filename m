@@ -1,37 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: 2.20220925.4.0a-unstable-2026-01-14 -> 2.20220925.4.0a-unstable-2026-02-06
-Date: Mon, 09 Feb 2026 09:23:44 +0000
-Message-ID: <488463.c3870434032@nixpkgs.nixlore.dev>
-In-Reply-To: <488463@nixpkgs.nixlore.dev>
-References: <488463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pueblo: 0.0.14 -> 0.0.15
+Date: Mon, 09 Feb 2026 09:31:44 +0000
+Message-ID: <488510.c3870493022@nixpkgs.nixlore.dev>
+In-Reply-To: <488510@nixpkgs.nixlore.dev>
+References: <488510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488463#issuecomment-3870434032
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488510#issuecomment-3870493022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#488463](https://github.com/NixOS/nixpkgs/pull/488463)
+@doronbehar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: doronbehar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 488463`
-Commit: [`da09c90f4fcf71d586cb0fe7ce02fbd9ddd37d6f`](https://github.com/NixOS/nixpkgs/commit/da09c90f4fcf71d586cb0fe7ce02fbd9ddd37d6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da09c90f4fcf71d586cb0fe7ce02fbd9ddd37d6f..pull/488463/head))
-Merge: [`402d00c4387bd59d7ff5170cbbcf460519b4d3d6`](https://github.com/NixOS/nixpkgs/commit/402d00c4387bd59d7ff5170cbbcf460519b4d3d6)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/21818832099
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- re-isearch
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- re-isearch
+:x: Pull Request could not be merged (#305350)
