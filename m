@@ -1,17 +1,25 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Mon, 09 Feb 2026 17:13:24 +0000
-Message-ID: <488750.rc2783653801@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.patch.576a800171a5@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.patch.576a800171a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cuda_nvcc: do not patch crt/math_functions.h on cuda 13
+Date: Mon, 09 Feb 2026 17:13:25 +0000
+Message-ID: <488738.rc2783653861@nixpkgs.nixlore.dev>
+In-Reply-To: <488738.patch.71c7f2d50592@nixpkgs.nixlore.dev>
+References: <488738@nixpkgs.nixlore.dev> <488738.patch.71c7f2d50592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2783653801
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488738#discussion_r2783653861
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/elastic-agent/package.nix b/pkgs/by-name/el/elastic-agent/package.nix
+> diff --git a/pkgs/development/cuda-modules/packages/cuda_nvcc.nix b/pkgs/development/cuda-modules/packages/cuda_nvcc.nix
+> @@ -168,7 +168,7 @@ buildRedist (finalAttrs: {
+>        # The cospi|sinpi|rsqrt function signatures in include/common/math_functions.h do not match
+>        # glibc 2.42's.
+>        # Indeed, there they are declared with noexcept(true) which is not the case in cuda_nvcc.
+> -      + lib.optionalString (lib.versionAtLeast glibc.version "2.42") ''
+> +      + lib.optionalString ((cudaOlder "13.0") && (lib.versionAtLeast glibc.version "2.42")) ''
 
-they also provide an aarch64 tarball, you can use both sources and make Nix choose based on the architecture
+```suggestion
+      + lib.optionalString (cudaOlder "13.0" && lib.versionAtLeast glibc.version "2.42") ''
+```
