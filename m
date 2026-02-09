@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2026-02-01 -> 0.4.0-unstable-2026-02-06
-Date: Mon, 09 Feb 2026 14:37:20 +0000
-Message-ID: <488686.merged.1770647840@nixpkgs.nixlore.dev>
-In-Reply-To: <488686@nixpkgs.nixlore.dev>
-References: <488686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: patch out qtpaths runtime dependency
+Date: Mon, 09 Feb 2026 14:37:44 +0000
+Message-ID: <488742.c3872120744@nixpkgs.nixlore.dev>
+In-Reply-To: <488742@nixpkgs.nixlore.dev>
+References: <488742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488686
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488742#issuecomment-3872120744
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3f8a2ee0f4faf7f2a3acd7f004fb2f10b6b8188.
+Note: I'll review this PR more deeply because there are more interactions between xdg-utils and Electron/Plasma/etc. than I initally assumed.
