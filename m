@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kokkos: 5.0.1 -> 5.0.2
-Date: Mon, 09 Feb 2026 22:49:37 +0000
-Message-ID: <488445.r3775795570@nixpkgs.nixlore.dev>
-In-Reply-To: <488445@nixpkgs.nixlore.dev>
-References: <488445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.81.3 -> 0.81.5
+Date: Mon, 09 Feb 2026 22:50:57 +0000
+Message-ID: <488405.merged.1770677457@nixpkgs.nixlore.dev>
+In-Reply-To: <488405@nixpkgs.nixlore.dev>
+References: <488405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488445#pullrequestreview-3775795570
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488405
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f8a99eb882f1bedce02730ec2fc4ce6cf999504e.
