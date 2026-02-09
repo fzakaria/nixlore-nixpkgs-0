@@ -1,33 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] museum: 1.2.28 -> 1.3.10
-Date: Sun, 08 Feb 2026 23:40:48 +0000
-Message-ID: <487633.c3868570093@nixpkgs.nixlore.dev>
-In-Reply-To: <487633@nixpkgs.nixlore.dev>
-References: <487633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] navidrome: 0.59 -> 0.60
+Date: Mon, 09 Feb 2026 00:14:23 +0000
+Message-ID: <487999.c3868641786@nixpkgs.nixlore.dev>
+In-Reply-To: <487999@nixpkgs.nixlore.dev>
+References: <487999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487633#issuecomment-3868570093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487999#issuecomment-3868641786
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nicegamer7 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a committer.
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a committer.
-  - :white_large_square: Opened by r-ryantm.
-- :white_check_mark: nicegamer7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: nicegamer7 is a maintainer of all touched packages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - pinpox
-> - oddlama
+Command: `nixpkgs-review pr 487999`
+Commit: `bb7cd4f9ac088afc22b3cffc043e44cebb03e9ab`
 
-:x: Pull Request could not be merged (#305350)
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- navidrome
+
+---
+
+Error logs: `x86_64-linux`
+
+navidrome
+<pre>- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 10.43s
+
+PWA v1.2.0
+Building src/sw.js service worker (&quot;es&quot; format)...
+vite v7.3.1 building client environment for production...
+✓ 1 modules transformed.
+build/sw.mjs  0.87 kB │ gzip: 0.46 kB │ map: 2.59 kB
+✓ built in 11ms
+
+PWA v1.2.0
+mode      injectManifest
+format:   es
+precache  14 entries (2529.95 KiB)
+files generated
+  build/sw.js
+  build/sw.js.map
+Building subPackage .
+github.com/navidrome/navidrome/adapters/taglib: invalid flag in pkg-config --cflags: --define-prefix</pre>
