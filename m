@@ -1,33 +1,45 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] happy-coder: 0.11.2 -> 0.13.0
-Date: Mon, 09 Feb 2026 04:47:30 +0000
-Message-ID: <488591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] happy-coder: 0.11.2 -> 0.13.0
+Date: Mon, 09 Feb 2026 04:47:31 +0000
+Message-ID: <488591.patch.72ddcd82e5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <488591@nixpkgs.nixlore.dev>
+References: <488591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488591/commits/72ddcd82e5c09d47358a1f9add9f85032dcfb4a8
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Bump happy-coder from 0.11.2 to 0.13.0
-- Update source and yarn dependency hashes
-
-## Notable upstream changes
-- Gemini backend support via ACP integration
-- Session hook tracking for `--continue`/`--resume` support
-- New `--claude-env` flag for custom environment variables
-
-## Test plan
-- [x] `nix-build -A happy-coder` succeeds
-- [x] `happy --version` outputs `0.13.0`
-- [x] `happy --help` works
-- [x] `happy-mcp --help` works
-- [x] `nixfmt` passes with no changes
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488591
-base-commit: 7bd6073f45a843f92459a50d6cbbe72bcd94610a
+ pkgs/by-name/ha/happy-coder/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/happy-coder/package.nix b/pkgs/by-name/ha/happy-coder/package.nix
+index 1c412a51a033..8eb90f951ac3 100644
+--- a/pkgs/by-name/ha/happy-coder/package.nix
++++ b/pkgs/by-name/ha/happy-coder/package.nix
+@@ -12,18 +12,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "happy-coder";
+-  version = "0.11.2";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "slopus";
+     repo = "happy-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WKzbpxHqE3Dxqy/PDj51tM9+Wl2Pallfrc5UU2MxNn8=";
++    hash = "sha256-q4o8FHBhZsNL+D8rREjPzI1ky5+p3YNSxKc1OlA2pcs=";
+   };
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-3/qcbCJ+Iwc+9zPCHKsCv05QZHPUp0it+QR3z7m+ssw=";
++    hash = "sha256-DlUUAj5b47KFhUBsftLjxYJJxyCxW9/xfp3WUCCClDY=";
+   };
+ 
+   nativeBuildInputs = [
