@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crossmacro: init at 0.9.6
-Date: Mon, 09 Feb 2026 11:56:54 +0000
-Message-ID: <481216.c3871288060@nixpkgs.nixlore.dev>
-In-Reply-To: <481216@nixpkgs.nixlore.dev>
-References: <481216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-filetote: 1.3.5 -> 1.3.6, migrate to uv-build
+Date: Mon, 09 Feb 2026 13:23:57 +0000
+Message-ID: <481370.rc2782617222@nixpkgs.nixlore.dev>
+In-Reply-To: <481370.rc2725978627@nixpkgs.nixlore.dev>
+References: <481370@nixpkgs.nixlore.dev> <481370.rc2725978627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481216#issuecomment-3871288060
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481370#discussion_r2782617222
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/beets-filetote/default.nix b/pkgs/development/python-modules/beets-filetote/default.nix
+> @@ -61,26 +61,16 @@ buildPythonPackage rec {
+> [...]
+> -
+> -  disabledTestPaths = [
+> -    "tests/test_cli_operation.py"
+> -    "tests/test_pruning.py"
+> -    "tests/test_version.py"
+> -  ];
+> +  # Tests fail with ModuleNotFoundError for beetsplug.filetote_dataclasses
+> +  # This appears to be a test setup issue. The package builds successfully.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2792
+Arf.. ill check if there is an issue upstream about this and will close this one for now I think
