@@ -1,44 +1,61 @@
-From: "Leonard-Orlando Jonathan Menzel" <leonard-orlando.jonathan.menzel@stud.th-luebeck.de>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbc: 2.1 -> 2.2
-Date: Mon, 09 Feb 2026 12:16:39 +0000
-Message-ID: <488706.patch.53aac841159e@nixpkgs.nixlore.dev>
-In-Reply-To: <488706@nixpkgs.nixlore.dev>
-References: <488706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] rke2: update all packages
+Date: Mon, 09 Feb 2026 12:17:09 +0000
+Message-ID: <488679.r3772973063@nixpkgs.nixlore.dev>
+In-Reply-To: <488679@nixpkgs.nixlore.dev>
+References: <488679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488706/commits/53aac841159e452139ec576eeff9a9c2186f308e
-X-GitHub-Login: lomenzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488679#pullrequestreview-3772973063
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sbc/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sb/sbc/package.nix b/pkgs/by-name/sb/sbc/package.nix
-index 8e03a6ea65ab..adee703fa660 100644
---- a/pkgs/by-name/sb/sbc/package.nix
-+++ b/pkgs/by-name/sb/sbc/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sbc";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/linux/bluetooth/sbc-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-QmYzyr18eYI2RDUW36gzW0fgBLDvN/8Qfgx+rTKZ/MI=";
-+    hash = "sha256-oa2nbvNeWvnC+9BjdU3J43qNmJQXxusezrsImxODrp4=";
-   };
- 
-   outputs = [
-@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "SubBand Codec Library";
-     homepage = "https://www.bluez.org/";
-+    changelog = "https://git.kernel.org/pub/scm/bluetooth/sbc.git/tree/ChangeLog?h=${finalAttrs.version}";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
-   };
+Beat me to it, thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488679 --additional-package nixosTests.rke2.all`
+Commit: `53d9e552e84b1bbbd4498614e8784d6ded79ac65`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- nixosTests.rke2.all.auto-deploy-rke2_1_31
+- nixosTests.rke2.all.configuration-rke2_1_31
+- nixosTests.rke2.all.etcd-rke2_1_31
+- nixosTests.rke2.all.multi-node-rke2_1_31
+- nixosTests.rke2.all.single-node-rke2_1_31
+
+  :white_check_mark: 15 tests built:
+
+- nixosTests.rke2.all.auto-deploy-rke2_1_32
+- nixosTests.rke2.all.auto-deploy-rke2_1_33
+- nixosTests.rke2.all.auto-deploy-rke2_1_34
+- nixosTests.rke2.all.configuration-rke2_1_32
+- nixosTests.rke2.all.configuration-rke2_1_33
+- nixosTests.rke2.all.configuration-rke2_1_34
+- nixosTests.rke2.all.etcd-rke2_1_32
+- nixosTests.rke2.all.etcd-rke2_1_33
+- nixosTests.rke2.all.etcd-rke2_1_34
+- nixosTests.rke2.all.multi-node-rke2_1_32
+- nixosTests.rke2.all.multi-node-rke2_1_33
+- nixosTests.rke2.all.multi-node-rke2_1_34
+- nixosTests.rke2.all.single-node-rke2_1_32
+- nixosTests.rke2.all.single-node-rke2_1_33
+- nixosTests.rke2.all.single-node-rke2_1_34
+
+  :white_check_mark: 3 packages built:
+
+- rke2 (rke2_1_33, rke2_stable)
+- rke2_1_32
+- rke2_1_34 (rke2_latest)
+
+Reviewed-by: maevii <maevii@users.noreply.github.com>
