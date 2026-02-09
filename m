@@ -1,46 +1,55 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 21:39:41 +0000
-Message-ID: <488866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 21:39:42 +0000
+Message-ID: <488866.patch.01ecadd9c59f@nixpkgs.nixlore.dev>
+In-Reply-To: <488866@nixpkgs.nixlore.dev>
+References: <488866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488866/commits/01ecadd9c59f5f97f353772829e23519a123c53b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488866
-base-commit: 47d6005283f25f59ce849a8feeda30bf94e31217
+ pkgs/servers/samba/4.x.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 1560e32c89b5..8828a1ec1bfb 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -212,9 +212,17 @@ stdenv.mkDerivation (finalAttrs: {
+     chmod +w answers
+   '';
+ 
+-  env.NIX_LDFLAGS = lib.optionalString (
+-    stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"
+-  ) "--undefined-version";
++  env = {
++    # python-config from build Python gives incorrect values when cross-compiling.
++    # If python-config is not found, the build falls back to using the sysconfig
++    # module, which works correctly in all cases.
++    PYTHON_CONFIG = "/invalid";
++  }
++  //
++    lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
++      {
++        NIX_LDFLAGS = "--undefined-version";
++      };
+ 
+   wafConfigureFlags = [
+     "--with-static-modules=NONE"
+@@ -261,11 +269,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "--jobs 1"
+   ];
+ 
+-  # python-config from build Python gives incorrect values when cross-compiling.
+-  # If python-config is not found, the build falls back to using the sysconfig
+-  # module, which works correctly in all cases.
+-  PYTHON_CONFIG = "/invalid";
+-
+   pythonPath = [
+     python3Packages.dnspython
+     python3Packages.markdown
