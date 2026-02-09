@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mockgen: modernize
-Date: Mon, 09 Feb 2026 00:43:40 +0000
-Message-ID: <486075.r3770703771@nixpkgs.nixlore.dev>
-In-Reply-To: <486075@nixpkgs.nixlore.dev>
-References: <486075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.universal-pidff: 0.2.0 -> 0.2.1
+Date: Mon, 09 Feb 2026 03:15:31 +0000
+Message-ID: <486417.closed.1770606931@nixpkgs.nixlore.dev>
+In-Reply-To: <486417@nixpkgs.nixlore.dev>
+References: <486417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486075#pullrequestreview-3770703771
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486417
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Closed without merging.
