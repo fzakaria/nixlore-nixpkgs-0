@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeys-audio: rename from monkeysAudio
-Date: Mon, 09 Feb 2026 09:49:42 +0000
-Message-ID: <488473.c3870631788@nixpkgs.nixlore.dev>
-In-Reply-To: <488473@nixpkgs.nixlore.dev>
-References: <488473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pbxproj: 4.3.2 -> 4.3.3
+Date: Mon, 09 Feb 2026 10:00:15 +0000
+Message-ID: <488210.r3772338738@nixpkgs.nixlore.dev>
+In-Reply-To: <488210@nixpkgs.nixlore.dev>
+References: <488210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488473#issuecomment-3870631788
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488210#pullrequestreview-3772338738
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks this is indeed more correct. For reference, here's the repology page for this project:
+Approved.
 
-https://repology.org/project/monkeys-audio/versions
-
-Indeed all distributions use `monkeys-audio` (with a hyphen). I wonder, why did it bother you?
+Reviewed-by: ilaumjd <ilaumjd@users.noreply.github.com>
