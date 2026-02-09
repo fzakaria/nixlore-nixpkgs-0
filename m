@@ -1,47 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.nicegui: 3.6.1 -> 3.7.1
-Date: Mon, 09 Feb 2026 00:20:23 +0000
-Message-ID: <488530.patch.5b1eefc30094@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python314Packages.vbuild: replace pkgutil with importlib.util
+Date: Mon, 09 Feb 2026 00:20:24 +0000
+Message-ID: <488530.patch.cb8762aa46c3@nixpkgs.nixlore.dev>
 In-Reply-To: <488530@nixpkgs.nixlore.dev>
 References: <488530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488530/commits/5b1eefc30094b2a73cf3308be51902a293ba65c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488530/commits/cb8762aa46c3111e2951ccef9758e9086a1b9c17
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zauberzeug/nicegui/releases/tag/v3.7.1
 ---
- pkgs/development/python-modules/nicegui/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/vbuild/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nicegui/default.nix b/pkgs/development/python-modules/nicegui/default.nix
-index 287d71e36deb..4db5c9ee06aa 100644
---- a/pkgs/development/python-modules/nicegui/default.nix
-+++ b/pkgs/development/python-modules/nicegui/default.nix
-@@ -43,17 +43,20 @@
+diff --git a/pkgs/development/python-modules/vbuild/default.nix b/pkgs/development/python-modules/vbuild/default.nix
+index 980f0ac52d57..d2328a3d1f8f 100644
+--- a/pkgs/development/python-modules/vbuild/default.nix
++++ b/pkgs/development/python-modules/vbuild/default.nix
+@@ -26,6 +26,10 @@ buildPythonPackage rec {
+       --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
+       --replace-fail 'requires = ["poetry>=0.12"]' 'requires = ["poetry-core>=1.0.0"]' \
+       --replace-fail 'build-backend = "poetry.masonry.api"' 'build-backend = "poetry.core.masonry.api"'
++    # https://github.com/manatlan/vbuild/commit/b9861bffd5d15491d5b5a4cb2a96bb71ceff0c35 is incomplete
++    substituteInPlace vbuild/__init__.py \
++      --replace-fail ", pkgutil" ", importlib.util" \
++      --replace-fail "pkgutil.find_loader" "importlib.util.find_spec"
+   '';
  
- buildPythonPackage (finalAttrs: {
-   pname = "nicegui";
--  version = "3.6.1";
-+  version = "3.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zauberzeug";
-     repo = "nicegui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-umM2ffkiXWJVU2i17fbtnd+ghEt0uVzop9fNhaRTCWM=";
-+    hash = "sha256-+hZUGRHK51x4nlcbOOGbW15U6YZgKsxuzZPBad9mjXA=";
-   };
- 
--  pythonRelaxDeps = [ "requests" ];
-+  pythonRelaxDeps = [
-+    "orjson"
-+    "requests"
-+  ];
- 
-   build-system = [
-     poetry-core
+   pythonRelaxDeps = [ "pscript" ];
