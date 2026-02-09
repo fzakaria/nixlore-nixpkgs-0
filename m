@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxgw-neoxihei: 1.240 -> 1.241
-Date: Mon, 09 Feb 2026 22:49:01 +0000
-Message-ID: <488433.r3775793987@nixpkgs.nixlore.dev>
-In-Reply-To: <488433@nixpkgs.nixlore.dev>
-References: <488433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kokkos: 5.0.1 -> 5.0.2
+Date: Mon, 09 Feb 2026 22:49:37 +0000
+Message-ID: <488445.r3775795570@nixpkgs.nixlore.dev>
+In-Reply-To: <488445@nixpkgs.nixlore.dev>
+References: <488445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488433#pullrequestreview-3775793987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488445#pullrequestreview-3775795570
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
