@@ -1,27 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Mon, 09 Feb 2026 17:04:02 +0000
-Message-ID: <488750.rc2783622083@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpaper: Depend on a barebone version of ffmpeg to reduce closure size
+Date: Mon, 09 Feb 2026 17:06:45 +0000
+Message-ID: <488736.c3872881636@nixpkgs.nixlore.dev>
+In-Reply-To: <488736@nixpkgs.nixlore.dev>
+References: <488736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2783622083
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488736#issuecomment-3872881636
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
-> @@ -0,0 +1,172 @@
-> [...]
-> +        };
-> +      };
-> +      fleetServer = lib.mkOption {
-> +        default = {
-> +          enable = false;
-> +        };
-> +        description = "Config for running Fleet Server";
-> +        type = lib.types.submodule {
-
-same here (won't duplicate)
+A bit off topic but why is unpaper a direct dependency of paperless-ngx? I can't find a reference to it in its source code and ocrmypdf hard codes the path to the executable.
