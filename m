@@ -1,12 +1,12 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.22.0 -> 0.22.1
-Date: Mon, 09 Feb 2026 14:15:29 +0000
-Message-ID: <488605.c3871980661@nixpkgs.nixlore.dev>
-In-Reply-To: <488605@nixpkgs.nixlore.dev>
-References: <488605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zesarux: unstable-2023-10-31 -> 12.1
+Date: Mon, 09 Feb 2026 14:15:50 +0000
+Message-ID: <488593.c3871982813@nixpkgs.nixlore.dev>
+In-Reply-To: <488593@nixpkgs.nixlore.dev>
+References: <488593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488605#issuecomment-3871980661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488593#issuecomment-3871982813
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,30 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 488605`
-Commit: [`ebb7e2ca3e04cb02e7a50ed275133684d794a670`](https://github.com/NixOS/nixpkgs/commit/ebb7e2ca3e04cb02e7a50ed275133684d794a670) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebb7e2ca3e04cb02e7a50ed275133684d794a670..pull/488605/head))
-Merge: [`2a9d99e86b1edf5554da0d2ad6ae4a4957aea517`](https://github.com/NixOS/nixpkgs/commit/2a9d99e86b1edf5554da0d2ad6ae4a4957aea517)
+Command: `nixpkgs-review pr 488593`
+Commit: [`b39b4987900bebf7b110c6f4c59231e75d27ec14`](https://github.com/NixOS/nixpkgs/commit/b39b4987900bebf7b110c6f4c59231e75d27ec14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b39b4987900bebf7b110c6f4c59231e75d27ec14..pull/488593/head))
+Merge: [`2ac2af61ebe4ac7f88a9226591f4ffb420510028`](https://github.com/NixOS/nixpkgs/commit/2ac2af61ebe4ac7f88a9226591f4ffb420510028)
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816438408
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21816441254
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-audit
+- zesarux
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-audit
+- zesarux
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-audit
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-audit
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
