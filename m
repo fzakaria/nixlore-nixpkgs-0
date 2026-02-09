@@ -1,15 +1,17 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
-Date: Mon, 09 Feb 2026 06:02:48 +0000
-Message-ID: <482787.c3869551148@nixpkgs.nixlore.dev>
-In-Reply-To: <482787@nixpkgs.nixlore.dev>
-References: <482787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: make build reproducible
+Date: Mon, 09 Feb 2026 10:35:18 +0000
+Message-ID: <482704.c3870873045@nixpkgs.nixlore.dev>
+In-Reply-To: <482704@nixpkgs.nixlore.dev>
+References: <482704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787#issuecomment-3869551148
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482704#issuecomment-3870873045
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eldritch-cookie do you mind updating this to 0.26.5 and fixing the conflict? That'd be awesome
+> Changes look good to me, though the arch linux patch linked by @qbisi feels a bit safer IMO.
+
+Ok, changed to Arch Linux patch. One less file in the nixpkgs tree.
