@@ -1,52 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/51] xdp-tools: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 21:42:02 +0000
-Message-ID: <488870.patch.862ac2b728e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/51] xmonad_log_applet: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 21:42:03 +0000
+Message-ID: <488870.patch.275a9cc5faf1@nixpkgs.nixlore.dev>
 In-Reply-To: <488870@nixpkgs.nixlore.dev>
 References: <488870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/862ac2b728e51aef65180866e79f3c0def31968e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/275a9cc5faf191c3b814177d61fa3869c13f9fa2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xd/xdp-tools/package.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ pkgs/by-name/xm/xmonad_log_applet/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
-index 3607ae911ad9..a81e22426e2e 100644
---- a/pkgs/by-name/xd/xdp-tools/package.nix
-+++ b/pkgs/by-name/xd/xdp-tools/package.nix
-@@ -53,15 +53,21 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/xm/xmonad_log_applet/package.nix b/pkgs/by-name/xm/xmonad_log_applet/package.nix
+index 35ee0988a8f2..f5220b859965 100644
+--- a/pkgs/by-name/xm/xmonad_log_applet/package.nix
++++ b/pkgs/by-name/xm/xmonad_log_applet/package.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
  
-   hardeningDisable = [ "zerocallusedregs" ];
--  # When building BPF, the default CC wrapper is interfering a bit too much.
--  BPF_CFLAGS = "-fno-stack-protector -Wno-error=unused-command-line-argument";
--  # When cross compiling, configure prefers the unwrapped clang unless told otherwise.
--  CLANG = lib.getExe buildPackages.llvmPackages.clang;
+   # Setup hook replaces ${prefix} in pc files so we cannot use
+   # --define-variable=prefix=$prefix
+-  PKG_CONFIG_LIBXFCE4PANEL_1_0_LIBDIR = "$(out)/lib";
++  env.PKG_CONFIG_LIBXFCE4PANEL_1_0_LIBDIR = "$(out)/lib";
  
--  PRODUCTION = 1;
--  DYNAMIC_LIBXDP = 1;
--  FORCE_SYSTEM_LIBBPF = 1;
--  FORCE_EMACS = 1;
-+  env = {
-+    # When building BPF, the default CC wrapper is interfering a bit too much.
-+    BPF_CFLAGS = toString [
-+      "-fno-stack-protector"
-+      "-Wno-error=unused-command-line-argument"
-+    ];
-+    # When cross compiling, configure prefers the unwrapped clang unless told otherwise.
-+    CLANG = lib.getExe buildPackages.llvmPackages.clang;
-+
-+    PRODUCTION = 1;
-+    DYNAMIC_LIBXDP = 1;
-+    FORCE_SYSTEM_LIBBPF = 1;
-+    FORCE_EMACS = 1;
-+  };
- 
-   makeFlags = [
-     "PREFIX=$(out)"
+   meta = {
+     homepage = "https://github.com/kalj/xmonad-log-applet";
