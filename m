@@ -1,18 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: patch out qtpaths runtime dependency
-Date: Mon, 09 Feb 2026 14:35:28 +0000
-Message-ID: <488742.r3773673680@nixpkgs.nixlore.dev>
-In-Reply-To: <488742@nixpkgs.nixlore.dev>
-References: <488742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2026-02-01 -> 0.4.0-unstable-2026-02-06
+Date: Mon, 09 Feb 2026 14:37:20 +0000
+Message-ID: <488686.merged.1770647840@nixpkgs.nixlore.dev>
+In-Reply-To: <488686@nixpkgs.nixlore.dev>
+References: <488686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488742#pullrequestreview-3773673680
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488686
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 509 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as d3f8a2ee0f4faf7f2a3acd7f004fb2f10b6b8188.
