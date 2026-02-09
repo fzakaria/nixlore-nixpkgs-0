@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prl-tools: 26.2.1-57371 -> 26.2.2-57373
-Date: Mon, 09 Feb 2026 05:22:14 +0000
-Message-ID: <488598.patch.ed43ce6219e9@nixpkgs.nixlore.dev>
-In-Reply-To: <488598@nixpkgs.nixlore.dev>
-References: <488598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picgo: init at 2.5.0
+Date: Mon, 09 Feb 2026 05:24:42 +0000
+Message-ID: <488581.rc2780664053@nixpkgs.nixlore.dev>
+In-Reply-To: <488581.patch.96fcf34d36ad@nixpkgs.nixlore.dev>
+References: <488581@nixpkgs.nixlore.dev> <488581.patch.96fcf34d36ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488598/commits/ed43ce6219e9c00ac6d09e1b7fa0519680c65885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488581#discussion_r2780664053
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 355a75cd0891b2bd19a8890ade12da9a40198fc6)
----
- pkgs/by-name/pr/prl-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pi/picgo/package.nix b/pkgs/by-name/pi/picgo/package.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +      ];
+> +      mimeTypes = [ "x-scheme-handler/picgo" ];
+> +      startupWMClass = "PicGo";
+> +    })
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A simple & beautiful tool for pictures uploading built by electron-vue";
 
-diff --git a/pkgs/by-name/pr/prl-tools/package.nix b/pkgs/by-name/pr/prl-tools/package.nix
-index 8617058f3d8f..265d96125db3 100644
---- a/pkgs/by-name/pr/prl-tools/package.nix
-+++ b/pkgs/by-name/pr/prl-tools/package.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prl-tools";
--  version = "26.2.1-57371";
-+  version = "26.2.2-57373";
- 
-   # We download the full distribution to extract prl-tools-lin.iso from
-   # => ${dmg}/Parallels\ Desktop.app/Contents/Resources/Tools/prl-tools-lin.iso
-   src = fetchurl {
-     url = "https://download.parallels.com/desktop/v${lib.versions.major finalAttrs.version}/${finalAttrs.version}/ParallelsDesktop-${finalAttrs.version}.dmg";
--    hash = "sha256-mmZsaLYaA9OjYwfZ75Be59n8Ve2DjdG6fGqgx8NpdLI=";
-+    hash = "sha256-QsMMPzF7RRw2etxHLiOHc8ofSrO+rk/3T1Y3+zAnwnM=";
-   };
- 
-   hardeningDisable = [
+```suggestion
+    description = "Simple tool for uploading pictures";
+```
+`meta.description` cannot start with an article. Don't editorialise. The verb should come before the noun in this sentence. Consult [the manual](https://nixos.org/manual/nixpkgs/unstable/#var-meta-description) for the full requirements.
+
+You can also use this description as the value of the comment for the `.desktop` file, like so:
+
+```nix
+  desktopItems = [
+    (makeDesktopItem {
+      # ...
+      comment = finalAttrs.meta.description;
+      # ...
+    })
+  ];
+```
