@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nettika-cat" <nettika-cat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc_cli: 1.76.0 -> 1.78.0
-Date: Mon, 09 Feb 2026 23:46:13 +0000
-Message-ID: <488624.merged.1770680773@nixpkgs.nixlore.dev>
-In-Reply-To: <488624@nixpkgs.nixlore.dev>
-References: <488624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photoview: init at 2.4.0
+Date: Mon, 09 Feb 2026 23:46:16 +0000
+Message-ID: <488876.c3874482557@nixpkgs.nixlore.dev>
+In-Reply-To: <488876@nixpkgs.nixlore.dev>
+References: <488876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488624
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488876#issuecomment-3874482557
+X-GitHub-Login: nettika-cat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f343605cfcd086bfb0a644cb8f9fd26d4bcc1e.
+Made some minor fixes. Code cleanup/completeness, and I'd gotten halfway through refactoring the service to use that  `dbUrl` variable, but forgot to remove the inline code gen.
