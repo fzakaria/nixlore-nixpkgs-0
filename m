@@ -1,46 +1,52 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] staging-nixos merge for 2026-02-09
-Date: Mon, 09 Feb 2026 12:39:12 +0000
-Message-ID: <488714@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] nixos-rebuild-ng: use sys.excepthook() to print CalledProcessError exceptions
+Date: Mon, 09 Feb 2026 12:39:13 +0000
+Message-ID: <488714.patch.206c619d347d@nixpkgs.nixlore.dev>
+In-Reply-To: <488714@nixpkgs.nixlore.dev>
+References: <488714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488714/commits/206c619d347d741bb531ca46b0341509cb21b96e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This will give a better error output (e.g., colorized).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488714
-base-commit: dd16ec29331bf0dad12eedf88c5bc7d67462e1ae
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py  | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index aeae7b435523..e1a5de0ac21b 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -377,7 +377,7 @@ def main() -> None:
+     try:
+         execute(sys.argv)
+     except CalledProcessError as ex:
+-        _handle_called_process_error(ex)
++        sys.exit(_handle_called_process_error(ex))
+     except (Exception, KeyboardInterrupt) as ex:
+         if logger.isEnabledFor(logging.DEBUG):
+             raise
+@@ -385,11 +385,9 @@ def main() -> None:
+             sys.exit(str(ex))
+ 
+ 
+-def _handle_called_process_error(ex: CalledProcessError) -> None:
++def _handle_called_process_error(ex: CalledProcessError) -> int:
+     if logger.isEnabledFor(logging.DEBUG):
+-        import traceback
+-
+-        traceback.print_exception(ex)
++        sys.excepthook(*sys.exc_info())
+     else:
+         import shlex
+ 
+@@ -410,4 +408,4 @@ def _handle_called_process_error(ex: CalledProcessError) -> None:
+         print(str(ex), file=sys.stderr)
+ 
+     # Exit with the error code of the process that failed
+-    sys.exit(ex.returncode)
++    return ex.returncode
