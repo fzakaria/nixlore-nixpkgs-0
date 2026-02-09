@@ -1,32 +1,59 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cmtk: fix build with cmake 4
-Date: Mon, 09 Feb 2026 06:46:38 +0000
-Message-ID: <488619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cmtk: fix build with cmake 4
+Date: Mon, 09 Feb 2026 06:46:39 +0000
+Message-ID: <488619.patch.99d24300386e@nixpkgs.nixlore.dev>
+In-Reply-To: <488619@nixpkgs.nixlore.dev>
+References: <488619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488619/commits/99d24300386e621b12b9a4182c39b95773c23a5a
 X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-- Fix cmtk build failure with cmake 4 (#445447)
-- Remove `EXPORT_LIBRARY_DEPENDENCIES` call (removed in cmake 4, CMP0033) and its related install command. cmtk is a standalone tool, not consumed as a cmake dependency by other packages.
-- Add `CMAKE_POLICY_VERSION_MINIMUM=3.5` to handle `cmake_minimum_required(VERSION 2.8.12)` in upstream CMakeLists.txt
+EXPORT_LIBRARY_DEPENDENCIES was removed in cmake 4 (CMP0033).
+Remove the call and related install command since cmtk is a standalone
+tool that is not consumed as a cmake dependency.
 
-This is a simpler alternative to draft PR #455098 which used a 267-line patch to modernize the export system. Since cmtk upstream is abandoned (last release 2016), removing the unused export is more appropriate than modernizing it.
+Also set CMAKE_POLICY_VERSION_MINIMUM=3.5 to handle
+cmake_minimum_required(VERSION 2.8.12) in upstream CMakeLists.txt.
 
-Port of #445447
+Fixes: https://github.com/NixOS/nixpkgs/issues/445447
 
-## Test plan
-- [x] `nix-build -A cmtk` succeeds
-- [x] `cmtk registration --help` works
-- [x] All binaries present in output
-- [x] `nixfmt` passes
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488619
-base-commit: ab851d8d2b726b5560a9e74e0ada869bd3291990
+ pkgs/by-name/cm/cmtk/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/cm/cmtk/package.nix b/pkgs/by-name/cm/cmtk/package.nix
+index 2a9b116b0bd7..acee63f2fcec 100644
+--- a/pkgs/by-name/cm/cmtk/package.nix
++++ b/pkgs/by-name/cm/cmtk/package.nix
+@@ -23,6 +23,14 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace apps/vtkxform.cxx --replace-fail \
+       "float xyzFloat[3] = { xyz[0], xyz[1], xyz[2] };" \
+       "float xyzFloat[3] = { (float)xyz[0], (float)xyz[1], (float)xyz[2] };"
++
++    # EXPORT_LIBRARY_DEPENDENCIES was removed in cmake 4 (CMP0033).
++    # Remove the call and related install since cmtk is a standalone tool.
++    # https://github.com/NixOS/nixpkgs/issues/445447
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'EXPORT_LIBRARY_DEPENDENCIES(''${CMTK_BINARY_DIR}/CMTKLibraryDepends.cmake)' ""
++    substituteInPlace CMakeLists.txt --replace-fail \
++      'INSTALL(FILES ''${CMTK_BINARY_DIR}/CMTKLibraryDepends.cmake DESTINATION ''${CMTK_INSTALL_LIB_DIR} COMPONENT libraries)' ""
+   '';
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -38,6 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeFeature "CMAKE_CXX_STANDARD" "14")
++    # Upstream is abandoned (last release 2016) and uses cmake features
++    # removed in cmake 4 (EXPORT_LIBRARY_DEPENDENCIES, cmake_minimum_required < 3.5).
++    # Use CMAKE_POLICY_VERSION_MINIMUM to maintain compatibility.
++    # https://github.com/NixOS/nixpkgs/issues/445447
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Dfinite=isfinite")
