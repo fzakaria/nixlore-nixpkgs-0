@@ -1,29 +1,40 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pinocchio: 3.8.0 -> 3.9.0
-Date: Sun, 08 Feb 2026 13:39:24 +0000
-Message-ID: <478718.c3867189747@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 12:39:40 +0000
+Message-ID: <478718.c3871476085@nixpkgs.nixlore.dev>
 In-Reply-To: <478718@nixpkgs.nixlore.dev>
 References: <478718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478718#issuecomment-3867189747
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478718#issuecomment-3871476085
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Thanks for the test @wegank.
+I'm not sure if I did forget to try to build this, or if something else broke since, but anyways this is fixed now:
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 478718`
-Commit: `8dc4414791db7330c7897683760e1fa04a929131`
+Commit: `8ad180ad16040ef238441267789b53d401884823`
 
 ---
 ### `x86_64-linux`
 
-  :x: 26 packages failed to build:
+  :white_check_mark: 37 packages built:
 
+- aligator
+- aligator.doc
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
 - python313Packages.aligator
 - python313Packages.aligator.doc
 - python313Packages.crocoddyl
@@ -50,42 +61,5 @@ Commit: `8dc4414791db7330c7897683760e1fa04a929131`
 - python314Packages.pinocchio.doc
 - python314Packages.tsid
 - python314Packages.tsid.doc
-
-  :white_check_mark: 12 packages built:
-
-- aligator
-- aligator.doc
-- crocoddyl
-- crocoddyl.doc
-- mim-solvers
-- ndcurves
-- ndcurves.doc
-- nixpkgs-manual
-- pinocchio
-- pinocchio.doc
 - tsid
 - tsid.doc
-
----
-
-Error logs: `x86_64-linux`
-
-python313Packages.pinocchio
-<pre>  error: could not find git for clone of pybind11-populate
-Call Stack (most recent call first):
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/ExternalProject.cmake:3080 (_ep_add_download_command)
-  CMakeLists.txt:29 (ExternalProject_Add)
-
--- Configuring incomplete, errors occurred!
-
-CMake Error at /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1906 (message):
-  CMake step for pybind11 failed: 1
-Call Stack (most recent call first):
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1609 (__FetchContent_populateSubbuild)
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145:EVAL:2 (__FetchContent_doPopulation)
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145 (cmake_language)
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1978:EVAL:1 (__FetchContent_Populate)
-  /nix/store/lxkvigfj5xy6w2bs7h4xwr3d7wb7piqb-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1978 (cmake_language)
-  unittest/python/pybind11/CMakeLists.txt:10 (FetchContent_Populate)
-
--- Configuring incomplete, errors occurred!</pre>
