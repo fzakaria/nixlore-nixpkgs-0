@@ -1,226 +1,141 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: use evalModule to typecheck plugins config
-Date: Mon, 09 Feb 2026 16:52:35 +0000
-Message-ID: <488793.patch.2823c34e2aea@nixpkgs.nixlore.dev>
-In-Reply-To: <488793@nixpkgs.nixlore.dev>
-References: <488793@nixpkgs.nixlore.dev>
+Subject: Enhancement: Reduce the amount of attrs inherited in derivation builders to improve file positioning
+Date: Mon, 09 Feb 2026 16:53:07 +0000
+Message-ID: <488794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488793/commits/2823c34e2aeae645965544e53d17e3f6540d23be
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488794
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this gives some typesafety making error messages clearer and such that
-we can hopefully add some more features like lua config and runtime
-files ?
+## Describe the problem 
 
-Apply suggestions from code review
+Many packages in https://search.nixos.org will take you to the files of their derivation builders, rather than the instantiation of the derivation itself. This is due to the heuristics of how file positioning works within Nix and Nixpkgs. 
 
-Co-authored-by: Marc Jakobi <marc@jakobi.dev>
+1. Use the `pos` attr passed to `stdenv.mkDerivation`
+2. `unsafeGetAttrPos "description" attrs.meta`
+3. `unsafeGetAttrPos "version" attrs`
+4. `unsafeGetAttrPos "name" attrs`
+
+What does this mean in practice? It means that when one of those attributes is explicitly set, it may screw-up the positioning of the attrs. For example:
+
+```nix
+lib.extendMkDeriation {
+  constructDrv = stdenv.mkDerivation;
+  constructDrvArgs = finalAttrs: {
+      pname,
+      ...
+    }: {
+      inherit name;
+      # ...
+    };
+}
+```
+The line `inherit name` can screw-up the positioning information as it resets the `unsafeGetAttrPos` to be the file and line that the `extendMkDerivation` implementation is created. There are operations that do not do this:
+
+```nix
+{
+  a1,
+}@args:
+{ a2 = 2; } // args
+```
+The above example will not reset the positioning of `a1`, and will retain the information of where it was set initially.
+
+```nix
+{
+  a1,
+  ...,
+}@args:
+{ a2 = 2; } // (lib.filterAttrs (name: _: name = "a1") args
+```
+The above example also will not reset the positioning of `a1` in the resultant attr set.
+
+## Proposed solution
+
+Go through various builders and make them not inherit `name`, `description`, or `version`. In cases where this is impossible (for example, they have a default value) then set `pos` explicitly to an attribute that is not inherited. 
+
+Bad pattern examples:
+```nix
+# Args
+{
+  description,
+}:
+# ... Implementation
+meta = {
+  inherit description;
+};
+# ...
+```
+```nix
+# Args
+{
+  version,
+}:
+{
+# ... Implementation
+  inherit version;
+# ...
+}
+```
+```nix
+# Args
+{
+  version,
+}:
+{
+# ... Implementation
+  inherit name;
+# ...
+}
+```
+
+Fixes:
+```nix
+# Args
+{
+  description,
+}@args:
+{
+# ... Implementation
+  meta = {
+  } // lib.filterAttrs (name: _: name = "description") args.meta;
+# ...
+}
+```
+Pattern matching defaults complicate things.
+```nix
+# Args
+{
+  name ? "some-thing",
+}@args:
+{
+  # Implementation...
+} // (if args ? name then
+  lib.filterAttrs (name: _: name = "name") args;
+  else
+  { inherit name; });
+```
+
+Known builders:
+
+- [x] `makeSetupHook` #488813
+- [x] `symlinkJoin` #488813
+- [x] `linkFarm` #488813
+- [ ] `requireFile`
+- [x] `applyPatches` #488861
+- [ ] `writeScriptBin`
+- [ ] `writeTextFile`
+
+### Notify maintainers
+
+### I assert that this issue is relevant for Nixpkgs
+- [x] I assert that this request is not already implemented in the latest [NixOS](https://nixos.org/manual/nixos/unstable/) or [Nixpkgs](https://nixos.org/manual/nixpkgs/unstable/) manuals.
+- [x] I assert that this is not a [duplicate of an existing documentation issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+documentation%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+### Is this issue important to you?
+Add a :+1: reaction to issues you find important.
+
 ---
- pkgs/applications/editors/neovim/module.nix | 115 ++++++++++++++++++++
- pkgs/applications/editors/neovim/utils.nix  |  50 ++++-----
- 2 files changed, 140 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/applications/editors/neovim/module.nix
-
-diff --git a/pkgs/applications/editors/neovim/module.nix b/pkgs/applications/editors/neovim/module.nix
-new file mode 100644
-index 000000000000..41b56b81113d
---- /dev/null
-+++ b/pkgs/applications/editors/neovim/module.nix
-@@ -0,0 +1,115 @@
-+{ config, lib, ... }:
-+let
-+  /*
-+    transform all plugins into an attrset
-+    { optional = bool; plugin = package; }
-+  */
-+  normalizePlugins =
-+    plugins:
-+    let
-+      defaultPlugin = {
-+        plugin = null;
-+        config = null;
-+        optional = false;
-+      };
-+    in
-+    map (x: defaultPlugin // (if (x ? plugin) then x else { plugin = x; })) plugins;
-+
-+  pluginWithConfigType =
-+    with lib;
-+    types.submodule {
-+      options = {
-+        config = mkOption {
-+          type = types.nullOr types.lines;
-+          description = "viml configuration associated with this plugin.";
-+          default = null;
-+          example = "set title";
-+        };
-+
-+        optional = mkEnableOption "optional" // {
-+          description = "Don't load automatically on startup (load with :packadd)";
-+        };
-+
-+        plugin = mkOption {
-+          type = types.package;
-+          example = lib.literalExpression "vimPlugins.vim-fugitive";
-+          description = "vim plugin";
-+        };
-+      };
-+    };
-+
-+in
-+{
-+  options = {
-+    plugins = lib.mkOption {
-+      type = with lib.types; listOf (either package pluginWithConfigType);
-+      default = [ ];
-+      apply = normalizePlugins;
-+      example = lib.literalExpression ''
-+        with pkgs.vimPlugins; [
-+          yankring
-+          vim-nix
-+          { plugin = vim-startify;
-+            config = "let g:startify_change_to_vcs_root = 0";
-+          }
-+        ]
-+      '';
-+      description = ''
-+        List of vim plugins to install optionally associated with
-+        configuration to be placed in init.vim.
-+      '';
-+    };
-+
-+    runtimeDeps = lib.mkOption {
-+      readOnly = true;
-+      type = with lib.types; listOf package;
-+      description = ''
-+        List of derivations required at runtime
-+      '';
-+    };
-+
-+    pluginAdvisedLua = lib.mkOption {
-+      readOnly = true;
-+      type = lib.types.listOf lib.types.lines;
-+      description = ''
-+        Recommended configuration set in vim plugins via ".passthru.initLua".
-+      '';
-+    };
-+
-+    userPluginViml = lib.mkOption {
-+      readOnly = true;
-+      type = lib.types.listOf (lib.types.lines);
-+      description = ''
-+        The viml config set by the user.
-+      '';
-+    };
-+
-+  };
-+
-+  config =
-+    let
-+      pluginsNormalized = normalizePlugins config.plugins;
-+    in
-+    {
-+      pluginAdvisedLua =
-+        let
-+          op =
-+            acc: normalizedPlugin:
-+            acc
-+            ++ lib.optional (
-+              normalizedPlugin.plugin.passthru ? initLua
-+            ) normalizedPlugin.plugin.passthru.initLua;
-+        in
-+        lib.foldl' op [ ] pluginsNormalized;
-+
-+      runtimeDeps =
-+        let
-+          op = acc: normalizedPlugin: acc ++ normalizedPlugin.plugin.runtimeDeps or [ ];
-+        in
-+        lib.foldl' op [ ] pluginsNormalized;
-+
-+      userPluginViml = lib.foldl (
-+        acc: p: if p.config != null then acc ++ [ p.config ] else acc
-+      ) [ ] pluginsNormalized;
-+    };
-+}
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index 23968bf21d0e..a358b96a3ba2 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -79,24 +79,29 @@ let
-     plugins:
- 
-     let
--      pluginsNormalized = normalizePlugins plugins;
-+      neovimConfig =
-+        structuredConfigure:
-+        let
-+          module = import ./module.nix;
-+          # Generate init.vim configuration
-+          cfg = (
-+            lib.evalModules {
-+              modules = [
-+                module
-+                structuredConfigure
-+              ];
-+            }
-+          );
-+        in
-+        cfg.config;
- 
--      vimPackage = normalizedPluginsToVimPackage pluginsNormalized;
-+      checked_cfg = neovimConfig {
-+        inherit plugins;
-+      };
- 
--      userPluginViml = lib.foldl (
--        acc: p: if p.config != null then acc ++ [ p.config ] else acc
--      ) [ ] pluginsNormalized;
-+      pluginsNormalized = normalizePlugins plugins;
- 
--      pluginAdvisedLua =
--        let
--          op =
--            acc: normalizedPlugin:
--            acc
--            ++ lib.optional (
--              normalizedPlugin.plugin.passthru ? initLua
--            ) normalizedPlugin.plugin.passthru.initLua;
--        in
--        lib.foldl' op [ ] pluginsNormalized;
-+      vimPackage = normalizedPluginsToVimPackage pluginsNormalized;
- 
-       getDeps = attrname: map (plugin: plugin.${attrname} or (_: [ ]));
- 
-@@ -108,10 +113,11 @@ let
-       inherit pluginPython3Packages;
- 
-       # viml config set by the user along with the plugin
--      inherit userPluginViml;
--
--      # recommended configuration set in vim plugins ".passthru.initLua"
--      inherit pluginAdvisedLua;
-+      inherit (checked_cfg)
-+        userPluginViml
-+        runtimeDeps
-+        pluginAdvisedLua
-+        ;
- 
-       # A Vim "package", see ':h packages'
-       # You most likely want to use vimPackage as follows:
-@@ -119,12 +125,6 @@ let
-       #     finalPackdir = neovimUtils.packDir packpathDirs;
-       inherit vimPackage;
- 
--      runtimeDeps =
--        let
--          op = acc: normalizedPlugin: acc ++ normalizedPlugin.plugin.runtimeDeps or [ ];
--        in
--        lib.foldl' op [ ] pluginsNormalized;
--
-     };
- 
-   /*
+GitHub: https://github.com/NixOS/nixpkgs/issues/488794
