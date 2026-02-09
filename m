@@ -1,30 +1,38 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vikunja: 1.0.0 -> 1.1.0
-Date: Mon, 09 Feb 2026 14:49:16 +0000
-Message-ID: <488748.patch.252ce16ba9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vikunja-desktop: 1.0.0 -> 1.1.0
+Date: Mon, 09 Feb 2026 14:49:17 +0000
+Message-ID: <488748.patch.00905ec9ce56@nixpkgs.nixlore.dev>
 In-Reply-To: <488748@nixpkgs.nixlore.dev>
 References: <488748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488748/commits/252ce16ba9b4e557a76cf4b05df74444cabecfdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488748/commits/00905ec9ce56dc084de385d30b424f1c33d03b46
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://vikunja.io/changelog/vikunja-v1.1.0-was-released/
 ---
- pkgs/by-name/vi/vikunja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vi/vikunja-desktop/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
-index 86621be67d0c..fe3fb1c8d59a 100644
---- a/pkgs/by-name/vi/vikunja/package.nix
-+++ b/pkgs/by-name/vi/vikunja/package.nix
-@@ -14,12 +14,12 @@
- }:
+diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+index ad48f40df4e8..ab466cabed16 100644
+--- a/pkgs/by-name/vi/vikunja-desktop/package.nix
++++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
+@@ -7,7 +7,7 @@
+   pnpmConfigHook,
+   nodejs,
+   electron,
+-  unstableGitUpdater,
++  nix-update-script,
+   fetchFromGitHub,
+   fetchPnpmDeps,
+   vikunja,
+@@ -15,12 +15,12 @@
  
  let
+   executableName = "vikunja-desktop";
 -  version = "1.0.0";
 +  version = "1.1.0";
    src = fetchFromGitHub {
@@ -34,14 +42,25 @@ index 86621be67d0c..fe3fb1c8d59a 100644
 -    hash = "sha256-IJ6985gLuI0O08xZq8NYoet02NPFqQQhDLND+nfmdbA=";
 +    hash = "sha256-xxfn3UoKreRDRC5GR7pLL8gkBLe6VmBYdps9eFc5c3g=";
    };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pnpmInstallFlags
+       ;
+     fetcherVersion = 1;
+-    hash = "sha256-BvQfRsV5hiOTkxK+W3qHvVQwMAGdLB3X+PwYBa6Bwl4=";
++    hash = "sha256-mzrck/JdfN3Qu+xhf/iM4HFamVmQkVSwUwU2KBK5XsA=";
+   };
  
-   frontend = stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +37,7 @@ let
-         ;
-       pnpm = pnpm_10;
-       fetcherVersion = 1;
--      hash = "sha256-OmLFn5aKsXPSbW6AehjkuTJMgOMzDSaYo2XbPvU6WXo=";
-+      hash = "sha256-NrysokKNmKAUdiC0o4qEPvsHr7KH7mMrcrEjxwmgb+g=";
-     };
+   env = {
+@@ -94,9 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+     true
+   '';
  
-     nativeBuildInputs = [
+-  passthru.updateScript = unstableGitUpdater {
+-    url = "${src.meta.homepage}.git";
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   # The desktop item properties should be kept in sync with data from upstream:
+   desktopItem = makeDesktopItem {
