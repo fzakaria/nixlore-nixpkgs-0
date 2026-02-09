@@ -1,15 +1,15 @@
-From: "vereym" <vereym@users.noreply.github.com>
+From: "petterhs" <petterhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: should co-exist with godot package
-Date: Sat, 07 Feb 2026 00:06:49 +0000
-Message-ID: <443596.c3863092942@nixpkgs.nixlore.dev>
-In-Reply-To: <443596@nixpkgs.nixlore.dev>
-References: <443596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioaudiobookshelf: 0.1.7 -> 0.1.10
+Date: Mon, 09 Feb 2026 22:56:16 +0000
+Message-ID: <443684.c3874301197@nixpkgs.nixlore.dev>
+In-Reply-To: <443684@nixpkgs.nixlore.dev>
+References: <443684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/443596#issuecomment-3863092942
-X-GitHub-Login: vereym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443684#issuecomment-3874301197
+X-GitHub-Login: petterhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj is this still failing for you? I have the exact same setup with `home.packages = with pkgs; [ godot godot-mono ];` and I have both godot and godot-mono available in my path.
+Still blocked? Could not add audiobookshelf as a provider to music-assistant v2.7.6 but tested with aioaudiobookshelf 0.1.13 and it is working
