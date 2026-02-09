@@ -1,8 +1,8 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] miniupnpd: enable IGDv2 support
-Date: Mon, 09 Feb 2026 07:51:52 +0000
-Message-ID: <488104.reopened.1770623512@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 07:57:13 +0000
+Message-ID: <488104.merged.1770623833@nixpkgs.nixlore.dev>
 In-Reply-To: <488104@nixpkgs.nixlore.dev>
 References: <488104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 6185b79204dcc8a21a5ae13ca0e35bacf7176e5d.
