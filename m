@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.google-cloud-access-context-manager: 0.2.3 -> 0.3.0
-Date: Sat, 31 Jan 2026 07:46:55 +0000
-Message-ID: <453037.closed.1769845615@nixpkgs.nixlore.dev>
-In-Reply-To: <453037@nixpkgs.nixlore.dev>
-References: <453037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow using `security.dhparams` via `sslDhparam = true`
+Date: Mon, 09 Feb 2026 03:38:38 +0000
+Message-ID: <452972.c3869107086@nixpkgs.nixlore.dev>
+In-Reply-To: <452972@nixpkgs.nixlore.dev>
+References: <452972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453037
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452972#issuecomment-3869107086
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/6381
