@@ -1,15 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.25.7 -> 0.26.2
-Date: Mon, 09 Feb 2026 12:02:41 +0000
-Message-ID: <488677.c3871314008@nixpkgs.nixlore.dev>
-In-Reply-To: <488677@nixpkgs.nixlore.dev>
-References: <488677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic: set pname and version
+Date: Mon, 09 Feb 2026 12:03:27 +0000
+Message-ID: <488668.c3871317570@nixpkgs.nixlore.dev>
+In-Reply-To: <488668@nixpkgs.nixlore.dev>
+References: <488668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488677#issuecomment-3871314008
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488668#issuecomment-3871317570
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks! This is a common issue with all packages defined with `symlinkJoin`.
