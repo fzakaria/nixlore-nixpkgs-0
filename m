@@ -1,27 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orthanc-plugin-dicomweb: remove misspelled SourceRoot
-Date: Mon, 09 Feb 2026 20:46:29 +0000
-Message-ID: <488533.c3873762645@nixpkgs.nixlore.dev>
-In-Reply-To: <488533@nixpkgs.nixlore.dev>
-References: <488533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 2.32.0 -> 2.33.0
+Date: Mon, 09 Feb 2026 20:48:46 +0000
+Message-ID: <488411.r3775286434@nixpkgs.nixlore.dev>
+In-Reply-To: <488411@nixpkgs.nixlore.dev>
+References: <488411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488533#issuecomment-3873762645
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488411#pullrequestreview-3775286434
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 488533`
-Commit: `db58ef46337de101ea6354629dad6546d9604819`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- orthanc-plugin-dicomweb
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
