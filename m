@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/25] nix-playground: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 01:51:01 +0000
-Message-ID: <488549.patch.431d05dbff00@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/25] nmrpflash: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 01:51:02 +0000
+Message-ID: <488549.patch.71bfa5e237c7@nixpkgs.nixlore.dev>
 In-Reply-To: <488549@nixpkgs.nixlore.dev>
 References: <488549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/431d05dbff003f27a9250c7229f7867ac11d83de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/71bfa5e237c7c112c5274f216ff713bce76bfe77
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-playground/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/nm/nmrpflash/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-playground/package.nix b/pkgs/by-name/ni/nix-playground/package.nix
-index e3449b420713..b816714ee882 100644
---- a/pkgs/by-name/ni/nix-playground/package.nix
-+++ b/pkgs/by-name/ni/nix-playground/package.nix
-@@ -38,7 +38,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/nm/nmrpflash/package.nix b/pkgs/by-name/nm/nmrpflash/package.nix
+index ac616ee67405..b365c5737a7a 100644
+--- a/pkgs/by-name/nm/nmrpflash/package.nix
++++ b/pkgs/by-name/nm/nmrpflash/package.nix
+@@ -24,8 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libpcap
+   ];
  
-   # Tests require certificates
-   # https://github.com/NixOS/nixpkgs/pull/72544#issuecomment-582674047
--  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-+  env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-  PREFIX = "${placeholder "out"}";
+-  STANDALONE_VERSION = finalAttrs.version;
++  env = {
++    PREFIX = "${placeholder "out"}";
++    STANDALONE_VERSION = finalAttrs.version;
++  };
  
-   pythonImportsCheck = [ "nix_playground" ];
- 
+   preInstall = ''
+     mkdir -p $out/bin
