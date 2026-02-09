@@ -1,37 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/51] pict-rs: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 21:41:44 +0000
-Message-ID: <488870.patch.24663f912726@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/51] pimsync: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 21:41:45 +0000
+Message-ID: <488870.patch.7aee01f0d9f9@nixpkgs.nixlore.dev>
 In-Reply-To: <488870@nixpkgs.nixlore.dev>
 References: <488870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/24663f912726328b80a6f0d8f2c0eaaf746d84ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/7aee01f0d9f93f7f99a29636236516632fb3eddc
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pict-rs/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pimsync/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/pi/pict-rs/package.nix b/pkgs/by-name/pi/pict-rs/package.nix
-index a781bae7ec5f..799970263a7b 100644
---- a/pkgs/by-name/pi/pict-rs/package.nix
-+++ b/pkgs/by-name/pi/pict-rs/package.nix
-@@ -25,9 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+index dcd5dfe01ec3..e02a6c957e88 100644
+--- a/pkgs/by-name/pi/pimsync/package.nix
++++ b/pkgs/by-name/pi/pimsync/package.nix
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-wZRWusETLl32BJy5lza4Bvix500VkpXLUpQb5aO8yJ0=";
+   cargoHash = "sha256-mev/ipxAmD0MvG1lrNYzcphg4rp5+ET6nnnaTYX5T/4=";
  
--  # needed for internal protobuf c wrapper library
--  PROTOC = "${protobuf}/bin/protoc";
--  PROTOC_INCLUDE = "${protobuf}/include";
-+  env = {
-+    # needed for internal protobuf c wrapper library
-+    PROTOC = "${protobuf}/bin/protoc";
-+    PROTOC_INCLUDE = "${protobuf}/include";
-+  };
+-  PIMSYNC_VERSION = finalAttrs.version;
++  env.PIMSYNC_VERSION = finalAttrs.version;
  
-   nativeBuildInputs = [ makeWrapper ];
- 
+   nativeBuildInputs = [
+     pkg-config
