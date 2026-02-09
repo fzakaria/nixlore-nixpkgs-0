@@ -1,127 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timekpr: avoid using an env variable
-Date: Mon, 09 Feb 2026 01:48:03 +0000
-Message-ID: <488548.patch.1b5787e281c6@nixpkgs.nixlore.dev>
-In-Reply-To: <488548@nixpkgs.nixlore.dev>
-References: <488548@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] treewide: move env variable(s) into env for structuredAttrs (S-T)
+Date: Mon, 09 Feb 2026 01:50:51 +0000
+Message-ID: <488549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488548/commits/1b5787e281c6fa670cb0d3f4c10551a6b94fea4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids polluting the environment and makes
-tracking cleanup for __structuredAttrs easier.
----
- pkgs/by-name/ti/timekpr/package.nix | 89 +++++++++++++++--------------
- 1 file changed, 46 insertions(+), 43 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ti/timekpr/package.nix b/pkgs/by-name/ti/timekpr/package.nix
-index e56b2aefc406..5248b0546b4f 100644
---- a/pkgs/by-name/ti/timekpr/package.nix
-+++ b/pkgs/by-name/ti/timekpr/package.nix
-@@ -9,6 +9,7 @@
-   sound-theme-freedesktop,
-   stdenv,
-   wrapGAppsHook4,
-+  writeText,
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "timekpr";
-@@ -42,49 +43,51 @@ python3Packages.buildPythonApplication rec {
-     psutil
-   ];
- 
--  # Generate setup.py because the upstream repository does not include it
--  SETUP_PY = ''
--    from setuptools import setup, find_namespace_packages
--
--    package_dir={"timekpr": "."}
--    setup(
--      name="timekpr-next",
--      version="${version}",
--      package_dir=package_dir,
--      packages=[
--        f"{package_prefix}.{package_suffix}"
--        for package_prefix, where in package_dir.items()
--        for package_suffix in find_namespace_packages(where=where)
--      ],
--      install_requires=[
--        ${lib.concatMapStringsSep ", " (dependency: "'${dependency.pname}'") dependencies}
--      ],
--    )
--  '';
--
--  postPatch = ''
--    shopt -s globstar extglob nullglob
--
--    substituteInPlace bin/* **/*.py resource/server/systemd/timekpr.service \
--      --replace-quiet /usr/lib/python3/dist-packages "$out"/${lib.escapeShellArg python3Packages.python.sitePackages}
--
--    substituteInPlace **/*.desktop **/*.policy **/*.service \
--      --replace-fail /usr/bin/timekpr "$out"/bin/timekpr
--
--    substituteInPlace common/constants/constants.py \
--      --replace-fail /usr/share/sounds/freedesktop ${lib.escapeShellArg sound-theme-freedesktop}/share/sounds/freedesktop \
--      --replace-fail /usr/share/timekpr "$out"/share/timekpr \
--      --replace-fail /usr/share/locale "$out"/share/locale
--
--    substituteInPlace resource/server/timekpr.conf \
--      --replace-fail /usr/share/timekpr "$out"/share/timekpr \
--
--    # The original file name `timekpra` is renamed to `..timekpra-wrapped-wrapped` because `makeCWrapper` was used multiple times.
--    substituteInPlace client/admin/adminprocessor.py \
--      --replace-fail '"/timekpra" in ' '"/..timekpra-wrapped-wrapped" in '
--
--    printf %s "$SETUP_PY" > setup.py
--  '';
-+  postPatch =
-+    let
-+      # Generate setup.py because the upstream repository does not include it
-+      setup-py = writeText "setup.py" ''
-+        from setuptools import setup, find_namespace_packages
-+
-+        package_dir={"timekpr": "."}
-+        setup(
-+          name="timekpr-next",
-+          version="${version}",
-+          package_dir=package_dir,
-+          packages=[
-+            f"{package_prefix}.{package_suffix}"
-+            for package_prefix, where in package_dir.items()
-+            for package_suffix in find_namespace_packages(where=where)
-+          ],
-+          install_requires=[
-+            ${lib.concatMapStringsSep ", " (dependency: "'${dependency.pname}'") dependencies}
-+          ],
-+        )
-+      '';
-+    in
-+    ''
-+      shopt -s globstar extglob nullglob
-+
-+      substituteInPlace bin/* **/*.py resource/server/systemd/timekpr.service \
-+        --replace-quiet /usr/lib/python3/dist-packages "$out"/${lib.escapeShellArg python3Packages.python.sitePackages}
-+
-+      substituteInPlace **/*.desktop **/*.policy **/*.service \
-+        --replace-fail /usr/bin/timekpr "$out"/bin/timekpr
-+
-+      substituteInPlace common/constants/constants.py \
-+        --replace-fail /usr/share/sounds/freedesktop ${lib.escapeShellArg sound-theme-freedesktop}/share/sounds/freedesktop \
-+        --replace-fail /usr/share/timekpr "$out"/share/timekpr \
-+        --replace-fail /usr/share/locale "$out"/share/locale
-+
-+      substituteInPlace resource/server/timekpr.conf \
-+        --replace-fail /usr/share/timekpr "$out"/share/timekpr \
-+
-+      # The original file name `timekpra` is renamed to `..timekpra-wrapped-wrapped` because `makeCWrapper` was used multiple times.
-+      substituteInPlace client/admin/adminprocessor.py \
-+        --replace-fail '"/timekpra" in ' '"/..timekpra-wrapped-wrapped" in '
-+
-+      ln -s ${setup-py} setup.py
-+    '';
- 
-   # We need to manually inject $PYTHONPATH here, because `buildPythonApplication` does not recognize timekpr's executables as Python scripts, and therefore it does not automatically inject $PYTHONPATH into them.
-   postFixup = ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488549
+base-commit: 8b0dd854938e8734d0c43d649b2b95f3252b1519
