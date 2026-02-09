@@ -1,42 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/51] xaos: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 21:42:01 +0000
-Message-ID: <488870.patch.984a32b59206@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/51] xdp-tools: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 21:42:02 +0000
+Message-ID: <488870.patch.862ac2b728e5@nixpkgs.nixlore.dev>
 In-Reply-To: <488870@nixpkgs.nixlore.dev>
 References: <488870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/984a32b59206ed8f51b0faf866ce781d55c59e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488870/commits/862ac2b728e51aef65180866e79f3c0def31968e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xa/xaos/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/by-name/xd/xdp-tools/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xaos/package.nix b/pkgs/by-name/xa/xaos/package.nix
-index 624cf8d5b0b8..40f9172eef24 100644
---- a/pkgs/by-name/xa/xaos/package.nix
-+++ b/pkgs/by-name/xa/xaos/package.nix
-@@ -33,12 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/xd/xdp-tools/package.nix b/pkgs/by-name/xd/xdp-tools/package.nix
+index 3607ae911ad9..a81e22426e2e 100644
+--- a/pkgs/by-name/xd/xdp-tools/package.nix
++++ b/pkgs/by-name/xd/xdp-tools/package.nix
+@@ -53,15 +53,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   buildInputs = [ qt6.qtbase ];
+   hardeningDisable = [ "zerocallusedregs" ];
+-  # When building BPF, the default CC wrapper is interfering a bit too much.
+-  BPF_CFLAGS = "-fno-stack-protector -Wno-error=unused-command-line-argument";
+-  # When cross compiling, configure prefers the unwrapped clang unless told otherwise.
+-  CLANG = lib.getExe buildPackages.llvmPackages.clang;
  
--  QMAKE_LRELEASE = "lrelease";
+-  PRODUCTION = 1;
+-  DYNAMIC_LIBXDP = 1;
+-  FORCE_SYSTEM_LIBBPF = 1;
+-  FORCE_EMACS = 1;
 +  env = {
-+    QMAKE_LRELEASE = "lrelease";
- 
--  DEFINES = [
--    "USE_OPENGL"
--    "USE_FLOAT128"
--  ];
-+    DEFINES = toString [
-+      "USE_OPENGL"
-+      "USE_FLOAT128"
++    # When building BPF, the default CC wrapper is interfering a bit too much.
++    BPF_CFLAGS = toString [
++      "-fno-stack-protector"
++      "-Wno-error=unused-command-line-argument"
 +    ];
++    # When cross compiling, configure prefers the unwrapped clang unless told otherwise.
++    CLANG = lib.getExe buildPackages.llvmPackages.clang;
++
++    PRODUCTION = 1;
++    DYNAMIC_LIBXDP = 1;
++    FORCE_SYSTEM_LIBBPF = 1;
++    FORCE_EMACS = 1;
 +  };
  
-   postPatch = ''
-     substituteInPlace src/include/config.h \
+   makeFlags = [
+     "PREFIX=$(out)"
