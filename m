@@ -1,19 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aonsoku: 0.9.1 -> 0.10.2
-Date: Mon, 09 Feb 2026 00:36:57 +0000
-Message-ID: <473896.r3770691810@nixpkgs.nixlore.dev>
-In-Reply-To: <473896@nixpkgs.nixlore.dev>
-References: <473896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: enable `strictflexarrays1` hardening flag by default
+Date: Mon, 09 Feb 2026 07:21:41 +0000
+Message-ID: <473648.c3869804206@nixpkgs.nixlore.dev>
+In-Reply-To: <473648@nixpkgs.nixlore.dev>
+References: <473648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473896#pullrequestreview-3770691810
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473648#issuecomment-3869804206
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Built sqlite just fine on aarch64-darwin on top of yesterdays merge-base between master and staging.
