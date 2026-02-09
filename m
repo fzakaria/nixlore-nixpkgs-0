@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.89.13 -> 2.90.7
-Date: Mon, 09 Feb 2026 09:09:58 +0000
-Message-ID: <488661.patch.263754a26fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <488661@nixpkgs.nixlore.dev>
-References: <488661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysfcgal: init at 2.2.0
+Date: Mon, 09 Feb 2026 09:11:39 +0000
+Message-ID: <488613.rc2781474251@nixpkgs.nixlore.dev>
+In-Reply-To: <488613.rc2781399423@nixpkgs.nixlore.dev>
+References: <488613@nixpkgs.nixlore.dev> <488613.rc2781399423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488661/commits/263754a26fb7af826a05e634c886fe0234d30333
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488613#discussion_r2781474251
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trealla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pysfcgal/default.nix b/pkgs/development/python-modules/pysfcgal/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  ];
+> +
+> +  checkInputs = [
+> +    icontract
+> +  ];
+> +
+> +  preCheck = ''
+> +    rm -rf pysfcgal
 
-diff --git a/pkgs/by-name/tr/trealla/package.nix b/pkgs/by-name/tr/trealla/package.nix
-index 719cac56141c..a7e16632c392 100644
---- a/pkgs/by-name/tr/trealla/package.nix
-+++ b/pkgs/by-name/tr/trealla/package.nix
-@@ -23,13 +23,13 @@ assert lib.elem lineEditingLibrary [
- ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.89.13";
-+  version = "2.90.7";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XtZfLjyN3Ve8PiKTzePE7zwyI/wKV2GUMLOn6zQDdyk=";
-+    hash = "sha256-0ud5GHkldJ7/86bmeXV1SdShXKLjUIu7oOxZBbB+068=";
-   };
- 
-   postPatch = ''
+I've seen similar fix in some other python packages we maintain.
