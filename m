@@ -1,25 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "ErmitaVulpe" <ErmitaVulpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elastic-agent
-Date: Mon, 09 Feb 2026 16:57:59 +0000
-Message-ID: <488750.rc2783602239@nixpkgs.nixlore.dev>
-In-Reply-To: <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
-References: <488750@nixpkgs.nixlore.dev> <488750.patch.864d2772e7cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.12.1
+Date: Mon, 09 Feb 2026 16:59:28 +0000
+Message-ID: <488785.rc2783607198@nixpkgs.nixlore.dev>
+In-Reply-To: <488785.rc2783596345@nixpkgs.nixlore.dev>
+References: <488785@nixpkgs.nixlore.dev> <488785.rc2783596345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488750#discussion_r2783602239
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488785#discussion_r2783607198
+X-GitHub-Login: ErmitaVulpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/elastic-agent.nix b/nixos/modules/services/monitoring/elastic-agent.nix
-> @@ -0,0 +1,172 @@
-> +# Elastic Agent NixOS module
-> +#
-> +# This module is for configuring Fleet Server or Fleet-managed Elastic Agent.
-> +# Non fleet configurations are not currently supported but could likely be
-> +# achieved through additonal customization.
+> diff --git a/pkgs/by-name/su/surge-downloader/package.nix b/pkgs/by-name/su/surge-downloader/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = "surge";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-FRuVgj0GXLfvy7Dj272XQO6cs2D8ePQ/PcGMZNUaxfo=";
+> +  };
+> +
+> +  vendorHash = "sha256-IGVt/HanZHglYSZ8WASrzqvTZZtK/bJpJzXNVqSqUfE=";
+> +
+> +  # tests are mostly stress-tests
 
-unnecessary, just clarify that in the commit/PR body
-```suggestion
-```
+No, they run a benchmark, that at least on my laptop takes around 90 secs
