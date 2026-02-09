@@ -1,23 +1,37 @@
 From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/37] nixos/test-driver: add support for nspawn containers
-Date: Mon, 09 Feb 2026 15:03:10 +0000
-Message-ID: <478109.c3872261735@nixpkgs.nixlore.dev>
-In-Reply-To: <478109@nixpkgs.nixlore.dev>
-References: <478109@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 15:49:20 +0000
+Message-ID: <478109.rc2783381901@nixpkgs.nixlore.dev>
+In-Reply-To: <478109.rc2768346766@nixpkgs.nixlore.dev>
+References: <478109@nixpkgs.nixlore.dev> <478109.rc2768346766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#issuecomment-3872261735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478109#discussion_r2783381901
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse as an [unusual downstream user](https://github.com/finix-community/finix/blob/3c59c762c163a8565d269716fa396f76b8349a18/tests/lib/driver.nix) of the nixos testing system i would love to validate that this change doesn't bring any hard dependencies on `nspawn` - sounds like there is not, but i thought it would be great to verify :)
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -1296,3 +1371,214 @@ def switch_root(self) -> None:
+> [...]
+> +        self.start()
+> +
+> +        container_pid = self.get_systemd_process
+> +        nsenter = shutil.which("nsenter")
+> +        assert nsenter is not None
+> +
+> +        # Pull in /etc/profile, and some shell sanity.
+> +        command = f"set -eo pipefail; source /etc/profile; set -u; {command}"
 
-With this PR, the test driver gains a dependency on `pkgs.systemd` so that `systemd-nspawn` is available in its runtime `PATH`. The dependency will only be strictly needed if you use `containers.<name>` in your tests.
+Just found out that switching won't be supported in nspawn containers at all because the  `switch-to-configuration` script tries to create SUID/SGID wrappers. systemd-nspawn does not allow this.
 
-So, as long as you only stick to using `nodes.<name>` in your tests, you can replace the `systemd` dependency by something else, e.g. `pkgs.python3Packages.callPackage /path/to/test-driver { systemd = pkgs.hello; }`
+```
+Feb 09 15:47:36 c systemd[1]: Starting Create SUID/SGID Wrappers...
+Feb 09 15:47:36 c suid-sgid-wrappers-start[384]: chmod: changing permissions of '/run/wrappers/wrappers.Xpn4bDpQ6w/chsh': Operation not permitted
+Feb 09 15:47:36 c systemd[1]: suid-sgid-wrappers.service: Main process exited, code=exited, status=1/FAILURE
+Feb 09 15:47:36 c systemd[1]: suid-sgid-wrappers.service: Failed with result 'exit-code'.
+Feb 09 15:47:36 c systemd[1]: Failed to start Create SUID/SGID Wrappers.
+```
 
-**Update:** As depending on `pkgs.systemd` in the test driver will also bring problems for running tests on MacOS, I will revisit this issue and try to remove the dependency on systemd in cases where no `containers` are defined.
-
-**Update to the update:** As of 7156306f4536cbcb21bea8da995ddf426dc86e2a the dependency on systemd is removed if no containers are used.
+I reckon we should prohibit defining `specialisations` for nspawn containers: fd2373701394
