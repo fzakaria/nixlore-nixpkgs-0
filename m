@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "dibenzepin" <dibenzepin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Fix various packages to build with mlibc
-Date: Mon, 02 Feb 2026 14:30:39 +0000
-Message-ID: <426772.closed.1770042639@nixpkgs.nixlore.dev>
-In-Reply-To: <426772@nixpkgs.nixlore.dev>
-References: <426772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mochi: 1.18.11 -> 1.19.0
+Date: Mon, 09 Feb 2026 23:24:03 +0000
+Message-ID: <426758.c3874403856@nixpkgs.nixlore.dev>
+In-Reply-To: <426758@nixpkgs.nixlore.dev>
+References: <426758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426772
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426758#issuecomment-3874403856
+X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+superceded by https://github.com/NixOS/nixpkgs/pull/488050
