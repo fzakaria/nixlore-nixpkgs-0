@@ -1,15 +1,15 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-01-25 -> 0-unstable-2026-02-08
-Date: Mon, 09 Feb 2026 18:58:08 +0000
-Message-ID: <486091.c3873383147@nixpkgs.nixlore.dev>
-In-Reply-To: <486091@nixpkgs.nixlore.dev>
-References: <486091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.pytest-assume: init at 2.4.3
+Date: Mon, 09 Feb 2026 19:34:06 +0000
+Message-ID: <486120.c3873473896@nixpkgs.nixlore.dev>
+In-Reply-To: <486120@nixpkgs.nixlore.dev>
+References: <486120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486091#issuecomment-3873383147
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486120#issuecomment-3873473896
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@fabaff @natsukium Given that this my first addition to nixpkgs, I'm just curious what the procedure going forward is. Do I just wait until the maintainers have time, or is there something I'm missing?
