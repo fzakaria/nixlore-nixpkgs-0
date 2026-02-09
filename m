@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.mediawiki.postgresql
-Date: Mon, 09 Feb 2026 02:01:51 +0000
-Message-ID: <480903.c3868884584@nixpkgs.nixlore.dev>
-In-Reply-To: <480903@nixpkgs.nixlore.dev>
-References: <480903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprvoice: init at version 0.1.13
+Date: Mon, 09 Feb 2026 13:13:10 +0000
+Message-ID: <480836.rc2782566851@nixpkgs.nixlore.dev>
+In-Reply-To: <480836.patch.1e0453678f53@nixpkgs.nixlore.dev>
+References: <480836@nixpkgs.nixlore.dev> <480836.patch.1e0453678f53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480903#issuecomment-3868884584
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480836#discussion_r2782566851
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly https://github.com/wikimedia/mediawiki/commit/fc5b39416b39e931f38c03d507b7a285515f596d didn't make it into 1.45.1
+> diff --git a/pkgs/by-name/hy/hyprvoice/package.nix b/pkgs/by-name/hy/hyprvoice/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  makeWrapper,
+> +  whisper-cpp,
+> +  pipewire,
+> +  wl-clipboard,
+> +  wtype,
+> +  ydotool,
+> +  libnotify,
+> +  withWhisper ? true,
+
+Should this rather be a one of `whisper-cpp` and `whisper-cpp-vulkan`?
