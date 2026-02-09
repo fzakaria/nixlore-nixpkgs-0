@@ -1,8 +1,8 @@
 From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] victorialogs: 1.44.0 -> 1.45.0
-Date: Mon, 09 Feb 2026 21:07:17 +0000
-Message-ID: <488824.closed.1770671237@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 21:07:20 +0000
+Message-ID: <488824.reopened.1770671240@nixpkgs.nixlore.dev>
 In-Reply-To: <488824@nixpkgs.nixlore.dev>
 References: <488824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
