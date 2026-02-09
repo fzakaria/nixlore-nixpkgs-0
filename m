@@ -1,48 +1,31 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fresh-editor: Remove binaryNativeCode source provenance
-Date: Mon, 09 Feb 2026 07:43:58 +0000
-Message-ID: <488636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fresh-editor: remove binaryNativeCode source provenance
+Date: Mon, 09 Feb 2026 07:43:59 +0000
+Message-ID: <488636.patch.7084af5971c0@nixpkgs.nixlore.dev>
+In-Reply-To: <488636@nixpkgs.nixlore.dev>
+References: <488636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488636/commits/7084af5971c0305bbab19483cb8760ab987b04f8
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Not needed anymore, now that librusty_v8.a is no longer used.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/488636
-base-commit: 3bd494c392424ea5723d7abe96d286373b400796
+ pkgs/by-name/fr/fresh-editor/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
+index 08125e94188f..4a1e074aebfb 100644
+--- a/pkgs/by-name/fr/fresh-editor/package.nix
++++ b/pkgs/by-name/fr/fresh-editor/package.nix
+@@ -80,7 +80,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [
+       fromSource
+-      binaryNativeCode # librusty_v8.a
+     ];
+   };
+ })
