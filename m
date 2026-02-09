@@ -1,8 +1,8 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Recent hardening changes to `wpa_supplicant` affecting private wifi connections
-Date: Mon, 09 Feb 2026 22:53:31 +0000
-Message-ID: <488770.closed.1770677611@nixpkgs.nixlore.dev>
+Date: Mon, 09 Feb 2026 22:53:37 +0000
+Message-ID: <488770.closed.1770677617@nixpkgs.nixlore.dev>
 In-Reply-To: <488770@nixpkgs.nixlore.dev>
 References: <488770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed.
