@@ -1,84 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ome-zarr: 0.12.2 -> 0.13.0
-Date: Mon, 09 Feb 2026 21:17:50 +0000
-Message-ID: <488800.c3873915076@nixpkgs.nixlore.dev>
-In-Reply-To: <488800@nixpkgs.nixlore.dev>
-References: <488800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tauno-monitor: 0.2.18 -> 0.2.19
+Date: Mon, 09 Feb 2026 21:21:52 +0000
+Message-ID: <488857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488800#issuecomment-3873915076
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488857
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update tauno-monitor to v0.2.19.
+It is just moving the line ending configuration to the main window.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Changelog](https://github.com/taunoe/tauno-monitor/releases/tag/v0.2.19)
+Diff: [https://github.com/taunoe/tauno-monitor/compare/v0.2.18...v0.2.19](https://github.com/taunoe/tauno-monitor/compare/v0.2.18...v0.2.19)
 
-Command: `nixpkgs-review pr 488800`
-Commit: `9bf9db42b3b1a36ef8669324af13052cdc28c4ea`
+## Things done
 
----
-### `x86_64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 
-  :white_check_mark: 10 packages built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- ome_zarr (python313Packages.ome-zarr)
-- ome_zarr.dist (python313Packages.ome-zarr.dist)
-- python313Packages.ome-zarr-models
-- python313Packages.ome-zarr-models.dist
-- python313Packages.pydantic-zarr
-- python313Packages.pydantic-zarr.dist
-- python314Packages.ome-zarr-models
-- python314Packages.ome-zarr-models.dist
-- python314Packages.pydantic-zarr
-- python314Packages.pydantic-zarr.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- ome_zarr (python313Packages.ome-zarr)
-- ome_zarr.dist (python313Packages.ome-zarr.dist)
-- python313Packages.ome-zarr-models
-- python313Packages.ome-zarr-models.dist
-- python313Packages.pydantic-zarr
-- python313Packages.pydantic-zarr.dist
-- python314Packages.ome-zarr-models
-- python314Packages.ome-zarr-models.dist
-- python314Packages.pydantic-zarr
-- python314Packages.pydantic-zarr.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- ome_zarr (python313Packages.ome-zarr)
-- ome_zarr.dist (python313Packages.ome-zarr.dist)
-- python313Packages.ome-zarr-models
-- python313Packages.ome-zarr-models.dist
-- python313Packages.pydantic-zarr
-- python313Packages.pydantic-zarr.dist
-- python314Packages.ome-zarr-models
-- python314Packages.ome-zarr-models.dist
-- python314Packages.pydantic-zarr
-- python314Packages.pydantic-zarr.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- ome_zarr (python313Packages.ome-zarr)
-- ome_zarr.dist (python313Packages.ome-zarr.dist)
-- python313Packages.ome-zarr-models
-- python313Packages.ome-zarr-models.dist
-- python313Packages.pydantic-zarr
-- python313Packages.pydantic-zarr.dist
-- python314Packages.ome-zarr-models
-- python314Packages.ome-zarr-models.dist
-- python314Packages.pydantic-zarr
-- python314Packages.pydantic-zarr.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/488857
+base-commit: 9ab9eeb2d3d8b61eb248445a7268719abf993b48
