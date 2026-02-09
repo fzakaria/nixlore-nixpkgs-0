@@ -1,36 +1,47 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildCrystalPackage: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 21:40:29 +0000
-Message-ID: <488868.patch.8908beaf744c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] crystal: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 21:40:30 +0000
+Message-ID: <488868.patch.0cc8de0e67c9@nixpkgs.nixlore.dev>
 In-Reply-To: <488868@nixpkgs.nixlore.dev>
 References: <488868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488868/commits/8908beaf744c2e4ac7eda1f2c182b931575faa09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488868/commits/0cc8de0e67c9d08518960b8cc2033361b97ad8a0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/crystal/build-package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/crystal/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
-index 7914b7d7771e..f4044b6a7781 100644
---- a/pkgs/development/compilers/crystal/build-package.nix
-+++ b/pkgs/development/compilers/crystal/build-package.nix
-@@ -108,9 +108,11 @@ stdenv.mkDerivation (
-         ++ [ "runHook postConfigure" ]
-       ));
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 5c24c6649580..a94eeb9ba20d 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -199,15 +199,17 @@ let
+         "progress=1"
+       ];
  
--    CRFLAGS = lib.concatStringsSep " " defaultOptions;
-+    env = {
-+      CRFLAGS = lib.concatStringsSep " " defaultOptions;
+-      LLVM_CONFIG = "${llvmPackages.llvm.dev}/bin/llvm-config";
++      env = {
++        LLVM_CONFIG = "${llvmPackages.llvm.dev}/bin/llvm-config";
  
--    PREFIX = placeholder "out";
-+      PREFIX = placeholder "out";
-+    };
+-      FLAGS = [
+-        "--single-module" # needed for deterministic builds
+-      ];
++        FLAGS = [
++          "--single-module" # needed for deterministic builds
++        ];
  
-     inherit enableParallelBuilding;
-     strictDeps = true;
+-      # This makes sure we don't keep depending on the previous version of
+-      # crystal used to build this one.
+-      CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
++        # This makes sure we don't keep depending on the previous version of
++        # crystal used to build this one.
++        CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
++      };
+ 
+       # We *have* to add `which` to the PATH or crystal is unable to build
+       # stuff later if which is not available.
