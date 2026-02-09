@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.10 -> 1.10.2
-Date: Mon, 09 Feb 2026 21:20:19 +0000
-Message-ID: <487636.r3775423437@nixpkgs.nixlore.dev>
-In-Reply-To: <487636@nixpkgs.nixlore.dev>
-References: <487636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oqs-provider: 0.10.0 -> 0.11.0
+Date: Mon, 09 Feb 2026 21:21:12 +0000
+Message-ID: <487640.r3775426863@nixpkgs.nixlore.dev>
+In-Reply-To: <487640@nixpkgs.nixlore.dev>
+References: <487640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487636#pullrequestreview-3775423437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487640#pullrequestreview-3775426863
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
