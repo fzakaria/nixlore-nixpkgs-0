@@ -1,31 +1,35 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/25] mozart-binary: move env variable(s) into env for structuredAttrs
-Date: Mon, 09 Feb 2026 01:51:14 +0000
-Message-ID: <488549.patch.3b3cb64ddafd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/25] perlPackages.Po4a: move env variable(s) into env for structuredAttrs
+Date: Mon, 09 Feb 2026 01:51:15 +0000
+Message-ID: <488549.patch.97894a739177@nixpkgs.nixlore.dev>
 In-Reply-To: <488549@nixpkgs.nixlore.dev>
 References: <488549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/3b3cb64ddafd44fe35c5e5da58f4667df8865203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488549/commits/97894a7391771d82c8f10ac487bfdc05b5ad4927
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/mozart/binary.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/perl-modules/Po4a/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/mozart/binary.nix b/pkgs/development/compilers/mozart/binary.nix
-index a19aac53d5de..382cb2fa6cfd 100644
---- a/pkgs/development/compilers/mozart/binary.nix
-+++ b/pkgs/development/compilers/mozart/binary.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation {
-     tk-8_5
-   ];
+diff --git a/pkgs/development/perl-modules/Po4a/default.nix b/pkgs/development/perl-modules/Po4a/default.nix
+index 9974cc217752..6639905058ba 100644
+--- a/pkgs/development/perl-modules/Po4a/default.nix
++++ b/pkgs/development/perl-modules/Po4a/default.nix
+@@ -85,8 +85,10 @@ buildPerlPackage rec {
  
--  TK_LIBRARY = "${tk-8_5}/lib/tk8.5";
-+  env.TK_LIBRARY = "${tk-8_5}/lib/tk8.5";
+   buildInputs = [ bash ];
  
-   nativeBuildInputs = [ makeWrapper ];
+-  LC_ALL = "en_US.UTF-8";
+-  SGML_CATALOG_FILES = "${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml";
++  env = {
++    LC_ALL = "en_US.UTF-8";
++    SGML_CATALOG_FILES = "${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml";
++  };
  
+   preConfigure = ''
+     touch Makefile.PL
