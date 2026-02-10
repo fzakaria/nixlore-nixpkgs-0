@@ -1,33 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytubefix: hardcode nodejs path
-Date: Tue, 10 Feb 2026 17:11:41 +0000
-Message-ID: <488825.c3879495336@nixpkgs.nixlore.dev>
-In-Reply-To: <488825@nixpkgs.nixlore.dev>
-References: <488825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.31.1 -> 3.31.2
+Date: Tue, 10 Feb 2026 17:21:10 +0000
+Message-ID: <488880.c3879573433@nixpkgs.nixlore.dev>
+In-Reply-To: <488880@nixpkgs.nixlore.dev>
+References: <488880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488825#issuecomment-3879495336
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488880#issuecomment-3879573433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Vinetos wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: Vinetos is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Vinetos is a maintainer of all touched packages.
 
-Command: `nixpkgs-review pr 488825`
-Commit: `27cd6e68df00a7536ccb301a6efae52905484b7b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- mov-cli
-- mov-cli.dist
-- python313Packages.pytubefix
-- python313Packages.pytubefix.dist
-- python314Packages.pytubefix
-- python314Packages.pytubefix.dist
-- tandoor-recipes
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
