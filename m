@@ -1,17 +1,60 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] jetbrains.pycharm*: 2025.3.1 -> 2025.3.2; mark community-bin unsecure
-Date: Tue, 10 Feb 2026 13:16:42 +0000
-Message-ID: <489058.r3778901242@nixpkgs.nixlore.dev>
-In-Reply-To: <489058@nixpkgs.nixlore.dev>
-References: <489058@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libloot_0.25.5_=E2=86=92_libloot_0.29.0?=
+Date: Tue, 10 Feb 2026 13:18:52 +0000
+Message-ID: <489082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489058#pullrequestreview-3778901242
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489082
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+- Unstable (26.05)
+
+### Package name
+
+libloot
+
+### Upstream version
+
+0.29.0
+
+### Nixpkgs version
+
+0.25.5
+
+### Changelog
+
+https://loot-api.readthedocs.io/en/latest/api/changelog.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@TomaSajt 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489082
