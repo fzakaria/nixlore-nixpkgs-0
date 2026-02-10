@@ -1,23 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: fix remote binary name
-Date: Tue, 10 Feb 2026 09:33:42 +0000
-Message-ID: <488384.rc2786845775@nixpkgs.nixlore.dev>
-In-Reply-To: <488384.rc2779980380@nixpkgs.nixlore.dev>
-References: <488384@nixpkgs.nixlore.dev> <488384.rc2779980380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-25.11] GNOME updates 2026-01-24
+Date: Tue, 10 Feb 2026 09:34:05 +0000
+Message-ID: <488388.c3876450002@nixpkgs.nixlore.dev>
+In-Reply-To: <488388@nixpkgs.nixlore.dev>
+References: <488388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488384#discussion_r2786845775
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488388#issuecomment-3876450002
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -318,7 +319,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      tests = {
->        remoteServerVersion = testers.testVersion {
->          package = finalAttrs.finalPackage.remote_server;
-> -        command = "zed-remote-server-stable-${finalAttrs.version} version";
-> +        command = "zed-remote-server-${channel}-${finalAttrs.version}+${channel} version";
+@jtojnar you reviewed the original PR. Can you maybe also review this one, so that it can be merged?
 
-Opened https://github.com/NixOS/nixpkgs/pull/489013.
+I am waiting for some important fixes from mutter 49.3
