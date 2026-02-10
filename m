@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sratoolkit 3.2.1 -> 3.3.0
-Date: Tue, 10 Feb 2026 09:39:02 +0000
-Message-ID: <489019.closed.1770716342@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 09:39:04 +0000
+Message-ID: <489019.reopened.1770716344@nixpkgs.nixlore.dev>
 In-Reply-To: <489019@nixpkgs.nixlore.dev>
 References: <489019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
