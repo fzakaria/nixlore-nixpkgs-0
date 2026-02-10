@@ -1,50 +1,48 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.15 -> 0.0.16
-Date: Tue, 10 Feb 2026 21:13:48 +0000
-Message-ID: <489215.patch.b1de6d0fccf9@nixpkgs.nixlore.dev>
-In-Reply-To: <489215@nixpkgs.nixlore.dev>
-References: <489215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.3.2 -> 0.3.3
+Date: Tue, 10 Feb 2026 21:14:23 +0000
+Message-ID: <489134.c3880751019@nixpkgs.nixlore.dev>
+In-Reply-To: <489134@nixpkgs.nixlore.dev>
+References: <489134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489215/commits/b1de6d0fccf9b06d80bdbed578f47f9808e72937
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489134#issuecomment-3880751019
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.16
-Diff: https://github.com/astral-sh/ty/compare/0.0.15...0.0.16
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index d1ed2f87ea46..cbe56ace9388 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.15";
-+  version = "0.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-qaDKr4v8607rFuAbW6ixgvr3qW2xnTF9TKnwMREBh6A=";
-+    hash = "sha256-V2Xyye335nbI0dTaLeIik5WOHFu9mkrhU0gJn+S9Sic=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-pvS26gP9Ck1svV7o09xexmgysgopwwI6b2/YC7U1ulQ=";
-+  cargoHash = "sha256-AJ08RQHBFC7sVIG+fHZYLojPGhPxUNPnmdAKC/0z4hg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 489134`
+Commit: `c7e9cace2e6f3960c47b34f110d90c5ac8290fec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
