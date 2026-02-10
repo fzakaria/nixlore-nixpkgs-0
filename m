@@ -1,17 +1,25 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] COSMIC stable 1.0.2
-Date: Tue, 10 Feb 2026 13:32:24 +0000
-Message-ID: <479925.c3877639090@nixpkgs.nixlore.dev>
-In-Reply-To: <479925@nixpkgs.nixlore.dev>
-References: <479925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
+Date: Tue, 10 Feb 2026 20:23:30 +0000
+Message-ID: <479902.rc2790105482@nixpkgs.nixlore.dev>
+In-Reply-To: <479902.rc2702701778@nixpkgs.nixlore.dev>
+References: <479902@nixpkgs.nixlore.dev> <479902.rc2702701778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479925#issuecomment-3877639090
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2790105482
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyabinary looks like the backport failed, could you take another look?
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -123,6 +123,9 @@ rec {
+>      patches = [
+>        # Also look for root certificates at $NIX_SSL_CERT_FILE
+>        ./cert-path.patch
+> +
+> +      # Backported https://gitlab.winehq.org/wine/wine/-/merge_requests/9917
+> +      ./accept-dlls-from-device-paths.patch
 
-(sorry for pinging, but I saw [the same failure for cosmic 1.0.1](https://github.com/NixOS/nixpkgs/pull/475565#issuecomment-3704083986) and a backport never ended up happening for that one)
+It is and I was able to apply the PR commit directly.
+But now need https://github.com/NixOS/nixpkgs/pull/489196
