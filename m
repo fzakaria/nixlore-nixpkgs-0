@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opentelemetry-{api, instrumentation}: bump
-Date: Tue, 10 Feb 2026 09:47:23 +0000
-Message-ID: <489017.reopened.1770716843@nixpkgs.nixlore.dev>
-In-Reply-To: <489017@nixpkgs.nixlore.dev>
-References: <489017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.139.0 -> 2.139.1
+Date: Tue, 10 Feb 2026 09:49:47 +0000
+Message-ID: <488963.r3777893259@nixpkgs.nixlore.dev>
+In-Reply-To: <488963@nixpkgs.nixlore.dev>
+References: <488963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489017
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488963#pullrequestreview-3777893259
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
