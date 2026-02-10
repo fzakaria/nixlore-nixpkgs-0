@@ -1,35 +1,27 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ssh-agent-switcher: init at 1.0.1 (plus shtk: init shtk at 1.7)
-Date: Tue, 10 Feb 2026 10:01:11 +0000
-Message-ID: <487983.c3876595447@nixpkgs.nixlore.dev>
-In-Reply-To: <487983@nixpkgs.nixlore.dev>
-References: <487983@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 10:12:18 +0000
+Message-ID: <487983.rc2787042251@nixpkgs.nixlore.dev>
+In-Reply-To: <487983.patch.e62354452eb7@nixpkgs.nixlore.dev>
+References: <487983@nixpkgs.nixlore.dev> <487983.patch.e62354452eb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487983#issuecomment-3876595447
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487983#discussion_r2787042251
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/ssh-agent-switcher.nix b/nixos/modules/services/security/ssh-agent-switcher.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.ssh-agent-switcher;
+> +in
+> +{
+> +  meta.maintainers = [ ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 487983`
-Commit: `2840ac384133f8aa9ce34d4713dce59bcf078dc1`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 4 packages built:
-
-- shtk
-- shtk.dev
-- shtk.man
-- ssh-agent-switcher
+You're adding yourself as a maintainer for the packages but *not* for the module?
