@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacevim: drop
-Date: Tue, 10 Feb 2026 15:43:49 +0000
-Message-ID: <489117.r3779834931@nixpkgs.nixlore.dev>
-In-Reply-To: <489117@nixpkgs.nixlore.dev>
-References: <489117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] kanidm_1_8: 1.8.5 -> 1.8.6
+Date: Tue, 10 Feb 2026 15:44:38 +0000
+Message-ID: <489108.merged.1770738278@nixpkgs.nixlore.dev>
+In-Reply-To: <489108@nixpkgs.nixlore.dev>
+References: <489108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489117#pullrequestreview-3779834931
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489108
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into release-25.11 as c3dcc10444d78448ca2a7982c601b9315ff5d871.
