@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.2.18 -> 0.2.19
-Date: Tue, 10 Feb 2026 22:16:15 +0000
-Message-ID: <488857.merged.1770761775@nixpkgs.nixlore.dev>
-In-Reply-To: <488857@nixpkgs.nixlore.dev>
-References: <488857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] libpng: 1.6.54 -> 1.6.55
+Date: Tue, 10 Feb 2026 22:20:00 +0000
+Message-ID: <488962.merged.1770762000@nixpkgs.nixlore.dev>
+In-Reply-To: <488962@nixpkgs.nixlore.dev>
+References: <488962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488857
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488962
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5060a1a4be1b154e80f3bea41d7bbddafd3bedd.
+Merged into staging-25.11 as c2a61fb684c1e8ec947554e2da3b8811e540210a.
