@@ -1,69 +1,50 @@
-From: =?utf-8?q?Malte_Schr=C3=B6der?= <malte.schroeder@tnxip.de>
+From: "crisp-su" <crisp-su@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] winbox4: 4.0beta44 -> 4.0rc3
-Date: Tue, 10 Feb 2026 17:39:43 +0000
-Message-ID: <489155.patch.fe4903866abc@nixpkgs.nixlore.dev>
-In-Reply-To: <489155@nixpkgs.nixlore.dev>
-References: <489155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.im-select-nvim: init at 0-unstable-2025-07-24
+Date: Tue, 10 Feb 2026 17:41:32 +0000
+Message-ID: <489156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489155/commits/fe4903866abca533c2836c088940f4ac287a67ef
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489156
+X-GitHub-Login: crisp-su
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 89459a86a1637c3a1416580a7c42787dcf672768)
----
- pkgs/by-name/wi/winbox4/build-from-zip.nix | 2 ++
- pkgs/by-name/wi/winbox4/package.nix        | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+New plugin: `im-select.nvim`, used for switching input methods.
 
-diff --git a/pkgs/by-name/wi/winbox4/build-from-zip.nix b/pkgs/by-name/wi/winbox4/build-from-zip.nix
-index 2511666ef38f..fbc81d82b267 100644
---- a/pkgs/by-name/wi/winbox4/build-from-zip.nix
-+++ b/pkgs/by-name/wi/winbox4/build-from-zip.nix
-@@ -17,6 +17,7 @@
-   writeShellApplication,
-   xorg,
-   zlib,
-+  dbus,
-   metaCommon ? { },
- }:
- 
-@@ -50,6 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     xorg.xcbutilrenderutil
-     xorg.xcbutilwm
-     zlib
-+    dbus
-   ];
- 
-   installPhase = ''
-diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-index bc787fd3cd2e..c9ff3ab8142e 100644
---- a/pkgs/by-name/wi/winbox4/package.nix
-+++ b/pkgs/by-name/wi/winbox4/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "winbox";
--  version = "4.0beta44";
-+  version = "4.0rc3";
- 
-   metaCommon = {
-     description = "Graphical configuration utility for RouterOS-based devices";
-@@ -23,13 +23,13 @@ let
-   x86_64-zip = callPackage ./build-from-zip.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-LPq7KPOj59NUhoQCxpAVW8qbjXJGxRw8fRJT7/qDtZM=";
-+    hash = "sha256-BbdKrGMfHhm9DHCmQwfZhsjpJXamNYJ4Mh4z/fwDFlM=";
-   };
- 
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-96lb8a70dmqieKn5Nr61sZg/aVDLz0sY64sfN83rU+0=";
-+    hash = "sha256-KBKl4KAOeXlZIW5NtFV2k/yf6Evbwf02viX4Z73Jub8=";
-   };
- in
- (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
+https://github.com/keaising/im-select.nvim
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489156
+base-commit: 20d148068e415c4a68f4c97ae1856bc000949d10
