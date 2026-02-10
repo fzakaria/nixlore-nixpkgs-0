@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] material-symbols: 4.0.0-unstable-2025-09-18 -> 4.0.0-unstable-2026-02-06
-Date: Tue, 10 Feb 2026 23:19:17 +0000
-Message-ID: <489244.patch.41c1076c6d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <489244@nixpkgs.nixlore.dev>
-References: <489244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sing-box: 1.12.20 -> 1.12.21
+Date: Tue, 10 Feb 2026 23:19:26 +0000
+Message-ID: <489245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489244/commits/41c1076c6d0abd4ec8e62874012b6259d1480721
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/material-symbols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #489008.
 
-diff --git a/pkgs/by-name/ma/material-symbols/package.nix b/pkgs/by-name/ma/material-symbols/package.nix
-index 82e386526128..bb736cfbf9a0 100644
---- a/pkgs/by-name/ma/material-symbols/package.nix
-+++ b/pkgs/by-name/ma/material-symbols/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "material-symbols";
--  version = "4.0.0-unstable-2025-09-18";
-+  version = "4.0.0-unstable-2026-02-06";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "material-design-icons";
--    rev = "bb04090f930e272697f2a1f0d7b352d92dfeee43";
--    hash = "sha256-aFKG8U4OBqh2hoHYm1n/L4bK7wWPs6o0rYVhNC7QEpI=";
-+    rev = "310de998d61fc253a6df21e708a54c1d18338cab";
-+    hash = "sha256-ALnp0WxWjSthibSxkLfYSVbQyI4btj4hayAUNxLAwu4=";
-     sparseCheckout = [ "variablefont" ];
-   };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489245
+base-commit: f1accb738162ab1d88a248d5e057313ec00f9c34
