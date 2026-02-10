@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnquery: 12.20.1 -> 12.22.0
-Date: Tue, 10 Feb 2026 12:05:00 +0000
-Message-ID: <489057.patch.387d3b0fd767@nixpkgs.nixlore.dev>
-In-Reply-To: <489057@nixpkgs.nixlore.dev>
-References: <489057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] jetbrains.pycharm*: 2025.3.1 -> 2025.3.2; mark community-bin unsecure
+Date: Tue, 10 Feb 2026 12:05:47 +0000
+Message-ID: <489058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489057/commits/387d3b0fd7671fadca918fc38118a36c837def8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489058
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnquery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes #488993 for NixOS 25.11.
 
-diff --git a/pkgs/by-name/cn/cnquery/package.nix b/pkgs/by-name/cn/cnquery/package.nix
-index 712052ad80c9..8c4b5959dfca 100644
---- a/pkgs/by-name/cn/cnquery/package.nix
-+++ b/pkgs/by-name/cn/cnquery/package.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnquery";
--  version = "12.20.1";
-+  version = "12.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnquery";
-     tag = "v${version}";
--    hash = "sha256-zsmu/PKsmqpG1TwK8VKY7F4YFQ89bmzFSNvI54Gy/gA=";
-+    hash = "sha256-RauEf78cTRPHSmisDus/5XoROZp5VpZL0mKPXbRoPCw=";
-   };
- 
-   subPackages = [ "apps/cnquery" ];
- 
--  vendorHash = "sha256-cJCd8cXZa5JgY91D4+RnLOONZM/lj2Fbb3bU5pCbbbs=";
-+  vendorHash = "sha256-Hh6dsxelPuuU7ISa2E396iUUrYdttG2HdxnBxYlXcis=";
- 
-   ldflags = [
-     "-w"
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489058
+base-commit: 226992700b3d2d0cf33ed4a078119a993d8e0fa9
