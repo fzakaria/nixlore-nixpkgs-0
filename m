@@ -1,24 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "miklcct" <miklcct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
-Date: Tue, 10 Feb 2026 10:18:02 +0000
-Message-ID: <479902.rc2787074803@nixpkgs.nixlore.dev>
-In-Reply-To: <479902.rc2702701778@nixpkgs.nixlore.dev>
-References: <479902@nixpkgs.nixlore.dev> <479902.rc2702701778@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft-Edge: Fails to sync work profiles
+Date: Tue, 10 Feb 2026 11:34:11 +0000
+Message-ID: <479966.c3877053710@nixpkgs.nixlore.dev>
+In-Reply-To: <479966@nixpkgs.nixlore.dev>
+References: <479966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2787074803
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479966#issuecomment-3877053710
+X-GitHub-Login: miklcct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
-> @@ -123,6 +123,9 @@ rec {
->      patches = [
->        # Also look for root certificates at $NIX_SSL_CERT_FILE
->        ./cert-path.patch
-> +
-> +      # Backported https://gitlab.winehq.org/wine/wine/-/merge_requests/9917
-> +      ./accept-dlls-from-device-paths.patch
+I'm getting the following.
 
-11.0 has been merged into master in #484145. It should be available on haskell-updates already.
+```
+[6787:6812:0210/113138.090403:ERROR:components/sync/engine/edge_encryption_keys_manager_aad.cc:464] Failed to pack encryption keys!
+[6787:6812:0210/113254.216792:ERROR:components/sync/engine/edge_encryption_keys_manager_aad.cc:464] Failed to pack encryption keys!
+```
