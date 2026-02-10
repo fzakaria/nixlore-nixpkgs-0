@@ -1,18 +1,59 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: minor version updates
-Date: Tue, 10 Feb 2026 09:41:47 +0000
-Message-ID: <489018.r3777852397@nixpkgs.nixlore.dev>
-In-Reply-To: <489018@nixpkgs.nixlore.dev>
-References: <489018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.37 -> 2.1.38
+Date: Tue, 10 Feb 2026 09:41:50 +0000
+Message-ID: <489014.c3876491228@nixpkgs.nixlore.dev>
+In-Reply-To: <489014@nixpkgs.nixlore.dev>
+References: <489014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489018#pullrequestreview-3777852397
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489014#issuecomment-3876491228
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 999 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489014`
+Commit: [`3ad3b94038cf1aed5e4cf15e1b6e058a7939509d`](https://github.com/NixOS/nixpkgs/commit/3ad3b94038cf1aed5e4cf15e1b6e058a7939509d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad3b94038cf1aed5e4cf15e1b6e058a7939509d..pull/489014/head))
+Merge: [`143d1dfb3ac1020a3d6b768b6357284b6cd7f2b6`](https://github.com/NixOS/nixpkgs/commit/143d1dfb3ac1020a3d6b768b6357284b6cd7f2b6)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21859410161
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-code
+- claude-code-bin
+- vscode-extensions.anthropic.claude-code
