@@ -1,26 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/power-management: run powerUpCommands in service instead of stage2-init.sh and deprecate powerUpCommands
-Date: Tue, 10 Feb 2026 12:13:14 +0000
-Message-ID: <488429.rc2787606776@nixpkgs.nixlore.dev>
-In-Reply-To: <488429.rc2779955937@nixpkgs.nixlore.dev>
-References: <488429@nixpkgs.nixlore.dev> <488429.rc2779955937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayvr: 26.1.2 -> 26.2.0
+Date: Tue, 10 Feb 2026 12:27:22 +0000
+Message-ID: <488509.merged.1770726442@nixpkgs.nixlore.dev>
+In-Reply-To: <488509@nixpkgs.nixlore.dev>
+References: <488509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488429#discussion_r2787606776
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488509
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/power-management.nix b/nixos/modules/config/power-management.nix
-> @@ -81,14 +90,25 @@ in
->        serviceConfig.Type = "oneshot";
->      };
->  
-> +    systemd.services.post-boot = {
-> +      description = "Post-boot Actions";
-> +      # It's not well defined at what point in the bootup sequence this should run
-> +      # we should eventually just remove this.
-> +      after = [ "multi-user.target" ];
-
-Same as below, done.
+Merged into master as 15e27028dedb0c94fc738005f219aee88d555b5b.
