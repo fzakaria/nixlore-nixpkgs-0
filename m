@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] auth0-cli: 1.26.0 -> 1.27.0
-Date: Tue, 10 Feb 2026 21:09:24 +0000
-Message-ID: <489214.patch.cf6d0e3eec60@nixpkgs.nixlore.dev>
-In-Reply-To: <489214@nixpkgs.nixlore.dev>
-References: <489214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.2.7 -> 2026.2.9
+Date: Tue, 10 Feb 2026 21:09:33 +0000
+Message-ID: <489061.c3880730146@nixpkgs.nixlore.dev>
+In-Reply-To: <489061@nixpkgs.nixlore.dev>
+References: <489061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489214/commits/cf6d0e3eec607cc2e324c163fe498c7e958bf48b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489061#issuecomment-3880730146
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/auth0-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/auth0-cli/package.nix b/pkgs/by-name/au/auth0-cli/package.nix
-index 7b2d50ea0139..9459f19b2745 100644
---- a/pkgs/by-name/au/auth0-cli/package.nix
-+++ b/pkgs/by-name/au/auth0-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "auth0-cli";
--  version = "1.26.0";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "auth0";
-     repo = "auth0-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ng+eIM8C557HY9kfAaidhwb/oT875qcPC7zTpXFn0c8=";
-+    hash = "sha256-DrQCbuVFfbhobF3lppQg/a0J/ZSMuP+wbLrMsLcKSRE=";
-   };
- 
--  vendorHash = "sha256-fEoDvnHNQWwk++3n/4R1Q3YKwraxP8OBFLU0hZLcouc=";
-+  vendorHash = "sha256-Us6NJiSfOK1BBRyrYil26HGaZAgum6k3B5LdV60rCeA=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 489061`
+Commit: [`4177c0a9fe149215b029d06c20eed73a0f0bcb06`](https://github.com/NixOS/nixpkgs/commit/4177c0a9fe149215b029d06c20eed73a0f0bcb06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4177c0a9fe149215b029d06c20eed73a0f0bcb06..pull/489061/head))
+Merge: [`c8ba78666eb48c97d95283566e48ae81bda51f34`](https://github.com/NixOS/nixpkgs/commit/c8ba78666eb48c97d95283566e48ae81bda51f34)
+
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/21880397402
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- mise
