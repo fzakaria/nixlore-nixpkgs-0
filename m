@@ -1,15 +1,17 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove yosemite compatibility fix that degrades perf significantly
-Date: Mon, 09 Feb 2026 21:58:41 +0000
-Message-ID: <477832.c3874089411@nixpkgs.nixlore.dev>
-In-Reply-To: <477832@nixpkgs.nixlore.dev>
-References: <477832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m32edit.deps.buildCommand: fix the eval
+Date: Tue, 10 Feb 2026 02:38:03 +0000
+Message-ID: <478016.r3776414488@nixpkgs.nixlore.dev>
+In-Reply-To: <478016@nixpkgs.nixlore.dev>
+References: <478016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477832#issuecomment-3874089411
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478016#pullrequestreview-3776414488
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this should target `staging` because of [mass rebuilds](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds).
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
