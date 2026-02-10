@@ -1,15 +1,17 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wineWowPackages.unstableFull: wrong mainProgram
-Date: Tue, 10 Feb 2026 11:38:10 +0000
-Message-ID: <479743.closed.1770723490@nixpkgs.nixlore.dev>
-In-Reply-To: <479743@nixpkgs.nixlore.dev>
-References: <479743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/logind: remove redundant unit
+Date: Tue, 10 Feb 2026 13:06:07 +0000
+Message-ID: <479879.r3778846292@nixpkgs.nixlore.dev>
+In-Reply-To: <479879@nixpkgs.nixlore.dev>
+References: <479879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479743
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479879#pullrequestreview-3778846292
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
