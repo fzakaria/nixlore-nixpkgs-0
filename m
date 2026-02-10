@@ -1,27 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] Mate toplevel
-Date: Tue, 10 Feb 2026 15:48:10 +0000
-Message-ID: <488488.rc2788762598@nixpkgs.nixlore.dev>
-In-Reply-To: <488488.patch.4797e6471b4d@nixpkgs.nixlore.dev>
-References: <488488@nixpkgs.nixlore.dev> <488488.patch.4797e6471b4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
+Date: Tue, 10 Feb 2026 15:49:50 +0000
+Message-ID: <488158.rc2788772435@nixpkgs.nixlore.dev>
+In-Reply-To: <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
+References: <488158@nixpkgs.nixlore.dev> <488158.patch.4fba5ba083c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488488#discussion_r2788762598
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#discussion_r2788772435
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/default.nix b/pkgs/desktops/mate/default.nix
-> @@ -122,3 +78,50 @@ let
+> diff --git a/pkgs/by-name/ba/balatro-mod-manager/package.nix b/pkgs/by-name/ba/balatro-mod-manager/package.nix
+> @@ -0,0 +1,127 @@
 > [...]
-> +  mate-calc = lib.warnOnInstantiate "‘mate.mate-calc’ was moved to top-level. Please use ‘pkgs.mate-calc’ directly" pkgs.mate-calc; # Added on 2026-02-08
-> +  mate-common = lib.warnOnInstantiate "‘mate.mate-common’ was moved to top-level. Please use ‘pkgs.mate-common’ directly" pkgs.mate-common; # Added on 2026-02-08
-> +  mate-control-center = lib.warnOnInstantiate "‘mate.mate-control-center’ was moved to top-level. Please use ‘pkgs.mate-control-center’ directly" pkgs.mate-control-center; # Added on 2026-02-08
-> +  mate-desktop = lib.warnOnInstantiate "‘mate.mate-desktop’ was moved to top-level. Please use ‘pkgs.mate-desktop’ directly" pkgs.mate-desktop; # Added on 2026-02-08
-> +  mate-gsettings-overrides = lib.warnOnInstantiate "‘mate.mate-gsettings-overrides’ was moved to top-level. Please use ‘pkgs.mate-gsettings-overrides’ directly" pkgs.mate-gsettings-overrides; # Added on 2026-02-08
-> +  mate-icon-theme = lib.warnOnInstantiate "‘mate.mate-icon-theme’ was moved to top-level. Please use ‘pkgs.mate-icon-theme’ directly" pkgs.mate-icon-theme; # Added on 2026-02-08
-> +  mate-icon-theme-faenza = lib.warnOnInstantiate "‘mate.mate-icon-theme-faenza’ was move:d to top-level. Please use ‘pkgs.mate-icon-theme-faenza’ directly" pkgs.mate-icon-theme-faenza; # Added on 2026-02-08
-> +  mate-indicator-applet = lib.warnOnInstantiate "‘mate.mate-indicator-applet’ was move:d to top-level. Please use ‘pkgs.mate-indicator-applet’ directly" pkgs.mate-indicator-applet; # Added on 2026-02-08
+> +    cp -r ${finalAttrs.nodeModules}/node_modules .
+> +    chmod -R +w node_modules
+> +    patchShebangs node_modules
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    cargo tauri build --verbose --no-bundle
 
-👀
+See the [Tauri Hook](https://nixos.org/manual/nixpkgs/unstable/#tauri-hook) documentation. Overriding the `buildPhase` is unnecessary.
