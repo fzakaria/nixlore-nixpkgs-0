@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emoji-runner: init at 3.0.5
-Date: Mon, 09 Feb 2026 14:00:01 +0000
-Message-ID: <479812.r3773486922@nixpkgs.nixlore.dev>
-In-Reply-To: <479812@nixpkgs.nixlore.dev>
-References: <479812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: iserv-proxy fixes for pkgsCross.ucrt64
+Date: Tue, 10 Feb 2026 10:18:02 +0000
+Message-ID: <479902.rc2787074803@nixpkgs.nixlore.dev>
+In-Reply-To: <479902.rc2702701778@nixpkgs.nixlore.dev>
+References: <479902@nixpkgs.nixlore.dev> <479902.rc2702701778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479812#pullrequestreview-3773486922
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479902#discussion_r2787074803
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+> @@ -123,6 +123,9 @@ rec {
+>      patches = [
+>        # Also look for root certificates at $NIX_SSL_CERT_FILE
+>        ./cert-path.patch
+> +
+> +      # Backported https://gitlab.winehq.org/wine/wine/-/merge_requests/9917
+> +      ./accept-dlls-from-device-paths.patch
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+11.0 has been merged into master in #484145. It should be available on haskell-updates already.
