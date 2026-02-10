@@ -1,17 +1,17 @@
-From: "amaanq" <amaanq@users.noreply.github.com>
+From: "benpye" <benpye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.25.10_=E2=86=92_0.26.3?=
-Date: Tue, 10 Feb 2026 00:22:56 +0000
-Message-ID: <482787.r3776099391@nixpkgs.nixlore.dev>
-In-Reply-To: <482787@nixpkgs.nixlore.dev>
-References: <482787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangara-cli: 0.4.3 -> 0.5.2
+Date: Tue, 10 Feb 2026 01:17:46 +0000
+Message-ID: <482763.r3776232125@nixpkgs.nixlore.dev>
+In-Reply-To: <482763@nixpkgs.nixlore.dev>
+References: <482763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482787#pullrequestreview-3776099391
-X-GitHub-Login: amaanq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482763#pullrequestreview-3776232125
+X-GitHub-Login: benpye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: amaanq <amaanq@users.noreply.github.com>
+Reviewed-by: benpye <benpye@users.noreply.github.com>
