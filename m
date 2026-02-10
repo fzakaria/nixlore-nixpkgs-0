@@ -1,19 +1,15 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Tue, 10 Feb 2026 15:37:56 +0000
-Message-ID: <487497.c3878635833@nixpkgs.nixlore.dev>
-In-Reply-To: <487497@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualboxKvm: 20251103 -> 20260201
+Date: Tue, 10 Feb 2026 16:09:27 +0000
+Message-ID: <487141.merged.1770739767@nixpkgs.nixlore.dev>
+In-Reply-To: <487141@nixpkgs.nixlore.dev>
+References: <487141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-3878635833
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487141
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an upstream bug about this, or is a result of some of our packaging? This sounds like a serious limitation.
-
-This is actually a functional gap, as systemd was never intended to replace cryptsetup. (I'm referring to the absence of the --token-only option in systemd-cryptsetup.)
-
-Moreover, this PR is specifically designed to address the issue where cryptsetup's --token-only parameter fails to locate the library.
+Merged into master as e971d4e4e337892c3fdaa01b805fc62e9e78a119.
