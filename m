@@ -1,36 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergash" <Sergash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage-crypto: 2.0.2 -> 2.1.0
-Date: Tue, 10 Feb 2026 19:39:04 +0000
-Message-ID: <489182.patch.9265499e302f@nixpkgs.nixlore.dev>
-In-Reply-To: <489182@nixpkgs.nixlore.dev>
-References: <489182@nixpkgs.nixlore.dev>
+Subject: throne: no start tun mode
+Date: Tue, 10 Feb 2026 19:39:32 +0000
+Message-ID: <489183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489182/commits/9265499e302fd4890784542bcbf9be80d9a08dda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489183
+X-GitHub-Login: Sergash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-index e6004bdad6d6..2dea0eb4c218 100644
---- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-@@ -12,11 +12,11 @@ buildDunePackage (finalAttrs: {
-   minimalOCamlVersion = "4.13";
- 
-   pname = "mirage-crypto";
--  version = "2.0.2";
-+  version = "2.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-crypto/releases/download/v${finalAttrs.version}/mirage-crypto-${finalAttrs.version}.tbz";
--    hash = "sha256-c5qdOfNAJ/vJNVf4fFysQZClK92t/3LyEvqoA9YhWHQ=";
-+    hash = "sha256-++2omj17+pmS/b7z67/HKA/O/dQloEBeMzBRJc1AmBU=";
-   };
- 
-   doCheck = true;
+- Stable (25.11)
+
+### Describe the bug
+
+When trying to start tunMode, the following error window is displayed:
+```
+Due to the read-only property of Nix store, we cannot set suid for throne-core. If you are using NixOS, please set the `programs.throne.tunMode.enable` option to elevate privileges.
+```
+Tried in stable 25.11 and unstable.
+
+### Steps to reproduce
+
+In configuration.nix:
+```
+environment.systemPackages = with pkgs; [
+    throne
+    ...
+];
+...
+programs.throne.tunMode.enable = true;
+```
+When starting the program in the logs:
+```
+Cannot invoke method IsPrivileged, core is not running
+[Error] Core: LibcoreService error: protorpc.Client.callMethod: DialTCP fail, method LibcoreService.IsPrivileged ,host: 127.0.0.1:39149
+sing-box: v1.12.14
+Core listening at 127.0.0.1:39149
+```
+The proxy works correctly, but when I try to enable the tun mode, an error window appears:
+```
+Due to the read-only property of Nix store, we cannot set suid for throne-core. If you are using NixOS, please set `programs.throne.tunMode.enable` option to elevate privileges.
+```
+### Expected behaviour
+
+A proxy for the entire system must be enabled via tunMode
+
+### Screenshots
+
+https://github.com/user-attachments/assets/69a20fdf-1ff3-4f2d-8f1c-92f8fb38c095
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.69, NixOS, 25.11 (Xantusia), 25.11.5672.2db38e08fdad`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - channels(root): `"nixos-25.11"`
+ - nixpkgs: `/nix/store/qhnx0ph0knnlm539k1kss10l7q1n9vbz-nixos-25.11/nixos`
+```
+### Notify maintainers
+
+@TomaSajt @Aleksanaa
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489183
