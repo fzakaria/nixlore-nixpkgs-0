@@ -1,19 +1,17 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] net-news-wire: 6.2 -> 7.0.5
-Date: Tue, 10 Feb 2026 17:39:36 +0000
-Message-ID: <485395.r3780541792@nixpkgs.nixlore.dev>
-In-Reply-To: <485395@nixpkgs.nixlore.dev>
-References: <485395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
+Date: Tue, 10 Feb 2026 18:22:01 +0000
+Message-ID: <485407.c3879935545@nixpkgs.nixlore.dev>
+In-Reply-To: <485407@nixpkgs.nixlore.dev>
+References: <485407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485395#pullrequestreview-3780541792
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3879935545
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Thanks for work on this. I have been looking into openclaw and ways to dip my toes in with some level of sandboxing; a nixos module with some easy knobs to turn in this respect (e.g. running as a separate unprivileged user, some systemd hardening options) would be very interesting to accompany this package. For now will just put this in a VM -- thank you!
 
-https://github.com/user-attachments/assets/3208b94c-e48d-4d92-b149-3bf916a02efd
-
-This version requires macOS Tahoe so we need to mention this in Nixpkgs Release Notes. I didn't see this in the NetNewsWire changelog but [the website does confirm it](https://netnewswire.com/#:~:text=For%20macOS%2026%20and%20newer).
+I had assumed I needed to do that in another PR, but I was going to make that one as well. I am personally still learning about how to run it.
