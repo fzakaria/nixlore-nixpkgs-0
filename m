@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.2.3 -> 2.2.4
-Date: Tue, 10 Feb 2026 17:11:40 +0000
-Message-ID: <488161.c3879495237@nixpkgs.nixlore.dev>
-In-Reply-To: <488161@nixpkgs.nixlore.dev>
-References: <488161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] reaction: fix build by disabling a test
+Date: Tue, 10 Feb 2026 17:31:29 +0000
+Message-ID: <488166.merged.1770744689@nixpkgs.nixlore.dev>
+In-Reply-To: <488166@nixpkgs.nixlore.dev>
+References: <488166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488161#issuecomment-3879495237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488166
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #489145
+Merged into release-25.11 as 0e9b9fb0c7ebd10b70a1f066d4018b3fa6686307.
