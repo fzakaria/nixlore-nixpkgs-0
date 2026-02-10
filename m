@@ -1,18 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [25.11] imagemagick: fix cross compile
-Date: Tue, 10 Feb 2026 09:59:01 +0000
-Message-ID: <489024.r3777942052@nixpkgs.nixlore.dev>
-In-Reply-To: <489024@nixpkgs.nixlore.dev>
-References: <489024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: 2.1.37 -> 2.1.38
+Date: Tue, 10 Feb 2026 10:08:31 +0000
+Message-ID: <489014.r3777991316@nixpkgs.nixlore.dev>
+In-Reply-To: <489014@nixpkgs.nixlore.dev>
+References: <489014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489024#pullrequestreview-3777942052
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489014#pullrequestreview-3777991316
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-25.11`, and this PR causes 534 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-25.11`).
-If it does not cause a mass rebuild, this message can be ignored.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
