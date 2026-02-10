@@ -1,45 +1,28 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foomatic-db: 0-unstable-2026-01-13 -> 0-unstable-2026-02-09
-Date: Tue, 10 Feb 2026 11:23:12 +0000
-Message-ID: <489046.patch.aee838e2e0ce@nixpkgs.nixlore.dev>
-In-Reply-To: <489046@nixpkgs.nixlore.dev>
-References: <489046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 3.4.0 -> 3.5.0
+Date: Tue, 10 Feb 2026 11:29:53 +0000
+Message-ID: <488809.c3877035402@nixpkgs.nixlore.dev>
+In-Reply-To: <488809@nixpkgs.nixlore.dev>
+References: <488809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489046/commits/aee838e2e0ce4a9bfdce7bc5e278462b8f750110
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488809#issuecomment-3877035402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only change
-https://github.com/OpenPrinting/foomatic-db/pull/58
-"is limited strictly to metadata corrections and
-does not modify PPD generation or driver behavior."
----
- pkgs/by-name/fo/foomatic-db/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@wilhelmines wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/foomatic-db/package.nix b/pkgs/by-name/fo/foomatic-db/package.nix
-index 0fd0492f58a9..42b27aec5a86 100644
---- a/pkgs/by-name/fo/foomatic-db/package.nix
-+++ b/pkgs/by-name/fo/foomatic-db/package.nix
-@@ -14,15 +14,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "foomatic-db";
--  version = "0-unstable-2026-01-13";
-+  version = "0-unstable-2026-02-09";
- 
-   src = fetchFromGitHub {
-     # there is also a daily snapshot at the `downloadPage`,
-     # but it gets deleted quickly and would provoke 404 errors
-     owner = "OpenPrinting";
-     repo = "foomatic-db";
--    rev = "abdfdb89a56edb0d1b7e0de2e01ce30cd0dbed22";
--    hash = "sha256-D0ULsTIVv7rJWdgK9EqH7visZoJONc8zGsV0r1uVNKE=";
-+    rev = "57e546cb7774c7b03e7090ced65fb1ffd552f33d";
-+    hash = "sha256-mQEOV+NJId5h/hYOL+2JrEHjqM77qRExDNeqZ0IyA08=";
-   };
- 
-   buildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_check_mark: Opened by r-ryantm.
+- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wilhelmines is a maintainer of all touched packages.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
