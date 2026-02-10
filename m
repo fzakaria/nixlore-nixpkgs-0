@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose-cli: 1.19.1 -> 1.23.2
-Date: Tue, 10 Feb 2026 05:54:39 +0000
-Message-ID: <488307.c3875490131@nixpkgs.nixlore.dev>
-In-Reply-To: <488307@nixpkgs.nixlore.dev>
-References: <488307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moospace: rename from mooSpace
+Date: Tue, 10 Feb 2026 06:08:58 +0000
+Message-ID: <488472.merged.1770703738@nixpkgs.nixlore.dev>
+In-Reply-To: <488472@nixpkgs.nixlore.dev>
+References: <488472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488307#issuecomment-3875490131
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488472
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2797
+Merged into master as c5934e8712462fbe04c07842334e8a0e9094578c.
