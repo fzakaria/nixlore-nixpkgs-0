@@ -1,15 +1,51 @@
-From: "prophetofxenu" <prophetofxenu@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pymcuprog: init at 3.19.4.61, pyedbglib: init at 2.24.2.18
-Date: Tue, 10 Feb 2026 03:14:20 +0000
-Message-ID: <488386.c3875081906@nixpkgs.nixlore.dev>
-In-Reply-To: <488386@nixpkgs.nixlore.dev>
-References: <488386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.mesak-imagesave-panel: init at 1.0.4
+Date: Tue, 10 Feb 2026 03:28:00 +0000
+Message-ID: <488327.c3875113199@nixpkgs.nixlore.dev>
+In-Reply-To: <488327@nixpkgs.nixlore.dev>
+References: <488327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488386#issuecomment-3875081906
-X-GitHub-Login: prophetofxenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488327#issuecomment-3875113199
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mana-byte Thanks for the review! I believe I've addressed your comments, but I'm not sure the proper way to commit those. I could rebase the changes into the appropriate original commit for each package if rewriting the branch is okay.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 488327`
+Commit: [`c27c109dded832987c447e2763d5a0e3b8cc5e7b`](https://github.com/NixOS/nixpkgs/commit/c27c109dded832987c447e2763d5a0e3b8cc5e7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27c109dded832987c447e2763d5a0e3b8cc5e7b..pull/488327/head))
+Merge: [`78122357983dae5fdbaea8d52f454276e4eca9e9`](https://github.com/NixOS/nixpkgs/commit/78122357983dae5fdbaea8d52f454276e4eca9e9)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/21817468723
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.mesak-imagesave-panel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.mesak-imagesave-panel
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.mesak-imagesave-panel
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- grafanaPlugins.mesak-imagesave-panel
