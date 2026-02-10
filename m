@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon: 6.6.6 -> 6.6.7
-Date: Tue, 10 Feb 2026 01:59:53 +0000
-Message-ID: <488927.patch.3c2d4bff42c6@nixpkgs.nixlore.dev>
-In-Reply-To: <488927@nixpkgs.nixlore.dev>
-References: <488927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linode-cli: migrate to by-name, modernize
+Date: Tue, 10 Feb 2026 02:00:40 +0000
+Message-ID: <488924.c3874890104@nixpkgs.nixlore.dev>
+In-Reply-To: <488924@nixpkgs.nixlore.dev>
+References: <488924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488927/commits/3c2d4bff42c65e948ced6aa20b97a2a9862752c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488924#issuecomment-3874890104
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cinnamon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cinnamon/package.nix b/pkgs/by-name/ci/cinnamon/package.nix
-index 0b6ed0ea175f..d03a0b32abc5 100644
---- a/pkgs/by-name/ci/cinnamon/package.nix
-+++ b/pkgs/by-name/ci/cinnamon/package.nix
-@@ -74,13 +74,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cinnamon";
--  version = "6.6.6";
-+  version = "6.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "cinnamon";
-     tag = finalAttrs.version;
--    hash = "sha256-yOgDajTZFC566uhf9pvenAIMdDTU1JOF+ahtgPp6kTY=";
-+    hash = "sha256-UP/8FIgTCdQrE+kvG0nLo+oqYo8x/lm3RPKOXnTFJaE=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 488924`
+Commit: `ecafaddfbe6623fcf59948c9c6049d585224651a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- linode-cli
+- linode-cli.dist
