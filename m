@@ -1,15 +1,42 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "gravndal" <gravndal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] pixel2svg: fix build, modernise, move to by-name
-Date: Tue, 10 Feb 2026 16:45:15 +0000
-Message-ID: <488903.c3879265437@nixpkgs.nixlore.dev>
-In-Reply-To: <488903@nixpkgs.nixlore.dev>
-References: <488903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: add `ignoredCompletionPackages` option
+Date: Tue, 10 Feb 2026 16:46:37 +0000
+Message-ID: <488867.c3879279602@nixpkgs.nixlore.dev>
+In-Reply-To: <488867@nixpkgs.nixlore.dev>
+References: <488867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488903#issuecomment-3879265437
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488867#issuecomment-3879279602
+X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes #476950 is currently in draft. This PR is still correct, and should simply await its merge or 25.11's EOL.
+This seems to work:
+
+```
+  disabledModules = [ "programs/fish.nix" ];
+  imports = [ /home/r/nixpkgs/fish-ignored-completions/nixos/modules/programs/fish.nix ];
+  programs.fish.completionPackages = lib.subtractLists [
+    config.system.build.manual.nixos-configuration-reference-manpage
+  ] config.environment.systemPackages;
+```
+
+```
+nix-repl> builtins.length config.programs.fish.completionPackages
+336
+
+nix-repl> builtins.length config.environment.systemPackages
+337
+```
+
+And then after adding `programs.fish.completionPackages = [ pkgs.hello pkgs.hello-go ];` in another module:
+
+```
+nix-repl> builtins.length config.programs.fish.completionPackages 
+338
+```
+
+Is there some case that I'm not considering here?
+
+Edit: I guess I'm not considering other modules in nixpkgs wanting to add extra completion packages, and not just an end user.
