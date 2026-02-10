@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: use finalAttrs instead of rec, part 1
-Date: Tue, 10 Feb 2026 15:35:55 +0000
-Message-ID: <489110.rc2788691224@nixpkgs.nixlore.dev>
-In-Reply-To: <489110.rc2788499465@nixpkgs.nixlore.dev>
-References: <489110@nixpkgs.nixlore.dev> <489110.rc2788499465@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ly: Fails to build on nixos unstable
+Date: Tue, 10 Feb 2026 15:36:56 +0000
+Message-ID: <489100.closed.1770737816@nixpkgs.nixlore.dev>
+In-Reply-To: <489100@nixpkgs.nixlore.dev>
+References: <489100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489110#discussion_r2788691224
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489100
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-> @@ -8,23 +8,23 @@
-> [...]
->    jack-example-tools,
->  }:
-> -stdenv.mkDerivation rec {
-> +let
-> +  plugins = [
-> +    helmholtz
-> +  ];
-> +  pitchTracker = puredata-with-plugins plugins;
-
-That said, it'd be clearer if the let variable block was moved closer to usage if it's only used in that one place.
+Closed as a duplicate.
