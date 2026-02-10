@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.8.11 -> 3.8.12
-Date: Tue, 10 Feb 2026 05:57:56 +0000
-Message-ID: <488959.merged.1770703076@nixpkgs.nixlore.dev>
-In-Reply-To: <488959@nixpkgs.nixlore.dev>
-References: <488959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-25.11] gnutls: 3.8.11 -> 3.8.12
+Date: Tue, 10 Feb 2026 05:58:31 +0000
+Message-ID: <488965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488959
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c37972c22eda3918eb9eda07fc4a4d9c01857940.
+Bot-based backport to `staging-25.11`, triggered by a label in #488959.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/488965
+base-commit: 81e4fa96b889650af8bbacf223f788f671d17823
