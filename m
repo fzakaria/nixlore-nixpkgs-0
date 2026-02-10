@@ -1,17 +1,15 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balatro-mod-manager: init at 0.4.0
-Date: Tue, 10 Feb 2026 20:27:09 +0000
-Message-ID: <488158.c3880529831@nixpkgs.nixlore.dev>
-In-Reply-To: <488158@nixpkgs.nixlore.dev>
-References: <488158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_10: 10.28.0 -> 10.30.0
+Date: Tue, 10 Feb 2026 20:51:30 +0000
+Message-ID: <488068.c3880643837@nixpkgs.nixlore.dev>
+In-Reply-To: <488068@nixpkgs.nixlore.dev>
+References: <488068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488158#issuecomment-3880529831
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488068#issuecomment-3880643837
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The maintainer addition commit needs to be first :)
-
-Should also be fixed now :D
+cc @aqrln
