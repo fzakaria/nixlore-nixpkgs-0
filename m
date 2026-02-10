@@ -1,59 +1,113 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "xfzv" <xfzv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: 2.1.37 -> 2.1.38
-Date: Tue, 10 Feb 2026 09:41:50 +0000
-Message-ID: <489014.c3876491228@nixpkgs.nixlore.dev>
-In-Reply-To: <489014@nixpkgs.nixlore.dev>
-References: <489014@nixpkgs.nixlore.dev>
+Subject: kdePackages.qt6ct: KDE theming support missing
+Date: Tue, 10 Feb 2026 09:43:02 +0000
+Message-ID: <489021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489014#issuecomment-3876491228
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489021
+X-GitHub-Login: xfzv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Stable (25.11)
 
-Command: `nixpkgs-review pr 489014`
-Commit: [`3ad3b94038cf1aed5e4cf15e1b6e058a7939509d`](https://github.com/NixOS/nixpkgs/commit/3ad3b94038cf1aed5e4cf15e1b6e058a7939509d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ad3b94038cf1aed5e4cf15e1b6e058a7939509d..pull/489014/head))
-Merge: [`143d1dfb3ac1020a3d6b768b6357284b6cd7f2b6`](https://github.com/NixOS/nixpkgs/commit/143d1dfb3ac1020a3d6b768b6357284b6cd7f2b6)
+### Describe the bug
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/21859410161
+As mentioned by upstream maintainer in https://github.com/NixOS/nixpkgs/pull/384376#issuecomment-2701697975, the `qt6ct` fork that is being used has KDE theming support. However, it seems that it hasn't been added to the package in Nixpkgs.
 
----
-### `x86_64-linux`
+Indeed, I'm using Hyprland and I need to add a patch (attached) to fix theming with Dolphin especially.
 
-  :white_check_mark: 3 packages built:
+### Steps to reproduce
 
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+With Home Manager (25.11), Hyprland and Dolphin, use:
+```nix
+home.sessionVariables."QT_QPA_PLATFORMTHEME" = "qt5ct";
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+qt = {
+  enable = true;
+  platformTheme.name = "qtct";
+  style.name = "kvantum";
+ };
+```
+Open Dolphin: the Qt theme is not rendered correctly (see screenshot)
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+Apply [qt6ct-0.11.patch](https://github.com/user-attachments/files/25205239/qt6ct-0.11.patch) with this instead:
+```nix
+{ pkgs, ... }:
+{
+  home.sessionVariables."QT_QPA_PLATFORMTHEME" = "qt5ct";
 
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+  home = {
+    packages = with pkgs; [
+      (kdePackages.qt6ct.overrideAttrs (oldAttrs: {
+        patches = (oldAttrs.patches or [ ]) ++ [ /path/to/qt6ct-0.11.patch ];
+        name = "qt6ct-kde";
+      }))
+      kdePackages.qtstyleplugin-kvantum
+      libsForQt5.qt5ct
+      libsForQt5.qtstyleplugin-kvantum
+    ];
+  };
+}
+```
+Open Dolphin: the Qt theme is rendered correctly (see screenshot).
+
+### Expected behaviour
+
+`kdePackages.qt6ct` should have KDE theming support
+
+### Screenshots
+
+- Without patch:
+
+https://github.com/user-attachments/assets/98680ae3-8460-4db1-ad62-340fdcd8c454
+
+- With patch:
+
+https://github.com/user-attachments/assets/7a036c33-b26c-4495-b0f7-4b08fc5c859c
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.68, NixOS, 25.11 (Xantusia), 25.11.20260203.e576e3c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.31.2`
+ - nixpkgs: `/nix/store/kgp2lkqawayipws2p64flyp06sgzzf0r-source`
+
+### Notify maintainers
+
+@Flakebi @Scrumplex
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- claude-code
-- claude-code-bin
-- vscode-extensions.anthropic.claude-code
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489021
