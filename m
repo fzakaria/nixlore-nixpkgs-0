@@ -1,19 +1,18 @@
-From: "ryoppippi" <ryoppippi@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-wt: 0.14.2 -> 0.17.0
-Date: Tue, 10 Feb 2026 20:10:36 +0000
-Message-ID: <486496.r3781325297@nixpkgs.nixlore.dev>
-In-Reply-To: <486496@nixpkgs.nixlore.dev>
-References: <486496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
+Date: Tue, 10 Feb 2026 20:26:50 +0000
+Message-ID: <486114.rc2790118741@nixpkgs.nixlore.dev>
+In-Reply-To: <486114.rc2789337785@nixpkgs.nixlore.dev>
+References: <486114@nixpkgs.nixlore.dev> <486114.rc2789337785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486496#pullrequestreview-3781325297
-X-GitHub-Login: ryoppippi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114#discussion_r2790118741
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sh/shishi/package.nix b/pkgs/by-name/sh/shishi/package.nix
 
-lgtm
-
-Reviewed-by: ryoppippi <ryoppippi@users.noreply.github.com>
+Yeah this is about the rebuild count.
+I don't plan to make a follow-up pr specifically for this, but refactoring usages of null packages is a thing i might do in the future.
