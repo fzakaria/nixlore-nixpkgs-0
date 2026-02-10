@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2026-01-10 -> 1.21.1-unstable-2026-01-30
-Date: Tue, 10 Feb 2026 13:14:38 +0000
-Message-ID: <485585.merged.1770729278@nixpkgs.nixlore.dev>
-In-Reply-To: <485585@nixpkgs.nixlore.dev>
-References: <485585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mkgmap, mkgmap-splitter: migrate to by-name, modernize
+Date: Tue, 10 Feb 2026 15:04:58 +0000
+Message-ID: <485710.rc2788507334@nixpkgs.nixlore.dev>
+In-Reply-To: <485710.rc2787424113@nixpkgs.nixlore.dev>
+References: <485710@nixpkgs.nixlore.dev> <485710.rc2787424113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485585
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485710#discussion_r2788507334
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22f25b90b34bffb32ae45c9e5b41d6d55022d0a3.
+> diff --git a/pkgs/applications/misc/mkgmap/splitter/default.nix b/pkgs/applications/misc/mkgmap/splitter/default.nix
+
+Returned them
