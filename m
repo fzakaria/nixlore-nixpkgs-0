@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-01-28 -> 0-unstable-2026-02-06
-Date: Tue, 10 Feb 2026 09:22:12 +0000
-Message-ID: <488854.r3777745963@nixpkgs.nixlore.dev>
-In-Reply-To: <488854@nixpkgs.nixlore.dev>
-References: <488854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ogre: 14.5.1 -> 14.5.2
+Date: Tue, 10 Feb 2026 09:22:15 +0000
+Message-ID: <488660.merged.1770715335@nixpkgs.nixlore.dev>
+In-Reply-To: <488660@nixpkgs.nixlore.dev>
+References: <488660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488854#pullrequestreview-3777745963
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488660
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as 9f0db0bae25559c38417ffbb43177828001662e8.
