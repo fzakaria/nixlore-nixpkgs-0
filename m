@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alt-ergo-free: 2.4.3 and ocamlPackages.ocplib-simplex: 0.4.1
-Date: Tue, 10 Feb 2026 17:07:45 +0000
-Message-ID: <488760.rc2789208949@nixpkgs.nixlore.dev>
-In-Reply-To: <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
-References: <488760@nixpkgs.nixlore.dev> <488760.patch.d520389055d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_535: drop
+Date: Tue, 10 Feb 2026 17:07:52 +0000
+Message-ID: <489047.c3879460729@nixpkgs.nixlore.dev>
+In-Reply-To: <489047@nixpkgs.nixlore.dev>
+References: <489047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488760#discussion_r2789208949
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489047#issuecomment-3879460729
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix b/pkgs/development/ocaml-modules/ocplib-simplex/0_4.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    hash = "sha256-bhlTBpJg031x2lUjwuVrhQgOGmDLW/+0naN8wRjv6i4=";
-> +  };
-> +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  propagatedBuildInputs = [
-> +    ocaml
-> +    findlib
+There are also still the `dc_535` and `dc_565` drivers that are both EOL
 
-This is very surprising.
+Turns out I still have an update open for those: https://github.com/NixOS/nixpkgs/pull/480489
