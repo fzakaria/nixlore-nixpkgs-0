@@ -1,99 +1,94 @@
-From: "axolord" <24368475+Axolord@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glances: 4.3.3 -> 4.5.0.5
-Date: Tue, 10 Feb 2026 19:23:39 +0000
-Message-ID: <489172.patch.4d8ee90ace0d@nixpkgs.nixlore.dev>
-In-Reply-To: <489172@nixpkgs.nixlore.dev>
-References: <489172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchsvn: add tag parameter support
+Date: Tue, 10 Feb 2026 19:26:26 +0000
+Message-ID: <489173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489172/commits/4d8ee90ace0df950014ca57d2a3d62dc38f4706d
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489173
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/glances/default.nix | 24 ++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+## Description
 
-diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-index 856f9ea8fab9..bb99cc419eb7 100644
---- a/pkgs/applications/system/glances/default.nix
-+++ b/pkgs/applications/system/glances/default.nix
-@@ -7,18 +7,19 @@
-   defusedxml,
-   packaging,
-   psutil,
-+  pyinstrument,
-   setuptools,
-   nixosTests,
-   pytestCheckHook,
-   which,
-   podman,
-   selenium,
-+  python-jose,
-   # Optional dependencies:
-   fastapi,
-   jinja2,
-   pysnmp,
-   hddtemp,
--  netifaces2, # IP module
-   uvicorn,
-   requests,
-   prometheus-client,
-@@ -27,7 +28,7 @@
- 
- buildPythonApplication rec {
-   pname = "glances";
--  version = "4.3.3";
-+  version = "4.5.0.5";
-   pyproject = true;
- 
-   disabled = isPyPy;
-@@ -36,7 +37,7 @@ buildPythonApplication rec {
-     owner = "nicolargo";
-     repo = "glances";
-     tag = "v${version}";
--    hash = "sha256-RmGbd8Aa2jJ2DMrBUUoa8mPBa6bGnQd0s0y3p/zP0ng=";
-+    hash = "sha256-IHgMZw+X7C/72w4vXaP37GgnhLVg7EF5/sd9QlmE0NM=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -56,14 +57,15 @@ buildPythonApplication rec {
- 
-   dependencies = [
-     defusedxml
--    netifaces2
-     packaging
-     psutil
-+    pyinstrument
-     pysnmp
-     fastapi
-     uvicorn
-     requests
-     jinja2
-+    python-jose
-     which
-     prometheus-client
-     shtab
-@@ -86,6 +88,20 @@ buildPythonApplication rec {
-     "tests/test_webui.py"
-   ];
- 
-+  disabledTests = [
-+    # Upstream bug: diskio plugin doesn't check if args is None before accessing attributes
-+    # Bug report: https://github.com/nicolargo/glances/issues/3429
-+    "test_msg_curse_returns_list"
-+    "test_msg_curse_with_max_width"
-+    # Network test expects visible network interfaces
-+    # Default config hides loopback and interfaces without IP (glances.conf)
-+    # In Nix sandbox environment, this results in zero visible interfaces
-+    "test_glances_api_plugin_network"
-+    # Test always returns 3 plugin updates, but needs >=5 to not fail
-+    # May be an upstream bug, see: https://github.com/nicolargo/glances/issues/3430
-+    "test_perf_update"
-+  ];
-+
-   meta = {
-     homepage = "https://nicolargo.github.io/glances/";
-     description = "Cross-platform curses-based monitoring tool";
+Adds cleaner API for specifying SVN repository paths with two new parameters:
+
+- `path`: subdirectory within the repo (e.g., `"trunk"`, `"branches/foo"`)
+- `tag`: shorthand that expands to `"tags/${tag}"`
+
+These are mutually exclusive.
+
+When `tag` is set, the derivation `name` defaults to `${repo}-${tag}` (no `-r${rev}` suffix), since the tag already uniquely identifies the build.
+
+## Usage
+```nix
+# Fetch from trunk (new style - cleaner base URL)
+fetchsvn {
+  url = "svn://svn.code.sf.net/p/msieve/code";
+  path = "trunk";
+  rev = "1056";
+  hash = "...";
+}
+
+# Fetch a tag — derivation name is "code-1.53"
+fetchsvn {
+  url = "svn://svn.code.sf.net/p/msieve/code";
+  tag = "1.53";
+  hash = "...";
+}
+
+# Fetch a branch
+fetchsvn {
+  url = "svn://svn.code.sf.net/p/example/code";
+  path = "branches/feature";
+  rev = "456";
+  hash = "...";
+}
+```
+## Backwards Compatibility
+
+Existing URLs with paths still work:
+```nix
+# This still works (no change needed)
+fetchsvn {
+  url = "svn://svn.code.sf.net/p/msieve/code/trunk";
+  rev = "1056";
+  hash = "...";
+}
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489173
+base-commit: 1af53e55f1bc56e877a98a5fc6d2383db6deddc4
