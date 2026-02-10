@@ -1,37 +1,58 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-web-unwrapped: 1.12.9 -> 1.12.10
-Date: Tue, 10 Feb 2026 19:51:57 +0000
-Message-ID: <489187.patch.006cd373dd71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: 1.12.9 -> 1.12.10
+Date: Tue, 10 Feb 2026 19:51:58 +0000
+Message-ID: <489187.patch.56fa80e0eea4@nixpkgs.nixlore.dev>
 In-Reply-To: <489187@nixpkgs.nixlore.dev>
 References: <489187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489187/commits/006cd373dd71f84842cf500c8e69b25c4e226e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489187/commits/56fa80e0eea40a6dcd8e3a0d7e08229b831812d0
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-web/releases/tag/v1.12.10
-Full changelog: https://github.com/element-hq/element-web/compare/v1.12.9...v1.12.10
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.12.10
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.12.9...v1.12.10
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
+ pkgs/by-name/el/element-desktop/package.nix             | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index bd10d6850309..982b477e1225 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-@@ -1,8 +1,8 @@
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index 4d97a1db6c19..9c28e4b7f199 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+@@ -1,7 +1,7 @@
  {
 -  "version" = "1.12.9";
 +  "version" = "1.12.10";
    "hashes" = {
--    "webSrcHash" = "sha256-txG91VN4b0ZtUnQp4IfN47YAn1WBI9UUxemReachcDo=";
--    "webYarnHash" = "sha256-Y2AvBlS7qdVUXalKet3Ud4a6MA4MKHM4ffRhB7Uq8Co=";
--    "webSharedComponentsYarnHash" = "sha256-yeFFVVMWyPN3BqOY46KAxPv7VRVrsFvPan5arTNd/GM";
-+    "webSrcHash" = "sha256-qc17AK2HvTJi0r03VTH0D2QitdYcGNRObji9cm6XsFU=";
-+    "webYarnHash" = "sha256-qdmdwjVXA+ZnNG3S9Pnm3JOrJXYXVdH+w7mccNjRmVM=";
-+    "webSharedComponentsYarnHash" = "sha256-0sOF3w6BnY1WenDP+zqZAo1W4C91glMQSMQ22iYajTw=";
+-    "desktopSrcHash" = "sha256-VBlKFknwafXar05kEpwv0+9EwUPe9WQRMn8S8uhX2U8=";
+-    "desktopYarnHash" = "sha256-tBO8rtz5/8OxmGsPmMEATqNVuBEcNp6L6lJCaJdPlNY=";
++    "desktopSrcHash" = "sha256-2LQBT3+2JTR3XHO3DynOp8cw2m2SB/mGH01e3SFD/IM=";
++    "desktopYarnHash" = "sha256-QIzuVKmUS4tqXAzhpfLZOp51kLbfC1M2nrff8e+sdg4=";
    };
  }
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 5cd9ff13ecae..453b13c768f4 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -5,7 +5,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   nodejs,
+-  electron_39,
++  electron_40,
+   element-web,
+   sqlcipher,
+   callPackage,
+@@ -24,7 +24,7 @@ let
+   pinData = import ./element-desktop-pin.nix;
+   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
+   executableName = "element-desktop";
+-  electron = electron_39;
++  electron = electron_40;
+   seshat = callPackage ./seshat { };
+ in
+ stdenv.mkDerivation (
