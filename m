@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gopro-tool: move overrides to package.nix, modernize
-Date: Tue, 10 Feb 2026 21:14:22 +0000
-Message-ID: <485675.r3781644603@nixpkgs.nixlore.dev>
-In-Reply-To: <485675@nixpkgs.nixlore.dev>
-References: <485675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-init: do not use chroot to resolve path in another root
+Date: Tue, 10 Feb 2026 22:21:20 +0000
+Message-ID: <485656.merged.1770762080@nixpkgs.nixlore.dev>
+In-Reply-To: <485656@nixpkgs.nixlore.dev>
+References: <485656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485675#pullrequestreview-3781644603
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485656
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good.
-
-The 1.18 tag points to the rev that we used previously :)
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 6456b174eec3d37b782748f833cc1c967e5cbeef.
