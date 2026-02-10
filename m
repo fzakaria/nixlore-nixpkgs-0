@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openclaw: init at 2026.2.26
-Date: Tue, 10 Feb 2026 14:38:27 +0000
-Message-ID: <485407.c3878056395@nixpkgs.nixlore.dev>
-In-Reply-To: <485407@nixpkgs.nixlore.dev>
-References: <485407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.14.0 -> 5.16.0
+Date: Tue, 10 Feb 2026 16:09:10 +0000
+Message-ID: <485458.merged.1770739750@nixpkgs.nixlore.dev>
+In-Reply-To: <485458@nixpkgs.nixlore.dev>
+References: <485458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485407#issuecomment-3878056395
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485458
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for work on this. I have been looking into openclaw and ways to dip my toes in with some level of sandboxing; a nixos module with some easy knobs to turn in this respect (e.g. running as a separate unprivileged user, some systemd hardening options) would be very interesting to accompany this package. For now will just put this in a VM -- thank you!
+Merged into master as e752b7400cbe6186dd456b8c4d3b7590becfb7ec.
