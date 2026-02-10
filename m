@@ -1,20 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SiYuan has Arbitrary File Write via /api/file/copyFile leading to RCE
-Date: Tue, 10 Feb 2026 11:48:28 +0000
-Message-ID: <487280.c3877113232@nixpkgs.nixlore.dev>
-In-Reply-To: <487280@nixpkgs.nixlore.dev>
-References: <487280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apache-airflow: 3.1.6 -> 3.1.7
+Date: Tue, 10 Feb 2026 15:27:08 +0000
+Message-ID: <487221.c3878519609@nixpkgs.nixlore.dev>
+In-Reply-To: <487221@nixpkgs.nixlore.dev>
+References: <487221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487280#issuecomment-3877113232
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487221#issuecomment-3878519609
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for elaborating.
-
-Offtopic:
-Even with Docker, allowing user to upload files to arbitrary folder would likely make it vulnerable to cryptocurrency miner installation attacks, extracting other user's data or something like that though?
-
-Maybe it’s fine if SiYuan is only meant for trusted users
+@wolfgangwalther can you please take a look? I modified the update script of `apache-airlfow` to update subpackages' pnpm hashes as well (using `nix-update`), tested on 3.1.6 -> 3.1.7 locally.
