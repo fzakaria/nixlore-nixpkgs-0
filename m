@@ -1,19 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Tue, 10 Feb 2026 07:07:33 +0000
-Message-ID: <488508.rc2786175408@nixpkgs.nixlore.dev>
-In-Reply-To: <488508.rc2781791855@nixpkgs.nixlore.dev>
-References: <488508@nixpkgs.nixlore.dev> <488508.rc2781791855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] irrd: 4.5.0b2 -> 4.5.0
+Date: Tue, 10 Feb 2026 07:18:27 +0000
+Message-ID: <488417.merged.1770707907@nixpkgs.nixlore.dev>
+In-Reply-To: <488417@nixpkgs.nixlore.dev>
+References: <488417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r2786175408
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488417
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch b/pkgs/os-specific/linux/systemd/0006-hostnamed-localed-timedated-disable-methods-that-cha.patch
-> @@ -1,105 +0,0 @@
-> -From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-
-As I said, I'm not opposed to removing the patch as long as we can still provide the same-ish behaviour -- having calls fail when they modify settings managed by NixOS. And I think we can do that, by pointing systemd to the /etc/static paths rather than the /etc paths. But that should happen in this PR or before this PR is merged.
+Merged into master as 7c33b603fc9baa60caef3d52bf33a6d327a3d3f8.
