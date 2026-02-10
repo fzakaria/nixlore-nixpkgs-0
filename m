@@ -1,33 +1,92 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_8: 1.8.5 -> 1.8.6
-Date: Tue, 10 Feb 2026 14:41:27 +0000
-Message-ID: <489108.patch.49f092c014d8@nixpkgs.nixlore.dev>
-In-Reply-To: <489108@nixpkgs.nixlore.dev>
-References: <489108@nixpkgs.nixlore.dev>
+Subject: nixos/mastodon: 'SMTP-AUTH requested but missing user name' with smtp.authenticate = false
+Date: Tue, 10 Feb 2026 14:45:38 +0000
+Message-ID: <489109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489108/commits/49f092c014d8f473b2bb781c06ff14fafd59d734
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489109
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.8.6
-(cherry picked from commit 8a3b6dd6a8124f72546f244e03db7e634a8797bc)
----
- pkgs/servers/kanidm/1_8.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/kanidm/1_8.nix b/pkgs/servers/kanidm/1_8.nix
-index 8f2d586cc91c..f6b401d06c62 100644
---- a/pkgs/servers/kanidm/1_8.nix
-+++ b/pkgs/servers/kanidm/1_8.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.8.5";
--  hash = "sha256-lJX/eObXi468iFOzeFjAnNkPiQ8VbBnfqD1518LDm2s=";
--  cargoHash = "sha256-LjlXd2zJ2eXr/dyCsbwlzv3Qntg2b0mudtWGtc0V7Lc=";
-+  version = "1.8.6";
-+  hash = "sha256-+NZs8HHHmWGmlNNymIlbV7E28RiaGLmvtZkCWZJQvMk=";
-+  cargoHash = "sha256-NKCQRIxvWAT5saMO85noYZtm7h0OPFhWFqudvkQPYTE=";
- }
+- Stable (25.11)
+
+### Describe the bug
+
+I have a mastodon instance with a local postfix mail server that does not require authentication and I can send test emails with mailutils, but Mastodon can't.
+
+In my configuration I have
+```nix
+services.mastodon.smtp = {
+  fromAddress = "myemail@mydomain.com";
+  host = "localhost";
+  port = 25;
+  authenticate = false;
+};
+```
+
+but mastodon-sidekiq-all.service logs `SMTP-AUTH requested but missing user name`.
+
+### Steps to reproduce
+
+1. configure postfix to send emails without auth
+2. set mastodon.smtp as above
+3. try to reset a user's password
+4. no email is sent (no logs from postfix) and mastodon-sidekiq-all logs an auth error.
+
+### Expected behaviour
+
+Should send emails from auth-less local postfix as configured.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.12.68, NixOS, 25.11 (Xantusia), 25.11.20260203.e576e3c`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.31.2`
+- channels(root): `"nixos-25.05-small, nixos-unstable"`
+- nixpkgs: `/nix/store/kgp2lkqawayipws2p64flyp06sgzzf0r-source`
+
+
+### Notify maintainers
+
+@happy-river @erictapen @Izorkin @ghuntley
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/489109
