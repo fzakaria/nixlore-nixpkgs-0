@@ -1,18 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] various: refactor and move to pkgs/by-name
-Date: Tue, 10 Feb 2026 20:26:50 +0000
-Message-ID: <486114.rc2790118741@nixpkgs.nixlore.dev>
-In-Reply-To: <486114.rc2789337785@nixpkgs.nixlore.dev>
-References: <486114@nixpkgs.nixlore.dev> <486114.rc2789337785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: add rafaelrc to maintainers
+Date: Tue, 10 Feb 2026 23:32:19 +0000
+Message-ID: <486481.merged.1770766339@nixpkgs.nixlore.dev>
+In-Reply-To: <486481@nixpkgs.nixlore.dev>
+References: <486481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486114#discussion_r2790118741
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486481
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shishi/package.nix b/pkgs/by-name/sh/shishi/package.nix
-
-Yeah this is about the rebuild count.
-I don't plan to make a follow-up pr specifically for this, but refactoring usages of null packages is a thing i might do in the future.
+Merged into master as 054d849ebf992223a4db79a6c506b5ebecba0296.
