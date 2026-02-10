@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glib: move glib-untested overrides into package.nix
-Date: Tue, 10 Feb 2026 01:29:32 +0000
-Message-ID: <485673.rc2785335135@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 01:35:45 +0000
+Message-ID: <485673.rc2785347941@nixpkgs.nixlore.dev>
 In-Reply-To: <485673.rc2752283992@nixpkgs.nixlore.dev>
 References: <485673@nixpkgs.nixlore.dev> <485673.rc2752283992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485673#discussion_r2785335135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485673#discussion_r2785347941
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    desktop-file-utils' = desktop-file-utils.override { glib = glib-untested; };
 > +  in
 
-There were no infinine recursion so i just remove some overrides
+Oh, actually they were needed for nix-build -A glib.tests.withChecks, reverting
