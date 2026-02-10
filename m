@@ -1,28 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: abort when encountering unknown xorg drivers
-Date: Tue, 10 Feb 2026 19:18:05 +0000
-Message-ID: <486149.rc2789784810@nixpkgs.nixlore.dev>
-In-Reply-To: <486149.patch.340571109101@nixpkgs.nixlore.dev>
-References: <486149@nixpkgs.nixlore.dev> <486149.patch.340571109101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paisa: 0.7.3 -> 0.7.4
+Date: Tue, 10 Feb 2026 20:07:29 +0000
+Message-ID: <486506.c3880427953@nixpkgs.nixlore.dev>
+In-Reply-To: <486506@nixpkgs.nixlore.dev>
+References: <486506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486149#discussion_r2789784810
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486506#issuecomment-3880427953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -861,7 +862,11 @@ in
->          assertion = cfg.upscaleDefaultCursor -> cfg.dpi != null;
->          message = "Specify `config.services.xserver.dpi` to upscale the default cursor.";
->        }
-> -    ];
-> +    ]
-> +    ++ map (driver: {
-> +      assertion = builtins.elem driver (builtins.catAttrs "name" cfg.drivers);
-> +      message = "Unknown X11 driver ‘${driver}’ specified in `videoDriver(s)`.";
+@skowalak wants to merge this PR.
 
-```suggestion
-      message = "Unknown X11 driver ‘${driver}’ specified in `services.xserver.videoDrivers`.";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a committer.
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a committer.
+  - :white_large_square: Opened by r-ryantm.
+- :white_check_mark: skowalak is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: skowalak is a maintainer of all touched packages.
+
+:x: Pull Request could not be merged (#305350)
