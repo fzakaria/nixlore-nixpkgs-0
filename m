@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: patch CVE-2026-25154
-Date: Tue, 10 Feb 2026 06:04:33 +0000
-Message-ID: <488826.c3875517364@nixpkgs.nixlore.dev>
-In-Reply-To: <488826@nixpkgs.nixlore.dev>
-References: <488826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testdisk: split man & doc outputs
+Date: Tue, 10 Feb 2026 06:04:47 +0000
+Message-ID: <488727.merged.1770703487@nixpkgs.nixlore.dev>
+In-Reply-To: <488727@nixpkgs.nixlore.dev>
+References: <488727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488826#issuecomment-3875517364
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488727
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 110881c0b7eb379160cd93070bd89bc0129bf2c9.
