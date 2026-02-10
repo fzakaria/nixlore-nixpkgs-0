@@ -1,48 +1,77 @@
-From: "Rixxc" <Rixxc@users.noreply.github.com>
+From: "Aaron Kaiser" <a_kaiser@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rememory: init at 0.0.7
-Date: Tue, 10 Feb 2026 16:37:35 +0000
-Message-ID: <489136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rememory: init at 0.0.7
+Date: Tue, 10 Feb 2026 16:37:36 +0000
+Message-ID: <489136.patch.e079dd013513@nixpkgs.nixlore.dev>
+In-Reply-To: <489136@nixpkgs.nixlore.dev>
+References: <489136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489136/commits/e079dd013513c4d6614171659658fa5acacb2657
 X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request introduces the rememory package
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489136
-base-commit: 948ef70f04c4bea6cb3e66d9b93170267bb6fffc
+ pkgs/by-name/re/rememory/package.nix | 52 ++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/re/rememory/package.nix
+
+diff --git a/pkgs/by-name/re/rememory/package.nix b/pkgs/by-name/re/rememory/package.nix
+new file mode 100644
+index 000000000000..7c4ad637985f
+--- /dev/null
++++ b/pkgs/by-name/re/rememory/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  pkgs,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "rememory";
++  version = "0.0.7";
++
++  src = fetchFromGitHub {
++    owner = "eljojo";
++    repo = "rememory";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MI2ono5hcEm+4oXq1HvSoNOZc8ALMV00dyo7JK80dnM=";
++  };
++
++  vendorHash = "sha256-/PnlHXAYlcR5jIKD5qwjKfv6/JldCXaorPSpW8GKXYo=";
++  proxyVendor = true;
++
++  nativeBuildInputs = with pkgs; [
++    esbuild
++  ];
++
++  preBuild = ''
++    make wasm
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/man/man1
++    $out/bin/rememory doc $out/share/man/man1
++  '';
++
++  subPackages = [ "cmd/rememory" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=v${finalAttrs.version}"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://eljojo.github.io/rememory";
++    description = "Tool that encrypts files and splits the decryption key among trusted friends using Shamir's Secret Sharing";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ rixxc ];
++    platforms = lib.platforms.all;
++  };
++})
