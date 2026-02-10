@@ -1,16 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnutls: gnutls: denial of service via excessive resource consumption during certificate verification
-Date: Tue, 10 Feb 2026 09:19:35 +0000
-Message-ID: <489011.c3876371821@nixpkgs.nixlore.dev>
-In-Reply-To: <489011@nixpkgs.nixlore.dev>
-References: <489011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-01-28 -> 0-unstable-2026-02-06
+Date: Tue, 10 Feb 2026 09:22:12 +0000
+Message-ID: <488854.r3777745963@nixpkgs.nixlore.dev>
+In-Reply-To: <488854@nixpkgs.nixlore.dev>
+References: <488854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489011#issuecomment-3876371821
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488854#pullrequestreview-3777745963
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unstable: https://github.com/NixOS/nixpkgs/pull/488959
-25.11: https://github.com/NixOS/nixpkgs/pull/488965
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
