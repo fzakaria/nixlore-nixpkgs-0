@@ -1,17 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m32edit.deps.buildCommand: fix the eval
-Date: Tue, 10 Feb 2026 02:38:03 +0000
-Message-ID: <478016.r3776414488@nixpkgs.nixlore.dev>
-In-Reply-To: <478016@nixpkgs.nixlore.dev>
-References: <478016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: fix installCheckPhase glob pattern
+Date: Tue, 10 Feb 2026 13:06:43 +0000
+Message-ID: <477878.r3778849501@nixpkgs.nixlore.dev>
+In-Reply-To: <477878@nixpkgs.nixlore.dev>
+References: <477878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478016#pullrequestreview-3776414488
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477878#pullrequestreview-3778849501
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Reviewed-by: straight-shoota <straight-shoota@users.noreply.github.com>
