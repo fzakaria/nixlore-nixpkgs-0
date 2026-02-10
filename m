@@ -1,25 +1,44 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixfmt-tree: set pname and version
-Date: Tue, 10 Feb 2026 15:11:23 +0000
-Message-ID: <487791.c3878366176@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 17:08:39 +0000
+Message-ID: <487791.c3879467443@nixpkgs.nixlore.dev>
 In-Reply-To: <487791@nixpkgs.nixlore.dev>
 References: <487791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487791#issuecomment-3878366176
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487791#issuecomment-3879467443
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you should forwards this to #485742 as a question, so that a decision is taken on what to do! They could be other packages in similar scenarios
+I don't love having both versions together, since it doesn't really provide a version number.
 
-Raised the question as https://github.com/NixOS/nixpkgs/issues/485742#issuecomment-3865451252
+**Not sure if it's a good idea**, but:
 
-While I think we still need a general solution;[^1] I wonder if, for treefmt-nix specifically, we could use a composed version with a similar syntax to nixpkgs' usual "unstable version" (`<base-version>-unstable-<date>`)?
+We could automatically compute it using semver.
 
-E.g. `<treefmt-version>-nixfmt-<nixfmt-version>`. That'd currently be `2.4.0-nixfmt-1.2.0`.
+1. We start nixfmt-tree at  `1.0.0`.
 
-This _will_ need changes to `treefmt.withConfig`, to make defining `name` optional (and/or allow defining `pname` & `version` options). If we agree with this direction I will work on that.
+     currently, treefmt is at `2.4.0` and nixfmt is at `1.2.0`
 
-[^1]: IMO the best solution would be if services like repology could understand packages without versions, like search.nixos.org already does.
+
+2. Whenever any package has a version bump, we bump this one as well.
+
+The rationale is: it depends on both packages, so whenever there's a bump on each package we should reflect it here.
+But it doesn't make sense to try to have the version match any individual one.
+
+
+
+Let's say treefmt 2.5.0 is released, then we bump nixfmt-tree to 1.1.0
+
+if any package (treefmt or nixfmt) gets a major bump, we apply were as well
+so if nixfmt goes to 2.0.0 (or treefmt goes to 3.0.0), then we bump nixfmt-tree to 2.0.0
+
+-----
+
+
+I know this is a bit odd. But it might make more sense for use cases such as repology.
+
+
+And we at least have *a* version. It won't match any of the underlying packages versions, but at least it will get bumped accordingly.
