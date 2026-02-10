@@ -1,38 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ali: fix build
-Date: Tue, 10 Feb 2026 10:21:32 +0000
-Message-ID: <489025.c3876711965@nixpkgs.nixlore.dev>
-In-Reply-To: <489025@nixpkgs.nixlore.dev>
-References: <489025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] ncspot: 1.3.2 -> 1.3.3
+Date: Tue, 10 Feb 2026 10:23:03 +0000
+Message-ID: <489033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489025#issuecomment-3876711965
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run systems=(x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin)
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #487797.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 489025`
-Commit: [`c97ff762360f7cf80472e9b45d1075d38312dc6e`](https://github.com/NixOS/nixpkgs/commit/c97ff762360f7cf80472e9b45d1075d38312dc6e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c97ff762360f7cf80472e9b45d1075d38312dc6e..pull/489025/head))
-Merge: [`8d558562cc4fe0e3a7b71c57b0c45e121fd2059b`](https://github.com/NixOS/nixpkgs/commit/8d558562cc4fe0e3a7b71c57b0c45e121fd2059b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/21860217178
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ali
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ali
+GitHub: https://github.com/NixOS/nixpkgs/pull/489033
+base-commit: 9563688377fc0b9bdd0475871e0acc7cf855fcce
