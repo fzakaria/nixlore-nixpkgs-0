@@ -1,49 +1,15 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.14 -> 1.4.15
-Date: Tue, 10 Feb 2026 01:04:05 +0000
-Message-ID: <488913.patch.f8c01e817540@nixpkgs.nixlore.dev>
-In-Reply-To: <488913@nixpkgs.nixlore.dev>
-References: <488913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] paperless-ngx: specify build-system, unpin django-auditlog and scikit-learn
+Date: Tue, 10 Feb 2026 01:04:28 +0000
+Message-ID: <488795.c3874739098@nixpkgs.nixlore.dev>
+In-Reply-To: <488795@nixpkgs.nixlore.dev>
+References: <488795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488913/commits/f8c01e81754068b36904545db543f115b5b99f37
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488795#issuecomment-3874739098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.15
-(cherry picked from commit 7a45fb6e9640997823bf98bbac8aafed46d8be92)
----
- pkgs/by-name/op/open62541/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 86d3f698a829..b49fa670025a 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -33,13 +33,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.14";
-+  version = "1.4.15";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+gE1wlxAyUVgHnDhkHEu9IwCCIKDuAHUzkThuDgdzdE=";
-+    hash = "sha256-g0Kp6kdDyPIS1I4lpHNjQpsKes9l0OBcb+7oMTEwC7s=";
-     fetchSubmodules = true;
-   };
- 
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-     with python3Packages;
-     [
-       sphinx
--      sphinx_rtd_theme
-+      sphinx-rtd-theme
-       graphviz-nox
-     ]
-   );
+I try to take a look at this tomorrow
