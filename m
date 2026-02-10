@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mildsunrise" <mildsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dateparser: 1.2.2 -> 1.3.0
-Date: Tue, 10 Feb 2026 06:19:10 +0000
-Message-ID: <488229.merged.1770704350@nixpkgs.nixlore.dev>
-In-Reply-To: <488229@nixpkgs.nixlore.dev>
-References: <488229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compiler-rt: enable build of libatomic
+Date: Tue, 10 Feb 2026 06:38:36 +0000
+Message-ID: <488265.rc2786082112@nixpkgs.nixlore.dev>
+In-Reply-To: <488265.rc2783325512@nixpkgs.nixlore.dev>
+References: <488265@nixpkgs.nixlore.dev> <488265.rc2783325512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488229
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488265#discussion_r2786082112
+X-GitHub-Login: mildsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0c26b22534e418991274d7152fe42df13cbc5816.
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -190,6 +207,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
+>        # Fixes https://github.com/NixOS/nixpkgs/issues/393603
+>        (lib.cmakeBool "COMPILER_RT_DISABLE_AARCH64_FMV" true)
+> +  ++ lib.optionals withAtomics [
+> +    (lib.cmakeBool "COMPILER_RT_EXCLUDE_ATOMIC_BUILTIN" (!withAtomicsLib))
+> +    (lib.cmakeBool "COMPILER_RT_BUILD_STANDALONE_LIBATOMIC" withAtomicsLib)
+> +    (lib.cmakeBool "COMPILER_RT_LIBATOMIC_USE_PTHREAD" withAtomicsPthread)
+
+okay, thanks! wasn't sure if it was a failure or warning
