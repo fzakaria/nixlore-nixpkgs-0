@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.3.0 -> 3.3.2
-Date: Tue, 10 Feb 2026 16:44:46 +0000
-Message-ID: <488935.closed.1770741886@nixpkgs.nixlore.dev>
-In-Reply-To: <488935@nixpkgs.nixlore.dev>
-References: <488935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] pixel2svg: fix build, modernise, move to by-name
+Date: Tue, 10 Feb 2026 16:45:15 +0000
+Message-ID: <488903.c3879265437@nixpkgs.nixlore.dev>
+In-Reply-To: <488903@nixpkgs.nixlore.dev>
+References: <488903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488935
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488903#issuecomment-3879265437
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah yes #476950 is currently in draft. This PR is still correct, and should simply await its merge or 25.11's EOL.
