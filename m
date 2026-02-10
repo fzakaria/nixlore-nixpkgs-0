@@ -1,52 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.aranet4: migrate to finalAttrs
-Date: Tue, 10 Feb 2026 23:11:14 +0000
-Message-ID: <489237.patch.4b646df3bffc@nixpkgs.nixlore.dev>
-In-Reply-To: <489237@nixpkgs.nixlore.dev>
-References: <489237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rc: fix build with gcc 15
+Date: Tue, 10 Feb 2026 23:11:20 +0000
+Message-ID: <489238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489237/commits/4b646df3bffcede7621b08b02fffea7c83e4c46e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489238
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aranet4/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The update to gcc 15 broke rc as the codebase is not C23.
 
-diff --git a/pkgs/development/python-modules/aranet4/default.nix b/pkgs/development/python-modules/aranet4/default.nix
-index 87c862c8fa76..82889cf4bef9 100644
---- a/pkgs/development/python-modules/aranet4/default.nix
-+++ b/pkgs/development/python-modules/aranet4/default.nix
-@@ -8,7 +8,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aranet4";
-   version = "2.6.0";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Anrijs";
-     repo = "Aranet4-Python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-9dVa2RCsA+cs0fA8rLaOnikedEDz6fSfQ1tfAV0A7Eo=";
-   };
- 
-@@ -39,9 +39,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Module to interact with Aranet4 devices";
-     homepage = "https://github.com/Anrijs/Aranet4-Python";
--    changelog = "https://github.com/Anrijs/Aranet4-Python/releases/tag/v${version}";
-+    changelog = "https://github.com/Anrijs/Aranet4-Python/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "aranetctl";
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/489238
+base-commit: baaafaed78fd610a0b087309b6c15793db4c99ee
