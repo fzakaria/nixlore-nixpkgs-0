@@ -1,15 +1,29 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] snipe-it: 8.3.6 -> 8.3.7
-Date: Tue, 10 Feb 2026 11:53:52 +0000
-Message-ID: <486331.c3877137428@nixpkgs.nixlore.dev>
-In-Reply-To: <486331@nixpkgs.nixlore.dev>
-References: <486331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Tue, 10 Feb 2026 12:29:39 +0000
+Message-ID: <486412.rc2787678202@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.rc2784658414@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.rc2784658414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486331#issuecomment-3877137428
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2787678202
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FOD hash is unstable, as mentioned in https://github.com/NixOS/nixpkgs/pull/470385#issuecomment-3860499788. Putting this MR to draft.
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      inherit pname version src;
+> +      sourceRoot = "${src.name}/frontend";
+> +      hash = "sha256-ZynX6SCeUG1g1y2iLfJnEncYCiAAqWH2H8G6WD6RSzw=";
+> +      pnpm = pnpm_10;
+> +      fetcherVersion = 1;
+> +    };
+> +    pnpmRoot = "frontend";
+> +  };
+
+> If i try to build without this hack the build fails timing out on pnpm packages installation.
+
+You tried rebasing this on master and still get that issue?
