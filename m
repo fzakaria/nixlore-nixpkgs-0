@@ -1,77 +1,17 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coccinelle: 1.3.0 -> 1.3.1
-Date: Tue, 10 Feb 2026 10:44:07 +0000
-Message-ID: <464929.c3876825448@nixpkgs.nixlore.dev>
+Date: Tue, 10 Feb 2026 10:45:12 +0000
+Message-ID: <464929.r3778190785@nixpkgs.nixlore.dev>
 In-Reply-To: <464929@nixpkgs.nixlore.dev>
 References: <464929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464929#issuecomment-3876825448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464929#pullrequestreview-3778190785
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 464929`
-Commit: `3210c83024ae9acd2d3693f17d1ffbca03bdaaa2`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_10.drbd
-
-  :x: 1 package failed to build:
-
-- linuxKernel.packages.linux_6_19.drbd
-
-  :white_check_mark: 17 packages built:
-
-- coccinelle
-- cvehound
-- cvehound.dist
-- linuxKernel.packages.linux_5_15.drbd
-- linuxKernel.packages.linux_6_1.drbd
-- linuxKernel.packages.linux_6_12.drbd
-- linuxKernel.packages.linux_hardened.drbd (linuxKernel.packages.linux_6_12_hardened.drbd)
-- linuxKernel.packages.linux_6_18.drbd
-- linuxKernel.packages.linux_6_6.drbd
-- linuxKernel.packages.linux_lqx.drbd
-- linuxKernel.packages.linux_xanmod.drbd
-- linuxKernel.packages.linux_xanmod_latest.drbd (linuxKernel.packages.linux_xanmod_stable.drbd)
-- linuxKernel.packages.linux_zen.drbd
-- nixpkgs-manual
-- tests.makeHardcodeGsettingsPatch.basic
-- tests.makeHardcodeGsettingsPatch.existsFn
-- tests.makeHardcodeGsettingsPatch.patches
-
----
-
-Error logs: `x86_64-linux`
-
-linuxKernel.packages.linux_6_19.drbd
-<pre>  632 |         what = &quot;connect&quot;;
-      |                                        ^
-      |                                        |
-      |                                        struct sockaddr *
-drbd_transport_lb-tcp.c:632:40: note: expected &#x27;struct sockaddr_unsized *&#x27; but argument is of type &#x27;struct sockaddr *&#x27;
-drbd_transport_lb-tcp.c: In function &#x27;dtl_init_listener&#x27;:
-drbd_transport_lb-tcp.c:1081:38: error: passing argument 2 of &#x27;s_listen-&gt;ops-&gt;bind&#x27; from incompatible pointer type [8;;https://gcc.gnu.org/onlinedocs/gcc-15.2.0/gcc/Warning-Options.html#index-Wincompatible-pointer-types-Wincompatible-pointer-types8;;]
- 1081 |
-      |                                      ^
-      |                                      |
-      |                                      struct sockaddr *
-drbd_transport_lb-tcp.c:1081:38: note: expected &#x27;struct sockaddr_unsized *&#x27; but argument is of type &#x27;struct sockaddr *&#x27;
-make[4]: *** [/nix/store/b4kf7sphmydjzswhm3yyn90qj2a7v4iv-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: drbd_transport_tcp.o] Error 1
-make[4]: *** Waiting for unfinished jobs....
-make[4]: *** [/nix/store/b4kf7sphmydjzswhm3yyn90qj2a7v4iv-linux-6.19-dev/lib/modules/6.19.0/source/scripts/Makefile.build:289: drbd_transport_lb-tcp.o] Error 1
-make[3]: *** [/nix/store/b4kf7sphmydjzswhm3yyn90qj2a7v4iv-linux-6.19-dev/lib/modules/6.19.0/source/Makefile:2055: .] Error 2
-make[2]: *** [/nix/store/b4kf7sphmydjzswhm3yyn90qj2a7v4iv-linux-6.19-dev/lib/modules/6.19.0/source/Makefile:248: __sub-make] Error 2
-make[1]: *** [Makefile:248: kbuild] Error 2
-make[1]: Leaving directory &#x27;/build/drbd-9.2.16/drbd&#x27;
-make: *** [Makefile:131: module] Error 2</pre>
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
