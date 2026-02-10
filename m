@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clearly-u: rename from clearlyU
+Subject: Re: [PATCH 0/1] zed-editor: fix remote binary name
 Date: Tue, 10 Feb 2026 09:18:51 +0000
-Message-ID: <488305.merged.1770715131@nixpkgs.nixlore.dev>
-In-Reply-To: <488305@nixpkgs.nixlore.dev>
-References: <488305@nixpkgs.nixlore.dev>
+Message-ID: <488384.merged.1770715131@nixpkgs.nixlore.dev>
+In-Reply-To: <488384@nixpkgs.nixlore.dev>
+References: <488384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488305
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488384
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3abe2cb609f9493b4c8d6915e656db94566f8ca.
+Merged into master as b23f69de165276e2499f8ea928ce850e1660d101.
