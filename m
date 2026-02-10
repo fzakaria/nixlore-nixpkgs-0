@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeno: 2.0.19 -> 2.0.20
-Date: Tue, 10 Feb 2026 00:07:31 +0000
-Message-ID: <488895.c3874555916@nixpkgs.nixlore.dev>
-In-Reply-To: <488895@nixpkgs.nixlore.dev>
-References: <488895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-ganesha: 9.4 -> 9.5
+Date: Tue, 10 Feb 2026 00:08:11 +0000
+Message-ID: <488758.merged.1770682091@nixpkgs.nixlore.dev>
+In-Reply-To: <488758@nixpkgs.nixlore.dev>
+References: <488758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488895#issuecomment-3874555916
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488758
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 6786580788c840f0b1cae407b1aeb6b15d666749.
