@@ -1,27 +1,24 @@
-From: "jmmv" <jmmv@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ssh-agent-switcher: init at 1.0.1 (plus shtk: init shtk at 1.7)
-Date: Tue, 10 Feb 2026 17:37:52 +0000
-Message-ID: <487983.rc2789345743@nixpkgs.nixlore.dev>
-In-Reply-To: <487983.rc2787042251@nixpkgs.nixlore.dev>
-References: <487983@nixpkgs.nixlore.dev> <487983.rc2787042251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.2.28 -> 1.3.10
+Date: Tue, 10 Feb 2026 18:17:04 +0000
+Message-ID: <487633.c3879912232@nixpkgs.nixlore.dev>
+In-Reply-To: <487633@nixpkgs.nixlore.dev>
+References: <487633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487983#discussion_r2789345743
-X-GitHub-Login: jmmv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487633#issuecomment-3879912232
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/ssh-agent-switcher.nix b/nixos/modules/services/security/ssh-agent-switcher.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.ssh-agent-switcher;
-> +in
-> +{
-> +  meta.maintainers = [ ];
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Oops, I read the guidelines on maintainers _after_ writing this and didn't even notice there was this line to update too. Fixed now.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-487633-to-release-25.11 origin/release-25.11
+cd .worktree/backport-487633-to-release-25.11
+git switch --create backport-487633-to-release-25.11
+git cherry-pick -x dff2dfcea5e6955fa3a3a15da514ea05bbee4415
+```
