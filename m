@@ -1,48 +1,32 @@
-From: "CardboardTurkey" <CardboardTurkey@users.noreply.github.com>
+From: "Kiran Ostrolenk" <kiran@ostrolenk.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: fix broken docs link
-Date: Tue, 10 Feb 2026 15:27:25 +0000
-Message-ID: <489122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: fix broken docs link
+Date: Tue, 10 Feb 2026 15:27:26 +0000
+Message-ID: <489122.patch.8f8a8e1cfc4b@nixpkgs.nixlore.dev>
+In-Reply-To: <489122@nixpkgs.nixlore.dev>
+References: <489122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489122/commits/8f8a8e1cfc4b70fb75d1da5a4364d2c55140e57e
 X-GitHub-Login: CardboardTurkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the link in the documentation for the karakeep service.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Kiran Ostrolenk <kiran@ostrolenk.co.uk>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489122
-base-commit: 59f8e5fd16bb94ac599fd352de8b08b4c156b4d0
+ nixos/modules/services/web-apps/karakeep.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/karakeep.nix b/nixos/modules/services/web-apps/karakeep.nix
+index 7867381007ac..b729e6ba74f9 100644
+--- a/nixos/modules/services/web-apps/karakeep.nix
++++ b/nixos/modules/services/web-apps/karakeep.nix
+@@ -34,7 +34,7 @@ in
+           Environment variables to pass to Karakaeep. This is how most settings
+           can be configured. Changing DATA_DIR is possible but not supported.
+ 
+-          See <https://docs.karakeep.app/configuration/>
++          See <https://docs.karakeep.app/configuration/environment-variables>
+         '';
+         type = lib.types.attrsOf lib.types.str;
+         default = { };
