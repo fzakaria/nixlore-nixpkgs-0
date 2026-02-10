@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ly: Fails to build on nixos unstable
-Date: Tue, 10 Feb 2026 15:36:56 +0000
-Message-ID: <489100.closed.1770737816@nixpkgs.nixlore.dev>
-In-Reply-To: <489100@nixpkgs.nixlore.dev>
-References: <489100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: drop
+Date: Tue, 10 Feb 2026 15:39:06 +0000
+Message-ID: <489117.c3878648948@nixpkgs.nixlore.dev>
+In-Reply-To: <489117@nixpkgs.nixlore.dev>
+References: <489117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/489100
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489117#issuecomment-3878648948
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Triggered CI to run again, seems fine now
