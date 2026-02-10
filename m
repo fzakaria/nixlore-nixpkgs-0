@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: 13.1.0 -> 13.2.0
-Date: Tue, 10 Feb 2026 22:17:07 +0000
-Message-ID: <489150.merged.1770761827@nixpkgs.nixlore.dev>
-In-Reply-To: <489150@nixpkgs.nixlore.dev>
-References: <489150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-exploretraces-app: 1.3.0 -> 1.3.2
+Date: Tue, 10 Feb 2026 22:17:29 +0000
+Message-ID: <489206.r3781928978@nixpkgs.nixlore.dev>
+In-Reply-To: <489206@nixpkgs.nixlore.dev>
+References: <489206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489206#pullrequestreview-3781928978
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b9f5e5bb54bcc26fd53bc5d917c5ec6dbaffb26.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
