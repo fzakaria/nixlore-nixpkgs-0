@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.4.14 -> 1.4.15
-Date: Tue, 10 Feb 2026 01:04:05 +0000
-Message-ID: <486426.c3874738122@nixpkgs.nixlore.dev>
-In-Reply-To: <486426@nixpkgs.nixlore.dev>
-References: <486426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotiflac: init at 7.1.6
+Date: Tue, 10 Feb 2026 06:36:42 +0000
+Message-ID: <486412.rc2786076134@nixpkgs.nixlore.dev>
+In-Reply-To: <486412.rc2784658414@nixpkgs.nixlore.dev>
+References: <486412@nixpkgs.nixlore.dev> <486412.rc2784658414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486426#issuecomment-3874738122
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486412#discussion_r2786076134
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #488913
+> diff --git a/pkgs/by-name/sp/spotiflac/package.nix b/pkgs/by-name/sp/spotiflac/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      inherit pname version src;
+> +      sourceRoot = "${src.name}/frontend";
+> +      hash = "sha256-ZynX6SCeUG1g1y2iLfJnEncYCiAAqWH2H8G6WD6RSzw=";
+> +      pnpm = pnpm_10;
+> +      fetcherVersion = 1;
+> +    };
+> +    pnpmRoot = "frontend";
+> +  };
+
+If i try to build without this hack the build fails timing out on pnpm packages installation.
