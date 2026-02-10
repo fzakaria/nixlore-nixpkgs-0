@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-language-tools: VS Code ext in update script
-Date: Tue, 10 Feb 2026 01:28:18 +0000
-Message-ID: <476372.c3874807136@nixpkgs.nixlore.dev>
-In-Reply-To: <476372@nixpkgs.nixlore.dev>
-References: <476372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cygwin-dll-link: improvements from testing on native cygwin
+Date: Tue, 10 Feb 2026 01:41:27 +0000
+Message-ID: <476301.c3874840987@nixpkgs.nixlore.dev>
+In-Reply-To: <476301@nixpkgs.nixlore.dev>
+References: <476301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476372#issuecomment-3874807136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476301#issuecomment-3874840987
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If both package updates are combined into one commit instead of two like normally.
+> since PR #431820 my preference was for DLLs in `lib`, but with symlinks placing them next to `bin`, so we have less per-platform variation.
+
+This is still $lib/bin, rather than $bin/bin.  The big difference between $lib/bin and $lib/lib is that things can be found during builds with $PATH.
+
+For example, if you link something against libfoo.dll.a and run it in checkPhase, it'll either need cygfoo.dll in $PATH, or it'll need symlinks next to your test executable.  Patching stuff like that in the middle of builds tends to be painful.
+
+In cross-compilation we take advantage of the same thing and use HOST_PATH to find cygwin dlls for linking.
