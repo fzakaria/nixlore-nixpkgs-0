@@ -1,46 +1,58 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] uasm: fix building with gcc > 13
-Date: Tue, 10 Feb 2026 15:33:36 +0000
-Message-ID: <489125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] uasm: fix building with gcc > 13
+Date: Tue, 10 Feb 2026 15:33:37 +0000
+Message-ID: <489125.patch.2a7015603d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <489125@nixpkgs.nixlore.dev>
+References: <489125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489125/commits/2a7015603d1cbd927f58da23cb2ea92a3143eda0
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+gcc13Stdenv isn't cached pkgsStatic, which is particularly annoying.
+Add the relevant flags to get it compiling with regular stdenv.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/489125
-base-commit: ab7873343bd9ae2ed8c99033697ab8dc97a9fdee
+ pkgs/by-name/ua/uasm/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ua/uasm/package.nix b/pkgs/by-name/ua/uasm/package.nix
+index a4e3051775fc..db7fa7d52860 100644
+--- a/pkgs/by-name/ua/uasm/package.nix
++++ b/pkgs/by-name/ua/uasm/package.nix
+@@ -1,14 +1,11 @@
+ {
+   lib,
+-  gcc13Stdenv,
++  stdenv,
+   fetchFromGitHub,
+   testers,
+   uasm,
+ }:
+ 
+-let
+-  stdenv = gcc13Stdenv;
+-in
+ stdenv.mkDerivation rec {
+   pname = "uasm";
+   version = "2.57";
+@@ -23,13 +20,16 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   makefile =
+-    if gcc13Stdenv.hostPlatform.isDarwin then
++    if stdenv.hostPlatform.isDarwin then
+       "Makefile-OSX-Clang-64.mak"
+     else
+       "Makefile-Linux-GCC-64.mak";
+ 
+   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
++  # Needed for compiling with GCC > 13
++  env.CFLAGS = "-std=c99 -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion";
++
+   installPhase = ''
+     runHook preInstall
+ 
