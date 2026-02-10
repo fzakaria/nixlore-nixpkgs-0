@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collectl: 4.3.20.1 -> 4.3.20.2
-Date: Tue, 10 Feb 2026 21:36:37 +0000
-Message-ID: <488909.merged.1770759397@nixpkgs.nixlore.dev>
-In-Reply-To: <488909@nixpkgs.nixlore.dev>
-References: <488909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeno: 2.0.19 -> 2.0.20
+Date: Tue, 10 Feb 2026 21:36:41 +0000
+Message-ID: <488895.r3781751890@nixpkgs.nixlore.dev>
+In-Reply-To: <488895@nixpkgs.nixlore.dev>
+References: <488895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488895#pullrequestreview-3781751890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be2a8383cd37f7e10fa898ad600bb1aed740623d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
