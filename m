@@ -1,15 +1,18 @@
-From: "Sean1708" <Sean1708@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia: CairoMakie can't be successfully installed with nix-packaged julia on linux.
-Date: Tue, 10 Feb 2026 09:41:30 +0000
-Message-ID: <488756.c3876489110@nixpkgs.nixlore.dev>
-In-Reply-To: <488756@nixpkgs.nixlore.dev>
-References: <488756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: minor version updates
+Date: Tue, 10 Feb 2026 09:41:47 +0000
+Message-ID: <489018.r3777852397@nixpkgs.nixlore.dev>
+In-Reply-To: <489018@nixpkgs.nixlore.dev>
+References: <489018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488756#issuecomment-3876489110
-X-GitHub-Login: Sean1708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489018#pullrequestreview-3777852397
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so I'm clear, are you saying that neither of you can reproduce at all? Or are you saying that it should be fixed in master?
+The PR's base branch is set to `master`, and this PR causes 999 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
